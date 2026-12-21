@@ -80,6 +80,9 @@ def observe_completed_reply(
         "usage": events[-1].get("usage"),
         "reply_status": "missing",
     }
+    thread = events[0].get("thread_id")
+    if isinstance(thread, str) and thread and thread == thread.strip():
+        evidence["native_thread_sha256"] = sha256(thread.encode("utf-8"))
     if turn_output_budget is not None:
         evidence["turn_output_budget"] = turn_output_budget
         usage = evidence["usage"]

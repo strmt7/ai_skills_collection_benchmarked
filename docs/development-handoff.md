@@ -30,12 +30,7 @@ guide. The Linux CPU provider has automatic setup, offline checks and profile
 recovery. [Linux CocoIndex guide](../toolchains/cocoindex-code/linux.md)
 
 Qualify the Windows x64 bootstrap, bundled Windows providers, and native
-Windows benchmark subjects on a Windows executor. Apply the
-[mandatory tool policy](agent-tools.md) in every environment. Before broad code
-navigation, verify that the reviewed CocoIndex provider binds to the current
-checkout. Use the reviewed isolated Crawl4AI provider for page research. Restore
-any missing required provider before its dependent work and continue independent
-tasks as the repository rules allow.
+Windows benchmark subjects on a Windows executor. Choose [tools](agent-tools.md) by task and verify any execution claims.
 
 ## Revision review and work order
 

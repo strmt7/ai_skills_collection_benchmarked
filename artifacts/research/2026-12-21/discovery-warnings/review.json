@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "tested_source_tree": "3496200e845f99490375e43fb7d6536ac73d666c",
+  "source_sha256": {
+    "tools/_command_evidence.py": "ce0ee5608bed3582b9aa4f5709adf886916fd1fe963d7876d50d953d26a91f47",
+    "tools/qualify_worker_discovery.py": "c0898a3903ca04881a5b83a37b7521ca0922edf90536ef7a4e0d8b94b2eaf818",
+    "tests/test_worker_commands.py": "36e0be1f1a16cc147a43bb4ac1e9a747a828f94b8885fe113b54eefae6986326",
+    "tests/test_worker_discovery.py": "0d0dc856b71b3ba8845069acdd5953bcdc4d6f7772d2631bf1adf5fa3f7a5218",
+    "tests/test_worker_shutdown.py": "fc5f7b60b316ae9a07ae70b55a19380ce23b57747e9d021c31c36c41713076b0",
+    "tests/test_worker_requests.py": "47bfe623a3e100d095ba69d1eeade6c34eefb2f6810dd9efa075279c4fc2468e",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "tools/_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "tools/qualify_trial_context.py": "4593fe8a5d3602f32a5f483a9eb3850466bb0cac352bb8a2e8135fce70e427e0",
+    "tools/_worker_request_check.py": "56f355becad226cd0f2ed4cd241af215d20a88d9d3c222e92ee10a29806325c4",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+    "tools/_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+    "tools/_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+    "tools/qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd"
+  },
+  "artifacts": {
+    "controls.json": "12218c629e1b0560c03332c0c3acb3be29e5a69c950e7fbbe109b721173b38ad"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_worker_shutdown.py tests/test_worker_commands.py tests/test_worker_discovery.py tests/test_worker_requests.py",
+  "platforms": {
+    "Windows": {
+      "passed": 214
+    },
+    "Linux": {
+      "passed": 214
+    }
+  },
+  "scope": "Isolated Python 3.14.11 checks on Windows and Linux including command and discovery warning controls. Supplemental Windows replay of recorded Codex 0.179.0 discovery and four warning mutations. No new container, signed-in trial, package qualification or model comparison."
+}

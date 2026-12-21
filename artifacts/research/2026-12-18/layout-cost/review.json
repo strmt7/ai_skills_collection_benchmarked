@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "d6ac12f8c4ae815eb3fd623fb4c28521ea2db48e",
+  "source_sha256": {
+    "docs/installation.md": "cd2a49763998c42579384182c397d83bf3258ccd9df5c9c07a096e37250e2923",
+    "tests/test_report_worker_context.py": "aab3d9d8dca450b6e4fe14480484bc2054b775bc5c32f6c99b3f216091c4e5ce",
+    "tools/report_worker_context.py": "8656b9b7c69e78e94ddf23cb5a0e14119517bcf0de17b1f7229978ebc9cb1e37"
+  },
+  "artifacts": {
+    "tests.json": "015a1d4a2425a73cfd87702da41fb62025ab6f68b87ad2a6bfff93ab85d26321",
+    "README.md": "5e18e8c6e729d701432d52d37b69902b0d21e395b429df3e3c2edf2d6fe96921",
+    "verify.py": "d2d850da8378131becc8f1fab65ce2a329c3419e7d14cb847dbdfd23abc29279",
+    "reports.json": "24c7922b9d252683e666906bc6f95c236618f48687e4ba1ff255b0e2bf9a7362"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 193,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 194
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Local package, library and reporting regression checks. Four paired request comparisons were replayed against the tree in reports.json. The tests cover the direction of savings when project instructions reverse a listing advantage. No model was invoked or scored."
+}

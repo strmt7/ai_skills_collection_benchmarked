@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "31c102ad93799379f890959a95eb0963a0d58bdf",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "c78f5bfec7955a31ff1c58a69d335d0d7c3bf0d960de6ceac53e065f97673815",
+    "benchmarks/component-controls/workflow-call-inputs/controls.py": "c0345d099a84e469f983ea1fbd7dd9a614e8775a9625c3d188a5bffa08f6afb3",
+    "docs/research-workflow-call-inputs.md": "391e10b25128fdb4d8ec01c38d63b577a137eb8bfac8c6fa0e1cce282a15aa02",
+    "tests/test_workflow_call_input_controls.py": "913102bfd05ff36dc2e98f316271a65759cd65d4ee547bebbfdbda7e21507048",
+    "included/improved/skills/workflow-call-inputs/SKILL.md": "9130f7d0df8060d1d4a2be07e7b43916c9b5df1735fea7b02b59ae2cb330d583"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "7c9e59dd7413c84f49505819405837910b51ca8dbdd3411e654d4e57c3dbb15b",
+    "benchmarks/component-controls/workflow-call-inputs/controls.py": "d4879f6df3b67d8f02e0baff0f7a751a64348c3b7fffc391c00a0a74de2c8bf5",
+    "docs/research-workflow-call-inputs.md": "4358919160e380b0ae06bf27cb30cd008883f4e9c0cefa2aa9f46feacb728916",
+    "tests/test_workflow_call_input_controls.py": "762ca931bcc57d9e827bb7fa1b6423660dd2c06354227256bc640cbb240a5fc5",
+    "included/improved/skills/workflow-call-inputs/SKILL.md": "b78c8c1fc96395fc1f8ef72701b63eb445f58cf6834f89f7483a14357b5272df"
+  },
+  "artifacts": {
+    "windows.json": "6814e6dcbb377691a5ff03745a77bc49f724a14da0741fe71b844623e794a702",
+    "linux.json": "777c284d3f13c68826fcef089e9aa99bfa7b27e228db64cee2958ed61a7e15c2"
+  },
+  "sources": [
+    {
+      "native_url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+      "native_result_sha256": "7312c5a703c5c5c5c98b8fc6845782979c6abd82f3a56567281fc9d0d70dd1ef",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

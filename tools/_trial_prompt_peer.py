@@ -60,16 +60,21 @@ def _scripted_response(model: str) -> bytes:
 
 
 class PromptPeer(HTTPServer):
-    """Own one local, deterministic Responses request without a model backend."""
+    """Capture a single prompt, or a prompt and one scripted tool return."""
 
     allow_reuse_address = False
 
-    def __init__(self, model: str) -> None:
+    def __init__(self, model: str, *, tool_reply: bytes | None = None) -> None:
         self.model = model
-        self.request: bytes | None = None
+        self.requests: list[bytes] = []
         self.rejected = 0
-        self.response = _scripted_response(model)
+        final = _scripted_response(model)
+        self.responses = (final,) if tool_reply is None else (tool_reply, final)
         super().__init__(("127.0.0.1", 0), _PromptRequest)
+
+    @property
+    def request(self) -> bytes | None:
+        return self.requests[0] if self.requests else None
 
     @property
     def endpoint(self) -> str:
@@ -108,7 +113,7 @@ class _PromptRequest(BaseHTTPRequestHandler):
             if (
                 len(raw) != size
                 or self.path != "/v1/responses"
-                or peer.request is not None
+                or len(peer.requests) >= len(peer.responses)
                 or any(name in self.headers for name in CREDENTIAL_HEADERS)
                 or self.headers.get("Content-Encoding") not in (None, "identity")
             ):
@@ -125,20 +130,21 @@ class _PromptRequest(BaseHTTPRequestHandler):
             peer.rejected += 1
             self.send_error(400)
             return
-        peer.request = raw
+        response = peer.responses[len(peer.requests)]
+        peer.requests.append(raw)
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
-        self.send_header("Content-Length", str(len(peer.response)))
+        self.send_header("Content-Length", str(len(response)))
         self.send_header("Connection", "close")
         self.end_headers()
-        self.wfile.write(peer.response)
+        self.wfile.write(response)
         self.close_connection = True
 
 
 @contextmanager
-def prompt_peer(model: str) -> Iterator[PromptPeer]:
-    """Start the one-shot peer and wait for its listener to close."""
-    with PromptPeer(model) as peer:
+def prompt_peer(model: str, *, tool_reply: bytes | None = None) -> Iterator[PromptPeer]:
+    """Start the bounded peer and wait for its listener to close."""
+    with PromptPeer(model, tool_reply=tool_reply) as peer:
         worker = threading.Thread(target=peer.serve_forever, kwargs={"poll_interval": 0.05})
         worker.start()
         try:

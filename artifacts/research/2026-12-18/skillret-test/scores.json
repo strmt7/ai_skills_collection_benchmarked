@@ -1,0 +1,99 @@
+{
+  "inputs": {
+    "eval.py": "3f29deac3b84e77abdf3335df07d33ab23d96a1d4bcbc50df5dcecfba28df25e",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+    "data/queries/test.jsonl": "4d07a35f40e597f8468c6dab480c95a1f9b40ecbde80274081ba2e7c643d0f6d",
+    "data/skills/test.jsonl": "1960453e422e4ba01977197580934ca3c02b2ac302dfa9c0d074707d961b7c81",
+    "data/qrels/test.jsonl": "edbfae0b8109de460d54e27e6235b1b47316f34956744db0571ad1b4ddb860af"
+  },
+  "methods": {
+    "bm25": {
+      "sha256": "4e39a62bbcddffc27206149bbd4c2ee26566f21c918c94d086af320b7bc8b31a",
+      "scores": {
+        "NDCG@5": 0.49315,
+        "NDCG@10": 0.51686,
+        "NDCG@15": 0.52746,
+        "MAP@5": 0.43584,
+        "MAP@10": 0.44737,
+        "MAP@15": 0.45099,
+        "Recall@5": 0.53032,
+        "Recall@10": 0.59407,
+        "Recall@15": 0.62921,
+        "Precision@5": 0.15729,
+        "Precision@10": 0.08928,
+        "Precision@15": 0.0634,
+        "Completeness@5": 0.38206,
+        "Completeness@10": 0.44558,
+        "Completeness@15": 0.47928
+      }
+    },
+    "collection": {
+      "sha256": "75971928acb1ee93e88579333db32b67c4da85c9a09eb2c5614f3266af3ff5ad",
+      "scores": {
+        "NDCG@5": 0.69053,
+        "NDCG@10": 0.7124,
+        "NDCG@15": 0.72084,
+        "MAP@5": 0.63629,
+        "MAP@10": 0.64857,
+        "MAP@15": 0.65185,
+        "Recall@5": 0.72089,
+        "Recall@10": 0.77846,
+        "Recall@15": 0.80601,
+        "Precision@5": 0.226,
+        "Precision@10": 0.12313,
+        "Precision@15": 0.08526,
+        "Completeness@5": 0.58037,
+        "Completeness@10": 0.65597,
+        "Completeness@15": 0.69126
+      }
+    }
+  },
+  "hits_sha256": "45f6f6a596d511799ac461783d08a911acffb455f4173aff0833e41527229655",
+  "summary": {
+    "bm25": {
+      "NDCG@5": 0.49315,
+      "MAP@5": 0.43584,
+      "Recall@5": 0.53032,
+      "Precision@5": 0.15729,
+      "Completeness@5": 0.38206,
+      "NDCG@10": 0.51686,
+      "MAP@10": 0.44737,
+      "Recall@10": 0.59407,
+      "Precision@10": 0.08928,
+      "Completeness@10": 0.44558,
+      "NDCG@15": 0.52746,
+      "MAP@15": 0.45099,
+      "Recall@15": 0.62921,
+      "Precision@15": 0.0634,
+      "Completeness@15": 0.47928
+    },
+    "collection": {
+      "NDCG@5": 0.69053,
+      "MAP@5": 0.63629,
+      "Recall@5": 0.72089,
+      "Precision@5": 0.226,
+      "Completeness@5": 0.58037,
+      "NDCG@10": 0.7124,
+      "MAP@10": 0.64857,
+      "Recall@10": 0.77846,
+      "Precision@10": 0.12313,
+      "Completeness@10": 0.65597,
+      "NDCG@15": 0.72084,
+      "MAP@15": 0.65185,
+      "Recall@15": 0.80601,
+      "Precision@15": 0.08526,
+      "Completeness@15": 0.69126
+    },
+    "groups": 4392,
+    "queries": 4392,
+    "positives": 7187,
+    "delta_ndcg5": 0.197386,
+    "cluster_interval": [
+      0.188786,
+      0.205987
+    ],
+    "wins": 1992,
+    "ties": 2297,
+    "losses": 103
+  }
+}

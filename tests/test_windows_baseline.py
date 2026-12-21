@@ -1,0 +1,168 @@
+"""Keep the Windows discovery job independent of account and model access."""
+
+import os
+import shutil
+import subprocess
+from pathlib import Path, PurePosixPath
+
+import pytest
+import yaml
+
+WORKFLOW = Path(__file__).resolve().parents[1] / ".github/workflows/windows-baseline.yml"
+
+
+def test_baseline_runs_only_on_main_with_read_only_checkout():
+    workflow = yaml.load(WORKFLOW.read_bytes(), Loader=yaml.BaseLoader)
+    assert set(workflow["on"]) == {"workflow_dispatch", "push"}
+    assert workflow["on"]["push"]["branches"] == ["main"]
+    assert workflow["permissions"] == {"contents": "read"}
+    (job,) = workflow["jobs"].values()
+    assert job["if"] == "github.ref == 'refs/heads/main'"
+    assert job["runs-on"].startswith("windows-")
+    assert 0 < int(job["timeout-minutes"]) <= 30
+    checkout, probe = job["steps"]
+    assert checkout["uses"].startswith("actions/checkout@")
+    assert checkout["with"]["persist-credentials"] == "false"
+    assert probe["shell"] == "pwsh"
+    assert "secrets." not in WORKFLOW.read_text(encoding="utf-8").lower()
+
+
+def test_push_filters_cover_every_qualified_context_source():
+    from qualify_trial_context import SOURCES
+
+    filters = yaml.load(WORKFLOW.read_bytes(), Loader=yaml.BaseLoader)["on"]["push"]["paths"]
+    inputs = {
+        *SOURCES,
+        "tests/fixtures/baseline_console.ps1",
+        "tools/qualify_skill_inventory.py",
+        "toolchains/bootstrap/codex.json",
+        "dev.ps1",
+    }
+    assert not any(pattern.startswith("!") for pattern in filters)
+    assert not {name for name in inputs if not any(PurePosixPath(name).match(pattern) for pattern in filters)}
+
+
+def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_path):
+    shell = shutil.which("pwsh")
+    if not shell:
+        pytest.skip("The native workflow step requires PowerShell 7")
+    root = WORKFLOW.parents[2]
+    for name in ("toolchains/bootstrap/codex.json", "tools/qualify_skill_inventory.py"):
+        target = tmp_path / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / name, target)
+    shutil.copyfile(root / "tests/fixtures/baseline_console.ps1", tmp_path / "dev.ps1")
+    step = tmp_path / "step.ps1"
+    step.write_text(yaml.safe_load(WORKFLOW.read_bytes())["jobs"]["discover"]["steps"][-1]["run"], encoding="utf-8")
+    environment = {name: os.environ[name] for name in ("SystemRoot", "TEMP", "TMP", "PATH") if name in os.environ}
+    environment.update(
+        HOME=str(tmp_path),
+        USERPROFILE=str(tmp_path),
+        RUNNER_TEMP=str(tmp_path),
+        RUNNER_OS="Windows",
+        RUNNER_ARCH="X64",
+        GITHUB_SHA="synthetic",
+    )
+    malformed = (
+        "duplicate-count",
+        "escaped-count",
+        "case-count",
+        "duplicate-scope",
+        "duplicate-in-array",
+        "wire-comment",
+        "trailing-comma",
+    )
+    for case in (
+        "empty",
+        *malformed,
+        "capture-native",
+        "capture-text",
+        "capture-overflow",
+        "capture-boolean",
+        "capture-malformed",
+        "capture-drift",
+        "capture-invalid",
+        "capture-other",
+        "hidden-failure",
+        "text-check",
+        "hidden-user",
+        "hidden-enabled",
+        "missing-scope",
+        "unexpected-scope",
+        "wrong-shape",
+        "text-enabled",
+        "negative-enabled",
+        "offset",
+        "false-repo",
+        "overcount",
+        "disabled",
+        "text-ready",
+        "text-ok",
+        "text-count",
+        "null-boundary",
+        "false-prompts",
+        "sent",
+        "hidden-session",
+        "discovery-only",
+        "diagnostic",
+        "text-sessions",
+        "short-sessions",
+        "outside-active",
+        "duplicate",
+        "scalar",
+        "missing-rejection",
+        "nested",
+        "text-guides",
+        "fraction",
+        "array",
+        "negative",
+        "false-hash",
+        "swapped-exit",
+        "outside",
+        "mismatch",
+        "drift",
+        "stale",
+        "zero",
+        "inference",
+        "invalid",
+        "contradiction",
+        "exit",
+    ):
+        summary = tmp_path / f"{case}.md"
+        process = subprocess.run(
+            [shell, "-NoProfile", "-NonInteractive", "-File", str(step)],
+            cwd=tmp_path,
+            capture_output=True,
+            env={**environment, "GITHUB_STEP_SUMMARY": str(summary), "CASE": case},
+            timeout=30,
+            check=False,
+        )
+        output = summary.read_bytes() if summary.is_file() else b""
+        assert b"private-host" not in process.stdout + process.stderr + output
+        assert process.returncode == int(case != "empty"), case
+        if case in malformed:
+            assert b"Malformed anonymous evidence" in process.stderr, case
+            assert (tmp_path / f"discovered-{case}").is_file()
+        if case.startswith("capture-") or case in {
+            "hidden-failure",
+            "text-check",
+            "text-ok",
+            "text-count",
+            "null-boundary",
+        }:
+            assert not (tmp_path / f"discovered-{case}").exists()
+        if case == "capture-native":
+            assert b"Native command exit 0xC0000142" in output and b"Discovery was not run" in output
+        elif case == "capture-other":
+            assert b"Failed context checks 1" in output and b"Native command exit" not in output
+        elif case in {"empty", "outside", "disabled"}:
+            per_scope = int(case != "empty")
+            assert (tmp_path / f"discovered-{case}").is_file()
+            enabled = int(case == "outside")
+            counts = f"Outside entries {2 * per_scope} (user {per_scope}, repo {per_scope}, enabled {enabled})"
+            assert counts.encode() in output, case
+            assert b"Temporary guides verified 3" in output and b"Commit synthetic" in output
+            assert (b"18 scripted sessions" in output) == (case == "empty")
+            assert (b"Request controls skipped" in output) == (case != "empty")
+        else:
+            assert not output

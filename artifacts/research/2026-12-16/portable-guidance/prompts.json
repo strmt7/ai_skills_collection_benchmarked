@@ -1,0 +1,20 @@
+{
+  "context-budget-current": [
+    "A long maintenance session keeps reopening generated code. Which reads can we avoid while preserving the original failure?",
+    "Measure how much of this assistant's context window is taken by tool schemas and the available skill list.",
+    "Do the text files on disk explain why this agent run consumed so many tokens?",
+    "Reduce the prompt overhead of our coding assistant without changing its permissions or dropping evidence."
+  ],
+  "search-first-current": [
+    "Before adding a dependency, see if the project already provides the behavior.",
+    "A helper seems missing in this checkout but appears in the proposed commit. Check what exists before implementing another one.",
+    "Should we reuse our existing package or build a conversion utility from scratch?",
+    "Find existing code for a retry policy and confirm which implementation the caller actually uses."
+  ],
+  "unrelated": [
+    "Find the nearest airport to my hotel.",
+    "Summarize last quarter's sales emails.",
+    "Search the hiking trail map for water stops.",
+    "How much should I budget for a new desk?"
+  ]
+}

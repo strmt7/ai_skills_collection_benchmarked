@@ -37,9 +37,8 @@ version provenance; successful execution is a separate requirement.
 The current FlitzZip integrations were inspected as a source of general
 engineering practices: bounded source windows, explicit unread ranges,
 source-bound query receipts, isolated CPU indexes, and dependency plus consumer
-qualification. This repository retains its own stricter
-[mandatory-tool policy](agent-tools.md), including the prohibition on replacing
-Crawl4AI with another page reader. No other repository was modified.
+qualification. See the [tool guide](agent-tools.md) for current choices.
+No other repository was modified.
 
 The release review also found Caveman 4.0.1, Crawl4AI 0.9.5 and CocoIndex 1.0.26.
 Their release numbers do not qualify their runtimes here. The local Caveman

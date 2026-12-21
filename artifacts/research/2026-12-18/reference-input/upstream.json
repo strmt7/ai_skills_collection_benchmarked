@@ -1,0 +1,98 @@
+{
+  "heads": {
+    "multica-ai/andrej-karpathy-skills": {
+      "branch": "main",
+      "head": "2c606141936f1eeef17fa3043a72095b4765b9c2"
+    },
+    "karpathy/autoresearch": {
+      "branch": "master",
+      "head": "228791fb499afffb54b46200aca536f79142f117"
+    },
+    "karpathy/karpathy.github.io": {
+      "branch": "master",
+      "head": "717b06d57b7834e27ca4bd55bda0a79d16dddeca"
+    },
+    "karpathy/nanochat": {
+      "branch": "master",
+      "head": "92d63d4e8bb4df75c3b71618f31ddde2378b2bcd"
+    }
+  },
+  "repository_id": 1142983825,
+  "creator_public_repositories": 63,
+  "skill": "skills/karpathy-guidelines/SKILL.md",
+  "blob": "6a62d0441753157ca6ca50479e490c2948033adb",
+  "bytes": 2518,
+  "sha256": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+  "captures": {
+    "alias": {
+      "url": "https://api.github.com/repos/forrestchang/andrej-karpathy-skills",
+      "status": 200,
+      "final_url": "https://api.github.com/repositories/1142983825",
+      "date": "Fri, 18 Dec 2026 06:51:18 GMT",
+      "sha256": "49b184c8f7ce8ed54217430fb42eac5cb42d07351d27bb4e8707504841f00b8a"
+    },
+    "andrej-karpathy-skills-head": {
+      "url": "https://api.github.com/repos/multica-ai/andrej-karpathy-skills/commits/main",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/multica-ai/andrej-karpathy-skills/commits/main",
+      "date": "Fri, 18 Dec 2026 06:51:19 GMT",
+      "sha256": "3cd0c4c956d7d5d36c62a6fc191081c6318452576c3a84964636fd75b59fb8df"
+    },
+    "autoresearch-head": {
+      "url": "https://api.github.com/repos/karpathy/autoresearch/commits/master",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/karpathy/autoresearch/commits/master",
+      "date": "Fri, 18 Dec 2026 06:51:19 GMT",
+      "sha256": "0a25045bd011470a6c05c3ce8611760df4e0274a7be4cee39fc6b8fd7193c11c"
+    },
+    "baseline-blob": {
+      "url": "https://api.github.com/repos/multica-ai/andrej-karpathy-skills/git/blobs/6a62d0441753157ca6ca50479e490c2948033adb",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/multica-ai/andrej-karpathy-skills/git/blobs/6a62d0441753157ca6ca50479e490c2948033adb",
+      "date": "Fri, 18 Dec 2026 06:52:48 GMT",
+      "sha256": "750a335ab0f0417108abd9812bdb99a57f4c20f8a29256e07d01f119b116c5a0"
+    },
+    "canonical": {
+      "url": "https://api.github.com/repositories/1142983825",
+      "status": 200,
+      "final_url": "https://api.github.com/repositories/1142983825",
+      "date": "Fri, 18 Dec 2026 06:51:18 GMT",
+      "sha256": "49b184c8f7ce8ed54217430fb42eac5cb42d07351d27bb4e8707504841f00b8a"
+    },
+    "contents": {
+      "url": "https://api.github.com/repos/multica-ai/andrej-karpathy-skills/contents/skills/karpathy-guidelines/SKILL.md?ref=2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/multica-ai/andrej-karpathy-skills/contents/skills/karpathy-guidelines/SKILL.md?ref=2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "date": "Fri, 18 Dec 2026 06:53:35 GMT",
+      "sha256": "8d0960fbf8315795815d345f5be8baf9cf070e309a9dc9d8ccce1e58cf142a0d"
+    },
+    "creator": {
+      "url": "https://api.github.com/users/karpathy/repos?per_page=100&type=owner",
+      "status": 200,
+      "final_url": "https://api.github.com/users/karpathy/repos?per_page=100&type=owner",
+      "date": "Fri, 18 Dec 2026 06:51:18 GMT",
+      "sha256": "24730f1c0023d5b3f6409c48d918983b79e61520184f2884f906cfc5a8faf4ae"
+    },
+    "karpathy.github.io-head": {
+      "url": "https://api.github.com/repos/karpathy/karpathy.github.io/commits/master",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/karpathy/karpathy.github.io/commits/master",
+      "date": "Fri, 18 Dec 2026 06:51:19 GMT",
+      "sha256": "f40beee7c0b413d3e0fe4adc3f0f165a07dd5a14615ed353556c5cfc2a6e7edc"
+    },
+    "nanochat-head": {
+      "url": "https://api.github.com/repos/karpathy/nanochat/commits/master",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/karpathy/nanochat/commits/master",
+      "date": "Fri, 18 Dec 2026 06:51:19 GMT",
+      "sha256": "51526e5106a090ef8cbcff76906c20f506cd69717f1f5d9d78bd716eb45b9647"
+    },
+    "upstream-tree": {
+      "url": "https://api.github.com/repos/multica-ai/andrej-karpathy-skills/git/trees/2c606141936f1eeef17fa3043a72095b4765b9c2?recursive=1",
+      "status": 200,
+      "final_url": "https://api.github.com/repos/multica-ai/andrej-karpathy-skills/git/trees/2c606141936f1eeef17fa3043a72095b4765b9c2?recursive=1",
+      "date": "Fri, 18 Dec 2026 06:51:47 GMT",
+      "sha256": "3cc6a3e57e62e866dbf6d34ac912a60f00efdfe5ba11f5fe212fe1383ea1d2f0"
+    }
+  }
+}

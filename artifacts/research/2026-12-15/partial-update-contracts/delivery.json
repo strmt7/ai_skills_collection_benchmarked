@@ -1,0 +1,320 @@
+{
+  "scripted": {
+    "fastapi-router-contracts": {
+      "report": {
+        "ok": true,
+        "scope": "offline_package_discovery",
+        "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+        "client_version": "0.177.4",
+        "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+        "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+        "package": {
+          "collection_commit": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+          "skills": 37,
+          "files": 355,
+          "sha256": "6e86ab63bd81db3be72619ae7ca4b71c339a99e9071383fcc5493f6caf83b844",
+          "variant": "maintained"
+        },
+        "model_inferences": 0,
+        "complete_trial_boundary_qualified": false,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 40,
+          "repeat": 40,
+          "removed": 0
+        },
+        "packet_sha256": "d547fd576f24c4150fce5e3576f0c9a9468bb976a5a2812df6d028f2db5b4d5d",
+        "responses_sha256": "76fdb568929054e0863f4e98194921989f1cf549cad09d43ab49d213a82e1c47",
+        "stage_sha256": "51564cfe4737ad609997b3b3d9675822f1a8061317bbb3a488a56ebaa30eaada",
+        "container_sha256": "46daff9fe8d8cd21a958e76eff62c3308ea90ed3961eb7e27f3e757c8d5fbe40",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "memory_bytes": 1073741824,
+          "tmpfs_bytes": 536870912,
+          "pids_limit": 80,
+          "executable_workspace": true,
+          "task_workspace": false,
+          "repository_workspace": true,
+          "cpu_count": 1,
+          "repository_bytes": 134217728,
+          "repository_executable": true
+        },
+        "requests_sha256": "841965d352a0ce130ac6c6e52d0d527e21cc7629896afef8d31390fa4cf37a0a",
+        "package_free": {
+          "counts": {
+            "empty": 0
+          },
+          "packet_sha256": "97d99e1ff474218b1c7a67b411948f35043b9ea8f09b32cb0e4883a9f3d24707",
+          "responses_sha256": "2f8619b4258e1ad79d3993a38933c738e941f3e88cfce6234a76db0faf8793bf",
+          "stage_sha256": "a06168716a8085bb061254520debbcb83b5ed169d90267f9899761d2a832dc8f",
+          "container_sha256": "d67c4c8502ac672933c4be2a26529c42e55f15ad536760cdd15537d10ff990ef",
+          "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+          "resources": {
+            "memory_bytes": 1073741824,
+            "tmpfs_bytes": 536870912,
+            "pids_limit": 80,
+            "executable_workspace": true,
+            "task_workspace": false,
+            "repository_workspace": true,
+            "cpu_count": 1,
+            "repository_bytes": 134217728,
+            "repository_executable": true
+          },
+          "requests_sha256": "b8cdc7029ca49d051f8ae4a1c9bc4a762868e637728e350bfa16040d4830a6ca"
+        },
+        "request_control": {
+          "skill": "fastapi-router-contracts",
+          "neutral_request": {
+            "listed": 40,
+            "listing_bytes": 3130,
+            "document_bytes": 80,
+            "document_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "listing_sha256": "28a772fb6cdf2e88dee81cb9102efbef23d778f6b3d21e0674a16154d1fd974f"
+          },
+          "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+          "distinct_sessions": 16,
+          "requested_model": "gpt-6.2-sol",
+          "requested_effort": "max",
+          "source_sha256": {
+            "_worker_prompt_probe.py": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "_worker_request_check.py": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083",
+            "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+          }
+        }
+      },
+      "rejected": {
+        "visible-missing": "Incorrect skill exposure during visible",
+        "visible-path": "Incorrect skill exposure during visible",
+        "visible-extra": "Incorrect skill exposure during visible",
+        "visible-role": "Incorrect skill exposure during visible",
+        "visible-twice": "Incorrect skill exposure during visible",
+        "visible-alias": "Incorrect skill exposure during visible",
+        "visible-prompt": "Incorrect skill exposure during visible",
+        "visible-duplicate": "Incorrect skill exposure during visible",
+        "muted-missing": "Incorrect skill exposure during muted",
+        "muted-path": "Incorrect skill exposure during muted",
+        "muted-extra": "Incorrect skill exposure during muted",
+        "muted-role": "Incorrect skill exposure during muted",
+        "muted-twice": "Incorrect skill exposure during muted",
+        "muted-alias": "Incorrect skill exposure during muted",
+        "muted-prompt": "Incorrect skill exposure during muted",
+        "muted-duplicate": "Incorrect skill exposure during muted",
+        "documented-missing": "Incorrect skill exposure during documented",
+        "documented-path": "Incorrect skill exposure during documented",
+        "documented-extra": "Incorrect skill exposure during documented",
+        "documented-role": "Incorrect skill exposure during documented",
+        "documented-twice": "Incorrect skill exposure during documented",
+        "documented-alias": "Incorrect skill exposure during documented",
+        "documented-prompt": "Incorrect skill exposure during documented",
+        "documented-duplicate": "Incorrect skill exposure during documented"
+      }
+    },
+    "pydantic-partial-updates": {
+      "report": {
+        "ok": true,
+        "scope": "offline_package_discovery",
+        "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+        "client_version": "0.177.4",
+        "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+        "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+        "package": {
+          "collection_commit": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+          "skills": 37,
+          "files": 355,
+          "sha256": "6e86ab63bd81db3be72619ae7ca4b71c339a99e9071383fcc5493f6caf83b844",
+          "variant": "maintained"
+        },
+        "model_inferences": 0,
+        "complete_trial_boundary_qualified": false,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 40,
+          "repeat": 40,
+          "removed": 0
+        },
+        "packet_sha256": "d547fd576f24c4150fce5e3576f0c9a9468bb976a5a2812df6d028f2db5b4d5d",
+        "responses_sha256": "b8e9a520412f57d2fcdfa310fb47ca239ba861866c8378e23025b2f7d579e25d",
+        "stage_sha256": "2af3eb4d3f60dd5a1220a558b0b863ef78a452ca758a4f8baf97676d14265e65",
+        "container_sha256": "8a47dac8976934b6a67c98fc1dc527066d0be89a7d92310480d785ce8c61c7e6",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "memory_bytes": 1073741824,
+          "tmpfs_bytes": 536870912,
+          "pids_limit": 80,
+          "executable_workspace": true,
+          "task_workspace": false,
+          "repository_workspace": true,
+          "cpu_count": 1,
+          "repository_bytes": 134217728,
+          "repository_executable": true
+        },
+        "requests_sha256": "1226d19ae139c5f263c412c44220e3a1edbe271cfee3a433b43f1257c97920c3",
+        "package_free": {
+          "counts": {
+            "empty": 0
+          },
+          "packet_sha256": "97d99e1ff474218b1c7a67b411948f35043b9ea8f09b32cb0e4883a9f3d24707",
+          "responses_sha256": "1b0ce9d94725a4e01deccd636a5811b1ee4c5ca4b20ebca9f8ee0af89d6c41d7",
+          "stage_sha256": "a1990ef7a92550d815800a45312d4762660cfb57feb4c0cd27c79562cf866b8c",
+          "container_sha256": "667fda964c761e885f7b71f766a619f88fc36a030cd86a397d81f30fe93aff47",
+          "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+          "resources": {
+            "memory_bytes": 1073741824,
+            "tmpfs_bytes": 536870912,
+            "pids_limit": 80,
+            "executable_workspace": true,
+            "task_workspace": false,
+            "repository_workspace": true,
+            "cpu_count": 1,
+            "repository_bytes": 134217728,
+            "repository_executable": true
+          },
+          "requests_sha256": "12b7c48f35135e7579bc7f0c35213badf674dbd8af2c7b2e1fff926c2e6838f4"
+        },
+        "request_control": {
+          "skill": "pydantic-partial-updates",
+          "neutral_request": {
+            "listed": 40,
+            "listing_bytes": 3130,
+            "document_bytes": 80,
+            "document_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "listing_sha256": "28a772fb6cdf2e88dee81cb9102efbef23d778f6b3d21e0674a16154d1fd974f"
+          },
+          "entry_sha256": "95ca939ca1822cce06c7be34bbd21844fe56e470bdf25a84b95a12f0a5c376c2",
+          "distinct_sessions": 16,
+          "requested_model": "gpt-6.2-sol",
+          "requested_effort": "max",
+          "source_sha256": {
+            "_worker_prompt_probe.py": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "_worker_request_check.py": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083",
+            "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+          }
+        }
+      },
+      "rejected": {
+        "visible-missing": "Incorrect skill exposure during visible",
+        "visible-path": "Incorrect skill exposure during visible",
+        "visible-extra": "Incorrect skill exposure during visible",
+        "visible-role": "Incorrect skill exposure during visible",
+        "visible-twice": "Incorrect skill exposure during visible",
+        "visible-alias": "Incorrect skill exposure during visible",
+        "visible-prompt": "Incorrect skill exposure during visible",
+        "visible-duplicate": "Incorrect skill exposure during visible",
+        "muted-missing": "Incorrect skill exposure during muted",
+        "muted-path": "Incorrect skill exposure during muted",
+        "muted-extra": "Incorrect skill exposure during muted",
+        "muted-role": "Incorrect skill exposure during muted",
+        "muted-twice": "Incorrect skill exposure during muted",
+        "muted-alias": "Incorrect skill exposure during muted",
+        "muted-prompt": "Incorrect skill exposure during muted",
+        "muted-duplicate": "Incorrect skill exposure during muted",
+        "documented-missing": "Incorrect skill exposure during documented",
+        "documented-path": "Incorrect skill exposure during documented",
+        "documented-extra": "Incorrect skill exposure during documented",
+        "documented-role": "Incorrect skill exposure during documented",
+        "documented-twice": "Incorrect skill exposure during documented",
+        "documented-alias": "Incorrect skill exposure during documented",
+        "documented-prompt": "Incorrect skill exposure during documented",
+        "documented-duplicate": "Incorrect skill exposure during documented"
+      }
+    }
+  },
+  "ordinary": {
+    "direct": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+        "skills": 37,
+        "files": 355,
+        "sha256": "6e86ab63bd81db3be72619ae7ca4b71c339a99e9071383fcc5493f6caf83b844",
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 40,
+        "repeat": 40,
+        "removed": 0
+      },
+      "packet_sha256": "29f54d6275af9197d30345ae85c7ec66f07f35200726118a17d42f665758bd09",
+      "responses_sha256": "f50439e07869c5fc6bb04591b072763995e7d2b8f931e70520d67fc4f7058de0"
+    },
+    "library": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+        "skills": 37,
+        "files": 368,
+        "sha256": "d57a94a3015fa2c97ffff0625150211270617eff3cadb8e836f98ca2d1172356",
+        "library": true,
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 4,
+        "repeat": 4,
+        "removed": 0
+      },
+      "packet_sha256": "02f6f8b6bfc08677387296ebc6f7772c413d2b3ba7fef95d12dd51f060203d1b",
+      "responses_sha256": "60bd8fcc8b30d1da79d892903dc26f7fc488ef8b0c29965acdb6e6c3dc76f628"
+    }
+  },
+  "earlier_verified": [
+    {
+      "collection_commit": "96e3721c0ef4a31cddb825ed688e24a5efa42eee",
+      "skills": 35,
+      "files": 345,
+      "sha256": "bf75af9ad959aa08de937cbab2bdf5eeba3c643cfa98680fb266f78ebe61e29a",
+      "variant": "maintained"
+    },
+    {
+      "collection_commit": "96e3721c0ef4a31cddb825ed688e24a5efa42eee",
+      "skills": 35,
+      "files": 358,
+      "sha256": "47e17386562dbdfd5294cd5982f45dc13d79bdd489f100a1098f9116e79fc15c",
+      "library": true,
+      "variant": "maintained"
+    }
+  ],
+  "closed_leases_sha256": [
+    "2af3eb4d3f60dd5a1220a558b0b863ef78a452ca758a4f8baf97676d14265e65",
+    "51564cfe4737ad609997b3b3d9675822f1a8061317bbb3a488a56ebaa30eaada",
+    "7d45bc72cf776e041678adf676749c6687b9ad571ca7e805244ab3374c9c4b81",
+    "a06168716a8085bb061254520debbcb83b5ed169d90267f9899761d2a832dc8f",
+    "a1990ef7a92550d815800a45312d4762660cfb57feb4c0cd27c79562cf866b8c",
+    "ce4eb0e1a697203b2c8b58738a68ee38705e087b13f3512fdc89a578930203dc"
+  ]
+}

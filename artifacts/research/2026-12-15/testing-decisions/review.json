@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "270dd55784a685339d06bd98bd5d84b380713bec",
+  "package_source_tree": "4a4b92255476098748283024c349262dad88446b",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "3e840d06e30e449c9be47b1e61e76d0cad4aedd8083ce5c57ff6cd3fd0a591c1",
+    "docs/installation.md": "accaa4865da37153221aa3161834ccfd82bf737167eea84bbd7241fb2cec336b",
+    "included/improved/skills/mutation-testing-current/SKILL.md": "930c7644dfd44b251db8f2888f50391a624a65dc89bed5d8b3479604266c83bc",
+    "included/improved/skills/property-testing-current/SKILL.md": "7fb7125829b6947dbbb83b78717493c01f13d00d81ec57cfe9f71f83eaaa24cc",
+    "included/improved/skills/tdd-workflow-current/SKILL.md": "fa5008034e0b0b29b55b821c287f69d9de6da69864e962ca12cde7ee645dface",
+    "included/improved/skills/verification-loop-shell-status/SKILL.md": "33daeefc80a2f5b119390c8b844fb7c2326f282ef8f51ace84227489190d0cda"
+  },
+  "artifacts": {
+    "controls.json": "cfa3cbaa4c241b745616d089351c648034da6a6fab5fa3ea1654c6e5b37660d4",
+    "routing.json": "aa9443039d9cadcc8b207464363ea1c4231b0214ac924b010084a14973372645"
+  },
+  "model_attempts": 0,
+  "scope": "Development diagnostics for four experimental testing skills. Two builds of each layout used the same private skill tree. The identifier cannot serve as a public commit.",
+  "sources": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "intended_url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "native_result_sha256": "902f5a83ec4059c1adb809707a4637859ee78f3fc9ee0512e9edc37c2551eb9f",
+      "status_code": 200
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "intended_url": "https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html",
+      "native_result_sha256": "72ce3b8ce0135605aefd1750bb660328ea95d42b5a92da45ba6e6cb4fc553acd",
+      "status_code": 200
+    }
+  ],
+  "method": "Before reading the rankings, assign acceptable installed names to 34 development requests and mark ten unrelated requests. Compare the same 35-skill library before and after revising descriptions and guidance. Replay both the installed CLI and reusable index. Probe a stricter filter separately.",
+  "observations": [
+    "Across 34 requests, first matches increased from 26 to 27 and top-three matches from 29 to 32. The two remaining misses involve clarification and API comparison. Both builds offered suggestions on seven unrelated requests.",
+    "Requiring two distinct words reduced unrelated suggestions but removed the intended result on six of eight deliberately short follow-up probes. Keep the existing ranker.",
+    "An independent unsigned 16-bit example caught exclusion of the upper endpoint. Opposite byte order passed all 65,536 round trips while disagreeing with network order for 65,280 values. Hypothesis 6.173.3 also checked 151 distinct values with a fixed example. A separate file comparison rejected stale bytes before accepting the replacement.",
+    "All 35 exact lookups resolved. For the four direct wrappers and the library router, ten isolated installations produced 80 scripted sessions. Replay rejected 120 altered records. The library control checks router presentation only."
+  ],
+  "limits": "One author designed the cases and saw the baseline before editing. The labels are provisional and these prompts must remain outside scored studies. The integer example and file comparison illustrate failure modes. They do not measure skill use. No model solved a task or selected an entry. No public release, full-catalog or generalization claim."
+}

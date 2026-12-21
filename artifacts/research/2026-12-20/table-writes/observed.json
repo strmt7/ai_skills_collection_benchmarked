@@ -1,0 +1,38 @@
+{
+  "default_upsert": {
+    "method": "PATCH",
+    "condition": null,
+    "fields": {
+      "PartitionKey": "sales",
+      "RowKey": "order-001",
+      "quantity": 3
+    }
+  },
+  "replace_upsert": {
+    "method": "PUT",
+    "condition": null,
+    "fields": {
+      "PartitionKey": "sales",
+      "RowKey": "order-001",
+      "quantity": 3
+    }
+  },
+  "replace_update": {
+    "method": "PUT",
+    "condition": "*",
+    "fields": {
+      "PartitionKey": "sales",
+      "RowKey": "order-001",
+      "quantity": 3
+    }
+  },
+  "conditional_example": {
+    "method": "PATCH",
+    "condition": "\"row-v1\"",
+    "fields": {
+      "PartitionKey": "sales",
+      "RowKey": "order-001",
+      "quantity": 3
+    }
+  }
+}

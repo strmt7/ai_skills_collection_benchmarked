@@ -56,8 +56,9 @@ python tools/transfer_benchmark_submission.py \
 
 Supply the submission capture, topology and recorded topology digest to the
 same invocation. Materialization validates the topology and transport
-namespace before creating the output. It verifies each payload as it restores
-the file and removes incomplete output on failure.
+namespace before creating the output. It checks each payload during restoration,
+then rereads the finished directory and compares both the capture and topology.
+It removes the new output on failure, including a mismatch detected on readback.
 
 ```sh
 topology_sha256=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["topology_sha256"])' "$work/submission-projection.json")
@@ -66,6 +67,24 @@ python tools/transfer_benchmark_topology.py materialize \
   --topology "$work/submission/topology.json" \
   --topology-sha256 "$topology_sha256" --output "$native_tree"
 ```
+
+## Check the restored tree before grading
+
+Keep the original projection receipt outside the subject workspace. If the
+tree changes hands or is stored between restoration and grading, recheck the
+directory the grader will read with all writers stopped.
+Pass the same `--policy` and `--max-native-file-bytes` options used for projection.
+
+```sh
+python tools/transfer_benchmark_topology.py verify \
+  --source "$native_tree" --receipt "$work/submission-projection.json"
+```
+
+Require exit zero and `topology_verified` before grading. The check recomputes
+the capture and topology digests without staging another tree. A mode change
+or replacing a link with a regular file can leave the byte capture unchanged.
+The topology digest catches both. Verification covers the closed tree at
+readback time. Keep it isolated from writers through grading.
 
 Supported symlinks use relative in-tree paths to ordinary files or directories
 through ordinary directories. The command rejects missing targets, link
@@ -96,6 +115,27 @@ and handoff digests in each qualification receipt. The Metabase control checked 
 reproducer stages at most two large representations at a time and requires
 about 1.43 GB of free storage in addition to the retained inputs.
 
+## Source identity and workspace admission
+
+The controller checks root-level `AGENTS.md` and `AGENTS.override.md`
+case-insensitively. Keep these files in the original source. Even an exact
+reconstruction can fail workspace admission because the agent would receive
+instructions outside its assigned condition. A rejected projection produces
+no submission and no score.
+
+Nested project documents can be part of the frozen source. Keep their paths
+and bytes identical across conditions. Both the trial workspace check and
+the SWE-Skills-Bench grader reject additions, edits, deletions and renames of
+these files, even in directories open for coding. The native grader checks
+before sealing the submission or starting the grader. An unchanged document
+can still be read by a shell. Comparing the final snapshot cannot prove what
+a subject read or detect a temporary edit that was undone before capture.
+
+The [three-project replay](../artifacts/research/2026-12-18/publisher-source-restoration/README.md)
+verified every Git object in the selected trees. Faiss completed the transfer
+with 936 files and 24 executables. Nx and Prometheus each have a root
+`AGENTS.md`. Both projections stopped before creating an output tree.
+
 ## Verified source controls
 
 | Source | Linux control | Evidence |
@@ -110,3 +150,57 @@ capture. The reproducer verifies the archived source and one exact Git blob
 before checking the original tree and the final native result. Windows
 collection, publisher runtime and original evaluator qualification have
 separate evidence. [Development handoff](development-status.md)
+
+## Check a changed GitLab submission
+
+The full-source control above sets the byte ceiling exactly at the original
+tree size. Reusing that policy for a coding trial would reject even one extra
+byte. Freeze a common policy for the baseline and all conditions before
+collecting either tree. Changing the policy changes the capture identity.
+Allow for path bytes, directory and file counts, and split parts as well as
+content growth.
+
+The [delta control](../artifacts/research/2026-12-20/gitlab-delta/reproduce.py)
+reserves 1 MiB of growth for a synthetic edit. It appends to the README,
+creates a file and removes an executable bit without changing the script
+contents. After sealing two byte writes, it discards the edited tree and its
+projection. It then rebuilds the submission from the original projection,
+the archive and the submitted topology. The independent Git check compares
+all 65,787 paths, modes and blob identities. The 10,240-byte archive alone
+cannot reproduce the mode change.
+
+On Linux, use the [pinned archive and fixture](../artifacts/research/2026-12-03/gitlab-source-handoff/README.md)
+and reserve 2.5 GB of free temporary space. This control uses the archived
+SHA-256 and requires the exact archive bytes. From the repository root, run
+
+```sh
+control=artifacts/research/2026-12-20/gitlab-delta
+python3 -I -B "$control/reproduce.py" --archive "$archive" --fixture-blob "$fixture" > "$work/result.json" &&
+  cmp "$control/observed.json" "$work/result.json"
+```
+
+The [recorded result](../artifacts/research/2026-12-20/gitlab-delta/observed.json)
+qualifies local reconstruction only. The edit is fixed by the controller.
+An isolated model session, workspace disposal between conditions and the
+original scorer still require separate qualification.
+
+### Transfer between disposable workers
+
+The [GitLab worker control](../artifacts/research/2026-12-20/gitlab-worker-transfer/review.json)
+used separate producers and receivers for the unchanged source and the public
+three-file reference. Each producer closed before its receiver started.
+Both receivers rebuilt the pinned baseline independently. The reference
+receiver had the expected file hashes and received the changes only through
+the sealed archive.
+
+Transfer `capture.json`, `topology.json` and `delta.tar` together. The
+reference capture was 10,337,280 bytes, even though its archive was only
+20,480 bytes. The controller read each file in ordered chunks of at most
+1 MiB and checked the complete length and SHA-256 before staging it.
+The receivers verified all 65,786 original files and all 65,789 files in
+the reference tree, including their modes and Git blob identities.
+
+The [fresh grading control](native-benchmark-controller.md#gitlab-source-and-dependency-intake)
+then ran the original verifier on both reconstructed trees in separate workers.
+A counted comparison still requires qualified model sessions with equal access
+and budgets and a capture of each session's actual edits.

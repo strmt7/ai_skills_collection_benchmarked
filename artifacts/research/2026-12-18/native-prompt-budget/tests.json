@@ -1,0 +1,1453 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_native_trial_plan.py": "96b0e9929ac74a4d00e8454efbdcc790355ed5eb35e84c8a637aeb64d63dbf0e",
+    "tests/test_native_trial_boundary.py": "d99dcb7aa3ce840f3e9c7696bfebc9c0d14a58972cf27cb188b843dcd5915a3f",
+    "tests/test_native_trial_runner.py": "282309c7786d91ee2b4629835270eec7ad413a3bf965e7b559ed92786926db53",
+    "tests/test_skill_inventory.py": "78eab3941a15e8e034a9cf25fd5f601260ba988859ed9edb26f9769c5bcf8a83",
+    "tests/test_trial_context.py": "80771e5ae8a719f47d9aa8dd1f1cba34495a31c3a2560d1fb38e686c1e85a247",
+    "tests/test_windows_baseline.py": "8851768dd89a200825a40bf0cf564da49a63a9a31dde688ea7f2fa45518d4931"
+  },
+  "outcomes": {
+    "tests.test_native_trial_boundary.test_black_calibration_refuses_task_or_dependency_drift[archive]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_black_calibration_refuses_task_or_dependency_drift[capacity]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_black_calibration_refuses_task_or_dependency_drift[inventory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_black_calibration_refuses_task_or_dependency_drift[prompt]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_black_calibration_refuses_task_or_dependency_drift[verifier]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_black_calibration_refuses_task_or_dependency_drift[windows-spec]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_black_calibration_verifies_both_frozen_profiles": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_changed_admission_implementation_invalidates_live_binding[_scripted_tool_control.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_changed_admission_implementation_invalidates_live_binding[_trial_prompt_peer.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_changed_admission_implementation_invalidates_live_binding[_trial_rpc.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_changed_admission_implementation_invalidates_live_binding[qualify_native_trial_boundary.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_changed_admission_implementation_invalidates_live_binding[qualify_skill_inventory.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_changed_admission_implementation_invalidates_live_binding[qualify_trial_context.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_changed_archived_specification_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_command_marker_without_matched_output_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_complete_matrix_roundtrip_and_scoped_admission": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_discovery_requires_a_fresh_empty_inventory_and_positive_controls[change0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_discovery_requires_a_fresh_empty_inventory_and_positive_controls[change1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_discovery_requires_a_fresh_empty_inventory_and_positive_controls[change2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_discovery_requires_a_fresh_empty_inventory_and_positive_controls[change3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_discovery_requires_a_fresh_empty_inventory_and_positive_controls[change4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_discovery_requires_a_fresh_empty_inventory_and_positive_controls[change5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_discovery_requires_a_fresh_empty_inventory_and_positive_controls[change6]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_discovery_requires_a_fresh_empty_inventory_and_positive_controls[change7]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_discovery_requires_a_fresh_empty_inventory_and_positive_controls[change8]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_each_boundary_rechecks_discovery_and_binds_the_original_specification": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_go_calibration_accepts_a_shared_offline_graph": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_go_calibration_rejects_different_task_or_tool_inputs[compiler]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_go_calibration_rejects_different_task_or_tool_inputs[missing-proxy]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_go_calibration_rejects_different_task_or_tool_inputs[module]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_go_calibration_rejects_different_task_or_tool_inputs[prompt]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_go_calibration_rejects_different_task_or_tool_inputs[proxy-command]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_go_calibration_rejects_different_task_or_tool_inputs[verifier]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_invalid_matrix_cannot_qualify[duplicate]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_invalid_matrix_cannot_qualify[missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_invalid_matrix_cannot_qualify[old-sources]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_invalid_matrix_cannot_qualify[outside]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_json_cli_checks_a_complete_receipt": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_misleading_control_observation_is_rejected[edited-summary.json-model_requests-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_misleading_control_observation_is_rejected[edited-summary.json-model_requests-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_misleading_control_observation_is_rejected[edited-transport.json-fallback_requests-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_misleading_control_observation_is_rejected[edited-transport.json-listener_stopped-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_misleading_control_observation_is_rejected[logical-attempt/final-storage.json-logical_bytes-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_misleading_control_observation_is_rejected[preflight-space-attempt/setup-space.json-termination_reason-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_misleading_control_observation_is_rejected[timeout-summary.json-timeout_tool_marker_observed-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_missing_or_unexpected_evidence_cannot_be_qualified[evidence0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_missing_or_unexpected_evidence_cannot_be_qualified[evidence1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_native_control_uses_matching_poll_and_final_exit[None-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_native_control_uses_matching_poll_and_final_exit[changed-history-command history differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_native_control_uses_matching_poll_and_final_exit[failed-process-did not exit successfully]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_native_control_uses_matching_poll_and_final_exit[wrong-session-different session]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_output_cannot_be_created_inside_a_control": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_qualification_cannot_authorize_another_profile[credentials]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_qualification_cannot_authorize_another_profile[holdout]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_qualification_cannot_authorize_another_profile[ipv6]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_qualification_cannot_authorize_another_profile[model]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_qualification_cannot_authorize_another_profile[route]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_qualification_cannot_authorize_another_profile[runtime]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_qualification_cannot_authorize_another_profile[storage]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_qualification_cannot_authorize_another_profile[task]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_source_change_during_verification_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_stale_context_receipt_reports_which_component_changed": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_timeout_must_observe_the_actual_tool_identity_and_termination[observations0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_timeout_must_observe_the_actual_tool_identity_and_termination[observations1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_wrong_native_mechanism_fails_even_with_consistent_digests[accounting-write_io_observation_error-value1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_wrong_native_mechanism_fails_even_with_consistent_digests[budget-termination_reason-timeout]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_wrong_native_mechanism_fails_even_with_consistent_digests[edited-active_process_limit_observation-value5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_wrong_native_mechanism_fails_even_with_consistent_digests[edited-job_active_processes_after_cleanup-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_wrong_native_mechanism_fails_even_with_consistent_digests[edited-job_active_processes_after_cleanup-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_boundary.test_wrong_native_mechanism_fails_even_with_consistent_digests[space-termination_reason-timeout]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_changed_controller_is_rejected_before_asset_access": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_changed_prompt_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_default_attempt_preserves_its_frozen_brief_and_baseline": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_default_condition_cannot_receive_collection_interventions": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_evaluator_bytes_cannot_be_used_as_subject_instructions": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_explicit_local_no_auth_provider_survives_frozen_plan_admission": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_frozen_plan_rejects_a_changed_open_size[-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_frozen_plan_rejects_a_changed_open_size[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_grader_wheel_bytes_cannot_be_used_as_subject_instructions": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_identical_guidance_under_different_names_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_intervention_assets_cannot_be_repeated_or_carry_extra_values": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_invalid_attempt_declarations_are_rejected[condition-]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_invalid_attempt_declarations_are_rejected[model-\\n]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_invalid_attempt_declarations_are_rejected[partition-unknown]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_invalid_attempt_declarations_are_rejected[reasoning_effort-guess]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_invalid_attempt_declarations_are_rejected[schema_version-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_invalid_attempt_declarations_are_rejected[time_limit_seconds-1801]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_invalid_attempt_declarations_are_rejected[time_limit_seconds-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_legacy_plan_cannot_silently_add_an_undeclared_budget": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_local_metadata_is_bound_to_the_task_and_kept_outside_subject_grants[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_local_metadata_is_bound_to_the_task_and_kept_outside_subject_grants[authentication]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_local_metadata_is_bound_to_the_task_and_kept_outside_subject_grants[evaluator]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_local_metadata_is_bound_to_the_task_and_kept_outside_subject_grants[model]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_local_metadata_is_bound_to_the_task_and_kept_outside_subject_grants[runtime-grant]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_native_toolchain_manifest_cannot_be_inside_a_subject_read_grant": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_older_plans_cannot_silently_acquire_storage_guards[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_older_plans_cannot_silently_acquire_storage_guards[2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_prompt_limit_includes_utf8_and_instruction_separator": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_runtime_grant_cannot_expose_the_verifier": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_three_admits_explicit_storage_and_write_budgets": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_three_rejects_incomplete_or_invalid_storage_limits[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_three_rejects_incomplete_or_invalid_storage_limits[limits1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_three_rejects_incomplete_or_invalid_storage_limits[limits2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_three_rejects_incomplete_or_invalid_storage_limits[limits3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_two_freezes_a_subject_write_budget": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_two_rejects_invalid_subject_write_budgets[-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_two_rejects_invalid_subject_write_budgets[0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_two_rejects_invalid_subject_write_budgets[1.5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_two_rejects_invalid_subject_write_budgets[1073741825]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_two_rejects_invalid_subject_write_budgets[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_schema_two_rejects_invalid_subject_write_budgets[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_source_archive_matches_the_frozen_implementation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[1-False-False-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[1-False-False-changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[1-False-False-directory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[1-False-False-extra]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[1-False-False-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[1-False-False-python]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[2-True-False-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[2-True-False-changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[2-True-False-directory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[2-True-False-extra]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[2-True-False-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[2-True-False-python]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-False-True-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-False-True-changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-False-True-directory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-False-True-extra]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-False-True-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-False-True-python]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-True-True-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-True-True-changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-True-True-directory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-True-True-extra]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-True-True-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[3-True-True-python]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-False-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-False-changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-False-directory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-False-extra]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-False-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-False-python]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-True-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-True-changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-True-directory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-True-extra]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-True-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-False-True-python]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-False-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-False-changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-False-directory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-False-extra]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-False-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-False-python]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-True-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-True-changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-True-directory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-True-extra]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-True-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_plan.test_subject_runtime_checks_complete_cli_payload_and_python[4-True-True-python]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_budgeted_native_plan_passes_its_exact_limit_to_execution": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_cancellation_releases_credentials_without_a_completed_result": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_capacity_lost_during_collection_prevents_grader_start": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_changed_input_after_native_grading_withholds_its_score": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_changed_qualification_after_grading_withholds_score": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_cleanup_failure_retains_the_original_failed_attempt": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_dependency_bundle_is_scoped_and_reverified_before_grading[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_dependency_bundle_is_scoped_and_reverified_before_grading[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_final_utf8_prompt_is_bounded_before_launch[0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_final_utf8_prompt_is_bounded_before_launch[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_incomplete_initial_storage_measurement_cannot_become_a_score": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_inconsistent_budget_evidence_prevents_collection_and_grading": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_inconsistent_process_storage_evidence_prevents_collection[record]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_inconsistent_process_storage_evidence_prevents_collection[termination]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_initial_recapture_failure_prevents_subject_execution": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_insufficient_storage_preflight_prevents_subject_and_grader": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_live_inventory_controls_subject_start_and_observations[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_live_inventory_controls_subject_start_and_observations[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_native_attempt_checks_input_overlap_before_writing[baseline]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_native_attempt_checks_input_overlap_before_writing[runtime]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_native_attempt_checks_input_overlap_before_writing[tree]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_native_cleanup_failure_withholds_a_completed_grade": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_native_fraction_and_denominator_are_preserved": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_native_toolchains_need_no_python_dependencies_and_drift_forbids_grading[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_native_toolchains_need_no_python_dependencies_and_drift_forbids_grading[launcher]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_native_toolchains_need_no_python_dependencies_and_drift_forbids_grading[payload]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_plan_changed_after_qualification_cannot_launch": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_post_subject_logical_limit_failure_is_retained_without_grading": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_public_admission_rejects_legacy_plan_before_subject_launch": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_public_admission_rejects_write_only_plan_before_subject": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_public_native_runner_keeps_the_model_gate_closed": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_public_route_requires_scoped_admission_and_exact_resource_budgets": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_stopped_but_incomplete_execution_is_collected_without_a_score[active_process_limit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_stopped_but_incomplete_execution_is_collected_without_a_score[incomplete]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_stopped_but_incomplete_execution_is_collected_without_a_score[output_limit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_storage_plan_checks_initial_and_stopped_workspaces_and_records_monitors": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_unproven_subject_stop_forbids_collection_and_grading[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_unproven_subject_stop_forbids_collection_and_grading[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_trial_runner.test_unproven_subject_stop_forbids_collection_and_grading[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_active_fixture_tracks_identity_even_when_counts_and_catalog_match": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_anonymous_inventory_negotiates_a_reload_and_removes_host_metadata": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[bool_id]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[cleanup]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[client_error]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[duplicate]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[empty]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[error]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[exit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[flag]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[missing_errors]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[name]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[partial]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[plugin]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[relative]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[traversal]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[worker]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[wrong_root]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_bad_discovery_never_establishes_a_baseline[wrong_scope]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_catalog_separates_external_namesakes_and_matches_whole_components": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_cli_refuses_missing_qualification_without_claiming_admission": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_comparison_checks_final_message_and_preserves_every_other_setting": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_control_identities_are_unique_across_nonadjacent_requests_and_local_to_one_run[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_control_identities_are_unique_across_nonadjacent_requests_and_local_to_one_run[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_disable_rules_preserve_exact_names_and_do_not_change_profiles": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_checks_each_fixture_description[missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_checks_each_fixture_description[none]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_checks_each_fixture_description[stale]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_checks_each_fixture_description[swapped]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_only_checks_three_native_listings_without_a_prompt[collision]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_only_checks_three_native_listings_without_a_prompt[disabled]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_only_checks_three_native_listings_without_a_prompt[drift]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_only_checks_three_native_listings_without_a_prompt[empty]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_only_checks_three_native_listings_without_a_prompt[enabled]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_only_checks_three_native_listings_without_a_prompt[error]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_discovery_only_checks_three_native_listings_without_a_prompt[missed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_drift_has_a_specific_path_free_diagnostic": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_fixture_admission_detects_activation_swaps_even_with_matching_totals[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_fixture_admission_detects_activation_swaps_even_with_matching_totals[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_fixture_budget_counts_utf8_paths_across_roots": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_fixture_identity_is_bound_to_the_declared_source[location]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_fixture_identity_is_bound_to_the_declared_source[names]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_fixture_identity_is_bound_to_the_declared_source[root]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_fixture_identity_is_bound_to_the_declared_source[scope]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_guard_pins_entries_and_observes_project_layer[before]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_guard_pins_entries_and_observes_project_layer[during]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_guard_pins_entries_and_observes_project_layer[exception]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_guard_pins_entries_and_observes_project_layer[late]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[early-global]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[early-project]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[early-suppressed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[failed-global]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[failed-project]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[failed-suppressed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[missing_signal-global]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[missing_signal-project]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[missing_signal-suppressed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[success-global]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[success-project]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[success-suppressed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[wrong_content-global]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[wrong_content-project]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[wrong_content-suppressed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[wrong_root-global]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[wrong_root-project]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_instruction_controls_check_both_activation_and_detection[wrong_root-suppressed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_inventory_normalizes_order_but_preserves_namesakes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_inventory_rejects_repeated_startup_before_creating_any_skills": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_native_transient_writes_and_root_lifetime[rename]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_native_transient_writes_and_root_lifetime[replace]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_native_transient_writes_and_root_lifetime[same_size]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_native_transient_writes_and_root_lifetime[temporary]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_newly_listed_entrypoint_must_have_been_held_before_discovery": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_only_declared_fixtures_may_change_between_replays": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_ordinary_capture_keeps_existing_limits": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_package_instruction_is_pinned_without_admitting_extra_instructions[changed]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_package_instruction_is_pinned_without_admitting_extra_instructions[global]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_package_instruction_is_pinned_without_admitting_extra_instructions[override]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_package_instruction_is_pinned_without_admitting_extra_instructions[quiet]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_package_instruction_is_pinned_without_admitting_extra_instructions[transient]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_package_instruction_is_pinned_without_admitting_extra_instructions[writer]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_pin_unlisted_references_before_discovery[False-0]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_pin_unlisted_references_before_discovery[False-1]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_pin_unlisted_references_before_discovery[False-2]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_pin_unlisted_references_before_discovery[False-3]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_pin_unlisted_references_before_discovery[True-0]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_pin_unlisted_references_before_discovery[True-1]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_pin_unlisted_references_before_discovery[True-2]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_pin_unlisted_references_before_discovery[True-3]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_skill_inventory.test_profile_diagnostic_never_starts_request_controls": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_profile_observation_errors_cannot_pass_as_empty[changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_profile_observation_errors_cannot_pass_as_empty[file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_profile_observation_errors_cannot_pass_as_empty[missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_profile_observation_errors_cannot_pass_as_empty[relative]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_profile_observation_errors_cannot_pass_as_empty[skills_file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_prompt_rejects_incomplete_native_discovery[limit-reached the active process limit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_prompt_rejects_incomplete_native_discovery[load-skill load failure]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_prompt_rejects_incomplete_native_discovery[lost-missing or malformed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_prompt_rejects_incomplete_native_discovery[monitor-monitoring failed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_prompt_rejects_incomplete_native_discovery[ok-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_prompt_rejects_incomplete_native_discovery[wrong-Unexpected skill capture process limit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_reference_inventory_fails_closed[budget]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_reference_inventory_fails_closed[depth]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_reference_inventory_fails_closed[names]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_reference_inventory_fails_closed[reparse]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_reference_inventory_fails_closed[size]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_reject_external_skill_profile_before_observation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[False-present0-issues0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[False-present1-issues1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[False-present2-issues2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[False-present3-issues3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[False-present4-issues4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[False-present5-issues5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[False-present6-issues6]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[True-present0-issues0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[True-present1-issues1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[True-present2-issues2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[True-present3-issues3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[True-present4-issues4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[True-present5-issues5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_signin_home_diagnostic_is_separate_from_anonymous_discovery[True-present6-issues6]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_snapshot_drift_prevents_launch_or_invalidates_result[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_snapshot_drift_prevents_launch_or_invalidates_result[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_state_directory_is_distinct_from_instruction_profile": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_transient_control_requires_a_native_signal_and_cleans_up[different_prompt]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_transient_control_requires_a_native_signal_and_cleans_up[quiet]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_transient_control_requires_a_native_signal_and_cleans_up[request_failed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_unexpected_file_stops_discovery_and_stays_intact[global-AGENTS.md]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_unexpected_file_stops_discovery_and_stays_intact[global-AGENTS.override.md]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_unexpected_file_stops_discovery_and_stays_intact[project-AGENTS.md]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_unexpected_file_stops_discovery_and_stays_intact[project-AGENTS.override.md]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_watches_cover_both_snapshots_and_release_on_all_exits[close]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_watches_cover_both_snapshots_and_release_on_all_exits[drift]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_watches_cover_both_snapshots_and_release_on_all_exits[interrupted]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_watches_cover_both_snapshots_and_release_on_all_exits[quiet]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_watches_cover_both_snapshots_and_release_on_all_exits[start]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_inventory.test_watches_cover_both_snapshots_and_release_on_all_exits[wait]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_controller_reservation_uses_the_os_temporary_location_outside_a_deep_checkout": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_invalid_context_is_rejected_before_creating_controller_state[broad]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_invalid_context_is_rejected_before_creating_controller_state[environment]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_invalid_context_is_rejected_before_creating_controller_state[existing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_invalid_context_is_rejected_before_creating_controller_state[overlap]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_invalid_context_is_rejected_before_creating_controller_state[reserved]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_invalid_context_is_rejected_before_creating_controller_state[uncovered]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_invalid_model_settings_are_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_launch_command_survives_sorted_json_environment_round_trip": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_native_trial_rejects_explicit_oversized_profile_before_creation": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_trial_context.test_native_trial_resolves_default_local_app_data_in_a_fresh_redirected_process": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_trial_context.test_native_trial_uses_local_app_data_when_redirected_temporary_path_is_too_long": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_trial_context.test_permission_and_context_settings_are_valid_toml_and_explicit": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_powershell_module_cache_is_private_and_writable_from_each_profile": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_private_context_has_separate_empty_profiles_and_no_parent_state": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_trial_cleanup_propagates_persistent_or_unrelated_errors[32]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_trial_cleanup_propagates_persistent_or_unrelated_errors[5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_trial_cleanup_propagates_persistent_or_unrelated_errors[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_trial_cleanup_retries_a_transient_sharing_violation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_context.test_trial_temp_resolution_reports_missing_valid_location": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_windows_baseline.test_baseline_runs_only_on_main_with_read_only_checkout": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_windows_baseline.test_discovery_step_rejects_bad_evidence_without_printing_private_data": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_windows_baseline.test_push_filters_cover_every_qualified_context_source": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

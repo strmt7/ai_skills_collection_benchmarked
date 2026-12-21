@@ -1,0 +1,39 @@
+{
+  "direct": {
+    "checkout_targets": 11,
+    "collection_tree": "b36306329a9d4655c6df031697ddeb1cbd71be99",
+    "files": 442,
+    "layout": "direct",
+    "linux_cocoindex": false,
+    "manifest_sha256": "a80b6547bcfa851ab25b3587d74e1aba3c5915d1bdeb7f60e06afa99f01add28",
+    "preview_uncompressed_bytes": 5017220,
+    "scope": "maintained_layout",
+    "skills": 53,
+    "uncompressed_bytes": 5017222
+  },
+  "inline": {
+    "checkout_targets": 11,
+    "collection_tree": "b36306329a9d4655c6df031697ddeb1cbd71be99",
+    "files": 442,
+    "inline": true,
+    "layout": "direct",
+    "linux_cocoindex": false,
+    "manifest_sha256": "10dfdbb398669a10fc978429154262777c5f5bcafb138b77e4a755f8a5a54a64",
+    "preview_uncompressed_bytes": 5206050,
+    "scope": "maintained_layout",
+    "skills": 53,
+    "uncompressed_bytes": 5206052
+  },
+  "library": {
+    "checkout_targets": 11,
+    "collection_tree": "b36306329a9d4655c6df031697ddeb1cbd71be99",
+    "files": 455,
+    "layout": "library",
+    "linux_cocoindex": false,
+    "manifest_sha256": "9fdfb842f7e1209b41bee8504646226ce3b28e070f747e47ade3a295bd810b17",
+    "preview_uncompressed_bytes": 5081186,
+    "scope": "maintained_layout",
+    "skills": 53,
+    "uncompressed_bytes": 5081188
+  }
+}

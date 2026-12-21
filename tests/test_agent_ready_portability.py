@@ -20,7 +20,15 @@ def test_catalog_entrypoints_have_portable_headers_and_resolvable_links():
         header, separator, body = text.removeprefix("---\n").partition("\n---\n")
         assert text.startswith("---\n") and separator
         metadata = yaml.safe_load(header)
-        assert set(metadata) == {"name", "description", "metadata"}
+        source = (ROOT / entry["mirrored_path"] / "SKILL.md").read_text(encoding="utf-8-sig")
+        original = yaml.safe_load(source.split("\n---\n", 1)[0]) if source.startswith("---\n") else {}
+        fields = {"name", "description", "metadata"}
+        if original.get("disable-model-invocation") is True:
+            fields.add("disable-model-invocation")
+            assert metadata["disable-model-invocation"] is True
+            assert "Use only on explicit request." in body
+            assert "Use this skill when its description matches" not in body
+        assert set(metadata) == fields
         alias = metadata["name"]
         assert alias == path.parent.name and 1 <= len(alias) <= 64
         assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", alias) and alias not in aliases
@@ -32,7 +40,7 @@ def test_catalog_entrypoints_have_portable_headers_and_resolvable_links():
         assert details["source_skill_id"] == entry["id"]
         assert (path.parent / details["source_mirror"]).resolve().samefile(ROOT / entry["mirrored_path"] / "SKILL.md")
         for label, relative in (
-            ("Mandatory agent tools", "docs/agent-tools.md"),
+            ("Agent tools", "docs/agent-tools.md"),
             ("Static benchmark results", "docs/benchmark-results.md"),
         ):
             pattern = rf"\[{re.escape(label)}\]\(([^)]+)\)"

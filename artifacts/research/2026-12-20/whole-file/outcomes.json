@@ -1,0 +1,83 @@
+{
+  "layouts": {
+    "direct": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "af4c0177bd1d2f789e75bbbe2544c85bac1e7c91",
+      "files": 442,
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "manifest_sha256": "4b64a5c4fc67cf7f04b5f463ae41067188f1a738ec424d1eff74817629160f34",
+      "preview_uncompressed_bytes": 5023990,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5023992
+    },
+    "inline": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "af4c0177bd1d2f789e75bbbe2544c85bac1e7c91",
+      "files": 442,
+      "inline": true,
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "manifest_sha256": "9150ce982a28ba3881044f4f19a43124b1f63804b2877d96c4978609990a460e",
+      "preview_uncompressed_bytes": 5215450,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5215452
+    },
+    "library": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "af4c0177bd1d2f789e75bbbe2544c85bac1e7c91",
+      "files": 460,
+      "layout": "library",
+      "linux_cocoindex": true,
+      "manifest_sha256": "7d3c73fe5a11b8ca5662c95c09e6e92b923059d7734f771986710cdffa93b14e",
+      "preview_uncompressed_bytes": 5151687,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5151689
+    }
+  },
+  "whole_file": {
+    "clean": [
+      0,
+      0
+    ],
+    "failure": [
+      0,
+      1
+    ],
+    "skip": [
+      0,
+      1
+    ],
+    "xfail": [
+      0,
+      1
+    ],
+    "filtered": [
+      0,
+      1
+    ],
+    "setup": [
+      0,
+      1
+    ],
+    "teardown": [
+      0,
+      1
+    ]
+  }
+}

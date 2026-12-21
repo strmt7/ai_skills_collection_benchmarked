@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "4e2cc8e13d8845a84e0cbff10931eff95d19119e",
+  "source_sha256": {
+    "dev.ps1": "8ce5b863f252fa2a12866e30d2f38f55cd1497f9cb8f8c4eac8ca5e79da6a8a0",
+    "docs/development.md": "e62f3d800e57cd9830d9ca7edd562c8fd8c248a630d52c30a3ebdaf0371acef9",
+    "tests/qualify_windows_bootstrap.ps1": "2179277b2a0b53e9cd064f697495f5a6ce9690f41b7b423211d7b51defd11bb4",
+    "tests/test_bootstrap_runtime.py": "8d9bc258606e188d8fabe0d12f8755a038ff7ee810fbb7f9e49234948fd94553"
+  },
+  "artifacts": {
+    "tests.json": "5cf34787624af58bf3c59b1b5add37c1c5d13d4c35209bfdddff8b93eba50836"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 101
+    },
+    "Linux": {
+      "skipped": 12,
+      "passed": 89
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "The Windows frontend removes redundant leading -B before selecting command limits. Direct PowerShell preserved the drive-qualified option, trailing -B and typed arguments under python -B -c. The documented direct python -B -m pytest invocation passed nine native archive checks and wrote the requested absolute XML path containing a space. These separate live checks are outside the module totals. The complete cold bootstrap qualification and hosted CI were not run. External pwsh -File can split colon-bearing options before script invocation."
+}

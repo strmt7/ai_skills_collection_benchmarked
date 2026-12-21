@@ -1,0 +1,32 @@
+azure-eventhub-python	Stream telemetry into Azure Event Hubs using Python.
+pydantic-partial-updates	Distinguish an omitted key from a JSON null in a Pydantic update.
+azure-pipelines-generator	Create an Azure Pipelines YAML build for our monorepo.
+bun-runtime-current	Run a TypeScript server under Bun.
+pytest-split-coverage	Combine pytest coverage files from several shards.
+makefile-generator-cpp	Generate make rules for a small C++ command line tool.
+fastapi-router-contracts	Add an HTTP PATCH endpoint to FastAPI.
+mutation-testing-current	Check if my tests actually fail when I mutate a condition.
+support-reply-review	Check a customer support reply for promises we can't keep.
+python-ordered-work	Use Python to process downloads concurrently but emit results in input order.
+loki-storage-config-current	Configure Loki to keep logs in object storage.
+wiki-changelog-evidence	Build a wiki change log from the git history.
+gpu-workload-evaluation	Measure GPU throughput on a matrix workload.
+mcp-builder-current	Expose a calculator to clients as an MCP server.
+nextjs-turbopack-cache	Repair Next.js Turbopack cache invalidation between builds.
+property-testing-current	I want property based tests for an encoder decoder round trip.
+-	Find an easy soup recipe for six guests.
+-	Show me how to tune a guitar by ear.
+-	Create a list of indoor plants for a low light room.
+-	Plan a three day walking route through Lisbon.
+-	Compare two phone plans by monthly cost.
+-	Put these wedding guests in alphabetical order.
+-	Explain how a steam engine works.
+-	My train arrives at noon. When should I leave the hotel?
+-	Generate a packing list for a ski weekend.
+-	Translate this poem into Danish.
+-	Build a weekly training schedule for a new runner.
+-	Rewrite this invitation in a warmer voice.
+-	Calculate the area of a circle with radius nine.
+-	Help me pick a short name for a dog.
+-	Check the water level in a rain barrel without a ruler.
+-	Write a short story about a lost umbrella.

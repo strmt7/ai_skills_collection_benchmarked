@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
+    "skill_dir_sha256": "0ad5c0299a475547835c1a721d0535bd665e070378d9d1d2986ee89114a8d285",
+    "skill_file_sha256": "1f77d7de1954dd311fbd319e993f54ce8de4f5855e59289630adb414d9bfdabc"
+  },
+  "base_phases_sha256": "1c5699c3c31e5a04f2c8d9f4926c39184ffaf00d95f4f0bc2576485ea1270a63",
+  "phases": {
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/webapp-testing-current/SKILL.md",
+          "sha256": "534929ff6b0a102ee079c3e79e646e30491d6f963823895c9342939f933f6fb3"
+        },
+        {
+          "path": "artifacts/research/2026-10-02/improved-skills-manifest-six-overlays.json",
+          "sha256": "06fbc5902626753e163092a88710fb97389d63175354791f3d9e78e729ba8224"
+        },
+        {
+          "path": "artifacts/research/2026-11-25/webapp-managed-service/review.json",
+          "sha256": "aea4fb728aa36f2b2027aff6a44ad7b3a208662be5b3fb7b7238c112e280572f"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/webapp-selected-journeys/review.json",
+          "sha256": "a9850e736e0c58ebd32d28b315bd8e54794bba90dd17ef95fa019cb028aabc91"
+        }
+      ],
+      "status": "complete"
+    }
+  }
+}

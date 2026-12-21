@@ -1,0 +1,28 @@
+{
+  "python_windows": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.10"
+  ],
+  "example_sha256": "59799f197eaf89c769b16a47cef00949a8e3e4e237f368371d2db5aeb261395e",
+  "checks": [
+    "POST /v1/books 400",
+    "POST /v1/books 422",
+    "POST /v1/books 201",
+    "POST /v1/books 409",
+    "GET /v1/books/7 200",
+    "PATCH /v1/books/7 400",
+    "PATCH /v1/books/7 415",
+    "PATCH /v1/books/7 422",
+    "GET /v1/books/7 200",
+    "PATCH /v1/books/7 200",
+    "GET /v1/books/7 200",
+    "DELETE /v1/books/7 204",
+    "GET /v1/books/7 404",
+    "PATCH /v1/books/7 404",
+    "DELETE /v1/books/7 404",
+    "GET /v1/books/invalid 422",
+    "DELETE /v1/books/invalid 422"
+  ]
+}

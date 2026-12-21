@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "c1fbe158d76583dacb4f17914bb1a50635bb59f9",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "63fcb6a2fb4f048323bf5566613f035bd4ce0596ceb928070c84382eb3f799f1",
+    "tools/_command_worker.py": "48c946dc94ade3fea7491df21b7c7e049ce8e70f7bcbedac2a9b60f645afc3c0",
+    "tools/_command_evidence.py": "0f08f1fab2ba31d6ac65a1900f2cb5ddb712442ed5fe38f514e6dac343116bff",
+    "tools/qualify_worker_commands.py": "d13df63a7e12d7654d4b6ba7ddd37c8e8da280c7e7a8168f2c1572b9debd9f8e",
+    "tools/qualify_testeval_worker.py": "9a6ac2ea8bbd5712bcd22a0a18fc2d40a613c6f578a76586770b24cd388ee0a2",
+    "tests/test_testeval_worker.py": "09f50dc598c67be4e575660592b46f6c59133ea7b240878d3aee9c938220f4ad",
+    "data/improved_skills_manifest.json": "6cbf4368bec801d73218bc813cbc7c336151172ee4c038aaa8496b02db92d461",
+    "included/improved/skills/tdd-workflow-current/SKILL.md": "9e315f99bb6243599d41dee86d444fc3f708c8c59e1972e67c38bd9e7b592642"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_command_worker.py",
+      "first_line": 1,
+      "last_line": 188,
+      "sha256": "48c946dc94ade3fea7491df21b7c7e049ce8e70f7bcbedac2a9b60f645afc3c0"
+    },
+    {
+      "path": "tools/_command_evidence.py",
+      "first_line": 1,
+      "last_line": 211,
+      "sha256": "0f08f1fab2ba31d6ac65a1900f2cb5ddb712442ed5fe38f514e6dac343116bff"
+    },
+    {
+      "path": "tools/qualify_worker_commands.py",
+      "first_line": 1,
+      "last_line": 151,
+      "sha256": "d13df63a7e12d7654d4b6ba7ddd37c8e8da280c7e7a8168f2c1572b9debd9f8e"
+    },
+    {
+      "path": "tools/qualify_testeval_worker.py",
+      "first_line": 1,
+      "last_line": 321,
+      "sha256": "9a6ac2ea8bbd5712bcd22a0a18fc2d40a613c6f578a76586770b24cd388ee0a2"
+    },
+    {
+      "path": "tests/test_testeval_worker.py",
+      "first_line": 1,
+      "last_line": 130,
+      "sha256": "09f50dc598c67be4e575660592b46f6c59133ea7b240878d3aee9c938220f4ad"
+    }
+  ],
+  "artifacts": {
+    "controls.json": "560638682defe8b0258a410007a8365d60f41dae73d2f101ac74a9fc052b4b34",
+    "reports.json": "959e44a3c810333e769b6478854f4f116a84cd787a70c3c18d753e04b2b788f5"
+  },
+  "model_attempts": 0,
+  "scope": "Offline scripted TestEval handoff on public development task 1805 only.",
+  "sources": [
+    "https://aclanthology.org/2025.findings-naacl.197/",
+    "https://github.com/LLM4SoftwareTesting/TestEval/blob/6f67dee71de6ccda1767b8c219a93f4ae0a7ce90/eval_overall.py#L33-L41"
+  ],
+  "rejected": {
+    "stage": "Command worker did not close",
+    "shared_container": "Missing or reused worker lease",
+    "capture": "Collection process or handoff differs",
+    "baseline": "Collection process or handoff differs",
+    "receipt": "Grader inputs differ from the sealed submission",
+    "profile": "Grader inputs differ from the sealed submission",
+    "grader": "Grader inputs differ from the sealed submission",
+    "grade": "Stored grade differs from the native reports",
+    "publisher": "Evidence bytes changed for publisher.stdout",
+    "variant": "Evidence bytes changed for pytest-leading-zero.xml",
+    "delivery": "Grader inputs differ from the sealed submission",
+    "handoff": "Archive manifest differs from the two complete captures",
+    "prompt": "Unexpected baseline user instructions",
+    "scope": "Submission bytes changed",
+    "exit": "Wrong nested command result",
+    "content": "Submission bytes changed",
+    "command": "Wrong command execution event",
+    "inputs": "Unexpected subject inputs"
+  },
+  "method": "The offline CLI copied staged answers into a neutral workspace. After worker exit, each sealed submission was graded against the publisher, reference and known fault in separate containers. The final run derived the fault from the reference and checked its digest. Reports preserve the final grader inputs and outputs for offline scoring replay.",
+  "observations": [
+    "All four controls had identical grades across three runs apart from capture identity. All 50 containers including a pilot and command recheck were closed and absent on inspection.",
+    "Only the precise test passed the reference and detected the fault. The weak and incorrect assertions tied it on all four publisher metrics. The omitted snippet was detected even though two pytest cases ran.",
+    "Both final replay checks rejected the same 18 evidence changes."
+  ],
+  "limits": "Prewritten submissions exercise delivery and scoring only. No signed-in model, skill comparison, full benchmark score or release credit.",
+  "shell_recheck": {
+    "inventory": {
+      "empty": 0
+    },
+    "sessions": 2,
+    "direct_and_nested_exit_codes": [
+      0,
+      17
+    ],
+    "cwd": "/workspace/project"
+  }
+}

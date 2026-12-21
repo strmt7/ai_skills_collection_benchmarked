@@ -227,6 +227,20 @@ def report(root: Path) -> dict[str, Any]:
     return {"schema_version": 1, "workflows": workflows}
 
 
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``report_workflow_contracts.py``.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--workflow", metavar="PATH", help="emit one repository-relative workflow path")
+    return parser
+
+
 def main(argv: list[str] | None = None) -> int:
     """Print the workflow inventory as JSON.
 
@@ -242,9 +256,7 @@ def main(argv: list[str] | None = None) -> int:
         unknown workflow paths, and read errors return one and write JSON
         diagnostics to standard error.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--workflow", metavar="PATH", help="emit one repository-relative workflow path")
+    parser = build_parser()
     args = parser.parse_args(argv)
     try:
         result = report(args.root.resolve())

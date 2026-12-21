@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "a5026b81be756f29f4fedd689c811924cbe88eb6",
+  "scope": "Offline Linux x64 command controls from a Windows controller. No signed-in client or model response.",
+  "model_attempts": 0,
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "9ecfa4adce169721c47db1783cf9ba35613d42f2e0d18441c3a53a73a94c649f",
+    "tests/test_qualify_trial_context.py": "24146b88aedd8e459cfbf8b72253442e8575112dd958b4ca40b9e3ef70957e99",
+    "tests/test_worker_commands.py": "a588e630ddbdd3913b828af8864fe9b9f4e9e827988d8f06ed1dc0926c2b250d",
+    "tests/test_worker_discovery.py": "073562ddbbb2c955179e7d1056182131a5b8f53f66f971f7e1e454966e874162",
+    "tests/test_worker_requests.py": "0bdbfbaf2e1e690962c5045330680a8b0bff8d044a32842d01057e6c0fd0ec0e",
+    "tools/_command_evidence.py": "73d362ce506e6d80c7cfc140913fda57696463f6116c95a4ee65227bc6baf457",
+    "tools/_command_worker.py": "1496b275492fd6d3ed76363ba4d0f1265729d293f721450071c32d3e4d1a5462",
+    "tools/_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+    "tools/_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+    "tools/_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+    "tools/_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+    "tools/qualify_worker_commands.py": "03c428cf8c7323e15e58d3810381edd531a7cc22fd1682247b28b6da90028e5d",
+    "tools/qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf"
+  },
+  "artifacts": {
+    "controls.json": "661d1a481824f2429dbc1fcfc01a9176eeff4240f7b381bf1f559bea7ba1084a"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tests/test_qualify_trial_context.py",
+      "first_line": 392,
+      "last_line": 441,
+      "sha256": "24146b88aedd8e459cfbf8b72253442e8575112dd958b4ca40b9e3ef70957e99"
+    },
+    {
+      "path": "tests/test_worker_commands.py",
+      "first_line": 1,
+      "last_line": 152,
+      "sha256": "a588e630ddbdd3913b828af8864fe9b9f4e9e827988d8f06ed1dc0926c2b250d"
+    },
+    {
+      "path": "tests/test_worker_discovery.py",
+      "first_line": 1,
+      "last_line": 236,
+      "sha256": "073562ddbbb2c955179e7d1056182131a5b8f53f66f971f7e1e454966e874162"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 1,
+      "last_line": 238,
+      "sha256": "0bdbfbaf2e1e690962c5045330680a8b0bff8d044a32842d01057e6c0fd0ec0e"
+    },
+    {
+      "path": "tools/_command_evidence.py",
+      "first_line": 1,
+      "last_line": 184,
+      "sha256": "73d362ce506e6d80c7cfc140913fda57696463f6116c95a4ee65227bc6baf457"
+    },
+    {
+      "path": "tools/_command_worker.py",
+      "first_line": 1,
+      "last_line": 158,
+      "sha256": "1496b275492fd6d3ed76363ba4d0f1265729d293f721450071c32d3e4d1a5462"
+    },
+    {
+      "path": "tools/_discovery_worker.py",
+      "first_line": 1,
+      "last_line": 145,
+      "sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305"
+    },
+    {
+      "path": "tools/_trial_prompt_peer.py",
+      "first_line": 1,
+      "last_line": 156,
+      "sha256": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26"
+    },
+    {
+      "path": "tools/_worker_prompt_probe.py",
+      "first_line": 1,
+      "last_line": 90,
+      "sha256": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "first_line": 1,
+      "last_line": 165,
+      "sha256": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da"
+    },
+    {
+      "path": "tools/qualify_worker_commands.py",
+      "first_line": 1,
+      "last_line": 141,
+      "sha256": "03c428cf8c7323e15e58d3810381edd531a7cc22fd1682247b28b6da90028e5d"
+    },
+    {
+      "path": "tools/qualify_worker_discovery.py",
+      "first_line": 1,
+      "last_line": 489,
+      "sha256": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf"
+    }
+  ],
+  "sources": [
+    "https://learn.chatgpt.com/docs/app-server",
+    "https://learn.chatgpt.com/docs/non-interactive-mode"
+  ],
+  "setup": "An initial scratch launcher named a missing pilot file and stopped before lease creation. The first client run exited zero while the nested command exited 101 because bubblewrap was missing. With the verified bundled helper it exited 1 because nested namespaces are unavailable. The app-server pilot used the documented externalSandbox policy with restricted networking inside the existing unprivileged offline container. No host sandbox, Docker permissions or namespace settings changed. The initial checker rejected ANSI-colored diagnostics. Final checks accept only the observed namespace warning and preserve the original bytes. An early framing test fixture initialized the old single-request field. The revised tests exercise both request limits.",
+  "method": "Check the client, helper, bundled bubblewrap and exact probe inputs. Verify empty skill discovery. Send a neutral prompt to two ephemeral sessions with a local scripted peer. Each session executes its fixed fixture command directly and through Code Mode. Require matching stdout, command events and nested exit status. Run with a fresh container twice and replay both captures offline. Recheck the two package layouts separately with and without first-request controls.",
+  "observations": "Both final runs returned exit codes 0 and 17 on both command paths. Each reported three namespace diagnostics. The command checker rejected 18 altered records per run. Both package layouts replayed, with 20 distinct package-control sessions and 30 rejected mutations across layouts. All 13 containers including pilots were removed. The command runs and package comparisons used different workers.",
+  "limits": "These commands were fixed in advance. No model selected a tool or skill. The disposable container, not nested bubblewrap, provided isolation. This does not qualify the default CLI sandbox, a signed-in client, model-driven shell behavior, grader isolation, or skill efficacy. Raw transcripts stay in local storage."
+}

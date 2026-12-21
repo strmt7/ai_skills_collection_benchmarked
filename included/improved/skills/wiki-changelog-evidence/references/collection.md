@@ -20,6 +20,21 @@ describing a release as complete. A true `shallow` field identifies a checkout
 with an incomplete history. Exact full IDs let you inspect each commit with
 `git show COMMIT`. Use that same commit when linking to a file version.
 
+## Check a release range
+
+A two-dot range follows every parent of the head and excludes the base and
+its ancestors. The default limit of 25 applies to the combined history.
+Inspect the merge result even if the side branch appears to describe the
+whole change. Conflict resolution can alter what ships.
+
+When the result is truncated, raise the limit up to 100. For longer histories,
+split at known ancestors on the release line. For an intermediate commit
+`M` with `BASE` reachable from `M` and `M` reachable from `HEAD`, collect
+`BASE..M` and `M..HEAD` separately. Confirm both ranges are complete and
+their full IDs do not overlap. If a single merge brings in more history than
+the limit allows, report the gap. A date cutoff or the last displayed commit
+can miss a different parent of the merge.
+
 The report contains author dates, names and the original subjects in Git
 topological order. Read the affected diff and documentation before describing
 audience-facing changes. Use Added, Changed, Deprecated, Removed, Fixed and

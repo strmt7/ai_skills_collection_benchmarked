@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-replies/findings.md",
+          "sha256": "05f36f0edca30939e988138d695109c557d4a894d855aa9523d8042228ad4fb5"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Checked ticket retrieval, full conversation reconstruction, customer questions and optional Gmail draft creation. Added thread freshness and ambiguous save handling.",
+          "sha256": "1658350bd7217c77bb3ca3be58a42eef8751c933ddd59183055513d93d4d7fcf",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-thread-reply/SKILL.md",
+          "sha256": "af200e7b74ef0896b4f506f203218bd56cb12e78a8ddd8281adb0f72d6626dc6"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "4994c18f8fe718ebee51e1588d3e0b27678a94ff14a473fe26a7d447c4c1f630",
+    "skill_file_sha256": "1658350bd7217c77bb3ca3be58a42eef8751c933ddd59183055513d93d4d7fcf"
+  }
+}

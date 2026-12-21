@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Bind the frozen publisher cohort to the reviewed preflight and topology and replay the selected environment and grading declarations against the original configuration.",
+  "source_sha256": {
+    "docs/recognized-skill-benchmarks.md": "9b2230ba84caf14b054d45ba5e2019c0eee08427967efc1d2668cab109908531",
+    "tests/test_report_publisher_cohort.py": "da33e000af62b4817c5263962c70059e93dfb6b7827abb6a07a6410dec663dad",
+    "tools/report_publisher_cohort.py": "a46314b55b3880c71299f6f942b564c557c6c3aee98f1dd278c80927a8f13807"
+  },
+  "prior_sha256": {
+    "docs/recognized-skill-benchmarks.md": "96cfca2de661b76f2a1f7dbee4ddd001180134271ac891e82ba5eef7b5bfdb8b",
+    "tests/test_report_publisher_cohort.py": "dbde28957f9873b78bdf9388fba069c0a9704a6b78387a0608b7c3a0630337f3",
+    "tools/report_publisher_cohort.py": "3e0b6d9f9c982416e57d2ae2a845a8934c8fb4ac7892b744e1e3dbb05ddaf8ac"
+  },
+  "artifacts": {},
+  "verification": {
+    "command": "python tools/report_publisher_cohort.py --publisher-config path/to/benchmark_config.yaml --json",
+    "publisher": "ControllableModel/SWE-Skills-Bench",
+    "path": "config/benchmark_config.yaml",
+    "git_blob": "89b81807c59b68d629a3b4ed32193aac9378fe70",
+    "publisher_revision": "4d3450d9216a590a8726fcb3604b5143daca776b",
+    "publisher_config_sha256": "f658aca6273493e179b592e650341bc2cf76b1c48002633e592ab68c6cef212b",
+    "selection_sha256": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+    "preflight_sha256": "20b5e30a1b5105a72488349773fb29f46f7b63b8d750af2a7a4c58b70afb36fa",
+    "topology_sha256": "62f2204b6e51314e20df448f1e5c6e8d7cbf1dd513954f987dc1407a1c324b46",
+    "planned_tasks": 12,
+    "planned_slots": 36,
+    "ordered_stages": 15,
+    "previously_accepted_substitutions": [
+      "threshold",
+      "command",
+      "omitted build stage and adjusted count",
+      "admission",
+      "timeout",
+      "image",
+      "configuration digest",
+      "source tree"
+    ],
+    "isolated_tests_passed": 34,
+    "limits": "Verified configuration metadata only. No command execution, runtime admission, model invocation or outcome."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "e58335fe7c31a2ad7c74680a3a4f8915442bd779",
+  "source_sha256": {
+    "tools/transfer_benchmark_topology.py": "a24bd8f5fefce11fe3d3213c0721f2ecbd44991d3745679c6840e52f6fb84236",
+    "tests/test_transfer_benchmark_topology.py": "c15c75a56de922b6d2ce422111df2d47816e16f232df6dad92a6972396dd38a2",
+    "docs/native-source-topology.md": "94ce46ae67f4af5fc181a68acef3935d811b1a4bb26151692ad4f486dd3b6021",
+    "artifacts/research/2026-12-03/gitlab-source-handoff/controls.json": "604969a6466513b79882a017c3e07236bf6687cdbadcc9d5e4a136b82d1758be",
+    "artifacts/research/2026-12-03/gitlab-source-handoff/reproduce.py": "be99fb21352d81e7bcc6821c98e4eb95e72d2f22c3993245f4867679393ad6b9",
+    "tools/transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+    "tests/test_transfer_benchmark_submission.py": "bb33b44f52c42fa7de108ed9d3a39fa93309e8b7390f61ff0a31371382ba5a30"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_transfer_benchmark_topology.py tests/test_transfer_benchmark_submission.py",
+  "linux_passed": {
+    "tests.test_transfer_benchmark_topology": 32,
+    "tests.test_transfer_benchmark_submission": 31
+  },
+  "gitlab_control": {
+    "matched_fields": 23,
+    "source_tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+    "archive_sha256": "314cf34a841efd5eb19a0c86db8fe7b157f546a8d62f8eeffc9e22376b591a77",
+    "verified_git_blobs": 65786
+  },
+  "scope": "Replayed the full frozen transfer under Linux. Every archived field matched, including the archive, capture and topology digests. The independent Git verifier checked the reconstructed source. Destination fault tests rejected altered bytes, lost executability, an extra directory and a link replaced by a file. Each rejected output was removed. No model or task scorer ran."
+}

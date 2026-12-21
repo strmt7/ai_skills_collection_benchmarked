@@ -15,7 +15,8 @@ behavior differs from the intended one.
 
 - Leave routing unset for distribution. Use a partition key for related events
   or a specific ID for deliberate placement. Never supply both. Keep the route
-  across every batch rollover. Preserve input order within a key and bound the
+  across every batch rollover. Preserve text IDs such as `"0"`. Validate
+  configuration before reading input. Preserve order within a key and bound the
   number of open batches. Do not promise global ordering.
 - Use `producer.create_batch()` and let `add` measure the encoded event.
   A `ValueError` on an empty batch needs investigation. Check properties,
@@ -39,8 +40,9 @@ behavior differs from the intended one.
   duplicate. Commit the effect and its deduplication record together. Use a
   stable business ID for duplicate publications. A partition and sequence
   number scoped to one stream identify a replay of the same stored event.
-- Process each partition in order. Checkpoint only the contiguous completed
-  prefix. Propagate failures and observe the client's error callback. Returning
+- Process each partition in order. Keep the batch membership and order fixed
+  across awaits. Checkpoint only the contiguous completed prefix. Never mutate
+  events in flight. Propagate failures and observe the client's error callback. Returning
   normally after logging a failure can let the next checkpoint skip it.
   For a persistent bad event, require an approved, durable quarantine record
   before advancing. On ownership loss discard stale partition state.

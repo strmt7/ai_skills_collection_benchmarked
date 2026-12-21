@@ -1,0 +1,151 @@
+{
+  "inputs": {
+    "qrels": "7480dbf936eeee9905c752a681b029bae8e13f67dcacdf4b716684ca21da83e1",
+    "queries": "e1189e402c74d11ba57af3bbc60308cc4a9b51f29f2de265e541d0599067624c",
+    "skills": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b"
+  },
+  "bindings": {
+    "predictions.jsonl": "ffdb583b09ef046e95afb54aa487ba87138384a1b80c238eada4f30ee9a37812",
+    "targets.jsonl": "fdc47d275b13739935e73fbdb78253073e3fc8c5eebf89902c1b2e8afbb7db35",
+    "ranker": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8",
+    "experiment": "5b569dc73442d77d1ce89b866142476e171ef14fc00614f196f1355a98a43e4a",
+    "previous": "bca65e9e3b5a351aa192440efa4ec8109a94de66b5383de6402c657d2c97b5b1"
+  },
+  "files": {
+    "experiment.py": "5b569dc73442d77d1ce89b866142476e171ef14fc00614f196f1355a98a43e4a",
+    "outcomes.tsv": "13ea189369629928e2533ae5a780e13c079e4f0c738b42e7d7de58523406a2ca",
+    "protocol.md": "aa6919b01b3c31734f7e1a9568f32959e8419a5c85df3c06bfa2df9784e6f183"
+  },
+  "results": {
+    "development": {
+      "all": {
+        "count": 512,
+        "baseline": {
+          "first": 407,
+          "hits": 425,
+          "present_empty": 0,
+          "absent_empty": 0,
+          "paired": 0
+        },
+        "candidate": {
+          "first": 405,
+          "hits": 423,
+          "present_empty": 6,
+          "absent_empty": 27,
+          "paired": 21
+        },
+        "hits_lost": 2,
+        "present_lists_lost": 6,
+        "absent_lists_removed": 27,
+        "passes": false
+      },
+      "same_category": {
+        "count": 256,
+        "baseline": {
+          "first": 200,
+          "hits": 207,
+          "present_empty": 0,
+          "absent_empty": 0,
+          "paired": 0
+        },
+        "candidate": {
+          "first": 199,
+          "hits": 206,
+          "present_empty": 3,
+          "absent_empty": 14,
+          "paired": 11
+        },
+        "hits_lost": 1,
+        "present_lists_lost": 3,
+        "absent_lists_removed": 14,
+        "passes": false
+      },
+      "uniform": {
+        "count": 256,
+        "baseline": {
+          "first": 207,
+          "hits": 218,
+          "present_empty": 0,
+          "absent_empty": 0,
+          "paired": 0
+        },
+        "candidate": {
+          "first": 206,
+          "hits": 217,
+          "present_empty": 3,
+          "absent_empty": 13,
+          "paired": 10
+        },
+        "hits_lost": 1,
+        "present_lists_lost": 3,
+        "absent_lists_removed": 13,
+        "passes": false
+      }
+    },
+    "replication": {
+      "all": {
+        "count": 512,
+        "baseline": {
+          "first": 385,
+          "hits": 413,
+          "present_empty": 0,
+          "absent_empty": 0,
+          "paired": 0
+        },
+        "candidate": {
+          "first": 382,
+          "hits": 409,
+          "present_empty": 4,
+          "absent_empty": 22,
+          "paired": 19
+        },
+        "hits_lost": 4,
+        "present_lists_lost": 4,
+        "absent_lists_removed": 22,
+        "passes": false
+      },
+      "same_category": {
+        "count": 256,
+        "baseline": {
+          "first": 189,
+          "hits": 204,
+          "present_empty": 0,
+          "absent_empty": 0,
+          "paired": 0
+        },
+        "candidate": {
+          "first": 187,
+          "hits": 201,
+          "present_empty": 2,
+          "absent_empty": 6,
+          "paired": 4
+        },
+        "hits_lost": 3,
+        "present_lists_lost": 2,
+        "absent_lists_removed": 6,
+        "passes": false
+      },
+      "uniform": {
+        "count": 256,
+        "baseline": {
+          "first": 196,
+          "hits": 209,
+          "present_empty": 0,
+          "absent_empty": 0,
+          "paired": 0
+        },
+        "candidate": {
+          "first": 195,
+          "hits": 208,
+          "present_empty": 2,
+          "absent_empty": 16,
+          "paired": 15
+        },
+        "hits_lost": 1,
+        "present_lists_lost": 2,
+        "absent_lists_removed": 16,
+        "passes": false
+      }
+    }
+  }
+}

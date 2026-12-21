@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-triage/findings.md",
+          "sha256": "c002df6d08253a975c7cc1ba60c541e0be8eb6855900a621f1e483bf4f1a39e0"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed pagination, newest-first detail sampling, comment analysis, priority categories and recommendations. Added waiting-party and reopened-case review.",
+          "sha256": "ba697555f86d2a2c7b91b2c6ae575c47272cfd0f676453f8e8a677c656504629",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/zendesk-queue-review/SKILL.md",
+          "sha256": "e5366c88b484efec9f660deab83a94bbf8cdbba98fe3cc4e5770417eba0a914d"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "946775c2dc79e1dfa7d717737e8a9347256050f032779d40d5c2f26bb232dad0",
+    "skill_file_sha256": "ba697555f86d2a2c7b91b2c6ae575c47272cfd0f676453f8e8a677c656504629"
+  }
+}

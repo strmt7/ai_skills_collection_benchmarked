@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-measurement/findings.md",
+          "sha256": "e47f882de18650cdc253864d37f425343f1cd7e66114b1206a1f6197166d27b9"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Gorgias filtering, pagination caps and detail sample, status totals, response and resolution timing, tag and category shares, trends and spreadsheet publishing.",
+          "sha256": "ff8ebc3892d79e95ec80906a38d23fc05bff6ce0f516bc6935975c1e2d22e356",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-queue-metrics/SKILL.md",
+          "sha256": "502ef781fff35eddeeb51fc5ed1b408e1d351744baa9a201696ca6443e0d3978"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "2316dc1417614db64972db76be83d12603c39326b07fa33a063e5350e7152d0b",
+    "skill_file_sha256": "ff8ebc3892d79e95ec80906a38d23fc05bff6ce0f516bc6935975c1e2d22e356"
+  }
+}

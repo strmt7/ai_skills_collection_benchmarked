@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "6c50bd0356529652ee35b097c35ff3d25b962589",
+  "source_sha256": {
+    "tools/_installed_search.py": "068b1e189e0c58f828e8cf9b2aaa1d6552930e51594dcae0a52eaa9f521199b2",
+    "tools/_package_library.py": "f8a7eeadbabf141383b1d1d48e01646445fa05a00ec839864f35230f0008807e",
+    "tools/package_skills.py": "306954c85e57ae7017610db2723acb86c29d335fd624d28d68ef390ea995bdca",
+    "tests/test_installed_search.py": "43f21626d70767e11cd336f846f3d736bc57ba9456d443deda60c1a080e6b95d",
+    "tests/test_package_ranking.py": "1728112e882bb4c767850471b474319933e2e11e39c0fb8ed985a7da8f321265",
+    "tests/test_package_skills.py": "4983b2b870529bef9efc05af104915e1279671c38e591679e6502202e721d1d1",
+    "docs/installation.md": "e3efd1f0d8a8800024318980b681d5da5e7b669f4f6d05f3c9f8cc9b892e41d6",
+    "docs/recognized-skill-benchmarks.md": "0ea9b1215c76b55a9d15680b0059018a7a2624e80e5e397105a42ad3894bc3aa",
+    "artifacts/research/2026-12-18/focused-retrieval/verify.py": "c41377326b1b50af7eb2f9b3363fc0ea6d3fda12eba0e47c727ffd83926850a6",
+    "tests/test_skillret_test.py": "f2d4a4dba8045b3e5069f2e434177b7f23d20fecec81fc2a19ae5f4d24d4456d",
+    "tests/test_package_search.py": "3824293e6c3440281352cacdb12579624626d70552f877f918815571b0ca8e3f",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+    "artifacts/research/2026-12-18/focused-retrieval/scores.json": "f1da252c6c6e4c922889a0715cb1f61e42da9c1bb83f4ebfb6335ab4df76a622",
+    "artifacts/research/2026-12-18/focused-retrieval/hits.tsv": "2538ad393715673c7719aef0b46eb74f898b696d079153b8991aa0999759c1cd"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_installed_search.py tests/test_package_ranking.py tests/test_package_skills.py tests/test_skillret_test.py tests/test_package_search.py",
+  "platforms": {
+    "Windows": {
+      "passed": 285,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 286
+    }
+  },
+  "scope": "Windows skipped one POSIX extraction test that passed on Linux. An initial 1,066-byte router exceeded the existing 900-byte limit. The final router uses 850 bytes. On Windows, compared two pages of five with the checkout ranking for 53 installed aliases and 64 SKILLRET test queries ordered by hashed ID. All matched, including 115 nonempty second pages. Checked 53 exact IDs. Rebuilt the prior 53-skill library with both implementations and compared all 461 files byte for byte. Replayed focused and default retrieval on 8,192 training requests with the new launcher and original replay function. The hit file matched exactly. These checks cover ordering and compatibility only.",
+  "previous_layout": {
+    "tree": "f9df59b0fd052b3b42e88865ac5107198e14b848",
+    "matching_files": 461,
+    "file_digests": "0d8ec01240489c2ba76830d485d5d9eea4821aa0b039f489d45e6f6e704e692c"
+  }
+}

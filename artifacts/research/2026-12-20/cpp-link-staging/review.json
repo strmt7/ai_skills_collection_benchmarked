@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "60c553ccc371ed397a4c4b107474f0a04f7b16a0",
+  "source_sha256": {
+    "included/improved/skills/makefile-generator-cpp/SKILL.md": "abe8cab016cc190d6ac697265fa0e02ff5e24741f0cda2aa254f60a9455c9518",
+    "included/improved/skills/makefile-generator-cpp/templates/cpp.mk": "23164db61682270981268413b1c8c4cf342d21c2b9436cf3677ec481b3b950ea",
+    "included/improved/skills/makefile-generator-cpp/test_generator.py": "1e8868572b477d09e48e45d9d90ba6996b5af6208b0ffb5e7385e34b2e807296",
+    "included/improved/skills/makefile-generator-cpp/NOTICE.md": "260489af1b03fd08b18586372ca81a59276c0d91f8797b1e1cc0138f6ea8f8a9",
+    "data/improved_skills_manifest.json": "5300436be3b14d29e1b7f655aff9ee686be623a3d27051cfc6ae09ebc16976c5",
+    "tests/test_review_pairs.py": "225c4e48d101628ac5e8c302a95ca24ee3bcc74066d9dc83e4b4519600f973a4",
+    "tests/test_service_clock.py": "f154249af3e32c40f7a8d5b10ff4db37a30eb3ceaae91897155d6e372fd906d0",
+    "tests/test_paired_usage_example.py": "73c10aa7b48f82211ea3d515a72967ec6cb3288fa9697b46542cb914e0d666f6",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_summarize_multi_task_trials.py": "e3a644d37abcac36f21bf40dcab82c2567e810839a4dbf87b62922abb030b7a4",
+    "tests/test_package_skills.py": "ec468b8c825931cf8207d383d1798498e79cba6697738287880a8847b9bbc3d4",
+    "tests/test_package_ranking.py": "d2e88c9249229da19c999a1b200bc4bd7b1639dc816ee03c709763edee2271ec",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/package_skills.py": "81db94437fb3d56f339ffc336d97df263727278b930f6058aea2cc9a44142c8f",
+    "tools/validate_improved_skills.py": "97198c1e78cf8079e5fb99e1f366622d68cb93e87a035cc2ae690c3aadac351e",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+    "tools/_installed_search.py": "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84",
+    "included/improved/skills/makefile-generator-cpp/generate.py": "2438ae368cfda2d070b1f9177ca50bba5b51625afe6285b990c9c9f3918b21e5"
+  },
+  "artifacts": {
+    "layouts.json": "0c60daa716fe4e84b93c5bde628919aff892de2b4392fdee0bd2839fd0f2957c"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_review_pairs.py tests/test_service_clock.py tests/test_paired_usage_example.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_summarize_multi_task_trials.py tests/test_package_skills.py tests/test_package_ranking.py",
+  "platforms": {
+    "Windows": {
+      "passed": 563,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 564
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Windows and Linux. POSIX extraction ran on Linux. All 16 additional generator controls passed on Linux with TASK_REQUIRE_CPP=1, GNU Make 4.3, GCC 13.3 and GNU ar 2.42. A failed linker, missing output and non-executable output preserved the previous binary. Stale staging debris was rejected and a retry published the updated program. A Linux process group interrupted mid-write left the executable unchanged. The next make -q requested a rebuild and the recovered executable returned 11 instead of 7. A separate circular dependency fixture required the repeated archive and recovered after a failed link. The direct, library and inline previews generated identical Makefiles on Windows. No model evaluation."
+}

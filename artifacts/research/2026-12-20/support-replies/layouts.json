@@ -1,0 +1,43 @@
+{
+  "layouts": {
+    "direct": {
+      "portable": 72,
+      "manifest_sha256": "0cde815291024b867661fd248c602d6761c221ffc6945a7f1a8002470a91d4e0",
+      "checked": [
+        "composio-community-support-skills-angry-customer-playbook-skill-md",
+        "composio-community-support-skills-draft-reply-skill-md",
+        "composio-community-support-skills-knowledge-search-skill-md",
+        "composio-community-support-skills-macro-builder-skill-md",
+        "composio-community-support-skills-response-templates-skill-md",
+        "composio-community-support-skills-tone-rewriter-skill-md",
+        "composio-community-support-skills-translate-ticket-skill-md"
+      ]
+    },
+    "library": {
+      "portable": 72,
+      "manifest_sha256": "31fbde60bd72232303fd8c92d99bc7473eabbb1fba218dd9327c2b841bfcf80c",
+      "checked": [
+        "composio-community-support-skills-angry-customer-playbook-skill-md",
+        "composio-community-support-skills-draft-reply-skill-md",
+        "composio-community-support-skills-knowledge-search-skill-md",
+        "composio-community-support-skills-macro-builder-skill-md",
+        "composio-community-support-skills-response-templates-skill-md",
+        "composio-community-support-skills-tone-rewriter-skill-md",
+        "composio-community-support-skills-translate-ticket-skill-md"
+      ]
+    },
+    "inline": {
+      "portable": 72,
+      "manifest_sha256": "1bbfd42a1129891620458cf52ad4d4a7984c4ee445c44ecd518b3eff76b57da2",
+      "checked": [
+        "composio-community-support-skills-angry-customer-playbook-skill-md",
+        "composio-community-support-skills-draft-reply-skill-md",
+        "composio-community-support-skills-knowledge-search-skill-md",
+        "composio-community-support-skills-macro-builder-skill-md",
+        "composio-community-support-skills-response-templates-skill-md",
+        "composio-community-support-skills-tone-rewriter-skill-md",
+        "composio-community-support-skills-translate-ticket-skill-md"
+      ]
+    }
+  }
+}

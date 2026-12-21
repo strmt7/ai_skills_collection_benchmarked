@@ -10,8 +10,7 @@ metadata:
 
 # Reusable workflow input types
 
-Apply the [mandatory agent-tool policy](../../../../docs/agent-tools.md) and
-the current project's workflow instructions. This adaptation addresses input
+This adaptation addresses input
 types only; it does not qualify the source generator's other templates.
 
 For `on.workflow_call.inputs`, GitHub requires each input's type to be
@@ -56,3 +55,40 @@ Actions tooling and review current GitHub documentation. Static linting can
 catch invalid definitions; it does not prove that a hosted run will succeed.
 The [component controls](../../../../docs/research-workflow-call-inputs.md)
 cover selected definitions and have not measured agent effectiveness.
+
+## Connect the caller
+
+Save the first example as `.github/workflows/reusable.yml`. In a second
+workflow, call it at job level and pass named inputs under `with`. A local
+`./` reference selects the same commit, so review both files together.
+
+```yaml
+name: Run the report
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [summary, detail]
+        required: true
+      verbose:
+        type: boolean
+        default: false
+jobs:
+  report:
+    uses: ./.github/workflows/reusable.yml
+    with:
+      target: ${{ inputs.target }}
+      verbose: ${{ inputs.verbose }}
+```
+
+Here the choice supplies a string. The Boolean stays typed through the
+`inputs` context. Omitting `repetitions` uses the called workflow's default.
+
+For each caller, list required keys, omitted defaults and extra keys.
+Trace every expression back to its declared type. Check a false value
+separately from omission. For example, a nonempty string such as `maybe`
+or a numeric count is a poor substitute for a Boolean even when a linter
+accepts it. Resolve ambiguous conversions at the source. When changing a
+shared contract, update affected callers and check an incompatible caller
+as a negative control. See GitHub’s [input passing rules](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#passing-inputs-and-secrets-to-a-reusable-workflow).

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-17",
+  "prior_candidate_tree": "96fed62f003a57d3cf0c08c70c21ffa7d4f0e481",
+  "source_sha256": {
+    "tools/build_crawl4ai_wheel_linux.py": "97aa4168971847a9821257d39b48a1e978e609ddb6ec9e323150921161a37d13",
+    "tools/check_benchmark_artifact.py": "1fa1c2fdddaf05c3da747f10d045b1bdcf6c05347cfdfdca95db449e505cbbec",
+    "tools/cocoindex_linux_search.py": "2a311238564e68afd8910774efd77dc52c0fa6566401a97db9b3d5b887e0e199",
+    "tools/normalize_release_sdist.py": "f52f4b0f0b3d9e6af6162832709111f94299e00fa37c70b52e7410452f2ba597",
+    "tools/qualify_trial_profile_cleanup.py": "da7aa274ff2bbbddad272e885267cb25309acf0fb9cb9392b44a5decf23b85b2",
+    "tools/report_development_plan.py": "b0d0d842a22ab23a24c9e98a85d3fa60e038c55b420a0f631cca69321e905ce5",
+    "tools/report_publisher_cohort.py": "3e0b6d9f9c982416e57d2ae2a845a8934c8fb4ac7892b744e1e3dbb05ddaf8ac",
+    "tools/report_workflow_contracts.py": "79cb0b60b62930f819023d3e6448d3ccc1290f54cf64a1202207f6348b400c13",
+    "tools/setup_cocoindex_linux.py": "9d8b1f66766ce10917af304033e844d5791a6bdb8488c22ae80847c8eb0c3b4c",
+    "tools/setup_crawl4ai_linux.py": "7e201d85cc39cd8a23517db420481bc3d47b6b98964357f0eb24cbe50d4897ec",
+    "tools/transfer_benchmark_topology.py": "8cac88fbd68d94b17f493655b91b45f1d1bb9b9a1993faed247bacf29d48931b",
+    "tools/verify_cocoindex_linux.py": "3a7f048338ca2c5d4ff41f16f7118cc52b10d852e1a8402cbdd3bfddd14c16a1",
+    "tests/test_tools_cli_contract.py": "e9900d2d86e891bb8aebcb71d090bbea3091ccbd32d7e9ea9043828ac9868fae"
+  },
+  "prior_sha256": {
+    "tools/build_crawl4ai_wheel_linux.py": "d58272f12d8742aa8bab99d2cb4aad9cfa643a9ace3597d3c63907212277060a",
+    "tools/check_benchmark_artifact.py": "69f041ff55b5d7cc193c14fd2d0ea69273544e89104367ad0a8d43d81561e3ce",
+    "tools/cocoindex_linux_search.py": "31d3643abb13f8ccd9b97f315cfc1062f978f5b73ad7ec646a2f293a45264b9d",
+    "tools/normalize_release_sdist.py": "81d43068841b5100406842fb079d61e3d62a629c2ee623769e5b1b91ff1e747d",
+    "tools/qualify_trial_profile_cleanup.py": "975bd8f3e491a3ade7543df5382a271d03cc25caa61d11add12dfd7cdeb97f1a",
+    "tools/report_development_plan.py": "b4cd83590b4842d247cf367794e07f7dce58c68493c24fb2e1f86e4cca5f5c3e",
+    "tools/report_publisher_cohort.py": "6d575ae7636148a6a497eda9bea145d9876fc010c02c21b680895b213b9d77a1",
+    "tools/report_workflow_contracts.py": "c72b5dd838128b46efbacb384bfa58a684ecba00c736f978e73d594e30ab6e0c",
+    "tools/setup_cocoindex_linux.py": "1ab235640e6b1f5ed5bf16de696a6759a91da87a3bdd37048a86b6e711076670",
+    "tools/setup_crawl4ai_linux.py": "85e6bb62df70d0e8b917a845a4b18feca13a2419ee4f55f369697d94b78e5cc9",
+    "tools/transfer_benchmark_topology.py": "9a89aa28c17e9ea54bb99743964c9d6be56a0f91382b6e6856a550368f6b746d",
+    "tools/verify_cocoindex_linux.py": "cd0545f094a336291b122df5713d2b88569ee747937c705c4e4198072375b8d8",
+    "tests/test_tools_cli_contract.py": "f62587b22cb8035ccb0f1477aaac1cb61bd15da7e43774440157278e79701fff"
+  },
+  "artifacts": {
+    "README.md": "33aec40f888f4986aa5ba8faf3e5866c513fc18b70128311add3ba643b246b32",
+    "comparison.json": "c2b2e25b246f58d9e5a4d1b181303a93cfc7f28398f3b6dd7eb6bcd987a62dcf"
+  },
+  "sources": [
+    "https://docs.python.org/3.14/library/argparse.html"
+  ],
+  "model_attempts": 0
+}

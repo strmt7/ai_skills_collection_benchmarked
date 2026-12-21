@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "07e14e9543f8133ce65962d2203b150359f82f26df5e8ded381ec5279db03c2b",
+    "skill_file_sha256": "b74954fe239796f8d28c0f189311b7cb7c7a6131660df07da9c8f916edb21538"
+  },
+  "base_phases_sha256": "37d021ab4d5f3cc8d93475d39b91065dd4848cdd34dec600b3f14a718e2b2e76",
+  "phases": {
+    "revision": {
+      "status": "complete",
+      "disposition": "Experimental customer support draft review. Keep technical QA separate. No dispatch or model comparison. The locked source category remains unchanged.",
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-reply-review/LICENSE",
+          "sha256": "f361ce8a6417652922281cbc002d9608de243e6d02c89034e330d78ccd694008"
+        },
+        {
+          "path": "included/improved/skills/support-reply-review/SKILL.md",
+          "sha256": "6c4f7e76c84a0cfff6c642912416d7530d714d5a765cf9fdc1e7d853242bbaaf"
+        },
+        {
+          "path": "included/improved/skills/support-reply-review/provenance/original-SKILL.md",
+          "sha256": "b74954fe239796f8d28c0f189311b7cb7c7a6131660df07da9c8f916edb21538"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/support-reply-review/review.json",
+          "sha256": "69331b0973f92effbb1e191de167814b7045c9b5212b6070dd5a019d846a07f3"
+        }
+      ]
+    }
+  }
+}

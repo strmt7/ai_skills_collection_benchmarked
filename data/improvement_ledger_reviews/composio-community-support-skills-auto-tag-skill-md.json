@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-triage/findings.md",
+          "sha256": "c002df6d08253a975c7cc1ba60c541e0be8eb6855900a621f1e483bf4f1a39e0"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed tag list discovery, single and batch selection, confidence examples and approval. Separated reported symptoms from inferred causes.",
+          "sha256": "19e15a1f08889b1992e803bb72560fda781a9ee94ee0806ad25c7728cd762467",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-tag-review/SKILL.md",
+          "sha256": "e2a834f9324f3ef746f7af7c8c825fb03c332ed30ed1f397470fbf6997f0c622"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "5ce8c3487b48cc2f9d25e47f2cc6bbcd448a7c99a88ce0ab4a0a1b8adff56181",
+    "skill_file_sha256": "19e15a1f08889b1992e803bb72560fda781a9ee94ee0806ad25c7728cd762467"
+  }
+}

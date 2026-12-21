@@ -1,0 +1,54 @@
+{
+  "layouts": {
+    "direct": {
+      "makefile_sha256": "bf1dc41ac6c64e9281601ee5f116041d7a8f6c96e560c6a65605edb806eae6e0",
+      "portable": 93,
+      "manifest_sha256": "b5f00c6a204903bef8dacc60a7fd24a14e948941ebd7ec67dd881386a76b29e7",
+      "checked": [
+        "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md"
+      ]
+    },
+    "library": {
+      "makefile_sha256": "bf1dc41ac6c64e9281601ee5f116041d7a8f6c96e560c6a65605edb806eae6e0",
+      "portable": 93,
+      "manifest_sha256": "d17454c4cf5e85db67862fe98aea1e02abad00359929ba0b27d07b0b0c7e5edb",
+      "checked": [
+        "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md"
+      ]
+    },
+    "inline": {
+      "makefile_sha256": "bf1dc41ac6c64e9281601ee5f116041d7a8f6c96e560c6a65605edb806eae6e0",
+      "portable": 93,
+      "manifest_sha256": "d7fcdbc56e283baf2e215fbdf86288c9a39dfddcd5a2f29a4e88a95d4d4e2a86",
+      "checked": [
+        "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md"
+      ]
+    }
+  },
+  "linux_controls": [
+    "test_distinct_extensions_keep_same_stem_objects_separate",
+    "test_executable_name_cannot_collide_with_object_directory",
+    "test_failed_configuration_cannot_replace_the_last_dependency_graph",
+    "test_failed_exclusive_copy_removes_its_incomplete_destination",
+    "test_link_only_flags_and_failed_rebuilds",
+    "test_linker_failure_is_preserved_and_no_test_target_is_invented",
+    "test_local_link_inputs_relink_without_recompilation",
+    "test_missing_template_never_creates_output",
+    "test_no_overwrite_invalid_name_and_freshness_check",
+    "test_partial_flag_change_does_not_mark_other_objects_current",
+    "test_removed_source_and_backdated_replacement_change_the_program",
+    "test_runtime_flags_reach_compilation_and_linking",
+    "test_scaffold_can_use_an_exclusive_copy_when_links_are_unavailable",
+    "test_transitive_header_change_rebuilds_and_unchanged_graph_does_not",
+    "test_write_failure_leaves_the_destination_available_for_retry"
+  ],
+  "order": {
+    "program_exit_codes": [
+      7,
+      29,
+      29
+    ],
+    "missing_repeat_failed": true,
+    "makefile_sha256": "bf1dc41ac6c64e9281601ee5f116041d7a8f6c96e560c6a65605edb806eae6e0"
+  }
+}

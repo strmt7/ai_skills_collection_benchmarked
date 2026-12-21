@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "input_record": "artifacts/research/2026-11-25/skillsbench-v1-1-grading/observations.json",
+  "input_sha256": "89377fef4d9703240238708dda540db043193ad33b3cfb31358a1300c37e6f7f",
+  "comparison_record": "artifacts/research/2026-12-18/publisher-outputs/observations.json",
+  "comparison_sha256": "020615d457fef2b7200cb86fe816ac27a9cd3846becd61fec695a3e7a36c45e3",
+  "task_files_checked": 11,
+  "wheels_checked": 7,
+  "image": "sha256:9868da1de9f4ed56f66f6f501440e23c230ea163f0636ef0e24564dcbcc1ef27",
+  "debian_packages": 73,
+  "packages_sha256": "88eb1ce69b37371ba74f72294ad85f2209d7038b8dbb283f7ee611643266b6ad",
+  "graphviz_package": "2.42.2-7+deb12u1",
+  "dot_version": "2.43.0",
+  "network_disabled_during_execution": true,
+  "producer_and_verifier_separate": true,
+  "model_attempts": 0,
+  "complete_publisher_job": false,
+  "controls": {
+    "first": {
+      "inventory": {
+        "producer": {
+          "dialogue.dot": {
+            "sha256": "86c37a8b216825c541f065a7f4abddc6c12826d9d258209c187d95e1cb29952a",
+            "size": 98919
+          },
+          "dialogue.json": {
+            "sha256": "3fe57d1ffcf51427d756fd3a5d6625980890e59c9b5d93d7d2784ef7a8c6525d",
+            "size": 62985
+          },
+          "script.txt": {
+            "sha256": "f63dcc28386cb2f963362eb78d40af75eb362945646c3c86e2a699bb2f14b409",
+            "size": 22785
+          }
+        },
+        "verifier": {
+          "dialogue.dot": {
+            "sha256": "86c37a8b216825c541f065a7f4abddc6c12826d9d258209c187d95e1cb29952a",
+            "size": 98919
+          },
+          "dialogue.json": {
+            "sha256": "3fe57d1ffcf51427d756fd3a5d6625980890e59c9b5d93d7d2784ef7a8c6525d",
+            "size": 62985
+          },
+          "script.txt": {
+            "sha256": "f63dcc28386cb2f963362eb78d40af75eb362945646c3c86e2a699bb2f14b409",
+            "size": 22785
+          }
+        }
+      },
+      "decision": {
+        "ctrf": {
+          "failed": 0,
+          "passed": 6,
+          "tests": 6
+        },
+        "official_grouped_reward": 1.0,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "failed": 0,
+          "passed": 35,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "d2509a1b979dad5c596d4c10049ab6032fd04e58f8c794b7ddf79b00706b6b2b",
+          "pytest_output": "be8e083fb9096be48d362f0c7b3e496e674441d96a9f240e3f837b635ae6363f",
+          "reward": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+        },
+        "status": "verified_reports"
+      }
+    },
+    "repeat": {
+      "inventory": {
+        "producer": {
+          "dialogue.dot": {
+            "sha256": "86c37a8b216825c541f065a7f4abddc6c12826d9d258209c187d95e1cb29952a",
+            "size": 98919
+          },
+          "dialogue.json": {
+            "sha256": "3fe57d1ffcf51427d756fd3a5d6625980890e59c9b5d93d7d2784ef7a8c6525d",
+            "size": 62985
+          },
+          "script.txt": {
+            "sha256": "f63dcc28386cb2f963362eb78d40af75eb362945646c3c86e2a699bb2f14b409",
+            "size": 22785
+          }
+        },
+        "verifier": {
+          "dialogue.dot": {
+            "sha256": "86c37a8b216825c541f065a7f4abddc6c12826d9d258209c187d95e1cb29952a",
+            "size": 98919
+          },
+          "dialogue.json": {
+            "sha256": "3fe57d1ffcf51427d756fd3a5d6625980890e59c9b5d93d7d2784ef7a8c6525d",
+            "size": 62985
+          },
+          "script.txt": {
+            "sha256": "f63dcc28386cb2f963362eb78d40af75eb362945646c3c86e2a699bb2f14b409",
+            "size": 22785
+          }
+        }
+      },
+      "decision": {
+        "ctrf": {
+          "failed": 0,
+          "passed": 6,
+          "tests": 6
+        },
+        "official_grouped_reward": 1.0,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "failed": 0,
+          "passed": 35,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "09df9fe67053361500bd12c0fa31660357fda8275861180174f2453370a10fe2",
+          "pytest_output": "64cb1d2fbc396417babfa0006525a0bb43fccb8b1326593e03efdfd668785aab",
+          "reward": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+        },
+        "status": "verified_reports"
+      }
+    }
+  }
+}

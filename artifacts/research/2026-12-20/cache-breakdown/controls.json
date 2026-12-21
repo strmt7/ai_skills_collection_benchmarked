@@ -1,0 +1,316 @@
+{
+  "plan_sha256": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5",
+  "unchanged_reports": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "report_sha256": "62932b2d70c7ba363766c953e669f4387fe59be38294d7ce103ccbd50bb0bc4d",
+  "previous_tree": "e5ac71d3b2ab24136d2f7a9164ca62d69a1f58db",
+  "cache_breakdown": {
+    "scope": "All recorded attempts, including failures and unscored slots. Differences subtract the inner condition from the outer. No price or quality adjustment.",
+    "coverage": {
+      "default": {
+        "reported": 3,
+        "missing_cache": 0,
+        "missing_usage": 0
+      },
+      "improved": {
+        "reported": 3,
+        "missing_cache": 0,
+        "missing_usage": 0
+      },
+      "karpathy": {
+        "reported": 3,
+        "missing_cache": 0,
+        "missing_usage": 0
+      }
+    },
+    "tasks": {
+      "artifact-validator-robustness": {
+        "default": {
+          "cached_input_tokens": {
+            "lower": {
+              "numerator": 870016,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": 870016,
+              "denominator": 3
+            }
+          },
+          "uncached_input_tokens": {
+            "lower": {
+              "numerator": 40654,
+              "denominator": 1
+            },
+            "upper": {
+              "numerator": 40654,
+              "denominator": 1
+            }
+          }
+        },
+        "improved": {
+          "cached_input_tokens": {
+            "lower": {
+              "numerator": 925696,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": 925696,
+              "denominator": 3
+            }
+          },
+          "uncached_input_tokens": {
+            "lower": {
+              "numerator": 108850,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": 108850,
+              "denominator": 3
+            }
+          }
+        },
+        "karpathy": {
+          "cached_input_tokens": {
+            "lower": {
+              "numerator": 800128,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": 800128,
+              "denominator": 3
+            }
+          },
+          "uncached_input_tokens": {
+            "lower": {
+              "numerator": 111131,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": 111131,
+              "denominator": 3
+            }
+          }
+        }
+      }
+    },
+    "equal_task_mean_per_attempt": {
+      "default": {
+        "cached_input_tokens": {
+          "lower": {
+            "numerator": 870016,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 870016,
+            "denominator": 3
+          }
+        },
+        "uncached_input_tokens": {
+          "lower": {
+            "numerator": 40654,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 40654,
+            "denominator": 1
+          }
+        }
+      },
+      "improved": {
+        "cached_input_tokens": {
+          "lower": {
+            "numerator": 925696,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 925696,
+            "denominator": 3
+          }
+        },
+        "uncached_input_tokens": {
+          "lower": {
+            "numerator": 108850,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 108850,
+            "denominator": 3
+          }
+        }
+      },
+      "karpathy": {
+        "cached_input_tokens": {
+          "lower": {
+            "numerator": 800128,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 800128,
+            "denominator": 3
+          }
+        },
+        "uncached_input_tokens": {
+          "lower": {
+            "numerator": 111131,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 111131,
+            "denominator": 3
+          }
+        }
+      }
+    },
+    "differences": {
+      "default": {
+        "improved": {
+          "cached_input_tokens": {
+            "lower": {
+              "numerator": -18560,
+              "denominator": 1
+            },
+            "upper": {
+              "numerator": -18560,
+              "denominator": 1
+            }
+          },
+          "uncached_input_tokens": {
+            "lower": {
+              "numerator": 13112,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": 13112,
+              "denominator": 3
+            }
+          }
+        },
+        "karpathy": {
+          "cached_input_tokens": {
+            "lower": {
+              "numerator": 23296,
+              "denominator": 1
+            },
+            "upper": {
+              "numerator": 23296,
+              "denominator": 1
+            }
+          },
+          "uncached_input_tokens": {
+            "lower": {
+              "numerator": 10831,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": 10831,
+              "denominator": 3
+            }
+          }
+        }
+      },
+      "improved": {
+        "default": {
+          "cached_input_tokens": {
+            "lower": {
+              "numerator": 18560,
+              "denominator": 1
+            },
+            "upper": {
+              "numerator": 18560,
+              "denominator": 1
+            }
+          },
+          "uncached_input_tokens": {
+            "lower": {
+              "numerator": -13112,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": -13112,
+              "denominator": 3
+            }
+          }
+        },
+        "karpathy": {
+          "cached_input_tokens": {
+            "lower": {
+              "numerator": 41856,
+              "denominator": 1
+            },
+            "upper": {
+              "numerator": 41856,
+              "denominator": 1
+            }
+          },
+          "uncached_input_tokens": {
+            "lower": {
+              "numerator": -2281,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": -2281,
+              "denominator": 3
+            }
+          }
+        }
+      },
+      "karpathy": {
+        "default": {
+          "cached_input_tokens": {
+            "lower": {
+              "numerator": -23296,
+              "denominator": 1
+            },
+            "upper": {
+              "numerator": -23296,
+              "denominator": 1
+            }
+          },
+          "uncached_input_tokens": {
+            "lower": {
+              "numerator": -10831,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": -10831,
+              "denominator": 3
+            }
+          }
+        },
+        "improved": {
+          "cached_input_tokens": {
+            "lower": {
+              "numerator": -41856,
+              "denominator": 1
+            },
+            "upper": {
+              "numerator": -41856,
+              "denominator": 1
+            }
+          },
+          "uncached_input_tokens": {
+            "lower": {
+              "numerator": 2281,
+              "denominator": 3
+            },
+            "upper": {
+              "numerator": 2281,
+              "denominator": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "enumeration": {
+    "profiles": 1728,
+    "allocations": 13824,
+    "intervals": 13824
+  },
+  "replay_sha256": "917ae775121e3a259e26b98352015c154823db79e37d65c634dd4b8377312ff6"
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "42d96a102bba09ff5d42329f9ee4344d83524d80890400f5a34259f8f1f6d7e0",
+    "skill_file_sha256": "e9507695657b05f26dd62127f1d6ff58e4015d624df65dd4d7e07f6470317393"
+  },
+  "base_phases_sha256": "1478c7888cfd9a9eece10f2f68e834838f46d2efaefa6cd35d6d071fe3fedfea",
+  "phases": {
+    "revision": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-25/tdd-portable-workflow/review.json",
+          "sha256": "cf7199c7f54ddea8bb80fc165c8b1a6852233e28a0ece9f19e7479c2f3b9b941"
+        },
+        {
+          "path": "artifacts/research/2026-11-26/test-only-assertions/review.json",
+          "sha256": "8e5f8d659a08899ca5e51feca44e9013bef3faf13871f85ab8b127df93a89543"
+        },
+        {
+          "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+          "sha256": "b21364bcb3e687a89a6132700d79474ebeefc96dbd6056875ddde3e181ecdbab"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
+          "sha256": "0a8867b881abef7f94c99c8ff57b22e3d6b897450268380acc3d78e0c0231339"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/testeval-worker/review.json",
+          "sha256": "24823c5b9895dab5329c2eb8ed618845dc2573a5c6fc0a64e3a912a93aba1e2e"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/testing-decisions/review.json",
+          "sha256": "d9c3b2604cd294afd9d9f230c0be5337f9684b974e9d5e8272aff924ce9c8af4"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/pytest-fresh-imports/review.json",
+          "sha256": "6b19651a7f405387136593afc9b554598be563e0954c005be22cabcd28f48b99"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/test-isolation/review.json",
+          "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908"
+        }
+      ],
+      "disposition": "Separate path coverage, case execution and fault detection. Check contract-sensitive inputs and assertions with controlled changes, including order and quantity when required."
+    }
+  }
+}

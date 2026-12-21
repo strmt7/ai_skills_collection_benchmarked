@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "skill_dir_sha256": "f5389c9e5096fad53c3c109d57068793508c0c732fc9803cf7d1a276a0ae1c95",
+    "skill_file_sha256": "24d6ac24476bd5f554e78dd0f6f73f781d1478b2a220989d78a8dc1283701ac5"
+  },
+  "base_phases_sha256": "2a13c7b672771fcaf8cd5ab235233310a09f00df40a9f2cfb2fa9b7cf25c5e9e",
+  "phases": {
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/mutation-testing-current/SKILL.md",
+          "sha256": "4e64d808afc95941e5e1676a0bea072639fbaa440a0145d2a1f6326b47998ea3"
+        },
+        {
+          "path": "artifacts/research/2026-11-26/mutation-campaign-controls/review.json",
+          "sha256": "5ece64cbacfd4ccc48a4591eb49cee78dfe9aabecbdb9176e9d539d2e037d2b5"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/testing-decisions/review.json",
+          "sha256": "d9c3b2604cd294afd9d9f230c0be5337f9684b974e9d5e8272aff924ce9c8af4"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/test-isolation/review.json",
+          "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908"
+        }
+      ],
+      "status": "in_progress"
+    }
+  }
+}

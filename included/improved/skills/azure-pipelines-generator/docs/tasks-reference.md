@@ -38,37 +38,34 @@ Fallback behavior:
 
 ### DotNetCoreCLI@2
 
-Build, test, package, or publish a .NET Core project.
+Use the [complete .NET pipeline](../examples/dotnet-cicd.yml) for explicit
+TRX and Cobertura publication. The shorter example here uses the .NET
+task's automatic test publisher. Do not add a second TRX publisher to it.
 
 ```yaml
 - task: DotNetCoreCLI@2
-  displayName: 'Restore NuGet packages'
   inputs:
-    command: 'restore'
-    projects: '**/*.csproj'
-
+    command: restore
+    projects: App.slnx
 - task: DotNetCoreCLI@2
-  displayName: 'Build'
   inputs:
-    command: 'build'
-    projects: '**/*.csproj'
-    arguments: '--configuration Release'
-
+    command: build
+    projects: App.slnx
+    arguments: '--configuration Release --no-restore'
 - task: DotNetCoreCLI@2
-  displayName: 'Run Tests'
   inputs:
-    command: 'test'
-    projects: '**/*Tests/*.csproj'
-    arguments: '--configuration Release --collect:"XPlat Code Coverage"'
-
+    command: test
+    projects: tests/App.Tests/App.Tests.csproj
+    publishTestResults: true
+    arguments: '--configuration Release --no-build'
 - task: DotNetCoreCLI@2
-  displayName: 'Publish'
   inputs:
-    command: 'publish'
+    command: publish
     publishWebProjects: false
-    projects: 'src/App/App.csproj'
-    arguments: '--configuration Release --output $(Build.ArtifactStagingDirectory)'
-    zipAfterPublish: true
+    projects: src/App/App.csproj
+    arguments: '--configuration Release --no-build --output "$(Build.ArtifactStagingDirectory)/app"'
+    zipAfterPublish: false
+    modifyOutputPath: false
 ```
 
 Set `publishWebProjects: false` to select the project in `projects` explicitly.
@@ -95,15 +92,16 @@ Restore, pack, or push NuGet packages.
 
 ## Node.js/JavaScript Tasks
 
-### NodeTool@0
+### UseNode@1
 
 Install a specific Node.js version.
 
 ```yaml
-- task: NodeTool@0
-  displayName: 'Use Node.js 20.x'
+- task: UseNode@1
+  displayName: 'Use Node.js 26.x'
   inputs:
-    versionSpec: '20.x'
+    versionSource: spec
+    version: '26.x'
 ```
 
 ### Npm@1
@@ -139,7 +137,7 @@ Select a Python version to run on an agent.
 - task: UsePythonVersion@0
   displayName: 'Use Python 3.11'
   inputs:
-    versionSpec: '3.11'
+    version: '3.11'
     addToPath: true
     architecture: 'x64'
 ```
@@ -147,13 +145,14 @@ Select a Python version to run on an agent.
 ### Python dependency and test commands
 
 Run pip and Pytest with the interpreter selected by `UsePythonVersion@0`.
-Include the project's test dependencies in the requirements file.
+This example assumes a src layout and pytest-cov in the test requirements.
+Use the two report tasks below in the same job with a clean checkout.
 
 ```yaml
 - script: python -m pip install -r requirements.txt
   displayName: 'Install dependencies'
 
-- script: python -m pytest tests/ --junitxml=junit/test-results.xml
+- script: python -m pytest tests/ --junitxml=junit/test-results.xml --cov=src --cov-report=xml:coverage.xml
   displayName: 'Run tests'
 ```
 
@@ -425,10 +424,12 @@ results when tests fail. [Test results task](provider-sources.md#publish-test-re
   condition: succeededOrFailed()
   inputs:
     testResultsFormat: 'JUnit'
-    testResultsFiles: '**/test-results.xml'
+    testResultsFiles: 'junit/test-results.xml'
     searchFolder: '$(System.DefaultWorkingDirectory)'
     mergeTestResults: true
     failTaskOnFailedTests: true
+    failTaskOnFailureToPublishResults: true
+    failTaskOnMissingResultsFile: true
 ```
 
 ### PublishCodeCoverageResults@2
@@ -442,7 +443,8 @@ pipeline with the SDK version selected by the project.
   displayName: Publish code coverage
   condition: succeededOrFailed()
   inputs:
-    summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/coverage.xml'
+    summaryFileLocation: '$(System.DefaultWorkingDirectory)/coverage.xml'
+    failIfCoverageEmpty: true
     pathToSources: '$(Build.SourcesDirectory)'
 ```
 

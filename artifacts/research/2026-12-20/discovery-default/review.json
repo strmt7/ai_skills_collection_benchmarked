@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "2edb1f32298dbf03ad35a77db8b8d385b1edd3f9",
+  "source_sha256": {
+    "tools/qualify_skill_inventory.py": "d66465142d54721e848b30216a74a3a982ec510e9503e4737b9a196f265f94e9",
+    "tests/test_skill_inventory.py": "37464bb971988b92347dd988d4a022fa5437f19dd2d2ad9dfd3b26d139fb7a6c",
+    "docs/native-benchmark-controller.md": "6baada57debc48ca603ceb861fa67ecac32edd51c9eaec3415b9cdb20338f9b5",
+    "tests/test_native_trial_boundary.py": "7f4b58957244edf7ef702f1cbf6eb64ed48381703a662472e51994b4704847ee",
+    "tests/test_native_trial_runner.py": "282309c7786d91ee2b4629835270eec7ad413a3bf965e7b559ed92786926db53",
+    "toolchains/bootstrap/codex.json": "e60badfeee31ea964a06a346d040e55e4d349cfa596aab4536838a5755af10e0",
+    "tools/_trial_rpc.py": "8c5865c823b30d60caa80d0c0021de63fa4dc41ab4f2e25074746400b75e3ce9"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_skill_inventory.py tests/test_native_trial_boundary.py tests/test_native_trial_runner.py",
+  "platforms": {
+    "Windows": {
+      "passed": 279
+    },
+    "Linux": {
+      "passed": 257,
+      "skipped": 22
+    }
+  },
+  "cli_version": "0.179.0",
+  "source_commit": "def35dcf1e9d26e96d542cbe87d9db15d088cb6b",
+  "host_roots_blob": "69bdf9bc9b63e2cf40d8ac64563f285781acb958",
+  "prior_discovery": {
+    "context": "cdf8e9a130ea5c8d2d0bc7afba8030a8780c0a4a99661105f78b7a930c6103a4",
+    "cli": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+    "controller": "b706bb80727cd067f6717e7b1d2c8b46ded6902d62743d6fedba21f1c56e120d",
+    "reports": {
+      "default": {
+        "outside": 35,
+        "enabled": 35,
+        "profile_agents": 35,
+        "fixtures": 0
+      },
+      "skills.include_instructions=false": {
+        "outside": 35,
+        "enabled": 35,
+        "profile_agents": 35,
+        "fixtures": 0
+      },
+      "skills.bundled.enabled=false": {
+        "outside": 35,
+        "enabled": 35,
+        "profile_agents": 35,
+        "fixtures": 0
+      },
+      "disabled": {
+        "outside": 35,
+        "enabled": 0,
+        "profile_agents": 35,
+        "fixtures": 0
+      },
+      "controls": {
+        "mode": "discovery",
+        "ok": false,
+        "observed_fixture_entrypoints": 3,
+        "prompt_requests": 0
+      }
+    },
+    "model_requests": 0
+  },
+  "default_exit": 3,
+  "default_result": {
+    "mode": "discovery",
+    "ok": false,
+    "observed_fixture_entrypoints": 3,
+    "prompt_requests": 0,
+    "empty_discovery_required": true,
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+    "context_sha256": "cdf8e9a130ea5c8d2d0bc7afba8030a8780c0a4a99661105f78b7a930c6103a4",
+    "controller_sha256": "d66465142d54721e848b30216a74a3a982ec510e9503e4737b9a196f265f94e9"
+  },
+  "explicit_suppression_result": {
+    "mode": "requests",
+    "ok": true,
+    "initial_names": 38,
+    "updated_names": 39,
+    "outside_enabled_with_controls": 0,
+    "protected_fixture_entrypoints": 3,
+    "drift_rejected_before_launch": [
+      "relocated",
+      "added"
+    ],
+    "transient_changes_rejected": 4,
+    "global_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "project_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "suppressed_project_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "distinct_sessions": 18,
+    "matched_requests": [
+      "startup",
+      "empty",
+      "baseline",
+      "intervention",
+      "replacement",
+      "refrozen"
+    ],
+    "empty_discovery_required": false,
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+    "context_sha256": "cdf8e9a130ea5c8d2d0bc7afba8030a8780c0a4a99661105f78b7a930c6103a4",
+    "controller_sha256": "d66465142d54721e848b30216a74a3a982ec510e9503e4737b9a196f265f94e9"
+  },
+  "scope": "The previous default and the explicit diagnostic produced identical results apart from the controller digest. Default, explicit empty and discovery-only invocations now stop before requests on this shared Windows worker. All Linux skips exercised Windows-only capabilities and passed on Windows. No clean worker, signed-in trial or model gain established."
+}

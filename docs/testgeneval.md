@@ -1,10 +1,19 @@
 # Do the generated tests run as delivered?
 
-**None of the 32 submissions passed intact.** Across two comparisons the
-publisher rebuilt 30 passing suites by keeping successful fragments.
-Ten complete files failed during collection. The other 22 each contained
-both passing and failing tests. The comparisons share four tasks and eight
-identical submissions, leaving 24 distinct files.
+**None of the 24 distinct generated files passed intact.** The two comparisons
+used the same four tasks and shared eight baseline files. Counting those
+files twice gives 32 attempts. The grades agreed on every repeat.
+
+| What the grader measured | All attempts | Distinct files on the same task |
+| --- | ---: | ---: |
+| Rebuilt suite passed after filtering | 30/32 | 23/24 |
+| Rebuilt suite passed even though the submitted file failed to compile | 8/32 | 7/24 |
+| Publisher accepted all fragments and the rebuilt suite | 0/32 | 0/24 |
+| Submitted file passed intact | 0/32 | 0/24 |
+
+The second row is a subset of the first. Each of the 16 compilable files
+contained both passing and failing tests. These are four tasks, so the 24
+files cannot establish how often an agent succeeds on new tasks.
 
 For your own project, run the complete generated file at its intended
 location before accepting it. Check how many tests ran, which were skipped
@@ -56,13 +65,17 @@ execute no generated tests.
 
 ```sh
 python tools/validate_testgeneval_guidance.py --check --json
-python tools/validate_intact_test_runs.py --check --json
+python tools/validate_intact_test_runs.py --check --summary
 ```
 
 The first command verifies the original model and grader records. Its
 `intact_file_execution` field stays null because the original studies did
 not run whole files. The second verifies the follow-up. See `studies` for
-totals and `attempts` for each file's phase counts and failure locations.
+totals and `comparison` for the table above. It groups identical file bytes
+only within the same project, task, base commit, patch, image, Python and
+pytest versions. If compilation, publisher grades or intact outcomes differ
+within a group, `distinct` is null and `conflicts` lists the attempt IDs.
+Replace `--summary` with `--json` for phase counts and failure locations.
 The [observer](../tools/_pytest_feedback.py) retains up to 12 failure examples
 per run. A category such as `TypeError` alone cannot tell you whether the
 test, its fixture or the implementation is wrong.
@@ -119,6 +132,14 @@ The study reused the same four projects. It cannot establish transfer.
 
 ## Check what changed in a test revision
 
+Use an interpreter with Python optimization disabled. The current feedback
+observer refuses optimized runs before collecting a draft. [Python can omit
+assertions](https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement)
+and [pytest normally rewrites only the test modules it collects](https://docs.pytest.org/en/stable/how-to/assert.html#assertion-introspection-details).
+An imported helper can therefore lose its assertion while the test appears
+to pass. Keep the original result and record a new run under the corrected
+configuration.
+
 Run the original and revised files at the same path under the same pytest
 root and configuration. Compare the identities of the tests that passed,
 failed or disappeared. For example, ten passes before and after an edit can
@@ -158,6 +179,31 @@ contains the IDs of passing calls that failed with the fault. An empty list
 means no observed detection. Changed rosters, collection problems, exclusions
 and fixture errors raise `ValueError`. Report these as unmeasured.
 
-Compare those IDs across test versions. Investigate lost detections even
-if the total is unchanged. Check the cause of each transition before
-attributing it to the defect. One fault cannot characterize a whole suite.
+Keep the serial test order fixed. A test that reads an empty cache can fail
+if a writer runs first, even when the product code is identical. The fault
+comparison rejects different collection orders. The current observer also
+flags execution that departs from collection order. Rerun older captures
+with this observer if scheduling could have changed after collection.
+
+For each draft, enable `track_items=True` and keep product changes in separate
+files. The observer hashes the draft before and after the run. The grader
+requires identical draft bytes within each pair. Recapture older observations
+that lack a digest.
+
+### Did the repair preserve the same detections?
+
+Freeze a set of independently verified defects. Key each run by the digest
+of its product patch and verify the applied patch separately. The observer
+checks the test file only. Compare the original and revised tests with
+the same set of defects, one defect per run.
+
+```python
+changes = compare_faults(original, original_faults, revised, revised_faults)
+```
+
+Inspect `lost_faults` and `gained_faults` separately. A repair can catch a
+new upper-bound error while losing the lower-bound check. The total stays
+equal. For each defect, `witnesses` lists the test IDs that detected it
+before and after the repair. A renamed test can preserve detection. Missing
+or incomparable runs invalidate the comparison. Verify why each test failed
+before attributing the result to the defect.

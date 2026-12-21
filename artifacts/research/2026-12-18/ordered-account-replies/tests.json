@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_trial_account_readiness.py": "b3c79d2ce6e315ddf118d50fb7b753299b178a8e519d1215e0a61a69d78ee7a9",
+    "tests/test_native_readiness_command.py": "d7509604c348ea8856c3d919ac960a08d764903ec4ecb35ed15ca29f48b694d8"
+  },
+  "outcomes": {
+    "tests.test_native_readiness_command.test_cli_exit_distinguishes_metadata_rejection_from_harness_failure[eligible-0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_cli_exit_distinguishes_metadata_rejection_from_harness_failure[harness_error-2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_cli_exit_distinguishes_metadata_rejection_from_harness_failure[ineligible-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_cli_forwards_profile_policy_to_probe[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_cli_forwards_profile_policy_to_probe[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_cli_reports_setup_failure_without_native_error_text": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_readiness_cannot_modify_authentication_runtime_or_tracked_source[ancestor]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_readiness_cannot_modify_authentication_runtime_or_tracked_source[auth]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_readiness_cannot_modify_authentication_runtime_or_tracked_source[existing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_readiness_cannot_modify_authentication_runtime_or_tracked_source[runtime]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_readiness_cannot_modify_authentication_runtime_or_tracked_source[tracked]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_readiness_publishes_its_metadata_outcome_without_running_a_trial[eligible]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_readiness_publishes_its_metadata_outcome_without_running_a_trial[harness_error]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_readiness_publishes_its_metadata_outcome_without_running_a_trial[ineligible]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_readiness_refuses_a_legacy_provider_before_creating_evidence": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_source_drift_invalidates_an_otherwise_eligible_metadata_check": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_summary_preserves_the_full_readiness_record[eligible-0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_summary_preserves_the_full_readiness_record[harness_error-2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_native_readiness_command.test_summary_preserves_the_full_readiness_record[ineligible-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_ambiguous_native_stream_cannot_qualify_an_account[duplicate]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_ambiguous_native_stream_cannot_qualify_an_account[future]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_ambiguous_native_stream_cannot_qualify_an_account[late]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_ambiguous_native_stream_cannot_qualify_an_account[truncated]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_any_explicit_catalog_substitution_withholds_readiness[0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_any_explicit_catalog_substitution_withholds_readiness[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_any_explicit_catalog_substitution_withholds_readiness[]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_any_explicit_catalog_substitution_withholds_readiness[catalog4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_any_explicit_catalog_substitution_withholds_readiness[catalog5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_any_explicit_catalog_substitution_withholds_readiness[private-catalog-path-canary]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_clean_profile_mode_rechecks_each_completed_operation[after_metadata]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_clean_profile_mode_rechecks_each_completed_operation[after_signin]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_clean_profile_mode_rechecks_each_completed_operation[clean]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_clean_profile_mode_rejects_before_login_status[AGENTS.md-global_instructions_present]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_clean_profile_mode_rejects_before_login_status[AGENTS.override.md-global_instructions_present]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_clean_profile_mode_rejects_before_login_status[rules/personal.rules-global_rules_present]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_clean_profile_mode_rejects_before_login_status[skills/personal/SKILL.md-skills_directory_not_empty]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_clean_stable_config_does_not_export_profile_or_prove_remote_catalog_entitlement": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_comparison_includes_origin_and_full_typed_values[boolean-type]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_comparison_includes_origin_and_full_typed_values[instructions]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_comparison_includes_origin_and_full_typed_values[origin]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_protocol_failures_are_not_metadata_confirmation[catalog-omitted]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_protocol_failures_are_not_metadata_confirmation[effort]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_protocol_failures_are_not_metadata_confirmation[error]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_protocol_failures_are_not_metadata_confirmation[layers]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_protocol_failures_are_not_metadata_confirmation[missing-config]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_protocol_failures_are_not_metadata_confirmation[model]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_protocol_failures_are_not_metadata_confirmation[none]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_protocol_failures_are_not_metadata_confirmation[origins]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_configuration_protocol_failures_are_not_metadata_confirmation[provider]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_current_metadata_requires_no_claim_of_refresh_or_full_trial_qualification": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_fragmented_native_replies_and_notifications_are_parsed_once": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_incomplete_or_invalid_native_execution_is_never_readiness[accounting]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_incomplete_or_invalid_native_execution_is_never_readiness[boolean-counter]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_incomplete_or_invalid_native_execution_is_never_readiness[cleanup]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_incomplete_or_invalid_native_execution_is_never_readiness[cursor-cycle]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_incomplete_or_invalid_native_execution_is_never_readiness[early-exit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_incomplete_or_invalid_native_execution_is_never_readiness[exit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_incomplete_or_invalid_native_execution_is_never_readiness[oversized-page]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_metadata_probe_checks_shared_signin_without_admitting_a_subject[AGENTS.md]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_metadata_probe_checks_shared_signin_without_admitting_a_subject[AGENTS.override.md]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_missing_blocked_or_non_boolean_usage_is_never_permission[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_missing_blocked_or_non_boolean_usage_is_never_permission[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_missing_blocked_or_non_boolean_usage_is_never_permission[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_missing_blocked_or_non_boolean_usage_is_never_permission[allowed4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_missing_blocked_or_non_boolean_usage_is_never_permission[allowed5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_missing_blocked_or_non_boolean_usage_is_never_permission[true]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_model_inventory_pagination_is_consumed_before_admission": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_native_configuration_failures_withhold_metadata_eligibility_and_private_values[config-catalog-selected_profile_catalog_override]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_native_configuration_failures_withhold_metadata_eligibility_and_private_values[config-drift-configuration_changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_native_configuration_failures_withhold_metadata_eligibility_and_private_values[config-error-configuration_unconfirmed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_native_omitted_optional_layers_and_explicit_null_have_the_same_snapshot_meaning[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_native_omitted_optional_layers_and_explicit_null_have_the_same_snapshot_meaning[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_native_preflight_has_no_subject_turn_token_export_or_raw_metadata_artifact": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[account-error]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[account-id-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[account-key]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[account-none]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[confirmation-other]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[effort-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[model-duplicate]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[model-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[model-selector-other]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[models-error]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[models-malformed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[partial-page]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[quota-error]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[quota-id-missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_partial_or_mismatched_native_evidence_is_not_admission[quota-id-other]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_raw_metadata_capture_rejects_oversized_output_before_retaining_it": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_readiness_keeps_disposable_scratch_separate_from_evidence[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_readiness_keeps_disposable_scratch_separate_from_evidence[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_readiness_rejects_non_native_provider_before_credential_or_process_use": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_readiness_retains_issues_from_both_profile_observations": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_required_native_protocol_evidence_is_not_inferred_from_omission[native-auth]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_trial_account_readiness.test_required_native_protocol_evidence_is_not_inferred_from_omission[pagination-state]": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

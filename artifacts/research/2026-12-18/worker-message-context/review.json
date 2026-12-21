@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "8ef9810d1d09275090e65f7bda961b1eecd3a6f8",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "956bdd56e90a3d1b6d4c7bd7428337ad495e68ebd82bb5e710e160c0a6203086",
+    "tests/test_report_worker_context.py": "1b3c43d772c6ea2bd5f7c1a6c19dac6ca09e41ca798d7faadc0b825af17439ac",
+    "tools/report_worker_context.py": "0a5b360bc8d0571b3580170975c9295bc7ef857d59d8222a6dd3d65630bd431c"
+  },
+  "artifacts": {
+    "tests.json": "93a31b19878e66c24010d78b320ad3d5f09b9a19fb37763fc9e74ef612272d8f"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 99
+    },
+    "Linux": {
+      "passed": 99
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Two previously captured offline comparisons supplied 32 scripted sessions across four workers. The report replayed both layouts against tree 89d4f15b7694fe8fa9f4e4c87d98501835f6abb8 with the same 48 maintained exports. Direct listing overhead was 3895 UTF-8 bytes and library overhead was 600. These observations measure first-request message text only. No model evaluation or hosted run."
+}

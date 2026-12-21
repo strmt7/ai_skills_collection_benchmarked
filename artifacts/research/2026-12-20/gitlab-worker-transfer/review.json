@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "aa552333b2f05fca0e7f65c2f9205fdbbbc9d401",
+  "source_sha256": {
+    "docs/native-source-topology.md": "57eaf919fafddc56c579307406af6c2ac97cc41dc96e1897610d4b19d53965f9",
+    "tests/test_transfer_benchmark_topology.py": "c15c75a56de922b6d2ce422111df2d47816e16f232df6dad92a6972396dd38a2",
+    "tests/test_transfer_benchmark_submission.py": "bb33b44f52c42fa7de108ed9d3a39fa93309e8b7390f61ff0a31371382ba5a30",
+    "artifacts/research/2026-12-03/gitlab-source-handoff/reproduce.py": "be99fb21352d81e7bcc6821c98e4eb95e72d2f22c3993245f4867679393ad6b9",
+    "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/reproduce.py": "566f3be968c3dbfb7c1e17f0a6fabc579cbd6d176883b18363dbd971a489716f",
+    "tools/transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+    "tools/transfer_benchmark_topology.py": "a24bd8f5fefce11fe3d3213c0721f2ecbd44991d3745679c6840e52f6fb84236",
+    "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+    "tools/_trial_protocol.py": "dd65ef1ab2ca50003504647ba14f9fb7b6fcbffcd2f8c4777dba940cc2c5e885",
+    "tools/_trial_collection_policy.py": "73150c139d5b46117b2bc0531947e342db17ddcc58c260b6e142ec07701fc0c6",
+    "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+    "tools/_trial_provider.py": "f8b35a67b28a8e9fdb6a83ddd6d2a5012e6e76d81965ab2fc031d5332b600894",
+    "tools/_trial_signin.py": "1c5ad83f45b034948516c49c3085a5ba5130135abcf2c434d2d557cf88cc0741",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+    "tools/_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "artifacts/research/2026-12-13/gitlab-offline-inputs/controls.json": "680cb05cf67275014ce68581ae19742010051b23e3e9537870578a8b5f5e896a"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_transfer_benchmark_topology.py tests/test_transfer_benchmark_submission.py",
+  "platforms": {
+    "Windows": {
+      "skipped": 32,
+      "passed": 31
+    },
+    "Linux": {
+      "passed": 63
+    }
+  },
+  "image_id": "sha256:44c605245df138af5788a5b99e20327e0450a4670550d0fcc3474880a1f6d06e",
+  "resources": {
+    "cpu_count": 2,
+    "executable_workspace": false,
+    "memory_bytes": 6442450944,
+    "pids_limit": 48,
+    "repository_bytes": 16777216,
+    "repository_executable": false,
+    "repository_workspace": false,
+    "task_workspace": false,
+    "tmpfs_bytes": 4294967296
+  },
+  "policy": {
+    "excluded_directory_names": [
+      ".mypy_cache",
+      ".pytest_cache",
+      ".ruff_cache",
+      "__pycache__"
+    ],
+    "max_depth": 32,
+    "max_directories": 12200,
+    "max_file_bytes": 8388608,
+    "max_files": 66000,
+    "max_total_bytes": 536870912,
+    "max_total_path_bytes": 4194304,
+    "policy_version": 3,
+    "timeout_seconds": 300
+  },
+  "reference_sha256": {
+    "lib/gitlab/ci/pipeline_template_generator.rb": "9b873cc5e7978fc3606068f97d41d8cc395664e5b51ec62977506f4e060b7617",
+    "lib/gitlab/ci/stage_definitions.rb": "14a8b672630d6cafc90a4da4efe672d611af72474701ead5a5e57c51800b322f",
+    "spec/lib/gitlab/ci/pipeline_template_generator_spec.rb": "65d54d6ac561863c8cffc24d9d74a3aaf9a7f8c358306db0ac29e04fe698b131"
+  },
+  "worker_sha256": "92fc8dad703cc29e04f5319522a818cd58c409fca46053c8b4b6ecadd506bbfd",
+  "chunk_limit_bytes": 1048576,
+  "conditions": {
+    "pristine": [
+      {
+        "closed": true,
+        "result": {
+          "archive": "76840a5fa2811b42ef1b392fd445cb6c32e596e13e20642db39391c605ca9bae",
+          "base": "e558cf1580ac2f860f3e4336391f9fa9f445e066ac0a0f86104f10c0b47a6d6d",
+          "sizes": {
+            "capture.json": 10336867,
+            "delta.tar": 10240,
+            "topology.json": 11391
+          },
+          "submission": "e558cf1580ac2f860f3e4336391f9fa9f445e066ac0a0f86104f10c0b47a6d6d",
+          "topology": "33b4963c1df7c79bbb4bf77387b2c9db65d585d4b2593bdb406bd497bfcca559",
+          "writes": 0
+        },
+        "role": "produce",
+        "stage_sha256": "382331d2d8fc23bbc98e6c31b343b6b24a6c8259c7fd87523eddad3791538023",
+        "worker_sha256": "2dc2acf322f4f8f76a3f2a5a0c6837f894a9e04d5dddc48a856b957f49d3b3f3"
+      },
+      {
+        "closed": true,
+        "result": {
+          "archive": "76840a5fa2811b42ef1b392fd445cb6c32e596e13e20642db39391c605ca9bae",
+          "base": "e558cf1580ac2f860f3e4336391f9fa9f445e066ac0a0f86104f10c0b47a6d6d",
+          "bytes": 503660899,
+          "files": 65786,
+          "sizes": {
+            "capture.json": 10336867,
+            "delta.tar": 10240,
+            "topology.json": 11391
+          },
+          "submission": "e558cf1580ac2f860f3e4336391f9fa9f445e066ac0a0f86104f10c0b47a6d6d",
+          "topology": "33b4963c1df7c79bbb4bf77387b2c9db65d585d4b2593bdb406bd497bfcca559",
+          "tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+          "writes": 0
+        },
+        "role": "receive",
+        "stage_sha256": "591a4bfc976c5ac3a4ee7c79cb0c918bc7fa6cc601fdf42c3f086d50e2ae4040",
+        "worker_sha256": "410e8129d2a01c91a161146075a828ad052ed311c47eaca1fa0e7865ba7ce8a9"
+      }
+    ],
+    "reference": [
+      {
+        "closed": true,
+        "result": {
+          "archive": "5f848cbf51bfbd84b503b3b429a21e2c9cd205524f2c66778a018e1bebad2269",
+          "base": "e558cf1580ac2f860f3e4336391f9fa9f445e066ac0a0f86104f10c0b47a6d6d",
+          "sizes": {
+            "capture.json": 10337280,
+            "delta.tar": 20480,
+            "topology.json": 11391
+          },
+          "submission": "e44f369679306a2d83fd492d36d5c8948dc8ab2415bda1c4e793001bfdebb0c1",
+          "topology": "b726c0082941c4b88b3e195ea750baff4c54830349a2f85e3285a9909561b3ec",
+          "writes": 3
+        },
+        "role": "produce",
+        "stage_sha256": "b742b1f58f86ce1e1eb45b2ad2820c0d2ef0538a4ebb4d80b5e6d13cd0f46216",
+        "worker_sha256": "bbc6ee01b44c67a927daa1043b563a6df4dccc718a0d1d96a118d64b7c42945c"
+      },
+      {
+        "closed": true,
+        "result": {
+          "archive": "5f848cbf51bfbd84b503b3b429a21e2c9cd205524f2c66778a018e1bebad2269",
+          "base": "e558cf1580ac2f860f3e4336391f9fa9f445e066ac0a0f86104f10c0b47a6d6d",
+          "bytes": 503667872,
+          "files": 65789,
+          "sizes": {
+            "capture.json": 10337280,
+            "delta.tar": 20480,
+            "topology.json": 11391
+          },
+          "submission": "e44f369679306a2d83fd492d36d5c8948dc8ab2415bda1c4e793001bfdebb0c1",
+          "topology": "b726c0082941c4b88b3e195ea750baff4c54830349a2f85e3285a9909561b3ec",
+          "tree": "13dc4c9e157a7d7f5e55235f92c5a8ada01b57aa",
+          "writes": 3
+        },
+        "role": "receive",
+        "stage_sha256": "ee915e89cb49d104510ed5ba860714d9ee7af02f0ac4720f666c9ae7f5a67be8",
+        "worker_sha256": "c50cfcd9b00cd791b7f39100f23e65a9a7a5c96e4c2549925b985dd04aff7568"
+      }
+    ]
+  },
+  "scope": "Four serial disposable workers. Each producer closed before a separate receiver reconstructed the pinned source with the transferred capture, topology and archive. Verified file identities, modes and cleanup. Reference transfer digests match the earlier shared grading control. No model or grader ran in this transfer check."
+}

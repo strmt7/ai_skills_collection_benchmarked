@@ -164,10 +164,22 @@ def observe(controls: dict[str, Any]) -> None:
     observe_released_handle(recovered)
 
 
-def main(argv: list[str] | None = None) -> int:
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``qualify_trial_profile_cleanup.py``.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--revision", required=True)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
     args = parser.parse_args(argv)
     if sys.platform != "win32" or not re.fullmatch(r"[a-f0-9]{40}", args.revision):
         parser.error("The control requires native Windows and a full lowercase Git revision")

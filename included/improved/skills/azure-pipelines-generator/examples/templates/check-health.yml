@@ -1,0 +1,18 @@
+# Linux agent. The application must respond directly with HTTP 2xx.
+parameters:
+  - name: url
+    type: string
+
+steps:
+  - bash: |
+      set -eu
+      status=$(curl --disable --silent --show-error --output /dev/null \
+        --connect-timeout 5 --max-time 20 --write-out '%{http_code}' -- "$HEALTH_URL")
+      case "$status" in
+        2[0-9][0-9]) printf 'Health check passed (HTTP %s)\n' "$status" ;;
+        *) printf 'Health check failed (HTTP %s)\n' "$status" >&2; exit 1 ;;
+      esac
+    displayName: Check application health
+    timeoutInMinutes: 1
+    env:
+      HEALTH_URL: ${{ parameters.url }}

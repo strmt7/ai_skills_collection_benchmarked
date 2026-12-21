@@ -1,0 +1,43 @@
+{
+  "template_sha256": "1dcbf855ecc16acdfd25de3991df9da206fd5c8ef149c20ed626ed3746cd6de2",
+  "node_archive_sha256": "382e7f8a496c242fcfa2063d23d7904cb5b0629a6cb059e26548f047511e41ae",
+  "lock_sha256": "f10417c5b0d6f0bf15a2064d3e13c711f591260122537115e4ced4b0748ed27e",
+  "runs": {
+    "pass": {
+      "status": 0,
+      "failures": 0,
+      "file": "sum.js",
+      "xml": [
+        "tests.xml",
+        "cobertura-coverage.xml"
+      ]
+    },
+    "fail": {
+      "status": 1,
+      "failures": 1,
+      "file": "sum.js",
+      "xml": [
+        "tests.xml",
+        "cobertura-coverage.xml"
+      ]
+    },
+    "retry": {
+      "status": 0,
+      "failures": 0,
+      "file": "sum.js",
+      "xml": [
+        "tests.xml",
+        "cobertura-coverage.xml"
+      ]
+    },
+    "missing": {
+      "status": 1,
+      "xml": []
+    }
+  },
+  "node": "v26.15.1",
+  "npm": "11.21.3",
+  "jest": "30.5.2",
+  "jest-junit": "17.0.0",
+  "fresh_directories": 4
+}

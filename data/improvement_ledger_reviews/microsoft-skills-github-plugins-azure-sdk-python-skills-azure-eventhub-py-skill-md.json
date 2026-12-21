@@ -68,13 +68,38 @@
         },
         {
           "path": "included/improved/skills/azure-eventhub-python/SKILL.md",
-          "sha256": "817e635af2a19e00d6e32ca0ffc0f9455e31f28ced32d24dcc72ce383199b615",
-          "scope": "Portable producer and checkpoint guidance. Live service qualification remains open."
+          "sha256": "698a246577da690497074e41553b2c20d4ec6c19d322a4a90a53334b7b61fd3e",
+          "scope": "Revised Python application guide. Local tests only. Live qualification remains open."
         },
         {
           "path": "artifacts/research/2026-12-15/eventhub-python-delivery/review.json",
           "sha256": "971e953de81474f6aa773e38e64b993df32150f0d3ac8729049a6cfc6cc7eba3",
           "scope": "Offline controls only. No Azure service, credentials, actual ownership transfer, durable writes, model trial or performance comparison. Private SDK observations describe the tested version only."
+        },
+        {
+          "path": "artifacts/research/2026-12-17/messaging-replay/review.json",
+          "sha256": "fab5f50d5f33011b4bd5a85a36873ab3ab9a5920b9273003eaadae29330d1bf6",
+          "scope": "Offline input validation, interrupted delivery and durable replay. No live service or agent evaluation."
+        },
+        {
+          "path": "included/improved/skills/azure-eventhub-python/references/recovery.md",
+          "sha256": "5ba2b55cbc11f032d668395efdb415224429584fa3e569ad0a1018963500b646",
+          "scope": "Event Hubs batch membership during suspended writes and checkpoint selection. Offline only."
+        },
+        {
+          "path": "included/improved/skills/azure-eventhub-python/examples/consume.py",
+          "sha256": "0d7f52616c3b0449516ab61f71a78b9a76881befdb17deae5474b5043b0be48b",
+          "scope": "Event Hubs batch membership during suspended writes and checkpoint selection. Offline only."
+        },
+        {
+          "path": "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
+          "sha256": "17dc8489dab2b7055fc2800e17fe024ad8a3b0d2fff3444d3df9abbb26eb1847",
+          "scope": "Event Hubs batch membership during suspended writes and checkpoint selection. Offline only."
+        },
+        {
+          "path": "tests/test_eventhub_delivery.py",
+          "sha256": "22afb713b2df58a324fcf980edf42a44b91be4ac30c1376c370945173deac78b",
+          "scope": "Event Hubs batch membership during suspended writes and checkpoint selection. Offline only."
         }
       ],
       "status": "in_progress"

@@ -27,3 +27,20 @@ native results remain in independent host evidence; the
 Actionlint is a static checker, not a GitHub-hosted execution of the generated
 example; successful linting does not establish that a workflow runs correctly
 or that an agent will select or use the skill.
+
+## Check both files together
+
+The [December review](../artifacts/research/2026-12-18/workflow-pairs/review.json)
+uses the same 16 original inputs and adds nine local caller pairs. Four pairs
+lint cleanly, including the example in the skill. Five produce a specific
+caller diagnostic for a missing key, unknown key or wrong number input.
+A tool error or an unrelated diagnostic fails the check. The runner needs
+Git to create a disposable repository for local workflow resolution.
+
+Two more cases document a limit of actionlint 1.7.12. It accepts both a
+string literal and a numeric expression where the called workflow declares
+a Boolean. The results list these under `undetected_type_mismatches`.
+Review types against [GitHub's passing rules](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows#passing-inputs-and-secrets-to-a-reusable-workflow)
+even when lint is clean. The [Windows](../artifacts/research/2026-12-18/workflow-pairs/windows.json)
+and [Linux](../artifacts/research/2026-12-18/workflow-pairs/linux.json)
+observations agree. No hosted workflow or model ran for this comparison.

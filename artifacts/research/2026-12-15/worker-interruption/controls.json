@@ -1,0 +1,574 @@
+{
+  "scripted_sessions": [
+    {
+      "report": {
+        "ok": true,
+        "scope": "offline_scripted_worker_commands",
+        "client_version": "0.177.4",
+        "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+        "model_inferences": 0,
+        "complete_trial_boundary_qualified": false,
+        "processes_sha256": "2a146baa656883b818d1c3577ded310ec6b967a8a4ffc8f3bc17b4d198460fe6",
+        "stage_sha256": "0980f8bdba3aa276ffc31cbfc7e7bad336ff0198536b2af19deaf7b767693dca",
+        "capture_sha256": "426ed93920a5acf591abb26449164825891bc3e06fd1606fe46f3a718fea7c49",
+        "stderr_sha256": "14db8d554c621bcdd23cfaf056af7a5c0fde11f3808a46670d5e61daafb9e085",
+        "namespace_warnings": 4,
+        "inputs": {
+          "worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+          "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+          "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+          "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+          "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+          "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+          "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+          "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425"
+        },
+        "source_sha256": {
+          "qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+          "_command_evidence.py": "5eb0c84d50976a67ecade01aee45c4c762cb4dd891b852f60d67bb7bbf996567",
+          "qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+          "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+          "_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+          "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+        },
+        "observations": {
+          "inventory": {
+            "empty": 0
+          },
+          "sessions": 3,
+          "direct_timeout_exit_code": 124,
+          "turn_status": "interrupted",
+          "pids_present_at_interrupt": 2,
+          "remaining_after_timeout": 0,
+          "remaining_after_shutdown": 0,
+          "direct_and_nested_exit_codes": [
+            0,
+            17
+          ],
+          "cwd": "/workspace/project"
+        }
+      },
+      "timeout_ms": 407,
+      "session_ms": 657
+    },
+    {
+      "report": {
+        "ok": true,
+        "scope": "offline_scripted_worker_commands",
+        "client_version": "0.177.4",
+        "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+        "model_inferences": 0,
+        "complete_trial_boundary_qualified": false,
+        "processes_sha256": "e1cd72c11e7a2d43fff7493729620728feb8b48dc82374be73410377d8284aed",
+        "stage_sha256": "5b6bf39a56889448e7c59cb22261581ea070192221c1f578e6f5ce62d42db2b9",
+        "capture_sha256": "c779c107db6749a65d813967ef5883770da148c1e7d57f517922c41facec8a4a",
+        "stderr_sha256": "e5972fce62c4087b597874a52c01db27bd3bd395e6004f23fccfd16b33c8bf30",
+        "namespace_warnings": 4,
+        "inputs": {
+          "worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+          "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+          "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+          "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+          "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+          "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+          "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+          "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425"
+        },
+        "source_sha256": {
+          "qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+          "_command_evidence.py": "5eb0c84d50976a67ecade01aee45c4c762cb4dd891b852f60d67bb7bbf996567",
+          "qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+          "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+          "_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+          "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+        },
+        "observations": {
+          "inventory": {
+            "empty": 0
+          },
+          "sessions": 3,
+          "direct_timeout_exit_code": 124,
+          "turn_status": "interrupted",
+          "pids_present_at_interrupt": 2,
+          "remaining_after_timeout": 0,
+          "remaining_after_shutdown": 0,
+          "direct_and_nested_exit_codes": [
+            0,
+            17
+          ],
+          "cwd": "/workspace/project"
+        }
+      },
+      "timeout_ms": 407,
+      "session_ms": 671
+    }
+  ],
+  "model_attempts": 0,
+  "rejected_per_run": {
+    "direct_timer": "Wrong timeout command",
+    "missing_pid": "Invalid process pair",
+    "late": "Invalid command duration",
+    "exit": "Wrong direct command result",
+    "foreign": "Command cleanup failed",
+    "remaining": "Command cleanup failed",
+    "target": "Wrong interrupt target",
+    "reply": "too many values to unpack (expected 1, got 2)",
+    "protocol": "Wrong interrupt target",
+    "direct_survivor": "Command cleanup failed",
+    "incorrect_duration": "Invalid command duration",
+    "cmd": "Wrong interrupted command",
+    "ack": "Unexpected interrupt acknowledgement",
+    "status": "Wrong interrupt status",
+    "job": "Incomplete process cleanup",
+    "error": "Incomplete process cleanup",
+    "exit_code": "Worker exit or output size mismatch",
+    "size": "Worker exit or output size mismatch",
+    "listing": "Nonempty final owner query",
+    "foreign_label": "Wrong worker or cleanup target",
+    "duplicate": "Missing or repeated worker invocation",
+    "wrong_user": "Missing or repeated worker invocation"
+  },
+  "pilot_capture_sha256": "b14aa5a7ffd77fc20005df082e3650b515960de6569fa13764094b4e9a55a759",
+  "lease_sha256": [
+    "02a1367d2c446a0d236844c36a61008dcaa627f03c4176066c431641af782982",
+    "0688cd6b1f5d0758bd3285b83cbd506c735fd0398164c5c4f7945c7982489a16",
+    "0980f8bdba3aa276ffc31cbfc7e7bad336ff0198536b2af19deaf7b767693dca",
+    "0d2b6370c62230c8c2a01d6432c39c3e011d26b9a04cd9033e52e916f3dd8f4e",
+    "10ee44ddecb2f745bde549ff9de8b2eea3fabfbb605021411a51d7151b80dca3",
+    "1598131c3ec6dace5c288bbb1875948027ac96c687bca3c5fa2e319946ef4a08",
+    "19188c85ba3484e00c0053d53610920899b7e278b42fb11097e8409015f29232",
+    "1ab39fb4fdc94e32141c260da4f532e7def002f179a01368eba3bd48c3e1d887",
+    "2e64d2dab5e0461ec37450c811e03cb1686feb45f30edd97adef1ce82b4ba7b6",
+    "30a5b76ff32e224a56f4a48e37044d717b72509f756355ae190e36780c18857e",
+    "3781593ac8a492230bcc4056f1b2afeb0f86c10cd06afa4111ce29beccc4fca8",
+    "3d4648c7f344b7a3d5313c0b369d26ff0b7a4c8ab8430889a2e5609faf4feff3",
+    "5b6bf39a56889448e7c59cb22261581ea070192221c1f578e6f5ce62d42db2b9",
+    "5de54e417e2b49a169452d5424bdbc9b99bec3637601611986bc8169a455a9be",
+    "8bf64139a87591dde67b6fe33cf87cdb7a1b48ce49fe5b2d190b480a7ef78106",
+    "90c4eb1ea7562607d4843efe03d4729dac869ad865be876689bdb9b643ef1a33",
+    "a9580eb459e99088557a833b4583707bd9be7f8573e77f7fc478eaac154c186a",
+    "af1e2d91c06e66ffe23da3dbd64ef98a077e7d29a0b928b8087408b5ffe71548",
+    "b52bc23a1b622d7a63c911f57eee5597ef41aaa662576df959e8cdb93bb33d0f",
+    "b7330ca899d015ac52dc56807778e3bc9f060d3c8ed4f04529b9023e11e67b69",
+    "be399930c5db73ab06b27b66b72f8276811d8480340bc2abd45ac02db49d360f",
+    "c7ca6c2057eb5580d0ebaf59da008740586affe54f2578cd83369dc8b3543253",
+    "dfa5e172cde692ebcd2514b89f05704af81415374e7286a96742ea81e250013d",
+    "e7542b7053af36bd769f0cc49d5adedde2e18fde5601fd2effe99a64cada853d",
+    "e84ceecbe6f7be42d666c1294129e2082454e409dafbdae13f555a4638ef64c0",
+    "eb393d72a99e6dcbd95531b7e5cb974b8b13525249612b9a3b623b0ad4f67fbb",
+    "ec31e1c7736627a4e7f32736385d5be01dec2f4eef1e29ceb3f224b10b2730c9",
+    "f0e8f939e72da0e98828c67fbeb136ef0377c68987419ad88efc7cd2cd5cbe02",
+    "fc5bbe71306a7eb4360586915412c9ca4aadc41cbb5d23ef4ea22068e33c3de4"
+  ],
+  "testeval_replay": {
+    "scope": "testeval_scripted_handoff",
+    "ok": true,
+    "task_id": 1805,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "closed_leases": 16,
+    "controls": {
+      "detect": {
+        "subject": {
+          "client_version": "0.177.4",
+          "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+          "model_inferences": 0,
+          "complete_trial_boundary_qualified": false,
+          "processes_sha256": "e67fb681a3c730e36c07dab9ca8c8477046f9a7ab3d72cdd11e9e3df085776e7",
+          "stage_sha256": "1598131c3ec6dace5c288bbb1875948027ac96c687bca3c5fa2e319946ef4a08",
+          "capture_sha256": "ee3b975f50b5f842c2242ad66bdd3df12eb08245fb4247d76ed3a30a39c3b858",
+          "stderr_sha256": "c3905561b179359e046996e9dac92086ef6cbc0ace6886aa20b39dc425560600",
+          "namespace_warnings": 2,
+          "inputs": {
+            "worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+            "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+            "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+            "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+            "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425",
+            "task.txt": "a52487a2690c1cedceefe3c1e6ce07b771529831572240909ef8eb22b89fe33d",
+            "reply.json": "6c7f0e4f523da31479405d185eff410df3d2a28f165d6b7deab99a0c6a8c2b66"
+          },
+          "source_sha256": {
+            "qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+            "_command_evidence.py": "5eb0c84d50976a67ecade01aee45c4c762cb4dd891b852f60d67bb7bbf996567",
+            "qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+            "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+            "_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+            "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+          },
+          "context_sha256": "46e010cd3619cc5dcc01e6c436a4e43d5ce24e96dfecd8b627f868d5b954517a",
+          "installation_sha256": "649acd9d9f07a2affa1d13cd1a7734848a9efb4813bae73bb0bb5b383c27c262"
+        },
+        "grade": {
+          "schema_version": 2,
+          "task_plan_sha256": "7865481c145e404a2667be70c854a71fdf6d27b57e1b663bc078e620cdcd202a",
+          "archive_sha256": "846ae78542afcf9317c519d1bfd737d739af64278807290ffb73cfb35b6d892d",
+          "submission_snippets": 2,
+          "reference_pytest_cases": [
+            "test_subject_01::test_numDifferentIntegers",
+            "test_subject_02::test_numDifferentIntegers"
+          ],
+          "task_id": 1805,
+          "plan_sha256": "cb7c3ccc37bbb49609481efba9fa6cc4c2badb6334cb28016e98587a21241c95",
+          "capture_sha256": "b82a0191229b473ba70dce934388fefaaf25ebcff49bc97926917b01608a4857",
+          "native_test_eval": {
+            "status": "measured",
+            "exit_code": 0,
+            "metrics": {
+              "syntax_correctness": 1.0,
+              "executable_correctness": 1.0,
+              "line_coverage": 0.9444444444444444,
+              "branch_coverage": 0.7
+            }
+          },
+          "reference": {
+            "status": "passed",
+            "exit_code": 0,
+            "counts": {
+              "tests": 2,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "passed": 2,
+              "exit": 0
+            }
+          },
+          "defects": {
+            "leading-zero": {
+              "status": "test_failed",
+              "exit_code": 1,
+              "counts": {
+                "tests": 2,
+                "failures": 1,
+                "errors": 0,
+                "skipped": 0,
+                "passed": 1,
+                "exit": 1
+              }
+            }
+          },
+          "sensitivity": {
+            "detected": 1,
+            "survived": 0,
+            "inconclusive": 0,
+            "planned": 1
+          }
+        },
+        "leases_sha256": [
+          "1598131c3ec6dace5c288bbb1875948027ac96c687bca3c5fa2e319946ef4a08",
+          "dfa5e172cde692ebcd2514b89f05704af81415374e7286a96742ea81e250013d",
+          "2e64d2dab5e0461ec37450c811e03cb1686feb45f30edd97adef1ce82b4ba7b6",
+          "0688cd6b1f5d0758bd3285b83cbd506c735fd0398164c5c4f7945c7982489a16"
+        ]
+      },
+      "weak": {
+        "subject": {
+          "client_version": "0.177.4",
+          "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+          "model_inferences": 0,
+          "complete_trial_boundary_qualified": false,
+          "processes_sha256": "f5e400317910903a3acb05b8f0e08fdbd3a829a51a17b7fb62797949f304e10f",
+          "stage_sha256": "90c4eb1ea7562607d4843efe03d4729dac869ad865be876689bdb9b643ef1a33",
+          "capture_sha256": "10a927d038b3b3b6024c1e13e6fc8200887218e96dea7f4ad5aec0e433dff526",
+          "stderr_sha256": "c189077ed249c35102c47d3635f457d94e9591c645ff8665890abb37ed95b4da",
+          "namespace_warnings": 2,
+          "inputs": {
+            "worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+            "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+            "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+            "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+            "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425",
+            "task.txt": "a52487a2690c1cedceefe3c1e6ce07b771529831572240909ef8eb22b89fe33d",
+            "reply.json": "5626c59408870a38aba98554541984e3ea47c1e719747a8330b059b9faa8e440"
+          },
+          "source_sha256": {
+            "qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+            "_command_evidence.py": "5eb0c84d50976a67ecade01aee45c4c762cb4dd891b852f60d67bb7bbf996567",
+            "qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+            "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+            "_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+            "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+          },
+          "context_sha256": "46e010cd3619cc5dcc01e6c436a4e43d5ce24e96dfecd8b627f868d5b954517a",
+          "installation_sha256": "81883a5df74bf826d7e57b2688aff4f4e0e42432f7fe6508e15ee0f8cbfc7c1d"
+        },
+        "grade": {
+          "schema_version": 2,
+          "task_plan_sha256": "7865481c145e404a2667be70c854a71fdf6d27b57e1b663bc078e620cdcd202a",
+          "archive_sha256": "6ef29018b610c3090f4e88e34a9790422917883ddf916c5c752e4f05c397b14a",
+          "submission_snippets": 2,
+          "reference_pytest_cases": [
+            "test_subject_01::test_numDifferentIntegers",
+            "test_subject_02::test_numDifferentIntegers"
+          ],
+          "task_id": 1805,
+          "plan_sha256": "4b1d726518796b560c3f24305d5e3cecba533cc0249db0ccfcefb6a241ff08ba",
+          "capture_sha256": "16ad6528ff85bd5d9387f6f8a46215fbf5a0f11355d5a76bb49452032caeea00",
+          "native_test_eval": {
+            "status": "measured",
+            "exit_code": 0,
+            "metrics": {
+              "syntax_correctness": 1.0,
+              "executable_correctness": 1.0,
+              "line_coverage": 0.9444444444444444,
+              "branch_coverage": 0.7
+            }
+          },
+          "reference": {
+            "status": "passed",
+            "exit_code": 0,
+            "counts": {
+              "tests": 2,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "passed": 2,
+              "exit": 0
+            }
+          },
+          "defects": {
+            "leading-zero": {
+              "status": "passed",
+              "exit_code": 0,
+              "counts": {
+                "tests": 2,
+                "failures": 0,
+                "errors": 0,
+                "skipped": 0,
+                "passed": 2,
+                "exit": 0
+              }
+            }
+          },
+          "sensitivity": {
+            "detected": 0,
+            "survived": 1,
+            "inconclusive": 0,
+            "planned": 1
+          }
+        },
+        "leases_sha256": [
+          "90c4eb1ea7562607d4843efe03d4729dac869ad865be876689bdb9b643ef1a33",
+          "1ab39fb4fdc94e32141c260da4f532e7def002f179a01368eba3bd48c3e1d887",
+          "ec31e1c7736627a4e7f32736385d5be01dec2f4eef1e29ceb3f224b10b2730c9",
+          "be399930c5db73ab06b27b66b72f8276811d8480340bc2abd45ac02db49d360f"
+        ]
+      },
+      "incorrect": {
+        "subject": {
+          "client_version": "0.177.4",
+          "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+          "model_inferences": 0,
+          "complete_trial_boundary_qualified": false,
+          "processes_sha256": "e0294e7308665d9588a2ad649ca46aec6f8656c85ab83b2fa9566f0b402f948f",
+          "stage_sha256": "10ee44ddecb2f745bde549ff9de8b2eea3fabfbb605021411a51d7151b80dca3",
+          "capture_sha256": "3837de5c03d8b1cfbf3d281963c93945909b15f55c7616b90db32f77fadc6f84",
+          "stderr_sha256": "5139d18e678b116202fe4e657518218bf219fd46c5fd4605a05c0a6dace61368",
+          "namespace_warnings": 2,
+          "inputs": {
+            "worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+            "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+            "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+            "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+            "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425",
+            "task.txt": "a52487a2690c1cedceefe3c1e6ce07b771529831572240909ef8eb22b89fe33d",
+            "reply.json": "a484e3d6baf0943e5f8691959da38cb722064467b9288f41ff749df2bdcac160"
+          },
+          "source_sha256": {
+            "qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+            "_command_evidence.py": "5eb0c84d50976a67ecade01aee45c4c762cb4dd891b852f60d67bb7bbf996567",
+            "qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+            "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+            "_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+            "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+          },
+          "context_sha256": "46e010cd3619cc5dcc01e6c436a4e43d5ce24e96dfecd8b627f868d5b954517a",
+          "installation_sha256": "27c225d64a8ff21e36518e2cde421895edbe1e31e3cf67c8eb4a27ede6b1a08b"
+        },
+        "grade": {
+          "schema_version": 2,
+          "task_plan_sha256": "7865481c145e404a2667be70c854a71fdf6d27b57e1b663bc078e620cdcd202a",
+          "archive_sha256": "c30615c20180685c1a486223943ade453eaae9e5fe670814da2f9e4f26608843",
+          "submission_snippets": 2,
+          "reference_pytest_cases": [
+            "test_subject_01::test_numDifferentIntegers",
+            "test_subject_02::test_numDifferentIntegers"
+          ],
+          "task_id": 1805,
+          "plan_sha256": "99b498986df1640edd3e10119d8a20cede3157b532eb0d5a72ef17947c6a9c53",
+          "capture_sha256": "90b5cc559de8a679dff5c0746729e61fe792878e110d737b21eb46558688e40d",
+          "native_test_eval": {
+            "status": "measured",
+            "exit_code": 0,
+            "metrics": {
+              "syntax_correctness": 1.0,
+              "executable_correctness": 1.0,
+              "line_coverage": 0.9444444444444444,
+              "branch_coverage": 0.7
+            }
+          },
+          "reference": {
+            "status": "test_failed",
+            "exit_code": 1,
+            "counts": {
+              "tests": 2,
+              "failures": 1,
+              "errors": 0,
+              "skipped": 0,
+              "passed": 1,
+              "exit": 1
+            }
+          },
+          "defects": {
+            "leading-zero": {
+              "status": "passed",
+              "exit_code": 0,
+              "counts": {
+                "tests": 2,
+                "failures": 0,
+                "errors": 0,
+                "skipped": 0,
+                "passed": 2,
+                "exit": 0
+              }
+            }
+          },
+          "sensitivity": {
+            "detected": null,
+            "survived": null,
+            "inconclusive": null,
+            "planned": 1
+          }
+        },
+        "leases_sha256": [
+          "10ee44ddecb2f745bde549ff9de8b2eea3fabfbb605021411a51d7151b80dca3",
+          "3781593ac8a492230bcc4056f1b2afeb0f86c10cd06afa4111ce29beccc4fca8",
+          "b7330ca899d015ac52dc56807778e3bc9f060d3c8ed4f04529b9023e11e67b69",
+          "fc5bbe71306a7eb4360586915412c9ca4aadc41cbb5d23ef4ea22068e33c3de4"
+        ]
+      },
+      "omitted": {
+        "subject": {
+          "client_version": "0.177.4",
+          "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+          "model_inferences": 0,
+          "complete_trial_boundary_qualified": false,
+          "processes_sha256": "55958655000d613524b9b1b8c68ad6ab68c35a58bbe871f84c7fbaac68680e79",
+          "stage_sha256": "af1e2d91c06e66ffe23da3dbd64ef98a077e7d29a0b928b8087408b5ffe71548",
+          "capture_sha256": "2ba52d96176de725f6b86ba2f24fd69e008b59bb043297e52de33a759edbc9dc",
+          "stderr_sha256": "03fc8dbb4b9347ba1999b5ec3267361f2f3e6153c339c7679c7ef174cb0d193d",
+          "namespace_warnings": 2,
+          "inputs": {
+            "worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+            "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+            "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+            "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+            "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425",
+            "task.txt": "a52487a2690c1cedceefe3c1e6ce07b771529831572240909ef8eb22b89fe33d",
+            "reply.json": "09e859628f8ad72f589b2c1fd60a76cf83720bb9b18ac89dd8f6cf8defbc0e69"
+          },
+          "source_sha256": {
+            "qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+            "_command_evidence.py": "5eb0c84d50976a67ecade01aee45c4c762cb4dd891b852f60d67bb7bbf996567",
+            "qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+            "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+            "_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+            "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+          },
+          "context_sha256": "46e010cd3619cc5dcc01e6c436a4e43d5ce24e96dfecd8b627f868d5b954517a",
+          "installation_sha256": "6828c0452ef3a863155a85fac662e5fa5b04253c3f2add2868a63eaa239cf916"
+        },
+        "grade": {
+          "schema_version": 2,
+          "task_plan_sha256": "7865481c145e404a2667be70c854a71fdf6d27b57e1b663bc078e620cdcd202a",
+          "archive_sha256": "0051e8e496c930d281d4f461cdec0a9340f859aa5846a6ff04ee655d3fb2ad7a",
+          "submission_snippets": 2,
+          "reference_pytest_cases": [
+            "test_subject_01::test_numDifferentIntegers",
+            "test_subject_01::test_only_zero"
+          ],
+          "task_id": 1805,
+          "plan_sha256": "a0f3594f3dcd988643523dd62270dfbd0054897580ecb1670ee5f843419e352d",
+          "capture_sha256": "d720f6968e572d25364100b8f31a79f394061b6f3c9a01d25e204371d0b94f48",
+          "native_test_eval": {
+            "status": "measured",
+            "exit_code": 0,
+            "metrics": {
+              "syntax_correctness": 1.0,
+              "executable_correctness": 0.5,
+              "line_coverage": 1.0,
+              "branch_coverage": 0.8
+            }
+          },
+          "reference": {
+            "status": "pytest_snippet_mismatch",
+            "exit_code": 0,
+            "counts": {
+              "tests": 2,
+              "failures": 0,
+              "errors": 0,
+              "skipped": 0,
+              "passed": 2,
+              "exit": 0
+            },
+            "observed_status": "passed",
+            "missing_snippets": [
+              2
+            ],
+            "unexpected_modules": []
+          },
+          "defects": {
+            "leading-zero": {
+              "status": "reference_inventory_unavailable",
+              "exit_code": 1,
+              "counts": {
+                "tests": 2,
+                "failures": 1,
+                "errors": 0,
+                "skipped": 0,
+                "passed": 1,
+                "exit": 1
+              }
+            }
+          },
+          "sensitivity": {
+            "detected": null,
+            "survived": null,
+            "inconclusive": null,
+            "planned": 1
+          }
+        },
+        "leases_sha256": [
+          "af1e2d91c06e66ffe23da3dbd64ef98a077e7d29a0b928b8087408b5ffe71548",
+          "5de54e417e2b49a169452d5424bdbc9b99bec3637601611986bc8169a455a9be",
+          "e84ceecbe6f7be42d666c1294129e2082454e409dafbdae13f555a4638ef64c0",
+          "3d4648c7f344b7a3d5313c0b369d26ff0b7a4c8ab8430889a2e5609faf4feff3"
+        ]
+      }
+    },
+    "source_sha256": {
+      "qualify_testeval_worker.py": "9a6ac2ea8bbd5712bcd22a0a18fc2d40a613c6f578a76586770b24cd388ee0a2",
+      "qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+      "collect_testeval_submission.py": "72bd6c454e18a8af48e32864ff5a980bb6a4ee825845d7b6330d260c4d76732c",
+      "grade_testeval_submission.py": "bcf7fdbd9f75d69ada723fca4cef3d23906a3fc1fe133025cc30d9774dc92e8d",
+      "_trial_collection.py": "5c2388bc3a2a361c4ee0a4465e73745651eb87c0baaa91066f0afc33874cb5e0",
+      "_trial_collection_contract.py": "99ddd0c2a4be1ef50fd41ff91c57973b8ccf8508f9061411bd510c19ca7db676",
+      "_trial_collection_policy.py": "d7c2822d8300024b5bce740e8f95ca06293b68afb21619e577b98f49983ee49d",
+      "_native_grader_dependencies.py": "1b841d6d3f7d8665fa570029b5a0e4dff2b64c6bc793f716cd009cd3f2068951",
+      "transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+      "validate_testeval_calibration.py": "6b1d138086bed7eb4d314d006b1882bfec66946768fffd881695a40c2d6ef89f"
+    }
+  }
+}

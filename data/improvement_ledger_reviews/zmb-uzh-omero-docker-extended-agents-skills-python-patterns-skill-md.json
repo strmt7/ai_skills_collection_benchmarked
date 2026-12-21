@@ -1,0 +1,57 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-15/python-delivery-contracts/review.json",
+          "sha256": "578fd660dfcbcc73115b2675a2183c30df7f8513e5091f09932677844b72fb0b"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Read all helper, settings, portability and formatting rules. The named helper modules and sibling guide are external to this package. The example separates parsing and precedence from construction and startup.",
+          "sha256": "a7365901325753daf319c138cb192904e0b6f03a38f6617f62530955dce35220",
+          "status": "reviewed"
+        },
+        "agents/openai.yaml": {
+          "review_scope": "Read all UI metadata and invocation policy. The original prompt assumes project-specific configuration conventions. Retained only as provenance.",
+          "sha256": "5e7c1057a497b396d2446ee95931e3cc4f66610a5b37923cf9044b8819984e66",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-15/python-delivery-contracts/review.json",
+          "sha256": "578fd660dfcbcc73115b2675a2183c30df7f8513e5091f09932677844b72fb0b"
+        },
+        {
+          "path": "included/improved/skills/python-config-precedence/SKILL.md",
+          "sha256": "37f6d99e17a88a2e4321f8e3529a3d7fc6d0e05139fee47ed326325342a58de9",
+          "scope": "Command-line overrides, single environment lookup per unmasked setting, strict UTF-8 decoding with optional signature, INI validation and source-aware errors. No agent evaluation."
+        },
+        {
+          "path": "included/improved/skills/python-config-precedence/examples/settings.py",
+          "sha256": "d534f6429392ec608fcacb6dcf933e0f9ea791673c4ad1209f85cd2db5840903",
+          "scope": "Command-line overrides, single environment lookup per unmasked setting, strict UTF-8 decoding with optional signature, INI validation and source-aware errors. No agent evaluation."
+        },
+        {
+          "path": "tests/test_python_delivery.py",
+          "sha256": "24e0179eed9a282df00912b95128e336b93d72ee4cd3410fcaa531a28ec9053a",
+          "scope": "Command-line overrides, single environment lookup per unmasked setting, strict UTF-8 decoding with optional signature, INI validation and source-aware errors. No agent evaluation."
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+    "skill_dir_sha256": "99c0843454cf11c94fed10d1e9791e9241af85c1e4a6b4069049af1162c8cc13",
+    "skill_file_sha256": "a7365901325753daf319c138cb192904e0b6f03a38f6617f62530955dce35220"
+  }
+}

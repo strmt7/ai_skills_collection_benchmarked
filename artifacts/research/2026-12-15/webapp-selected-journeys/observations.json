@@ -1,0 +1,522 @@
+{
+  "runs": {
+    "prior-file": {
+      "command_exit": 1,
+      "worker": {
+        "windows_job": true,
+        "real_interpreter_gated_before_site": true,
+        "kill_on_close": true,
+        "active_processes_after_cleanup": 0,
+        "termination_reason": null
+      },
+      "rows": [
+        {
+          "case": "ready",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "other-instance",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "wrong-app",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "warming",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "redirect",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "unavailable",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "malformed",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "missing-id",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "different-origin",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "rotated",
+          "events": [
+            "write",
+            "read",
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed",
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        }
+      ]
+    },
+    "guarded-file": {
+      "command_exit": 0,
+      "worker": {
+        "windows_job": true,
+        "real_interpreter_gated_before_site": true,
+        "kill_on_close": true,
+        "active_processes_after_cleanup": 0,
+        "termination_reason": null
+      },
+      "rows": [
+        {
+          "case": "ready",
+          "events": [
+            "health",
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": true
+        },
+        {
+          "case": "other-instance",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "wrong-app",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "warming",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "redirect",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "unavailable",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "malformed",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "missing-id",
+          "events": [],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "different-origin",
+          "events": [],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "rotated",
+          "events": [
+            "health",
+            "write",
+            "read",
+            "health"
+          ],
+          "outcomes": [
+            "passed",
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        }
+      ]
+    },
+    "guarded-title": {
+      "command_exit": 0,
+      "worker": {
+        "windows_job": true,
+        "real_interpreter_gated_before_site": true,
+        "kill_on_close": true,
+        "active_processes_after_cleanup": 0,
+        "termination_reason": null
+      },
+      "rows": [
+        {
+          "case": "rotated",
+          "events": [
+            "health",
+            "write",
+            "read",
+            "health"
+          ],
+          "outcomes": [
+            "passed",
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "different-origin",
+          "events": [],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "missing-id",
+          "events": [],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "malformed",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "unavailable",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "redirect",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "warming",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "wrong-app",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "other-instance",
+          "events": [
+            "health"
+          ],
+          "outcomes": [
+            "failed"
+          ],
+          "exit": 1,
+          "matches_contract": true
+        },
+        {
+          "case": "ready",
+          "events": [
+            "health",
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": true
+        }
+      ]
+    },
+    "prior-title": {
+      "command_exit": 1,
+      "worker": {
+        "windows_job": true,
+        "real_interpreter_gated_before_site": true,
+        "kill_on_close": true,
+        "active_processes_after_cleanup": 0,
+        "termination_reason": null
+      },
+      "rows": [
+        {
+          "case": "rotated",
+          "events": [
+            "write",
+            "read",
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed",
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "different-origin",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "missing-id",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "malformed",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "unavailable",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "redirect",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "warming",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "wrong-app",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "other-instance",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        },
+        {
+          "case": "ready",
+          "events": [
+            "write",
+            "read"
+          ],
+          "outcomes": [
+            "passed"
+          ],
+          "exit": 0,
+          "matches_contract": false
+        }
+      ]
+    }
+  }
+}

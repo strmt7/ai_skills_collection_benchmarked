@@ -4,7 +4,7 @@
 parameters:
   - name: nodeVersion
     type: string
-    default: '20.x'
+    default: '26.x'
 
   - name: workingDirectory
     type: string
@@ -19,10 +19,11 @@ parameters:
     default: true
 
 steps:
-  - task: NodeTool@0
+  - task: UseNode@1
     displayName: 'Install Node.js ${{ parameters.nodeVersion }}'
     inputs:
-      versionSpec: ${{ parameters.nodeVersion }}
+      versionSource: spec
+      version: ${{ parameters.nodeVersion }}
 
   - task: Cache@2
     displayName: 'Cache npm packages'
@@ -32,7 +33,7 @@ steps:
         npm | "$(Agent.OS)"
       path: $(Pipeline.Workspace)/.npm
 
-  - script: npm ci --cache $(Pipeline.Workspace)/.npm
+  - script: npm ci --cache "$(Pipeline.Workspace)/.npm"
     displayName: 'Install dependencies'
     workingDirectory: ${{ parameters.workingDirectory }}
 
@@ -41,24 +42,9 @@ steps:
     workingDirectory: ${{ parameters.workingDirectory }}
 
   - ${{ if eq(parameters.runTests, true) }}:
-      - script: npm test -- --coverage --ci
-        displayName: 'Run tests'
-        workingDirectory: ${{ parameters.workingDirectory }}
-
-      - task: PublishTestResults@2
-        condition: succeededOrFailed()
-        displayName: 'Publish test results'
-        inputs:
-          testResultsFormat: 'JUnit'
-          testResultsFiles: '**/junit.xml'
-          searchFolder: ${{ parameters.workingDirectory }}
-
-      - task: PublishCodeCoverageResults@1
-        condition: succeededOrFailed()
-        displayName: 'Publish code coverage'
-        inputs:
-          codeCoverageTool: 'Cobertura'
-          summaryFileLocation: '${{ parameters.workingDirectory }}/coverage/cobertura-coverage.xml'
+      - template: node-tests.yml
+        parameters:
+          workingDirectory: ${{ parameters.workingDirectory }}
 
   - ${{ if eq(parameters.publishArtifacts, true) }}:
       - task: PublishPipelineArtifact@1

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_verify_skillsbench_pytest_reports.py": "78d3ff5f9658f93cae07c335ec3221c9336af36903aff0cfa90c000340f6b83b"
+  },
+  "outcomes": {
+    "tests.test_verify_skillsbench_pytest_reports.test_exit_zero_and_reward_alone_cannot_be_scored": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_grouped_report_cannot_convert_an_individual_skip_to_a_failure": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_grouping_matches_native_reporter_across_all_ordered_outcomes[2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_grouping_matches_native_reporter_across_all_ordered_outcomes[3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_interleaved_parameter_groups_retain_independent_outcomes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_later_pass_does_not_erase_a_parameter_failure": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_native_zero_keeps_individual_errors_and_skips": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_consistent_report_using_wrong_group_reducer": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_contradictory_errors_and_skips[1 skipped, 2 errors-1 skipped, 1 error-terminal counts disagree]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_contradictory_errors_and_skips[ERROR ../verifier/test_metrics.py-FAILED ../verifier/test_metrics.py-short summary disagree]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_contradictory_errors_and_skips[SKIPPED [1]-SKIPPED [2]-grouped skips disagree]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_contradictory_errors_and_skips[test_metrics.py:24:-test_others.py:24:-grouped skips disagree]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_duplicate_ctrf_names_even_with_matching_count": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_incomplete_or_contradictory_native_pytest[1 failed, 2 passed-3 passed-terminal counts disagree]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_incomplete_or_contradictory_native_pytest[================ short test summary info-================ interrupted-terminal summary]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_incomplete_or_contradictory_native_pytest[FAILED ../verifier/test_metrics.py-PASSED ../verifier/test_metrics.py-short summary disagree]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_incomplete_or_contradictory_native_pytest[PASSED ../verifier/-FAILED ../verifier/missing\\nPASSED ../verifier/-invalid or ambiguous]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_incomplete_or_contradictory_native_pytest[PASSED ../verifier/-SKIPPED [0] ../verifier/extra.py:1: bad\\nPASSED ../verifier/-malformed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_incomplete_or_contradictory_native_pytest[[ 66%]-[ 33%]-progress percentage]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_incomplete_or_contradictory_native_pytest[[100%]-[100%]\\n../verifier/extra.py::test_other FAILED [???]-malformed progress]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_incomplete_or_contradictory_native_pytest[[100%]-[101%]-progress percentage]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_rejects_incomplete_or_contradictory_native_pytest[collected 3-collected 4-inventory is incomplete]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_unbound_or_invalid_evidence_stays_unscored[ctrf--empty]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_unbound_or_invalid_evidence_stays_unscored[ctrf-replacement5-size bound]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_unbound_or_invalid_evidence_stays_unscored[expected_node_ids_sha256-0000000000000000000000000000000000000000000000000000000000000000-frozen digest]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_unbound_or_invalid_evidence_stays_unscored[pytest_version-8.4.0-declared verifier profile]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_unbound_or_invalid_evidence_stays_unscored[reward-0.667\\n-grouped result]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_skillsbench_pytest_reports.test_unbound_or_invalid_evidence_stays_unscored[reward-NaN\\n-malformed]": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

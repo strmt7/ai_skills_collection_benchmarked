@@ -1,0 +1,89 @@
+{
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/samples/sample.txt"
+    },
+    {
+      "action": [
+        "append"
+      ],
+      "method": "PATCH",
+      "path": "/samples/log.txt",
+      "position": [
+        "0"
+      ]
+    },
+    {
+      "action": [
+        "append"
+      ],
+      "method": "PATCH",
+      "path": "/samples/log.txt",
+      "position": [
+        "5"
+      ]
+    },
+    {
+      "action": [
+        "flush"
+      ],
+      "method": "PATCH",
+      "path": "/samples/log.txt",
+      "position": [
+        "7"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/jobs/messages/task",
+      "popreceipt": [
+        "initial"
+      ],
+      "visibilitytimeout": [
+        "60"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/jobs/messages/task",
+      "popreceipt": [
+        "step-1"
+      ],
+      "visibilitytimeout": [
+        "60"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/jobs/messages/task",
+      "popreceipt": [
+        "step-2"
+      ]
+    },
+    {
+      "method": "DELETE",
+      "path": "/jobs/messages/task",
+      "popreceipt": [
+        "initial"
+      ]
+    },
+    {
+      "method": "PUT",
+      "path": "/jobs/messages/task",
+      "popreceipt": [
+        "initial"
+      ],
+      "visibilitytimeout": [
+        "60"
+      ]
+    }
+  ],
+  "share_missing_intent_rejected": true,
+  "versions": {
+    "blob": "12.31.1",
+    "file-datalake": "12.26.1",
+    "file-share": "12.27.1",
+    "queue": "12.18.2"
+  }
+}

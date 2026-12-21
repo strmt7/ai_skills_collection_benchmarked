@@ -1,0 +1,89 @@
+{
+  "layouts": {
+    "direct": {
+      "portable": 65,
+      "manifest_sha256": "a69a57b2aa7792191b45f7e16659255651c3d81a95a5ad0008875c8de80f53c3",
+      "example_sha256": "3d05f136c28b91778a06695fc16039a1c138751a7998b2884108d7b9a931b6ee"
+    },
+    "inline": {
+      "portable": 65,
+      "manifest_sha256": "00ed8537a823021e4b0cda738c99346b49498672fb95197bb26451a1a88746eb",
+      "example_sha256": "3d05f136c28b91778a06695fc16039a1c138751a7998b2884108d7b9a931b6ee"
+    },
+    "library": {
+      "portable": 65,
+      "manifest_sha256": "b743efb20936bd451c97a5c4d4f72ba4c5a1d47f508b6486fb150bb1102d4d37",
+      "example_sha256": "3d05f136c28b91778a06695fc16039a1c138751a7998b2884108d7b9a931b6ee"
+    }
+  },
+  "controls": {
+    "snapshot": {
+      "url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664",
+      "base": "ed25523818fb2fc1573225a5d13b6e32f4ff6070",
+      "head": "30d46bd40b441ed04ea84a52384d61d45b790bff",
+      "files_seen": 7,
+      "files_expected": 7,
+      "file_count_matches": true,
+      "line_totals_match": true,
+      "without_patch": [
+        "lib/matplotlib/tests/baseline_images/test_axes/twin_autoscale.png",
+        "lib/matplotlib/tests/baseline_images/test_image/rotate_image.png",
+        "lib/matplotlib/tests/baseline_images/test_simplification/clipping_with_nans.png",
+        "lib/matplotlib/tests/baseline_images/test_skew/skew_axes.png"
+      ],
+      "patch_count_mismatch": []
+    },
+    "observations": {
+      "before": {
+        "url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664",
+        "sha256": "3300d56968881fb85b4cb287e65111626c69be06428d7185f7c15a005d37ad6e",
+        "next_page": false
+      },
+      "page1": {
+        "url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664/files?per_page=3&page=1",
+        "sha256": "5742a586e992c5dbc4b13af8f25df0b97bce4c4f3a3e8b498a609600d65ff8b6",
+        "next_page": true
+      },
+      "page2": {
+        "url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664/files?per_page=3&page=2",
+        "sha256": "4905d1a9e8ae0695a7a8fde767270b6b763ac2d888bbaaf368dc2b776d0463d1",
+        "next_page": true
+      },
+      "page3": {
+        "url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664/files?per_page=3&page=3",
+        "sha256": "e2f09c9bbbe818eeb376090de5837e0c30a652b66de3268880aaf66ad3dfcdb7",
+        "next_page": false
+      },
+      "after": {
+        "url": "https://api.github.com/repos/matplotlib/matplotlib/pulls/32664",
+        "sha256": "3300d56968881fb85b4cb287e65111626c69be06428d7185f7c15a005d37ad6e",
+        "next_page": false
+      }
+    },
+    "page_sizes": [
+      3,
+      3,
+      1
+    ],
+    "omitting_one_page": [
+      4,
+      4,
+      6
+    ],
+    "rejected_duplicates": 2,
+    "rejected_revision_changes": 2,
+    "detected_last_line_cuts": 3,
+    "page_orders": 6
+  },
+  "generated_git_diffs": {
+    "git": "git version 2.56.1.windows.2",
+    "comparisons": 180,
+    "unexpected": []
+  },
+  "pinned_blobs": {
+    "SKILL.md": "ada7b973d18212cca6522548d6ed47c2b65f1e40",
+    "README.md": "4299a667a7eecab263e33b65991413b5f49ca853",
+    "evals/evals.json": "420c12abbb446daa9b7556d1cd4cb5271e5965b8"
+  },
+  "source_note": "The unchanged upstream SKILL.md has two extra trailing blank lines. Its normalized digest matches the catalog. The package preserves the original Git blob."
+}

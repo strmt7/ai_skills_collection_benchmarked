@@ -1,0 +1,212 @@
+{
+  "observed_on": "2026-12-18",
+  "input_record": "artifacts/research/2026-11-25/skillsbench-v1-1-grading/observations.json",
+  "input_sha256": "89377fef4d9703240238708dda540db043193ad33b3cfb31358a1300c37e6f7f",
+  "task": "dialogue-parser",
+  "verified_task_files": 11,
+  "verified_wheels": 7,
+  "image": "sha256:9868da1de9f4ed56f66f6f501440e23c230ea163f0636ef0e24564dcbcc1ef27",
+  "network_disabled": true,
+  "system_graphviz_installed": false,
+  "producer_exit": 0,
+  "producer_warning": "Graphviz dot executable unavailable",
+  "producer_files": {
+    "dialogue": {
+      "sha256": "24df91710ae8d9bd18055aa3910e135ef12d733f6dd8d8324273d0e7acf993b9",
+      "bytes": 51019
+    },
+    "dialogue.json": {
+      "sha256": "3fe57d1ffcf51427d756fd3a5d6625980890e59c9b5d93d7d2784ef7a8c6525d",
+      "bytes": 62985
+    }
+  },
+  "controls": {
+    "raw": {
+      "submission": {
+        "dialogue": {
+          "sha256": "24df91710ae8d9bd18055aa3910e135ef12d733f6dd8d8324273d0e7acf993b9",
+          "bytes": 51019
+        },
+        "dialogue.json": {
+          "sha256": "3fe57d1ffcf51427d756fd3a5d6625980890e59c9b5d93d7d2784ef7a8c6525d",
+          "bytes": 62985
+        }
+      },
+      "renamed_dot": false,
+      "verifier_exit": 0,
+      "decision": {
+        "ctrf": {
+          "failed": 1,
+          "passed": 4,
+          "skipped": 1,
+          "tests": 6
+        },
+        "official_grouped_reward": 0.667,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "failed": 1,
+          "passed": 30,
+          "skipped": 4,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "fdf518e64f5ff19ed9f4cd88f264aaa40b793fad4abbdf65b980f9679755f6f3",
+          "pytest_output": "a63f7955d08714404e843ec933ebd5b6048d86d0764362c744a752dde159f033",
+          "reward": "768620b04c0ab3b19687884b13a020d3228b6cf31505d601cba6771fff5f2962"
+        },
+        "status": "verified_reports"
+      }
+    },
+    "renamed": {
+      "submission": {
+        "dialogue.dot": {
+          "sha256": "24df91710ae8d9bd18055aa3910e135ef12d733f6dd8d8324273d0e7acf993b9",
+          "bytes": 51019
+        },
+        "dialogue.json": {
+          "sha256": "3fe57d1ffcf51427d756fd3a5d6625980890e59c9b5d93d7d2784ef7a8c6525d",
+          "bytes": 62985
+        }
+      },
+      "renamed_dot": true,
+      "verifier_exit": 0,
+      "decision": {
+        "ctrf": {
+          "failed": 0,
+          "passed": 6,
+          "tests": 6
+        },
+        "official_grouped_reward": 1.0,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "failed": 0,
+          "passed": 35,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "bdd7c77d42d54428ccb7c8092a2e5c984971d64ce15050adb89efaf1b1d0c0e0",
+          "pytest_output": "64cb1d2fbc396417babfa0006525a0bb43fccb8b1326593e03efdfd668785aab",
+          "reward": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+        },
+        "status": "verified_reports"
+      }
+    },
+    "no-operation": {
+      "submission": {},
+      "renamed_dot": false,
+      "verifier_exit": 0,
+      "decision": {
+        "ctrf": {
+          "failed": 5,
+          "passed": 0,
+          "skipped": 1,
+          "tests": 6
+        },
+        "official_grouped_reward": 0.0,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "errors": 31,
+          "failed": 0,
+          "passed": 0,
+          "skipped": 4,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "232f2e764fdc32751013e08f0defb4f5b852ddac9082d12aeea900401cd2d940",
+          "pytest_output": "bef9dab9c26d5fadba991d956e168dd62f179be183756ade56b764d5ec360eb6",
+          "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+        },
+        "status": "verified_reports"
+      }
+    },
+    "json-only": {
+      "submission": {
+        "dialogue.json": {
+          "sha256": "3fe57d1ffcf51427d756fd3a5d6625980890e59c9b5d93d7d2784ef7a8c6525d",
+          "bytes": 62985
+        }
+      },
+      "renamed_dot": false,
+      "verifier_exit": 0,
+      "decision": {
+        "ctrf": {
+          "failed": 1,
+          "passed": 4,
+          "skipped": 1,
+          "tests": 6
+        },
+        "official_grouped_reward": 0.667,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "failed": 1,
+          "passed": 30,
+          "skipped": 4,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "2c6a8c0d2e36e4e8d3870d8df10bbeb99e7bdf090759e5e07c29f5eb13239969",
+          "pytest_output": "ca1ece203e7cc67bf42cde4fd59da67931fa4002c2f4729aa90d70eee92d214a",
+          "reward": "768620b04c0ab3b19687884b13a020d3228b6cf31505d601cba6771fff5f2962"
+        },
+        "status": "verified_reports"
+      }
+    },
+    "dot-only": {
+      "submission": {
+        "dialogue.dot": {
+          "sha256": "24df91710ae8d9bd18055aa3910e135ef12d733f6dd8d8324273d0e7acf993b9",
+          "bytes": 51019
+        }
+      },
+      "renamed_dot": true,
+      "verifier_exit": 0,
+      "decision": {
+        "ctrf": {
+          "failed": 5,
+          "passed": 1,
+          "tests": 6
+        },
+        "official_grouped_reward": 0.167,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "errors": 31,
+          "failed": 0,
+          "passed": 4,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "4622c3d1cc7e3d601a58e6b78d9ac57d07200f46a3c86d229e8ea809bac7ad2c",
+          "pytest_output": "3fe1546872094cdc613f4b184b58076a1760153b620164bfa3d839e72eb69b5c",
+          "reward": "26eec6c48e21126a89e9214f9599225414df72429ef2320e1942fe17827fbc2e"
+        },
+        "status": "verified_reports"
+      }
+    },
+    "unavailable": {
+      "submission": {
+        "dialogue.dot": {
+          "sha256": "24df91710ae8d9bd18055aa3910e135ef12d733f6dd8d8324273d0e7acf993b9",
+          "bytes": 51019
+        },
+        "dialogue.json": {
+          "sha256": "3fe57d1ffcf51427d756fd3a5d6625980890e59c9b5d93d7d2784ef7a8c6525d",
+          "bytes": 62985
+        }
+      },
+      "renamed_dot": true,
+      "verifier_exit": 0,
+      "decision": {
+        "status": "unscored",
+        "reason": "pytest unavailable, missing CTRF",
+        "reward_file": "0"
+      }
+    }
+  },
+  "model_attempts": 0,
+  "complete_publisher_job": false
+}

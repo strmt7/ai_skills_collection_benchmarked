@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    "docs/recognized-skill-benchmarks.md": "4cd9fbe2a87bac7267dc124fbf5fb0d24d3a2b45fdc8dc57a9b4bfedf48ebccf",
+    "tests/test_skillret_test.py": "a13c8c616713e79d5a0be82dc8daa294df651b940c7f45a5bc1a0467595fd99e"
+  },
+  "prior_sha256": {
+    "docs/recognized-skill-benchmarks.md": "5003a8406f6f7c8223c020c323dd9674f46a8b5f94901bbab453d6b4beed80b4"
+  },
+  "artifacts": {
+    "README.md": "ece5204105935358c794f1211aeb0f1b997ce636d045e810ecdc8ccf73af58bc",
+    "verify.py": "08b1b9760a2d6f541e22fe8c95ec2fe2f04b430c71a2fdf9439aa6d90434fe3d",
+    "replay.py": "9441cdfab7a62af19ea70c81d77d79558c1528e37579d0a4df04acd7ac73b982",
+    "protocol.md": "74dd31d63fb420111dc957c1acbafe1cc033da9ca53bf1f5247cee7f68a5d460",
+    "hits.tsv": "45f6f6a596d511799ac461783d08a911acffb455f4173aff0833e41527229655",
+    "scores.json": "71550a6e298daedbde1132bf692d0ab827e7256fc1aa59dde8d438bc5c1d7f44"
+  },
+  "scope": "Public SKILLRET test split retrieval only",
+  "model_attempts": 0,
+  "local_replays": 2,
+  "source": {
+    "native_url": "https://huggingface.co/datasets/anonymous-ed-benchmark/SKILLRET",
+    "native_result_sha256": "f158c29b896dc43ff145d71ca205b53a6016f084a1af317730434f612af077fc",
+    "provider_version": "0.9.6+catalog.portable1"
+  }
+}

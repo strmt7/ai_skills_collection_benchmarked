@@ -1,0 +1,77 @@
+{
+  "current": {
+    "child-error": {
+      "names": [],
+      "pages": 2,
+      "status": "OSError"
+    },
+    "deep": {
+      "names": [],
+      "pages": 2,
+      "status": "OverflowError"
+    },
+    "direct": {
+      "names": [
+        "a%20b.txt",
+        "tail"
+      ],
+      "pages": 3,
+      "status": "complete"
+    },
+    "early": {
+      "names": [
+        "dir A/a%20b.txt"
+      ],
+      "pages": 2,
+      "status": "stopped"
+    },
+    "empty": {
+      "names": [],
+      "pages": 1,
+      "status": "complete"
+    },
+    "invalid": {
+      "names": [],
+      "pages": 0,
+      "status": "ValueError"
+    },
+    "late": {
+      "names": [
+        "dir A/a%20b.txt",
+        "a%20b.txt"
+      ],
+      "pages": 4,
+      "status": "OSError"
+    },
+    "limit": {
+      "names": [],
+      "pages": 1,
+      "status": "OverflowError"
+    },
+    "nested": {
+      "names": [
+        "dir A/a%20b.txt",
+        "a%20b.txt",
+        "tail"
+      ],
+      "pages": 4,
+      "status": "complete"
+    }
+  },
+  "current_example_sha256": "957a96c250566a84e99a5a04aedfc108f1db4e6df5d3f7d15fae324272538d18",
+  "fixture_sha256": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+  "model_inferences": 0,
+  "previous": {
+    "direct": {
+      "names": [
+        "a%20b.txt",
+        "tail"
+      ],
+      "pages": 3,
+      "status": "complete"
+    },
+    "nested": "unavailable"
+  },
+  "previous_example_sha256": "3452a30f527e1a38ae0f417a23dc26a8502138e619a651906a6f5868612f5b4b",
+  "previous_tree": "6c697ca209ed1b90c1b43b9f6506bd220d519f63"
+}

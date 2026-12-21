@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "ef61d7e80c7e18a16907d944f06e1784a5353727",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "0867644442c2444e2370d1dbd82ecf66a39432f827f903cb27db73aed9e3a64d",
+    "tests/test_native_trial_boundary.py": "d99dcb7aa3ce840f3e9c7696bfebc9c0d14a58972cf27cb188b843dcd5915a3f",
+    "tests/test_native_trial_runner.py": "1685dd6d8dce45854b922f81259227eaa7906efded7ff5fba5a02fc65f951f5e",
+    "tools/qualify_native_trial_boundary.py": "7df02bd269a62cc2b074c97482f710179bc43dadf396f2eaa59c8489f4080e03",
+    "tools/run_swe_skills_trial.py": "2820cf0ce20e8a9f13b7527b7306a1ed47f01adb07a180d456e8c9e2968d0546"
+  },
+  "artifacts": {
+    "tests.json": "f21b3905fc913da24282aa3fb77f1cf79672029012c1bd41c2873bab96438957"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 267
+    },
+    "Linux": {
+      "passed": 240,
+      "skipped": 27
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "The qualified runner requires empty discovery before workspace preparation and after grading. Synthetic controller checks cover acceptance, startup refusal and score withholding. Separately, the live discovery check on a shared Windows host observed three fixtures and 35 outside entries and rejected the host with zero prompt requests and zero model inferences. This is not a clean-worker pass or an execution receipt. A new complete boundary qualification remains necessary."
+}

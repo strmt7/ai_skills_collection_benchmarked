@@ -160,8 +160,9 @@ def _symlink_bytes(path: Path, expected: FileStamp) -> bytes:
     return data
 
 
-def _write_part(tree: Path, name: str, raw: bytes) -> dict[str, str | int]:
-    (tree / name).write_bytes(raw)
+def _part_identity(tree: Path | None, name: str, raw: bytes) -> dict[str, str | int]:
+    if tree is not None:
+        (tree / name).write_bytes(raw)
     return {"sha256": _sha(raw), "bytes": len(raw)}
 
 
@@ -200,6 +201,57 @@ def project(
     """
     _require_posix()
     _disjoint(root, output)
+    output.mkdir()
+    try:
+        raw_capture, topology = _projection(root, output / "tree", declared_policy, max_native_file_bytes)
+        (output / "capture.json").write_bytes(raw_capture)
+        (output / "topology.json").write_bytes(topology)
+    except BaseException:
+        shutil.rmtree(output)
+        raise
+    return {"status": "topology_projected", "capture_sha256": _sha(raw_capture), "topology_sha256": _sha(topology)}
+
+
+def verify(
+    root: Path, receipt: bytes, declared_policy: dict[str, Any], *, max_native_file_bytes: int | None = None
+) -> dict[str, str]:
+    """Recompute both projection identities without writing another copy of a closed tree.
+
+    Use a separately retained project receipt and the same frozen policy and
+    file limit. A mismatch raises ValueError before the grader can run.
+    """
+    _require_posix()
+    if not 0 < len(receipt) <= MAX_MANIFEST_BYTES:
+        raise ValueError("Invalid projection receipt size")
+    expected = strict_json(receipt.decode("utf-8"))
+    fields = ("capture_sha256", "topology_sha256")
+    if (
+        not isinstance(expected, dict)
+        or set(expected) != {"status", *fields}
+        or expected["status"] != "topology_projected"
+        or any(not isinstance(expected[k], str) or not re.fullmatch(r"[a-f0-9]{64}", expected[k]) for k in fields)
+    ):
+        raise ValueError("Expected a complete projection receipt")
+    _check_projection(
+        root, declared_policy, max_native_file_bytes, expected["capture_sha256"], expected["topology_sha256"]
+    )
+    return {**expected, "status": "topology_verified"}
+
+
+def _check_projection(
+    root: Path, policy: dict[str, Any], native_limit: int | None, capture_digest: str, topology_digest: str
+) -> None:
+    capture, topology = _projection(root, None, policy, native_limit)
+    if _sha(capture) != capture_digest:
+        raise ValueError("Native capture differs from the projection receipt")
+    if _sha(topology) != topology_digest:
+        raise ValueError("Native topology differs from the projection receipt")
+
+
+def _projection(
+    root: Path, tree: Path | None, declared_policy: dict[str, Any], max_native_file_bytes: int | None
+) -> tuple[bytes, bytes]:
+    """Use one bounded scan and encoding contract for both transfer and readback."""
     policy = collection_policy(declared_policy)
     maximum = policy["max_file_bytes"]
     native_limit = None if max_native_file_bytes is None else _native_file_limit(max_native_file_bytes, policy)
@@ -219,71 +271,64 @@ def project(
         )
         if len(transport_directories) > policy["max_directories"] or path_bytes > policy["max_total_path_bytes"]:
             raise ValueError("Native topology exceeds its projected collection limits")
-    output.mkdir()
-    try:
-        tree = output / "tree"
+    ordered_directories = sorted(transport_directories)
+    if tree is not None:
         tree.mkdir()
-        ordered_directories = sorted(transport_directories)
         for name in ordered_directories:
             (tree / name).mkdir()
-        files: dict[str, dict[str, str | int]] = {}
-        large_files = {}
-        for name in sorted(regular | links):
-            _check_deadline(deadline)
-            info = entries[name]
-            if name in links:
-                raw = _symlink_bytes(root / name, info)
-                _check_target(name, raw.decode("utf-8"), directories, regular)
-                files[name] = _write_part(tree, name, raw)
-                continue
-            whole = hashlib.sha256() if name in oversized else None
-            with _source_stream(root / name, info) as stream:
-                for part, length in _parts(name, info.size, maximum):
-                    _check_deadline(deadline)
-                    raw = stream.read(length)
-                    if len(raw) != length:
-                        raise ValueError(f"Native topology entry changed: {name}")
-                    files[part] = _write_part(tree, part, raw)
-                    if whole is not None:
-                        whole.update(raw)
-            if whole is not None:
-                large_files[name] = {"bytes": info.size, "sha256": whole.hexdigest()}
-        if _scan(root, policy, deadline, native_limit) != entries:
-            raise ValueError("Native topology changed during projection")
-        capture = {
-            "collection_version": 1,
-            "status": "collected",
-            "policy": policy,
-            "files": files,
-            "directories": ordered_directories,
-            "directory_count": len(ordered_directories),
-            "excluded": [],
-            "file_count": len(files),
-            "total_bytes": sum(entries[name].size for name in regular | links),
-            "post_inventory_matches": True,
-            "atomic_snapshot": False,
-            "precondition": "All subject execution must be stopped before capture.",
-        }
-        raw_capture = _encoded(validate_manifest(capture, policy))
-        if len(raw_capture) > MAX_MANIFEST_BYTES:
-            raise ValueError("Native topology capture exceeds its manifest size limit")
-        description = {
-            "topology_version": 1,
-            "capture_sha256": _sha(raw_capture),
-            "executables": executable,
-            "symlinks": sorted(links),
-        }
-        if native_limit is not None:
-            description.update(topology_version=2, max_native_file_bytes=native_limit, large_files=large_files)
-        topology = _encoded(description)
-        if len(topology) > MAX_MANIFEST_BYTES:
-            raise ValueError("Native topology sidecar exceeds its manifest size limit")
-        (output / "capture.json").write_bytes(raw_capture)
-        (output / "topology.json").write_bytes(topology)
-    except BaseException:
-        shutil.rmtree(output)
-        raise
-    return {"status": "topology_projected", "capture_sha256": _sha(raw_capture), "topology_sha256": _sha(topology)}
+    files: dict[str, dict[str, str | int]] = {}
+    large_files = {}
+    for name in sorted(regular | links):
+        _check_deadline(deadline)
+        info = entries[name]
+        if name in links:
+            raw = _symlink_bytes(root / name, info)
+            _check_target(name, raw.decode("utf-8"), directories, regular)
+            files[name] = _part_identity(tree, name, raw)
+            continue
+        whole = hashlib.sha256() if name in oversized else None
+        with _source_stream(root / name, info) as stream:
+            for part, length in _parts(name, info.size, maximum):
+                _check_deadline(deadline)
+                raw = stream.read(length)
+                if len(raw) != length:
+                    raise ValueError(f"Native topology entry changed: {name}")
+                files[part] = _part_identity(tree, part, raw)
+                if whole is not None:
+                    whole.update(raw)
+        if whole is not None:
+            large_files[name] = {"bytes": info.size, "sha256": whole.hexdigest()}
+    if _scan(root, policy, deadline, native_limit) != entries:
+        raise ValueError("Native topology changed during projection")
+    capture = {
+        "collection_version": 1,
+        "status": "collected",
+        "policy": policy,
+        "files": files,
+        "directories": ordered_directories,
+        "directory_count": len(ordered_directories),
+        "excluded": [],
+        "file_count": len(files),
+        "total_bytes": sum(entries[name].size for name in regular | links),
+        "post_inventory_matches": True,
+        "atomic_snapshot": False,
+        "precondition": "All subject execution must be stopped before capture.",
+    }
+    raw_capture = _encoded(validate_manifest(capture, policy))
+    if len(raw_capture) > MAX_MANIFEST_BYTES:
+        raise ValueError("Native topology capture exceeds its manifest size limit")
+    description = {
+        "topology_version": 1,
+        "capture_sha256": _sha(raw_capture),
+        "executables": executable,
+        "symlinks": sorted(links),
+    }
+    if native_limit is not None:
+        description.update(topology_version=2, max_native_file_bytes=native_limit, large_files=large_files)
+    topology = _encoded(description)
+    if len(topology) > MAX_MANIFEST_BYTES:
+        raise ValueError("Native topology sidecar exceeds its manifest size limit")
+    return raw_capture, topology
 
 
 def _members(topology: dict[str, Any], role: str, files: set[str]) -> set[str]:
@@ -360,7 +405,7 @@ def _join_file(tree: Path, name: str, destination: Path, identity: LargeFile, ma
 
 
 def materialize(tree: Path, capture: bytes, metadata: bytes, digest: str, output: Path) -> dict[str, Any]:
-    """Restore ordinary files, executability and links on POSIX.
+    """Restore ordinary files, executability and links on POSIX and verify the completed tree.
 
     Parameters
     ----------
@@ -387,9 +432,9 @@ def materialize(tree: Path, capture: bytes, metadata: bytes, digest: str, output
         If the transport tree cannot be read or the native output cannot be
         written.
     ValueError
-        If the capture, sidecar, namespace or payload identities disagree,
-        or a link target is unsupported. An incomplete output created by this
-        call is removed.
+        If the capture, sidecar, namespace or payload identities disagree, a
+        link target is unsupported or the restored tree differs on readback.
+        An incomplete output created by this call is removed.
     """
     _require_posix()
     _disjoint(tree, output)
@@ -436,6 +481,13 @@ def materialize(tree: Path, capture: bytes, metadata: bytes, digest: str, output
                 if name in executables:
                     mode = stat.S_IMODE(dest.stat().st_mode)
                     dest.chmod(mode | ((mode & 0o444) >> 2) | stat.S_IXUSR)
+        # The input digests bind the original JSON bytes. A new projection uses
+        # canonical JSON even if the verified input contained other whitespace.
+        capture_digest = _sha(_encoded(manifest))
+        topology_digest = _sha(_encoded({**topology, "capture_sha256": capture_digest}))
+        _check_projection(
+            output, manifest["policy"], topology.get("max_native_file_bytes"), capture_digest, topology_digest
+        )
     except BaseException:
         shutil.rmtree(output)
         raise
@@ -447,6 +499,35 @@ def materialize(tree: Path, capture: bytes, metadata: bytes, digest: str, output
         "executables": len(executables),
         "symlinks": len(links),
     }
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``transfer_benchmark_topology.py``.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="operation", required=True)
+    prepare = commands.add_parser("project", help="Project a closed POSIX tree into the byte handoff.")
+    check = commands.add_parser("verify", help="Recheck a closed native tree against a retained projection receipt.")
+    check.add_argument("--receipt", type=Path, required=True)
+    for scan in (prepare, check):
+        scan.add_argument("--source", type=Path, required=True)
+        scan.add_argument("--policy", type=Path)
+        scan.add_argument(
+            "--max-native-file-bytes", type=int, help="Bound a native file before splitting it into transport parts."
+        )
+    replay = commands.add_parser("materialize", help="Restore native file kinds from a verified byte tree.")
+    replay.add_argument("--tree", type=Path, required=True)
+    replay.add_argument("--capture", type=Path, required=True)
+    replay.add_argument("--topology", type=Path, required=True)
+    replay.add_argument("--topology-sha256", required=True)
+    for command in (prepare, replay):
+        command.add_argument("--output", type=Path, required=True)
+    return parser
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -464,31 +545,22 @@ def main(argv: list[str] | None = None) -> int:
         Zero for a completed command or two for a reported validation or I/O
         failure. Argument parsing uses argparse's usual exit behavior.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest="operation", required=True)
-    prepare = commands.add_parser("project", help="Project a closed POSIX tree into the byte handoff.")
-    prepare.add_argument("--source", type=Path, required=True)
-    prepare.add_argument("--policy", type=Path)
-    prepare.add_argument(
-        "--max-native-file-bytes", type=int, help="Bound a native file before splitting it into transport parts."
-    )
-    replay = commands.add_parser("materialize", help="Restore native file kinds from a verified byte tree.")
-    replay.add_argument("--tree", type=Path, required=True)
-    replay.add_argument("--capture", type=Path, required=True)
-    replay.add_argument("--topology", type=Path, required=True)
-    replay.add_argument("--topology-sha256", required=True)
-    for command in (prepare, replay):
-        command.add_argument("--output", type=Path, required=True)
+    parser = build_parser()
     args = parser.parse_args(argv)
     try:
-        if args.operation == "project":
+        if args.operation in ("project", "verify"):
             policy = default_collection_policy()
             if args.policy:
                 raw_policy = _read_manifest(args.policy)
                 if len(raw_policy) > MAX_MANIFEST_BYTES:
                     raise ValueError("Collection policy exceeds its manifest size limit")
                 policy = strict_json(raw_policy.decode("utf-8"))
-            result = project(args.source, args.output, policy, max_native_file_bytes=args.max_native_file_bytes)
+            if args.operation == "verify":
+                result = verify(
+                    args.source, _read_manifest(args.receipt), policy, max_native_file_bytes=args.max_native_file_bytes
+                )
+            else:
+                result = project(args.source, args.output, policy, max_native_file_bytes=args.max_native_file_bytes)
         else:
             result = materialize(
                 args.tree,

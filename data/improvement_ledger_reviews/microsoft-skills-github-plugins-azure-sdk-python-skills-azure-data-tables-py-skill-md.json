@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "9afb8f0a7dfc302ddf61060db9bcaf4642d6975a810af88bf39d6039d32642d0",
+    "skill_file_sha256": "d8e8b33a922c08b40ba7ff09578f9f23655f2f9cbddd4d4a85ffb1ed5ff8d8f3"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/table-writes/observed.json",
+          "sha256": "b7335799ead85c6f362916021371503905453e91cb1cc0d13abc7e5db42f72c8"
+        },
+        {
+          "path": "artifacts/research/2026-12-20/table-writes/replay.py",
+          "sha256": "c257c19be85707c140f9667af4c09559720b6f525a93ecc3e63cb70d8dcf782a"
+        },
+        {
+          "path": "artifacts/research/2026-12-20/table-writes/requirements.lock",
+          "sha256": "5d0b656174316d47522345eb28ce86d53b741deadec894540c32ab351a8126a6"
+        },
+        {
+          "path": "artifacts/research/2026-12-20/table-writes/upstream.json",
+          "sha256": "dd830a02a59f1ee6aae5ecb0c5caa1d2f9a3dd7de28f2072b2341d9469e6a343"
+        },
+        {
+          "path": "artifacts/research/2026-12-20/table-emulator/integration.py",
+          "sha256": "22e1d65d925ac9794a3e43ef473f4d6e3b2b794ad2f8acde046255b31f8d57b3"
+        },
+        {
+          "path": "artifacts/research/2026-12-20/table-emulator/observed.json",
+          "sha256": "184b0860745dfd9da8b4028629067513796f4d056f828d80836f38efcb89d6b0"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/table-transactions/findings.md",
+          "sha256": "181b06b3ef4f30c95e226e83e2ca5f13ac5c03301696eb0c3d8cd365fd0d4929"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "status": "reviewed",
+          "review_scope": "Compared default upsert and explicit replacement on the wire and in Azurite. Exercised stale updates after same-field and different-field writes, row deletion and property retention. Checked parameter binding, projection, pagination, conditional transaction rollback, async operations and integer types against the SDK and emulator. Hosted behavior remains unverified.",
+          "sha256": "d8e8b33a922c08b40ba7ff09578f9f23655f2f9cbddd4d4a85ffb1ed5ff8d8f3"
+        },
+        "references/acceptance-criteria.md": {
+          "status": "reviewed",
+          "review_scope": "Examined the CRUD example that replaces an entity with a partial payload. The outgoing request omits the original product and sends a wildcard condition. Checked parameter binding, projection, pagination, conditional transaction rollback, async operations and integer types against the SDK and emulator. Hosted behavior remains unverified.",
+          "sha256": "cf8155ce33751ec8f7fa88c6dd7b74140a4fd13fdd11ac34413c58099cae2d22"
+        }
+      }
+    },
+    "revision": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "included/improved/skills/azure-table-writes/examples/quantity.py",
+          "sha256": "83b94d36af1a68af02af1be97015f2c3d3f0d709df9ab120f4f39210c74c3f54"
+        },
+        {
+          "path": "included/improved/skills/azure-table-writes/LICENSE",
+          "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+        },
+        {
+          "path": "included/improved/skills/azure-table-writes/provenance/original-SKILL.md",
+          "sha256": "d8e8b33a922c08b40ba7ff09578f9f23655f2f9cbddd4d4a85ffb1ed5ff8d8f3"
+        },
+        {
+          "path": "included/improved/skills/azure-table-writes/SKILL.md",
+          "sha256": "fe2cfc30956760eba01f19801682ad3c0db6cf7a1d695d379ebfc35425154301"
+        }
+      ]
+    }
+  }
+}

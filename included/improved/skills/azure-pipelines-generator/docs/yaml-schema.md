@@ -36,33 +36,9 @@ steps:
 
 ### Multi-Stage Pipeline
 
-```yaml
-stages:
-- stage: Build
-  displayName: 'Build Stage'
-  jobs:
-  - job: BuildJob
-    displayName: 'Build Job'
-    pool:
-      vmImage: 'ubuntu-22.04'
-    steps:
-    - script: npm run build
-      displayName: 'Build Application'
-
-- stage: Deploy
-  displayName: 'Deploy Stage'
-  dependsOn: Build
-  jobs:
-  - deployment: DeployJob
-    displayName: 'Deploy to Production'
-    environment: production
-    strategy:
-      runOnce:
-        deploy:
-          steps:
-          - script: echo "Deploying..."
-            displayName: 'Deploy'
-```
+See the [complete build, test and promotion pipeline](../examples/multi-stage-cicd.yml).
+A stage dependency orders jobs. Publish and download the artifact explicitly
+to transfer files between agents.
 
 ## Root-Level Keywords
 
@@ -214,7 +190,7 @@ stages:
   displayName: 'Build Stage'
 
   # Stage condition
-  condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
 
   # Stage dependencies
   dependsOn: []  # No dependencies, can run immediately
@@ -288,93 +264,38 @@ jobs:
 
 ### Deployment Job
 
-Deployment jobs are special jobs for deploying to environments with deployment history and approvals.
+Use a deployment job when you need an environment and a deployment history.
+The [Web App example](../examples/dotnet-cicd.yml) uses runOnce. The
+[deployment template](../examples/templates/deploy-template.yml) adds
+a postRouteTraffic check. For a rolling deployment choose compatible
+virtual machine resources and set maxParallel for the target fleet.
 
-```yaml
-jobs:
-- deployment: DeployWeb
-  displayName: 'Deploy Web App'
+### Canary strategy
 
-  # Target environment
-  environment:
-    name: production
-    resourceName: web-app
-    resourceType: Kubernetes
-
-  # Deployment strategy
-  strategy:
-    runOnce:
-      preDeploy:
-        steps:
-        - script: echo "Pre-deploy"
-
-      deploy:
-        steps:
-        - script: echo "Deploying"
-
-      routeTraffic:
-        steps:
-        - script: echo "Routing traffic"
-
-      postRouteTraffic:
-        steps:
-        - script: echo "Post routing"
-
-      on:
-        failure:
-          steps:
-          - script: echo "Deployment failed"
-
-        success:
-          steps:
-          - script: echo "Deployment succeeded"
-```
-
-### Deployment Strategies
-
-#### runOnce
-
-```yaml
-strategy:
-  runOnce:
-    deploy:
-      steps:
-      - script: echo "Deploying"
-```
-
-#### rolling
-
-```yaml
-strategy:
-  rolling:
-    maxParallel: 2
-    preDeploy:
-      steps:
-      - script: echo "Pre-deploy"
-    deploy:
-      steps:
-      - script: echo "Deploy"
-    postDeploy:
-      steps:
-      - script: echo "Post-deploy"
-```
-
-#### canary
+This fragment assumes an earlier stage published a pipeline artifact
+named rollout containing deploy.sh and verify.sh. Each hook downloads
+its own copy because hooks can run on different agents. The project scripts
+must change the traffic allocation and verify the current increment.
+An increment value by itself does neither. Configure the target environment
+and a Linux agent in the enclosing deployment job.
 
 ```yaml
 strategy:
   canary:
-    increments: [10, 20, 50]
-    preDeploy:
-      steps:
-      - script: echo "Pre-deploy"
+    increments: [10, 25, 50]
     deploy:
       steps:
-      - script: echo "Deploy $(strategy.canary.increment)%"
-    postDeploy:
+      - download: current
+        artifact: rollout
+      - bash: bash "$(Pipeline.Workspace)/rollout/deploy.sh" "$(strategy.increment)"
+    postRouteTraffic:
       steps:
-      - script: echo "Post-deploy"
+      - download: current
+        artifact: rollout
+      - bash: bash "$(Pipeline.Workspace)/rollout/verify.sh" "$(strategy.increment)"
 ```
+
+[Deployment strategies](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs?view=azure-devops)
 
 ## Steps
 
@@ -551,11 +472,13 @@ parameters:
 
 stages:
 - ${{ each env in parameters.environments }}:
-  - stage: Deploy_${{ env }}
+  - stage: Validate_${{ env }}
     jobs:
-    - job: DeployTo${{ env }}
+    - job: CheckConfig
       steps:
-      - script: echo "Deploying to ${{ env }}"
+      - bash: test -s "config/$TARGET.json"
+        env:
+          TARGET: ${{ env }}
 ```
 
 ## Container Jobs
@@ -566,13 +489,13 @@ Run jobs in Docker containers.
 resources:
   containers:
   - container: node
-    image: node:20-alpine
+    image: node:26-bookworm
 
 jobs:
 - job: BuildInContainer
   container: node
   steps:
-  - script: npm install
+  - script: npm ci
   - script: npm test
 ```
 
@@ -607,43 +530,35 @@ Run the same job with different variable combinations.
 ```yaml
 strategy:
   matrix:
-    linux_node18:
-      imageName: 'ubuntu-22.04'
-      nodeVersion: '18'
-    linux_node20:
-      imageName: 'ubuntu-22.04'
-      nodeVersion: '20'
-    mac_node18:
-      imageName: 'macOS-12'
-      nodeVersion: '18'
+    linux_node24:
+      imageName: 'ubuntu-24.04'
+      nodeVersion: '24'
+    linux_node26:
+      imageName: 'ubuntu-24.04'
+      nodeVersion: '26'
+    mac_node24:
+      imageName: 'macOS-latest'
+      nodeVersion: '24'
   maxParallel: 3
 
 pool:
   vmImage: $(imageName)
 
 steps:
-- task: NodeTool@0
+- task: UseNode@1
   inputs:
-    versionSpec: $(nodeVersion)
+    versionSource: spec
+    version: $(nodeVersion)
+- script: npm ci
 - script: npm test
 ```
 
 ## Environment and Approvals
 
-Environments provide deployment history, approvals, and checks.
-
-```yaml
-jobs:
-- deployment: DeployProd
-  environment:
-    name: production
-    resourceName: web-app
-  strategy:
-    runOnce:
-      deploy:
-        steps:
-        - script: echo "Deploying"
-```
+Configure approvals on the environment in Azure DevOps. Use the same
+environment name in the deployment job. A YAML parameter or a reminder
+does not enforce an approval. Check the [template example](templates-guide.md)
+for distinct stage IDs and environment names.
 
 ## Best Practices Summary
 

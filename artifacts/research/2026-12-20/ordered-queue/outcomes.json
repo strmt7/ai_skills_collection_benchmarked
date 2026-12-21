@@ -1,0 +1,121 @@
+{
+  "layouts": {
+    "direct": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "51fb494e4868368136db661dac0893ab5a94c9bf",
+      "files": 442,
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "manifest_sha256": "72ace96174eb88ed0883be7b26be195a23cba072faa678a74da278ea2788730d",
+      "preview_uncompressed_bytes": 5021762,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5021764
+    },
+    "inline": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "51fb494e4868368136db661dac0893ab5a94c9bf",
+      "files": 442,
+      "inline": true,
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "manifest_sha256": "87d7572f202b85e3ec0069bdcdfac4c6a2adc1bba5792befd75075ca601478cf",
+      "preview_uncompressed_bytes": 5212423,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5212425
+    },
+    "library": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "51fb494e4868368136db661dac0893ab5a94c9bf",
+      "files": 460,
+      "layout": "library",
+      "linux_cocoindex": true,
+      "manifest_sha256": "6f35b289ca2ded9e3d2ae0fc8ee876524f22cc62efb489d986e849509e6a2b1a",
+      "preview_uncompressed_bytes": 5149459,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5149461
+    }
+  },
+  "windows": {
+    "3.11.18": {
+      "previous": {
+        "trials": 27,
+        "retained": 369,
+        "peak_retained": 32
+      },
+      "current": {
+        "trials": 27,
+        "retained": 0,
+        "peak_retained": 0
+      }
+    },
+    "3.12.16": {
+      "previous": {
+        "trials": 27,
+        "retained": 369,
+        "peak_retained": 32
+      },
+      "current": {
+        "trials": 27,
+        "retained": 0,
+        "peak_retained": 0
+      }
+    },
+    "3.13.18": {
+      "previous": {
+        "trials": 27,
+        "retained": 369,
+        "peak_retained": 32
+      },
+      "current": {
+        "trials": 27,
+        "retained": 0,
+        "peak_retained": 0
+      }
+    },
+    "3.14.10": {
+      "previous": {
+        "trials": 27,
+        "retained": 369,
+        "peak_retained": 32
+      },
+      "current": {
+        "trials": 27,
+        "retained": 0,
+        "peak_retained": 0
+      }
+    },
+    "3.14.11": {
+      "previous": {
+        "trials": 27,
+        "retained": 369,
+        "peak_retained": 32
+      },
+      "current": {
+        "trials": 27,
+        "retained": 0,
+        "peak_retained": 0
+      }
+    }
+  },
+  "linux_3_14_10": {
+    "trials": 27,
+    "retained": 0,
+    "peak_retained": 0
+  },
+  "previous_script_sha256": "c457908cc30652232c69cc2bf464ffdf4b6a44a4477ecf9aeb3572f2db7eecfe"
+}

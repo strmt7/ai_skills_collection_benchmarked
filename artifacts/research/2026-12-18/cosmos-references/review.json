@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "6b9f0498b2692991063a8e6fd839f33ecbbceb0b",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "d280c6d745d581cecb0d71ecf8f6e6f84c7813314309bd24b82c8ac29ef33312",
+    "docs/development-status.md": "544b85e3ccf075e2258d54777f7686183888632f30db694b0c15c370e7531f03",
+    "included/improved/skills/azure-cosmos-container/NOTICE.md": "285ddb83206b09ddfa3a7f77eb5bb2d6fe4485cd4cb0cca4e58624ec15c16cef",
+    "included/improved/skills/azure-cosmos-container/references/partitioning.md": "c3d1a56e2c093be8831bf047a7c81d83d3e27e9e54ece89adc1f3657b3a8af11",
+    "included/improved/skills/azure-cosmos-container/references/query-patterns.md": "9e93e47075fa081c8eeb4259d82f724e4b0c901b9de76a70e7b8fbcc41f2f2a6"
+  },
+  "artifacts": {
+    "tests.json": "f5fb9361641a872ee22a21ba2ab90c30f436ba52dbe4847643f14bd3fb068b38",
+    "README.md": "3d3769a359ca433ab5decb0e738f03555187661fa2c6d4b304b93ca88796e9da",
+    "verify.py": "91976522dac7735cbe88a87c13a9c2c407291e989ab554ef5bc75c81af4b1d6b",
+    "observed.json": "046d1f3e5458eb1f229113c69810b0e96148afa3879c169b190a189ded60693a"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 154
+    },
+    "Linux": {
+      "passed": 154
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Exact maintained examples exercised hierarchical point reads, query resume across an empty response and atomic batch request construction on both SDKs with a local transport. No live service or model was used."
+}

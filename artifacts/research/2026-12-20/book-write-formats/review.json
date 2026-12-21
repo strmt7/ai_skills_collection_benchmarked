@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "9a90bec10d5d69efd996fe2004bccd7f061bd709",
+  "source_sha256": {
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "c2baca3e24df4bfa6fd1ab5eb82253770da78bcc510868fa5cc3c641921f049a",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "3a6c26060ec2d8622b6a69e804ec753a6344a1b6c687c0d7d804e5606420ca3b",
+    "tests/fixtures/check_book_media.py": "5c82be05a7173ffca05257a78e52b7fc41a1a577899ee9add6fbceca0eb6bc06",
+    "tests/skill_sdk_replay.py": "9d483b22cc5d88519d45ba70821e8d31ddc4e354a7cf7cd523227f62bb6f9af7",
+    "docs/development.md": "8175fd88889419a609d730f2c76757c6d9a3f41f298fd6d59d101aa497146485",
+    "data/improved_skills_manifest.json": "a41858cdb24ac9c31f681a0b341ef0f712dab8e1a6138d0872439e940834abbc",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json": "356cc36a9a8ff63e106ee295de499cb68189f7a4b2312e89d3cf8d0341605a2d",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_offline_checks.py": "ae333ba25e8e4a67a213d2158e93da417671ec2baa2adca00ce282fa80f8721d",
+    "artifacts/research/2026-12-18/book-responses/requirements.lock": "ac90204d98c4cc14411f1aece81c7b6424fb311d590bc342d3cfdae39d744266",
+    "tests/fixtures/run_offline_checks.py": "8a220309086b21408bbc84d0b0285cd6f235108b1504761a15ad7d418cbab3e7",
+    "tests/fixtures/check_web_numbers.py": "b58521c70b00b96dcce84cfddd67e74fe43301dd2e8d73759536ad5592a5d162"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_offline_checks.py",
+  "platforms": {
+    "Windows": {
+      "passed": 167
+    },
+    "Linux": {
+      "passed": 167
+    }
+  },
+  "post_then_get": {
+    "fastapi": "0.168.3",
+    "pydantic": "2.14.4",
+    "results": {
+      "before": {
+        "application/json": [
+          201,
+          200
+        ],
+        "application/merge-patch+json": [
+          201,
+          200
+        ],
+        "application/json-patch+json": [
+          201,
+          200
+        ],
+        "text/plain": [
+          422,
+          404
+        ]
+      },
+      "after": {
+        "application/json": [
+          201,
+          200
+        ],
+        "application/merge-patch+json": [
+          415,
+          404
+        ],
+        "application/json-patch+json": [
+          415,
+          404
+        ],
+        "text/plain": [
+          415,
+          404
+        ]
+      }
+    }
+  },
+  "upstream": {
+    "repo": "microsoft/skills",
+    "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+    "path": ".github/plugins/azure-sdk-python/skills/fastapi-router-py/SKILL.md",
+    "blob_ids": {
+      "SKILL.md": "be9b22a94a16c840e93baa40d65bfa6a44d52019",
+      "assets/template.py": "aeaa23b2f6808898bc808882dc6aabf77b82ded9",
+      "references/capabilities.md": "d440f94f9eb871b316536c801aa22fda2f3dfd66"
+    },
+    "review": "The newer router template separates POST and PATCH and retains a preliminary read before update and delete. The capabilities guide covers model and status handling. Neither supplies the example-specific media policy. The original source pin remains unchanged."
+  },
+  "scope": "Mounted FastAPI TestClient with isolated in-memory state. Each pair records POST status followed by GET status in a fresh app. Both writes also exercised missing and duplicate headers, invalid syntax, parameterized JSON, schema and readback. No external server, database or model trial."
+}

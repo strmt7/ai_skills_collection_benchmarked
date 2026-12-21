@@ -7,6 +7,52 @@ import check_native_trial_readiness as command
 import pytest
 
 
+@pytest.mark.parametrize(("state", "code"), [("absent", 0), ("empty", 0), ("populated", 1), ("file", 2)])
+def test_shared_skills_check_is_read_only_and_never_admits_a_trial(tmp_path, monkeypatch, capsys, state, code):
+    directory = tmp_path / "private-path-canary"
+    if state == "file":
+        directory.write_text("invalid", encoding="utf-8")
+    elif state != "absent":
+        directory.mkdir()
+        if state == "populated":
+            (directory / "private-entry-canary").mkdir()
+    before = list(tmp_path.rglob("*"))
+    monkeypatch.setattr("_trial_signin.shared_user_skills", lambda: directory)
+    monkeypatch.setattr(command, "run", lambda *a, **kw: pytest.fail("unexpected plan or account access"))
+    assert command.main(["--check-shared-skills"]) == code
+    raw = capsys.readouterr().out
+    assert "canary" not in raw
+    report = json.loads(raw)
+    assert report["scope"] == "windows_shared_skills_only"
+    assert report["status"] == ["clear", "ineligible", "harness_error"][code]
+    assert report["eligible"] is False
+    assert report["model_inferences"] == 0
+    if code == 1:
+        assert report["reasons"] == ["shared_user_skills_not_empty"]
+    assert list(tmp_path.rglob("*")) == before
+
+
+def test_shared_skills_check_does_not_clear_unsupported_platform(monkeypatch, capsys):
+    monkeypatch.setattr("_trial_signin.shared_user_skills", lambda: None)
+    assert command.main(["--check-shared-skills", "--summary"]) == 2
+    assert json.loads(capsys.readouterr().out)["error_code"] == "windows_profile_unavailable"
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--plan", "input"],
+        ["--check-shared-skills", "--plan", "input"],
+        ["--check-shared-skills", "--output", "new"],
+        ["--check-shared-skills", "--require-clean-profile"],
+    ],
+)
+def test_shared_skills_check_cannot_replace_the_full_check(args):
+    with pytest.raises(SystemExit) as exc:
+        command.main(args)
+    assert exc.value.code == 2
+
+
 @pytest.fixture
 def admitted(tmp_path, monkeypatch):
     root, auth, runtime = (tmp_path / name for name in ("repo", "auth", "runtime"))
@@ -37,7 +83,8 @@ def admitted(tmp_path, monkeypatch):
     monkeypatch.setattr(command, "archive_sources", lambda *values: state["archives"].append(values))
     monkeypatch.setattr(command, "create_context", lambda *values: values)
 
-    def probe(*values):
+    def probe(*values, require_clean_profile):
+        state["require_clean_profile"] = require_clean_profile
         state["probes"].append(values)
         if state.get("drift"):
             state["source"] = {"tools/controller.py": "c" * 64}
@@ -102,8 +149,16 @@ def test_source_drift_invalidates_an_otherwise_eligible_metadata_check(admitted)
     assert report["error_type"] == "SourceChanged"
 
 
+@pytest.mark.parametrize("strict", [False, True])
+def test_cli_forwards_profile_policy_to_probe(admitted, strict):
+    root, _, _, plan, _, state = admitted
+    flags = ["--require-clean-profile"] if strict else []
+    assert command.main(["--plan", str(plan), "--output", str(root / ".venv/check"), *flags]) == 0
+    assert state["require_clean_profile"] is strict
+
+
 def test_cli_reports_setup_failure_without_native_error_text(monkeypatch, capsys):
-    def fail(*_):
+    def fail(*_, **kwargs):
         raise ValueError("private-error-payload-canary")
 
     monkeypatch.setattr(command, "run", fail)
@@ -116,7 +171,7 @@ def test_cli_reports_setup_failure_without_native_error_text(monkeypatch, capsys
 @pytest.mark.parametrize(("status", "exit_code"), [("eligible", 0), ("ineligible", 1), ("harness_error", 2)])
 def test_cli_exit_distinguishes_metadata_rejection_from_harness_failure(monkeypatch, capsys, status, exit_code):
     monkeypatch.setattr(
-        command, "run", lambda *_: {"status": status, "eligible": status == "eligible", "model_inferences": 0}
+        command, "run", lambda *_, **kwargs: {"status": status, "eligible": status == "eligible", "model_inferences": 0}
     )
     assert command.main(["--plan", "input.json", "--output", "new-output"]) == exit_code
     assert json.loads(capsys.readouterr().out)["status"] == status

@@ -4,6 +4,47 @@ Continue single-session development on `main`. Check the current commit
 before applying any dated result.
 [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [Review queue](improvement-plan.md#next-bounded-cpu-review-queue)
 
+## Release decision and next implementation steps
+
+**Hold release.** The current evidence supports local package and SDK behavior.
+No independent comparison establishes a meaningful model gain over both controls.
+
+1. **Freeze one candidate.** Bind the source tree, skill payloads, runner and grader
+   to one manifest. Verify the patch on a clean checkout. Invalidate affected
+   results when any input changes. Run full regression and hosted checks on the
+   eventual published head before relying on them.
+2. **Qualify isolation before spending model runs.** Use the official harness in
+   a clean environment. Capture the effective instructions and available skills
+   for the default, pinned Karpathy and collection conditions. Reject a baseline
+   that can discover unrelated host skills. Require a publisher grade on each arm
+   of a matched pilot under identical budgets before expanding the study.
+3. **Separate package delivery from scoring.** Keep the locked mirror read-only.
+   Put corrections in maintained packages. Execute reviewed examples against
+   pinned dependencies with explicit boundaries between local fixtures and live
+   services. [Cosmos example replay](../artifacts/research/2026-12-18/cosmos-references/README.md)
+   covers the synchronous request path. Live service behavior remains open.
+4. **Decide on held-out outcomes.** Freeze task IDs, exclusions, minimum effect,
+   uncertainty method and cost limits before evaluation. Compare paired publisher
+   scores against each control, report interruptions and resource costs, and
+   restrict claims to tested models and tasks. Use development failures for
+   redesign and reserve unused tasks for confirmation. Keep publication on hold
+   when a comparison is inconclusive.
+
+## Implementation order for the next candidate
+
+| Boundary | Implementation and exit check |
+| --- | --- |
+| Source to installation | Reconstruct the exact candidate from its parent in a clean checkout. Compare file digests, build the portable library twice and verify both installations without a host profile. |
+| Installation to agent | Inventory the effective instructions and tools inside each official harness session. Reject extra skills in either control. Check teardown after a timeout as well as a normal exit. |
+| Agent to grader | Capture relative paths, lengths and digests before transferring outputs. Compare the staged inventory with the original. Record any transformation as a separate diagnostic control. Replay missing dependencies, missing files and the publisher reference in the specified environment. |
+| Grader to study | Require a valid native report and the frozen case inventory. Record task deliverable checks separately from the publisher score. Exclude unsuitable tasks before sampling. Run one matched three-condition pilot, then freeze the analysis and untouched confirmation set. |
+| Study to release decision | Report paired differences, uncertainty, costs and missing attempts for each control. Recheck the final source and hosted jobs together. Keep unsupported claims out of the release decision. |
+
+The [SkillsBench replay](research-skillsbench-native.md#skillsbench-v11-replay)
+shows why the transfer check matters. A filename change alone changed the
+reward. Develop these checks in the shared runner so individual skill packages
+cannot silently repair submissions or change the scoring rules.
+
 ## Current position
 
 On [`e30ad872`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e30ad8726ebfa0479acfc3eef6927b39a094286c),
@@ -14,12 +55,14 @@ failed on the two CodeQL action pins.
 and [Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49464334417)
 also failed. Scanner work is held. Release readiness remains unproven.
 
-- The catalog contains 673 skills across 15 categories. The maintained manifest covers 41 overlays and 263 declared files. The effective ledger records 42 completed, 277 active, and 354 pending research reviews. Revision has 14 completed, 58 active, 594 pending, and 7 inapplicable entries. Evaluation has 7 active and 666 pending entries. [Skill ledger](../data/improvement_ledger.json) · [Maintained manifest](../data/improved_skills_manifest.json)
+- Run `python tools/manage_improvement_ledger.py --check --json` for current research, revision and evaluation counts under `phase_totals`. The [maintained manifest](../data/improved_skills_manifest.json) tracks packaged work separately. A packaged skill may still need evaluation.
+- Four maintained Azure Storage examples cover blob downloads, file listings, byte offsets and queue receipt renewal. [Example checks](../artifacts/research/2026-12-18/storage-examples/README.md) [Findings and SDK replay](../artifacts/research/2026-12-18/storage-contracts/README.md)
 - The [Python Service Bus skill](../included/improved/skills/azure-servicebus-python/SKILL.md) includes a replay exercise with SQLite and a read-only dead-letter inspection example. Offline checks cover lock expiry, a lost completion response and concurrent redelivery. Live broker and model trials remain open. [Evidence](../artifacts/research/2026-12-15/servicebus-python-delivery/review.json)
 - The [Python Event Hubs skill](../included/improved/skills/azure-eventhub-python/SKILL.md) includes ordered batching and checkpoint examples. The sync and async guides ran with real SDK clients and simulated delivery. Live restart, ownership transfer and independent model comparisons remain open. [Evidence](../artifacts/research/2026-12-15/eventhub-python-delivery/review.json)
 - The [GPU workload skill](../included/improved/skills/gpu-workload-evaluation/SKILL.md) includes a CPU simulator check and an optional hardware probe. On one Windows host, NumPy won at 257 elements and OpenCL at 262,144 and 1,048,576. The ordering changed at 65,536. These are measurements of one vector operation. Agent effectiveness remains untested. [Method and measurements](../artifacts/research/2026-12-14/gpu-workload-evaluation/review.json)
 - The frozen publisher development cohort contains 12 tasks and 36 scheduled slots. The retained preflight records zero common admissions and zero counted attempts. Three tasks declare both the original build and unit-test stages. [Frozen selection](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) · [Publisher preflight](../artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json)
 - Native CPU controls exported, verified, and extracted all 29 portable maintained packages together in a 268-file ZIP payload. The archive preserves original instructions, notices, and raw Git identities. Aggregate distribution licensing and Python distribution contents still need an owner decision. [Architecture review](repository-architecture-review.md) · [Maintained delivery evidence](../artifacts/research/2026-12-03/portable-package-verification/controls.json)
+- [Windows CLI 0.179.0](../artifacts/research/2026-12-18/codex-0179-runtime/README.md) passed installation, cache reuse and all 31 context checks. Both 0.177.4 and 0.179.0 passed the four scripted activation checks. A clean signed-in comparison remains pending.
 - Codex 0.177.4 passed fresh installation, verified reuse, and all 21 native context checks. Its app server discovered six skills in each isolated package and zero in the empty control. The original Black grader scored the scripted edit 19/19, a deliberately flawed edit 11/19, and the unchanged tree 0/19. The native boundary qualification covers anonymous scripted controls. The signed-in comparison remains pending. [Codex qualification](../artifacts/research/2026-12-13/codex-0177-runtime/review.json)
 - Windows subject dependency setup and the original Black grader passed from a relocated artifact path containing spaces and Unicode. The dependency checker and the subject shell loaded native Python extensions beyond the Windows legacy path limit. [Windows relocation controls](../artifacts/research/2026-12-13/windows-native-dependency-paths/review.json)
 - uv 0.13.15 passed cold setup and reuse for both managed Windows Python profiles and offline replay of the Linux development, runtime and reporting locks. Native benchmark installs use a private temporary cache. [Installer qualification](../artifacts/research/2026-12-13/uv-01315-managed/review.json)
@@ -147,8 +190,8 @@ retain their historical source digests.
 [Verification controls](../artifacts/research/2026-12-04/exact-research-and-evaluator-receipts/verifier-controls.json)
 
 1. Bind each admitted source snapshot to the original repository, commit, tree, paths, and mode inventory. The full pinned trees contain executables in 11 projects and symlinks in five, with zero Git submodule entries. Metabase has 17,897 tracked leaves and GitLab has 65,786. Both exceed the 16,384-file legacy ceiling. The Metabase control restored its complete source under an explicit version 2 policy. GitLab restored all 65,786 blobs using 65,787 transport parts under an explicit version 3 policy.
-2. The POSIX projection binds Git executable bits and verbatim link targets to the existing v1 byte capture. Nine complete pinned trees have passed Linux handoff controls. The five smaller recent controls used empty baselines to transfer 1,606 blobs, including 17 executables and two symlinks. Verify the topology receipt in the native controller before invoking a task. [Transfer guide](native-source-topology.md) · [Five complete handoffs](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/roundtrips.json)
-3. Use a prospectively qualified large-file projection for tasks that need it. The complete pinned TanStack tree passed a 2,351-part handoff and restored 2,349 Git blobs. Scoped tests also restored the 10,003,571-byte Prometheus fixture and the 22,288,212-byte Nx asset. The full Prometheus tree includes a root `AGENTS.md` prohibited by the current workspace context policy, and the full Nx tree needs additional disk space for the transfer copies. [Large-file evidence](../artifacts/research/2026-12-02/native-large-files/review.json)
+2. The POSIX projection binds Git executable bits and verbatim link targets to the existing v1 byte capture. Ten complete pinned trees have passed Linux handoff controls, including the [Faiss source transfer](../artifacts/research/2026-12-18/publisher-source-restoration/README.md). The five smaller recent controls used empty baselines to transfer 1,606 blobs, including 17 executables and two symlinks. Verify the topology receipt in the native controller before invoking a task. [Transfer guide](native-source-topology.md) · [Five complete handoffs](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/roundtrips.json)
+3. Use a prospectively qualified large-file projection for tasks that need it. The complete pinned TanStack tree passed a 2,351-part handoff and restored 2,349 Git blobs. Scoped tests also restored the 10,003,571-byte Prometheus fixture and the 22,288,212-byte Nx asset. The complete Prometheus and Nx trees were reconstructed and verified against their pinned Git roots. Both contain a root `AGENTS.md` prohibited by the workspace context policy. Preserve the source and record both refusals until an independent protocol qualifies the instruction boundary. [Large-file evidence](../artifacts/research/2026-12-02/native-large-files/review.json)
 4. Qualify Windows capture and handoff separately. Check metadata for ordinary executables and in-tree links on both sides, verify the final tree identity, and run the task's normal invocation. Retain the exact outcome when a source requires a link topology or filesystem behavior outside the supported scope.
 5. Use only the selected source scope and original dependency graph for publisher execution. Verify source path handling, runtime ownership, and original evaluator behavior. The restored pydicom source built a wheel with hash-pinned Flit Core and read back a synthetic DICOM sample. Two runs produced identical receipts, wheel hashes, and DICOM hashes. [Transfer implementation](../tools/transfer_benchmark_submission.py) · [Native trial planning](../tools/_native_trial_plan.py) · [Pinned source-build evidence](../artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/review.json)
 

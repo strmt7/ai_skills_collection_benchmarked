@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "93fc7e6460d338c23169f7fea4bc84177c743c85",
+  "source_sha256": {
+    "included/improved/skills/pytest-required-cases/SKILL.md": "f0df5cd9d65f80627d644ff00614c6f44b350a46aeeb326b361cf616cb19ab00",
+    "included/improved/skills/pytest-required-cases/scripts/require_cases.py": "2b828f17d86e41cae8dfba9548e15793f11cc65264a4b2aa03631a179540cd1a",
+    "data/improved_skills_manifest.json": "7ef48306087f4147f211c0fde7c63d6f44a6b824599237bf014ec6f592cca05f",
+    "tests/test_skill_contract_examples.py": "07e10419fa7b51ac95988b518229643d2e6232a90c9aa331147c7015eb52f8ba",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json": "9795c8665a491e9793358c67aaa20484313956ad83c7177586ef876f2ddd982d",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tools/package_skills.py": "036786dbb994510d38361fd085720a4220058e2440a75c55b8471f667671087c",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {
+    "outcomes.json": "1d5e9d996a480b374d49b82e2d46472255489c39364f11b4421b0fca19625832",
+    "controls.py": "60423b30d463616d48c03b651bc5a63eb42a40ae09ea8867f1546e5478dbbbb5"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_skill_contract_examples.py tests/test_improved_skills.py tests/test_improvement_ledger.py",
+  "platforms": {
+    "Windows": {
+      "passed": 227
+    },
+    "Linux": {
+      "passed": 227
+    }
+  },
+  "scope": "Run python -I -B artifacts/research/2026-12-20/assertion-witness/controls.py from the repository root with locked development dependencies. A real SQLite write returns a reservation number. The original test reopens the database, while the weakened version only checks the return value. Both pass the reference and fail on an incorrect return. Only the original catches a missing commit. An assertion in product code earns no test witness. Each direct failure keeps exit 1. Three package layouts and the selected suites ran on Windows and Linux. No model inference."
+}

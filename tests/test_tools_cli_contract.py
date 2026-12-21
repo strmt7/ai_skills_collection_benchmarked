@@ -13,6 +13,9 @@ surfaces here rather than in a human reviewer's terminal.
 
 from __future__ import annotations
 
+import argparse
+import importlib
+import inspect
 import subprocess
 import sys
 
@@ -25,6 +28,20 @@ TOOL_DIR = ROOT / "tools"
 
 
 ALL_TOOLS = sorted(p.name for p in TOOL_DIR.glob("*.py") if p.is_file() and not p.name.startswith("_"))
+
+
+@pytest.mark.parametrize("filename", ALL_TOOLS)
+def test_public_command_interface(filename: str) -> None:
+    """Callers can inspect options independently and supply their own argument list."""
+    command = importlib.import_module(filename.removesuffix(".py"))
+    parser = command.build_parser()
+    assert isinstance(parser, argparse.ArgumentParser)
+    assert parser is not command.build_parser()
+    signature = inspect.signature(command.main)
+    signature.bind()
+    signature.bind(argv=[])
+    signature.bind([])
+
 
 # Tools that literally accept --check and must exit 0 on committed data.
 # Note: validate_catalog.py and validate_source_lock.py are always-check

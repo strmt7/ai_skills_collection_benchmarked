@@ -1,0 +1,83 @@
+{
+  "scope": "repeated_explicit_package_activation",
+  "ok": true,
+  "requested": 2,
+  "passed": 2,
+  "stopped": null,
+  "attempts": [
+    {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "7cfd3c8c3ffad096907ac086e0dc615ae557112a24213df79dc0b1b6953d2b2c",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+      },
+      "package": {
+        "collection_commit": "63d5dd4ca4e08805f051d4671b208adda6ae1aca",
+        "skills": 40,
+        "files": 367,
+        "sha256": "300f8aaf5cfcb151cc3141d9cca98a6a896d4d587f824a88c676f556b4869f8d",
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+      "available_entrypoints": 40,
+      "checked_entrypoints": [
+        {
+          "name": "support-reply-review",
+          "sha256": "4a9659ef2475d6acd7be4ece752f178a9540cbc3c47453551d6f5d586f71ba72",
+          "bytes": 503,
+          "positive_first": false
+        }
+      ],
+      "distinct_sessions": 4
+    },
+    {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "7cfd3c8c3ffad096907ac086e0dc615ae557112a24213df79dc0b1b6953d2b2c",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+      },
+      "package": {
+        "collection_commit": "63d5dd4ca4e08805f051d4671b208adda6ae1aca",
+        "skills": 40,
+        "files": 367,
+        "sha256": "300f8aaf5cfcb151cc3141d9cca98a6a896d4d587f824a88c676f556b4869f8d",
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+      "available_entrypoints": 40,
+      "checked_entrypoints": [
+        {
+          "name": "support-reply-review",
+          "sha256": "4a9659ef2475d6acd7be4ece752f178a9540cbc3c47453551d6f5d586f71ba72",
+          "bytes": 503,
+          "positive_first": false
+        }
+      ],
+      "distinct_sessions": 4
+    }
+  ],
+  "complete_trial_boundary_qualified": false,
+  "model_inferences": 0
+}

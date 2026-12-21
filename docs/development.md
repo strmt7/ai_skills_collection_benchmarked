@@ -9,8 +9,8 @@ batch. [Pre-publication gates](../CONTRIBUTING.md#quality-gates-must-pass-before
 
 ## Supported validation environments
 
-The main offline matrix uses Python 3.11.18, 3.12.16, 3.13.18 and 3.14.10 on
-Linux, plus 3.14.10 on Windows. The Ruff job uses Python 3.14.10. Mypy uses
+The main offline matrix uses Python 3.11.18, 3.12.16, 3.13.18 and 3.14.11 on
+Linux, plus 3.14.11 on Windows. The Ruff job uses Python 3.14.11. Mypy uses
 all four series. Specialized jobs declare their own interpreter versions.
 Native controls in the main matrix use Node 26.13.1. On Windows, use the
 active environment's `Scripts/python.exe` for commands shown with `python3`.
@@ -45,6 +45,20 @@ probe, including after a validation error. The `python -c` launcher exposes the
 command namespace as `__main__` and uses the interpreter's normal compilation
 flags for the command text. Python 3.14 and later also remove common indentation
 from that text before compiling it.
+
+The managed interpreter already disables bytecode writes. You can include
+`-B` before `-m`, `-c`, a checkout script or a version query. Other interpreter
+options are unsupported. Arguments after the entrypoint go to the program.
+
+For options containing a colon, invoke the script directly in PowerShell.
+Starting a new shell with `pwsh -File` can split an argument such as
+`--junitxml=C:\results.xml` at the drive colon before the script receives it.
+Use a single argument for the report path, including when it contains spaces.
+
+```powershell
+$report = Join-Path ([IO.Path]::GetTempPath()) "collection tests.xml"
+& .\dev.ps1 python -B -m pytest -q tests/test_bootstrap_tar.py "--junitxml=$report"
+```
 
 The bootstrap verifies pinned inputs, supports long Git paths for child
 commands and retains previous profiles during recovery. Native setup
@@ -104,6 +118,41 @@ When changing a qualified component, update its evidence for the changed
 scope. Historical rows retain their original source digests and artifacts.
 [Development status](development-status.md)
 
+### Replay the Azure, FastAPI and Pydantic examples
+
+With the development environment active, Python 3.14 and the pinned uv on
+PATH, run `python -B -m pytest -n 0 -q tests/skill_sdk_replay.py` from the checkout
+root. The Windows and Linux Python 3.14 validation jobs run this separately
+from the ordinary unit suite. The first run downloads hash-locked wheels into
+the uv cache. Set `UV_OFFLINE=1` to reuse a populated cache without network
+access.
+
+The suite creates and removes separate Storage, messaging and web environments.
+The web tests replay interval updates and HTTP responses against their recorded
+expectations. Interval checks cover duplicate JSON names on both read paths,
+snapshot immutability and validation after serialization. A local FastAPI
+test client checks integer boundaries, accepted
+write formats and agreement with OpenAPI. It reads back each rejected write
+to verify that the stored state stayed intact. No running server is required.
+
+The Storage tests check request construction, four maintained helpers and
+their recorded regressions using local responses. If a helper or
+fixture changes, review the new behavior and its evidence before updating
+the recorded digest.
+
+The messaging tests exercise Event Hubs batch routing and checkpoints,
+Service Bus settlement and SQLite replay after an interruption. The launcher
+rejects skipped checks, expected failures and unexpected test counts.
+Run just these suites with `-k messaging`. No Azure account is required.
+These checks cover local SDK behavior only.
+
+After reviewing changes to the three messaging pins, regenerate the lock
+under Python 3.14 and rerun the replay on Windows and Linux.
+
+```text
+uv pip compile --no-config --python 3.14 --universal --generate-hashes --only-binary=:all: --no-header --no-annotate --no-emit-index-url -o tests/fixtures/messaging.lock tests/fixtures/messaging.in
+```
+
 ## Update the dependency locks
 
 To regenerate the developer lock after changing project or build requirements,
@@ -121,7 +170,7 @@ lint lock does not replace the separate audit and report dependency locks.
 
 Resolve the report lock with the same pinned uv, the development lock as
 constraints, and the project's oldest tested Python. Preserve the environment
-markers for newer interpreters. The hosted report checks use Python 3.14.10
+markers for newer interpreters. The hosted report checks use Python 3.14.11
 and verify the active packages and hashes for that environment.
 
 ```bash

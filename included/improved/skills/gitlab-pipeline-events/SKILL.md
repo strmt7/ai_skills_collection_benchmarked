@@ -5,8 +5,7 @@ description: Review which events create GitLab CI pipelines and which jobs each 
 
 # Review GitLab pipeline events
 
-Apply the [mandatory agent tools](../../../../docs/agent-tools.md) and repository
-instructions. Check the project's GitLab version and included CI configuration.
+Check the project's GitLab version and included CI configuration.
 Use the [workflow rules](https://docs.gitlab.com/ci/yaml/workflow/) and
 [job rules](https://docs.gitlab.com/ci/jobs/job_rules/) references.
 

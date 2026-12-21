@@ -1,0 +1,338 @@
+{
+  "3.11.18": {
+    "baseline": {
+      "python": "3.11.18",
+      "pytest": "9.2.0",
+      "suite_sha256": "fa611aa1a527f9818881c791c98eebaf6dfcef3b62b86ebdad374bb7ef3cdc38",
+      "results": {
+        "reference": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        },
+        "reordered": {
+          "seed": 1,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": false
+        },
+        "changed": {
+          "seed": 2,
+          "program": "2e9d9bd963daed10c81641ead25c4f4d99b658c64afc1d7185e133ae530632cf",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": true
+        },
+        "repeat": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        }
+      },
+      "sensitivity": {
+        "detected": 2,
+        "survived": 1,
+        "inconclusive": 0,
+        "planned": 3
+      }
+    },
+    "candidate": {
+      "python": "3.11.18",
+      "pytest": "9.2.0",
+      "suite_sha256": "fa611aa1a527f9818881c791c98eebaf6dfcef3b62b86ebdad374bb7ef3cdc38",
+      "results": {
+        "reference": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        },
+        "reordered": {
+          "seed": 1,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "pytest_order_mismatch",
+          "exit_code": 1,
+          "seed_case_first": false
+        },
+        "changed": {
+          "seed": 2,
+          "program": "2e9d9bd963daed10c81641ead25c4f4d99b658c64afc1d7185e133ae530632cf",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": true
+        },
+        "repeat": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        }
+      },
+      "sensitivity": {
+        "detected": 1,
+        "survived": 1,
+        "inconclusive": 1,
+        "planned": 3
+      }
+    }
+  },
+  "3.12.16": {
+    "baseline": {
+      "python": "3.12.16",
+      "pytest": "9.2.0",
+      "suite_sha256": "fa611aa1a527f9818881c791c98eebaf6dfcef3b62b86ebdad374bb7ef3cdc38",
+      "results": {
+        "reference": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        },
+        "reordered": {
+          "seed": 1,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": false
+        },
+        "changed": {
+          "seed": 2,
+          "program": "2e9d9bd963daed10c81641ead25c4f4d99b658c64afc1d7185e133ae530632cf",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": true
+        },
+        "repeat": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        }
+      },
+      "sensitivity": {
+        "detected": 2,
+        "survived": 1,
+        "inconclusive": 0,
+        "planned": 3
+      }
+    },
+    "candidate": {
+      "python": "3.12.16",
+      "pytest": "9.2.0",
+      "suite_sha256": "fa611aa1a527f9818881c791c98eebaf6dfcef3b62b86ebdad374bb7ef3cdc38",
+      "results": {
+        "reference": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        },
+        "reordered": {
+          "seed": 1,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "pytest_order_mismatch",
+          "exit_code": 1,
+          "seed_case_first": false
+        },
+        "changed": {
+          "seed": 2,
+          "program": "2e9d9bd963daed10c81641ead25c4f4d99b658c64afc1d7185e133ae530632cf",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": true
+        },
+        "repeat": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        }
+      },
+      "sensitivity": {
+        "detected": 1,
+        "survived": 1,
+        "inconclusive": 1,
+        "planned": 3
+      }
+    }
+  },
+  "3.13.18": {
+    "baseline": {
+      "python": "3.13.18",
+      "pytest": "9.2.0",
+      "suite_sha256": "fa611aa1a527f9818881c791c98eebaf6dfcef3b62b86ebdad374bb7ef3cdc38",
+      "results": {
+        "reference": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        },
+        "reordered": {
+          "seed": 1,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": false
+        },
+        "changed": {
+          "seed": 2,
+          "program": "2e9d9bd963daed10c81641ead25c4f4d99b658c64afc1d7185e133ae530632cf",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": true
+        },
+        "repeat": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        }
+      },
+      "sensitivity": {
+        "detected": 2,
+        "survived": 1,
+        "inconclusive": 0,
+        "planned": 3
+      }
+    },
+    "candidate": {
+      "python": "3.13.18",
+      "pytest": "9.2.0",
+      "suite_sha256": "fa611aa1a527f9818881c791c98eebaf6dfcef3b62b86ebdad374bb7ef3cdc38",
+      "results": {
+        "reference": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        },
+        "reordered": {
+          "seed": 1,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "pytest_order_mismatch",
+          "exit_code": 1,
+          "seed_case_first": false
+        },
+        "changed": {
+          "seed": 2,
+          "program": "2e9d9bd963daed10c81641ead25c4f4d99b658c64afc1d7185e133ae530632cf",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": true
+        },
+        "repeat": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        }
+      },
+      "sensitivity": {
+        "detected": 1,
+        "survived": 1,
+        "inconclusive": 1,
+        "planned": 3
+      }
+    }
+  },
+  "3.14.10": {
+    "baseline": {
+      "python": "3.14.10",
+      "pytest": "9.2.0",
+      "suite_sha256": "fa611aa1a527f9818881c791c98eebaf6dfcef3b62b86ebdad374bb7ef3cdc38",
+      "results": {
+        "reference": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        },
+        "reordered": {
+          "seed": 1,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": false
+        },
+        "changed": {
+          "seed": 2,
+          "program": "2e9d9bd963daed10c81641ead25c4f4d99b658c64afc1d7185e133ae530632cf",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": true
+        },
+        "repeat": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        }
+      },
+      "sensitivity": {
+        "detected": 2,
+        "survived": 1,
+        "inconclusive": 0,
+        "planned": 3
+      }
+    },
+    "candidate": {
+      "python": "3.14.10",
+      "pytest": "9.2.0",
+      "suite_sha256": "fa611aa1a527f9818881c791c98eebaf6dfcef3b62b86ebdad374bb7ef3cdc38",
+      "results": {
+        "reference": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        },
+        "reordered": {
+          "seed": 1,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "pytest_order_mismatch",
+          "exit_code": 1,
+          "seed_case_first": false
+        },
+        "changed": {
+          "seed": 2,
+          "program": "2e9d9bd963daed10c81641ead25c4f4d99b658c64afc1d7185e133ae530632cf",
+          "status": "test_failed",
+          "exit_code": 1,
+          "seed_case_first": true
+        },
+        "repeat": {
+          "seed": 2,
+          "program": "b7bb7e29209fad0b97d500458f5d67ca3efa2fee75275c6c210675847191cf98",
+          "status": "passed",
+          "exit_code": 0,
+          "seed_case_first": true
+        }
+      },
+      "sensitivity": {
+        "detected": 1,
+        "survived": 1,
+        "inconclusive": 1,
+        "planned": 3
+      }
+    }
+  }
+}

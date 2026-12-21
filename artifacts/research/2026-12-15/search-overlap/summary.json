@@ -1,0 +1,99 @@
+{
+  "sha256": "0d678f43c6b906c7e4c6b1caf988b732b7f8402468c49a7637e6b5a73d7c7559",
+  "panels": {
+    "development": {
+      "all": {
+        "requests": 512,
+        "scope": {
+          "requests": 495,
+          "correct": 403
+        },
+        "instructions_only": {
+          "requests": 17,
+          "correct": 4
+        },
+        "top_three": 425,
+        "lost": 5,
+        "already_empty": 0,
+        "empty_without_instruction_only": 5
+      },
+      "same_category": {
+        "requests": 256,
+        "scope": {
+          "requests": 246,
+          "correct": 199
+        },
+        "instructions_only": {
+          "requests": 10,
+          "correct": 1
+        },
+        "top_three": 207,
+        "lost": 1,
+        "already_empty": 0,
+        "empty_without_instruction_only": 4
+      },
+      "uniform": {
+        "requests": 256,
+        "scope": {
+          "requests": 249,
+          "correct": 204
+        },
+        "instructions_only": {
+          "requests": 7,
+          "correct": 3
+        },
+        "top_three": 218,
+        "lost": 4,
+        "already_empty": 0,
+        "empty_without_instruction_only": 1
+      }
+    },
+    "replication": {
+      "all": {
+        "requests": 512,
+        "scope": {
+          "requests": 489,
+          "correct": 375
+        },
+        "instructions_only": {
+          "requests": 23,
+          "correct": 10
+        },
+        "top_three": 413,
+        "lost": 10,
+        "already_empty": 0,
+        "empty_without_instruction_only": 4
+      },
+      "same_category": {
+        "requests": 256,
+        "scope": {
+          "requests": 243,
+          "correct": 183
+        },
+        "instructions_only": {
+          "requests": 13,
+          "correct": 6
+        },
+        "top_three": 204,
+        "lost": 6,
+        "already_empty": 0,
+        "empty_without_instruction_only": 2
+      },
+      "uniform": {
+        "requests": 256,
+        "scope": {
+          "requests": 246,
+          "correct": 192
+        },
+        "instructions_only": {
+          "requests": 10,
+          "correct": 4
+        },
+        "top_three": 209,
+        "lost": 4,
+        "already_empty": 0,
+        "empty_without_instruction_only": 2
+      }
+    }
+  }
+}

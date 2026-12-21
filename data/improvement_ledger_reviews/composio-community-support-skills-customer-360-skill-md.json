@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-records/findings.md",
+          "sha256": "50d683e88a4cf1f61578e36c4661c7102763853deccb6c00d0cfa4e59c64151d"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed contact discovery, five-ticket detail limit, engagement timeline and health scores. Added scope and evidence checks for totals and risk.",
+          "sha256": "ba1a96395e2d0bf29b7be36f5a424311925d6d5d9597431d49ad92c6f7739208",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-account-brief/SKILL.md",
+          "sha256": "d7b6d22adf53564b04ea080726065b5e6fe04dc69a10c205bdbaf8acd4031ece"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "c8c40c81bea83f718ec910db713bc965e2bde46f545986eee443b57e3a5acb9b",
+    "skill_file_sha256": "ba1a96395e2d0bf29b7be36f5a424311925d6d5d9597431d49ad92c6f7739208"
+  }
+}

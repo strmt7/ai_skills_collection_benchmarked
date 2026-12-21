@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "d7feffbd8e452c91bae315266c97564108eda3db",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "c428bdc1ae93f66f3d4638309185c7912ed7f6f88047e6d3f252c3ea334e7e6e",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json": "d9d1795c2236e95d7858d8fd4087b42bf28a3c52617f8d616e01418287e2772d",
+    "included/improved/skills/python-ordered-work/SKILL.md": "29b9a1c606b359c4acc0170ce5e4ef98def6cd19fe5f6c83b5722df55039a5a7",
+    "included/improved/skills/python-ordered-work/scripts/ordered_window.py": "75664eda3f0901a639ea54aa05e6741be4a2624aeac2658717179452c6451850",
+    "tests/test_skill_contract_examples.py": "b3f897d7e6c0f9d4d7bf12cec00cb01a6d872e7bd61bb86a1b018e17dc5e9ef3"
+  },
+  "artifacts": {
+    "tests.json": "57dfa626c9b95d4a0bde1cfd1748cf9da3d1dc4f139e89f7d1a69e235377a728"
+  },
+  "suite": "python -B -m pytest -q -n 2 followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 171
+    },
+    "Linux": {
+      "passed": 171
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "The ordered window keeps an active producer until worker shutdown and releases the bound method after a source exception. Tests retain the traceback and coordinate running and queued calls with events. No model efficacy measured."
+}

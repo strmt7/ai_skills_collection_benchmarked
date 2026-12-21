@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "tested_source_tree": "501a6bcc19b66bd118d7eb806af4c2604e546ec6",
+  "artifacts": {},
+  "sdk_replay_tree": "451659b8766dd66720d68ef7517a512e7785a7dc",
+  "legacy_replay": {
+    "verified_rows": [
+      4,
+      6
+    ],
+    "old_completed_conflicting": true,
+    "rollback_byte_exact": true,
+    "old_pages_and_remaining": [
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        0
+      ]
+    ]
+  },
+  "previous_example_sha256": "f2570d5a328be476826098bc17940c749ea5fcab52c659c1b31551d052dadf13",
+  "policy_checks": {
+    "tests": [
+      "tests/test_agent_tool_policy.py",
+      "tests/test_documentation_contracts.py"
+    ],
+    "passed": 59,
+    "python": "3.14.10",
+    "platform": "Windows"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_offline_checks.py tests/test_improvement_ledger.py tests/test_improved_skills.py",
+  "platforms": {
+    "Windows": {
+      "passed": 173
+    },
+    "Linux": {
+      "passed": 173
+    }
+  },
+  "scope": "The SDK replay tree passed selected Python 3.14.11 checks on Windows and Linux including 15 Azure Files tests with synthetic XML and real SQLite. The earlier helper failed three file and directory collision cases. Separate Windows checks resumed six old checkpoints and rejected a completed conflicting one. The tested source tree adds three policy documents checked separately. No live Azure or agent comparison.",
+  "model_invocations": 0,
+  "source_records": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "668d6c64c31c881ae2c17befb64ca05badff1edfcb9707d29046c4d4d31d3489"
+    },
+    {
+      "path": "artifacts/research/2026-12-18/storage-contracts/requirements.lock",
+      "sha256": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "be2b4e9ba50f67e4dc59cade64f8559860e92265d6b22cb82079a3e2685d9076"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
+      "sha256": "d8929e4816d64f0476ec83aa5488ddb67bd523817505b69121b741636196d253"
+    },
+    {
+      "path": "docs/research-secret-scan-coverage.md",
+      "sha256": "abd28edd1c21aab014d66dca8aabab8b7b1924ee300c67c69210ad7b615cdbad"
+    },
+    {
+      "path": "docs/security-publication-checkpoint.md",
+      "sha256": "d27aed8641dd723b6d51777bea96511e81360fb77a99a6a684f7860f0227b6b5"
+    },
+    {
+      "path": "included/improved/skills/azure-files-directory/SKILL.md",
+      "sha256": "54522deb1de74b0f859fde6042c763dca7f9dda92435f8a4bd95f67cbab3d13b"
+    },
+    {
+      "path": "included/improved/skills/azure-files-directory/examples/inventory.py",
+      "sha256": "c82527a579c8f090d107ff8b94dfefe724d90cc03137dede3f52a52e6bbcec11"
+    },
+    {
+      "path": "requirements-dev-lock.txt",
+      "sha256": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+    },
+    {
+      "path": "requirements-reports-lock.txt",
+      "sha256": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5"
+    },
+    {
+      "path": "tests/fixtures/check_files_resume.py",
+      "sha256": "e774f87e8441e634474f3b81646cd053a33a7d8b65f5718ee104ea64d8e9a55f"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "85a0e65786c7adc53de8dce1b27c21da92576741f8b9dae405e47abeb3298f4f"
+    },
+    {
+      "path": "tests/test_agent_tool_policy.py",
+      "sha256": "42189622317ec823e3faa5625cab8de965e9077f1e4f1e464aae0d12e1c7294f"
+    },
+    {
+      "path": "tests/test_documentation_contracts.py",
+      "sha256": "37f214518fb94efc4bafadbb5ac4ace7f4f7e81dbc9f845ae2acf553bc4ad280"
+    },
+    {
+      "path": "tests/test_improved_skills.py",
+      "sha256": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d"
+    },
+    {
+      "path": "tests/test_improvement_ledger.py",
+      "sha256": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef"
+    },
+    {
+      "path": "tests/test_offline_checks.py",
+      "sha256": "ae333ba25e8e4a67a213d2158e93da417671ec2baa2adca00ce282fa80f8721d"
+    }
+  ]
+}

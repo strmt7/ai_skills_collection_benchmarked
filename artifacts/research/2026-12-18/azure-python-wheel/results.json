@@ -1,0 +1,29 @@
+{
+  "yaml_sha256": "c1f8b7db4bbb2213877c8b0edf729d639f0a9252aa857e24b805fdd709df0541",
+  "python": "3.12.3",
+  "lint_failure": 1,
+  "pass": {
+    "exit_code": 0,
+    "failures": 0,
+    "lines_covered": 2
+  },
+  "fail": {
+    "exit_code": 1,
+    "failures": 1,
+    "lines_covered": 2
+  },
+  "DeployDev": {
+    "destination": "development",
+    "digest_matched": true,
+    "empty": 1,
+    "single": 23,
+    "duplicate": 1
+  },
+  "DeployProd": {
+    "destination": "production",
+    "digest_matched": true,
+    "empty": 1,
+    "single": 23,
+    "duplicate": 1
+  }
+}

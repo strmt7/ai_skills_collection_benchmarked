@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import string
 import subprocess
 import threading
 import time
@@ -93,17 +94,69 @@ def check_invocation(arguments: list[str]) -> None:
         raise ValueError("Skill controls exceed the Windows command line budget")
 
 
+def _check_inventory_stream(context: TrialContext, output: Path, observed: dict[str, Any]) -> None:
+    """Reconcile the complete stream after shutdown, including messages between replies."""
+    with (output / "stdout.native").open("rb") as stream:
+        raw = stream.read(8 * 1024 * 1024 + 1)
+    if len(raw) > 8 * 1024 * 1024 or not raw.endswith(b"\n") or not 2 <= raw.count(b"\n") <= 4:
+        raise ValueError("Invalid native inventory framing")
+    first, *notifications, last = (strict_json(line.decode("utf-8")) for line in raw[:-1].split(b"\n"))
+    for row, key in ((first, "initialize"), (last, "inventory")):
+        if not isinstance(row, dict) or json.dumps(row, sort_keys=True) != json.dumps(
+            observed.get(key), sort_keys=True
+        ):
+            raise ValueError("Native inventory replies changed or arrived out of order")
+
+    profile = Path(context.controller_environment["CODEX_HOME"])
+    init = first.get("result")
+    pin = strict_json((Path(__file__).resolve().parents[1] / "toolchains/bootstrap/codex.json").read_bytes())
+    if (
+        not isinstance(init, dict)
+        or init.get("codexHome") != str(profile)
+        or init.get("platformOs") != "windows"
+        or init.get("platformFamily") != "windows"
+        or not str(init.get("userAgent")).startswith(f"trial-qualification/{pin['version']} ")
+    ):
+        raise ValueError("Unexpected inventory client or profile")
+
+    # The Windows client lowercases only ASCII letters in its project trust key.
+    project = context.workspace
+    trust_key = str(project).translate(str.maketrans(string.ascii_uppercase, string.ascii_lowercase))
+    summary = (
+        "Project-local config, hooks, and exec policies are disabled in the following folders until the project "
+        f"is trusted, but skills still load.\n    1. {project / '.codex'}\n"
+        f"       To load project-local config, hooks, and exec policies, add {trust_key} as a trusted project in "
+        f"{profile / 'config.toml'}.\n"
+    )
+    seen: set[str] = set()
+    for event in notifications:
+        if not isinstance(event, dict) or "id" in event or not isinstance(event.get("params"), dict):
+            raise ValueError("Malformed inventory notification")
+        method, params = event.get("method"), event["params"]
+        if (
+            not (
+                (method == "configWarning" and params == {"summary": summary, "details": None})
+                or (method == "remoteControl/status/changed" and params.get("status") == "disabled")
+            )
+            or method in seen
+        ):
+            raise ValueError("Unexpected inventory notification")
+        seen.add(method)
+
+
 def skill_inventory_control(
     context: TrialContext, output: Path, model: str, effort: str, names: tuple[str, ...]
 ) -> dict[str, Any]:
     """Force fresh discovery in the anonymous workspace without starting a turn."""
-    return _exchange(
+    observed = _exchange(
         context,
         output,
         [*options(context, model, effort), *skill_control_options(context, names)],
         5,
         {"id": 2, "method": "skills/list", "params": {"cwds": [str(context.workspace)], "forceReload": True}},
     )
+    _check_inventory_stream(context, output, observed)
+    return observed
 
 
 def _exchange(

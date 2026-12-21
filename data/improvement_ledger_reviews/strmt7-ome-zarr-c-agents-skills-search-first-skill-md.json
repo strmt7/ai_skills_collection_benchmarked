@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+    "skill_dir_sha256": "6c57ebfc0f5de9106c3e1aebd265e29bfb8a1865b98977fab0c10a3d8d08d64a",
+    "skill_file_sha256": "e29fd16759ddf80733a8e1616a3055f5a1d6679cfa8a382096d7a9b1d102f26f"
+  },
+  "base_phases_sha256": "affc2e01e2043ebae54c3b1b19e90001ac012986d9dbc3e3ee80966d6c9cdb3d",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/controls.json",
+          "sha256": "ebc4d51e0f8ff5f0546f83fe8a1ac6c7fdd0d7e1a7fc57378fdafa95312b63f8"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/controls.py",
+          "sha256": "482a31606438368d64e83e2b9873f89f2ea1dc59415dee028bd3b8969d2711fe"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/prompts.json",
+          "sha256": "678ce40ec33cda7158fab59c27be5e29b731b0e664dc72cac3df90dd120e8e1e"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/protocol.md",
+          "sha256": "e10b326e076f3ca112122d523fc1a0544ea9448ef924f90548263c87c054e24c"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/README.md",
+          "sha256": "8907dfc2e2d5e0710053a155e848cc2ff1318ad234b75105d149d82cb6cfb1eb"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/review.json",
+          "sha256": "4b8973bab2547a49aea3c68ae1f99a1a98e5b88882e32af207e9d558c09a21d7"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/routing.json",
+          "sha256": "45c713d70614f05b532c55a324bf564b1c3c4bbe9e1587cb6188ae143262a233"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "e29fd16759ddf80733a8e1616a3055f5a1d6679cfa8a382096d7a9b1d102f26f",
+          "status": "reviewed",
+          "review_scope": "The pinned source_code_v.0.15.0/ reference is useful in its project. Verify the actual revision, configuration, tests and installed implementation before customization. A negative search on tracked files cannot exclude local untracked code."
+        }
+      },
+      "status": "complete"
+    }
+  }
+}

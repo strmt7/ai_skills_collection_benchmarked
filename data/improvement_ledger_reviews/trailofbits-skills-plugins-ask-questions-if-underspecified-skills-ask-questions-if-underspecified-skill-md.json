@@ -25,6 +25,15 @@
         }
       },
       "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/clarify-when-needed/SKILL.md",
+          "sha256": "11a8ccd4fe18b15b68a19b5b965a5b51b9191dfbcbf6e3cda7e4f4f0b6764e9e"
+        }
+      ],
+      "status": "in_progress"
     }
   },
   "schema_version": 1,

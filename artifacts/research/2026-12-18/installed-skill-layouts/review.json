@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    "docs/installation.md": "c5e77d15994af06056f7f01258ffec969c36c142cb3f3b8171b66b4dfa8591ac",
+    "docs/native-benchmark-controller.md": "134970b645d1fcf05382d0a4ac26e04b0bff657934ab6dd55dbf3577bc37de2e",
+    "tests/test_package_activation.py": "911b2df408292651f2a4ec0624728275e7a6f9294d0ac58ebe0a8e075e2366fb",
+    "tests/test_package_skills.py": "ae8807f813e9dbdf0859451d703cd4da38beab66f6c5cabd3529a83e0f85c24e",
+    "tests/test_skill_inventory.py": "78eab3941a15e8e034a9cf25fd5f601260ba988859ed9edb26f9769c5bcf8a83",
+    "tools/package_skills.py": "c87687f7765c5f0d4618b56b603510709a26c0a8ce1c7433d698d37477d53103",
+    "tools/qualify_package_activation.py": "e97e7e3226a1f987f41ae914e437408133c2ba0c3b1cedf2bfe8c2d724d32bc1",
+    "tools/qualify_skill_inventory.py": "1be5ecd720b24fd3009039846522c06211ed682a9ede71bd26ae059ec89d7d84"
+  },
+  "artifacts": {
+    "README.md": "0850a20def86f0adab742ac1929e32f593d23d5bbe3d97a5f8d68d9e5e34d837",
+    "controls.json": "2b4134dde9c16b81aa06589f4b11eb2eb52350690a1512a629ee2fa49cfe86ca"
+  },
+  "model_attempts": 0
+}

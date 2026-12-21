@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Maintained testing guidance and Windows x64 Bun test reporting controls",
+  "source_sha256": {
+    "benchmarks/dependency-regressions/bun_test_semantics.py": "ac984afc2540b24006f17f8c086afaa07a3601cbc622915dc7049d976fb38eb5",
+    "included/improved/skills/bun-runtime-current/SKILL.md": "2dc1bfc261f7e20c05517c0864a7fbcb12199236695c2624eec0a7d2e382ce4e",
+    "included/improved/skills/tdd-workflow-current/SKILL.md": "3d4e5f387b66e0c93f2d33a3b459691050e922091a07d59b07d8ffed077cbe3c",
+    "included/improved/skills/verification-loop-shell-status/SKILL.md": "5258f89b5b378d425bea22cce20f1dd5add1a82c898061da8e9502333366f8cb",
+    "data/improved_skills_manifest.json": "0d2a540f57d8c5fb329b81f64908b8027ebbc34b37482f6c1c1ce13f0b1f00fe"
+  },
+  "artifacts": {
+    "bun-observations.json": "8966b2bdaa4db18de234c3a7a8b16254c46fa23edb2fae167195db0ef8ba3e2b"
+  },
+  "upstream": {
+    "repository": "affaan-m/ECC",
+    "release": "v2.2.3",
+    "pinned": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "main": "98f77d1ca4f7c0a4bbfa6272f980d4cedf9804c5",
+    "skills": {
+      "bun-runtime": {
+        "path": ".agents/skills/bun-runtime",
+        "stable_tree": "2ea0ffa2fd131e9c3c6870a27f47966c0c5b2e97",
+        "main_tree": "403754d0feb6fa331df53d7a0eab5bca300c25f4",
+        "main_entry_blob": "5bd36c2412dc4f0c332b39828bd378eda56fd9b6"
+      },
+      "tdd-workflow": {
+        "path": ".agents/skills/tdd-workflow",
+        "stable_tree": "4a8cfa798567970d78d671a082d528023e1f9886",
+        "main_tree": "cd557a43fe75f2f130942baeb9a482f7e74a0983",
+        "main_entry_blob": "78fc6e258448b9b56b0e55711bb505bf89aae456"
+      },
+      "verification-loop": {
+        "path": ".agents/skills/verification-loop",
+        "stable_tree": "eae65b1048b3b0bb98bc47cb012848ae666fa88f",
+        "main_tree": "f8249196216bf78aed5bd713326bb74295b6e58d",
+        "main_entry_blob": "1a0dca129ea345708f94d237890e40e7caf18d13"
+      },
+      "e2e-testing": {
+        "path": ".agents/skills/e2e-testing",
+        "stable_tree": "21bc127cfb201d9091c318f6d9ca863db60f5936",
+        "main_tree": "21bc127cfb201d9091c318f6d9ca863db60f5936",
+        "main_entry_blob": "5187aeaa3dd0dafc54fe5c0da5a85ded870c5153"
+      }
+    }
+  },
+  "decisions": {
+    "bun_runtime": "Retain project version discovery and distinguish selected cases from required behavior. Check expected failure declarations even when JUnit shows assertions.",
+    "tdd_workflow": "Trace accepted plan outcomes to cases and paired observations. Derive commands from current project requirements.",
+    "verification_loop": "Separate delivered version and observed behavior from CI status when target acceptance is required.",
+    "e2e_testing": "The upstream directory matches the stable tree. No update based on upstream drift."
+  },
+  "pages": [
+    {
+      "intended_url": "https://bun.com/docs/test/reporters",
+      "status_code": 200,
+      "native_result_sha256": "80ba99a267ad20e00b513fbf1987f9ec027d4efb9b259ecf11bb69ec5ec5e471",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "intended_url": "https://bun.com/docs/test/writing-tests",
+      "status_code": 200,
+      "native_result_sha256": "f80342ba61e821e7740a6380b5fdee6629afb819efcdf2c14f8b28b39fefacbb",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "intended_url": "https://raw.githubusercontent.com/affaan-m/ECC/98f77d1ca4f7c0a4bbfa6272f980d4cedf9804c5/.agents/skills/bun-runtime/SKILL.md",
+      "status_code": 200,
+      "native_result_sha256": "1f2f27abbb7d1e7f1dc3f2812caade4f781f248b145bee9fc5211401dc7c0f33",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "intended_url": "https://raw.githubusercontent.com/affaan-m/ECC/98f77d1ca4f7c0a4bbfa6272f980d4cedf9804c5/.agents/skills/tdd-workflow/SKILL.md",
+      "status_code": 200,
+      "native_result_sha256": "31e1e6ce86b137daf6be9e0ce3603df02f56fbf47113632be5913e162f87f510",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "intended_url": "https://raw.githubusercontent.com/affaan-m/ECC/98f77d1ca4f7c0a4bbfa6272f980d4cedf9804c5/.agents/skills/verification-loop/SKILL.md",
+      "status_code": 200,
+      "native_result_sha256": "b51d4f9e74d135071e0e9b0ecf7ef87dc2c0c4488a46f942879fb2be4ccb306d",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "bun": {
+    "version": "1.4.5",
+    "url": "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip",
+    "digest": "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1d4b",
+    "executable_sha256": "e06ad0864463c68892ae71a2a64af7eae1585cac5dd9b80bc042f45605587cb1"
+  },
+  "replay": [
+    "Stage the verified Bun executable in an isolated Windows workspace and use a bounded, owned process.",
+    "Run python -I -B benchmarks/dependency-regressions/bun_test_semantics.py <bun-executable> --check artifacts/research/2026-12-15/testing-workflows/bun-observations.json. Repeat with --reverse.",
+    "Without --check the command collects observations only. Individual runner exits and assertion markers are in the output."
+  ],
+  "result": "All 11 case records matched in both orders. Adding a false assertion-returned event to the expected-failure record in a disposable copy made the checker exit 1.",
+  "interpretation": "The passing and expected-failure cases have the same recorded JUnit fields. The latter entered the test but never reached the statement after the assertion. Neither aggregate success nor an assertion count resolves this ambiguity.",
+  "limitations": "One Windows Bun build with CI=1. No cross-platform or agent-performance claim. TDD and target acceptance changes are guidance only. No deployment was performed.",
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

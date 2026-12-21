@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "87797a900dbe1d46a83252180482fd307a5f391a",
+  "source_sha256": {
+    "included/improved/skills/azure-queue-processing/SKILL.md": "a3a09faa2582aaffed8990a578e38299873b837760a5070d0fca8d0a4e9b100b",
+    "included/improved/skills/azure-queue-processing/examples/process.py": "82471d9a77a4a506c68253ecd31989c06da595f14884aea5254993a884af2942",
+    "data/improved_skills_manifest.json": "58244ca61ecb5c533028444bc65f4e28d339964187ebc184899fb5121406e11c",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json": "22d0fe6d43218993cb4e1f40274da4063b3f6e8dce4572cc4e898c80800d011b",
+    "tests/skill_sdk_replay.py": "8adc2d88e5de85946a81cc1f4f1ce45b25b3645a1b42092f9f1fe565f3936cda",
+    "artifacts/research/2026-12-20/queue-receipts/check_receipt.py": "e4c84d1c652732c3f600c1adda1a027e245be2ada9ecb99c26f04cd0e9a819a6",
+    "artifacts/research/2026-12-20/queue-receipts/observed.json": "4ad2fb31c4e95481ecc91ee51b52bf6d9ea85fe02f58fe3e3b0565c2e6f804f6",
+    "artifacts/research/2026-12-18/queue-completion/check_callback.py": "649bb1ebcdcd0af5c4fbd18a98726ae8fa829231f72dc2bdb7174e0158720b7a",
+    "artifacts/research/2026-12-18/storage-contracts/check_storage.py": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+    "artifacts/research/2026-12-18/storage-contracts/requirements.lock": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867"
+  },
+  "artifacts": {
+    "check_receipt.py": "e4c84d1c652732c3f600c1adda1a027e245be2ada9ecb99c26f04cd0e9a819a6",
+    "observed.json": "4ad2fb31c4e95481ecc91ee51b52bf6d9ea85fe02f58fe3e3b0565c2e6f804f6"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_offline_checks.py tests/test_agent_tool_policy.py tests/test_coverage_bundle.py",
+  "passed_per_platform": {
+    "tests.skill_sdk_replay": 18,
+    "tests.test_improved_skills": 63,
+    "tests.test_improvement_ledger": 77,
+    "tests.test_offline_checks": 7,
+    "tests.test_agent_tool_policy": 42,
+    "tests.test_coverage_bundle": 54
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "scope": "A callback changed both fields used to construct the delete request. A renewal without a receipt allowed an effect before deletion failed. The handler now captures the acknowledgement fields before the callback and rejects incomplete renewals. Replayed all three previous callback cases and checked the request path and receipt under normal and mutated input with the locked Azure SDK. The transport is local. No live service or model result."
+}

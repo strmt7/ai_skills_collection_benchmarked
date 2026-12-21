@@ -9,8 +9,7 @@ metadata:
 
 # Verify a local web application
 
-Apply the repository's [mandatory agent tools](../../../../docs/agent-tools.md)
-and controlling instructions. Establish the intended application and origin,
+Establish the intended application and origin,
 the user action, and its observable result. Use disposable data for writes.
 
 ## Run against the intended instance
@@ -19,12 +18,13 @@ Use the project's existing runner and lockfile. Discover the declared runtime
 and provision missing dependencies through the project's locked setup in an
 isolated workspace. Use the matching browser for UI checks.
 
-Prefer the project's managed test server. For Playwright Test, the
-[managed server example](references/playwright-managed-server.md) shows how to
-start a project-declared command, wait for an HTTP readiness URL, refuse an
-occupied endpoint, and assert the actual instance in the test. Match the
-readiness contract to the application. Verify any explicitly supplied server
-before interacting with it and leave that server under its owner's control.
+Prefer the project's managed server. Verify the app and instance before
+the first action, including writes in setup hooks. A separate smoke test can
+be filtered out or run after a write. In Playwright Test, use a
+[per-test fixture](references/playwright-managed-server.md) for journeys
+that need this check. Run one journey alone against a disposable mismatched
+instance and confirm that no action occurs. Verify explicitly supplied
+servers too and leave their lifecycle under the owner's control.
 
 For a newly started server, retain process ownership, bound startup and
 capture diagnostics without blocking the child. Confirm a meaningful

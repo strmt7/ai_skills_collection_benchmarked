@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Require fresh session, turn and context window identities throughout each native request comparison. Replaying a prior control invalidates the run.",
+  "collection_base_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "source_sha256": {
+    "tools/qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d",
+    "tools/qualify_skill_inventory.py": "5b1e95be3a333222b13a4d06d254da70dde00f5dc8ef9fb9db5dfd48419f57a7",
+    "tests/test_qualify_trial_context.py": "110c4f8a71829d1c8d9a4350c127a98f439f1b1fd901eb5202b70bf72c3c0014",
+    "tests/test_skill_inventory.py": "62081b5e12f794d6bf30502b2fbe5867c73fe0297c95031af77a472918076829",
+    "docs/native-benchmark-controller.md": "401f1bdd91fa370041a6d9629ecda17c7c9b0b225657d7634487ff3c79919435"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/qualify_trial_context.py",
+      "first_line": 200,
+      "last_line": 272,
+      "sha256": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+    },
+    {
+      "path": "tools/qualify_trial_context.py",
+      "first_line": 377,
+      "last_line": 431,
+      "sha256": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 1,
+      "last_line": 328,
+      "sha256": "5b1e95be3a333222b13a4d06d254da70dde00f5dc8ef9fb9db5dfd48419f57a7"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 349,
+      "last_line": 508,
+      "sha256": "5b1e95be3a333222b13a4d06d254da70dde00f5dc8ef9fb9db5dfd48419f57a7"
+    },
+    {
+      "path": "tests/test_qualify_trial_context.py",
+      "first_line": 251,
+      "last_line": 328,
+      "sha256": "110c4f8a71829d1c8d9a4350c127a98f439f1b1fd901eb5202b70bf72c3c0014"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "first_line": 132,
+      "last_line": 214,
+      "sha256": "62081b5e12f794d6bf30502b2fbe5867c73fe0297c95031af77a472918076829"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "first_line": 365,
+      "last_line": 448,
+      "sha256": "62081b5e12f794d6bf30502b2fbe5867c73fe0297c95031af77a472918076829"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 779,
+      "last_line": 789,
+      "sha256": "401f1bdd91fa370041a6d9629ecda17c7c9b0b225657d7634487ff3c79919435"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 865,
+      "last_line": 910,
+      "sha256": "401f1bdd91fa370041a6d9629ecda17c7c9b0b225657d7634487ff3c79919435"
+    }
+  ],
+  "references": [
+    {
+      "native_url": "https://raw.githubusercontent.com/openai/codex/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/ext/skills/src/host_roots.rs",
+      "native_result_sha256": "64beb93c55c33e710df4c7b03ed75a157804c418a6a5056ae57beec38a2099fc",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "native_result_sha256": "c3e429078f51bd5d148e9fc3a4548fb8d63077f472873fb84d5d22cd53526955",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "reproduction": [
+    "Run the anonymous context and skill inventory controls with the same admitted Windows client. Preserve the native first request in memory for this run only.",
+    "For the negative control, substitute the startup capture for the empty capture after both native calls finish. Leave all client invocations and remaining observations unchanged.",
+    "The earlier comparator accepted the replay. The revised comparator stopped on the second capture. Run again without substitutions to check all 14 requests, including the two positive controls."
+  ],
+  "prior_inventory_controller_sha256": "284454bcc4d0359561da14f904d0aa6fce6cba85bb0df76a664271a3557330ab",
+  "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+  "controls": {
+    "earlier_replay": "accepted",
+    "revised_replay": "rejected",
+    "context_checks_passed": 31,
+    "fresh_skill_requests": 14,
+    "matched_conditions": [
+      "startup",
+      "empty",
+      "baseline",
+      "intervention",
+      "replacement",
+      "refrozen"
+    ],
+    "external_skills": {
+      "user": 35,
+      "repo": 0
+    },
+    "enabled_after_controls": 0,
+    "discovery_clean": false,
+    "model_inferences": 0
+  },
+  "limitations": "Distinct identifiers do not prove independent histories. The anonymous comparison exercised only a scripted local response. The host still exposes external skills. No signed-in trial, efficacy estimate or release qualification."
+}

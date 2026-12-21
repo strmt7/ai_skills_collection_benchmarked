@@ -42,6 +42,36 @@
           "path": "artifacts/research/2026-12-04/azure-pipelines-reference-contracts/controls.json",
           "sha256": "e0377e7618ce54999209c88280e6d2f4ea1b311d27b5ff95741b3ee6fa087e75",
           "scope": "Selected reference ranges and 11 exact official task and YAML sources."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-python-wheel/controls.json",
+          "sha256": "5010656dc3609431d80cd70cdf3a6687dbbafd1a44ee8368fb9096b1908260c0",
+          "scope": "Wheel installation and failed-test report contracts with local deployment stubs."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-node-reports/controls.json",
+          "sha256": "eec2671ae279c371dc56bc896616e95d85a37ac798294e784a6c8e783ac27e64",
+          "scope": "Jest report production and exit propagation in the maintained Node pipelines."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-deployment-checks/controls.json",
+          "sha256": "e181ecb632ff24bbe6457830a1f43d2b18f3a522524b4fa2d36b7a24d58e03fa",
+          "scope": "Deployment hooks, artifact directory and local HTTP response handling only. Full guide review and live service execution remain open."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-promotion/controls.json",
+          "sha256": "ee765f244d3d824e1e8beee95ef80f50356069228804f65d4eb146b3df8b0c03",
+          "scope": "Multi-stage promotion and health check wiring only. Full guide review and live service execution remain open."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-template-conditions/controls.json",
+          "sha256": "b94bc8509b715df036f6031841c801e4ebe641d25e225f369baff27633b6f757",
+          "scope": "Template guide, stage conditions, dependency ordering and optional reminders. Hosted expansion and other guides remain open."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-dotnet-reports/controls.json",
+          "sha256": "5c7d273992101d381d695b60a82c22d095255bc6ad18b124aa0c31c6ff81dfe0",
+          "scope": "Local .NET report and publication controls, reference YAML parsing and deployment examples. Full provider validation remains open."
         }
       ],
       "status": "in_progress",
@@ -149,6 +179,35 @@
           "path": "artifacts/research/2026-12-15/installed-runtime-guides/controls.json",
           "scope": "Export, installed reference targets, payload equality and signed-out client discovery at the recorded revision.",
           "sha256": "ef7b9bdb7bb0a393af5696a1ae7c001326a9787869ae79fa4452229db41e2549"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-python-wheel/controls.json",
+          "sha256": "5010656dc3609431d80cd70cdf3a6687dbbafd1a44ee8368fb9096b1908260c0"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-node-reports/controls.json",
+          "sha256": "eec2671ae279c371dc56bc896616e95d85a37ac798294e784a6c8e783ac27e64",
+          "scope": "Jest report production and exit propagation in the maintained Node pipelines."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-deployment-checks/controls.json",
+          "sha256": "e181ecb632ff24bbe6457830a1f43d2b18f3a522524b4fa2d36b7a24d58e03fa",
+          "scope": "Deployment hooks, artifact directory and local HTTP response handling only. Full guide review and live service execution remain open."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-promotion/controls.json",
+          "sha256": "ee765f244d3d824e1e8beee95ef80f50356069228804f65d4eb146b3df8b0c03",
+          "scope": "Multi-stage promotion and health check wiring only. Full guide review and live service execution remain open."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-template-conditions/controls.json",
+          "sha256": "b94bc8509b715df036f6031841c801e4ebe641d25e225f369baff27633b6f757",
+          "scope": "Template guide, stage conditions, dependency ordering and optional reminders. Hosted expansion and other guides remain open."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/azure-dotnet-reports/controls.json",
+          "sha256": "5c7d273992101d381d695b60a82c22d095255bc6ad18b124aa0c31c6ff81dfe0",
+          "scope": "Local .NET report and publication controls, reference YAML parsing and deployment examples. Full provider validation remains open."
         }
       ],
       "status": "in_progress",

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Show how individual tasks and shared workspaces affect paired comparisons, retaining exact bounds for unscored attempts.",
+  "collection_base_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "source_sha256": {
+    "tools/summarize_multi_task_trials.py": "5ecc2f62eebd72b053f089381b0def010b7b6755078ad7564d621a290cf384d1",
+    "tests/test_summarize_multi_task_trials.py": "aa368e13d56b4a65623e8cf4d799174250278a5b8059891859f64a3d02c03f32",
+    "docs/agent-trial-protocol.md": "20b9b2b4a21c489546f43f37a2603ddfc304bc5bce7293948942f7568c135e0c"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "tools/summarize_multi_task_trials.py",
+      "first_line": 1,
+      "last_line": 205,
+      "sha256": "5ecc2f62eebd72b053f089381b0def010b7b6755078ad7564d621a290cf384d1"
+    },
+    {
+      "path": "tests/test_summarize_multi_task_trials.py",
+      "first_line": 1,
+      "last_line": 65,
+      "sha256": "aa368e13d56b4a65623e8cf4d799174250278a5b8059891859f64a3d02c03f32"
+    },
+    {
+      "path": "tests/test_summarize_multi_task_trials.py",
+      "first_line": 844,
+      "last_line": 1000,
+      "sha256": "aa368e13d56b4a65623e8cf4d799174250278a5b8059891859f64a3d02c03f32"
+    },
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "first_line": 733,
+      "last_line": 759,
+      "sha256": "20b9b2b4a21c489546f43f37a2603ddfc304bc5bce7293948942f7568c135e0c"
+    }
+  ],
+  "method": "Recompute equal-task differences after each task or declared workspace omission. Average task differences within workspaces for a separate equal-workspace estimate. Retain the original estimates and all tasks.",
+  "references": [
+    {
+      "native_url": "https://journal.r-project.org/articles/RJ-2012-011/index.html",
+      "native_result_sha256": "1b1c6128c9a98108a2c32885126115c9546cd4336c82a5668e9c198afc542076",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://stat.ethz.ch/CRAN/web/packages/influence.ME/refman/influence.ME.html",
+      "native_result_sha256": "2a4f835bf553c4f589694692e03d4b4d3f06a4237daec275b3fd7906988b6efe",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "controls": [
+    "Enumerated all 729 pass, fail or unscored assignments to six attempts across three tasks, each with five workspace partitions. All 21,870 estimates matched explicit binary completions.",
+    "Unequal repetition counts and reversed plans preserved the result. Three wins in one workspace and two losses in separate workspaces yielded +1/5 per task and -1/3 per workspace.",
+    "The recorded historical development plan had three passes per condition on a single task. Omitting its workspace left no estimate. All prior JSON fields and four chart views were unchanged."
+  ],
+  "historical_plan": {
+    "path": "benchmarks/agent-effectiveness/development/multi-task-historical-example.json",
+    "sha256": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5"
+  },
+  "limitations": "Descriptive sensitivity only. Workspace hashes cannot establish independence. No holdout execution, skill selection or superiority claim."
+}

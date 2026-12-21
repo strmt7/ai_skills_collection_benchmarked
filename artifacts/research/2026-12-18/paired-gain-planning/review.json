@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "71d6b48d8373133a823cc4b7a2ebcfa7814c244f",
+  "source_sha256": {
+    "docs/agent-trial-protocol.md": "f8373daa26c0d271557769a1e01980875a45173a747e0affe4a474923f825454",
+    "tests/test_plan_paired_task_power.py": "6e849749c1475605625d3040afe43079e87475e7507405d6577fad3f793da7d6",
+    "tools/plan_paired_task_power.py": "e55849a94c1aa14e3c6a825ece48c1ef515ab46326885cead98caee88222e7ec"
+  },
+  "artifacts": {
+    "tests.json": "a30881265c3ee5de8a936a9bc6eb8bfaacffd802c9f8529fbd4951bb10f3987d"
+  },
+  "suite": "python -B -m pytest -q -n 2 followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 96
+    },
+    "Linux": {
+      "passed": 96
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Prospective paired rejection probabilities, minimum observed gains and two-comparison bounds. Synthetic probability controls provide no observed model outcomes."
+}

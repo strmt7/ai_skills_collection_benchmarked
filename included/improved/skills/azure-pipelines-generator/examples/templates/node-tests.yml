@@ -1,0 +1,41 @@
+# Linux step template for projects with Jest and jest-junit in package-lock.json.
+parameters:
+  - name: workingDirectory
+    type: string
+    default: '.'
+
+steps:
+  - task: UseDotNet@2
+    displayName: Prepare coverage publisher
+    inputs:
+      packageType: sdk
+      version: '10.x'
+
+  - bash: |
+      set -euo pipefail
+      reports=$(mktemp -d "$AGENT_TEMPDIRECTORY/jest.XXXXXXXX")
+      echo "##vso[task.setvariable variable=jestReports]$reports"
+      export JEST_JUNIT_OUTPUT_FILE="$reports/tests.xml"
+      npm test -- --ci --coverage --coverageReporters=cobertura \
+        --coverageDirectory="$reports" --reporters=default --reporters=jest-junit
+      test -s "$reports/tests.xml"
+      test -s "$reports/cobertura-coverage.xml"
+    displayName: Run Jest and verify report files
+    workingDirectory: ${{ parameters.workingDirectory }}
+
+  - task: PublishTestResults@2
+    condition: and(succeededOrFailed(), ne(variables['jestReports'], ''))
+    inputs:
+      testResultsFormat: JUnit
+      searchFolder: $(jestReports)
+      testResultsFiles: tests.xml
+      failTaskOnFailedTests: true
+      failTaskOnFailureToPublishResults: true
+      failTaskOnMissingResultsFile: true
+
+  - task: PublishCodeCoverageResults@2
+    condition: and(succeededOrFailed(), ne(variables['jestReports'], ''))
+    inputs:
+      summaryFileLocation: $(jestReports)/cobertura-coverage.xml
+      pathToSources: '$(Build.SourcesDirectory)/${{ parameters.workingDirectory }}'
+      failIfCoverageEmpty: true

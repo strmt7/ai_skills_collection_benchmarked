@@ -15,6 +15,7 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+from _paired_interval import binomial_upper as _binomial_upper
 from _trial_summary import fraction
 from _trial_transcript import strict_json
 from plan_paired_task_power import probability
@@ -30,6 +31,15 @@ PLAN_FIELDS = {
     "family_comparisons",
     "family_alpha",
 }
+
+
+def _plan_probability(value: Any, label: str) -> Fraction:
+    if not isinstance(value, str):
+        raise ValueError(f"{label} must be a decimal string")
+    try:
+        return Fraction(probability(value))
+    except argparse.ArgumentTypeError as exc:
+        raise ValueError(f"Invalid {label.lower()}") from exc
 
 
 def parse_plan(data: Any) -> dict[str, Any]:
@@ -50,10 +60,26 @@ def parse_plan(data: Any) -> dict[str, Any]:
     ValueError
         If the schema, digest or analysis choices are invalid.
     """
-    if not isinstance(data, dict) or set(data) != PLAN_FIELDS:
+    if not isinstance(data, dict):
         raise ValueError("Analysis plan fields differ from the required schema")
-    if type(data["schema_version"]) is not int or data["schema_version"] != 1:
+    version = data.get("schema_version")
+    if type(version) is not int or version not in (1, 2, 3):
         raise ValueError("Invalid analysis plan version")
+    fields = PLAN_FIELDS.copy()
+    if version >= 2:
+        fields.add("minimum_population_gain")
+        if "second_baseline" in data:
+            fields.add("second_baseline")
+    if version == 3:
+        fields.add("minimum_observed_gain")
+    if set(data) != fields:
+        raise ValueError("Analysis plan fields differ from the required schema")
+    if version >= 2:
+        threshold = _plan_probability(data["minimum_population_gain"], "Minimum population gain")
+        if not 0 < threshold < 1:
+            raise ValueError("Minimum population gain must be strictly between zero and one")
+    if version == 3:
+        _plan_probability(data["minimum_observed_gain"], "Minimum observed gain")
     digest = data["trial_plan_sha256"]
     if not isinstance(digest, str) or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
         raise ValueError("Analysis plan requires a lowercase trial-plan SHA-256")
@@ -64,12 +90,13 @@ def parse_plan(data: Any) -> dict[str, Any]:
     comparisons = data["family_comparisons"]
     if type(comparisons) is not int or not 1 <= comparisons <= 1000:
         raise ValueError("Family comparisons must be an integer from 1 to 1000")
-    if not isinstance(data["family_alpha"], str):
-        raise ValueError("Family alpha must be a decimal string")
-    try:
-        alpha = probability(data["family_alpha"])
-    except argparse.ArgumentTypeError as exc:
-        raise ValueError("Invalid family alpha") from exc
+    if "second_baseline" in data:
+        second = data["second_baseline"]
+        if not isinstance(second, str) or not second.strip() or second in (data["baseline"], data["candidate"]):
+            raise ValueError("Choose a distinct second baseline")
+        if comparisons != 2:
+            raise ValueError("A two-baseline plan requires a family of two comparisons")
+    alpha = _plan_probability(data["family_alpha"], "Family alpha")
     if not 0 < alpha < 1:
         raise ValueError("Family alpha must be strictly between 0 and 1")
     return data
@@ -125,40 +152,6 @@ def exact_p_value(candidate_only: int, baseline_only: int, alternative: str) -> 
     else:
         numerator = min(denominator, 2 * _binomial_prefix(n, min(candidate_only, baseline_only)))
     return Fraction(numerator, denominator)
-
-
-# Fixed dyadic grid makes the exact binomial-tail comparisons reproducible.
-# Rounding each upper endpoint outward preserves the coverage guarantee.
-_INTERVAL_GRID = 1 << 32
-
-
-def _binomial_cdf_at_most(n: int, successes: int, numerator: int, tail: Fraction) -> bool:
-    """Compare a binomial CDF on the grid using integer arithmetic only."""
-    if numerator == 0:
-        return False  # CDF is one; tail is strictly below one.
-    if numerator == _INTERVAL_GRID:
-        return successes < n
-    failure = _INTERVAL_GRID - numerator
-    term = failure**n
-    total = term
-    for k in range(successes):
-        term = term * (n - k) * numerator // ((k + 1) * failure)
-        total += term
-    return total * tail.denominator <= _INTERVAL_GRID**n * tail.numerator
-
-
-def _binomial_upper(successes: int, n: int, tail: Fraction) -> Fraction:
-    """One-sided Clopper-Pearson bound, rounded up on the fixed grid."""
-    if successes == n:
-        return Fraction(1)
-    low, high = 0, _INTERVAL_GRID
-    while low + 1 < high:
-        middle = (low + high) // 2
-        if _binomial_cdf_at_most(n, successes, middle, tail):
-            high = middle
-        else:
-            low = middle
-    return Fraction(high, _INTERVAL_GRID)
 
 
 def paired_difference_interval(
@@ -236,10 +229,14 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
     plan = parse_plan(plan)
     if report["plan_sha256"] != plan["trial_plan_sha256"] or report["partition"] != plan["partition"]:
         raise ValueError("Analysis plan does not bind the verified trial plan and partition")
-    baseline, candidate = plan["baseline"], plan["candidate"]
+    baselines = [plan["baseline"]]
+    if "second_baseline" in plan:
+        baselines.append(plan["second_baseline"])
     definitions = report["condition_definitions"]
-    if not isinstance(definitions, dict) or baseline not in definitions or candidate not in definitions:
+    if not isinstance(definitions, dict) or plan["candidate"] not in definitions or plan["baseline"] not in definitions:
         raise ValueError("Analysis conditions are not both in the verified trial plan")
+    if "second_baseline" in plan and plan["second_baseline"] not in definitions:
+        raise ValueError("Verified trial conditions do not include the second baseline")
     tasks = report["tasks"]
     if (
         not isinstance(tasks, list)
@@ -251,8 +248,64 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
     ids = [task["task_id"] for task in tasks]
     if any(not isinstance(task_id, str) or not task_id.strip() for task_id in ids) or len(set(ids)) != len(ids):
         raise ValueError("Task identities must be unique nonempty strings")
+    alpha = Fraction(probability(plan["family_alpha"]))
+    result: dict[str, Any] = {
+        "method": "exact conditional paired binary test with Bonferroni adjustment",
+        "plan_sha256": report["plan_sha256"],
+        "partition": report["partition"],
+        "model_requested": report["model_requested"],
+        "reasoning_effort_requested": report["reasoning_effort_requested"],
+        "candidate": plan["candidate"],
+        "alternative": plan["alternative"],
+        "tasks": len(tasks),
+        "family_comparisons": plan["family_comparisons"],
+        "family_alpha": fraction(alpha),
+        "task_independence_verified": False,
+        "preregistration_verified": False,
+        "provider_model_identity_verified": False,
+        "quality_superiority_established": False,
+        "limitations": [
+            "The conditional test assumes independent task pairs sampled from an appropriate target population and equal discordant probabilities under the null; these assumptions are not verified.",
+            "One attempt per condition per task is required; unscored outcomes and repeated trials are rejected rather than counted as failures or independent tasks.",
+            "The conservative difference interval assumes independent, identically distributed task pairs; it combines binomial bounds by a union bound across the complete declared family.",
+            "The recorded analysis plan and matching hashes do not prove preregistration, holdout integrity, or absence of optional stopping or selective reporting.",
+            "Snapshot sensitivity varies both outcomes of each incomplete or mismatched pair. Equal reported identifiers within a pair do not verify identity or rule out drift across tasks. These ranges are not confidence intervals.",
+            "Bonferroni adjustment is only valid for a correctly specified complete family of comparisons; multiple looks and unrecorded tests are not controlled.",
+            "A two-sided rejection is not evidence of improvement in a particular direction, and a p-value is not an effect size or probability of superiority.",
+            "Provider snapshot identifiers are reported metadata, not independently authenticated model identity; missing or differing identifiers limit interpretation.",
+            "This calculation does not establish model or skill superiority, generalization, grading authenticity, or causal effects.",
+        ],
+    }
+    margin = Fraction(probability(plan["minimum_population_gain"])) if plan["schema_version"] >= 2 else None
+    minimum = Fraction(probability(plan["minimum_observed_gain"])) if plan["schema_version"] == 3 else None
+    if margin is not None:
+        result["minimum_population_gain"] = fraction(margin)
+    if minimum is not None:
+        result["minimum_observed_gain"] = fraction(minimum)
+    pairs = [_comparison(tasks, plan, baseline, alpha, margin, minimum) for baseline in baselines]
+    if len(pairs) == 1:
+        result.update(pairs[0])
+    else:
+        result["comparisons"] = pairs
+        result["both_lower_bounds_exceed_margin"] = all(pair["familywise_lower_bound_exceeds_margin"] for pair in pairs)
+        if minimum is not None:
+            result["both_favorable_and_margin"] = all(pair["favorable_and_margin"] for pair in pairs)
+    return result
+
+
+def _comparison(
+    tasks: list[dict[str, Any]],
+    plan: dict[str, Any],
+    baseline: str,
+    alpha: Fraction,
+    margin: Fraction | None,
+    minimum: Fraction | None,
+) -> dict[str, Any]:
+    """Apply one comparison to the full shared task roster."""
+    candidate = plan["candidate"]
     outcomes: Counter[str] = Counter()
     snapshots: Counter[str] = Counter()
+    net_by_snapshot: Counter[str] = Counter()
     identifiers: set[str] = set()
     for task in tasks:
         attempts = task["attempts"]
@@ -292,33 +345,29 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
         ):
             raise ValueError("Invalid reported snapshot identifier")
         identifiers.update(value for value in (first_snapshot, second_snapshot) if value is not None)
-        snapshots[
+        category = (
             "incomplete"
             if first_snapshot is None or second_snapshot is None
             else "same"
             if first_snapshot == second_snapshot
             else "different"
-        ] += 1
+        )
+        snapshots[category] += 1
+        net_by_snapshot[category] += int(second_pass) - int(first_pass)
+    uncertain = snapshots["different"] + snapshots["incomplete"]
+    matched_net = net_by_snapshot["same"]
     wins, losses = outcomes["candidate_only_passed"], outcomes["baseline_only_passed"]
+    gain = Fraction(wins - losses, len(tasks))
     p_value = exact_p_value(wins, losses, plan["alternative"])
     adjusted = min(Fraction(1), p_value * plan["family_comparisons"])
-    alpha = Fraction(probability(plan["family_alpha"]))
     lower, upper = paired_difference_interval(wins, losses, len(tasks), alpha, plan["family_comparisons"])
-    return {
-        "method": "exact conditional paired binary test with Bonferroni adjustment",
-        "plan_sha256": report["plan_sha256"],
-        "partition": report["partition"],
-        "model_requested": report["model_requested"],
-        "reasoning_effort_requested": report["reasoning_effort_requested"],
+    result: dict[str, Any] = {
         "baseline": baseline,
-        "candidate": candidate,
-        "alternative": plan["alternative"],
-        "tasks": len(tasks),
         "outcomes": {
             name: outcomes[name]
             for name in ("both_passed", "baseline_only_passed", "candidate_only_passed", "neither_passed")
         },
-        "candidate_minus_baseline_pass_rate": fraction(Fraction(wins - losses, len(tasks))),
+        "candidate_minus_baseline_pass_rate": fraction(gain),
         "familywise_candidate_minus_baseline_interval": {
             "lower": fraction(lower),
             "upper": fraction(upper),
@@ -327,26 +376,23 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
         },
         "exact_conditional_p_value": fraction(p_value),
         "bonferroni_adjusted_p_value": fraction(adjusted),
-        "family_comparisons": plan["family_comparisons"],
-        "family_alpha": fraction(alpha),
         "reject_equal_discordance_under_assumptions": adjusted <= alpha,
         "reported_snapshot_pairs": {key: snapshots[key] for key in ("same", "different", "incomplete")},
+        "snapshot_sensitivity": {
+            "net_wins_by_snapshot_pair": {key: net_by_snapshot[key] for key in ("same", "different", "incomplete")},
+            "uncertain_pairs": uncertain,
+            "lower": fraction(Fraction(matched_net - uncertain, len(tasks))),
+            "upper": fraction(Fraction(matched_net + uncertain, len(tasks))),
+        },
         "distinct_reported_snapshot_identifiers": len(identifiers),
-        "task_independence_verified": False,
-        "preregistration_verified": False,
-        "provider_model_identity_verified": False,
-        "quality_superiority_established": False,
-        "limitations": [
-            "The conditional test assumes independent task pairs sampled from an appropriate target population and equal discordant probabilities under the null; these assumptions are not verified.",
-            "One attempt per condition per task is required; unscored outcomes and repeated trials are rejected rather than counted as failures or independent tasks.",
-            "The conservative difference interval assumes independent, identically distributed task pairs; it combines binomial bounds by a union bound across the complete declared family.",
-            "The recorded analysis plan and matching hashes do not prove preregistration, holdout integrity, or absence of optional stopping or selective reporting.",
-            "Bonferroni adjustment is only valid for a correctly specified complete family of comparisons; multiple looks and unrecorded tests are not controlled.",
-            "A two-sided rejection is not evidence of improvement in a particular direction, and a p-value is not an effect size or probability of superiority.",
-            "Provider snapshot identifiers are reported metadata, not independently authenticated model identity; missing or differing identifiers limit interpretation.",
-            "This calculation does not establish model or skill superiority, generalization, grading authenticity, or causal effects.",
-        ],
     }
+    if margin is not None:
+        result["familywise_lower_bound_exceeds_margin"] = lower > margin
+        if minimum is not None:
+            favorable = adjusted <= alpha and gain > 0 and gain >= minimum
+            result["favorable_rejection"] = favorable
+            result["favorable_and_margin"] = favorable and lower > margin
+    return result
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -360,6 +406,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True, help="Multi-task trial plan")
     parser.add_argument("--analysis-plan", type=Path, required=True, help="Recorded statistical analysis choices")
+    parser.add_argument("--compact", action="store_true", help="Emit the same JSON fields without layout whitespace")
     return parser
 
 
@@ -391,10 +438,15 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("Analysis plan changed during verification")
         result["analysis_plan_sha256"] = hashlib.sha256(raw).hexdigest()
     except (OSError, ValueError, KeyError, TypeError, UnicodeError) as exc:
-        print(json.dumps({"ok": False, "error": str(exc)}, indent=2))
-        return 1
-    print(json.dumps({"ok": True, **result}, indent=2, allow_nan=False))
-    return 0
+        result = {"ok": False, "error": str(exc)}
+    else:
+        result = {"ok": True, **result}
+    print(
+        json.dumps(
+            result, indent=None if args.compact else 2, separators=(",", ":") if args.compact else None, allow_nan=False
+        )
+    )
+    return 0 if result["ok"] else 1
 
 
 if __name__ == "__main__":

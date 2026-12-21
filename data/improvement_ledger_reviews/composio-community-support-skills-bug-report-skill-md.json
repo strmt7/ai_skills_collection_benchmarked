@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-handoff/findings.md",
+          "sha256": "931452034fa267ad0932448b1d0cc169589db7705a9c68bf40d547235f28a272"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Ticket retrieval, reporter and environment fields, reproduction steps, evidence and issue creation.",
+          "sha256": "d4d661390d0f183a7105700b0ff9380265f5b83a6ee9f615728038e2698143f2",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-bug-report/SKILL.md",
+          "sha256": "2c07f9508209bae170855127f09bc8d7737ac16d1684e1d5fac67c530558266e"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "359271114b3f88f255515351528af96a9cef7ca2ab6897457551d6fdc3009a7e",
+    "skill_file_sha256": "d4d661390d0f183a7105700b0ff9380265f5b83a6ee9f615728038e2698143f2"
+  }
+}

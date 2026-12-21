@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "tested_source_tree": "efb2d0c89588064affe4a3e6100287d70665584f",
+  "source_sha256": {
+    "included/improved/skills/azure-eventgrid-python/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/azure-eventgrid-python/SKILL.md": "4ab3cda0787abbc1cb8267ec79d06270dd912fdfd98174b81f58dcd20a238c38",
+    "included/improved/skills/azure-eventgrid-python/provenance/original-SKILL.md": "0ba958b1e571459e7ca0d38572b725b089430106307e68fff59f4165fb1a6e42",
+    "included/improved/skills/azure-eventgrid-python/examples/publish.py": "02ffb4a1771e1564eaea8d8ea72d1e633045387b04604f6c195a50fcca9af5bd",
+    "included/improved/skills/azure-eventgrid-python/examples/test_publish.py": "9b3d42febbb4e791ead55ce4ea8635c015cf3b6c8ddf82abab6f6b04977c332e",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json": "421f854339eb292232d5c6b97bd7833fdb2ce068019772b3291d51aae7843275",
+    "data/improved_skills_manifest.json": "9c2d760ff3f971485f14f6b450956ed2f99d0f0d06c099980224b4960897a27a",
+    "tests/test_review_pairs.py": "225c4e48d101628ac5e8c302a95ca24ee3bcc74066d9dc83e4b4519600f973a4",
+    "tests/test_service_clock.py": "f154249af3e32c40f7a8d5b10ff4db37a30eb3ceaae91897155d6e372fd906d0",
+    "tests/test_paired_usage_example.py": "73c10aa7b48f82211ea3d515a72967ec6cb3288fa9697b46542cb914e0d666f6",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_summarize_multi_task_trials.py": "f4dbaec3c957a1f4f033e03c21d2e9d8ebb18f742713c82912044344413c3944",
+    "tests/test_package_skills.py": "ec468b8c825931cf8207d383d1798498e79cba6697738287880a8847b9bbc3d4",
+    "tests/test_package_ranking.py": "d2e88c9249229da19c999a1b200bc4bd7b1639dc816ee03c709763edee2271ec",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/package_skills.py": "81db94437fb3d56f339ffc336d97df263727278b930f6058aea2cc9a44142c8f",
+    "tools/validate_improved_skills.py": "97198c1e78cf8079e5fb99e1f366622d68cb93e87a035cc2ae690c3aadac351e",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+    "tools/_installed_search.py": "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84"
+  },
+  "artifacts": {
+    "layouts.json": "94330775dc23e3381b91802d1cfd0853f5c68036727c76a270040a9523d76cc3",
+    "findings.md": "f5d0b98ed2213c945860821011248ec0751e907ec93424c5943163e2eead8e84"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_review_pairs.py tests/test_service_clock.py tests/test_paired_usage_example.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_summarize_multi_task_trials.py tests/test_package_skills.py tests/test_package_ranking.py",
+  "platforms": {
+    "Windows": {
+      "passed": 566,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 567
+    }
+  },
+  "scope": "Isolated Python 3.14.11 checks on Windows (December 21) and Linux (December 20) including four additional offline Azure Event Grid request controls per host with azure-eventgrid 4.22.1 and azure-core 1.41.0. POSIX extraction ran on Linux. All three Windows layout previews included 94 maintained skills. Verified the new entrypoint, packaged files and four SDK controls in each layout with Python 3.14.10. No live service or agent evaluation."
+}

@@ -46,9 +46,18 @@ class TrialPathAdmissionError(ValueError):
 
 def _windows_local_app_data() -> Path:
     """Resolve default Local AppData outside the controller's redirected profile."""
+    return _windows_known_folder("F1B32785-6FBA-4FCF-9D55-7B8E7F157091", WINDOWS_KNOWN_FOLDER_DEFAULT_PATH)
+
+
+def windows_user_profile() -> Path:
+    """Resolve the current user's FOLDERID_Profile independently of trial environment overrides."""
+    return _windows_known_folder("5E6C858F-0E22-4760-9AFE-EA3317B67173", 0)
+
+
+def _windows_known_folder(folder_id: str, flags: int) -> Path:
     if sys.platform != "win32":
-        raise OSError("Local AppData requires Windows")
-    identifier = (ctypes.c_ubyte * 16).from_buffer_copy(UUID("F1B32785-6FBA-4FCF-9D55-7B8E7F157091").bytes_le)
+        raise OSError("Known folder resolution requires Windows")
+    identifier = (ctypes.c_ubyte * 16).from_buffer_copy(UUID(folder_id).bytes_le)
     get_folder = ctypes.WinDLL("shell32").SHGetKnownFolderPath
     get_folder.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_void_p, ctypes.POINTER(ctypes.c_wchar_p)]
     get_folder.restype = ctypes.c_long
@@ -57,12 +66,12 @@ def _windows_local_app_data() -> Path:
     free.restype = None
     folder = ctypes.c_wchar_p()
     try:
-        result = get_folder(ctypes.byref(identifier), WINDOWS_KNOWN_FOLDER_DEFAULT_PATH, None, ctypes.byref(folder))
+        result = get_folder(ctypes.byref(identifier), flags, None, ctypes.byref(folder))
         if result:
-            raise OSError(f"SHGetKnownFolderPath failed for Local AppData (HRESULT 0x{result & 0xFFFFFFFF:08x})")
+            raise OSError(f"SHGetKnownFolderPath failed for {folder_id} (HRESULT 0x{result & 0xFFFFFFFF:08x})")
         value = folder.value
         if not value or not Path(value).is_absolute():
-            raise ValueError("Windows returned an invalid Local AppData path")
+            raise ValueError("Windows returned an invalid known folder path")
         return Path(value)
     finally:
         if folder:

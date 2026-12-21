@@ -1,0 +1,14 @@
+[
+  "Extract the main article and tables from a public website",
+  "Find official documentation for a library and verify sources",
+  "Read a page that needs JavaScript to render the table",
+  "Audit citations in a market report",
+  "Edit an Excel workbook while preserving formulas and formatting",
+  "Create a PowerPoint presentation with speaker notes",
+  "Revise a Word document with tracked changes",
+  "Diagnose a flaky unit test in Python",
+  "Design a database migration with rollback",
+  "Check keyboard navigation in a dialog",
+  "Reduce memory usage when processing large CSV files",
+  "Build a FastAPI endpoint with validation"
+]

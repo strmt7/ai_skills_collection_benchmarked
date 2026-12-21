@@ -6,8 +6,11 @@ import json
 import shutil
 from pathlib import Path
 
+import package_skills
 import pytest
 import validate_improved_skills as overlays
+import yaml
+from _lib_b.frontmatter_utils import parse
 from _lib_b.io_utils import read_json
 from archive_catalog_source import git_bytes
 from build_catalog import sha256_file
@@ -38,6 +41,8 @@ def test_frozen_trials_keep_their_original_instruction_bytes(version):
         ("overlay_path", "../outside", "escapes"),
         ("license", "unknown", "license notice"),
         ("license_file_sha256", "0" * 64, "license notice hash"),
+        ("original_raw_sha256", None, "original provenance bytes"),
+        ("original_raw_sha256", "0" * 64, "original provenance bytes"),
         ("package_file_sha256", {}, "complete package file hashes"),
         ("package_file_sha256", {"SKILL.md": "0" * 64}, "package file coverage or hash mismatch"),
         ("package_file_sha256", {"../escaped.py": "0" * 64}, "invalid package hash record"),
@@ -122,6 +127,90 @@ def refresh_workspace(tmp_path, monkeypatch):
     manifest.write_text(json.dumps({"manifest_version": 1, "skills": [item]}), encoding="utf-8")
     monkeypatch.setattr(overlays, "ROOT", tmp_path)
     return manifest, package, item, skill_id
+
+
+def _blob_id(data: bytes) -> str:
+    return hashlib.sha1(f"blob {len(data)}\0".encode() + data, usedforsecurity=False).hexdigest()
+
+
+@pytest.mark.parametrize("kind", ["exact", "catalog_transform", "checkout", "wrong_blob", "wrong_source", "oversize"])
+def test_compare_original_is_read_only_and_distinguishes_checkout_drift(refresh_workspace, capsys, kind):
+    manifest, _, item, skill_id = refresh_workspace
+    path = overlays.ROOT / item["original_path"]
+    source = overlays.ROOT / "download.md"
+    clean = path.read_bytes().replace(b"\r\n", b"\n")
+    saved = clean.replace(b"\n", b"\r\n") if kind == "checkout" else clean
+    path.write_bytes(saved)
+    item["original_raw_sha256"] = hashlib.sha256(saved).hexdigest()
+    manifest.write_text(json.dumps({"manifest_version": 1, "skills": [item]}), encoding="utf-8")
+    raw = clean
+    if kind == "catalog_transform":
+        raw = clean.replace(b"\n", b"  \r\n")
+    elif kind == "wrong_source":
+        raw = b"unrelated example\n"
+    elif kind == "oversize":
+        raw = b"x" * (1024**2 + 1)
+    source.write_bytes(raw)
+    blob = "0" * 40 if kind == "wrong_blob" else _blob_id(raw)
+    before = manifest.read_bytes()
+    code = overlays.main(["--compare-original", skill_id, str(source), blob, "--json"])
+    result = json.loads(capsys.readouterr().out)
+    if kind in {"exact", "catalog_transform"}:
+        assert code == 0 and not result["errors"]
+        assert result["comparison"] == kind
+        assert result["upstream_blob"] == blob
+        assert result["preserved_sha256"] == item["original_raw_sha256"]
+        assert result["upstream_sha256"] == hashlib.sha256(raw).hexdigest()
+    else:
+        assert code == 1 and result["errors"]
+        assert "unrelated example" not in str(result)
+    assert manifest.read_bytes() == before and path.read_bytes() == saved and source.read_bytes() == raw
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "error"),
+    [
+        ("description", " " + "x" * 1024, "description"),
+        ("description", " " * 3, "description"),
+        ("compatibility", None, "compatibility"),
+        ("compatibility", 123, "compatibility"),
+        ("compatibility", " ", "compatibility"),
+        ("compatibility", "λ" * 501, "compatibility"),
+        ("allowed-tools", ["Read"], "allowed-tools"),
+        ("metadata", {"count": 1}, "metadata"),
+        ("unsupported", True, "unsupported"),
+        ("name", "different-name", "directory"),
+        ("compatibility", "λ" * 500, None),
+        ("description", "λ" * 1024, None),
+        ("allowed-tools", "Read Write", None),
+    ],
+)
+def test_refresh_and_packaging_agree_on_maintained_metadata(refresh_workspace, capsys, field, value, error):
+    manifest, package, item, skill_id = refresh_workspace
+    entry = package / "SKILL.md"
+    meta, body = parse(entry.read_text(encoding="utf-8"))
+    meta[field] = value
+    content = f"---\n{yaml.safe_dump(meta, allow_unicode=True)}---\n{body}".encode()
+    entry.write_bytes(content)
+    original = manifest.read_bytes()
+    status = overlays.main(["--refresh-package", skill_id, "--json"])
+    report = json.loads(capsys.readouterr().out)
+    details = {
+        "id": skill_id,
+        "license": item["license"],
+        "entrypoint": f".agents/skills/{package.name}/SKILL.md",
+        "maintained_entrypoint": f"{item['overlay_path']}/SKILL.md",
+    }
+    if error:
+        assert status == 1 and any(error in failure for failure in report["errors"])
+        assert manifest.read_bytes() == original
+        with pytest.raises(ValueError, match=error):
+            package_skills._maintained_wrapper(content, details)
+    else:
+        assert status == 0
+        installed, description = package_skills._maintained_wrapper(content, details)
+        assert parse(installed.decode())[0][field] == value
+        assert description == meta["description"]
 
 
 def test_refresh_writes_only_the_declared_maintained_hashes(refresh_workspace, capsys):
@@ -289,6 +378,27 @@ def test_package_inventory_requires_exact_id_and_membership(package_checkout, ca
     assert expected in error
 
 
+def test_refresh_cannot_adopt_normalized_original_drift(refresh_workspace, capsys):
+    manifest, _, item, skill_id = refresh_workspace
+    original = overlays.ROOT / item["original_path"]
+    before = manifest.read_bytes()
+    original.write_bytes(original.read_bytes() + b"  \n")
+    assert sha256_file(original) == item["source_file_sha256"]
+    assert overlays.main(["--refresh-package", skill_id, "--json"]) == 1
+    assert any("original provenance bytes" in error for error in json.loads(capsys.readouterr().out)["errors"])
+    assert manifest.read_bytes() == before
+
+
+def test_inventory_rejects_normalized_original_drift(package_checkout, capsys):
+    _, _, item, skill_id, commit = package_checkout
+    original = overlays.ROOT / item["original_path"]
+    original.write_bytes(original.read_bytes() + b"\n")
+    assert sha256_file(original) == item["source_file_sha256"]
+    commit()
+    assert overlays.main(["--package-inventory", skill_id, "--json"]) == 1
+    assert "original provenance bytes" in json.loads(capsys.readouterr().out)["errors"][0]
+
+
 def test_package_inventory_requires_committed_normalized_hashes(package_checkout, capsys):
     _, package, _, skill_id, commit = package_checkout
     script = package / "scripts/qualify_sdk.py"
@@ -300,7 +410,7 @@ def test_package_inventory_requires_committed_normalized_hashes(package_checkout
     assert "committed package bytes differ from the normalized digest for scripts/qualify_sdk.py" in error
 
 
-def test_overlay_accepts_validated_historical_source_and_checks_current_mirror(tmp_path):
+def test_overlay_accepts_validated_historical_source_and_checks_current_mirror(tmp_path, monkeypatch, capsys):
     manifest = read_json(overlays.ROOT / "data/improved_skills_manifest.json")
     item = manifest["skills"][0]
     source = next(row for row in read_json(overlays.ROOT / "data/skills_catalog.json") if row["id"] == item["skill_id"])
@@ -334,6 +444,13 @@ def test_overlay_accepts_validated_historical_source_and_checks_current_mirror(t
     history.parent.mkdir()
     history.write_text(json.dumps({"schema_version": 1, "versions": versions}), encoding="utf-8")
     assert overlays.validate(selected, [current], tmp_path) == []
+    monkeypatch.setattr(overlays, "ROOT", tmp_path)
+    (history.parent / "skills_catalog.json").write_text(json.dumps([current]), encoding="utf-8")
+    (history.parent / "improved_skills_manifest.json").write_text(json.dumps(selected), encoding="utf-8")
+    assert overlays.main(["--compare-original", item["skill_id"], str(snapshot), _blob_id(raw)]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["historical"] is True and result["comparison"] == "exact"
+    assert result["source_commit"] == source["commit_sha"]
     mirror.write_text("# Unexpected mirror edit\n", encoding="utf-8")
     assert any(
         "immutable source mirror was changed" in error for error in overlays.validate(selected, [current], tmp_path)

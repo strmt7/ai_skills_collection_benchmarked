@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "09f9f7cdba6bbe1da50d4bd9604a358994f40567",
+  "source_sha256": {
+    "included/improved/skills/python-config-precedence/SKILL.md": "0334fc27bd52a67a0bcab58768825eebfedb41da639e019136c345102aa96a2e",
+    "included/improved/skills/python-config-precedence/examples/settings.py": "835b5a5641b8243796319ec1b096ca544a017b38dc61804287c4bdf47b3a236a",
+    "tests/test_python_delivery.py": "8a2cda40a8cbade178c6e0ed987d95b414dfb99f187cb5b0c9166e9666cd85fc",
+    "data/improved_skills_manifest.json": "8216118f229ab1e942a2ea25b9ff06a1cb303fce73f1112a228ea438e4ad00b4",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json": "19ed04206b847d18c4966a7246c195a31ac83a5be4f99fde9a01ca720884c957",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json": "285b7164e7b0cf8df64c647a3f81dfa86a7961eb66d9f3a3acd9a19546eed7a8",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tools/validate_improved_skills.py": "97198c1e78cf8079e5fb99e1f366622d68cb93e87a035cc2ae690c3aadac351e",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3",
+    "tools/package_skills.py": "816da56f9911b6cdbeda61cde08af1043ef7925cf6b89f6a0d9acecc8dd20015"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_python_delivery.py tests/test_improved_skills.py tests/test_improvement_ledger.py",
+  "platforms": {
+    "Windows": {
+      "passed": 192
+    },
+    "Linux": {
+      "passed": 192
+    }
+  },
+  "scope": "Strict UTF-8 input with an optional leading signature. Five of six encoding cases failed before the change. The revised example accepts signed and unsigned UTF-8, rejects partial signatures and malformed bytes even with overrides, and preserves false and zero. Direct, inline and library layouts passed candidate tree preflight. The example ran separately from tree bytes. No committed ZIP or agent efficacy trial."
+}

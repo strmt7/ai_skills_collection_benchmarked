@@ -1,0 +1,309 @@
+[
+  {
+    "target": "azure-eventhub-python",
+    "default": [
+      "azure-eventhub-python",
+      "azure-servicebus-python",
+      "azure-cosmos-container"
+    ],
+    "focused": [
+      "azure-eventhub-python",
+      "azure-servicebus-python"
+    ]
+  },
+  {
+    "target": "pydantic-partial-updates",
+    "default": [
+      "pydantic-partial-updates",
+      "fastapi-router-contracts",
+      "pytest-split-coverage"
+    ],
+    "focused": [
+      "pydantic-partial-updates"
+    ]
+  },
+  {
+    "target": "azure-pipelines-generator",
+    "default": [
+      "azure-pipelines-generator",
+      "azure-cosmos-container",
+      "azure-servicebus-python"
+    ],
+    "focused": [
+      "azure-pipelines-generator"
+    ]
+  },
+  {
+    "target": "bun-runtime-current",
+    "default": [
+      "bun-runtime-current",
+      "coding-standards-current",
+      "backend-patterns-current"
+    ],
+    "focused": [
+      "bun-runtime-current"
+    ]
+  },
+  {
+    "target": "pytest-split-coverage",
+    "default": [
+      "pytest-split-coverage",
+      "python-config-precedence",
+      "pytest-required-cases"
+    ],
+    "focused": []
+  },
+  {
+    "target": "makefile-generator-cpp",
+    "default": [
+      "makefile-generator-cpp",
+      "cover-image-workflow-current",
+      "genotoxic-current"
+    ],
+    "focused": [
+      "makefile-generator-cpp"
+    ]
+  },
+  {
+    "target": "fastapi-router-contracts",
+    "default": [
+      "fastapi-router-contracts",
+      "api-design-current",
+      "pydantic-partial-updates"
+    ],
+    "focused": [
+      "fastapi-router-contracts"
+    ]
+  },
+  {
+    "target": "mutation-testing-current",
+    "default": [
+      "pytest-required-cases",
+      "skill-authoring-current",
+      "webapp-testing-current"
+    ],
+    "focused": []
+  },
+  {
+    "target": "support-reply-review",
+    "default": [
+      "support-reply-review",
+      "coding-standards-current",
+      "property-testing-current"
+    ],
+    "focused": [
+      "support-reply-review"
+    ]
+  },
+  {
+    "target": "python-ordered-work",
+    "default": [
+      "python-ordered-work",
+      "azure-eventhub-python",
+      "property-testing-current"
+    ],
+    "focused": [
+      "python-ordered-work",
+      "azure-eventhub-python",
+      "property-testing-current"
+    ]
+  },
+  {
+    "target": "loki-storage-config-current",
+    "default": [
+      "loki-storage-config-current",
+      "azure-servicebus-python",
+      "pytest-required-cases"
+    ],
+    "focused": [
+      "loki-storage-config-current"
+    ]
+  },
+  {
+    "target": "wiki-changelog-evidence",
+    "default": [
+      "wiki-changelog-evidence",
+      "wiki-llms-index",
+      "loki-storage-config-current"
+    ],
+    "focused": [
+      "wiki-changelog-evidence"
+    ]
+  },
+  {
+    "target": "gpu-workload-evaluation",
+    "default": [
+      "gpu-workload-evaluation",
+      "azure-cosmos-container",
+      "python-ordered-work"
+    ],
+    "focused": [
+      "gpu-workload-evaluation"
+    ]
+  },
+  {
+    "target": "mcp-builder-current",
+    "default": [
+      "mcp-builder-current",
+      "azure-eventhub-python",
+      "backend-patterns-current"
+    ],
+    "focused": [
+      "mcp-builder-current"
+    ]
+  },
+  {
+    "target": "nextjs-turbopack-cache",
+    "default": [
+      "nextjs-turbopack-cache",
+      "makefile-generator-cpp",
+      "api-design-current"
+    ],
+    "focused": [
+      "nextjs-turbopack-cache"
+    ]
+  },
+  {
+    "target": "property-testing-current",
+    "default": [
+      "property-testing-current",
+      "gpu-workload-evaluation",
+      "fastapi-router-contracts"
+    ],
+    "focused": [
+      "property-testing-current"
+    ]
+  },
+  {
+    "target": "-",
+    "default": [
+      "pytest-split-coverage",
+      "mutation-testing-current",
+      "makefile-generator-cpp"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "workflow-call-inputs",
+      "azure-eventhub-python",
+      "property-testing-current"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "skill-authoring-current",
+      "azure-cosmos-container",
+      "python-ordered-work"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "azure-cosmos-container",
+      "fastapi-router-contracts",
+      "tdd-workflow-current"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "api-design-current",
+      "gpu-workload-evaluation",
+      "paired-api-regression"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "frontend-patterns-current",
+      "pytest-required-cases",
+      "azure-cosmos-container"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "search-first-current",
+      "makefile-generator-cpp",
+      "clarify-when-needed"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "clarify-when-needed",
+      "context-budget-current",
+      "strategic-compact-resume"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "loki-storage-config-current",
+      "azure-pipelines-generator",
+      "cover-image-workflow-current"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "e2e-testing-current",
+      "property-testing-current",
+      "makefile-generator-cpp"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "wiki-llms-index",
+      "nextjs-turbopack-cache",
+      "search-first-current"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "clarify-when-needed",
+      "support-reply-review",
+      "repository-conventions-current"
+    ],
+    "focused": []
+  },
+  {
+    "target": "-",
+    "default": [
+      "clarify-when-needed",
+      "wiki-llms-index",
+      "skill-authoring-current"
+    ],
+    "focused": []
+  }
+]

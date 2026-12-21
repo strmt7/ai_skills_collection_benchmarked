@@ -1,0 +1,216 @@
+{
+  "layouts": {
+    "direct": {
+      "portable": 65,
+      "manifest_sha256": "953069a650be7e58c14f56f70010af3958fb20504b32d024ac49543633aec43d",
+      "example_sha256": "8deb938ec02a50aac1a10773099aaef10171d5cfc0c17fd98a52d601fba934b7"
+    },
+    "inline": {
+      "portable": 65,
+      "manifest_sha256": "b8782e78b8d7cf775e69e46e2f980e2a2d0331e8b9decf0f4d74b6a821c522b5",
+      "example_sha256": "8deb938ec02a50aac1a10773099aaef10171d5cfc0c17fd98a52d601fba934b7"
+    },
+    "library": {
+      "portable": 65,
+      "manifest_sha256": "d7b59a2a7a40c285860a580e9c8170fb34e17760560caf8c1f0537351b96b209",
+      "example_sha256": "8deb938ec02a50aac1a10773099aaef10171d5cfc0c17fd98a52d601fba934b7"
+    }
+  },
+  "controls": {
+    "default": {
+      "baseline": "default",
+      "candidate": "improved",
+      "outcomes": {
+        "both_passed": 3,
+        "both_failed": 0,
+        "gain": 0,
+        "regression": 0,
+        "unscored": 0
+      },
+      "all_pairs": {
+        "input_tokens": {
+          "lower": 1,
+          "same": 0,
+          "higher": 2,
+          "missing": 0,
+          "total_delta": 42568,
+          "leave_one_out": {
+            "minimum_total": -42560,
+            "maximum_total": 134827,
+            "reversals": [
+              2,
+              3
+            ]
+          }
+        },
+        "output_tokens": {
+          "lower": 2,
+          "same": 0,
+          "higher": 1,
+          "missing": 0,
+          "total_delta": -1003,
+          "leave_one_out": {
+            "minimum_total": -2957,
+            "maximum_total": 769,
+            "reversals": [
+              1,
+              2
+            ]
+          }
+        },
+        "uncached_input_tokens": {
+          "lower": 1,
+          "same": 0,
+          "higher": 2,
+          "missing": 0,
+          "total_delta": -13112,
+          "leave_one_out": {
+            "minimum_total": -22875,
+            "maximum_total": 10539,
+            "reversals": [
+              1
+            ]
+          }
+        }
+      },
+      "both_passed": {
+        "input_tokens": {
+          "lower": 1,
+          "same": 0,
+          "higher": 2,
+          "missing": 0,
+          "total_delta": 42568,
+          "leave_one_out": {
+            "minimum_total": -42560,
+            "maximum_total": 134827,
+            "reversals": [
+              2,
+              3
+            ]
+          }
+        },
+        "output_tokens": {
+          "lower": 2,
+          "same": 0,
+          "higher": 1,
+          "missing": 0,
+          "total_delta": -1003,
+          "leave_one_out": {
+            "minimum_total": -2957,
+            "maximum_total": 769,
+            "reversals": [
+              1,
+              2
+            ]
+          }
+        },
+        "uncached_input_tokens": {
+          "lower": 1,
+          "same": 0,
+          "higher": 2,
+          "missing": 0,
+          "total_delta": -13112,
+          "leave_one_out": {
+            "minimum_total": -22875,
+            "maximum_total": 10539,
+            "reversals": [
+              1
+            ]
+          }
+        }
+      }
+    },
+    "karpathy": {
+      "baseline": "karpathy",
+      "candidate": "improved",
+      "outcomes": {
+        "both_passed": 3,
+        "both_failed": 0,
+        "gain": 0,
+        "regression": 0,
+        "unscored": 0
+      },
+      "all_pairs": {
+        "input_tokens": {
+          "lower": 1,
+          "same": 0,
+          "higher": 2,
+          "missing": 0,
+          "total_delta": 123287,
+          "leave_one_out": {
+            "minimum_total": 50785,
+            "maximum_total": 138154,
+            "reversals": []
+          }
+        },
+        "output_tokens": {
+          "lower": 1,
+          "same": 0,
+          "higher": 2,
+          "missing": 0,
+          "total_delta": 3191,
+          "leave_one_out": {
+            "minimum_total": 515,
+            "maximum_total": 3264,
+            "reversals": []
+          }
+        },
+        "uncached_input_tokens": {
+          "lower": 2,
+          "same": 0,
+          "higher": 1,
+          "missing": 0,
+          "total_delta": -2281,
+          "leave_one_out": {
+            "minimum_total": -4054,
+            "maximum_total": 353,
+            "reversals": [
+              3
+            ]
+          }
+        }
+      },
+      "both_passed": {
+        "input_tokens": {
+          "lower": 1,
+          "same": 0,
+          "higher": 2,
+          "missing": 0,
+          "total_delta": 123287,
+          "leave_one_out": {
+            "minimum_total": 50785,
+            "maximum_total": 138154,
+            "reversals": []
+          }
+        },
+        "output_tokens": {
+          "lower": 1,
+          "same": 0,
+          "higher": 2,
+          "missing": 0,
+          "total_delta": 3191,
+          "leave_one_out": {
+            "minimum_total": 515,
+            "maximum_total": 3264,
+            "reversals": []
+          }
+        },
+        "uncached_input_tokens": {
+          "lower": 2,
+          "same": 0,
+          "higher": 1,
+          "missing": 0,
+          "total_delta": -2281,
+          "leave_one_out": {
+            "minimum_total": -4054,
+            "maximum_total": 353,
+            "reversals": [
+              3
+            ]
+          }
+        }
+      }
+    }
+  },
+  "plan_sha256": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5"
+}

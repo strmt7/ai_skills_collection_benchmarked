@@ -1,0 +1,80 @@
+{
+  "runner_manifest_blob": "da5c27bfed40eba9f756f8d76f547dc630820144",
+  "runner_manifest": "https://github.com/actions/python-versions/blob/main/versions-manifest.json",
+  "runner_targets": [
+    {
+      "version": "3.14.11",
+      "stable": true,
+      "targets": [
+        "python-3.14.11-linux-22.04-x64.tar.gz",
+        "python-3.14.11-linux-24.04-x64.tar.gz",
+        "python-3.14.11-linux-26.04-x64.tar.gz",
+        "python-3.14.11-win32-x64.zip"
+      ]
+    },
+    {
+      "version": "3.13.18",
+      "stable": true,
+      "targets": [
+        "python-3.13.18-linux-22.04-x64.tar.gz",
+        "python-3.13.18-linux-24.04-x64.tar.gz",
+        "python-3.13.18-linux-26.04-x64.tar.gz"
+      ]
+    },
+    {
+      "version": "3.12.16",
+      "stable": true,
+      "targets": [
+        "python-3.12.16-linux-22.04-x64.tar.gz",
+        "python-3.12.16-linux-24.04-x64.tar.gz",
+        "python-3.12.16-linux-26.04-x64.tar.gz"
+      ]
+    },
+    {
+      "version": "3.11.18",
+      "stable": true,
+      "targets": [
+        "python-3.11.18-linux-22.04-x64.tar.gz",
+        "python-3.11.18-linux-24.04-x64.tar.gz",
+        "python-3.11.18-linux-26.04-x64.tar.gz"
+      ]
+    }
+  ],
+  "nuget_catalog": "https://api.nuget.org/v3/catalog0/data/2026.12.08.15.19.29/python.3.14.11.json",
+  "nuget_sha512_base64": "wulgx7C++1DVsQaHcx2HDs3WkJWf0K4jYTh2MS/lmgPX0ch/pt4VFS5YV2CnMq5zLQ/RUjbpwvZUeUooBaS3OQ==",
+  "archive_sha256": "8a4fa1ea5416120d30b6488ac4757cd0ccca3f132e3b7da22d696ccad30090ae",
+  "archive_bytes": 15875752,
+  "members": 1420,
+  "workflow_replacements": {
+    ".github/workflows/appcontainer-controls.yml": 1,
+    ".github/workflows/azure-ai-projects-dotnet.yml": 1,
+    ".github/workflows/azure-eventhub-dotnet.yml": 1,
+    ".github/workflows/azure-pipelines-node-control.yml": 1,
+    ".github/workflows/click-suffix-task.yml": 1,
+    ".github/workflows/design-search.yml": 1,
+    ".github/workflows/docs-python-inventory.yml": 1,
+    ".github/workflows/image-cli-controls.yml": 1,
+    ".github/workflows/makefile-c.yml": 1,
+    ".github/workflows/mcp-python-sdk.yml": 3,
+    ".github/workflows/mypy.yml": 1,
+    ".github/workflows/native-fuzzing-controls.yml": 1,
+    ".github/workflows/npm-cache-install.yml": 3,
+    ".github/workflows/offline-validation.yml": 14,
+    ".github/workflows/pnpm-cache-install.yml": 3,
+    ".github/workflows/pptx-retention-controls.yml": 1,
+    ".github/workflows/release.yml": 1,
+    ".github/workflows/ruff.yml": 1,
+    ".github/workflows/slides-navigation.yml": 1
+  },
+  "managed_windows_checks": [
+    "test_managed_tar_extracts_complete_nested_and_empty_files",
+    "test_managed_tar_rejects_invalid_payload[members0-expected0-noncanonical]",
+    "test_managed_tar_rejects_invalid_payload[members1-expected1-unsupported type]",
+    "test_managed_tar_rejects_invalid_payload[members2-expected2-duplicate]",
+    "test_managed_tar_rejects_invalid_payload[members3-expected3-undeclared member]",
+    "test_managed_tar_rejects_invalid_payload[members4-expected4-missing declared]",
+    "test_managed_tar_rejects_invalid_payload[members5-expected5-integrity differs]",
+    "test_managed_tar_rejects_invalid_payload[members6-expected6-size differs]",
+    "test_managed_tar_rejects_invalid_payload[members7-expected7-undeclared directory]"
+  ]
+}

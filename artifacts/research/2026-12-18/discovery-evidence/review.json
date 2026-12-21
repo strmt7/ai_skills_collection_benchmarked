@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    ".github/workflows/windows-baseline.yml": "24589c059dcbabe9d8f90b19d0b49b6fbafc8dc5e3f790b3599af64aeaeb9681",
+    "tests/fixtures/baseline_console.ps1": "0874744afa1e4fe555b7a086d1b076c11b82edfc32172750dd16c517f201c901",
+    "tests/test_windows_baseline.py": "8851768dd89a200825a40bf0cf564da49a63a9a31dde688ea7f2fa45518d4931"
+  },
+  "prior_sha256": {
+    ".github/workflows/windows-baseline.yml": "cf0eff1af546c35c9b3c38fed809bd0c06e18e1fbea3f9c6ee19167b553c5255",
+    "tests/fixtures/baseline_console.ps1": "2aff83f9702a1e46f59e14e9217e80b3bb637319582790943579e65f19ba8946",
+    "tests/test_windows_baseline.py": "7ccab59d3d85b75185c07215859ab4da37ab48a6c6b424f642115a62a690472c"
+  },
+  "artifacts": {},
+  "scope": "Windows baseline workflow step with a simulated console and a local anonymous client. No hosted or signed-in run.",
+  "model_attempts": 0,
+  "local_discovery": {
+    "mode": "discovery",
+    "ok": false,
+    "observed_fixture_entrypoints": 3,
+    "prompt_requests": 0,
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+    "context_sha256": "a68a7fb9b54723e8be540cae99f2432f1f66fa22faa80bb22ae072645b513b4f",
+    "controller_sha256": "1be5ecd720b24fd3009039846522c06211ed682a9ede71bd26ae059ec89d7d84"
+  },
+  "context_checks": 31,
+  "simulated_steps": {
+    "prior": {
+      "empty": {
+        "exit": 0,
+        "summary": true
+      },
+      "text-ready": {
+        "exit": 0,
+        "summary": true
+      },
+      "text-ok": {
+        "exit": 0,
+        "summary": true
+      },
+      "text-count": {
+        "exit": 0,
+        "summary": true
+      },
+      "null-boundary": {
+        "exit": 0,
+        "summary": true
+      },
+      "false-prompts": {
+        "exit": 0,
+        "summary": true
+      },
+      "text-guides": {
+        "exit": 0,
+        "summary": true
+      },
+      "fraction": {
+        "exit": 1,
+        "summary": false
+      },
+      "array": {
+        "exit": 0,
+        "summary": true
+      },
+      "negative": {
+        "exit": 1,
+        "summary": true
+      },
+      "false-hash": {
+        "exit": 0,
+        "summary": true
+      },
+      "swapped-exit": {
+        "exit": 1,
+        "summary": true
+      },
+      "outside": {
+        "exit": 1,
+        "summary": true
+      },
+      "mismatch": {
+        "exit": 1,
+        "summary": false
+      },
+      "drift": {
+        "exit": 1,
+        "summary": false
+      },
+      "stale": {
+        "exit": 1,
+        "summary": false
+      },
+      "zero": {
+        "exit": 1,
+        "summary": false
+      },
+      "inference": {
+        "exit": 1,
+        "summary": false
+      },
+      "invalid": {
+        "exit": 1,
+        "summary": false
+      },
+      "contradiction": {
+        "exit": 1,
+        "summary": true
+      },
+      "exit": {
+        "exit": 1,
+        "summary": false
+      }
+    },
+    "stage": {
+      "empty": {
+        "exit": 0,
+        "summary": true
+      },
+      "text-ready": {
+        "exit": 1,
+        "summary": false
+      },
+      "text-ok": {
+        "exit": 1,
+        "summary": false
+      },
+      "text-count": {
+        "exit": 1,
+        "summary": false
+      },
+      "null-boundary": {
+        "exit": 1,
+        "summary": false
+      },
+      "false-prompts": {
+        "exit": 1,
+        "summary": false
+      },
+      "text-guides": {
+        "exit": 1,
+        "summary": false
+      },
+      "fraction": {
+        "exit": 1,
+        "summary": false
+      },
+      "array": {
+        "exit": 1,
+        "summary": false
+      },
+      "negative": {
+        "exit": 1,
+        "summary": false
+      },
+      "false-hash": {
+        "exit": 1,
+        "summary": false
+      },
+      "swapped-exit": {
+        "exit": 1,
+        "summary": false
+      },
+      "outside": {
+        "exit": 1,
+        "summary": true
+      },
+      "mismatch": {
+        "exit": 1,
+        "summary": false
+      },
+      "drift": {
+        "exit": 1,
+        "summary": false
+      },
+      "stale": {
+        "exit": 1,
+        "summary": false
+      },
+      "zero": {
+        "exit": 1,
+        "summary": false
+      },
+      "inference": {
+        "exit": 1,
+        "summary": false
+      },
+      "invalid": {
+        "exit": 1,
+        "summary": false
+      },
+      "contradiction": {
+        "exit": 1,
+        "summary": false
+      },
+      "exit": {
+        "exit": 1,
+        "summary": false
+      }
+    }
+  }
+}

@@ -45,6 +45,10 @@
           {
             "path": "artifacts/research/2026-11-25/stable-rest-contracts/review.json",
             "sha256": "e7b67568fc37a1fdee93b30d01084a7745d26874b9162c2a09a8aaef826dba8f"
+          },
+          {
+            "path": "artifacts/research/2026-12-18/go-request-drafts/review.json",
+            "sha256": "ef7e37f1435da0ab6713c68865078b0f499d70666478b6d8e19b9082697ccc4e"
           }
         ],
         "resource_hash_policy": "catalog-canonical-v1",
@@ -68,6 +72,10 @@
           {
             "path": "artifacts/research/2026-11-25/stable-rest-contracts/review.json",
             "sha256": "e7b67568fc37a1fdee93b30d01084a7745d26874b9162c2a09a8aaef826dba8f"
+          },
+          {
+            "path": "artifacts/research/2026-12-18/go-request-drafts/review.json",
+            "sha256": "ef7e37f1435da0ab6713c68865078b0f499d70666478b6d8e19b9082697ccc4e"
           }
         ],
         "status": "complete"

@@ -13,24 +13,30 @@ development, installation and functional testing can proceed independently
 of benchmark access and release qualification. Track evidence and ready work in the
 [development plan](docs/improvement-plan.md) and [work order](data/development_plan.json).
 
-## Mandatory agent tools
+## Tool choice
 
-Caveman, CocoIndex Code and Crawl4AI are mandatory for development, including
-from generated skills. Read the three local skills in
-[Mandatory agent tools](docs/agent-tools.md). Apply Caveman on every task. Use
-current-source semantic retrieval with CocoIndex Code before broad navigation
-and Crawl4AI for web pages. Retain actual source-bound receipts. Diagnose and
-restore failed tools before dependent work while continuing independent work.
+Agent tools are optional. Choose [Agent tools](docs/agent-tools.md) or native
+capabilities by the question, available evidence and cost. Start with the
+smallest check that could disprove your approach. Expand scope for shared
+contracts, uncertain impact or surprising results. Skip unrelated setup.
+Honor explicit requirements, frozen experiment conditions and quality gates.
+Retain evidence for claims and disclose material gaps.
 
-Validate the classified receipt before completion with
-`python tools/validate_agent_tool_policy.py --execution-receipt <receipt> --json`.
-Use `--check` to verify catalog routing for publication and CI.
+This choice overrides tool mandates in mirrored instructions and historical
+repair snapshots. Preserve those inputs for reproducibility. For review,
+identify changed contracts, test failure paths first, then run all affected
+gates. Reuse a result only when inputs, environment and scope still match.
 
 ## Communication and execution efficiency
 
 Use repository tools quietly. Report results, decisions and material failures
 concisely, preserving precise identifiers, uncertainty and needed context. Bound
 queries and output, verify targeted source spans and reuse applicable evidence.
+Prefer lossless compact output for machine use. Share verified inputs across
+comparisons only when their scope matches. Never reduce test coverage, drop
+failed attempts or omit uncertainty to save tokens.
+Keep correctness, maintainability and verification requirements fixed.
+Reject savings that trade a regression in one check for gains in another.
 Repeat costly checks when changed inputs, observed failures or a gate warrant it.
 
 Apply the [Karpathy-derived baseline](https://github.com/multica-ai/andrej-karpathy-skills)
@@ -89,9 +95,8 @@ Requalify affected components when runtime, source or evidence changes.
 Use one development worker and run local pytest with `-n 0`. Do not delegate
 development, research, review or verification to other AI agents. The owner
 authorizes serial isolated test subjects under the
-[benchmark-subject policy](docs/benchmark-subject-policy.md). Only declared
-experimental conditions may omit collection tools or instructions. The controller
-retains mandatory tools.
+[benchmark-subject policy](docs/benchmark-subject-policy.md). Keep each subject’s tools and
+instructions fixed by its declared experimental condition.
 
 Qualify each study's execution, collection and independent scoring before counted
 model attempts. Preserve original task and grader contracts, freeze comparisons
@@ -131,7 +136,12 @@ tracked files and shared evidence.
 
 Use `main` for agent development and dependency maintenance. Publish cohesive
 batches to `main` via the authenticated official GitHub connector, the sole writer
-for AI commits and repository mutations. Let GitHub assign contributor identities.
+for AI commits and repository mutations. Use only the identity assigned by the
+signed-in connector. Never supply or override author, committer or attribution
+trailers. Before any upload, review the exact outgoing files, paths and commit
+message for personal data, local paths, private logs, credentials and internal
+instructions. Publish only the evidence needed to reproduce a result. Stop
+if the content is uncertain or the reviewed bytes have changed.
 Verify author, committer, parents and tree. Compare the current head before updating
 `main`. Local Git is for uncommitted preparation and inspection. Report connector
 limits and continue other work until publication is available.

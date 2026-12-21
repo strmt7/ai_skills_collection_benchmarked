@@ -770,16 +770,23 @@ def summary(ledger: dict[str, Any]) -> dict[str, Any]:
     Returns
     -------
     dict[str, Any]
-        Skill and category totals with per-category phase counts.
+        Global phase totals including zero counts, and sparse per-category counts.
     """
     categories: dict[str, Any] = {}
+    totals = {phase: dict.fromkeys(sorted(STATUSES), 0) for phase in PHASES}
     for state in ledger["skills"].values():
         counts = categories.setdefault(state["category"], {"skills": 0, **{phase: {} for phase in PHASES}})
         counts["skills"] += 1
         for phase in PHASES:
             status = state[phase]["status"]
+            totals[phase][status] += 1
             counts[phase][status] = counts[phase].get(status, 0) + 1
-    return {"skill_count": len(ledger["skills"]), "category_count": len(categories), "categories": categories}
+    return {
+        "skill_count": len(ledger["skills"]),
+        "category_count": len(categories),
+        "phase_totals": totals,
+        "categories": categories,
+    }
 
 
 def open_reviews(

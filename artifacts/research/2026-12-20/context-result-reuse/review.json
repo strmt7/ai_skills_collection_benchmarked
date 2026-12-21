@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "8829d8450e449b1cebbec7001f218e3491b4504a",
+  "source_sha256": {
+    "included/improved/skills/context-budget-current/SKILL.md": "180f97de97d54ad332fa5059b34e7e7f2a083aae7929c3f5ed1a1014abc36111",
+    "data/improved_skills_manifest.json": "d4b47f5d4103646a0ce6a4349b0b467153498232b7b335ea600d008a92dfeffc",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md.json": "feeabcaa74fc3505f95aacb36eefaceab494a9bf677e8fcbcb46473178b3cf15",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tools/validate_improved_skills.py": "97198c1e78cf8079e5fb99e1f366622d68cb93e87a035cc2ae690c3aadac351e",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_improved_skills.py tests/test_improvement_ledger.py",
+  "platforms": {
+    "Windows": {
+      "passed": 140
+    },
+    "Linux": {
+      "passed": 140
+    }
+  },
+  "pytest_selection_control": [
+    {
+      "selector": "positive",
+      "status": 0,
+      "cases": {
+        "test_positive": "passed"
+      }
+    },
+    {
+      "selector": "zero",
+      "status": 0,
+      "cases": {
+        "test_zero": "passed"
+      }
+    },
+    {
+      "selector": "",
+      "status": 1,
+      "cases": {
+        "test_positive": "passed",
+        "test_zero": "passed",
+        "test_empty": "failed"
+      }
+    }
+  ],
+  "scope": "The same command selected different passing tests via PYTEST_ADDOPTS. Both missed a failure reproduced without the filter in a disposable Windows project. Checked all 52 maintained packages in direct, inline and library layouts. No model trial."
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "package_input_tree": "dc514d75347f830a23581f9112bc7ab3da1588e1",
+  "scope": "Fresh offline inventory of a verified direct package and library on the local Windows controller using the Linux x64 benchmark worker.",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "c9e49c0ae72e1be51544ae37cc91cfa2cbc5d12894e852025850b67fe4f26cfc",
+    "tests/test_worker_discovery.py": "158b0626e45494a8b88d9186794765c9bdac30a1ce9ff3cdc3c735f698a1be95",
+    "tools/_discovery_worker.py": "34727a1b9fb903165048b4c9fef9b9389c7e3df4a6e5ef8a3468c7619019850c",
+    "tools/qualify_worker_discovery.py": "5ab7438a37970fb451348d040a1b7a60d6e966d1dd5008ad559f551c2fbd77b1"
+  },
+  "artifacts": {
+    "controls.json": "f82bb9dbf4f32e15e092f81ae97389b58591c27b9035a035f9eaa31410587733"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tests/test_worker_discovery.py",
+      "first_line": 1,
+      "last_line": 193,
+      "sha256": "158b0626e45494a8b88d9186794765c9bdac30a1ce9ff3cdc3c735f698a1be95"
+    },
+    {
+      "path": "tools/_discovery_worker.py",
+      "first_line": 1,
+      "last_line": 115,
+      "sha256": "34727a1b9fb903165048b4c9fef9b9389c7e3df4a6e5ef8a3468c7619019850c"
+    },
+    {
+      "path": "tools/qualify_worker_discovery.py",
+      "first_line": 1,
+      "last_line": 352,
+      "sha256": "5ab7438a37970fb451348d040a1b7a60d6e966d1dd5008ad559f551c2fbd77b1"
+    }
+  ],
+  "model_attempts": 0,
+  "sources": [
+    "https://learn.chatgpt.com/docs/app-server",
+    "https://learn.chatgpt.com/docs/build-skills",
+    "https://registry.npmjs.org/@openai/codex/-/codex-0.177.4-linux-x64.tgz"
+  ],
+  "method": "Rebuild the previous 33 selected entries and the two new Python entries in each layout. Start one offline lease per ZIP with bundled skills off. Probe the OS user root, the Codex profile and two project roots. Clear the fixtures, install the package, compare repeated listings and remove the package. Replay both captures offline.",
+  "setup": "The first prototype used a temporary profile that disabled helper aliases. The final worker uses an independent writable profile outside the temporary directory. Both the automatic npm download and a local archive were exercised. An attempt to package all 43 manifest entries failed because the maintained exporter excludes repaired overlays. No eligibility rule was changed.",
+  "observations": "Both fresh inventories were empty. The direct layout exposed 35 skill wrappers and three tools. The library exposed its router and the three tools. The user-root probe detected the additional user skill. All scheduled inventories matched after cleanup and both leases closed.",
+  "limits": "Codex reported bundled bubblewrap fallback and untrusted project configuration during the project fixture. No shell, packaged code or model was invoked by the client. Inventory alone cannot establish activation, complete process isolation, signed-in operation or performance. The separate Windows profile check remains required for that route."
+}

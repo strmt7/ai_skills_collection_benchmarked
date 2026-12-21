@@ -1,0 +1,96 @@
+{
+  "before": {
+    "template": "7c8df9fa6b16ed267b249e19e277579d17320b8b0a4a94a9c78c2959b56e4384",
+    "results": [
+      [
+        "initial",
+        0,
+        7,
+        2,
+        1
+      ],
+      [
+        "repeat",
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        "removed",
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        "restored",
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        "repeat restored",
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        "empty",
+        0,
+        7,
+        0,
+        0
+      ]
+    ]
+  },
+  "after": {
+    "template": "99951ed5ac7bd591ea444924c5f0c5f9dbceac3a106db37b30fae1bad1c11f05",
+    "results": [
+      [
+        "initial",
+        0,
+        7,
+        2,
+        1
+      ],
+      [
+        "repeat",
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        "removed",
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        "restored",
+        0,
+        11,
+        1,
+        1
+      ],
+      [
+        "repeat restored",
+        0,
+        11,
+        0,
+        0
+      ],
+      [
+        "empty",
+        2,
+        null,
+        0,
+        0
+      ]
+    ]
+  }
+}

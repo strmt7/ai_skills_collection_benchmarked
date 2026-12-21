@@ -1,0 +1,27 @@
+---
+name: azure-queue-processing
+description: Process Azure Queue Storage messages with the Python QueueClient. Diagnose stale pop receipts, visibility renewal, duplicate work and failed acknowledgements. Excludes Service Bus settlement.
+license: MIT
+---
+
+# Complete one Azure Queue Storage message
+
+Identify the queue, the business operation and what counts as durable success. A visibility timeout delays redelivery. It does not guarantee exclusive or exactly-once processing. A peek is for inspection and cannot substitute for receiving a message.
+
+## Preserve the current receipt
+
+In azure-storage-queue 12.18.2, `update_message` returns a new message. Keep the return value even if you changed only visibility. The original object retains the old pop receipt. Use the latest returned message for every subsequent update or delete.
+
+[The synchronous handler](examples/process.py) accepts an already received message. Use it for bounded work that fits within one renewal. The callback must finish the durable write before returning `None` and raise on failure. The handler rejects other results, including booleans and coroutines, before deletion. It cannot detect a callback that starts background work and returns `None` too early.
+
+Keep renewal and deletion in the handler. Before calling application code, check that the renewed message has an ID and a pop receipt. Save both values for deletion because the callback can modify the message object. If either value is missing, stop before doing the work.
+
+For asynchronous processing, await both the write and the acknowledgement in an async handler. For longer jobs, coordinate renewals and deletion so a late renewal cannot invalidate the receipt used for acknowledgement.
+
+## Plan for redelivery
+
+- Deduplicate using a stable business key and the application's durable state. An acknowledgement can fail after a successful write.
+- If renewal fails, avoid starting new work under uncertain ownership. If processing fails, preserve the exception and leave the message unacknowledged. Bound retries and follow the application's poison-message policy.
+- If a delete fails, reconcile completed work on the next delivery. Do not undo a successful business operation solely because the acknowledgement failed.
+
+Test a changed receipt, a failed renewal, a raised exception, an unawaited callback, a failed delete and redelivery after success. Verify which receipt was sent without logging its value or message content.

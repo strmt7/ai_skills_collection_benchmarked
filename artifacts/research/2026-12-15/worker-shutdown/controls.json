@@ -1,0 +1,475 @@
+{
+  "runs": [
+    {
+      "scope": "offline_controller_loss",
+      "ok": true,
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "client_version": "0.177.4",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "cases": {
+        "exit": {
+          "inputs": {
+            "_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+            "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+            "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425",
+            "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+            "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+            "worker.py": "315ac0b52adecf773faa9166afcb9b820afe599e2679abf3fd2e9f9b8ead6743"
+          },
+          "job": {
+            "windows_job": true,
+            "assigned_before_resume": true,
+            "kill_on_close": true,
+            "job_active_processes_after_cleanup": 0,
+            "service_created_processes_tracked": false,
+            "termination_reason": null,
+            "exit_code": 73,
+            "output_bytes": 0,
+            "output_limit_bytes": 4096,
+            "wall_time_limit_seconds": 100.0,
+            "job_memory_limit_bytes": 1073741824,
+            "job_peak_memory_used_bytes": 213147648,
+            "active_process_limit": 32,
+            "explicit_environment": true
+          },
+          "observed_before": {
+            "processes": [
+              {
+                "pid": 117,
+                "parent": 45,
+                "start_ticks": 4405863,
+                "state": "S",
+                "args": [
+                  "/bin/bash",
+                  "-c",
+                  "sleep 60 & echo $$ $! > active.pid; wait"
+                ]
+              },
+              {
+                "pid": 118,
+                "parent": 117,
+                "start_ticks": 4405864,
+                "state": "S",
+                "args": [
+                  "sleep",
+                  "60"
+                ]
+              }
+            ],
+            "executable": "/tmp/benchmark-inputs/codex"
+          },
+          "observed_after": {
+            "processes": [
+              {
+                "pid": 117,
+                "parent": 45,
+                "start_ticks": 4405863,
+                "state": "S",
+                "args": [
+                  "/bin/bash",
+                  "-c",
+                  "sleep 60 & echo $$ $! > active.pid; wait"
+                ]
+              },
+              {
+                "pid": 118,
+                "parent": 117,
+                "start_ticks": 4405864,
+                "state": "S",
+                "args": [
+                  "sleep",
+                  "60"
+                ]
+              }
+            ],
+            "executable": "/tmp/benchmark-inputs/codex"
+          },
+          "expiry": {
+            "reason": "heartbeat_expired",
+            "elapsed_seconds": 18.36958627700369,
+            "heartbeat_age_seconds": 16.01658385000337
+          },
+          "lease_sha256": "55661006061d35f5c1cd75b65b55549616c51f029b071d24d783fdb29c2ff8e4",
+          "container_sha256": "1ceac51800ac79eb500f633a6309bf287353ea6c0b82b191f73e89e1349a3adb",
+          "runtime_sha256": "9ae23959d157f273a2f807d4bf4a967fa858c0a0b495805076cfefd7c1e6196c",
+          "monitor_sha256": "8890651cc6430066a21803924aa217f924c6a993a65f08a05bff7ae7cd313a0f",
+          "submission_admitted": false,
+          "grade": null
+        },
+        "output_limit": {
+          "inputs": {
+            "_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+            "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+            "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425",
+            "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+            "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+            "worker.py": "315ac0b52adecf773faa9166afcb9b820afe599e2679abf3fd2e9f9b8ead6743"
+          },
+          "job": {
+            "windows_job": true,
+            "assigned_before_resume": true,
+            "kill_on_close": true,
+            "job_active_processes_after_cleanup": 0,
+            "service_created_processes_tracked": false,
+            "termination_reason": "output_limit",
+            "exit_code": 124,
+            "output_bytes": 4097,
+            "output_limit_bytes": 4096,
+            "wall_time_limit_seconds": 100.0,
+            "job_memory_limit_bytes": 1073741824,
+            "job_peak_memory_used_bytes": 210792448,
+            "active_process_limit": 32,
+            "explicit_environment": true
+          },
+          "observed_before": {
+            "processes": [
+              {
+                "pid": 116,
+                "parent": 45,
+                "start_ticks": 4407869,
+                "state": "S",
+                "args": [
+                  "/bin/bash",
+                  "-c",
+                  "sleep 60 & echo $$ $! > active.pid; wait"
+                ]
+              },
+              {
+                "pid": 117,
+                "parent": 116,
+                "start_ticks": 4407870,
+                "state": "S",
+                "args": [
+                  "sleep",
+                  "60"
+                ]
+              }
+            ],
+            "executable": "/tmp/benchmark-inputs/codex"
+          },
+          "observed_after": {
+            "processes": [
+              {
+                "pid": 116,
+                "parent": 45,
+                "start_ticks": 4407869,
+                "state": "S",
+                "args": [
+                  "/bin/bash",
+                  "-c",
+                  "sleep 60 & echo $$ $! > active.pid; wait"
+                ]
+              },
+              {
+                "pid": 117,
+                "parent": 116,
+                "start_ticks": 4407870,
+                "state": "S",
+                "args": [
+                  "sleep",
+                  "60"
+                ]
+              }
+            ],
+            "executable": "/tmp/benchmark-inputs/codex"
+          },
+          "expiry": {
+            "reason": "heartbeat_expired",
+            "elapsed_seconds": 18.34370312399551,
+            "heartbeat_age_seconds": 16.030365825994522
+          },
+          "lease_sha256": "b8eb14dc346e1b1a021cf506a1099d64d488fafb67c78db33f3f1468c66a4e96",
+          "container_sha256": "e42ea1784f5b55c964659ce97e2c57e21400a734d07001ff29cdaf2ca900e763",
+          "runtime_sha256": "9ae23959d157f273a2f807d4bf4a967fa858c0a0b495805076cfefd7c1e6196c",
+          "monitor_sha256": "baaf39a09330f9bd29f5908741dd0b3912c0e582606ea5c6a5122291fabb3563",
+          "submission_admitted": false,
+          "grade": null
+        }
+      },
+      "source_sha256": {
+        "qualify_worker_shutdown.py": "b3a08f99c26c00aa335e7b17100ee5b19a89265c68038fc3a3f86fdd75ec8a29",
+        "qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+        "qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+        "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+        "_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+        "_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+        "_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+        "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+        "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+        "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1"
+      }
+    },
+    {
+      "scope": "offline_controller_loss",
+      "ok": true,
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "client_version": "0.177.4",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "cases": {
+        "exit": {
+          "inputs": {
+            "_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+            "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+            "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425",
+            "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+            "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+            "worker.py": "315ac0b52adecf773faa9166afcb9b820afe599e2679abf3fd2e9f9b8ead6743"
+          },
+          "job": {
+            "windows_job": true,
+            "assigned_before_resume": true,
+            "kill_on_close": true,
+            "job_active_processes_after_cleanup": 0,
+            "service_created_processes_tracked": false,
+            "termination_reason": null,
+            "exit_code": 73,
+            "output_bytes": 0,
+            "output_limit_bytes": 4096,
+            "wall_time_limit_seconds": 100.0,
+            "job_memory_limit_bytes": 1073741824,
+            "job_peak_memory_used_bytes": 210722816,
+            "active_process_limit": 32,
+            "explicit_environment": true
+          },
+          "observed_before": {
+            "processes": [
+              {
+                "pid": 118,
+                "parent": 45,
+                "start_ticks": 4410809,
+                "state": "S",
+                "args": [
+                  "/bin/bash",
+                  "-c",
+                  "sleep 60 & echo $$ $! > active.pid; wait"
+                ]
+              },
+              {
+                "pid": 119,
+                "parent": 118,
+                "start_ticks": 4410809,
+                "state": "S",
+                "args": [
+                  "sleep",
+                  "60"
+                ]
+              }
+            ],
+            "executable": "/tmp/benchmark-inputs/codex"
+          },
+          "observed_after": {
+            "processes": [
+              {
+                "pid": 118,
+                "parent": 45,
+                "start_ticks": 4410809,
+                "state": "S",
+                "args": [
+                  "/bin/bash",
+                  "-c",
+                  "sleep 60 & echo $$ $! > active.pid; wait"
+                ]
+              },
+              {
+                "pid": 119,
+                "parent": 118,
+                "start_ticks": 4410809,
+                "state": "S",
+                "args": [
+                  "sleep",
+                  "60"
+                ]
+              }
+            ],
+            "executable": "/tmp/benchmark-inputs/codex"
+          },
+          "expiry": {
+            "reason": "heartbeat_expired",
+            "elapsed_seconds": 18.374551132001216,
+            "heartbeat_age_seconds": 16.007831137998437
+          },
+          "lease_sha256": "67c9b7fc71d7a3ce8f12e7b498000dfe1dea0e6860850041aba6e5d097871f29",
+          "container_sha256": "06e8bd122adb3eb6350fa87a01e8989e6f3ddb9d2a2af0cdd635e4fb8cad7396",
+          "runtime_sha256": "9ae23959d157f273a2f807d4bf4a967fa858c0a0b495805076cfefd7c1e6196c",
+          "monitor_sha256": "bf91a4aed2ed97b8f2e86cd5e0d447756286b2717427b73cc4271661de4de6fb",
+          "submission_admitted": false,
+          "grade": null
+        },
+        "output_limit": {
+          "inputs": {
+            "_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+            "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+            "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425",
+            "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+            "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+            "worker.py": "315ac0b52adecf773faa9166afcb9b820afe599e2679abf3fd2e9f9b8ead6743"
+          },
+          "job": {
+            "windows_job": true,
+            "assigned_before_resume": true,
+            "kill_on_close": true,
+            "job_active_processes_after_cleanup": 0,
+            "service_created_processes_tracked": false,
+            "termination_reason": "output_limit",
+            "exit_code": 124,
+            "output_bytes": 4097,
+            "output_limit_bytes": 4096,
+            "wall_time_limit_seconds": 100.0,
+            "job_memory_limit_bytes": 1073741824,
+            "job_peak_memory_used_bytes": 211030016,
+            "active_process_limit": 32,
+            "explicit_environment": true
+          },
+          "observed_before": {
+            "processes": [
+              {
+                "pid": 117,
+                "parent": 45,
+                "start_ticks": 4412816,
+                "state": "S",
+                "args": [
+                  "/bin/bash",
+                  "-c",
+                  "sleep 60 & echo $$ $! > active.pid; wait"
+                ]
+              },
+              {
+                "pid": 118,
+                "parent": 117,
+                "start_ticks": 4412817,
+                "state": "S",
+                "args": [
+                  "sleep",
+                  "60"
+                ]
+              }
+            ],
+            "executable": "/tmp/benchmark-inputs/codex"
+          },
+          "observed_after": {
+            "processes": [
+              {
+                "pid": 117,
+                "parent": 45,
+                "start_ticks": 4412816,
+                "state": "S",
+                "args": [
+                  "/bin/bash",
+                  "-c",
+                  "sleep 60 & echo $$ $! > active.pid; wait"
+                ]
+              },
+              {
+                "pid": 118,
+                "parent": 117,
+                "start_ticks": 4412817,
+                "state": "S",
+                "args": [
+                  "sleep",
+                  "60"
+                ]
+              }
+            ],
+            "executable": "/tmp/benchmark-inputs/codex"
+          },
+          "expiry": {
+            "reason": "heartbeat_expired",
+            "elapsed_seconds": 18.34234251199814,
+            "heartbeat_age_seconds": 16.013493247999577
+          },
+          "lease_sha256": "637b4101e81bdcf9880f2e0a762ebed5199ea7ea7c67efe057d7f02b25710a0a",
+          "container_sha256": "f06fa6549efad8392d4e93500357836b7dd0cbca869ae4f57cd7256285759e89",
+          "runtime_sha256": "9ae23959d157f273a2f807d4bf4a967fa858c0a0b495805076cfefd7c1e6196c",
+          "monitor_sha256": "a0f474aad30c39cf1748b9227342a5f4ddf619198ad3d18173d4a29225c02d5b",
+          "submission_admitted": false,
+          "grade": null
+        }
+      },
+      "source_sha256": {
+        "qualify_worker_shutdown.py": "b3a08f99c26c00aa335e7b17100ee5b19a89265c68038fc3a3f86fdd75ec8a29",
+        "qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+        "qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+        "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+        "_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+        "_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+        "_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+        "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+        "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+        "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1"
+      }
+    }
+  ],
+  "model_attempts": 0,
+  "rejected_per_run": {
+    "exit": {
+      "open": "Missing interrupted lease or recovery",
+      "closed": "Missing interrupted lease or recovery",
+      "ready": "Different command after exit",
+      "wrong_engine": "Unexpected Docker engine",
+      "wrong_cli": "Different observer runtime",
+      "different_state": "Unexpected controller exit or job cleanup",
+      "surviving_job": "Unexpected controller exit or job cleanup",
+      "wrong_client": "Unexpected worker inputs",
+      "pid_reuse": "Different command after exit",
+      "watchdog": "Expected heartbeat expiry before natural command exit",
+      "unexpected_listing": "Observer output size changed",
+      "output": "Unexpected controller exit or job cleanup",
+      "error": "Unexpected controller exit or job cleanup",
+      "stop_instead_of_wait": "Wrong watchdog target",
+      "identity": "Wrong observation target",
+      "different_owner": "Wrong absence check",
+      "exit": "Failed observer process",
+      "incomplete": "Incomplete automatic removal",
+      "active": "Invalid monitor job",
+      "timeout": "Invalid monitor job"
+    },
+    "output_limit": {
+      "open": "Missing interrupted lease or recovery",
+      "closed": "Missing interrupted lease or recovery",
+      "ready": "Different command after exit",
+      "wrong_engine": "Unexpected Docker engine",
+      "wrong_cli": "Different observer runtime",
+      "different_state": "Unexpected controller exit or job cleanup",
+      "surviving_job": "Unexpected controller exit or job cleanup",
+      "wrong_client": "Unexpected worker inputs",
+      "pid_reuse": "Different command after exit",
+      "watchdog": "Expected heartbeat expiry before natural command exit",
+      "unexpected_listing": "Observer output size changed",
+      "output": "Oversized qualification record",
+      "error": "Unexpected controller exit or job cleanup",
+      "stop_instead_of_wait": "Wrong watchdog target",
+      "identity": "Wrong observation target",
+      "different_owner": "Wrong absence check",
+      "exit": "Failed observer process",
+      "incomplete": "Incomplete automatic removal",
+      "active": "Invalid monitor job",
+      "timeout": "Invalid monitor job"
+    }
+  },
+  "closed_journals_sha256": [
+    "069b9668b213f820a495609b1b3aae9d07f1d3c85eae1d82e6d95a4a0ea3b900",
+    "26eb383e22a27ae61798475b96a6529624b12a8aff42f07677792a47eed6bd34",
+    "9278ee50caeda6a95b881adb9035c9a59987a90e6657291ea277fde99b040d9a",
+    "929f7c0f2ec216f5e9d7910b646ed32ca9d1a716a4a76db74efb6094b06d5b0d",
+    "96940b081d5635ff3b3d2a7c77e03873de65f6ba5aefbc1070ad3a1911db486f",
+    "c78380dfd37a1da8549d0d8ceadd407247a7111ea101b169609771a6aa877b35",
+    "eb1dc38db05072ac8536e605abd9d4c739c21f8f4ead13ba88360cee32aa0001",
+    "f4fdf3af3af8f4bc552cee0e72051c05f088549097e857015b7181de2dc94e5c"
+  ]
+}

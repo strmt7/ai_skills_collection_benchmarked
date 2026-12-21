@@ -1,4 +1,4 @@
-"""Run with python -B examples/check_offline.py after installing azure-servicebus."""
+"""Run with python -B examples/check_offline.py after installing azure-servicebus and aiohttp."""
 
 import asyncio
 import sqlite3
@@ -21,6 +21,36 @@ class QueueChecks(unittest.IsolatedAsyncioTestCase):
         self.receiver = create_autospec(ServiceBusReceiver, instance=True)
         self.client.get_queue_receiver.return_value = self.receiver
         self.receiver.__aenter__.return_value = self.receiver
+
+    def test_decoder_contract_before_opening_store(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "operations.db"
+            for operation, item in ((b"01", "red"), ("01", b"red")):
+                with self.subTest(operation=operation, item=item), self.assertRaises(TypeError):
+                    record_scan(database, operation, item)
+            self.assertFalse(database.exists())
+
+    async def test_ignored_effect_leaves_delivery_available_for_retry(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "inventory.sqlite"
+            record_scan(database, "01", "pear")
+            self.receiver.receive_messages.side_effect = [[Mock()], [Mock()]]
+
+            async def handle(_message: object) -> Outcome:
+                return await asyncio.to_thread(record_scan, database, "02", "pear")
+
+            with closing(sqlite3.connect(database)) as db:
+                db.execute("CREATE TRIGGER skip BEFORE UPDATE ON totals BEGIN SELECT RAISE(IGNORE); END")
+                with self.assertRaises(RuntimeError):
+                    await receive_one(self.client, "scans", handle)
+                self.receiver.complete_message.assert_not_called()
+                self.receiver.abandon_message.assert_not_called()
+                self.receiver.dead_letter_message.assert_not_called()
+                db.execute("DROP TRIGGER skip")
+            self.assertIs(await receive_one(self.client, "scans", handle), Outcome.COMMITTED)
+            self.receiver.complete_message.assert_awaited_once()
+            with closing(sqlite3.connect(database)) as db:
+                self.assertEqual(db.execute("SELECT quantity FROM totals").fetchall(), [(2,)])
 
     async def test_idle(self) -> None:
         self.receiver.receive_messages.return_value = []

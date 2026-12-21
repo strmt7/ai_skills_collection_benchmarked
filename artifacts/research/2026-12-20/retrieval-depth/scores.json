@@ -1,0 +1,76 @@
+{
+  "requests": 4096,
+  "hits_sha256": "cbe55a0d4c7741d548772449fcb4389db68d2c6435e2d176e826f47c6f1f6d0c",
+  "cutoffs": {
+    "1": {
+      "summary": {
+        "any": 2347,
+        "complete": 612,
+        "mean_recall": 0.323527
+      },
+      "full": {
+        "any": 3486,
+        "complete": 1073,
+        "mean_recall": 0.505981
+      },
+      "full_only": 1193,
+      "summary_only": 54
+    },
+    "3": {
+      "summary": {
+        "any": 2903,
+        "complete": 1005,
+        "mean_recall": 0.457642
+      },
+      "full": {
+        "any": 3801,
+        "complete": 1553,
+        "mean_recall": 0.639445
+      },
+      "full_only": 920,
+      "summary_only": 22
+    },
+    "5": {
+      "summary": {
+        "any": 3100,
+        "complete": 1178,
+        "mean_recall": 0.507975
+      },
+      "full": {
+        "any": 3892,
+        "complete": 1711,
+        "mean_recall": 0.676839
+      },
+      "full_only": 805,
+      "summary_only": 13
+    },
+    "6": {
+      "summary": {
+        "any": 3154,
+        "complete": 1224,
+        "mean_recall": 0.521566
+      },
+      "full": {
+        "any": 3916,
+        "complete": 1756,
+        "mean_recall": 0.687093
+      },
+      "full_only": 769,
+      "summary_only": 7
+    },
+    "9": {
+      "summary": {
+        "any": 3283,
+        "complete": 1326,
+        "mean_recall": 0.552165
+      },
+      "full": {
+        "any": 3962,
+        "complete": 1877,
+        "mean_recall": 0.711019
+      },
+      "full_only": 687,
+      "summary_only": 8
+    }
+  }
+}

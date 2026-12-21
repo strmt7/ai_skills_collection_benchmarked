@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "7dd84ab934b30f7639dfab26851aa7ffb953e8e9",
+  "source_sha256": {
+    "tests/test_dependency_lock.py": "35e386e89bdc6b52036d611aab80d1e27636994ee856bc0a74686daa89e651d4",
+    "toolchains/bootstrap/manifest.json": "62e457542555a685e57e8b17cec2a81ea736a50cf3c05537450fd925ed66b885",
+    "toolchains/bootstrap/bootstrap.ps1": "147dd02e14b1ab40144f6116954ba17817967ebc309a0fef8b603d9972964458",
+    "CONTRIBUTING.md": "f693f90c86f1717a0718b519fbfc2421a0ff7d6776def139c12b05e8bedd8f55",
+    "docs/development.md": "bae5a4567154265cbac6dbc622d16514d83b9b9d0e81f3965a2964c87c2e5043",
+    ".github/workflows/appcontainer-controls.yml": "0ba4588bc4421f6fd698b276d4aa78ef0e8cab029b39f1e7a2a06f1af9866e62",
+    ".github/workflows/azure-ai-projects-dotnet.yml": "c541dca1f3ed58aa68d031dba61c64bed899c2ee2c103f16e70117129fa1f0b1",
+    ".github/workflows/azure-eventhub-dotnet.yml": "a4738850cc9c58bf9468edb76b794b3007eac63535ee51bca8b0217ff498e408",
+    ".github/workflows/azure-pipelines-node-control.yml": "254da20185555ffbab5685a4d1f3b19a3c73804d2e88551ce6e67ce68b2b225c",
+    ".github/workflows/click-suffix-task.yml": "3346914d8014ee269f93766fd432b95389899f56c30428c8eff9c5ae0d7b1893",
+    ".github/workflows/design-search.yml": "d294585c310e2c540b225a01c5ff06003f268f76e25478892ca724ef1280083d",
+    ".github/workflows/docs-python-inventory.yml": "cb44671091cdafdd2daa43b0584e1dc76e6a491788beb2766b63e9bd1dd252e6",
+    ".github/workflows/image-cli-controls.yml": "85424a793fc951803a6a057f932b47d67d81f3973f1aa2f1b86bca08f73ae7bf",
+    ".github/workflows/makefile-c.yml": "f132a64f4568165fc911640bb9c07344b2c46d2922351551b389fe5702465953",
+    ".github/workflows/mcp-python-sdk.yml": "fb737ae2b56ebacb7966a0fd4a6a3cfc6910a3258e0bb0b701a9345332967202",
+    ".github/workflows/mypy.yml": "e28dcf27d01a4060129fb6ff0f466ddf002ae3c1d62ce074a9e3988b9be68257",
+    ".github/workflows/native-fuzzing-controls.yml": "846dcb0d5ff3691dd655dfd24267f2ca308fb11c4767f6455e1ed4741c086a2c",
+    ".github/workflows/npm-cache-install.yml": "ee4910177c5441f6e33d646abecc8ee7296ab001897c087756b3582051bc06b5",
+    ".github/workflows/offline-validation.yml": "d6f0013331ca53397309c6d13aa00386b98f65add4d3dfad5fbdcf92608a3e71",
+    ".github/workflows/pnpm-cache-install.yml": "3756190209b76cbeeda3f3f7a0f5a348d061f344cf5d517c470c6559f0733f62",
+    ".github/workflows/pptx-retention-controls.yml": "5641fbf92b3ed412a9b087013552bed72b621940e48b51f835238453e3a36f5a",
+    ".github/workflows/release.yml": "d2b661a8cb61fe9734e8c4ca6da242627f9cacab837fe896a812aac13c24e331",
+    ".github/workflows/ruff.yml": "de1c367431eb65e2ac048d1b1d5f4aa318ab5a46739b6e555a7dbdb219f632f4",
+    ".github/workflows/slides-navigation.yml": "da19cceeaf875940cbb6d28f8408fe02df049cfc9b1b364531861f46bfa87f45",
+    "tests/test_verify_dev_lock.py": "d17b4932e1755dc4d52a003f0ac74868d5d18831137e7ffd5ae9e0aed77d4a09",
+    "tests/test_bootstrap_runtime.py": "8d9bc258606e188d8fabe0d12f8755a038ff7ee810fbb7f9e49234948fd94553",
+    "tests/test_bootstrap_archive.py": "f02343f5755d41cc731639db7a5441f72f4373faa64ea6350ee11edf8f35d317",
+    "tests/test_bootstrap_tar.py": "3778c64bf661d013222c589c5244b5ddd3d646fd12b9c64aef8af7b2fb65d7e2",
+    "tests/test_coverage_bundle.py": "f1d085819b29756e17bcc085899c1a4a89fe978af91164f9ac8c4e28a6175186",
+    "tests/test_workflow_contracts.py": "b18e7c625d71a03661038a9b7581fdbb6b1df6d2e5986eb9a4dd7536eca66d71",
+    "tests/test_workflow_versions.py": "30dce867282de13a3b3e91f53a51420378444f76c7f5904bc469a66ec304cc17",
+    "tests/test_workflow_call_input_controls.py": "913102bfd05ff36dc2e98f316271a65759cd65d4ee547bebbfdbda7e21507048",
+    "tests/test_workflow_evaluator_controls.py": "b32fdfcff813213ed538e3e00e0d91085da8b6dc7624b37961ced79b10500e8c",
+    "tests/test_lockfile_byte_integrity.py": "d34335b8c24f346a07eeb0c31bccbea535eaad27fe57ce11db1c82830b58341f",
+    "tests/test_locked_install_names.py": "a526c2744ee2bb5dd1e9af327dd79767f891fe5278d311b6d416c58258a67cbf",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/verify_dependency_lock.py": "72e7a0074203b66dd87d9d7cac993be4b4dc6da34f7008a0009ba8d741f9f18d",
+    "tools/verify_dev_lock.py": "30e79a926db4ea2b150b64b905c08118cbc6491e2348921c35c5595ebbda6d44",
+    "dev.ps1": "8ce5b863f252fa2a12866e30d2f38f55cd1497f9cb8f8c4eac8ca5e79da6a8a0",
+    "toolchains/bootstrap/uv.toml": "7325e8becc765e6e2a5f6a945fc61375338d9f0e36508d48aa7a74768d1d96ad"
+  },
+  "artifacts": {
+    "runtime.json": "c3fc2434d1456d317cec1d2ac957d28db8156875a3e3d47edc48a46291d63514"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_dependency_lock.py tests/test_verify_dev_lock.py tests/test_bootstrap_runtime.py tests/test_bootstrap_archive.py tests/test_bootstrap_tar.py tests/test_coverage_bundle.py tests/test_workflow_contracts.py tests/test_workflow_versions.py tests/test_workflow_call_input_controls.py tests/test_workflow_evaluator_controls.py tests/test_lockfile_byte_integrity.py tests/test_locked_install_names.py",
+  "platforms": {
+    "Windows": {
+      "passed": 213,
+      "skipped": 9
+    },
+    "Linux": {
+      "passed": 201,
+      "skipped": 21
+    }
+  },
+  "scope": "Python 3.14.11 on both hosts. Verified the NuGet archive against its catalog digest and qualified a new Windows bootstrap cache and reuse. The direct Windows run skipped nine archive cases. All nine passed through dev.ps1 python -m pytest -n 0 -q tests/test_bootstrap_tar.py. Linux skipped 21 Windows-specific cases. Reviewed 38 runtime substitutions across 19 workflows against the preceding tree. Local checks do not establish hosted workflow success. Security jobs and historical evidence retain their separate pins."
+}

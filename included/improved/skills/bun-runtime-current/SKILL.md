@@ -32,11 +32,22 @@ change.
 
 ## Check behavior at each changed boundary
 
-Run the project's real test command. Verify the intended cases ran and a wrong
-assertion fails in an isolated control. Run the project's type checker
-separately. Bun can execute transpiled TypeScript with invalid static types.
-Use shell-appropriate environment syntax or the project's declared environment
-file. [Bun test runner](https://bun.com/docs/test)
+Run the project's test command with its declared Bun version. Record the
+effective filters and shards. Reconcile required cases by file, suite and
+title, using source locations to distinguish duplicates. Check skips and
+todos. A focused run covers only its selection.
+
+Inspect [expected failures](https://bun.com/docs/test/writing-tests) before
+counting passes. On Bun 1.4.5, a broken assertion inside `test.failing` can
+produce exit 0 and a [JUnit](https://bun.com/docs/test/reporters) case with
+one assertion and no failure. For a required behavior, run an ordinary
+assertion in an isolated control. Confirm the defect fails for the intended
+reason and the fixed implementation passes. Preserve the original suite
+and report expected failures separately.
+
+Run the project's type checker separately. Bun can execute transpiled
+TypeScript with invalid static types. Use the project's environment file
+or syntax appropriate to its shell.
 
 Exercise the actual application entrypoint and the Node APIs, module formats
 and native dependencies it uses. Use a Bun-specific API only when the declared

@@ -71,6 +71,21 @@
           "path": "artifacts/research/2026-12-01/makefile-source-hold/review.json",
           "scope": "Current and pinned inventory reconciliation, held guide disposition and GNU Make VPATH source lookup and incremental header controls.",
           "sha256": "8e6271b8e1cf835e61b05c29764d8bb835c85bea3bc7ed2d43ab17a3048c57af"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/makefile-membership/review.json",
+          "scope": "C++ scaffold incremental builds with changed source membership under GNU Make 4.3 and GCC 13.3.0.",
+          "sha256": "7356d972773054e2c760feea2c432246e528447f888fe019596e6e12904c0e76"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/makefile-flags/review.json",
+          "scope": "C++ scaffold incremental builds with compiler and linker flag changes under GNU Make 4.3 and GCC 13.3.0.",
+          "sha256": "10c984eb20e125d7ad5fd6514af1d51b125672e6829eb5122fb98e1d01b1fbb9"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/cpp-retry/review.json",
+          "sha256": "295b2ec8fd9fcdb867d33bc6d52aaa7b7973d9da4ab26ce59237a7a7363977b6",
+          "scope": "C++ executable retries after a failed configuration and the object directory name collision on GNU Make 4.3 with GCC 13.3.0."
         }
       ],
       "open_work": [

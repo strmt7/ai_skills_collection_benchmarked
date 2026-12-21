@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "e1a976b821073666179024fc6b0b12542dedb76307d276c25632cc6ebb10417b",
+    "skill_file_sha256": "6d4a399d856207297168cc03f3f8c90d4085ff14566bb928af3c97d9a31f2650"
+  },
+  "base_phases_sha256": "7cb916ffc91fed72e3d42fe24303cd22c4d682408c956d2b9d0054dde35e3400",
+  "phases": {
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-25/ecc-testing-requalification/review.json",
+          "sha256": "d7be0e096565bfc9122823d9a4e28c68877b63551f6d7364fd9df93abb966050"
+        },
+        {
+          "path": "artifacts/research/2026-11-25/evaluation-and-verification-workflows/review.json",
+          "sha256": "67a10994edabb7d1af2c356ae219f065a33a49c3d8a845aa6077d0f1caf48868"
+        },
+        {
+          "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
+          "sha256": "9d474f9577a9038f88a2466ece193b51bf1ee151ce92ea41a1b35972a6e012df"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
+          "sha256": "0a8867b881abef7f94c99c8ff57b22e3d6b897450268380acc3d78e0c0231339"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/worker-shutdown/review.json",
+          "sha256": "0ae38e360f25654adc66152de2a11bb3bd83fc07b9cb13bda27bcb7239197edc"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/testing-decisions/review.json",
+          "sha256": "d9c3b2604cd294afd9d9f230c0be5337f9684b974e9d5e8272aff924ce9c8af4"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/pytest-fresh-imports/review.json",
+          "sha256": "6b19651a7f405387136593afc9b554598be563e0954c005be22cabcd28f48b99"
+        }
+      ],
+      "status": "complete",
+      "disposition": "Check the caller and any delegated runtime separately. Verify automatic cleanup and the absence of partial results after interruption."
+    }
+  }
+}

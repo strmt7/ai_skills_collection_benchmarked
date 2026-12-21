@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "b3db35fef132340f18d48f0a92111ee77408b128",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "238194a3a0e4423e04acdebd2b0efbb56eee4a3e5c4542b668f0f4c85da8c3e7",
+    "docs/development-status.md": "ec8144012692b05127e1e4efde5ac3f996d1a103da89dec9c687e75413142f3e",
+    "included/improved/skills/azure-blob-download/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/azure-blob-download/SKILL.md": "5f2ec44d073058fd0b31458e4820913cc94b8bcbcb35419b66b43ce5c4afb9d9",
+    "included/improved/skills/azure-blob-download/examples/download.py": "69aa839fae8b6968245faf1161f335538a4d2000b787b3abed9b03a612b3ee42",
+    "included/improved/skills/azure-blob-download/provenance/original-SKILL.md": "ade536e73840a70da84a1a8b3d72366c1cc7c68acdaa45f22d5b079da2d576bc",
+    "included/improved/skills/azure-datalake-append/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/azure-datalake-append/SKILL.md": "aa0239a44a389f9e036db00d4fd17c36df27b90192d84b79a68f8bf449827b52",
+    "included/improved/skills/azure-datalake-append/examples/append.py": "f69b380895fad9e15220126902de970ef5b2547a641b8b5bafac06f930e261da",
+    "included/improved/skills/azure-datalake-append/provenance/original-SKILL.md": "d3c46479fc0676c578667cd5233f0e7edac8c4ee072d2270d408baa410dc3661",
+    "included/improved/skills/azure-files-directory/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/azure-files-directory/SKILL.md": "b73d6832d7c71af2e62ea7f7a900c991f7a0604376c0f3499f862f145fdbaf4b",
+    "included/improved/skills/azure-files-directory/examples/listing.py": "3452a30f527e1a38ae0f417a23dc26a8502138e619a651906a6f5868612f5b4b",
+    "included/improved/skills/azure-files-directory/provenance/original-SKILL.md": "2ca3c9aca8f5593363e2fc4e1332674fe70e21d9d497a51cb51f0df92d761168",
+    "included/improved/skills/azure-queue-processing/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/azure-queue-processing/SKILL.md": "ff61db87b55786aaacf596550b5dcee165494c89517a014e08dc37504f55bb03",
+    "included/improved/skills/azure-queue-processing/examples/process.py": "159c8b3c175e80b832878ed06559a42af7896c66fcb42fdf25e067667481938a",
+    "included/improved/skills/azure-queue-processing/provenance/original-SKILL.md": "0a112cd53b476e107bcf7266ba26c84c648e4ea96bcb8f70c85356a7c3b47439"
+  },
+  "artifacts": {
+    "tests.json": "e8706ff95d7d31f292745ac4e4d808ed8a010423b42b95396a495a16a1b357b8",
+    "README.md": "3b050618148fc237df52d0b97d26c3d81d86b269ea7eacd81893dacc162355b7",
+    "check_examples.py": "8d31939b7a3d9b31c7d626d2dbc545e9bb05b9986cc33bada225cc036e5d1255",
+    "observed.json": "75e99b469d708cc60b7c9d32a5d83c0623d1c682a3e669d9bf0301dee5bfd005"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 139
+    },
+    "Linux": {
+      "passed": 139
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Four synchronous helpers used local fixtures with CPython 3.14.10 on Windows and Linux. Platform counts below cover package and ledger checks. Direct and library layout preflight covered all four packages. No service interaction or model performance is claimed."
+}

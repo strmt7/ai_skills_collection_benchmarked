@@ -1,0 +1,106 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/check_storage.py",
+          "sha256": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/observed.json",
+          "sha256": "5e8fcd94d77d9b785df96ebc6feab6401ecfc0a879c1456bfdb0a2bf3274c75f"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/README.md",
+          "sha256": "735908846b88a3564614fe3cc5e71df921e88ae84ad0e16092f9f6febc2cc1c7"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/requirements.lock",
+          "sha256": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/upstream.json",
+          "sha256": "70f2f079f1d28a77b609009417ae2b1c4dfafc4642b51fa51603fc2205de2f85"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/lake-recovery/findings.md",
+          "sha256": "18bcb5691e79684c56781ae97a9fdc96948f55e4dff386ef7f2bd717d1e29a5f"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed append, flush and readback for an existing file. Checked multibyte offsets, lost acknowledgements and read-only tail verification. Used SDK request simulation for writes and Azurite Blob for reads, without a hosted namespace.",
+          "sha256": "d3c46479fc0676c578667cd5233f0e7edac8c4ee072d2270d408baa410dc3661",
+          "status": "reviewed"
+        },
+        "references/acceptance-criteria.md": {
+          "review_scope": "Compared the two six-byte chunks and final offset of 12 with a nonempty prefix. Tested lease propagation, conditional ranges and mismatch handling beyond the original successful write example.",
+          "sha256": "5156ac120e378e6b09f3c2753eabf26bd1b343569b1e352f4ad11a573810d1ef",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/azure-datalake-append/LICENSE",
+          "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+        },
+        {
+          "path": "included/improved/skills/azure-datalake-append/examples/append.py",
+          "sha256": "1a4d31bc3171b3cae7f1e420f685eae4f0fef6539b3af5742ab22103894218f8"
+        },
+        {
+          "path": "included/improved/skills/azure-datalake-append/provenance/original-SKILL.md",
+          "sha256": "d3c46479fc0676c578667cd5233f0e7edac8c4ee072d2270d408baa410dc3661"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-examples/check_examples.py",
+          "sha256": "8d31939b7a3d9b31c7d626d2dbc545e9bb05b9986cc33bada225cc036e5d1255"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-examples/observed.json",
+          "sha256": "75e99b469d708cc60b7c9d32a5d83c0623d1c682a3e669d9bf0301dee5bfd005"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-examples/README.md",
+          "sha256": "3b050618148fc237df52d0b97d26c3d81d86b269ea7eacd81893dacc162355b7"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/requirements.lock",
+          "sha256": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/lake-offsets/check_append.py",
+          "sha256": "9a553adeef87d4bcf783b9ad6d46b6955730040c93b86aad3bc52c2f6dc93863"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/lake-offsets/observed.json",
+          "sha256": "1f4af2582e237525ddcfc23e1bb596639dd47f00959a33c70232cd98fb071cce"
+        },
+        {
+          "path": "included/improved/skills/azure-datalake-append/SKILL.md",
+          "sha256": "96e3a7f147677df17d92946014d7cbd4d0431bfce30b730e8c94991772a11e33"
+        },
+        {
+          "path": "included/improved/skills/azure-datalake-append/examples/verify_tail.py",
+          "sha256": "554d21afff10705e23526867b24677350c900c200e967c4491c6d6fe1f01af8d"
+        },
+        {
+          "path": "tests/fixtures/check_lake_recovery.py",
+          "sha256": "6b3297b48c5c84d3ea50ace825de1b9d3157614a5ea8b1da0d146029de84bae1"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "a00fef996daa10a67ced961df4ebb21a6f9823ad804c8851ceb27010fd35e137",
+    "skill_file_sha256": "d3c46479fc0676c578667cd5233f0e7edac8c4ee072d2270d408baa410dc3661"
+  }
+}

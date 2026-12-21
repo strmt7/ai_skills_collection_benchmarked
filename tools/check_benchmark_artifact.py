@@ -30,13 +30,14 @@ Exit codes: 0 complete, 1 invalid, 2 incomplete.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
 import sys
 from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, NoReturn
+from typing import Any, NamedTuple, NoReturn
 
 from _source_history import resolve_version
 from jsonschema import Draft202012Validator
@@ -48,6 +49,23 @@ ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "evaluators" / "benchmark_run_artifact.schema.json"
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
+
+# Independent checklist for the deterministic readiness runner. Other
+# evaluators can use weighted scores or different pass criteria.
+READINESS_CHECKS = frozenset(
+    {
+        "real_dataset_snapshot_resolved",
+        "assigned_non_provenance_scenario",
+        "independent_task_brief_present",
+        "mirror_skill_file_exists",
+        "agent_ready_entrypoint_exists",
+        "source_hash_matches_catalog",
+        "required_frontmatter_present",
+        "local_markdown_links_resolve",
+        "single_session_entrypoint_clean",
+        "generic_workflow_schema_recorded",
+    }
+)
 
 # Preserved for backward compatibility: existing callers / tests import this
 # list to reason about required top-level fields. Kept in sync with the schema
@@ -91,6 +109,8 @@ def _finite_float(value: str) -> float:
     number = float(value)
     if not math.isfinite(number):
         raise ValueError("non-finite JSON number")
+    if number == 0 and any(digit in "123456789" for digit in value.lower().partition("e")[0]):
+        raise ValueError("JSON number underflows to zero")
     return number
 
 
@@ -118,8 +138,12 @@ def load_json(path: Path) -> Any:
     OSError
         If the metadata cannot be read.
     """
+    return _decode_json(path.read_bytes())
+
+
+def _decode_json(data: bytes) -> Any:
     return json.loads(
-        path.read_text(encoding="utf-8"),
+        data.decode("utf-8"),
         object_pairs_hook=_unique_object,
         parse_float=_finite_float,
         parse_constant=_reject_constant,
@@ -155,6 +179,149 @@ def resolve_artifact_path(base: Path, value: str) -> Path:
 
 def non_empty_list(value: Any) -> bool:
     return isinstance(value, list) and bool(value) and all(isinstance(item, str) and item for item in value)
+
+
+def _evidence_file(record: Path, value: str, role: str, errors: list[str]) -> Path | None:
+    try:
+        path = resolve_artifact_path(record.parent, value)
+        if not path.is_file():
+            errors.append(f"missing {role}: {value}")
+        elif path.samefile(record):
+            errors.append(f"{role} refers to the artifact itself: {value}")
+        else:
+            with path.open("rb") as stream:
+                if any(block.strip() for block in iter(lambda: stream.read(65536), b"")):
+                    return path
+            errors.append(f"empty {role}: {value}")
+    except (OSError, ValueError) as exc:
+        errors.append(f"cannot read {role} {value!r}: {exc}")
+    return None
+
+
+def _check_scores(outputs: dict[str, Any], metrics: dict[str, Any], errors: list[str], *, readiness: bool) -> None:
+    """Recompute the equal-weight pass counts used by the readiness runner."""
+    for key in ("benchmark_verdict", "score_percent"):
+        if key in outputs and outputs[key] != metrics.get(key):
+            errors.append(f"result outputs disagree with metrics: {key}")
+    if "benchmark_verdict" in metrics and metrics["benchmark_verdict"] not in ("passed", "failed"):
+        errors.append("invalid benchmark_verdict")
+    score = metrics.get("score_percent")
+    if "score_percent" in metrics and (
+        isinstance(score, bool) or not isinstance(score, (int, float)) or not 0 <= score <= 100
+    ):
+        errors.append("invalid score_percent")
+    if not readiness:
+        return
+    checks = outputs.get("checks")
+    if not isinstance(checks, list) or not checks:
+        errors.append("reported check counts require individual checks")
+        return
+    seen: set[str] = set()
+    failed = []
+    for check in checks:
+        name = check.get("name") if isinstance(check, dict) else None
+        if not isinstance(name, str) or not name.strip() or name in seen or type(check.get("passed")) is not bool:
+            errors.append("result checks require distinct names and boolean outcomes")
+            return
+        seen.add(name)
+        if not check["passed"]:
+            failed.append(name)
+    if seen != READINESS_CHECKS:
+        errors.append(f"readiness checklist differs: {sorted(seen ^ READINESS_CHECKS)}")
+    passed = len(checks) - len(failed)
+    for key, count in (
+        ("checks_total", len(checks)),
+        ("checks_passed", passed),
+        ("blocking_failure_count", len(failed)),
+    ):
+        if type(metrics.get(key)) is not int or metrics[key] != count:
+            errors.append(f"{key} disagrees with result checks")
+    if outputs.get("blocking_failures") != failed:
+        errors.append("blocking_failures disagree with result checks")
+    if metrics.get("benchmark_verdict") != ("failed" if failed else "passed"):
+        errors.append("benchmark_verdict disagrees with result checks")
+    if score != round(passed / len(checks) * 100, 2):
+        errors.append("score_percent disagrees with result checks")
+
+
+def _check_output(record: Path, artifact: dict[str, Any], errors: list[str]) -> None:
+    outputs = artifact["outputs"]
+    value = outputs.get("path")
+    if not isinstance(value, str) or not value.strip():
+        errors.append("outputs.path must identify the primary result")
+        return
+    path = _evidence_file(record, value, "primary output", errors)
+    metrics = artifact["metrics"]
+    readiness = artifact["runner"].get("tool") == "tools/create_independent_runtime_batch.py"
+    if readiness and artifact["artifact_kind"] != "independent_benchmark":
+        errors.append("readiness runner requires an independent benchmark record")
+    scored = (
+        readiness
+        or artifact["artifact_kind"] == "independent_benchmark"
+        and bool({"benchmark_verdict", "score_percent", "checks_passed", "checks_total"} & metrics.keys())
+    )
+    if path is None or (not scored and "result_sha256" not in outputs):
+        return
+    try:
+        data = path.read_bytes()
+        result = _decode_json(data)
+    except (OSError, ValueError, RecursionError) as exc:
+        errors.append(f"cannot read result JSON: {exc}")
+        return
+    if not isinstance(result, dict):
+        errors.append("result JSON must be an object")
+        return
+    # Match the two producers. Git text checkouts may expand LF to CRLF.
+    if artifact["artifact_kind"] == "provenance_check":
+        data = json.dumps(result, sort_keys=True).encode()
+    else:
+        data = data.replace(b"\r\n", b"\n")
+    if outputs.get("result_sha256") != hashlib.sha256(data).hexdigest():
+        errors.append("outputs.result_sha256 missing or inconsistent with the primary result")
+    if scored:
+        inputs = result.get("inputs")
+        if not isinstance(inputs, dict) or any(inputs.get(k) != artifact[k] for k in ("skill_id", "scenario_id")):
+            errors.append("result inputs must identify the same skill and scenario")
+        if json.dumps(result.get("metrics"), sort_keys=True) != json.dumps(metrics, sort_keys=True):
+            errors.append("artifact metrics differ from the primary result")
+        if isinstance(result.get("outputs"), dict):
+            _check_scores(result["outputs"], metrics, errors, readiness=readiness)
+        else:
+            errors.append("scored result requires outputs")
+
+
+def _scenario_index(rows: Any) -> dict[str, dict[str, Any]]:
+    if not isinstance(rows, list):
+        raise ValueError("Expected scenario definitions as a list")
+    index = {}
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get("id"), str) or not row["id"].strip():
+            raise ValueError("Missing or invalid scenario ID")
+        if row["id"] in index:
+            raise ValueError(f"Duplicate scenario ID: {row['id']}")
+        index[row["id"]] = row
+    return index
+
+
+def _validate_check_deltas(checks: Any, deltas: Any, required: Any, errors: list[str]) -> None:
+    if not non_empty_list(checks):
+        return  # The objective_checks validation reports this separately.
+    if (
+        not non_empty_list(required)
+        or any(not name.strip() for name in required)
+        or len(set(required)) != len(required)
+    ):
+        errors.append("token_efficiency_claim requires unique, nonblank scenario objective_checks")
+    elif missing := sorted(set(required).difference(checks)):
+        errors.append(f"token_efficiency_claim omitted scenario objective_checks: {missing}")
+    if any(not name.strip() for name in checks):
+        errors.append("token_efficiency_claim requires nonblank objective check IDs")
+    if not isinstance(deltas, dict) or len(checks) != len(deltas) or set(checks) != deltas.keys():
+        errors.append("quality_deltas_by_check must match every unique objective check exactly once")
+        return
+    for check, delta in deltas.items():
+        if type(delta) not in (int, float) or delta < 0:
+            errors.append(f"quality_deltas_by_check requires a nonnegative number for {check!r}")
 
 
 def _pointer(parts: Iterable[str | int]) -> str:
@@ -197,6 +364,34 @@ def _schema_errors(artifact: Any) -> list[str]:
 # ---------------------------------------------------------------------------
 
 
+class BenchmarkRegistry(NamedTuple):
+    """Catalog and scenario indexes scoped to one validation run."""
+
+    catalog: dict[str, dict[str, Any]]
+    scenarios: dict[str, dict[str, Any]]
+    error: str | None = None
+
+    @classmethod
+    def load(cls, catalog: Path, scenarios: Path) -> BenchmarkRegistry:
+        """Parse each file once. Never retain a registry across calls."""
+        try:
+            entries = load_json(catalog)
+            index = {entry["id"]: entry for entry in entries}
+            if len(index) != len(entries):
+                raise ValueError("Duplicate catalog ID")
+            return cls(index, _scenario_index(load_json(scenarios)))
+        except (OSError, KeyError, TypeError, ValueError, RecursionError) as exc:
+            return cls({}, {}, f"cannot load catalog/scenarios: {exc}")
+
+
+class Inspection(NamedTuple):
+    """Bind the verdict to the exact record and scenario used to obtain it."""
+
+    artifact: dict[str, Any]
+    validation: dict[str, Any]
+    track_id: str | None = None
+
+
 def validate_artifact(
     artifact_path: Path,
     catalog_path: Path | None = None,
@@ -219,22 +414,36 @@ def validate_artifact(
         Verdict, errors, and warnings. Verdicts are ``artifact_complete``,
         ``artifact_incomplete``, and ``artifact_invalid``.
     """
+    registry = BenchmarkRegistry.load(
+        catalog_path or ROOT / "data" / "skills_catalog.json",
+        scenarios_path or ROOT / "data" / "benchmark_scenarios.json",
+    )
+    return inspect_artifact(artifact_path, registry).validation
+
+
+def inspect_artifact(artifact_path: Path, registry: BenchmarkRegistry) -> Inspection:
+    """Validate one record without reading it again for reporting."""
     warnings: list[str] = []
-    base = artifact_path.parent
     try:
         artifact = load_json(artifact_path)
     except Exception as exc:
-        return {
-            "verdict": "artifact_invalid",
-            "errors": [f"cannot read artifact JSON: {exc}"],
-            "warnings": warnings,
-        }
+        return Inspection(
+            {},
+            {
+                "verdict": "artifact_invalid",
+                "errors": [f"cannot read artifact JSON: {exc}"],
+                "warnings": warnings,
+            },
+        )
     if not isinstance(artifact, dict):
-        return {
-            "verdict": "artifact_invalid",
-            "errors": ["artifact root must be an object"],
-            "warnings": warnings,
-        }
+        return Inspection(
+            {},
+            {
+                "verdict": "artifact_invalid",
+                "errors": ["artifact root must be an object"],
+                "warnings": warnings,
+            },
+        )
 
     # Layer 1: schema-driven structural pre-pass. Converts missing-required /
     # wrong-type problems into precise JSON-Pointer messages. We still need the
@@ -250,15 +459,18 @@ def validate_artifact(
             errors.append(msg)
     # If the artifact is missing basic fields, stop before domain checks.
     if legacy_missing:
-        return {
-            "verdict": "artifact_invalid",
-            "errors": errors,
-            "warnings": warnings,
-        }
+        return Inspection(
+            artifact,
+            {
+                "verdict": "artifact_invalid",
+                "errors": errors,
+                "warnings": warnings,
+            },
+        )
     if errors:
         # Domain checks assume schema-validated types. Malformed identifiers
         # otherwise crash dict lookups; malformed snapshots crash .get calls.
-        return {"verdict": "artifact_incomplete", "errors": errors, "warnings": warnings}
+        return Inspection(artifact, {"verdict": "artifact_incomplete", "errors": errors, "warnings": warnings})
 
     # Layer 2: domain checks (catalog/scenarios cross-reference, evidence
     # existence on disk, independence invariants, visual/context-memory).
@@ -273,23 +485,20 @@ def validate_artifact(
         if not HEX40.fullmatch(str(artifact.get(key, ""))):
             errors.append(f"{key} must be a 40-character lowercase git SHA")
 
-    catalog_file = catalog_path or ROOT / "data" / "skills_catalog.json"
-    scenarios_file = scenarios_path or ROOT / "data" / "benchmark_scenarios.json"
-    try:
-        catalog = {entry["id"]: entry for entry in load_json(catalog_file)}
-        scenarios = {scenario["id"]: scenario for scenario in load_json(scenarios_file)}
-    except Exception as exc:
-        errors.append(f"cannot load catalog/scenarios: {exc}")
-        catalog = {}
-        scenarios = {}
+    catalog, scenarios, registry_error = registry
+    if registry_error:
+        errors.append(registry_error)
 
+    claim_scenarios = scenarios
     try:
         version, historical = resolve_version(
             ROOT, catalog.get(artifact["skill_id"]), artifact["skill_id"], artifact["source_commit"]
         )
         skill = version["entry"]
-        if historical and "scenarios" in version:
-            scenarios.update({item["id"]: item for item in version["scenarios"]})
+        if historical:
+            # A reused ID cannot establish the historical scoring contract.
+            claim_scenarios = _scenario_index(version.get("scenarios", []))
+            scenarios = scenarios | claim_scenarios
     except (OSError, ValueError) as exc:
         errors.append(f"source identity: {exc}")
         skill = None
@@ -342,8 +551,9 @@ def validate_artifact(
     transcript = execution.get("commands_or_transcript_path") if isinstance(execution, dict) else None
     if not isinstance(transcript, str) or not transcript:
         errors.append("execution.commands_or_transcript_path must be a path")
-    elif not resolve_artifact_path(base, transcript).is_file():
-        errors.append(f"missing transcript artifact: {transcript}")
+    else:
+        _evidence_file(artifact_path, transcript, "transcript artifact", errors)
+    _check_output(artifact_path, artifact, errors)
 
     input_snapshot = artifact["input_snapshot"]
     if not isinstance(input_snapshot, dict) or input_snapshot.get("is_real") is not True:
@@ -361,9 +571,8 @@ def validate_artifact(
         errors.append("evidence.artifact_paths must be a non-empty string list")
     else:
         assert isinstance(artifact_paths, list)  # narrowed by non_empty_list
-        missing = [path for path in artifact_paths if not resolve_artifact_path(base, path).is_file()]
-        if missing:
-            errors.append(f"missing evidence artifact paths: {missing}")
+        for path in artifact_paths:
+            _evidence_file(artifact_path, path, "evidence artifact", errors)
     if not non_empty_list(citations_or_paths):
         errors.append("evidence.citations_or_paths must be a non-empty string list")
     if not non_empty_list(artifact.get("objective_checks")):
@@ -384,40 +593,48 @@ def validate_artifact(
                 errors.append("visual evidence requires screenshot_paths")
             else:
                 assert isinstance(screenshot_paths, list)  # narrowed by non_empty_list
-                missing_screenshots = [
-                    path for path in screenshot_paths if not resolve_artifact_path(base, path).is_file()
-                ]
-                if missing_screenshots:
-                    errors.append(f"missing visual screenshot paths: {missing_screenshots}")
+                for path in screenshot_paths:
+                    _evidence_file(artifact_path, path, "visual screenshot", errors)
             if not visual.get("website_url_or_mirror"):
                 errors.append("visual evidence requires website_url_or_mirror")
             if not isinstance(visual.get("viewport"), dict):
                 errors.append("visual evidence requires viewport object")
 
-    if requirements.get("context_memory") is True:
+    recall = requirements.get("context_memory") is True
+    savings = requirements.get("token_efficiency_claim") is True
+    if savings and artifact_kind != "independent_benchmark":
+        errors.append("token_efficiency_claim requires an independent benchmark")
+    if recall or savings:
         memory = evidence.get("context_memory")
         if not isinstance(memory, dict):
             errors.append("context/memory artifact requires evidence.context_memory")
         else:
             probes = memory.get("delayed_recall_probes")
-            if not isinstance(probes, list) or not probes:
+            if recall and (not isinstance(probes, list) or not probes):
                 errors.append("context/memory evidence requires delayed_recall_probes")
             before = memory.get("token_usage_before")
             after = memory.get("token_usage_after")
-            if not isinstance(before, int) or not isinstance(after, int) or before <= 0 or after <= 0:
+            delta = memory.get("quality_delta")
+            if savings:
+                required = claim_scenarios.get(artifact["scenario_id"], {}).get("objective_checks")
+                _validate_check_deltas(
+                    artifact["objective_checks"], memory.get("quality_deltas_by_check"), required, errors
+                )
+            if type(before) is not int or type(after) is not int or before <= 0 or after <= 0:
                 errors.append("context/memory evidence requires positive integer token usage before and after")
-            elif after > before and not isinstance(memory.get("quality_delta"), (int, float)):
+            elif savings and after >= before:
+                errors.append("token_efficiency_claim requires token_usage_after < token_usage_before")
+            elif after > before and delta is None:
                 errors.append("token usage increased without numeric quality_delta")
-            if (
-                requirements.get("token_efficiency_claim") is True
-                and isinstance(before, int)
-                and isinstance(after, int)
-                and after > before
-            ):
-                errors.append("token_efficiency_claim requires token_usage_after <= token_usage_before")
+            if savings or "quality_delta" in memory:
+                if isinstance(delta, bool) or not isinstance(delta, (int, float)):
+                    errors.append("quality_delta must be numeric")
+                elif savings and delta < 0:
+                    errors.append("token_efficiency_claim requires a quality_delta of zero or better")
 
     verdict = "artifact_complete" if not errors else "artifact_incomplete"
-    return {"verdict": verdict, "errors": errors, "warnings": warnings}
+    track_id = scenarios.get(artifact["scenario_id"], {}).get("dataset_track_id")
+    return Inspection(artifact, {"verdict": verdict, "errors": errors, "warnings": warnings}, track_id)
 
 
 # ---------------------------------------------------------------------------
@@ -431,12 +648,41 @@ def _validate_all(
     scenarios_path: Path,
 ) -> tuple[int, int, list[tuple[Path, dict[str, Any]]]]:
     artifacts = sorted(directory.rglob("artifact.json"))
+    registry = BenchmarkRegistry.load(catalog_path, scenarios_path)
     failures: list[tuple[Path, dict[str, Any]]] = []
     for artifact_path in artifacts:
-        result = validate_artifact(artifact_path, catalog_path, scenarios_path)
+        result = inspect_artifact(artifact_path, registry).validation
         if result["verdict"] != "artifact_complete":
             failures.append((artifact_path, result))
     return len(artifacts), len(failures), failures
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``check_benchmark_artifact.py``.
+    """
+    parser = argparse.ArgumentParser(
+        prog="check_benchmark_artifact.py",
+        description="Validate a benchmark run artifact.",
+    )
+    parser.add_argument(
+        "artifact",
+        nargs="?",
+        help="Path to benchmark run artifact JSON (omit with --validate-all).",
+    )
+    parser.add_argument(
+        "--validate-all",
+        dest="validate_all",
+        metavar="DIR",
+        help="Validate every artifact.json found under DIR and exit non-zero on any failure.",
+    )
+    parser.add_argument("--catalog", default=str(ROOT / "data" / "skills_catalog.json"))
+    parser.add_argument("--scenarios", default=str(ROOT / "data" / "benchmark_scenarios.json"))
+    return parser
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -459,23 +705,7 @@ def main(argv: list[str] | None = None) -> int:
     SystemExit
         If the parser exits on help or argument errors.
     """
-    parser = argparse.ArgumentParser(
-        prog="check_benchmark_artifact.py",
-        description="Validate a benchmark run artifact.",
-    )
-    parser.add_argument(
-        "artifact",
-        nargs="?",
-        help="Path to benchmark run artifact JSON (omit with --validate-all).",
-    )
-    parser.add_argument(
-        "--validate-all",
-        dest="validate_all",
-        metavar="DIR",
-        help="Validate every artifact.json found under DIR and exit non-zero on any failure.",
-    )
-    parser.add_argument("--catalog", default=str(ROOT / "data" / "skills_catalog.json"))
-    parser.add_argument("--scenarios", default=str(ROOT / "data" / "benchmark_scenarios.json"))
+    parser = build_parser()
     args = parser.parse_args(argv)
 
     catalog_path = Path(args.catalog)
@@ -487,6 +717,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"not a directory: {directory}", file=sys.stderr)
             return 1
         total, failed, failures = _validate_all(directory, catalog_path, scenarios_path)
+        if not total:
+            print(f"no artifact.json records found in {directory}", file=sys.stderr)
+            return 1
         if failed:
             for artifact_path, result in failures:
                 print(f"{artifact_path}: {result['verdict']}", file=sys.stderr)

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-16",
+  "parent": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Windows client compatibility and failed message diagnostics. The explicit mention is a scripted control. No skill was scored.",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "15668368f5a3d9884f58f886eeb481888ac7a22f9ec2e2e2e7f9e3a8c69519b5",
+    "tests/test_package_activation.py": "af745c3cc36fd3b53e18f9c28e30e05e4d8d08c28fc7c138dd7a9c178f2601b2",
+    "tools/qualify_package_activation.py": "e50e63c34c074ef7c23af5464460d72552bc17d9c9e08d61a5cac2f5fd72fb76"
+  },
+  "artifacts": {
+    "controls.json": "aef81fba9990c46db5002a4d4c25c08e417405df153f396565d071a1d585a839",
+    "protocol.md": "3f1bbc01b62e4e6d5cc851ad2a6c656331e94ae12aeb65f32f1a651ca35dc3e1"
+  },
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

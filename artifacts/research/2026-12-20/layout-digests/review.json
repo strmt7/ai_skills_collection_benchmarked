@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "b36306329a9d4655c6df031697ddeb1cbd71be99",
+  "source_sha256": {
+    "tools/package_skills.py": "036786dbb994510d38361fd085720a4220058e2440a75c55b8471f667671087c",
+    "tools/qualify_worker_discovery.py": "5246f7e4b84a3ec19f13ff505f038023a7fcc2a6d348d57469931c7285080339",
+    "tests/test_package_skills.py": "dc6d73b94fef1d3163edb000bfd634395d67e0b12aec71974a5b83d8712e3aa2",
+    "docs/installation.md": "179c371d6c686173e73bd5ed13118cde9ee4bb1a19ec8aaceddcf875d8b692af",
+    "tests/test_worker_discovery.py": "d754ebb7b3bd6f83329e53c2d1f3c89a07d3a5f6fd50eb0ce1d13bd27a28a0f9",
+    "tests/test_installed_search.py": "43f21626d70767e11cd336f846f3d736bc57ba9456d443deda60c1a080e6b95d",
+    "tests/test_package_ranking.py": "1728112e882bb4c767850471b474319933e2e11e39c0fb8ed985a7da8f321265",
+    "tests/test_package_search.py": "3824293e6c3440281352cacdb12579624626d70552f877f918815571b0ca8e3f",
+    "data/improved_skills_manifest.json": "7a79918dcf383f7e67fa4d9611dd79d3a500042892e65ae66be7d550c2564e18",
+    "tools/_package_library.py": "f8a7eeadbabf141383b1d1d48e01646445fa05a00ec839864f35230f0008807e",
+    "tools/_overlay_inventory.py": "9f1ee38990a9e666fc1da1928de996bc38aa2d243375534c7db60aa6a6170c13"
+  },
+  "artifacts": {
+    "probe.py": "86725d07a12093dd7c199545fd62bbb3e07cd04c78dc6cb1eb3d9bd54f752691",
+    "outcomes.json": "61a7fadc71a55f485a339cc2063eed3d9d8d459d2c7963ce8b04a8c292d647d3"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_package_skills.py tests/test_worker_discovery.py tests/test_installed_search.py tests/test_package_ranking.py tests/test_package_search.py",
+  "platforms": {
+    "Windows": {
+      "passed": 301,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 302
+    }
+  },
+  "scope": "Windows skipped one POSIX extraction test that passed on Linux. Ran probe.py from independent checkouts on both platforms. Each rendered all 53 portable skills twice per layout, checked every staged file and matched the preflight manifest digest and preview size. Equal-length generator drift changed the digest. A changed staged manifest was rejected. To repeat on a clean checkout with development dependencies, run python -I -B artifacts/research/2026-12-20/layout-digests/probe.py. The probe reads the Git index. Compare identical source trees only. Later trees have different identities. No ZIP, agent session or model inference was involved in the probe."
+}

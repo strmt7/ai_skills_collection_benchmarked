@@ -54,6 +54,43 @@ and reproduced four comparisons of 980 matched requirements each. Across those
 configurations the mean changes ranged from −0.29 to +0.76 percentage points.
 See [archive verification and native controls](research-swe-skills-bench-archive.md).
 
+### Verify the frozen development cohort
+
+Run this from the checkout root to review the 12 tasks and 36 scheduled attempts.
+
+```console
+python tools/report_publisher_cohort.py --json
+```
+
+The report accepts copies of the reviewed preflight and source inventory at
+other paths. Keep the original bytes intact. To independently check the
+selected declarations, save the [publisher configuration](https://github.com/ControllableModel/SWE-Skills-Bench/blob/4d3450d9216a590a8726fcb3604b5143daca776b/config/benchmark_config.yaml)
+as raw bytes outside the checkout and pass its path.
+
+```console
+python tools/report_publisher_cohort.py --publisher-config path/to/benchmark_config.yaml --json
+```
+
+The command checks the file digest before parsing. A successful replay adds
+`publisher_declarations_verified` to the JSON. It compares pinned repositories,
+setup, images, limits and every enabled grading stage in order, including commands,
+timeouts and thresholds. It does not execute those commands, verify a running
+image or score a model. A failed check exits with status 1.
+
+Check `planned_order` before interpreting a subset. Its `position_counts`
+arrays run from first to last. The entry `earlier_than[A][B]` counts tasks
+where A is scheduled before B, even when another condition separates them.
+The report groups tasks by their ordered evaluator levels and methods.
+These counts describe the plan. Verify actual order separately from run records.
+
+Across all 12 tasks each condition occupies each position four times. On
+the three tasks with a build check before unit tests, the collection runs
+last twice and the default never runs last. Keep the frozen schedule intact.
+This imbalance limits conclusions about that subset, especially if warm
+caches or resource contention could affect later runs.
+
+### Historical dataset
+
 The authors' earlier Hugging Face dataset at
 `a111a9d9e53722c7aafd951830b459b08439f2da` contains 49 rows under declared MIT
 terms. The 49 rows, the original paper's task counts, and the later archive's
@@ -97,6 +134,43 @@ The command verifies cached publisher inputs, Python wheels and the selected
 public task projection. It retrieves missing inputs from their declared sources.
 On success, stdout contains the profile digest, asset count and paths acquired
 on that call. Invalid inputs return exit 1 and a diagnostic on stderr.
+
+### Check final-message assignments
+
+Keep condition names outside the grader. Before a public TestEval study, freeze
+`design.json` in a controller directory under `.venv` and retain its SHA-256
+independently. Use these four fields.
+
+| Field | Value |
+| --- | --- |
+| `selection_sha256` | Digest of the verified selection file |
+| `configuration_sha256` | Digest of shared settings including model, effort, runner, budgets and grader |
+| `contexts` | Map from default, karpathy and collection to distinct digests of the intended instruction and tool inventories, including the empty baseline |
+| `tasks` | Map from decimal task ID to `prompt_sha256` and `task_plan_sha256` for the exact request and frozen grader plan |
+
+Record each launch in schedule order, including attempts that fail before
+delivery. Save `ledger.json` with `design_sha256` and an `attempts` array.
+Use all 36 positions in selection order, following each task's
+`condition_order`. Each row contains integer `task_id`, `condition`,
+`context_sha256`, `configuration_sha256`, `prompt_sha256`,
+`task_plan_sha256`, `status` and `transcript_sha256`. Record observed
+identities independently at launch. Never infer the actual condition from a score.
+
+For `completed`, save the native records described below under `executions/01`
+through `executions/36` by position and hash the exact transcript. A completed
+turn can lack a final answer. For `not_started`, `setup_failed`, `timed_out`,
+`interrupted` or `client_failed`, use a null transcript digest and retain
+partial records separately. Keep the executions directory even if empty.
+Freeze the ledger digest independently before analysis.
+
+```text
+python tools/audit_testeval_assignments.py --root <controller-directory> --design-sha256 <design-digest> --ledger-sha256 <ledger-digest>
+```
+
+The audit checks recorded assignments, native prompt and transcript bytes,
+thread reuse and delivery counts. A consistent ledger can contain zero replies.
+It cannot establish that the launcher reported the actual context, verify
+the chronological order independently, admit execution or award scores.
 
 ### Grade a native final message
 
@@ -244,3 +318,41 @@ check. It does not run Flink or score a model.
 For `simpo-code-reproduction`, a [controlled verifier review](research-skillsbench-simpo.md)
 shows that regenerated output is not reloaded before its numerical comparison.
 It does not run the training task or score a model.
+
+## SKILLRET test split
+
+On 4,392 synthetic requests over the publisher's 6,006 skills, the collection
+ranker achieved 0.69053 nDCG@5 against 0.49315 for full-text BM25. It retrieved
+every labeled skill in the top five for 58.04% of queries. See the
+[paired results, losses and replay instructions](../artifacts/research/2026-12-18/skillret-test/README.md).
+
+### How many results should I review?
+
+For a task that needs several skills, check each part of the request before
+settling on a guide. Even the first ten results contained all three labeled
+skills for only 160 of 546 three-skill requests.
+
+The four result columns count requests where the shortlist included
+**every** labeled skill. This exploratory breakdown uses the same frozen
+rankings.
+
+| Labeled skills | Requests | BM25 top 5 | Collection top 3 | Collection top 5 | Collection top 10 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 2,143 | 1,384 | 1,624 | 1,693 | 1,795 |
+| 2 | 1,703 | 285 | 593 | 752 | 926 |
+| 3 | 546 | 9 | 50 | 104 | 160 |
+
+Use `find --task` with `--limit 10` in the checkout to review a longer list.
+In a recent installed library, use `--limit 5`, then add `--offset 5` if
+`more` is true. Search separately for a missing requirement. This study
+did not evaluate follow-up searches.
+
+### Which relevant results changed?
+
+At five results, the collection found 1,547 labeled query–skill pairs missed
+by BM25. BM25 alone found 38. Eleven queries exchanged relevant skills
+without changing recall. See [which results changed](../artifacts/research/2026-12-18/skillret-turnover/README.md)
+for the paired counts and verification commands.
+
+This comparison measures retrieval. Whether agents use those skills effectively
+requires separate controlled task trials.

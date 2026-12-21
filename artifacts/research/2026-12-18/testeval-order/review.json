@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    "docs/benchmark-execution-plan.md": "3469ef03e5cabb69ac2dfb098b79778b86b5c1bb7a423cf5005bf2b5643b6ea9",
+    "tests/test_collect_testeval_submission.py": "b20954fff1d52bf93086f49c7c12a71a0f3c9761fa0b8f590adc3d19a9e073ee",
+    "tests/test_grade_testeval_submission.py": "bb0b17aa8138ecb4d4c8deccd1dac9fc33b751466455d7d6349cd5af816a5713",
+    "tools/grade_testeval_submission.py": "c412a04eb6697acd8b99b19b866f8329be3d22b004e68f12b271ba501b03d121",
+    "tools/validate_testeval_calibration.py": "ca63ad6892cc44add1f69956c8d31c02bfbf94507122c698ffca523b747daec6"
+  },
+  "prior_sha256": {
+    "docs/benchmark-execution-plan.md": "0f2552761bfc4f2f61bfee382fb11a04c3087e30e852b544ae1414a1e4870c30",
+    "tests/test_collect_testeval_submission.py": "a0d1eb5c4014f2b6b1a2d0a67e96c413a17c8acea5ac4b4bef7e14434fbb6f6b",
+    "tests/test_grade_testeval_submission.py": "38b0ef9d890e0d78c1041fbd712da7fbe682324c79ee812300b29ce9cb47c54e",
+    "tools/grade_testeval_submission.py": "f65715d93689841a6ecb9e086006f5abbd98836725987817b8bbf21ead9ab835",
+    "tools/validate_testeval_calibration.py": "e63178fc5a257f8c79523a8f96e9c9d1266d98f7fe8e5eed0d3c324f17a34893"
+  },
+  "artifacts": {
+    "README.md": "ea649e42201a4e85f6caec92c2a6b7d716fdf4b2d0b8fd57266d960170538549",
+    "controls.json": "d1535707eb2e308557c73e0a5f5fad442d286cc0e38c657f0f531aed2a5f12ad"
+  },
+  "model_attempts": 0,
+  "tests_per_interpreter": 115,
+  "test_files": [
+    "tests\\test_collect_testeval_reply.py",
+    "tests\\test_collect_testeval_submission.py",
+    "tests\\test_grade_testeval_submission.py",
+    "tests\\test_select_testeval_tasks.py",
+    "tests\\test_testeval_collector_archive.py",
+    "tests\\test_testeval_subject_handoff.py",
+    "tests\\test_testeval_worker.py",
+    "tests\\test_validate_testeval_calibration.py"
+  ],
+  "archive_replay": {
+    "ok": true,
+    "public_tasks": 12,
+    "control_runs": 36,
+    "model_attempts": 0
+  },
+  "source": {
+    "native_url": "https://arxiv.org/abs/2406.04531",
+    "native_result_sha256": "e1bb7af695920eed5d54f11d802dff130bd02be683165ec457cfa7b8ea0c57a7",
+    "provider_version": "0.9.6+catalog.portable1"
+  }
+}

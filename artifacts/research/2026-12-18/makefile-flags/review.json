@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "70b4e7ee20000d39acc2cf32d8602b32977a7ea0",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "e9d544012ed2219c31cddadd4f194151d6e2640f0a10dc17dca21aa5ac76b3c2",
+    "docs/skill-limitations.md": "8d95090e02495e72993fb12643fa149c4c071c63a8b56145615eca5b0ed1d692",
+    "included/improved/skills/makefile-generator-cpp/SKILL.md": "fc79a3c5abe716ae0368baebaa99f2d05aa79df249b4bc904d85b366f82ffec3",
+    "included/improved/skills/makefile-generator-cpp/templates/cpp.mk": "df6193183fb21c94fab79cd44373471147c30062c6e7a48f2e64bd4d3eb7334d",
+    "included/improved/skills/makefile-generator-cpp/test_generator.py": "81db047d18e9e4643995719ebf4a4f0450c547e8b88dba43b0965be16018edd5",
+    "included/improved/skills/makefile-generator-cpp/references/build-reliability.md": "68b7342543559d3280ff3766d38d4c88a3ebfad238ee8677d05aeae77e3831f9",
+    "included/improved/skills/makefile-generator-cpp/NOTICE.md": "a2c283ea6da77918b87216ceff2d94e5c8c6c2245297d7a312e1c7a626f7c93d"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "fbd8e8d72a62041343d6e8f55875d7ca031d41bbcb7a907a5b91b75af4a34f7b",
+    "docs/skill-limitations.md": "c9f548b838bb33eddb939aeca9690fe0b5fb1ae05791703c32f4847e41007266",
+    "included/improved/skills/makefile-generator-cpp/SKILL.md": "169eb4f11f5255113a0395282593629815470ac7d200325b2348b725dfd4e6b0",
+    "included/improved/skills/makefile-generator-cpp/templates/cpp.mk": "99951ed5ac7bd591ea444924c5f0c5f9dbceac3a106db37b30fae1bad1c11f05",
+    "included/improved/skills/makefile-generator-cpp/test_generator.py": "d521d7183ab576c6c60f1f2ce6ec7d0ac99c6106d6d05d94578cad99af29b45b",
+    "included/improved/skills/makefile-generator-cpp/references/build-reliability.md": "f623bd66209a463e4146553169408f4f1c2c895badbda245d46a785a58569317",
+    "included/improved/skills/makefile-generator-cpp/NOTICE.md": "2c13c3a2e93cbc2e849f7342c7bee270502ea2fc8223d5601187ee44dcbd9ed8"
+  },
+  "artifacts": {
+    "README.md": "ac611929c31d3fb819d60765d600b95df686e1c58c04dd9ccb57aef1526f9776",
+    "observations.json": "1a5fc5fab4b7a610bf16a992b27019b1762e8958f75bbf0f7066f1ffefce431b",
+    "probe.py": "7aaf3650c7cb3a5a838910c07609539c1b512c02b269339cb38152970c8f0bcb"
+  },
+  "sources": [
+    {
+      "native_url": "https://raw.githubusercontent.com/mirror/make/f430a65ccb5e85eb465f6a64afcbdd09f9c708ed/doc/make.texi",
+      "native_result_sha256": "3f222910fac1a1527505ee42c669fd69c4119fb26148346fe9e8234ca53ef699",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

@@ -19,7 +19,7 @@
         },
         {
           "path": "benchmarks/component-controls/backend/result.json",
-          "sha256": "5e1824a5706e6faaeb349ed439b572c4256a061ef2494e75f2b2d8b1fdfb12d6"
+          "sha256": "eaf16466c166aa72628fac76a883a626ba5240ab9833083ea71c39f6fa0093dd"
         },
         {
           "path": "artifacts/research/2026-10-28/ecc-upstream-tree-delta.json",
@@ -53,6 +53,42 @@
         }
       },
       "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/backend-contracts/backend-review.json",
+          "sha256": "a95dd30ad0a1321ba303ebc55eaa7acb08acccdf3b764710cf17593a60864f58"
+        },
+        {
+          "path": "docs/research-backend-contracts.md",
+          "sha256": "28d1a8a2bf6c2bb44ec05a39a2b9afeaf349f0058873a6ff64b6abdd0b1fd2a1"
+        },
+        {
+          "path": "benchmarks/component-controls/backend/result.json",
+          "sha256": "eaf16466c166aa72628fac76a883a626ba5240ab9833083ea71c39f6fa0093dd"
+        }
+      ],
+      "scope": "Licensed experimental overlay with complete original provenance; immutable mirror unchanged",
+      "status": "complete"
+    },
+    "evaluation": {
+      "evidence": [
+        {
+          "path": "artifacts/research/backend-contracts/backend-review.json",
+          "sha256": "a95dd30ad0a1321ba303ebc55eaa7acb08acccdf3b764710cf17593a60864f58"
+        },
+        {
+          "path": "docs/research-backend-contracts.md",
+          "sha256": "28d1a8a2bf6c2bb44ec05a39a2b9afeaf349f0058873a6ff64b6abdd0b1fd2a1"
+        },
+        {
+          "path": "benchmarks/component-controls/backend/result.json",
+          "sha256": "eaf16466c166aa72628fac76a883a626ba5240ab9833083ea71c39f6fa0093dd"
+        }
+      ],
+      "scope": "Selected source-bound component controls only; no whole-skill or model-efficacy claim",
+      "status": "in_progress"
     }
   }
 }

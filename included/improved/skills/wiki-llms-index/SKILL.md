@@ -20,6 +20,11 @@ Use the [manifest example](references/manifest.md) and render a draft.
 python scripts/render_llms_txt.py index.json
 ```
 
+Check the rendered headings, labels and link targets in the reader you plan
+to support. Use literal names such as `List<T>` in the manifest. Do not
+pre-escape them. Verify one link at the site root and another under the
+deployed project path, including any query string or fragment.
+
 Place the reviewed index at the documentation root. Resolve local links from
 that location. Use a separate manifest when a nested wiki needs different
 relative links. Preserve an existing index until the replacement is reviewed.

@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-replies/findings.md",
+          "sha256": "05f36f0edca30939e988138d695109c557d4a894d855aa9523d8042228ad4fb5"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed anger labels, legitimacy judgments, response structure and escalation advice. Replaced inferred motives with observable conduct and service impact.",
+          "sha256": "edaa85b715d999f9f601aa316c345e867c23ece077fd26a32450426f77b2ffb0",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-deescalation/SKILL.md",
+          "sha256": "b73fe3440c67ecd704ce0abf633f4d5ae1041839a7b8c7d815137a2701dd1113"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "2ba40093112607c98f573d7c15071832378ca63ed085cd0f620abe634a3d83a4",
+    "skill_file_sha256": "edaa85b715d999f9f601aa316c345e867c23ece077fd26a32450426f77b2ffb0"
+  }
+}

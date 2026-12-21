@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-records/findings.md",
+          "sha256": "50d683e88a4cf1f61578e36c4661c7102763853deccb6c00d0cfa4e59c64151d"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed recent-call selection, transcript access, sentiment, commitments and cross-call reporting. Added speaker uncertainty and superseded decisions.",
+          "sha256": "34e400291ea94144a5d2608ee783c3910aeeceac0b99d9a6705b1d37ee0ee182",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-call-notes/SKILL.md",
+          "sha256": "bcb0f533bd46e2c536c79ead988bf5411debea6507d7d542dfeb008128d8f612"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "7a3b80a98beb7e212fc58d9a7f0b6c0a3a705b7e6ce89dd9410aa3b9c9a0d057",
+    "skill_file_sha256": "34e400291ea94144a5d2608ee783c3910aeeceac0b99d9a6705b1d37ee0ee182"
+  }
+}

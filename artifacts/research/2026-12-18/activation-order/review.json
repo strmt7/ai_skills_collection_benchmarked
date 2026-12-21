@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "ada09abd2066fa57efe03454b98ca8927513896c",
+  "source_sha256": {
+    "tools/qualify_skill_inventory.py": "a916abae7126b9b70c90bd936dd40d76db075687418ed80c2145b6c54ced542d",
+    "tests/test_skill_inventory.py": "e2f88b9eb5f8806a8794908996ffe5dbb0a6718fd60832efdcd3461746d3cedb",
+    "docs/native-benchmark-controller.md": "bfa2445e76b36d8dc668975596fd50341934c31aed4fe95cc05b4c4395b18d73",
+    "tools/qualify_package_activation.py": "c58c1e31b8accacc4cdf99b6fbdb68d4d59693b1f15c74e8980ddee778268709",
+    "tests/test_package_activation.py": "205022b81679a2fc19e761192cb7d06623b668aa044eb6edaccd4af415eea15f"
+  },
+  "prior_sha256": {
+    "tools/qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+    "tests/test_skill_inventory.py": "8f15a3dba7d66629731a330db46ccf459d0c8b6092f90627fc74365856d09311",
+    "docs/native-benchmark-controller.md": "d2b9832a908a814baad27cf859d911918984111104835f459db7758e0af68d25",
+    "tools/qualify_package_activation.py": "7cfd3c8c3ffad096907ac086e0dc615ae557112a24213df79dc0b1b6953d2b2c",
+    "tests/test_package_activation.py": "733e61f7b8a4badcb40190d7a3df0f404296ce888c09096a8699cf3f4c24b0f2"
+  },
+  "artifacts": {
+    "README.md": "d45f914033c369e9ea4417d9ebf22be522faaeb512e894e8e7437927431d5131",
+    "controls.json": "de7e17b8d1e81bba0243e38e98905fd2ba93c82dec47236c7985ce2163153c08"
+  },
+  "sources": [
+    "https://learn.chatgpt.com/docs/build-skills"
+  ],
+  "model_attempts": 0
+}

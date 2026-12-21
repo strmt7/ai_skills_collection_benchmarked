@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-16",
+  "parent": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Independent TestEval JUnit outcome validation and public archive replay on Windows.",
+  "source_sha256": {
+    "docs/benchmark-execution-plan.md": "0f2552761bfc4f2f61bfee382fb11a04c3087e30e852b544ae1414a1e4870c30",
+    "tests/test_grade_testeval_submission.py": "38b0ef9d890e0d78c1041fbd712da7fbe682324c79ee812300b29ce9cb47c54e",
+    "tests/test_validate_testeval_calibration.py": "bd00f142050ab194ab33e372d015935dcfc806299c0d1ba5d0533c03ed28d03d",
+    "tools/grade_testeval_submission.py": "f65715d93689841a6ecb9e086006f5abbd98836725987817b8bbf21ead9ab835",
+    "tools/validate_testeval_calibration.py": "e63178fc5a257f8c79523a8f96e9c9d1266d98f7fe8e5eed0d3c324f17a34893"
+  },
+  "artifacts": {
+    "controls.json": "45aa290a35a8eb8c4818fb0b28a0432f84082ccf73749608b95be953550daf8b",
+    "protocol.md": "d2e3741667f17c32417e8a3c698b1307af89df480a84715f322914ac35bc63ed"
+  },
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

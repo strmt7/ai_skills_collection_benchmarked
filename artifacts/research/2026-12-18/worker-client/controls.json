@@ -1,0 +1,174 @@
+{
+  "schedule": {
+    "version": "0.179.0",
+    "pins": {
+      "archive": {
+        "bytes": 161972582,
+        "sha256": "d30846a4ec4cf6176887936b204af7cf2125c06869958194856a4cc5d08e4810"
+      },
+      "package/vendor/x86_64-unknown-linux-musl/codex-resources/bwrap": {
+        "bytes": 492984,
+        "sha256": "91a245ea678a7ae642f383a22576c3c476d0d6d3e2321a553f3ed8d4d487ed74"
+      },
+      "package/vendor/x86_64-unknown-linux-musl/bin/codex": {
+        "bytes": 313966136,
+        "sha256": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316"
+      },
+      "package/vendor/x86_64-unknown-linux-musl/bin/codex-code-mode-host": {
+        "bytes": 58952216,
+        "sha256": "f7d8d2508f4c757b712ba736579b95d3249b602245136760cd95770cd21d9fec"
+      }
+    },
+    "conditions": [
+      {
+        "name": "case1",
+        "skill": "verification-loop-shell-status",
+        "layout": "direct",
+        "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4"
+      },
+      {
+        "name": "case2",
+        "skill": "skill-library",
+        "layout": "library",
+        "sha256": "258c19861a0bbeb410499e46ef8c31aebd43596f5ccc8b679f9cd669f152cd98"
+      },
+      {
+        "name": "case3",
+        "skill": "support-reply-review",
+        "layout": "direct",
+        "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4"
+      },
+      {
+        "name": "case4",
+        "skill": "eval-harness-integrity",
+        "layout": "direct",
+        "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4"
+      }
+    ],
+    "acceptance": "Require bare inventory, discovery, distinct requests, comparison with reviewed profile, offline replay, cleanup. Retain all rejected observations. Do not equate scripted checks with model attempts."
+  },
+  "original_rejection": {
+    "ok": false,
+    "error": "Unexpected baseline instructions_and_tools for the pinned client"
+  },
+  "profile": {
+    "instructions_and_tools": "0966680ca77274ecd63a2b0d6d89a19ed31247d0d85ad728a7e45db94a60d1e6",
+    "workspace": "81a026f6494428885cdfeb337beb1f9d3992b2e9e12caf4003a8e0354f5a3444",
+    "settings": "905a2256fd7830e8e402a0107c8bbe0245d00c0db27e30fd4a8c33d27ee439a5"
+  },
+  "trials": [
+    {
+      "name": "case1",
+      "layout": "direct",
+      "skill": "verification-loop-shell-status",
+      "zip_sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4",
+      "baseline": {
+        "empty": 0
+      },
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 43,
+        "repeat": 43,
+        "removed": 0
+      },
+      "sessions": 16,
+      "clean_sha256": "31af749a8286e28659b384190ed67005107faf3b62eb6bc04369800f3abdd12e",
+      "staged_sha256": "43a4d262abf2c8c8fae42a97ef38c6f231beb99402935531b5c174095f44e3bb",
+      "negative_controls": {
+        "description": "Unexpected baseline instructions_and_tools for the pinned client",
+        "originator": "Unexpected baseline settings for the pinned client",
+        "developer": "Unexpected baseline instructions_and_tools for the pinned client",
+        "workspace": "Unexpected baseline workspace for the pinned client"
+      }
+    },
+    {
+      "name": "case2",
+      "layout": "library",
+      "skill": "skill-library",
+      "zip_sha256": "258c19861a0bbeb410499e46ef8c31aebd43596f5ccc8b679f9cd669f152cd98",
+      "baseline": {
+        "empty": 0
+      },
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 4,
+        "repeat": 4,
+        "removed": 0
+      },
+      "sessions": 16,
+      "clean_sha256": "16bf66bb8f08ba0abc9c42dc2331235371d8d361cb4a955b043ebab183878303",
+      "staged_sha256": "3e070585513aa51183a31a711b6f74046986a2fa469748553e0fd5870bfad589",
+      "negative_controls": {
+        "description": "Unexpected baseline instructions_and_tools for the pinned client",
+        "originator": "Unexpected baseline settings for the pinned client",
+        "developer": "Unexpected baseline instructions_and_tools for the pinned client",
+        "workspace": "Unexpected baseline workspace for the pinned client"
+      }
+    },
+    {
+      "name": "case3",
+      "layout": "direct",
+      "skill": "support-reply-review",
+      "zip_sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4",
+      "baseline": {
+        "empty": 0
+      },
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 43,
+        "repeat": 43,
+        "removed": 0
+      },
+      "sessions": 16,
+      "clean_sha256": "180ace34ed56188acdfc6dcfeff144b3666df23808ace5b2f2f67f11f9ab9ce1",
+      "staged_sha256": "ac085b7e19a1bd5f55f2463ae87b81dae98ff3367bd966e71dcdd15d09275ac9",
+      "negative_controls": {
+        "description": "Unexpected baseline instructions_and_tools for the pinned client",
+        "originator": "Unexpected baseline settings for the pinned client",
+        "developer": "Unexpected baseline instructions_and_tools for the pinned client",
+        "workspace": "Unexpected baseline workspace for the pinned client"
+      }
+    },
+    {
+      "name": "case4",
+      "layout": "direct",
+      "skill": "eval-harness-integrity",
+      "zip_sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4",
+      "baseline": {
+        "empty": 0
+      },
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 43,
+        "repeat": 43,
+        "removed": 0
+      },
+      "sessions": 16,
+      "clean_sha256": "824bb0083b8f8a81def630e5eb448ae7001ccd6234fa5951fd7ff285a2a995f1",
+      "staged_sha256": "1370e59494b8d58554a55867b15febc3101f4e5a06afc92a6b93adc85bd7e78a",
+      "negative_controls": {
+        "description": "Unexpected baseline instructions_and_tools for the pinned client",
+        "originator": "Unexpected baseline settings for the pinned client",
+        "developer": "Unexpected baseline instructions_and_tools for the pinned client",
+        "workspace": "Unexpected baseline workspace for the pinned client"
+      }
+    }
+  ],
+  "containers": 8,
+  "installations": 8,
+  "distinct_sessions": 64,
+  "model_inferences": 0,
+  "archive_integrity": "sha512-4+3scHuHLyLkwveuIEifTvBeNJq+P66Y1S/e/b6DhJ07egobs0yjfLqDt4eLgrKHqGjjZOZGPC7D6ExlGWBMqA=="
+}

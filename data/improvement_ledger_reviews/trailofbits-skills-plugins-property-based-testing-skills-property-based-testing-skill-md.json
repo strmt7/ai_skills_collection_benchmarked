@@ -20,6 +20,11 @@
         {
           "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
           "sha256": "a566fbe6fc6c279e2af95c8dd3f6276683500117651d11dcb64e1afe70460252"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/test-isolation/review.json",
+          "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908",
+          "scope": "Shared mutable parameters, case order and independent state snapshots."
         }
       ],
       "resource_hash_policy": "catalog-canonical-v1",
@@ -91,7 +96,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/property-testing-current/SKILL.md",
-          "sha256": "15b320324cc816150ad7e346a803eafee984dc673aae0c6076973bdae5c2a60e"
+          "sha256": "55f3feabfe19aa0461ec0ae694a40d7efab4ab895fc7972161cf2c50fe0284d2"
         },
         {
           "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
@@ -99,7 +104,7 @@
         },
         {
           "path": "included/improved/skills/property-testing-current/references/controls.md",
-          "sha256": "1b2e495982c06242ee8aa0eb29942a85e7a62cb07f9b049364d88cc29e104390"
+          "sha256": "3d540c4e17b829e61bc26ef2ce44edc7db9821adc344e885d0f200358f22fbaa"
         },
         {
           "path": "artifacts/research/2026-12-14/bounded-search-controls/review.json",
@@ -108,10 +113,18 @@
         {
           "path": "artifacts/research/2026-12-15/testgeneval-diagnostic-comparison/review.json",
           "sha256": "7002f710fa89738b8de2b4ff7b3fa0245da7eb3dfe774267e3ea0ce3da857c98"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/testing-decisions/review.json",
+          "sha256": "d9c3b2604cd294afd9d9f230c0be5337f9684b974e9d5e8272aff924ce9c8af4"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/test-isolation/review.json",
+          "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908"
         }
       ],
       "status": "complete",
-      "scope": "Maintained experimental revision covering oracle checks, reproducible examples, related inputs and diagnosis of failing properties. Functional controls distinguish passing revisions with different sensitivity to a fault."
+      "scope": "Maintained experimental revision covering oracle checks, reproducible examples, related inputs and diagnosis of failing properties. The search example compares defects detected before and after a test replacement. The bounded queue example checks return values, rejected operations and state after each step against a tuple model."
     },
     "evaluation": {
       "evidence": [

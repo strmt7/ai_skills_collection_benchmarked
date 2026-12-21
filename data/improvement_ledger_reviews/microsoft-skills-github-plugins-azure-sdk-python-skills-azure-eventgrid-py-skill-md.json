@@ -1,0 +1,42 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/eventgrid-publishing/findings.md",
+          "sha256": "f5d0b98ed2213c945860821011248ec0751e907ec93424c5943163e2eead8e84"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Checked imports, custom and namespace endpoints, event schema, batch identity, resource ownership and async guidance. Executed synchronous HTTP request controls only.",
+          "sha256": "100909ad619a27c61e8f93d6c6da669a113ea113b143e504972019c1c3aa5158",
+          "status": "reviewed"
+        },
+        "references/acceptance-criteria.md": {
+          "review_scope": "Reviewed all six sections including imports, authentication, client lifetime, event models and publication. Reproduced the import and namespace argument failures on the synchronous SDK.",
+          "sha256": "c43987a0d82ce4242116a73e85ca32bf104e758eae860ecb9a8b32b6a71b5716",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/azure-eventgrid-python/SKILL.md",
+          "sha256": "6eb647ae987b11686f134a171b705f92b0118d600fcb20a9efcf0ce73d0639d8"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "e16c2d672ea98bab530f6386b31ee6e5cbf65c4e1b855a727ea94f51f808688d",
+    "skill_file_sha256": "100909ad619a27c61e8f93d6c6da669a113ea113b143e504972019c1c3aa5158"
+  }
+}

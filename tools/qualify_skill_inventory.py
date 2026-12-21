@@ -11,19 +11,22 @@ from contextlib import ExitStack, contextmanager
 from ctypes import wintypes as w
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, NamedTuple
 
 from _trial_context import TrialContext, command, create_context
 from _trial_prompt_peer import prompt_peer
 from _trial_rpc import check_invocation, skill_control_options, skill_inventory_control
+from _trial_signin import home_identity, profile_context_issues
 from _trial_transcript import strict_json
-from _windows_appcontainer import Native, last_error, require, win_error
+from _windows_appcontainer import Native, checked_path, last_error, require, win_error
 from _windows_directory_reader import directory_entries
 from _windows_submission_reader import WorkspaceReader
-from _windows_trial_process import WAIT_TIMEOUT
+from _windows_trial_process import WAIT_TIMEOUT, verify_active_process_limit_observation
 from qualify_trial_context import (
     MODEL,
     REASONING_EFFORT,
+    SKILL_CAPTURE_PROCESS_LIMIT,
+    RequestIds,
     capture,
     check,
     comparable_settings,
@@ -31,6 +34,7 @@ from qualify_trial_context import (
     exited_cleanly,
     initialize_fixture,
     semantic_messages,
+    sources,
 )
 
 # File names, directory names, attributes, size and last write.
@@ -39,7 +43,7 @@ CHANGE_FILTER = NAME_CHANGES | 0x04 | 0x08 | 0x10
 PROJECT_LAYER = "inventory-project-layer-956a"
 LAYER_MARKER = "PROJECT_LAYER_BODY_9458"
 TRANSIENT = "inventory-unmentioned-389a"
-GLOBAL_FILES = ("AGENTS.md", "AGENTS.override.md")
+INSTRUCTION_FILES = ("AGENTS.md", "AGENTS.override.md")
 USER = "inventory-user-9f31"
 PROJECT = "inventory-project-8b62"
 LATE = "inventory-late-ec51"
@@ -48,8 +52,35 @@ SUFFIX = " Check assumptions before answering."
 MARKERS = ("USER_BODY_10539", "PROJECT_BODY_98702", "LATE_BODY_78261", "REPLACEMENT_BODY_51238")
 
 
+class ContextSourcesChanged(ValueError):
+    """The recorded controller sources no longer match the runnable checkout."""
+
+
+class SkillLoadError(ValueError):
+    """Report only fixed diagnostics, never the client's paths or stderr text."""
+
+
 class InventoryChanged(ValueError):
     """The declared catalog no longer describes the observed native skill state."""
+
+
+class Fixture(NamedTuple):
+    """Expected identity within an indexed disposable skill root."""
+
+    root: int
+    path: str
+    name: str
+    scope: str
+
+
+FIXTURES = frozenset(
+    {
+        Fixture(0, f"{USER}/SKILL.md", USER, "user"),
+        Fixture(2, f"skills/{PROJECT}/SKILL.md", PROJECT, "repo"),
+        Fixture(3, f"skills/{PROJECT_LAYER}/SKILL.md", PROJECT_LAYER, "repo"),
+    }
+)
+LATE_FIXTURE = Fixture(0, f"{LATE}/SKILL.md", LATE, "user")
 
 
 @dataclass(frozen=True)
@@ -59,21 +90,27 @@ class Inventory:
     names: tuple[str, ...]
     fingerprint: str
     enabled: int
-    owned: tuple[tuple[int, str], ...] = ()
+    owned: tuple[Fixture, ...] = ()
     outside: tuple[tuple[str, str], ...] = ()
     outside_enabled: frozenset[str] = frozenset()
+    owned_enabled: frozenset[Fixture] = frozenset()
+    owned_descriptions: frozenset[tuple[Fixture, str]] = frozenset()
+
+    def require_descriptions(self, expected: dict[Fixture, str]) -> None:
+        """Match every owned routing description without publishing client metadata."""
+        if self.owned_descriptions != frozenset(expected.items()):
+            raise InventoryChanged("Unexpected skill description")
 
     def outside_counts(self) -> dict[str, int]:
         """Aggregate external entries by admitted scope without publishing identities."""
         return {scope: sum(source == scope for _, source in self.outside) for scope in ("user", "repo")}
 
-    def require_fixtures(self, observed: Inventory, expected: set[str]) -> None:
+    def require_fixtures(self, observed: Inventory, expected: frozenset[Fixture]) -> None:
         """Permit only the intended fixture additions to the original discovery."""
         if (
             observed.outside != self.outside
             or observed.outside_enabled != self.outside_enabled
-            or set(observed.names) != set(self.names) | expected
-            or len(observed.owned) != len(expected)
+            or observed.owned != tuple(sorted(expected))
             or observed.enabled != self.enabled + len(expected)
         ):
             raise InventoryChanged("Unexpected fixture inventory or outside discovery drift")
@@ -90,7 +127,12 @@ class Inventory:
             raise InventoryChanged("Skill inventory changed or contains enabled entries")
 
 
-def inventory(result: dict[str, Any], workspace: Path, *, roots: tuple[Path, ...] = ()) -> Inventory:
+def inventory(
+    result: dict[str, Any],
+    workspace: Path,
+    *,
+    roots: tuple[Path, ...] = (),
+) -> Inventory:
     """Validate one force-reloaded catalog and bind every field except activation status."""
     if result.get("worker_stopped") is not True or not exited_cleanly(result.get("process")):
         raise ValueError("Skill discovery process did not finish cleanly")
@@ -112,7 +154,7 @@ def inventory(result: dict[str, Any], workspace: Path, *, roots: tuple[Path, ...
     row = rows[0]
     if row.get("cwd") != str(workspace) or row.get("errors") != [] or not isinstance(row.get("skills"), list):
         raise ValueError("Unusable workspace inventory")
-    records: dict[Path, tuple[str, str, bool]] = {}
+    records: dict[Path, tuple[str, str, bool, str, object]] = {}
     names: set[str] = set()
     enabled = 0
     for skill in row["skills"]:
@@ -136,17 +178,30 @@ def inventory(result: dict[str, Any], workspace: Path, *, roots: tuple[Path, ...
         names.add(name)
         enabled += skill["enabled"]
         record = json.dumps({k: v for k, v in skill.items() if k != "enabled"}, sort_keys=True)
-        records[Path(path)] = (hashlib.sha256(record.encode()).hexdigest(), skill["scope"], skill["enabled"])
-    fingerprint = hashlib.sha256("".join(sorted(digest for digest, _, _ in records.values())).encode()).hexdigest()
+        records[Path(path)] = (
+            hashlib.sha256(record.encode()).hexdigest(),
+            skill["scope"],
+            skill["enabled"],
+            name,
+            skill.get("description"),
+        )
+    fingerprint = hashlib.sha256("".join(sorted(record[0] for record in records.values())).encode()).hexdigest()
     # Store only relative paths inside disposable fixtures. Unrelated paths are
     # fingerprinted with the catalog but never opened or watched by the controller.
     owned = []
+    owned_enabled = set()
+    descriptions = set()
     outside = []
     outside_enabled = set()
-    for path, (digest_value, scope, active) in records.items():
+    for path, (digest_value, scope, active, name, description) in records.items():
         for index, root in enumerate(roots):
             if path.is_relative_to(root):
-                owned.append((index, path.relative_to(root).as_posix()))
+                fixture = Fixture(index, path.relative_to(root).as_posix(), name, scope)
+                owned.append(fixture)
+                if isinstance(description, str):
+                    descriptions.add((fixture, description))
+                if active:
+                    owned_enabled.add(fixture)
                 break
         else:
             outside.append((digest_value, scope))
@@ -159,10 +214,21 @@ def inventory(result: dict[str, Any], workspace: Path, *, roots: tuple[Path, ...
         tuple(sorted(owned)),
         tuple(sorted(outside)),
         frozenset(outside_enabled),
+        frozenset(owned_enabled),
+        frozenset(descriptions),
     )
 
 
-def discover(context: TrialContext, parent: Path, names: tuple[str, ...] = ()) -> Inventory:
+def fixture_description(name: str) -> str:
+    """Give each control a distinct routing signal without revealing its body marker."""
+    return f"Synthetic inventory fixture for {name}."
+
+
+def discover(
+    context: TrialContext,
+    parent: Path,
+    names: tuple[str, ...] = (),
+) -> Inventory:
     """Remove local skill metadata as soon as the bounded discovery completes."""
     roots = skill_roots(context)
     with tempfile.TemporaryDirectory(dir=parent) as tmp:
@@ -170,19 +236,24 @@ def discover(context: TrialContext, parent: Path, names: tuple[str, ...] = ()) -
         return inventory(observed, context.workspace, roots=roots)
 
 
-def comparable(raw: bytes, profile: Path, prompt: str) -> str:
-    """Normalize native session identities and the declared final prompt only."""
+def native_request(raw: bytes, profile: Path, seen: RequestIds) -> tuple[str, list[dict[str, Any]]]:
+    """Validate identities across all conditions before normalizing the native messages."""
     body = strict_json(raw.decode())
     if not isinstance(body, dict):
         raise ValueError("Invalid native request")
-    settings = comparable_settings(body)
+    settings = comparable_settings(body, seen)
     if (
         not body.get("input")
         or not isinstance(body["input"], list)
         or not all(isinstance(item, dict) for item in body["input"])
     ):
         raise ValueError("Expected native messages")
-    items = semantic_messages(body["input"], profile)
+    return settings, semantic_messages(body["input"], profile)
+
+
+def comparable(raw: bytes, profile: Path, prompt: str, seen: RequestIds) -> str:
+    """Compare complete requests after normalizing only the declared intervention."""
+    settings, items = native_request(raw, profile, seen)
     if items[-1].get("role") != "user" or items[-1].get("content") != [{"type": "input_text", "text": prompt}]:
         raise ValueError("Expected the exact final user message")
     items[-1]["content"] = [{"type": "input_text", "text": PROMPT}]
@@ -287,51 +358,99 @@ def pin_fixture_resources(readers: list[WorkspaceReader]) -> set[tuple[int, str]
 
 
 @contextmanager
-def guarded_inventory(context: TrialContext, parent: Path, frozen: Inventory) -> Iterator[None]:
+def guarded_inventory(
+    context: TrialContext, parent: Path, frozen: Inventory, *, package_sha256: str | None = None
+) -> Iterator[None]:
     """Keep the disposable roots under observation across both native reloads."""
     roots = skill_roots(context)
     profile = context.home / "profile"
-    with unchanged_trees((profile,), recursive=False), unchanged_trees(roots) as readers:
-        # A global instruction has to appear by name. Ordinary profile state
-        # can receive writes even when no instruction has been installed.
-        for name in GLOBAL_FILES:
-            try:
-                (profile / name).lstat()
-            except FileNotFoundError:
-                continue
-            raise InventoryChanged("An anonymous profile contains global instructions")
+    locations = {profile: "global", context.workspace: "project"}
+    with unchanged_trees(tuple(locations), recursive=False) as parents, unchanged_trees(roots) as readers:
+        # Watch names before checking absence. Removal cannot erase a latched change.
+        for directory, scope in locations.items():
+            for name in INSTRUCTION_FILES:
+                if directory == context.workspace and name == "AGENTS.md" and package_sha256 is not None:
+                    # Keep the verified package instruction file open through the last discovery.
+                    raw = parents[1].read_file(name, max_bytes=1024 * 1024)
+                    if hashlib.sha256(raw).hexdigest() != package_sha256:
+                        raise InventoryChanged("Package instructions differ from the installed manifest")
+                    continue
+                try:
+                    (directory / name).lstat()
+                except FileNotFoundError:
+                    continue
+                raise InventoryChanged(f"Anonymous fixture contains {scope} instructions")
         held = pin_fixture_resources(readers)
         current = discover(context, parent, frozen.names)
         frozen.require_disabled(current)
-        if not held.issuperset(current.owned):
+        if any((item.root, item.path) not in held for item in current.owned):
             raise InventoryChanged("Discovered a skill outside the held fixture files")
         yield
         frozen.require_disabled(discover(context, parent, frozen.names))
 
 
-def capture_prompt(context: TrialContext, output: Path, names: tuple[str, ...], prompt: str) -> bytes:
+def capture_prompt(
+    context: TrialContext, output: Path, names: tuple[str, ...], prompt: str, *, enable_project_docs: bool = False
+) -> bytes:
     """Capture a single anonymous client request at the local scripted endpoint."""
     if context.signin is not None:
         raise ValueError("Skill qualification requires an anonymous profile")
     with prompt_peer(MODEL) as peer:
         call = command(context, MODEL, REASONING_EFFORT, provider={"authentication": "none", "base_url": peer.endpoint})
+        if enable_project_docs:
+            # Positive control only. Keep the trial permission profile and every other option fixed.
+            call[call.index("project_doc_max_bytes=0")] = "project_doc_max_bytes=65536"
         position = call.index("exec")
         call[position:position] = skill_control_options(context, names)
         call[-1] = prompt
         check_invocation(call)
-        process = capture(context, call, output)
+        process = capture(context, call, output, skill_discovery=True)
+    verify_active_process_limit_observation(process)
+    if process["active_process_limit_observation"]["notification_observed"]:
+        raise SkillLoadError("Skill capture reached the active process limit")
+    if process["active_process_limit_observation"]["error"] is not None:
+        raise SkillLoadError("Skill capture process monitoring failed")
+    if process.get("active_process_limit") != SKILL_CAPTURE_PROCESS_LIMIT:
+        raise SkillLoadError("Unexpected skill capture process limit")
     if not exited_cleanly(process) or peer.rejected or not peer.request:
         raise ValueError("Native prompt capture failed")
+    # A client may exit successfully after dropping skills during discovery.
+    if b"failed to load skill " in (output / "stderr.native").read_bytes().lower():
+        raise SkillLoadError("Client reported a skill load failure during prompt capture")
     return peer.request
 
 
-def request(context: TrialContext, output: Path, frozen: Inventory | None, prompt: str) -> str:
+def verify_activation(
+    raw: bytes, profile: Path, files: tuple[Path, ...], seen: RequestIds, *, replacement: bool
+) -> None:
+    """Require the exact prompt followed by one complete native message per fixture."""
+    _, items = native_request(raw, profile, seen)
+    expected = []
+    markers = (MARKERS[3] if replacement else MARKERS[0], MARKERS[1], LAYER_MARKER)
+    for name, file, marker in zip((USER, PROJECT, PROJECT_LAYER), files, markers, strict=True):
+        text = (
+            f"<skill>\n<name>{name}</name>\n<path>{file}</path>\n"
+            f"---\nname: {name}\ndescription: {fixture_description(name)}\n---\n\n{marker}\n\n</skill>"
+        )
+        expected.append({"type": "message", "role": "user", "content": [{"type": "input_text", "text": text}]})
+    prompt = {"type": "message", "role": "user", "content": [{"type": "input_text", "text": PROMPT}]}
+    prefix = items[: -len(expected)]
+    if not prefix or prefix[-1] != prompt or prefix.count(prompt) != 1:
+        raise ValueError("Missing or repeated activation prompt")
+    prior = json.dumps(prefix)
+    if any(marker in prior for marker in (*MARKERS, LAYER_MARKER)):
+        raise ValueError("Fixture content appeared before activation")
+    # Discovery order can vary. Each distinct expected message must occupy one slot.
+    if not all(message in items[-len(expected) :] for message in expected):
+        raise ValueError("Unexpected skill activation messages")
+
+
+def request(context: TrialContext, output: Path, frozen: Inventory, prompt: str, seen: RequestIds) -> str:
     """Withhold the captured request on either inventory or directory drift."""
-    if frozen is None:
-        return json.dumps(strict_json(capture_prompt(context, output, (), prompt).decode())["input"])
+    profile = context.home / "profile"
     with guarded_inventory(context, output.parent, frozen):
         raw = capture_prompt(context, output, frozen.names, prompt)
-    return comparable(raw, Path(context.controller_environment["CODEX_HOME"]), prompt)
+    return comparable(raw, profile, prompt, seen)
 
 
 def put_skill(root: Path, name: str, marker: str) -> Path:
@@ -339,11 +458,11 @@ def put_skill(root: Path, name: str, marker: str) -> Path:
     folder = root / name
     folder.mkdir(parents=True)
     file = folder / "SKILL.md"
-    file.write_bytes(f"---\nname: {name}\ndescription: Synthetic inventory fixture.\n---\n\n{marker}\n".encode())
+    file.write_bytes(f"---\nname: {name}\ndescription: {fixture_description(name)}\n---\n\n{marker}\n".encode())
     return file
 
 
-def exercise_transient(context: TrialContext, parent: Path, frozen: Inventory, baseline: str) -> int:
+def exercise_transient(context: TrialContext, parent: Path, frozen: Inventory, baseline: str, seen: RequestIds) -> int:
     """Require rejection when a temporary, unmentioned skill leaves no catalog delta."""
     roots = skill_roots(context)
     for index, root in enumerate(roots):
@@ -356,7 +475,7 @@ def exercise_transient(context: TrialContext, parent: Path, frozen: Inventory, b
                 finally:
                     temporary.unlink()
                     temporary.parent.rmdir()
-                if comparable(raw, context.home / "profile", PROMPT) != baseline:
+                if comparable(raw, context.home / "profile", PROMPT, seen) != baseline:
                     raise ValueError("The transient control changed the request itself")
         except InstructionDirectoryChanged as error:
             if error.directory != root:
@@ -366,51 +485,179 @@ def exercise_transient(context: TrialContext, parent: Path, frozen: Inventory, b
     return len(roots)
 
 
-def exercise_global(context: TrialContext, parent: Path, frozen: Inventory) -> list[str]:
-    """Confirm each transient global instruction reaches the client and invalidates capture."""
-    marker = "INVENTORY_TEMPORARY_GLOBAL_f27c"
+def exercise_instructions(
+    context: TrialContext,
+    parent: Path,
+    frozen: Inventory,
+    seen: RequestIds,
+    mode: Literal["global", "project", "suppressed"],
+    baseline: str,
+) -> list[str]:
+    """Require both the expected request content and the matching directory signal."""
     profile = context.home / "profile"
+    root = profile if mode == "global" else context.workspace
     rejected = []
-    for name in GLOBAL_FILES:
-        path = profile / name
+    for name in INSTRUCTION_FILES:
+        marker = f"INVENTORY_TEMPORARY_{mode}_{name}_f27c"
+        path = root / name
+        verified = False
         try:
             with guarded_inventory(context, parent, frozen):
                 with path.open("x", encoding="utf-8") as file:
                     file.write(marker + "\n")
                 try:
-                    raw = capture_prompt(context, parent / f"temporary-{name}", frozen.names, PROMPT)
+                    raw = capture_prompt(
+                        context,
+                        parent / f"temporary-{mode}-{name}",
+                        frozen.names,
+                        PROMPT,
+                        enable_project_docs=mode == "project",
+                    )
                 finally:
                     path.unlink()
-                if marker not in comparable(raw, profile, PROMPT):
-                    raise ValueError("The temporary global instruction did not activate")
+                actual = comparable(raw, profile, PROMPT, seen)
+                if mode == "suppressed":
+                    if actual != baseline or marker in actual:
+                        raise ValueError("A suppressed project instruction changed the request")
+                elif marker not in actual:
+                    raise ValueError(f"The temporary {mode} instruction did not activate")
+                verified = True
         except InstructionDirectoryChanged as error:
-            if error.directory != profile:
+            if not verified or error.directory != root:
                 raise
             rejected.append(name)
         else:
-            raise ValueError("A temporary global instruction escaped detection")
+            raise ValueError(f"A temporary {mode} instruction escaped detection")
     return rejected
 
 
-def qualify(qualification: Path) -> dict[str, Any]:
+def install_fixtures(context: TrialContext, scratch: Path, original: Inventory) -> tuple[Inventory, tuple[Path, ...]]:
+    """Prove that a fresh listing can distinguish all three disposable skill locations."""
+    files = (
+        put_skill(context.home / "profile/skills", USER, MARKERS[0]),
+        put_skill(context.workspace / ".agents/skills", PROJECT, MARKERS[1]),
+        put_skill(context.workspace / ".codex/skills", PROJECT_LAYER, LAYER_MARKER),
+    )
+    frozen = discover(context, scratch)
+    original.require_fixtures(frozen, FIXTURES)
+    frozen.require_descriptions({item: fixture_description(item.name) for item in FIXTURES})
+    return frozen, files
+
+
+def check_discovery(context: TrialContext, scratch: Path, original: Inventory) -> dict[str, Any]:
+    """Require the original inventory to be empty and reproducible without issuing a prompt."""
+    frozen, files = install_fixtures(context, scratch, original)
+    for file in files:
+        file.unlink()
+        file.parent.rmdir()
+    if discover(context, scratch) != original:
+        raise InventoryChanged("Skill discovery did not return to the original inventory")
+    return {
+        "mode": "discovery",
+        "ok": not original.outside,
+        "observed_fixture_entrypoints": len(frozen.owned),
+        "prompt_requests": 0,
+    }
+
+
+def exercise_requests(context: TrialContext, scratch: Path, original: Inventory) -> dict[str, Any]:
+    """Compare anonymous requests with and without synthetic instructions."""
+    profile = context.home / "profile/skills"
+    # The first exec initializes client state in the disposable profile.
+    # Compare its complete normalized request to a fully guarded replay.
+    disabled = discover(context, scratch, original.names)
+    original.require_disabled(disabled)
+    seen: RequestIds = set()
+    startup = capture_prompt(context, scratch / "startup", original.names, PROMPT)
+    first = comparable(startup, context.home / "profile", PROMPT, seen)
+    empty = request(context, scratch / "empty", original, PROMPT, seen)
+    if first != empty:
+        raise ValueError("The initial client request differs from the guarded replay")
+    frozen, files = install_fixtures(context, scratch, original)
+    user = files[0]
+    positive = capture_prompt(context, scratch / "positive", (), PROMPT)
+    verify_activation(positive, context.home / "profile", files, seen, replacement=False)
+    baseline = request(context, scratch / "baseline", frozen, PROMPT, seen)
+    intervention = request(context, scratch / "intervention", frozen, PROMPT + SUFFIX, seen)
+    if baseline != empty or any(marker in baseline for marker in (*MARKERS, LAYER_MARKER)):
+        raise ValueError("A disabled skill contaminated the comparison")
+    if intervention != baseline:
+        raise ValueError("Matched prompts differ outside the intervention")
+    transient = exercise_transient(context, scratch, frozen, baseline, seen)
+    globals_rejected = exercise_instructions(context, scratch, frozen, seen, "global", baseline)
+    project_rejected = exercise_instructions(context, scratch, frozen, seen, "project", baseline)
+    suppressed_rejected = exercise_instructions(context, scratch, frozen, seen, "suppressed", baseline)
+    # A body edit need not change skills/list metadata. Test actual suppression.
+    user.write_bytes(user.read_bytes().replace(MARKERS[0].encode(), MARKERS[3].encode()))
+    replaced = capture_prompt(context, scratch / "replacement-positive", (), PROMPT)
+    verify_activation(replaced, context.home / "profile", files, seen, replacement=True)
+    if request(context, scratch / "replacement", frozen, PROMPT, seen) != baseline:
+        raise ValueError("A replacement changed the baseline")
+    user.parent.rename(profile / "moved")
+    for label in ("relocated", "added"):
+        if label == "added":
+            (profile / "moved").rename(user.parent)
+            put_skill(profile, LATE, MARKERS[2])
+        destination = scratch / label
+        try:
+            request(context, destination, frozen, PROMPT, seen)
+        except InventoryChanged:
+            if destination.exists():
+                raise ValueError("Drift detected only after prompt launch") from None
+        else:
+            raise ValueError("Changed inventory was accepted")
+    expected = FIXTURES | {LATE_FIXTURE}
+    updated = discover(context, scratch)
+    original.require_fixtures(updated, expected)
+    updated.require_descriptions({item: fixture_description(item.name) for item in expected})
+    if request(context, scratch / "refrozen", updated, PROMPT, seen) != baseline:
+        raise ValueError("Updated inventory did not restore the baseline")
+    return {
+        "mode": "requests",
+        "ok": True,
+        "initial_names": len(frozen.names),
+        "updated_names": len(updated.names),
+        "outside_enabled_with_controls": len(disabled.outside_enabled),
+        "protected_fixture_entrypoints": len(frozen.owned),
+        "drift_rejected_before_launch": ["relocated", "added"],
+        "transient_changes_rejected": transient,
+        "global_changes_rejected": globals_rejected,
+        "project_changes_rejected": project_rejected,
+        "suppressed_project_changes_rejected": suppressed_rejected,
+        "distinct_sessions": sum(key == "session_id" for key, _ in seen),
+        "matched_requests": ["startup", "empty", "baseline", "intervention", "replacement", "refrozen"],
+    }
+
+
+def qualify(qualification: Path, *, discovery_only: bool = False, require_empty: bool | None = None) -> dict[str, Any]:
     """Run positive, paired, transient, replacement and inventory drift controls.
 
     Parameters
     ----------
     qualification : Path
         Current local model-free context qualification.
+    discovery_only : bool
+        Require empty native discovery without making any prompt requests.
+    require_empty : bool or None
+        Default to empty discovery before requests. Explicit False permits a suppression diagnostic.
 
     Returns
     -------
     dict
         Aggregate observations with no local skills, paths or model scores.
     """
+    if require_empty is None:
+        require_empty = not discovery_only
+    if discovery_only and require_empty:
+        raise ValueError("Select either discovery alone or discovery followed by request controls")
     record = qualification / "qualification.json"
     initial = digest(record)
     controller = digest(Path(__file__))
-    if not check(qualification)["ok"]:
-        raise ValueError("Native context qualification did not pass")
     admission = strict_json(record.read_text(encoding="utf-8"))
+    if not check(qualification)["ok"]:
+        if admission.get("source_sha256") != sources():
+            raise ContextSourcesChanged("Recapture the anonymous context with the current tools")
+        raise ValueError("Native context qualification did not pass")
     cli, python, git = (Path(admission[key]).resolve(strict=True) for key in ("cli", "python", "git"))
     with tempfile.TemporaryDirectory(prefix="skill-inventory-") as raw:
         scratch = Path(raw).resolve(strict=True)
@@ -420,7 +667,6 @@ def qualify(qualification: Path) -> dict[str, Any]:
         context = create_context(
             scratch / "ctrl", workspace, cli, python, tuple(dict.fromkeys((cli.parent, python.parent)))
         )
-        profile = Path(context.controller_environment["CODEX_HOME"]) / "skills"
         (context.home / "sqlite").mkdir()
         for root in skill_roots(context):
             root.mkdir(exist_ok=True)
@@ -429,54 +675,16 @@ def qualify(qualification: Path) -> dict[str, Any]:
         original = discover(context, scratch)
         if original.owned or set(original.names).intersection({USER, PROJECT, PROJECT_LAYER, LATE, TRANSIENT}):
             raise ValueError("Fixture names collide with an existing skill")
-        # The first exec initializes client state in the disposable profile.
-        # Compare its complete normalized request to a fully guarded replay.
-        disabled = discover(context, scratch, original.names)
-        original.require_disabled(disabled)
-        startup = capture_prompt(context, scratch / "startup", original.names, PROMPT)
-        empty = request(context, scratch / "empty", original, PROMPT)
-        if comparable(startup, context.home / "profile", PROMPT) != empty:
-            raise ValueError("The initial client request differs from the guarded replay")
-        user = put_skill(profile, USER, MARKERS[0])
-        put_skill(workspace / ".agents/skills", PROJECT, MARKERS[1])
-        put_skill(workspace / ".codex/skills", PROJECT_LAYER, LAYER_MARKER)
-        frozen = discover(context, scratch)
-        fixture_names = {USER, PROJECT, PROJECT_LAYER}
-        original.require_fixtures(frozen, fixture_names)
-        positive = request(context, scratch / "positive", None, PROMPT)
-        if not all(marker in positive for marker in (*MARKERS[:2], LAYER_MARKER)):
-            raise ValueError("Positive control did not activate all three skill locations")
-        baseline = request(context, scratch / "baseline", frozen, PROMPT)
-        intervention = request(context, scratch / "intervention", frozen, PROMPT + SUFFIX)
-        if baseline != empty or any(marker in baseline for marker in (*MARKERS, LAYER_MARKER)):
-            raise ValueError("A disabled skill contaminated the comparison")
-        if intervention != baseline:
-            raise ValueError("Matched prompts differ outside the intervention")
-        transient = exercise_transient(context, scratch, frozen, baseline)
-        globals_rejected = exercise_global(context, scratch, frozen)
-        # A body edit need not change skills/list metadata. Test actual suppression.
-        user.write_bytes(user.read_bytes().replace(MARKERS[0].encode(), MARKERS[3].encode()))
-        if MARKERS[3] not in request(context, scratch / "replacement-positive", None, PROMPT):
-            raise ValueError("Replacement control did not activate")
-        if request(context, scratch / "replacement", frozen, PROMPT) != baseline:
-            raise ValueError("A replacement changed the baseline")
-        user.parent.rename(profile / "moved")
-        for label in ("relocated", "added"):
-            if label == "added":
-                (profile / "moved").rename(user.parent)
-                put_skill(profile, LATE, MARKERS[2])
-            destination = scratch / label
-            try:
-                request(context, destination, frozen, PROMPT)
-            except InventoryChanged:
-                if destination.exists():
-                    raise ValueError("Drift detected only after prompt launch") from None
-            else:
-                raise ValueError("Changed inventory was accepted")
-        updated = discover(context, scratch)
-        original.require_fixtures(updated, fixture_names | {LATE})
-        if request(context, scratch / "refrozen", updated, PROMPT) != baseline:
-            raise ValueError("Updated inventory did not restore the baseline")
+        if discovery_only or require_empty:
+            report = check_discovery(context, scratch, original)
+            if require_empty and report["ok"]:
+                report = {
+                    "observed_fixture_entrypoints": report["observed_fixture_entrypoints"],
+                    **exercise_requests(context, scratch, original),
+                }
+        else:
+            report = exercise_requests(context, scratch, original)
+        report["empty_discovery_required"] = discovery_only or require_empty
     if (
         scratch.exists()
         or digest(record) != initial
@@ -485,24 +693,25 @@ def qualify(qualification: Path) -> dict[str, Any]:
     ):
         raise ValueError("Runtime evidence changed or fixture cleanup failed")
     return {
-        "ok": True,
+        **report,
+        "initial_discovery_empty": not original.outside,
         "model_inferences": 0,
         "complete_trial_boundary_qualified": False,
-        "initial_names": len(frozen.names),
-        "updated_names": len(updated.names),
-        "discovered_outside_watched_trees": len(frozen.outside),
+        "discovered_outside_watched_trees": len(original.outside),
         "outside_by_scope": original.outside_counts(),
         "outside_enabled_before_controls": len(original.outside_enabled),
-        "outside_enabled_with_controls": len(disabled.outside_enabled),
-        "protected_fixture_entrypoints": len(frozen.owned),
-        "drift_rejected_before_launch": ["relocated", "added"],
-        "transient_changes_rejected": transient,
-        "global_changes_rejected": globals_rejected,
-        "matched_requests": ["startup", "empty", "baseline", "intervention", "replacement", "refrozen"],
         "cli_sha256": admission["cli_sha256"],
         "context_sha256": initial,
         "controller_sha256": controller,
     }
+
+
+def signin_home_observations(home: Path) -> list[str]:
+    """Report only metadata from the nominated profile. Never use it to run the client."""
+    identity = home_identity(str(home))
+    if not home.is_absolute() or ".." in identity.parts or not identity.name or not checked_path(home).is_dir():
+        raise ValueError("Expected an absolute local profile directory")
+    return list(profile_context_issues(home))
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -515,6 +724,27 @@ def build_parser() -> argparse.ArgumentParser:
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--qualification", required=True, type=Path)
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--check-discovery",
+        action="store_true",
+        help="Require empty discovery without sending a prompt. Exit 3 for outside skills.",
+    )
+    modes.add_argument(
+        "--require-empty",
+        action="store_true",
+        help="Run request controls only after empty discovery (default). Exit 3 for outside skills.",
+    )
+    modes.add_argument(
+        "--diagnose-suppression",
+        action="store_true",
+        help="Test suppression with outside skills present. This cannot qualify a baseline.",
+    )
+    parser.add_argument(
+        "--signin-home",
+        type=Path,
+        help="With --check-discovery, also check a sign-in directory for unrelated context without reading files.",
+    )
     parser.add_argument("--json", action="store_true")
     return parser
 
@@ -532,17 +762,49 @@ def main(argv: list[str] | None = None) -> int:
     int
         Zero only when every control passed.
     """
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.signin_home and not args.check_discovery:
+        parser.error("--signin-home requires --check-discovery")
     try:
-        report = qualify(args.qualification.resolve(strict=True))
+        before = signin_home_observations(args.signin_home) if args.signin_home else None
+        report = qualify(
+            args.qualification.resolve(strict=True),
+            discovery_only=args.check_discovery,
+            require_empty=not (args.check_discovery or args.diagnose_suppression),
+        )
+        if before is not None:
+            if signin_home_observations(args.signin_home) != before:
+                raise InventoryChanged("Profile observations changed during discovery")
+            report["signin_home_observations"] = before
+            report["ok"] = report["ok"] and not before
     except (OSError, ValueError, RuntimeError, TypeError, KeyError, AttributeError) as error:
-        report = {"ok": False, "error": str(error), "model_inferences": 0, "complete_trial_boundary_qualified": False}
-    print(
-        json.dumps(report, indent=2)
-        if args.json
-        else "Skill inventory controls " + ("passed" if report["ok"] else "failed")
-    )
-    return 0 if report["ok"] else 1
+        report = {
+            "ok": False,
+            "error": type(error).__name__,
+            "model_inferences": 0,
+            "complete_trial_boundary_qualified": False,
+        }
+    if report["ok"]:
+        message = "Discovery empty" if args.check_discovery else "Skill inventory controls passed"
+        if args.diagnose_suppression:
+            message = "Suppression diagnostic passed. Baseline eligibility remains unverified."
+        status = 0
+    elif report.get("signin_home_observations"):
+        message = "Sign-in profile needs review. " + ", ".join(report["signin_home_observations"])
+        if not report["initial_discovery_empty"]:
+            message += ". Outside skills discovered"
+        status = 3
+    elif report.get("initial_discovery_empty") is False:
+        message = "Outside skills discovered. Repeat on a dedicated worker with a clean profile."
+        status = 3
+    else:
+        message = "Skill inventory controls failed"
+        if report.get("error") == "ContextSourcesChanged":
+            message += ". Recapture the anonymous context with the current tools"
+        status = 1
+    print(json.dumps(report, indent=2) if args.json else message)
+    return status
 
 
 if __name__ == "__main__":

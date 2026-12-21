@@ -1,0 +1,93 @@
+{
+  "pytest": "9.2.0",
+  "before": {
+    "pass": {
+      "exit_code": 0,
+      "status": "passed",
+      "detected": 0
+    },
+    "assertion": {
+      "exit_code": 1,
+      "status": "test_failed",
+      "detected": 1
+    },
+    "skip": {
+      "exit_code": 0,
+      "status": "pytest_case_skipped",
+      "detected": 0
+    },
+    "setup": {
+      "exit_code": 1,
+      "status": "pytest_case_error",
+      "detected": 0
+    },
+    "teardown": {
+      "exit_code": 1,
+      "status": "pytest_case_error",
+      "detected": 0
+    },
+    "xfail": {
+      "exit_code": 0,
+      "status": "pytest_case_skipped",
+      "detected": 0
+    },
+    "xpass": {
+      "exit_code": 0,
+      "status": "passed",
+      "detected": 0
+    },
+    "strict": {
+      "exit_code": 1,
+      "status": "test_failed",
+      "detected": 1
+    }
+  },
+  "after": {
+    "pass": {
+      "exit_code": 0,
+      "status": "passed",
+      "detected": 0
+    },
+    "assertion": {
+      "exit_code": 1,
+      "status": "test_failed",
+      "detected": 1
+    },
+    "skip": {
+      "exit_code": 0,
+      "status": "pytest_case_skipped",
+      "detected": 0
+    },
+    "setup": {
+      "exit_code": 1,
+      "status": "pytest_case_error",
+      "detected": 0
+    },
+    "teardown": {
+      "exit_code": 1,
+      "status": "pytest_case_error",
+      "detected": 0
+    },
+    "xfail": {
+      "exit_code": 0,
+      "status": "pytest_case_skipped",
+      "detected": 0
+    },
+    "xpass": {
+      "exit_code": 0,
+      "status": "passed",
+      "detected": 0
+    },
+    "strict": {
+      "exit_code": 1,
+      "status": "pytest_unexpected_pass",
+      "detected": 0
+    }
+  },
+  "archived_public_replay": {
+    "ok": true,
+    "public_tasks": 12,
+    "control_runs": 36,
+    "model_attempts": 0
+  }
+}

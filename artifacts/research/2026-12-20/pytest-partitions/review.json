@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "b4ab9656874406c886f582f56a2289932ab8dfeb",
+  "source_sha256": {
+    "included/improved/skills/pytest-split-coverage/SKILL.md": "0fcbe2f8407c89368894b7de3ea7b88d908fcda6d8900f0506dd039173924174",
+    "included/improved/skills/pytest-split-coverage/scripts/partition.py": "911bfd7159490bde8d32590603100d29d2680c92ea3e0ee572ed17d3e1852c42",
+    "data/improved_skills_manifest.json": "0aa2060f0ef1c61698cf157aca07dca862d265bf03013b065c8e750daf0fd288",
+    "tests/test_python_delivery.py": "1a9d11a2971f143be1433fb7b6c2ce8a6a18949ff13e412e0473673f0d2f5455",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json": "60bb7c362ad282e914920cfac68541bf907b93e905f68c229c7e3552a6e33eff",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json": "dcca89522b34f926b304ab6684d1353076ebf4e56a38913d92928359476773b5",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tools/package_skills.py": "036786dbb994510d38361fd085720a4220058e2440a75c55b8471f667671087c",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {
+    "outcomes.json": "30474c5b6b5f44dbd421eae96fda07a904526c57a78f88a2796576cf114afad3"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_python_delivery.py tests/test_improved_skills.py tests/test_improvement_ledger.py",
+  "platforms": {
+    "Windows": {
+      "passed": 199
+    },
+    "Linux": {
+      "passed": 199
+    }
+  },
+  "scope": "Both hosts checked real pytest plugin substitution, path reassignment, filtering, reordering and reference aliases. A separate observer control swapped IDs while preserving their order in the report. On Windows, replacing one collected file path with another of identical content produced byte-identical captures on the previous tree. Both reference and job now reject this substitution before writing. Copying a reference to a distinct file and in-place changes to the callable behind an unchanged item remain outside the check. Three package previews for 53 portable skills agreed across hosts. Collection evidence does not establish execution or agent efficacy."
+}

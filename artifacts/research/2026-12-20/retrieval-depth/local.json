@@ -1,0 +1,49 @@
+{
+  "tree": "5c6e142d62280e7ee26a3516ca69891f86ebf280",
+  "ordered_work": {
+    "Keep repeated inputs in order": {
+      "results": 49,
+      "ordered_work_position": 15
+    },
+    "Python ordered concurrency with bounded read-ahead and duplicate inputs": {
+      "results": 51,
+      "ordered_work_position": 1
+    }
+  },
+  "three_pages_equal_nine_results": {
+    "check that required pytest cases actually ran": [
+      "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+      "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md",
+      "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+      "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md",
+      "composio-community-support-skills-qa-response-skill-md",
+      "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md"
+    ],
+    "check a build pipeline": [
+      "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md",
+      "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md",
+      "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+      "microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+      "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+      "microsoft-skills-github-plugins-azure-sdk-typescript-skills-react-flow-node-ts-skill-md",
+      "composio-community-support-skills-qa-response-skill-md",
+      "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md"
+    ],
+    "Keep repeated inputs in order": [
+      "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+      "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md",
+      "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md",
+      "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md",
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-atheris-skill-md",
+      "k-dense-ai-scientific-agent-skills-scientific-skills-optimize-for-gpu-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-ruzzy-skill-md"
+    ]
+  },
+  "scope": "Maintained tree preview using package_skills.py find --maintained --task. The second ordered-work query is a follow-up diagnostic. No external labels were used for local search."
+}

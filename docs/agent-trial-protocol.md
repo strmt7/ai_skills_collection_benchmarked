@@ -7,7 +7,7 @@ has been established yet.
 
 The owner permits serial benchmark subjects and the prerequisite execution
 qualification under the [benchmark-only exception](benchmark-subject-policy.md).
-The development controller retains all mandatory tools and the single-session
+The development controller follows the single-session
 rule. A baseline subject may omit collection instructions only as a frozen
 experimental condition. No new model launch is permitted until the complete
 runner, collection and grading boundary is qualified.
@@ -527,6 +527,98 @@ to 0.25 and 0.15 gives approximately 21% power: the difference alone does not
 specify the required design. These are illustrations, not estimated task
 probabilities or measured results.
 
+### Planning a comparison with two baselines
+
+Use the first pair of probabilities for the default agent and the second
+pair for the pinned Karpathy guidelines. Each pair gives the share of all
+tasks solved only by the collection, followed by the share solved only by
+that baseline. Both comparisons use the same collection outcome per task.
+
+```bash
+python tools/plan_paired_task_power.py --tasks 400 --comparisons 2 --candidate-only 0.20 --baseline-only 0.10 --second-baseline 0.30 0.20 --minimum-observed-gain 0.05
+```
+
+In this hypothetical design, each comparison has an assumed ten-point
+advantage. The two-sided test can reject in either direction. Read
+`favorable_probability` for the chance of rejection with a positive observed
+gain that meets the chosen threshold. Five percentage points here requires
+at least 20 more passes than the baseline across 400 tasks, including ties
+in the denominator. The test still evaluates zero difference. A claim that
+the population gain exceeds five points needs a separate margin analysis.
+
+The favorable probabilities are about 91.59% and 70.12%. Since the tasks
+and collection outcomes are shared, multiplying the probabilities could
+mislead. For probabilities p and q, `both_favorable_bounds` reports a lower
+bound of max(0, p + q − 1) and an upper bound of min(p, q). Here that gives
+61.71% to 70.12%. These are bounds under the supplied assumptions. They
+are neither measured performance nor a confidence interval. Without an
+explicit second pair, the planner reports only the first comparison.
+
+### Planning for a minimum population gain
+
+If the planned decision requires the lower confidence bound to clear a
+margin, include that criterion when choosing the sample size. For example,
+repeat the 400-task design with both thresholds set to five percentage points.
+
+```bash
+python tools/plan_paired_task_power.py --tasks 400 --comparisons 2 --candidate-only 0.20 --baseline-only 0.10 --second-baseline 0.30 0.20 --minimum-observed-gain 0.05 --minimum-population-gain 0.05
+```
+
+Under these assumptions the first lower bound clears the margin about
+6.57% of the time and the second about 4.33%. The probability that both
+clear it lies between 0% and 4.33%. This design offers little chance of
+establishing the specified gain against both controls, despite the larger
+probabilities for the observed-gain criterion above.
+
+The planner uses the same outward-rounded binomial endpoints as the
+version 2 analysis. For each possible win count it finds the largest
+loss count that still clears the margin, then sums the probability of
+these outcomes under the assumed win, loss and tie rates. The output
+`both_margin_probability_bounds` allows dependence between controls.
+The interval criterion is separate from the conditional test and does
+not depend on the test direction or the observed-gain filter.
+
+If your decision requires both criteria, use
+`favorable_and_margin_probability` for each control. It counts outcomes
+where the candidate wins the statistical test, meets the observed gain
+threshold and clears the population margin on the same tasks. Multiplying
+the separate probabilities or taking their minimum can give the wrong
+answer. For both controls together, use `both_favorable_and_margin_bounds`.
+For example, changing only `--minimum-observed-gain` to `0.15` above gives
+a joint probability between 0% and 3.52%. Choose the decision rule, task
+count and assumptions before looking at outcomes.
+
+### When the same candidate run is scored against both controls
+
+If you can justify a hypothetical candidate pass rate, add
+`--candidate-pass-rate` to a two-control design. Keep the original bounds
+for comparison. In the 400-task example, a 60% candidate pass rate implies
+50% for each control. At that rate the chance of favorable results against
+both controls is about 63.14% to 70.12%. Requiring both population margins
+as well reduces the range to about 0.09% to 4.12%.
+
+```bash
+python tools/plan_paired_task_power.py --tasks 400 --comparisons 2 --candidate-only 0.20 --baseline-only 0.10 --second-baseline 0.30 0.20 --minimum-observed-gain 0.05 --minimum-population-gain 0.05 --candidate-pass-rate 0.60
+```
+
+Read the additional bounds under `shared_candidate`. The pass rate must be
+at least the larger candidate-only rate and at most one minus the larger
+baseline-only rate. Try several plausible rates before fixing the design.
+Do not fit them to holdout outcomes or reuse these bounds for two separate
+candidate runs.
+
+The planner conditions on each possible number of candidate passes. Wins
+against a control can occur only among passes, losses only among failures.
+Within each subset, divide the corresponding discordance rate by the subset
+probability. Empty subsets contribute zero wins or losses. For each pass
+count the planner bounds the intersection of the two decisions using their
+conditional probabilities, then weights the bounds by the binomial probability
+of that count. This assumes independent tasks with the same joint outcome
+distribution. It allows dependence between controls. The bounds can still
+be conservative.
+
+### Choosing the test direction
+
 To plan the one-sided improvement test used by an analysis plan with
 `"alternative": "greater"`, add `--alternative greater` to the command. Choose
 the direction and comparison family before observing holdout outcomes, and use
@@ -578,11 +670,61 @@ the comparison, direction, complete family size, significance level, task
 selection and stopping rule **before** inspecting the holdout outcomes; a file
 hash alone cannot prove that this happened. Run
 `python tools/analyze_paired_task_outcomes.py --plan PLAN.json --analysis-plan ANALYSIS.json`.
+Append `--compact` for one-line JSON with the same validation, evidence
+identifiers, uncertainty and limitations.
+
+To evaluate a practical gain, set `"schema_version": 2` and add
+`"minimum_population_gain": "0.05"` to the example before collecting
+outcomes. Choose a defensible threshold for the application. Here five
+percentage points is illustrative. Version 1 retains the original analysis
+without a margin decision.
+
+For each baseline, `familywise_lower_bound_exceeds_margin` is true only
+when the lower endpoint of the simultaneous interval is strictly above
+the recorded threshold. Equality fails this criterion. A large observed
+gain or a small p-value alone cannot satisfy it. For a claim against both
+controls, also add `"second_baseline": "karpathy"` using the exact
+condition name from the trial plan. Keep `family_comparisons` at 2.
+This verifies the trial report once, uses every task for both comparisons
+and reports the two results under `comparisons`. A missing or unscored
+control invalidates the analysis. Check `both_lower_bounds_exceed_margin`
+for the joint criterion. Exit zero means the analysis ran successfully,
+including when the criterion is false.
+
+To require the combined rule from the power planner, set
+`"schema_version": 3`, keep `minimum_population_gain` and add
+`"minimum_observed_gain": "0.15"` before collecting results. Use the same
+thresholds in planning and analysis. The observed threshold accepts decimal
+strings from zero through one. Each control's `favorable_rejection` requires
+an adjusted p-value at or below the family alpha and a positive observed
+gain at least as large as the threshold. Ties count toward the task total.
+`favorable_and_margin` also requires the lower confidence bound to exceed
+the population margin strictly. With two controls, check
+`both_favorable_and_margin`. These decisions depend on the sampling and
+grading assumptions above.
+
 The one-sided `greater` alternative tests candidate-only passes against
 baseline-only passes; `two-sided` tests either direction. The output preserves
 the four paired outcomes, observed pass-rate difference, exact p-value and
 Bonferroni-adjusted p-value as rational numbers. Zero discordant pairs yield
 p = 1. Missing or differing provider-reported snapshots remain visible.
+
+Check `snapshot_sensitivity` for each control before attributing a gain to a
+skill. It splits candidate wins minus losses by whether the two reported
+model identifiers agree, differ or are incomplete. The range keeps each
+matching pair as observed. Every other pair can contribute a loss at the
+lower end or a win at the upper end, even if it originally tied. Divide by
+the full task count. For example, four net wins among eight matching pairs
+and two uncertain pairs across ten tasks give a range of 20% to 60%.
+
+If the lower end reaches zero or below, the observed advantage could vanish
+under these replacements. The range describes the recorded tasks only.
+It neither estimates the effect of model changes nor adjusts the confidence
+interval or test decisions. Different tasks can still use different models
+even when both runs of each task report the same identifier. Check
+`distinct_reported_snapshot_identifiers` separately. With two controls the
+ranges apply to individual comparisons. Do not treat their endpoints as a
+joint confidence statement.
 
 The exact conditional calculation follows the binomial form of
 [McNemar's test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html).
@@ -629,6 +771,70 @@ comparisons, grading provenance, limitations and model-snapshot availability.
 Pass-rate differences use exact fractions with equal weight per task. If either
 condition has an unscored attempt on any planned task, the report retains that
 attempt and leaves the aggregate difference unavailable.
+
+### Compare retries with consistency
+
+Choose a retry budget before seeing results. Add `--attempt-subset-size 2`
+to the command above to inspect every possible pair of recorded attempts
+through exact counts. The optional `attempt_subsets` section reports two
+different outcomes for each task and condition.
+
+- `any_pass` measures how often at least one attempt passes. Using the
+  successful answer in practice also requires a way to identify it.
+- `all_pass` measures how often every attempt passes. For two successes
+  and one failure, all three pairs contain a success, but only one pair
+  contains two successes.
+
+Each subset of the chosen size has equal weight, without replacement.
+For unscored attempts the lower bound counts them as failures and the
+upper bound counts them as successes. A missing record still fails
+verification. If any task has too few attempts, `insufficient_tasks` names
+it and `equal_task_bounds` is null. Otherwise each task counts equally,
+even when some have more attempts. These bounds describe the recorded
+sample. They cannot forecast adaptive retries or establish superiority.
+
+For three conditions, `attempt_subsets.joint_outcomes` compares the same
+repetition IDs across all three. Each condition has four measures.
+
+| Measure | What must happen on the selected attempts |
+| --- | --- |
+| `any_pass_only_success` | This condition passes at least once. Neither rival ever passes. |
+| `any_pass_only_failure` | This condition never passes. Both rivals pass at least once. |
+| `all_pass_only_success` | This condition passes every time. Each rival fails at least once. |
+| `all_pass_only_failure` | This condition fails at least once. Both rivals pass every time. |
+
+For example, suppose both baselines pass only on repetition 1 and the skill
+passes only on repetition 2 of three. Each succeeds on two of the three
+possible pairs under the any-pass rule. Only the skill succeeds on the pair
+{2, 3}, and only the skill fails on {1, 3}. Reporting both directions
+distinguishes this pattern from agreement on every attempt.
+
+Each bound treats unscored slots in the most favorable or unfavorable way
+for that particular event. Different events can require conflicting
+assignments. Do not add their upper bounds. At size one the figures match
+the single-block exclusive results. Larger subsets share observations and
+do not increase the number of independent tasks.
+
+### Work through the first pass
+
+`attempt_subsets.stop_after_pass` estimates the work consumed if you could
+recognize a pass immediately. It considers every ordering of up to K distinct
+recorded attempts with equal probability. Count each attempt through the
+first pass, or all K if none passes. Compare `attempts`, `input_tokens` and
+`output_tokens` alongside the any-pass bounds at the same K. A lower token
+count alone says nothing about answer quality.
+
+For example, one pass using 100 input tokens and one failure using 300 give
+two equally likely orders at K = 2. Passing first uses 100. Failing first
+uses 400. The average is 250 input tokens and 1.5 attempts. The calculation
+keeps each attempt's usage attached to its outcome.
+
+Treating every unscored slot as a pass gives the lower work bound. Treating
+each as a failure gives the upper bound. Any missing usage makes the token
+estimate null for that task and condition and its equal-task mean. Attempt
+counts remain available. This replay assumes fixed attempts, no feedback
+between retries and a free, immediate grader. It excludes selection costs,
+pricing and any prediction of live retry behavior.
 
 ### Describing subsets of attempts
 
@@ -705,6 +911,22 @@ investigating, but do not establish an order effect or a causal advantage.
 Pooled blocks are not necessarily independent and tasks may have different
 numbers of repetitions.
 
+Use `equal_task_and_order_weight` to check how much the result depends on
+the mix of planned orders. For each task, calculate the candidate pass
+rate minus the baseline pass rate separately for each relative order.
+Average those two differences, then average the tasks equally. For example,
+if the second condition always wins and the candidate runs second in
+three of four blocks, the ordinary difference is +0.50. Giving each
+order equal weight produces 0.
+
+The report leaves `mean_difference` null if either order is absent on
+any task or any attempt is unscored. The `lower` and `upper` bounds retain
+known results and allow each unknown attempt to pass or fail. An absent
+order contributes the full range from −1 to +1 for that half of the task.
+A different task cannot fill that gap. For a single attempt per condition,
+use the original paired analysis and expect this diagnostic to be incomplete.
+These bounds do not correct for carryover or verify the actual launch order.
+
 These are descriptive summaries, not confidence intervals or significance
 tests. Pooled repetitions need not be independent, task identity alone does
 not establish independence, and unscored results remain unknown. Research on
@@ -742,6 +964,38 @@ for an invalid-scope attempt there may be no meaningful binary outcome without
 correcting the experiment. The range is not a confidence interval, a rerun
 prediction or a superiority test and does not cover other sources of bias.
 
+To see whether a lead depends on one task or one starting workspace, inspect
+`paired_influence[baseline][candidate]`. Positive differences favor the candidate.
+`omitting_task` and `omitting_workspace` show the equal-task average after each
+possible single omission. Match workspace hashes to `declared_task_signatures`.
+An empty remainder gives `null`. If any retained pair is unscored,
+`mean_difference` is `null` and `lower` and `upper` retain the bounds above.
+
+To check dependence on several tasks, add `--omission-margin-bps 500` for a
+five percentage point margin, or use `0` for any positive lead. Choose the
+margin before examining outcomes. Under each pair's `minimum_omissions`,
+`lower` and `upper` refer to the missing-outcome endpoints above. Each gives
+the smallest count of tasks or whole workspaces whose omission would bring
+the retained equal-task mean down to or below the margin. A zero means the
+endpoint already falls at or below it. A null means no nonempty remainder
+can reach it. Each comparison and endpoint is considered separately.
+
+For example, four task differences of +1 and one of −1 average +0.6.
+At a margin of 0.25, removing two wins leaves +1/3. Removing three leaves
+zero. If three wins share a workspace and the other tasks each have their
+own workspace, a single workspace omission suffices. The calculation sums
+each task's difference minus the margin within a workspace before ranking
+those sums. It retains equal task weights even for unequal workspace sizes.
+Keep the full plan as the primary result. These counts measure sensitivity
+to the task mix and cannot justify excluding cases or establish significance.
+
+`equal_workspace_weight` averages the task differences within each workspace,
+then gives each workspace one vote. For example, three wins in one workspace
+and one loss in each of two others give +1/5 per task but −1/3 per workspace
+with one attempt per condition. Report both views alongside the original
+result. A reversal warrants investigation. These [omission diagnostics](https://journal.r-project.org/articles/RJ-2012-011/index.html)
+do not establish independence or justify excluding tasks after scoring.
+
 For each comparison, `model_snapshot_evidence` counts matched pairs with equal,
 different or incomplete provider-reported snapshot identifiers. It also lists
 the identifiers observed across all planned tasks. The status is
@@ -772,6 +1026,70 @@ zero. This view describes all recorded attempts, so its differences may combine
 different outcome mixes. It is not a success-matched comparison, a priced-cost
 calculation, or proof of efficiency. Cached input is already included in input;
 reported reasoning output is already included in output.
+
+### Separate cached and uncached input
+
+Run `python tools/summarize_multi_task_trials.py --plan <plan.json> --cache-breakdown`.
+The optional `cache_breakdown` section covers every recorded attempt, even
+when you also request a retry analysis. It uses observed cache counts in the
+original execution order. Reordering attempts could change cache reuse.
+
+- `coverage` counts attempts with a reported cache count (including zero),
+  missing cache counts and missing usage separately.
+- `tasks` reports means per attempt. `equal_task_mean_per_attempt` gives each
+  task equal weight. Read `differences.improved.default` as improved minus
+  default. A negative uncached difference means fewer uncached input tokens.
+- When a record reports 100 input tokens and 80 cached, 20 are uncached.
+  If the cache count is absent, either component could range from 0 to 100.
+  The two still sum to 100. Missing usage makes the affected task mean,
+  condition mean and associated comparisons null.
+
+Compare these figures alongside task success and output usage. A warm cache
+can change the split without changing the instructions or the answer. These
+counts alone cannot establish lower cost, less latency or better quality.
+
+### Checking recorded results
+
+Run `python tools/check_benchmark_artifact.py --validate-all artifacts/benchmark-runs`
+before regenerating the report. An empty validation batch fails. The static
+report can still describe a catalog without runtime data. When records are
+present, it reports every invalid record and stops before writing any tables.
+A complete record of a failed run stays in the results.
+
+Keep the primary result, transcript and supporting files alongside the
+record. For scored independent runs, set `outputs.path` to the JSON result
+and `outputs.result_sha256` to its SHA-256 after converting CRLF to LF.
+The result must identify the skill and scenario in `inputs` and contain the
+same `metrics` as the record. The deterministic readiness runner also needs
+all ten checks. The validator recomputes pass counts, failures, verdict and
+score. Other evaluators retain their own scoring rules.
+
+The source-proof producer hashes sorted JSON instead. These records establish
+provenance only. Matching a digest verifies consistency with the recorded
+bytes and cannot establish that the experiment took place.
+
+### Token efficiency
+
+For records under `artifacts/benchmark-runs`, reserve
+`scenario_requirements.token_efficiency_claim` for an independent benchmark
+with strictly fewer tokens and no measured quality loss. Record positive
+integer `token_usage_before` and `token_usage_after` in
+`evidence.context_memory` alongside numeric `quality_delta` (after minus
+before, on a scale where higher is better). In the same object, record
+`quality_deltas_by_check` keyed by every unique `objective_checks` ID.
+Include every check from the assigned scenario under its exact name.
+Additional checks are welcome and must also have measured deltas.
+For historical evidence, use the archived scenario definition. If it is
+unavailable, report the measurements with the savings claim disabled.
+For example, `{"build": 0, "tests": -0.02}` rules out a savings claim even
+if another score lifts the average. Both the aggregate and every individual
+delta must be nonnegative. Use the same tasks, scoring rule and token
+accounting on both sides. A recall benchmark also needs
+`delayed_recall_probes`. Keep regressions in the record with the claim
+disabled. The validator checks consistency, not measurement authenticity
+or statistical significance.
+
+### Replaying the historical plan
 
 Run the read-only tool with `--plan <plan.json>`. The
 [historical example plan](../benchmarks/agent-effectiveness/development/multi-task-historical-example.json)
@@ -826,6 +1144,33 @@ unscored segments are hatched. The renderer checks the paired summary against
 the recorded attempts; displayed snapshot IDs are provider-reported and are not
 independently verified. The workflow also uploads this view for the historical
 plan; it is descriptive and does not establish significance or superiority.
+
+### Does a condition lead on the same tasks against both alternatives?
+
+For three conditions, add `--view joint` to the chart command. The first
+section counts matched repetitions. The last section counts each task once,
+even when tasks have different numbers of repetitions. It shows where each
+condition had the highest pass rate alone, tied for highest or fell below
+at least one alternative. A three-way tie can mean all three failed every
+attempt. Check the matched outcomes above the counts.
+
+For example, suppose the default passes only task A and Karpathy passes only
+task B. A candidate passing both beats either fixed baseline on average,
+yet ties for best on both tasks. It never leads alone.
+
+In the JSON report, `joint_outcomes.task_pass_rates` also gives
+`mean_gap_to_best_other`. For each task, subtract the higher of the other
+two pass rates, then average the differences with equal task weight.
+Choosing the better alternative after seeing outcomes favors the comparison
+group. Use this diagnostic alongside the planned pairwise comparisons.
+
+For unscored attempts, each range covers all hypothetical pass or fail
+assignments. A count's lower limit includes tasks in that category under
+every assignment. Its upper limit includes tasks that could fall there.
+Upper limits can overlap, so do not sum them. These ranges describe missing
+data and cannot establish statistical significance.
+
+### Comparing token usage
 
 For paired token differences, use
 `python tools/render_token_chart.py --plan <plan.json> --output <chart.svg>`.

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "35a4756caa3d56236bbeee98efc5413195696f9c",
+  "source_sha256": {
+    "tools/_package_recovery.py": "5d3d7064a220a2912fda688c1e82411e8d006d3470c4c36f5ef7847633378246",
+    "tests/test_package_skills.py": "75b7ff89f3f175bd17f4e4a2c25f07ff69e5887ba87bfcb69bea1b3627fc8518",
+    "data/package_recovery.json": "574246153931f2ae47a64a84ee18d4135a86075e1eb9c847399a11974b581cc4",
+    "docs/installation.md": "c9dde7227dd6ec9781b75a04c05d609524a1378d6e4f6bee501e6d0a4229bd24",
+    "tools/package_skills.py": "816da56f9911b6cdbeda61cde08af1043ef7925cf6b89f6a0d9acecc8dd20015",
+    "data/improved_skills_manifest.json": "4a499106427abe2791e16b3ad16f500f797fb6c73c760e7c4a68a016867772b1"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_package_skills.py",
+  "platforms": {
+    "Windows": {
+      "passed": 187,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 188
+    }
+  },
+  "pinned_trees": {
+    "c05b2d6614f62f6db0047669aa4eefb223d478f9": {
+      "repository": "affaan-m/ECC",
+      "root_tree": "ae3070ee183d0bae220745ec9120964e6b671175",
+      "files": 5
+    },
+    "846ffb75da9a5f4e677d927af1ad4a1951652267": {
+      "repository": "affaan-m/everything-claude-code",
+      "root_tree": "7c25b0da160557a8fb352e73075f10b797d1a24c",
+      "files": 7
+    },
+    "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c": {
+      "repository": "anthropics/skills",
+      "root_tree": "bf1a1ea424fdf881bc8913852163b0d5b3b55d5e",
+      "files": 3
+    },
+    "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4": {
+      "repository": "Varnan-Tech/opendirectory",
+      "root_tree": "6743775246c30a176fcab15341f82fdd11bae83c",
+      "files": 1
+    },
+    "e8cc5baf9329ccb491bfa200e82eacbac83b1ead": {
+      "repository": "trailofbits/skills",
+      "root_tree": "590ad003fa607d6c48f8d5f3264b3e226d1ca194",
+      "files": 12
+    },
+    "7fe7595e4512f8ce43dcf956aa5190b96d627dd1": {
+      "repository": "akin-ozer/cc-devops-skills",
+      "root_tree": "8f6c3f7246fa33d4c1a736f75fc499ae8688785e",
+      "files": 4
+    },
+    "a2c05249c4a20103dd954ca702467aa328aac031": {
+      "repository": "microsoft/skills",
+      "root_tree": "5fd13c5e1553b54ef9028ad9b1ab5a52f7f59c2b",
+      "files": 13
+    },
+    "eb20fb0dcb0b1dadaa3db2737188f0755bbc4770": {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "root_tree": "336d3f82c7139237934026e7ee2ddc1104711a58",
+      "files": 1
+    },
+    "b7c7cfa2a057f08eb872aadae49d89f521480114": {
+      "repository": "ZMB-UZH/omero-docker-extended",
+      "root_tree": "d99734da473d05f128df4f502aad9030a6338e0e",
+      "files": 7
+    },
+    "b4f842c3cbdcae0c45771fd996c396aee80dde2e": {
+      "repository": "composio-community/support-skills",
+      "root_tree": "bf36233fc8c708323fb0f404c64e7ed9528517bb",
+      "files": 1
+    }
+  },
+  "before": {
+    "exact": 34,
+    "recovered": 6,
+    "different": 14
+  },
+  "after": {
+    "exact": 34,
+    "recovered": 19,
+    "different": 1
+  },
+  "scope": "Compared all 54 maintained provenance files with pinned upstream Git blobs. The 19 reviewed transformations restore whitespace and line endings. The sanitized API design example remains different and ineligible for recovery. No mirror changed. These checks measure provenance only."
+}

@@ -4,6 +4,14 @@ Before replacing a source lock, compare the selected skills against the new
 upstream commit. This preserves a per-skill list of changed Git resources and
 identifies missing entrypoints; it does not decide whether to admit an update.
 
+Use the repository name **and the locked commit** to identify a package group.
+The same repository can supply retained and current groups. The inspector
+checks a retained tag at its original version. A missing latest release can
+select the default branch only for a branch-based lock. Investigate moved
+tags, unresolved release pins and duplicate repository/commit pairs before
+comparing trees. The snapshot digest covers the exact lock bytes, including
+line endings.
+
 The [Everything Claude Code comparison](../artifacts/research/2026-10-28/ecc-upstream-tree-delta.json)
 covers all 30 skills selected from the pinned `v1.10.0` source and compares them
 with `v2.2.3`. All 30 source directories differ, and two selected entrypoints

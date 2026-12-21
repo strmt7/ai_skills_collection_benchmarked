@@ -1,0 +1,22 @@
+{
+  "merged": {
+    "PartitionKey": "sales",
+    "RowKey": "order-001",
+    "product": "Widget",
+    "quantity": 5
+  },
+  "missing_404": "ResourceNotFoundError",
+  "other_field_412": "ResourceModifiedError",
+  "replaced": {
+    "PartitionKey": "sales",
+    "RowKey": "order-001",
+    "quantity": 5
+  },
+  "stale_412": "ResourceModifiedError",
+  "winner": {
+    "PartitionKey": "sales",
+    "RowKey": "order-001",
+    "product": "Widget",
+    "quantity": 3
+  }
+}

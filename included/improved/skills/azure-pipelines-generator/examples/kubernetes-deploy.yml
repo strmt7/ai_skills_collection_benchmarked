@@ -103,12 +103,9 @@ stages:
           vmImage: $(vmImageName)
 
         steps:
-          - script: |
-              echo "Running smoke tests against deployed application"
-              # Add actual smoke test commands here
-              curl -f https://myapp.example.com/health || exit 1
-            displayName: 'Health Check'
-            timeoutInMinutes: 5
+          - template: templates/check-health.yml
+            parameters:
+              url: https://myapp.example.com/health
 
           - script: |
               echo "All smoke tests passed"

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "c9f3d77a3d194a90a0ba9286fdd196acb6fd5941",
+  "source_sha256": {
+    ".github/workflows/windows-baseline.yml": "9d4d8a7cbaf569ac0fbf9ff6d4e8a043d8b43deedfe98912180bbc10f130aa8c",
+    "docs/native-benchmark-controller.md": "c0ebd19c0107b4c859da64fd9f33f812289b018bd6ee38e1ee9dc1f764868bae",
+    "tests/fixtures/baseline_console.ps1": "a697a8e79ed74e76e5bca21646e27663111cd54881871bc35341cb662e2a3e62",
+    "tests/test_windows_baseline.py": "b2456f49491d11fcbb8375e8cac2c8aa5355ded873f8909168e5864a925dc855"
+  },
+  "artifacts": {
+    "tests.json": "6adb7e67419301fd36b62d7fdf586c4bc749834a5a3b4f5f262cd1e733797f05"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 3
+    },
+    "Linux": {
+      "passed": 2,
+      "skipped": 1
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "The workflow step ran 42 local PowerShell cases on Windows. The Linux environment lacked PowerShell and checked the workflow structure and source coverage. A separate local replay of a failed offline Windows Sandbox context reported 0xC0000142 and stopped before discovery. This does not qualify hosted execution or a signed-in baseline.",
+  "anonymous_replay": {
+    "context_sha256": "527798abbdf5026d915def8900a49b66c2817e44f0ea3e7575d5dafb29555bee",
+    "observation_sha256": "5a485a52a6370248f28685278ee437c86bfdc65a5f30897a43d0a58aea37ca49",
+    "summary": [
+      "## Windows baseline stopped",
+      "",
+      "Failed context checks 1. Discovery was not run.",
+      "",
+      "Native command exit 0xC0000142"
+    ],
+    "job_step_exit": 1,
+    "hosted": false,
+    "model_inferences": 0
+  },
+  "workflow_cases": [
+    "empty",
+    "capture-native",
+    "capture-text",
+    "capture-overflow",
+    "capture-boolean",
+    "capture-malformed",
+    "capture-drift",
+    "capture-invalid",
+    "capture-other",
+    "hidden-failure",
+    "text-check",
+    "hidden-user",
+    "hidden-enabled",
+    "missing-scope",
+    "unexpected-scope",
+    "wrong-shape",
+    "text-enabled",
+    "negative-enabled",
+    "offset",
+    "false-repo",
+    "overcount",
+    "disabled",
+    "text-ready",
+    "text-ok",
+    "text-count",
+    "null-boundary",
+    "false-prompts",
+    "text-guides",
+    "fraction",
+    "array",
+    "negative",
+    "false-hash",
+    "swapped-exit",
+    "outside",
+    "mismatch",
+    "drift",
+    "stale",
+    "zero",
+    "inference",
+    "invalid",
+    "contradiction",
+    "exit"
+  ]
+}

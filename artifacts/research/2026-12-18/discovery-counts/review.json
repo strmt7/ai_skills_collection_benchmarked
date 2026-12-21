@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "b30ab9cff5552176004ccb7b13f64f5402f928cc",
+  "source_sha256": {
+    ".github/workflows/windows-baseline.yml": "985802dee1b363369854ce5b3fb9fdb3c684f9b8b6cc0652bce4648d78902b9f",
+    "tests/fixtures/baseline_console.ps1": "793d1d7427fe6f27182fb6b6df9d65badf033edbdbd14ce21ee7b7cf525aa02a",
+    "tests/test_windows_baseline.py": "3148dae23910cdfd0c4ce1e5a384473e5a1c0bbb64f83a4b6582911637ba7b37"
+  },
+  "artifacts": {
+    "tests.json": "5200c825824edc56fbcedd90765afe1e36b6c76abdbf8376b76a845aafe0c142"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 3
+    },
+    "Linux": {
+      "passed": 2,
+      "skipped": 1
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "The Windows workflow rejected contradictory scope and activation counts and rejected outside entries even when all were disabled. The live discovery portion, using the existing anonymous context on Windows with CLI 0.179.0, reported 35 user and 0 repository entries, all 35 enabled, and refused the baseline. The Linux run skipped the native PowerShell test. No signed-in trial or model inference was performed."
+}

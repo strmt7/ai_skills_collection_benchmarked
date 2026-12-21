@@ -1,0 +1,36 @@
+{
+  "before": {
+    "changed_sources": [
+      "qualify_worker_discovery.py"
+    ],
+    "archived_observations_equal": true,
+    "mutations": {
+      "runtime": "accepted",
+      "schema": "accepted",
+      "boolean": "accepted",
+      "stdout": "accepted",
+      "stderr": "accepted",
+      "missing": "rejected",
+      "job": "rejected",
+      "truncated": "rejected"
+    }
+  },
+  "after": {
+    "changed_sources": [
+      "qualify_worker_discovery.py",
+      "qualify_worker_shutdown.py"
+    ],
+    "archived_observations_equal": true,
+    "mutations": {
+      "runtime": "rejected",
+      "schema": "rejected",
+      "boolean": "rejected",
+      "stdout": "rejected",
+      "stderr": "rejected",
+      "missing": "rejected",
+      "job": "rejected",
+      "truncated": "rejected"
+    }
+  },
+  "procedure": "Replay both retained controller-loss recordings through reconcile on Windows. Compare all fields except source_sha256 against the archived report and list changed sources separately. For each control, modify a fresh private copy. Change one CLI digest, set both schemas to 2 or true, add unreported stdout or stderr, remove final stderr, report one surviving process, or drop the last receipt. No new containers or model runs."
+}

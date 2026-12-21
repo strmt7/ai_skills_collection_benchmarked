@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "a1bcc6fdeabc61e740fed67c3627fc527c2270a3",
+  "source_sha256": {
+    "tools/verify_swe_skills_bench_pytest_result.py": "abc30e3b2ef79965fd825cb7dd6e27fb4449f63d3e3360734bd720c3514d2628",
+    "tests/test_verify_swe_skills_bench_pytest_result.py": "822f8d67a6edab8b25951261e198906de45c534d3feb781fc7db36b629dc411b",
+    "docs/native-benchmark-controller.md": "a356232f0fcac5d4648c0963ae50b8b2fb963b2a5a80e73180f3beb55d787a40",
+    "tests/test_grade_swe_skills_submission.py": "a528afc8908ead7cbccf155509ca180846949c8d998b571982b74d704f5d90b3",
+    "tests/test_transfer_benchmark_topology.py": "c15c75a56de922b6d2ce422111df2d47816e16f232df6dad92a6972396dd38a2",
+    "tests/test_transfer_benchmark_submission.py": "bb33b44f52c42fa7de108ed9d3a39fa93309e8b7390f61ff0a31371382ba5a30",
+    "tests/test_swe_skills_bench_aggregate.py": "5cafbb6b006c18927416be0b3c576877b6d8e2b70961421b802d5dcd53afbbdd",
+    "tools/verify_swe_skills_bench_aggregate.py": "3189da9e780ab0dc578f48e9823267525bd737d5580addfa28cebf393030f194",
+    "tools/report_publisher_cohort.py": "a46314b55b3880c71299f6f942b564c557c6c3aee98f1dd278c80927a8f13807",
+    "tools/grade_swe_skills_submission.py": "dd73ddfedb00405433d4bdd5bf9afe998c41f3cfaa81209208f286c0f0e50245",
+    "artifacts/research/2026-12-20/gitlab-manifest-replay/review.json": "3a2a59080c3a52eb00056c5f2cd74a09ec1b784af817166d1c3fc051a2868b87"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_grade_swe_skills_submission.py tests/test_verify_swe_skills_bench_pytest_result.py tests/test_transfer_benchmark_topology.py tests/test_transfer_benchmark_submission.py tests/test_swe_skills_bench_aggregate.py",
+  "platforms": {
+    "Windows": {
+      "passed": 188,
+      "skipped": 32
+    },
+    "Linux": {
+      "passed": 220
+    }
+  },
+  "receipt_sha256": {
+    "pristine": "c05ed4b3394bc1cad837d1f384c64543927ec723d5a9fe2e75060e6dce1f2263",
+    "reference": "7a8e3bf820340d73a1c9fcd48acc4b7eadfb7bc9555827041cb3de66f654ed5e"
+  },
+  "scope": "Two fresh publisher workers mapped archived console evidence and ran the pinned ModularEvaluator summary for the single L2 stage. Both native aggregates replayed. Swapping the entire capture and receipt pair passed standalone consistency checks in both directions. The original six evidence digests rejected both substitutions, as did aggregate assembly using the retained reconstruction digest. No model evaluation or new subject execution."
+}

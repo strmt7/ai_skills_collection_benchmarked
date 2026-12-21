@@ -1,146 +1,145 @@
-# Python CI/CD Pipeline
-# Build, test, and deploy Python application
-
+# Azure DevOps Services, one Python wheel and a project-owned deployment script.
+# requirements-ci.txt locks runtime, build backend, build, Ruff, pytest and pytest-cov.
+# Configure coverage source selection in pyproject.toml and use a src layout.
 trigger:
   branches:
     include:
       - main
       - develop
 
+pool:
+  vmImage: ubuntu-24.04
+
 variables:
-  pythonVersion: '3.11'
-  vmImageName: 'ubuntu-22.04'
+  pythonVersion: '3.12'
+  PIP_CACHE_DIR: '$(Pipeline.Workspace)/.pip'
 
 stages:
   - stage: Build
-    displayName: 'Build and Test'
     jobs:
       - job: BuildTest
-        displayName: 'Build and Test Python Application'
-        pool:
-          vmImage: $(vmImageName)
-
+        timeoutInMinutes: 30
         steps:
           - task: UsePythonVersion@0
-            displayName: 'Use Python $(pythonVersion)'
             inputs:
               versionSpec: $(pythonVersion)
-              addToPath: true
-              architecture: 'x64'
 
           - task: Cache@2
-            displayName: 'Cache pip packages'
             inputs:
-              key: 'pip | "$(Agent.OS)" | requirements.txt'
-              restoreKeys: |
-                pip | "$(Agent.OS)"
-              path: $(Pipeline.Workspace)/.pip
+              key: 'pip | "$(Agent.OS)" | "$(pythonVersion)" | requirements-ci.txt'
+              path: $(PIP_CACHE_DIR)
 
-          - script: |
-              python -m pip install --upgrade pip
-              pip install --cache-dir $(Pipeline.Workspace)/.pip -r requirements.txt
-            displayName: 'Install dependencies'
+          - bash: python -m pip install --require-hashes -r requirements-ci.txt
+            displayName: Install locked dependencies
 
-          - script: |
-              pip install pylint
-              pylint **/*.py --exit-zero
-            displayName: 'Run linting'
-            continueOnError: true
+          - bash: python -m ruff check .
+            displayName: Lint Python
 
-          - script: |
-              pip install pytest pytest-cov
-              pytest tests/ --junitxml=junit/test-results.xml --cov=. --cov-report=xml --cov-report=html
-            displayName: 'Run tests with coverage'
+          - bash: |
+              set -euo pipefail
+              python -m build --no-isolation --wheel --outdir "$WHEEL_DIR"
+              shopt -s nullglob
+              wheels=("$WHEEL_DIR"/*.whl)
+              if (( ${#wheels[@]} != 1 )); then
+                echo "Expected exactly one wheel" >&2
+                exit 1
+              fi
+              python -m pip install --no-deps --force-reinstall "${wheels[0]}"
+              python -m pip check
+            displayName: Build and install wheel
+            env:
+              WHEEL_DIR: $(Build.ArtifactStagingDirectory)/wheel
+
+          - task: UseDotNet@2
+            displayName: Prepare coverage publisher
+            inputs:
+              packageType: sdk
+              version: '10.x'
+
+          - bash: |
+              set -euo pipefail
+              mkdir -p "$REPORT_DIR"
+              echo "##vso[task.setvariable variable=testsStarted]true"
+              python -I -m pytest tests --import-mode=importlib \
+                --junitxml="$REPORT_DIR/tests.xml" --cov --cov-report="xml:$REPORT_DIR/coverage.xml"
+            displayName: Test installed wheel
+            env:
+              REPORT_DIR: $(Agent.TempDirectory)/python-reports
 
           - task: PublishTestResults@2
-            condition: succeededOrFailed()
-            displayName: 'Publish test results'
+            condition: and(succeededOrFailed(), eq(variables['testsStarted'], 'true'))
             inputs:
-              testResultsFormat: 'JUnit'
-              testResultsFiles: '**/test-results.xml'
+              testResultsFormat: JUnit
+              searchFolder: $(Agent.TempDirectory)/python-reports
+              testResultsFiles: tests.xml
               failTaskOnFailedTests: true
+              failTaskOnFailureToPublishResults: true
+              failTaskOnMissingResultsFile: true
 
-          - task: PublishCodeCoverageResults@1
-            condition: succeededOrFailed()
-            displayName: 'Publish code coverage'
+          - task: PublishCodeCoverageResults@2
+            condition: and(succeededOrFailed(), eq(variables['testsStarted'], 'true'))
             inputs:
-              codeCoverageTool: 'Cobertura'
-              summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/coverage.xml'
-              reportDirectory: '$(System.DefaultWorkingDirectory)/**/htmlcov'
-
-          - script: |
-              pip install --upgrade build
-              python -m build
-            displayName: 'Build Python package'
-
-          - task: CopyFiles@2
-            displayName: 'Copy artifacts'
-            inputs:
-              SourceFolder: '$(Build.SourcesDirectory)'
-              Contents: |
-                **
-                !**/.git/**
-                !**/__pycache__/**
-                !**/tests/**
-              TargetFolder: '$(Build.ArtifactStagingDirectory)'
+              summaryFileLocation: $(Agent.TempDirectory)/python-reports/coverage.xml
+              failIfCoverageEmpty: true
 
           - task: PublishPipelineArtifact@1
-            displayName: 'Publish build artifacts'
+            displayName: Publish tested wheel
             inputs:
-              targetPath: '$(Build.ArtifactStagingDirectory)'
-              artifact: 'python-app'
-              publishLocation: 'pipeline'
+              targetPath: $(Build.ArtifactStagingDirectory)/wheel
+              artifact: python-app
 
   - stage: DeployDev
-    displayName: 'Deploy to Development'
     dependsOn: Build
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
     jobs:
       - deployment: DeployDev
-        displayName: 'Deploy to Dev Environment'
-        pool:
-          vmImage: $(vmImageName)
         environment: development
         timeoutInMinutes: 30
         strategy:
           runOnce:
             deploy:
               steps:
+                - checkout: self
                 - download: current
                   artifact: python-app
-
-                - task: UsePythonVersion@0
-                  inputs:
-                    versionSpec: $(pythonVersion)
-
-                - script: |
-                    pip install -r $(Pipeline.Workspace)/python-app/requirements.txt
-                    echo "Deploying Python application to development"
-                  displayName: 'Deploy Application'
+                - bash: |
+                    set -euo pipefail
+                    shopt -s nullglob
+                    wheels=("$WHEEL_DIR"/*.whl)
+                    if (( ${#wheels[@]} != 1 )); then
+                      echo "Expected exactly one downloaded wheel" >&2
+                      exit 1
+                    fi
+                    bash scripts/deploy.sh "$DESTINATION" "${wheels[0]}"
+                  displayName: Deploy tested wheel
+                  env:
+                    DESTINATION: development
+                    WHEEL_DIR: $(Pipeline.Workspace)/python-app
 
   - stage: DeployProd
-    displayName: 'Deploy to Production'
     dependsOn: Build
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
     jobs:
       - deployment: DeployProd
-        displayName: 'Deploy to Production Environment'
-        pool:
-          vmImage: $(vmImageName)
         environment: production
         timeoutInMinutes: 30
         strategy:
           runOnce:
             deploy:
               steps:
+                - checkout: self
                 - download: current
                   artifact: python-app
-
-                - task: UsePythonVersion@0
-                  inputs:
-                    versionSpec: $(pythonVersion)
-
-                - script: |
-                    pip install -r $(Pipeline.Workspace)/python-app/requirements.txt
-                    echo "Deploying Python application to production"
-                  displayName: 'Deploy Application'
+                - bash: |
+                    set -euo pipefail
+                    shopt -s nullglob
+                    wheels=("$WHEEL_DIR"/*.whl)
+                    if (( ${#wheels[@]} != 1 )); then
+                      echo "Expected exactly one downloaded wheel" >&2
+                      exit 1
+                    fi
+                    bash scripts/deploy.sh "$DESTINATION" "${wheels[0]}"
+                  displayName: Deploy tested wheel
+                  env:
+                    DESTINATION: production
+                    WHEEL_DIR: $(Pipeline.Workspace)/python-app

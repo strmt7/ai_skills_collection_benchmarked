@@ -15,7 +15,8 @@ def write_json(path, value):
 
 
 @pytest.fixture
-def matched(tmp_path):
+def matched(tmp_path, request):
+    conditions = getattr(request, "param", ("default", "improved"))
     protocol: dict[str, Any] = {
         "protocol_version": 2,
         "task": {
@@ -29,8 +30,8 @@ def matched(tmp_path):
         "model": "requested-model",
         "reasoning_effort": "high",
         "grader_sha256": "a" * 64,
-        "conditions": {"default": {"skills": []}, "improved": {"skills": []}},
-        "planned_order": [{"repetition": 1, "conditions": ["default", "improved"]}],
+        "conditions": {name: {"skills": []} for name in conditions},
+        "planned_order": [{"repetition": 1, "conditions": list(conditions)}],
         "limitations": [],
     }
     path = tmp_path / "protocol.json"

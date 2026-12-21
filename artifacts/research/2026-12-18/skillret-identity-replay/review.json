@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "7595cf361043a39f1cc480a6b8f05bf83ea00181",
+  "source_sha256": {
+    "artifacts/research/2026-12-18/skillret-turnover/README.md": "ae677d8e680a84406d0570ec98101d54264a0a5733bf4f78e652e19d1f073743",
+    "artifacts/research/2026-12-18/skillret-turnover/labels.txt": "4c1855975fee358ba22013d4d71061eed3ba954d10553ee12dc107ebe3c279ed",
+    "artifacts/research/2026-12-18/skillret-turnover/verify.py": "0e5f61f524c305a2f89ca345e41fe0ebcb2b93c5b16abab0fc96e13dd8c6a4ec",
+    "docs/recognized-skill-benchmarks.md": "d3f101c9a98e3d4da3fc692933019cd015be00ce9fb81301b453f8c8ccfc5c4f",
+    "tests/test_skillret_test.py": "31169f92c94aa72c938140e1192dde9b4541f559e730f10467451b8fd2c0cfa0"
+  },
+  "artifacts": {
+    "tests.json": "92a080a377ffec17e81d1fc33357f269882a0eb8d11b177393a26f6f1f652bf9"
+  },
+  "suite": "python -B -m pytest -q -n 2 followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 19
+    },
+    "Linux": {
+      "passed": 19
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Paired retrieval analysis and replay checks on the recorded SKILLRET comparison. The Windows replay independently reproduced both frozen predictions and reconstructed all hit masks and local identities. No model capability claim."
+}

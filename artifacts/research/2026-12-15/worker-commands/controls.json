@@ -1,0 +1,342 @@
+{
+  "direct": {
+    "result": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "dc514d75347f830a23581f9112bc7ab3da1588e1",
+        "skills": 35,
+        "files": 345,
+        "sha256": "52d1b8aa510451e9a4f6e03b921f7b875a30a4818b995e602487994339985103",
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 38,
+        "repeat": 38,
+        "removed": 0
+      },
+      "packet_sha256": "b75e638ec5c3028bc171385efef88237670c2118aa3927133111d3721e178eff",
+      "responses_sha256": "4e636b16af21b9c813f351ffc445367304517d07a92a78c26638848a3063a5c3",
+      "stage_sha256": "a8faf1fc39f8266f52f22ec1b4d2c42d7a1c475f3ef1872c663eecd79cad0625",
+      "container_sha256": "cc5200816ab85390d3562e87fa553e566010be8195230af455853ee7335d003c",
+      "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+      "resources": {
+        "memory_bytes": 1073741824,
+        "tmpfs_bytes": 536870912,
+        "pids_limit": 80,
+        "executable_workspace": true,
+        "task_workspace": false,
+        "repository_workspace": true,
+        "cpu_count": 1,
+        "repository_bytes": 134217728,
+        "repository_executable": true
+      },
+      "requests_sha256": "dc9e27b73841e19dbebeb282463d5ef93736945cdf614f4dcf24ab106d01d299",
+      "package_free": {
+        "counts": {
+          "empty": 0
+        },
+        "packet_sha256": "2c4726eebcfa900ca80ba191f4f7194a4cd30c340f228a9156f8b7c5d5480f89",
+        "responses_sha256": "5200dc7b2b69d6c331ef2926e6a355334ec2e974b5f153125e26d6aec0d781e4",
+        "stage_sha256": "d2366b3f7f9f634796975be343d6d49cae0f4f33e88c713d6b5275147a2abb4b",
+        "container_sha256": "5ca2409030ed2b3dc1a6974ecee7097fe6b6751b9187e281bd2da57cc616ce41",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "memory_bytes": 1073741824,
+          "tmpfs_bytes": 536870912,
+          "pids_limit": 80,
+          "executable_workspace": true,
+          "task_workspace": false,
+          "repository_workspace": true,
+          "cpu_count": 1,
+          "repository_bytes": 134217728,
+          "repository_executable": true
+        },
+        "requests_sha256": "b920c15799ca6cb20490a35eadcde0dd3c848eb174b44e7dbbc2b0f9cd4e3839"
+      },
+      "request_control": {
+        "skill": "pytest-split-coverage",
+        "entry_sha256": "47ab442de87af88e9b07c0881fb59c913819c66bc1df5d3573984842d3f3710b",
+        "distinct_sessions": 10,
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "max",
+        "source_sha256": {
+          "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+          "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+          "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+          "_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+          "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+        }
+      }
+    },
+    "rejected": {
+      "container": "Workers must have distinct containers and staged inputs",
+      "resources": "Workers must have matching images and resources",
+      "image": "Workers must have matching images and resources",
+      "cleanup": "Incomplete lease or input receipt",
+      "packet": "Workers must have distinct containers and staged inputs",
+      "extra_file": "Unexpected files in the package-free worker",
+      "helper": "Unexpected files in the package-free worker",
+      "worker": "Unexpected files in the package-free worker",
+      "no_baseline": "Request control selection differs from the capture",
+      "replay": "Native request reused a session, turn or context window",
+      "missing_phase": "Incomplete request control",
+      "diagnostic": "Unexpected client events in scripted control",
+      "same_installation": "Expected distinct installations and equivalent client settings",
+      "drift": "Expected distinct installations and equivalent client settings",
+      "instructions": "Package-free messages differ from the staged baseline"
+    }
+  },
+  "library": {
+    "result": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "dc514d75347f830a23581f9112bc7ab3da1588e1",
+        "skills": 35,
+        "files": 358,
+        "sha256": "4094ca4616ce001785058a9d38bee989fee1d56bcec50150f8b5d92fc291c417",
+        "library": true,
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 4,
+        "repeat": 4,
+        "removed": 0
+      },
+      "packet_sha256": "ee161e8e79337670f6b784bb4ce93f14fe575706cd38d79c6b1e7970dbbf7967",
+      "responses_sha256": "e86cca60cea45d2698679e79aa7a44911926c0a42ecff0e28a3202c86ba7af31",
+      "stage_sha256": "62db242cbd363b37447abd3a8e4160c9ab60eb38f876b6613c030a84ea75a9a3",
+      "container_sha256": "de58e871828b15273a5633101115d0c4440e77b5fa80b6f13b586f7f8a6a646b",
+      "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+      "resources": {
+        "memory_bytes": 1073741824,
+        "tmpfs_bytes": 536870912,
+        "pids_limit": 80,
+        "executable_workspace": true,
+        "task_workspace": false,
+        "repository_workspace": true,
+        "cpu_count": 1,
+        "repository_bytes": 134217728,
+        "repository_executable": true
+      },
+      "requests_sha256": "5343968a3c6cf17826b06e2690a9b2e1904b3f01294d18d57e5985dd47b373ed",
+      "package_free": {
+        "counts": {
+          "empty": 0
+        },
+        "packet_sha256": "2c4726eebcfa900ca80ba191f4f7194a4cd30c340f228a9156f8b7c5d5480f89",
+        "responses_sha256": "7b704d997879b4a4960ffc45fbcbebbc61a2ca202b106a062b0e656984b6c84f",
+        "stage_sha256": "b459144ede32fbeaf9319a273819c28df5bd0c3899ea794a55a7213c4582d1dd",
+        "container_sha256": "2beac51aee670a5184b1cccff4f1a14a9825d92b49794de8430ee8a5ffc62dbe",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "memory_bytes": 1073741824,
+          "tmpfs_bytes": 536870912,
+          "pids_limit": 80,
+          "executable_workspace": true,
+          "task_workspace": false,
+          "repository_workspace": true,
+          "cpu_count": 1,
+          "repository_bytes": 134217728,
+          "repository_executable": true
+        },
+        "requests_sha256": "d48045bf4495b46a25fdcade07e250731741407d41c2608d06674e3c41942db5"
+      },
+      "request_control": {
+        "skill": "skill-library",
+        "entry_sha256": "8002dec1d07699ecd34778dd8d5ecd24e20d3d7839e94238d22f93459250dde2",
+        "distinct_sessions": 10,
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "max",
+        "source_sha256": {
+          "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+          "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+          "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+          "_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+          "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+        }
+      }
+    },
+    "rejected": {
+      "container": "Workers must have distinct containers and staged inputs",
+      "resources": "Workers must have matching images and resources",
+      "image": "Workers must have matching images and resources",
+      "cleanup": "Incomplete lease or input receipt",
+      "packet": "Workers must have distinct containers and staged inputs",
+      "extra_file": "Unexpected files in the package-free worker",
+      "helper": "Unexpected files in the package-free worker",
+      "worker": "Unexpected files in the package-free worker",
+      "no_baseline": "Request control selection differs from the capture",
+      "replay": "Native request reused a session, turn or context window",
+      "missing_phase": "Incomplete request control",
+      "diagnostic": "Unexpected client events in scripted control",
+      "same_installation": "Expected distinct installations and equivalent client settings",
+      "drift": "Expected distinct installations and equivalent client settings",
+      "instructions": "Package-free messages differ from the staged baseline"
+    }
+  },
+  "run2": {
+    "result": {
+      "ok": true,
+      "scope": "offline_scripted_worker_commands",
+      "client_version": "0.177.4",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "stage_sha256": "fd50ce55f784923695c4575a2df34e50abadfe35d07525b458e988534fe8348b",
+      "capture_sha256": "7bf5a89f7b7681819a36a1e8432b62e6437c3c2cd8e576a413254ae19ccef39f",
+      "stderr_sha256": "29d32acf6d86f17d396185cc29eb69d9706b025df7ae5763919357aaebad4fd2",
+      "namespace_warnings": 3,
+      "inputs": {
+        "worker.py": "1496b275492fd6d3ed76363ba4d0f1265729d293f721450071c32d3e4d1a5462",
+        "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+        "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+        "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+        "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+        "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+        "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425"
+      },
+      "source_sha256": {
+        "qualify_worker_commands.py": "03c428cf8c7323e15e58d3810381edd531a7cc22fd1682247b28b6da90028e5d",
+        "_command_evidence.py": "73d362ce506e6d80c7cfc140913fda57696463f6116c95a4ee65227bc6baf457",
+        "qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+        "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+        "_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+        "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+      },
+      "observations": {
+        "inventory": {
+          "empty": 0
+        },
+        "sessions": 2,
+        "direct_and_nested_exit_codes": [
+          0,
+          17
+        ],
+        "cwd": "/workspace/project"
+      }
+    },
+    "rejected": {
+      "direct": "Wrong direct command result",
+      "inner": "Wrong nested command result",
+      "partial": "Wrong nested command result",
+      "event": "Wrong command execution event",
+      "changed_command": "Unexpected command or unmatched tool return",
+      "thread": "Mismatched command thread",
+      "turn": "Mismatched turn result",
+      "profile": "Unexpected command context",
+      "extra_reply": "Unexpected command reply",
+      "diagnostic": "Unexpected command event",
+      "scope": "Unexpected command context",
+      "instruction": "Command conditions differ",
+      "session": "Native request reused a session, turn or context window",
+      "order": "Unexpected command or unmatched tool return",
+      "working_dir": "Wrong command execution event",
+      "status": "Wrong command execution event",
+      "session_open": "Wrong nested command result",
+      "missing_failure": "Unexpected discovery response sequence"
+    }
+  },
+  "run3": {
+    "result": {
+      "ok": true,
+      "scope": "offline_scripted_worker_commands",
+      "client_version": "0.177.4",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "stage_sha256": "4592e633f866a9e365db02154af6e3de0297da1aaf7c6f847e5c672d811521b3",
+      "capture_sha256": "1955a0079eee46c9b361bcfc83a93f680ad75e3bd53e62cbd1b403870c8144d2",
+      "stderr_sha256": "f2d05e87563a1fac24b7014589eb9ec6f8fa083799deb1e90762966cc2ce8488",
+      "namespace_warnings": 3,
+      "inputs": {
+        "worker.py": "1496b275492fd6d3ed76363ba4d0f1265729d293f721450071c32d3e4d1a5462",
+        "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "_worker_prompt_probe.py": "a879344094d5eb3be40644792241fea95ede175bc70832e3641f90f72fc88ade",
+        "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+        "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+        "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+        "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+        "bwrap": "512b7d47b27de10e13e86525a03d43c1a85422021b013bb15dc6384ae51f6425"
+      },
+      "source_sha256": {
+        "qualify_worker_commands.py": "03c428cf8c7323e15e58d3810381edd531a7cc22fd1682247b28b6da90028e5d",
+        "_command_evidence.py": "73d362ce506e6d80c7cfc140913fda57696463f6116c95a4ee65227bc6baf457",
+        "qualify_worker_discovery.py": "ece459502b5ef7f0391e4074a53678fd8dd3ffad876effb06e14de57e0e4ebcf",
+        "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+        "_worker_request_check.py": "a3b45c193a34edf8e5e5aee9849187df70cffcb8ef9253394ff7fcae1d8369da",
+        "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+      },
+      "observations": {
+        "inventory": {
+          "empty": 0
+        },
+        "sessions": 2,
+        "direct_and_nested_exit_codes": [
+          0,
+          17
+        ],
+        "cwd": "/workspace/project"
+      }
+    },
+    "rejected": {
+      "direct": "Wrong direct command result",
+      "inner": "Wrong nested command result",
+      "partial": "Wrong nested command result",
+      "event": "Wrong command execution event",
+      "changed_command": "Unexpected command or unmatched tool return",
+      "thread": "Mismatched command thread",
+      "turn": "Mismatched turn result",
+      "profile": "Unexpected command context",
+      "extra_reply": "Unexpected command reply",
+      "diagnostic": "Unexpected command event",
+      "scope": "Unexpected command context",
+      "instruction": "Command conditions differ",
+      "session": "Native request reused a session, turn or context window",
+      "order": "Unexpected command or unmatched tool return",
+      "working_dir": "Wrong command execution event",
+      "status": "Wrong command execution event",
+      "session_open": "Wrong nested command result",
+      "missing_failure": "Unexpected discovery response sequence"
+    }
+  },
+  "pilot2": {
+    "outer_exit": 0,
+    "command_exit": 101,
+    "output_sha256": "46c65ee72d1b1f71783f25fa63a88f0b81be59fc12452d3e4d19ab567a0816f4"
+  },
+  "pilot3": {
+    "outer_exit": 0,
+    "command_exit": 1,
+    "output_sha256": "543f655118f18047f707ebd874ae0b65e856220e1cb5e6f24c6ccc23bc5fc70b"
+  },
+  "pilot4": {
+    "outer_exit": 0,
+    "command_exit": 0,
+    "output_sha256": "298a38698951765f0180452f4cf9037ab054a99aece9ee2df6164225efccc15d"
+  }
+}

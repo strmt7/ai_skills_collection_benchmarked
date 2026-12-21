@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "tested_source_tree": "59a30191b2b57104d566749d6bb90beb71ceb040",
+  "source_sha256": {
+    "tests/fixtures/check_blob_publication.py": "be31537cb4a7130a56b61b6a1985f788e1bbf28ba5e6a9295f8e4c44038f724e",
+    "tests/skill_sdk_replay.py": "ed93c2d751c71f4e1375e257d92dc0b3c338bd3a51901663ed89a01d24eb4c47",
+    "included/improved/skills/azure-blob-download/SKILL.md": "7857b6080b82d01b625a37fc27a87aa535179387ef961a368c6be11e838e37c1",
+    "included/improved/skills/azure-blob-download/examples/download.py": "e5a3b3d5ef90643b2f15d15d77d1bbe6b343c93f72365d2661315c4f4e873d5a",
+    "data/improved_skills_manifest.json": "3729cdcfd95cb7a5891351a92129acdcabf54f6b0521b493d92dfdf9d0611dde",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md.json": "ade93e40196e312138be19855efa19534e946d5490ca3ef96ce1651cdaeedd51",
+    "tests/test_offline_checks.py": "ae333ba25e8e4a67a213d2158e93da417671ec2baa2adca00ce282fa80f8721d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tests/fixtures/run_offline_checks.py": "8a220309086b21408bbc84d0b0285cd6f235108b1504761a15ad7d418cbab3e7",
+    "included/improved/skills/azure-blob-download/examples/publish.py": "570ef158e64630189bca370b1e57fc0bc96f85eaa30b480705531f8a9f824fdf",
+    "artifacts/research/2026-12-18/storage-contracts/requirements.lock": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867",
+    "artifacts/research/2026-12-18/storage-contracts/check_storage.py": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+    "artifacts/research/2026-12-18/blob-completion/check_download.py": "bb85f34a4514005a1a9a4e4f31fa341567e2f11e54c2bbc9b84617eff4c9eca4",
+    "artifacts/research/2026-12-18/blob-completion/observed.json": "f96ecf54ce91a24dbfdfdb03651aa1017ea3d9d23444908b82ed159317409708",
+    "tests/fixtures/messaging.lock": "d81761b7c43baa51a829547beda429c24d2b5ea24ca653dd1de18e2d85ceb17a",
+    ".github/workflows/offline-validation.yml": "d6f0013331ca53397309c6d13aa00386b98f65add4d3dfad5fbdcf92608a3e71"
+  },
+  "artifacts": {
+    "controls.json": "db88f9c9a4a3aa8d8459c42841ef57acb7f96e2bb5ea8e96815d775eccece134",
+    "findings.md": "497810bca983ac6dde138876905bd8d019b5626fbe4e8599f476bd82bbe2efad",
+    "observed.json": "7779befe55a09a78dcd836a95c964a3485ccc4420ff0f0dca72d557467aa11dc"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_offline_checks.py tests/test_improvement_ledger.py tests/test_improved_skills.py",
+  "platforms": {
+    "Windows": {
+      "passed": 171
+    },
+    "Linux": {
+      "passed": 171
+    }
+  },
+  "scope": "Isolated Python 3.14.11 checks on Windows and Linux including ten nested publication tests. Additional Windows Python 3.14.10 controls rejected six altered copies and exercised Azurite on loopback with synchronous and async clients. Verified maintained package contents across three layouts. No live Azure, hosted CI or agent comparison."
+}

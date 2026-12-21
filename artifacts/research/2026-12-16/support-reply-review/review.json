@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-16",
+  "parent": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Development walkthroughs, attachment evidence, local discovery and delivery only.",
+  "skill_id": "composio-community-support-skills-qa-response-skill-md",
+  "source": "https://github.com/composio-community/support-skills/blob/b4f842c3cbdcae0c45771fd996c396aee80dde2e/qa-response/SKILL.md",
+  "license_declaration": "https://github.com/composio-community/support-skills/blob/b4f842c3cbdcae0c45771fd996c396aee80dde2e/README.md#license",
+  "license_declaration_blob": "2539e02cb699145eccdb59bfad07f194d6e36374",
+  "source_reference": "https://handbook.gitlab.com/handbook/support/workflows/how-to-respond-to-tickets/",
+  "source_capture_sha256": "0c02b6a2cec8b3d4a49897e43284f14dcc21913931995c3c2ae6957a5d674cd3",
+  "package_input_tree": "63d5dd4ca4e08805f051d4671b208adda6ae1aca",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "fd9fc797bc0b61dd65a01e9d94ba266bfb87b93810e0cfadf1b23ae1844f4f92",
+    "included/improved/skills/support-reply-review/LICENSE": "f361ce8a6417652922281cbc002d9608de243e6d02c89034e330d78ccd694008",
+    "included/improved/skills/support-reply-review/SKILL.md": "d0ae35be16d08cd6c4655aa90390558e44170abf8fe974bef8194c8e4b051929",
+    "included/improved/skills/support-reply-review/provenance/original-SKILL.md": "b74954fe239796f8d28c0f189311b7cb7c7a6131660df07da9c8f916edb21538"
+  },
+  "artifacts": {
+    "activation.json": "dd33bac7393c12f49131f47d48a787b55e1c311da3270a5cd7d86ccb5e85fc81",
+    "attachments.json": "7ec6cd48bbbfc6cbc35d3432cbee002acccc49db13489f6eb5043313adf3694a",
+    "controls.py": "b2fdfc7cc7e81aeee72dd1449114c1a7cfd3b89ec36d57d630ee489292f0205d",
+    "prompts.json": "9d85aa5f782d7cf6096c8979c53b87aded0471ed20f12edc345d09d308a2c03c",
+    "protocol.md": "c55d4cc7c67a6eb25faa83612f175dda92dfaad67e48bbc479f7a3eca8f6e336",
+    "README.md": "effc07128d8aea333ae781918d826118d29ee5597672e5fa7725a68ad6afed09",
+    "routing.json": "7714e1b813353fd23b27bae13c461ffc1096061c18920c027437958765068c6e"
+  },
+  "model_inferences": 0,
+  "model_efficacy_established": false
+}

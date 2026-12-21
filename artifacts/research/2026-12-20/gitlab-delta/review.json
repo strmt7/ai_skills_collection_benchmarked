@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "58f3da91fc741ec56c75a10c6292a9d4ef86b295",
+  "source_sha256": {
+    "docs/native-source-topology.md": "4e1b5f2d5d0042e819d77d234d2d442233c67b137a57917e79fdcea8bdf14d65",
+    "artifacts/research/2026-12-20/gitlab-delta/reproduce.py": "b0571940f65b038fdfd49ce26f552394f7c1da5f82d57f8b280af655d6506822",
+    "artifacts/research/2026-12-20/gitlab-delta/observed.json": "3b786f36ca100202dacc4155b0a465a205be8c6cd039ae343c55af6e102c559b",
+    "artifacts/research/2026-12-03/gitlab-source-handoff/reproduce.py": "be99fb21352d81e7bcc6821c98e4eb95e72d2f22c3993245f4867679393ad6b9",
+    "artifacts/research/2026-12-03/gitlab-source-handoff/controls.json": "604969a6466513b79882a017c3e07236bf6687cdbadcc9d5e4a136b82d1758be",
+    "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/reproduce.py": "566f3be968c3dbfb7c1e17f0a6fabc579cbd6d176883b18363dbd971a489716f",
+    "tools/transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+    "tools/transfer_benchmark_topology.py": "a24bd8f5fefce11fe3d3213c0721f2ecbd44991d3745679c6840e52f6fb84236",
+    "tools/_trial_collection_policy.py": "73150c139d5b46117b2bc0531947e342db17ddcc58c260b6e142ec07701fc0c6",
+    "tools/_trial_protocol.py": "dd65ef1ab2ca50003504647ba14f9fb7b6fcbffcd2f8c4777dba940cc2c5e885",
+    "tests/test_transfer_benchmark_topology.py": "c15c75a56de922b6d2ce422111df2d47816e16f232df6dad92a6972396dd38a2",
+    "tests/test_transfer_benchmark_submission.py": "bb33b44f52c42fa7de108ed9d3a39fa93309e8b7390f61ff0a31371382ba5a30"
+  },
+  "artifacts": {
+    "observed.json": "3b786f36ca100202dacc4155b0a465a205be8c6cd039ae343c55af6e102c559b"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_transfer_benchmark_topology.py tests/test_transfer_benchmark_submission.py",
+  "linux_passed": {
+    "tests.test_transfer_benchmark_topology": 32,
+    "tests.test_transfer_benchmark_submission": 31
+  },
+  "scope": "Reconstructed the modified pinned GitLab source from a nonempty baseline. A 33-byte increase needed a larger common policy. The archive contained two byte writes. One separate executable-mode change came through the topology. All 65,787 Git blob identities and modes were checked after materialization. Synthetic transfer control only. No subject isolation, model inference or grader score."
+}

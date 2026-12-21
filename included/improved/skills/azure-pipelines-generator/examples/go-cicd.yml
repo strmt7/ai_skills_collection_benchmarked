@@ -235,14 +235,11 @@ stages:
                     command: 'rollout'
                     arguments: 'status deployment/go-app --timeout=5m'
 
-            postDeploy:
+            postRouteTraffic:
               steps:
-                - script: |
-                    echo "Running smoke tests against staging"
-                    curl -f https://staging.example.com/health || exit 1
-                  displayName: 'Health check'
-                  timeoutInMinutes: 5
-                  continueOnError: true
+                - template: templates/check-health.yml
+                  parameters:
+                    url: https://staging.example.com/health
 
             on:
               failure:
@@ -303,19 +300,17 @@ stages:
                     command: 'rollout'
                     arguments: 'status deployment/go-app --timeout=5m'
 
-            postDeploy:
+            postRouteTraffic:
               steps:
-                - script: |
-                    echo "Running production health check"
-                    curl -f https://api.example.com/health || exit 1
-                  displayName: 'Production health check'
-                  timeoutInMinutes: 5
+                - template: templates/check-health.yml
+                  parameters:
+                    url: https://api.example.com/health
 
             on:
               failure:
                 steps:
-                  - script: echo "Production deployment failed - initiating rollback notification"
-                    displayName: 'Rollback on failure'
+                  - script: echo "Production deployment failed"
+                    displayName: 'Failure notification'
 
               success:
                 steps:

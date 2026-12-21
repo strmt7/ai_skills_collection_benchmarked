@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "11c889aea3e56e3aad60e71af069955de8691b53",
+  "source_sha256": {
+    "tools/package_skills.py": "998864af65ac10cd5aab6ea91410af4cb54095a85960c2b6a876592ab704c83c",
+    "tools/_overlay_inventory.py": "9f1ee38990a9e666fc1da1928de996bc38aa2d243375534c7db60aa6a6170c13",
+    "tests/test_package_skills.py": "106b0b6da8fe5b7346a856afb37f71ede37348ffecccfcd434a8ddfdba14a0dc",
+    "docs/installation.md": "fc6f5f08f359dcea643e7225baaae93fad8729e0c5979ecb9848f30f07cbfc0b"
+  },
+  "prior_sha256": {
+    "tools/package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6",
+    "tools/_overlay_inventory.py": "79139397b1ec1bcd684cdc2742a50055c27067a61ab863243a93494d93c01602",
+    "tests/test_package_skills.py": "adf1a4377a204435791b5f26e4ca813c11a49cf8aa5fa905b7864c1c31a39c90",
+    "docs/installation.md": "2e999615b08c2eebc6f38b004741ca47f978ca3ceafdf78c8032a7a606479a3d"
+  },
+  "artifacts": {
+    "README.md": "3eae359bbd94153024885859516ef808ebca114a74a1ae772224a6d79efb28fc",
+    "controls.json": "d2486345ef273383ada2376c8d34032f6a87806030749f22b9432ebd2000f0e4"
+  },
+  "model_attempts": 0
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "01f89ba01fa59e57d8b96227d3b55982d276ca4d",
+  "source_sha256": {
+    "tests/test_skillret_test.py": "f2d4a4dba8045b3e5069f2e434177b7f23d20fecec81fc2a19ae5f4d24d4456d",
+    "docs/recognized-skill-benchmarks.md": "5f91d66fb2623db1729bcfd4a79a35e11af88de1a4f908dff09914299e9a7847",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_skillret_test.py",
+  "platforms": {
+    "Windows": {
+      "passed": 20
+    },
+    "Linux": {
+      "passed": 20
+    }
+  },
+  "scope": "Exploratory breakdown of the original SKILLRET test comparison by number of labeled skills. Replayed both rankers and publisher grading on Windows before updating the guide. The hits and scores matched the original files byte for byte. Checked complete sets directly against both prediction files and the publisher labels, then recomputed the guide table from frozen hit masks. The regression rejected a draft that used the top fifteen count in the top ten column. No change to ranking, labels or protocol. This does not measure agent task completion.",
+  "study_inputs": {
+    "hits.tsv": "45f6f6a596d511799ac461783d08a911acffb455f4173aff0833e41527229655",
+    "scores.json": "71550a6e298daedbde1132bf692d0ab827e7256fc1aa59dde8d438bc5c1d7f44",
+    "replay.py": "9441cdfab7a62af19ea70c81d77d79558c1528e37579d0a4df04acd7ac73b982",
+    "verify.py": "08b1b9760a2d6f541e22fe8c95ec2fe2f04b430c71a2fdf9439aa6d90434fe3d"
+  }
+}

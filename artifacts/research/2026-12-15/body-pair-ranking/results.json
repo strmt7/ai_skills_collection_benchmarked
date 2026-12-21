@@ -1,0 +1,783 @@
+{
+  "inputs": {
+    "qrels": "7480dbf936eeee9905c752a681b029bae8e13f67dcacdf4b716684ca21da83e1",
+    "queries": "e1189e402c74d11ba57af3bbc60308cc4a9b51f29f2de265e541d0599067624c",
+    "skills": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b"
+  },
+  "methods": {
+    "previous": "599601e1f3ec30ef0cf9ea3518abd0dbeda3dc80d3db551a8bc86e4bc0db79bb",
+    "current": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8"
+  },
+  "protocol_sha256": "53951f082bdfc7c128330a049837d8b6f5d536625746c25180413bbc111bedc6",
+  "hits_sha256": "23885e55fd1891cfa79d77ebb1951e09a4b3d75c050cbf2eb522bcf289f7a2e8",
+  "rankings": {
+    "development": {
+      "requests": "e9965733d98226b8deee50a4aa1bee00ae99a5531701c78f7bdf32b53936cdbe",
+      "pre_scoring_lists": "1d082b681cdf781374d772273a504fb24576ee51ec747cd91f0b69fc49d1bf63",
+      "previous": "2d1c1f8e04e3a638c136d1e056c0d8fc0a22541a51e742055d704e3afc5e4087",
+      "current": "57a24f97a379db71ae17a25a430009a326432ab36922a94782cbbb100d00aadb"
+    },
+    "replication": {
+      "requests": "cd1cb9fe06873034760e4865e382b125f052f6df2ee0b496f68976b0ed62d731",
+      "pre_scoring_lists": "4e1354ac4726ebef590304a24841f1026fa7b1e1168b24a30a1531d209c8213e",
+      "previous": "16be6f9e3870e655062e3fc258051c11816315ae1e9af3cddd9cfef36efb69da",
+      "current": "8736f9d31d7842bc5bb445e79483c543568f8388182336f4408d29e58ae86945"
+    }
+  },
+  "results": {
+    "development": {
+      "all": {
+        "count": 4096,
+        "3": {
+          "previous": {
+            "ndcg": 0.66743773,
+            "recall": 0.63130697,
+            "complete": 1569,
+            "misses": 334,
+            "first": 3407
+          },
+          "current": {
+            "ndcg": 0.69612917,
+            "recall": 0.65812174,
+            "complete": 1665,
+            "misses": 238,
+            "first": 3534
+          },
+          "change": 0.02869144,
+          "approximate_95": [
+            0.02460893,
+            0.03277395
+          ],
+          "wins": 479,
+          "losses": 117,
+          "ties": 3500
+        },
+        "5": {
+          "previous": {
+            "ndcg": 0.68643691,
+            "recall": 0.66870117,
+            "complete": 1714,
+            "misses": 227,
+            "first": 3407
+          },
+          "current": {
+            "ndcg": 0.71399514,
+            "recall": 0.69266764,
+            "complete": 1802,
+            "misses": 151,
+            "first": 3534
+          },
+          "change": 0.02755823,
+          "approximate_95": [
+            0.02401633,
+            0.03110013
+          ],
+          "wins": 626,
+          "losses": 158,
+          "ties": 3312
+        },
+        "10": {
+          "previous": {
+            "ndcg": 0.70332109,
+            "recall": 0.70967611,
+            "complete": 1880,
+            "misses": 139,
+            "first": 3407
+          },
+          "current": {
+            "ndcg": 0.72903564,
+            "recall": 0.7290446,
+            "complete": 1969,
+            "misses": 91,
+            "first": 3534
+          },
+          "change": 0.02571455,
+          "approximate_95": [
+            0.02264275,
+            0.02878635
+          ],
+          "wins": 775,
+          "losses": 208,
+          "ties": 3113
+        }
+      },
+      "single": {
+        "count": 1411,
+        "3": {
+          "previous": {
+            "ndcg": 0.84488237,
+            "recall": 0.88022679,
+            "complete": 1242,
+            "misses": 169,
+            "first": 1120
+          },
+          "current": {
+            "ndcg": 0.87546682,
+            "recall": 0.90857548,
+            "complete": 1282,
+            "misses": 129,
+            "first": 1165
+          },
+          "change": 0.03058444,
+          "approximate_95": [
+            0.02189385,
+            0.03927503
+          ],
+          "wins": 104,
+          "losses": 26,
+          "ties": 1281
+        },
+        "5": {
+          "previous": {
+            "ndcg": 0.85659455,
+            "recall": 0.90857548,
+            "complete": 1282,
+            "misses": 129,
+            "first": 1120
+          },
+          "current": {
+            "ndcg": 0.88421989,
+            "recall": 0.929837,
+            "complete": 1312,
+            "misses": 99,
+            "first": 1165
+          },
+          "change": 0.02762534,
+          "approximate_95": [
+            0.02026169,
+            0.03498899
+          ],
+          "wins": 117,
+          "losses": 30,
+          "ties": 1264
+        },
+        "10": {
+          "previous": {
+            "ndcg": 0.86491057,
+            "recall": 0.93338058,
+            "complete": 1317,
+            "misses": 94,
+            "first": 1120
+          },
+          "current": {
+            "ndcg": 0.89100077,
+            "recall": 0.95038979,
+            "complete": 1341,
+            "misses": 70,
+            "first": 1165
+          },
+          "change": 0.0260902,
+          "approximate_95": [
+            0.01949951,
+            0.03268089
+          ],
+          "wins": 138,
+          "losses": 33,
+          "ties": 1240
+        }
+      },
+      "two": {
+        "count": 1289,
+        "3": {
+          "previous": {
+            "ndcg": 0.63855301,
+            "recall": 0.58688906,
+            "complete": 303,
+            "misses": 79,
+            "first": 1093
+          },
+          "current": {
+            "ndcg": 0.66822594,
+            "recall": 0.6128782,
+            "complete": 346,
+            "misses": 55,
+            "first": 1145
+          },
+          "change": 0.02967293,
+          "approximate_95": [
+            0.02296041,
+            0.03638544
+          ],
+          "wins": 166,
+          "losses": 43,
+          "ties": 1080
+        },
+        "5": {
+          "previous": {
+            "ndcg": 0.66053514,
+            "recall": 0.63072149,
+            "complete": 384,
+            "misses": 47,
+            "first": 1093
+          },
+          "current": {
+            "ndcg": 0.6883262,
+            "recall": 0.65283165,
+            "complete": 422,
+            "misses": 28,
+            "first": 1145
+          },
+          "change": 0.02779106,
+          "approximate_95": [
+            0.02166489,
+            0.03391724
+          ],
+          "wins": 216,
+          "losses": 56,
+          "ties": 1017
+        },
+        "10": {
+          "previous": {
+            "ndcg": 0.67869224,
+            "recall": 0.67610551,
+            "complete": 476,
+            "misses": 22,
+            "first": 1093
+          },
+          "current": {
+            "ndcg": 0.70542019,
+            "recall": 0.69550039,
+            "complete": 515,
+            "misses": 11,
+            "first": 1145
+          },
+          "change": 0.02672795,
+          "approximate_95": [
+            0.02157908,
+            0.03187682
+          ],
+          "wins": 261,
+          "losses": 76,
+          "ties": 952
+        }
+      },
+      "three": {
+        "count": 1396,
+        "3": {
+          "previous": {
+            "ndcg": 0.51475722,
+            "recall": 0.42072588,
+            "complete": 24,
+            "misses": 86,
+            "first": 1194
+          },
+          "current": {
+            "ndcg": 0.54062906,
+            "recall": 0.44675263,
+            "complete": 37,
+            "misses": 54,
+            "first": 1224
+          },
+          "change": 0.02587185,
+          "approximate_95": [
+            0.0205855,
+            0.03115819
+          ],
+          "wins": 209,
+          "losses": 48,
+          "ties": 1139
+        },
+        "5": {
+          "previous": {
+            "ndcg": 0.53836738,
+            "recall": 0.46131805,
+            "complete": 48,
+            "misses": 51,
+            "first": 1194
+          },
+          "current": {
+            "ndcg": 0.56564279,
+            "recall": 0.48973257,
+            "complete": 68,
+            "misses": 24,
+            "first": 1224
+          },
+          "change": 0.02727541,
+          "approximate_95": [
+            0.02273017,
+            0.03182065
+          ],
+          "wins": 293,
+          "losses": 72,
+          "ties": 1031
+        },
+        "10": {
+          "previous": {
+            "ndcg": 0.56273643,
+            "recall": 0.51456543,
+            "complete": 87,
+            "misses": 23,
+            "first": 1194
+          },
+          "current": {
+            "ndcg": 0.58713557,
+            "recall": 0.53629417,
+            "complete": 113,
+            "misses": 10,
+            "first": 1224
+          },
+          "change": 0.02439914,
+          "approximate_95": [
+            0.02061938,
+            0.02817891
+          ],
+          "wins": 376,
+          "losses": 99,
+          "ties": 921
+        }
+      },
+      "multiple": {
+        "count": 2685,
+        "3": {
+          "previous": {
+            "ndcg": 0.57418842,
+            "recall": 0.50049659,
+            "complete": 327,
+            "misses": 165,
+            "first": 2287
+          },
+          "current": {
+            "ndcg": 0.60188507,
+            "recall": 0.52650528,
+            "complete": 383,
+            "misses": 109,
+            "first": 2369
+          },
+          "change": 0.02769665,
+          "approximate_95": [
+            0.02346141,
+            0.03193188
+          ],
+          "wins": 375,
+          "losses": 91,
+          "ties": 2219
+        },
+        "5": {
+          "previous": {
+            "ndcg": 0.597017,
+            "recall": 0.54264432,
+            "complete": 432,
+            "misses": 98,
+            "first": 2287
+          },
+          "current": {
+            "ndcg": 0.62453997,
+            "recall": 0.56803228,
+            "complete": 490,
+            "misses": 52,
+            "first": 2369
+          },
+          "change": 0.02752296,
+          "approximate_95": [
+            0.02375084,
+            0.03129509
+          ],
+          "wins": 509,
+          "losses": 128,
+          "ties": 2048
+        },
+        "10": {
+          "previous": {
+            "ndcg": 0.61840386,
+            "recall": 0.5921167,
+            "complete": 563,
+            "misses": 45,
+            "first": 2287
+          },
+          "current": {
+            "ndcg": 0.643921,
+            "recall": 0.61272502,
+            "complete": 628,
+            "misses": 21,
+            "first": 2369
+          },
+          "change": 0.02551714,
+          "approximate_95": [
+            0.02235959,
+            0.02867469
+          ],
+          "wins": 637,
+          "losses": 175,
+          "ties": 1873
+        }
+      }
+    },
+    "replication": {
+      "all": {
+        "count": 4096,
+        "3": {
+          "previous": {
+            "ndcg": 0.64526047,
+            "recall": 0.60949707,
+            "complete": 1451,
+            "misses": 382,
+            "first": 3332
+          },
+          "current": {
+            "ndcg": 0.67583555,
+            "recall": 0.63553874,
+            "complete": 1542,
+            "misses": 301,
+            "first": 3483
+          },
+          "change": 0.03057508,
+          "approximate_95": [
+            0.02640708,
+            0.03474308
+          ],
+          "wins": 539,
+          "losses": 141,
+          "ties": 3416
+        },
+        "5": {
+          "previous": {
+            "ndcg": 0.66523602,
+            "recall": 0.64823405,
+            "complete": 1599,
+            "misses": 279,
+            "first": 3332
+          },
+          "current": {
+            "ndcg": 0.69456666,
+            "recall": 0.67211914,
+            "complete": 1693,
+            "misses": 213,
+            "first": 3483
+          },
+          "change": 0.02933065,
+          "approximate_95": [
+            0.0256656,
+            0.03299569
+          ],
+          "wins": 692,
+          "losses": 192,
+          "ties": 3212
+        },
+        "10": {
+          "previous": {
+            "ndcg": 0.68267686,
+            "recall": 0.69124349,
+            "complete": 1794,
+            "misses": 180,
+            "first": 3332
+          },
+          "current": {
+            "ndcg": 0.71068122,
+            "recall": 0.71158854,
+            "complete": 1884,
+            "misses": 141,
+            "first": 3483
+          },
+          "change": 0.02800436,
+          "approximate_95": [
+            0.02473379,
+            0.03127493
+          ],
+          "wins": 844,
+          "losses": 263,
+          "ties": 2989
+        }
+      },
+      "single": {
+        "count": 1351,
+        "3": {
+          "previous": {
+            "ndcg": 0.81720617,
+            "recall": 0.85862324,
+            "complete": 1160,
+            "misses": 191,
+            "first": 1024
+          },
+          "current": {
+            "ndcg": 0.85277965,
+            "recall": 0.88527017,
+            "complete": 1196,
+            "misses": 155,
+            "first": 1087
+          },
+          "change": 0.03557348,
+          "approximate_95": [
+            0.02633975,
+            0.04480721
+          ],
+          "wins": 124,
+          "losses": 29,
+          "ties": 1198
+        },
+        "5": {
+          "previous": {
+            "ndcg": 0.82928191,
+            "recall": 0.88749075,
+            "complete": 1199,
+            "misses": 152,
+            "first": 1024
+          },
+          "current": {
+            "ndcg": 0.86504442,
+            "recall": 0.91487787,
+            "complete": 1236,
+            "misses": 115,
+            "first": 1087
+          },
+          "change": 0.03576251,
+          "approximate_95": [
+            0.027641,
+            0.04388402
+          ],
+          "wins": 146,
+          "losses": 35,
+          "ties": 1170
+        },
+        "10": {
+          "previous": {
+            "ndcg": 0.83963159,
+            "recall": 0.91857883,
+            "complete": 1241,
+            "misses": 110,
+            "first": 1024
+          },
+          "current": {
+            "ndcg": 0.87303292,
+            "recall": 0.93930422,
+            "complete": 1269,
+            "misses": 82,
+            "first": 1087
+          },
+          "change": 0.03340134,
+          "approximate_95": [
+            0.0260882,
+            0.04071447
+          ],
+          "wins": 165,
+          "losses": 42,
+          "ties": 1144
+        }
+      },
+      "two": {
+        "count": 1348,
+        "3": {
+          "previous": {
+            "ndcg": 0.60699842,
+            "recall": 0.55526706,
+            "complete": 264,
+            "misses": 115,
+            "first": 1101
+          },
+          "current": {
+            "ndcg": 0.63427862,
+            "recall": 0.57974777,
+            "complete": 303,
+            "misses": 88,
+            "first": 1145
+          },
+          "change": 0.0272802,
+          "approximate_95": [
+            0.02066904,
+            0.03389135
+          ],
+          "wins": 180,
+          "losses": 54,
+          "ties": 1114
+        },
+        "5": {
+          "previous": {
+            "ndcg": 0.62816139,
+            "recall": 0.59681009,
+            "complete": 338,
+            "misses": 77,
+            "first": 1101
+          },
+          "current": {
+            "ndcg": 0.65377819,
+            "recall": 0.61795252,
+            "complete": 377,
+            "misses": 59,
+            "first": 1145
+          },
+          "change": 0.0256168,
+          "approximate_95": [
+            0.0199897,
+            0.0312439
+          ],
+          "wins": 232,
+          "losses": 72,
+          "ties": 1044
+        },
+        "10": {
+          "previous": {
+            "ndcg": 0.64717063,
+            "recall": 0.64465875,
+            "complete": 435,
+            "misses": 45,
+            "first": 1101
+          },
+          "current": {
+            "ndcg": 0.67341729,
+            "recall": 0.66691395,
+            "complete": 483,
+            "misses": 33,
+            "first": 1145
+          },
+          "change": 0.02624666,
+          "approximate_95": [
+            0.02112578,
+            0.03136754
+          ],
+          "wins": 293,
+          "losses": 96,
+          "ties": 959
+        }
+      },
+      "three": {
+        "count": 1397,
+        "3": {
+          "previous": {
+            "ndcg": 0.51589655,
+            "recall": 0.42090193,
+            "complete": 27,
+            "misses": 76,
+            "first": 1207
+          },
+          "current": {
+            "ndcg": 0.54481713,
+            "recall": 0.44786447,
+            "complete": 43,
+            "misses": 58,
+            "first": 1251
+          },
+          "change": 0.02892058,
+          "approximate_95": [
+            0.02354672,
+            0.03429444
+          ],
+          "wins": 235,
+          "losses": 58,
+          "ties": 1104
+        },
+        "5": {
+          "previous": {
+            "ndcg": 0.54236601,
+            "recall": 0.46647578,
+            "complete": 62,
+            "misses": 50,
+            "first": 1207
+          },
+          "current": {
+            "ndcg": 0.56906015,
+            "recall": 0.48962062,
+            "complete": 80,
+            "misses": 39,
+            "first": 1251
+          },
+          "change": 0.02669415,
+          "approximate_95": [
+            0.02177514,
+            0.03161315
+          ],
+          "wins": 314,
+          "losses": 85,
+          "ties": 998
+        },
+        "10": {
+          "previous": {
+            "ndcg": 0.56515112,
+            "recall": 0.51634455,
+            "complete": 118,
+            "misses": 25,
+            "first": 1207
+          },
+          "current": {
+            "ndcg": 0.58963227,
+            "recall": 0.53447864,
+            "complete": 132,
+            "misses": 26,
+            "first": 1251
+          },
+          "change": 0.02448115,
+          "approximate_95": [
+            0.02030428,
+            0.02865801
+          ],
+          "wins": 386,
+          "losses": 125,
+          "ties": 886
+        }
+      },
+      "multiple": {
+        "count": 2745,
+        "3": {
+          "previous": {
+            "ndcg": 0.56063437,
+            "recall": 0.48688525,
+            "complete": 291,
+            "misses": 191,
+            "first": 2308
+          },
+          "current": {
+            "ndcg": 0.5887494,
+            "recall": 0.51262902,
+            "complete": 346,
+            "misses": 146,
+            "first": 2396
+          },
+          "change": 0.02811503,
+          "approximate_95": [
+            0.02387071,
+            0.03235934
+          ],
+          "wins": 415,
+          "losses": 112,
+          "ties": 2218
+        },
+        "5": {
+          "previous": {
+            "ndcg": 0.58449795,
+            "recall": 0.53047966,
+            "complete": 400,
+            "misses": 127,
+            "first": 2308
+          },
+          "current": {
+            "ndcg": 0.61066304,
+            "recall": 0.55264117,
+            "complete": 457,
+            "misses": 98,
+            "first": 2396
+          },
+          "change": 0.02616509,
+          "approximate_95": [
+            0.02243704,
+            0.02989314
+          ],
+          "wins": 546,
+          "losses": 157,
+          "ties": 2042
+        },
+        "10": {
+          "previous": {
+            "ndcg": 0.60542883,
+            "recall": 0.57935641,
+            "complete": 553,
+            "misses": 70,
+            "first": 2308
+          },
+          "current": {
+            "ndcg": 0.63077697,
+            "recall": 0.59951427,
+            "complete": 615,
+            "misses": 59,
+            "first": 2396
+          },
+          "change": 0.02534815,
+          "approximate_95": [
+            0.02205578,
+            0.02864051
+          ],
+          "wins": 679,
+          "losses": 221,
+          "ties": 1845
+        }
+      }
+    }
+  }
+}

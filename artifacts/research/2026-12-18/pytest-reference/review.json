@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "48ca6c7636312eb306efb979fddb0d4c14429eac",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "e17466ddfdd1dca9210c19f4f680d60259858d31a3f134d23c67eebe1b124c87",
+    "included/improved/skills/pytest-split-coverage/scripts/partition.py": "5980e651b76c24a47df876e979aec6ab1e80c4e3a68ee0c1cf6ad1c08b0423cc",
+    "included/improved/skills/pytest-split-coverage/SKILL.md": "e6a363e7541ef089c30a702470a0861c1501a451002f7f4b81c47d9e9991b767",
+    "docs/skill-limitations.md": "cb320828aac4f9ec3ac800588929098224b988ce3fdde45ed38352a40fb31e38",
+    "tests/test_python_delivery.py": "e9241eaba99b6db81c172eac92f6b9e5fa6e209b182fc895696eae41a70a1066"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "11c0ffc4f3135507049bbd29ab40594c63270a52cfd2b733ec1f63db7814e003",
+    "included/improved/skills/pytest-split-coverage/scripts/partition.py": "61eb23f119cfc8ddea19ca75bcbdb82f8cd195c3a1fc892da9861700ed56202f",
+    "included/improved/skills/pytest-split-coverage/SKILL.md": "13128635667c33c1fba969edb7cf8a60b158af39fcf6b84bfcf615368a2342f1",
+    "docs/skill-limitations.md": "ae08eb5754bc295f04e9cedd3cb48b4dd783d803e219536faa35187cf01d0eae",
+    "tests/test_python_delivery.py": "5ddc2e246b43742fdbd78946ed5456c867750e1fa842cff72a428e48c6992d08"
+  },
+  "artifacts": {
+    "README.md": "1ddcec6252d0ce896fabebc94d789362ec519c5dece4ddf0a4f3d4011c635eab",
+    "matrix.json": "e2fd1aec3ce8eb1ad9893d592bec6bc3adcf30be5f26d67d1b29653e51bb3ae8",
+    "probe.py": "18bc0394f9bdfae77b1a731290ce74f05c43146e4c3aa92ada3711a80fdc9bf1"
+  },
+  "sources": [
+    {
+      "native_url": "https://docs.pytest.org/en/stable/reference/reference.html",
+      "native_result_sha256": "46a0539f66c964e4788af9731859e69965b7c52721dd70ddbf6463ae53f3ab32",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "5e8bcf671ad59909560edd55d90291041010c582",
+  "source_sha256": {
+    "toolchains/bootstrap/codex.json": "e60badfeee31ea964a06a346d040e55e4d349cfa596aab4536838a5755af10e0",
+    "toolchains/bootstrap/README.md": "98d401c0d3ec7f3cd224fb31b0425d748b41c0f903d54e75a50a73ba5181e14d",
+    "docs/native-benchmark-controller.md": "eb4934432765e2d7d6d6e145179b4f6c9d8f8d115a01b490a01965d1e27d97a4",
+    "docs/development-status.md": "d70f10f9a23c00647aed9b32eab41d30d91a1e259b0635b87f367337f22e7bd7"
+  },
+  "prior_sha256": {
+    "toolchains/bootstrap/codex.json": "328c8cdec25c558685a03618fb0479e42b10d732d065f8101ee2a379692675e3",
+    "toolchains/bootstrap/README.md": "1e78735a52fdeeca2b8846a0bedf457862d7afb8f8b956ba3557d67c06a2f2ca",
+    "docs/native-benchmark-controller.md": "e3e7acd677c1116cde57fb58e26419835f5bd811cb65acd0615a2e5a47c438e1",
+    "docs/development-status.md": "3e948bd470bdc135a62128a1724344485662a464ecdf441a9cc2b7ec0ef35f8f"
+  },
+  "artifacts": {
+    "README.md": "45b4f4c565e73395b1659d085f9e5bebeb18f86fd067b3202c89d5f985ea7986",
+    "controls.json": "8224315955244a7f161594a83d64d3ca475a4ae58982c23f20919f16282aba77"
+  },
+  "sources": [
+    "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+    "https://registry.npmjs.org/@openai/codex/-/codex-0.179.0-win32-x64.tgz",
+    "https://learn.chatgpt.com/docs/build-skills"
+  ],
+  "model_attempts": 0
+}

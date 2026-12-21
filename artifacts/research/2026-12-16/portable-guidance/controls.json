@@ -1,0 +1,109 @@
+{
+  "search": {
+    "after": {
+      "changed": {
+        "paths": [
+          "src/api.txt"
+        ],
+        "status": 0
+      },
+      "leading_dash": {
+        "paths": [
+          "src/api.txt"
+        ],
+        "status": 0
+      },
+      "literal": {
+        "paths": [],
+        "status": 1
+      },
+      "missing": {
+        "paths": [],
+        "status": 1
+      },
+      "pattern": {
+        "paths": [
+          "src/other.txt"
+        ],
+        "status": 0
+      },
+      "staged": {
+        "paths": [
+          "src/api.txt"
+        ],
+        "status": 0
+      },
+      "untracked": {
+        "paths": [
+          "src/local.txt"
+        ],
+        "status": 0
+      }
+    },
+    "initial": [
+      "src/api.txt"
+    ],
+    "invalid_pattern": 128
+  },
+  "tests": {
+    "clean": {
+      "collected": [
+        "negative-batch",
+        "negative-direct",
+        "one-batch",
+        "one-direct",
+        "zero-batch",
+        "zero-direct"
+      ],
+      "exit_code": 0,
+      "failed": []
+    },
+    "shared": {
+      "collected": [
+        "negative-batch",
+        "negative-direct",
+        "one-batch",
+        "one-direct",
+        "zero-batch",
+        "zero-direct"
+      ],
+      "exit_code": 1,
+      "failed": [
+        "zero-batch",
+        "zero-direct"
+      ]
+    },
+    "wrapper": {
+      "collected": [
+        "negative-batch",
+        "negative-direct",
+        "one-batch",
+        "one-direct",
+        "zero-batch",
+        "zero-direct"
+      ],
+      "exit_code": 1,
+      "failed": [
+        "zero-batch"
+      ]
+    }
+  },
+  "timing": {
+    "parity": [
+      true,
+      false
+    ],
+    "scope": [
+      {
+        "calls": 15,
+        "setup_calls": 3,
+        "setup_inside_timer": false
+      },
+      {
+        "calls": 15,
+        "setup_calls": 15,
+        "setup_inside_timer": true
+      }
+    ]
+  }
+}

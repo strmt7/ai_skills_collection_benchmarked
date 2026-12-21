@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "prior_tree": "59ee83bb38f355e6354a37f6a806e5edf6c61791",
+  "source": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions?tabs=yaml%2Cstages&view=azure-devops",
+  "source_sha256": "cecccdfa4ed5bc0445395121b583e125be77480edee552d78e7831bdf69f1ada",
+  "before": {
+    "web_app_tasks": 0,
+    "health_checks": 0
+  },
+  "after": {
+    "web_app_tasks": 2,
+    "health_checks": 2
+  },
+  "files": {
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "64392c2c21deb4a57994e3c98ebb3201a5c5067ef157d8153fc5cc62d6ef8846",
+    "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml": "78d88469116b2384ba2148526eaf327cc04b88e00b6db08f95aed2aa42ff43f4",
+    "data/improved_skills_manifest.json": "78dceddda07555433cca64fa10f494b11163ef8a8e108f046ec082a93cfcb566",
+    "tests/test_azure_pipeline_examples.py": "29b273725c1ae651f2045fb8321ac7d4ac103f749abda2ea86d6c2a1ce68be28"
+  },
+  "scope": "Static task, branch, dependency, artifact and endpoint checks in tests/test_azure_pipeline_examples.py. No hosted deployment, Azure expression evaluation or model attempt."
+}

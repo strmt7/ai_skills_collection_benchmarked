@@ -5,7 +5,9 @@ from __future__ import annotations
 import io
 import os
 import stat
-from dataclasses import dataclass, replace
+import sys
+from collections.abc import Iterator
+from dataclasses import dataclass, field, replace
 from pathlib import Path, PurePath, PureWindowsPath
 from typing import TYPE_CHECKING, Any
 
@@ -14,6 +16,8 @@ if TYPE_CHECKING:
 
 STORES = {"file", "keyring", "auto"}
 HOME_REJECTIONS = {
+    "shared_user_skills_not_empty": "The Windows user has a populated shared skills directory",
+    "skills_directory_not_empty": "Native sign-in storage contains a populated skills directory",
     "global_instructions_present": "Native sign-in storage contains global instructions outside the benchmark conditions",
     "global_rules_present": "Native sign-in storage contains execution rules outside the benchmark conditions",
 }
@@ -63,6 +67,23 @@ class NativeSignin:
     home: Path
     store: str
     status_process: dict[str, Any]
+    # Live observation only. Archived contexts must never inspect the replay host.
+    initial_directory: os.stat_result | None = field(default=None, repr=False, compare=False)
+
+    def check_directory(self) -> None:
+        """Check the selected directory identity without comparing mutable timestamps."""
+        try:
+            current = self.home.lstat()
+        except FileNotFoundError:
+            raise TrialProfileChanged from None
+        if self.initial_directory is None or not os.path.samestat(self.initial_directory, current):
+            raise TrialProfileChanged
+
+    def check_profile(self) -> None:
+        """Reject newly observed instructions at the execution boundaries."""
+        self.check_directory()
+        if next(trial_context_issues(self.home), None) is not None:
+            raise TrialProfileChanged
 
     def record(self) -> dict[str, Any]:
         return {
@@ -217,15 +238,25 @@ def read_signin_status(context: TrialContext, home: Path, store: str) -> dict[st
     return process
 
 
+class TrialProfileChanged(ValueError):
+    """A signed-in attempt no longer has the admitted profile context."""
+
+    def __init__(self) -> None:
+        super().__init__("Trial profile changed during the attempt")
+
+
 def bind_signin(context: TrialContext, declaration: dict[str, str]) -> TrialContext:
     """Admit a ChatGPT sign-in from an independent profile for trial execution."""
     home = signin_home(context, declaration)
     store = declaration["credential_store"]
+    initial = home.lstat()
     require_independent_home(home)
     process = read_signin_status(context, home, store)
+    signin = NativeSignin(home, store, process, initial)
+    signin.check_directory()
     require_independent_home(home)
     environment = {**context.controller_environment, "CODEX_HOME": str(home)}
-    return replace(context, controller_environment=environment, signin=NativeSignin(home, store, process))
+    return replace(context, controller_environment=environment, signin=signin)
 
 
 def global_instructions_present(home: Path) -> bool:
@@ -252,9 +283,52 @@ def global_rules_present(home: Path) -> bool:
         return any(Path(entry.name).suffix == ".rules" and entry.is_file(follow_symlinks=False) for entry in entries)
 
 
-def require_independent_home(home: Path) -> None:
-    """Require only declared profile context and preserve the normal execution policy."""
+def profile_context_issues(home: Path) -> Iterator[str]:
+    """Report undeclared context by category without reading files or exposing entry names."""
     if global_instructions_present(home):
-        raise SigninAdmissionError({"admitted": False, "mode": "not_checked", "reason": "global_instructions_present"})
+        yield "global_instructions_present"
     if global_rules_present(home):
-        raise SigninAdmissionError({"admitted": False, "mode": "not_checked", "reason": "global_rules_present"})
+        yield "global_rules_present"
+    if _populated(home / "skills"):
+        yield "skills_directory_not_empty"
+
+
+def _populated(directory: Path) -> bool:
+    from _windows_appcontainer import checked_path
+
+    skills = checked_path(directory)
+    try:
+        skills.lstat()
+    except FileNotFoundError:
+        return False
+    with os.scandir(skills) as entries:
+        return next(entries, None) is not None
+
+
+def shared_user_skills() -> Path | None:
+    """The native Windows client also discovers skills outside CODEX_HOME."""
+    if sys.platform != "win32":
+        return None
+    from _trial_context import windows_user_profile
+
+    return windows_user_profile() / ".agents" / "skills"
+
+
+def shared_skills_populated() -> bool | None:
+    """Return None where the Windows shared discovery root does not apply."""
+    shared = shared_user_skills()
+    return None if shared is None else _populated(shared)
+
+
+def trial_context_issues(home: Path) -> Iterator[str]:
+    """Keep host discovery separate from observations of a nominated profile alone."""
+    yield from profile_context_issues(home)
+    if shared_skills_populated():
+        yield "shared_user_skills_not_empty"
+
+
+def require_independent_home(home: Path) -> None:
+    """Reject the first profile issue before and after the native status check."""
+    reason = next(trial_context_issues(home), None)
+    if reason is not None:
+        raise SigninAdmissionError({"admitted": False, "mode": "not_checked", "reason": reason})

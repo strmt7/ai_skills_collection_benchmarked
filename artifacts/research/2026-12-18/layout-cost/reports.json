@@ -1,0 +1,415 @@
+{
+  "experiment": {
+    "plan": {
+      "1": {
+        "order": [
+          "direct",
+          "library"
+        ],
+        "skills": [
+          "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md"
+        ]
+      },
+      "4": {
+        "order": [
+          "library",
+          "direct"
+        ],
+        "skills": [
+          "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+          "anthropics-skills-skills-skill-creator-skill-md",
+          "microsoft-skills-github-plugins-azure-sdk-typescript-skills-react-flow-node-ts-skill-md",
+          "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md"
+        ]
+      },
+      "48": {
+        "order": [
+          "library",
+          "direct"
+        ],
+        "skills": [
+          "affaan-m-everything-claude-code-agents-skills-api-design-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-bun-runtime-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+          "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md",
+          "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md",
+          "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md",
+          "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+          "anthropics-skills-skills-mcp-builder-skill-md",
+          "anthropics-skills-skills-skill-creator-skill-md",
+          "anthropics-skills-skills-webapp-testing-skill-md",
+          "composio-community-support-skills-qa-response-skill-md",
+          "k-dense-ai-scientific-agent-skills-scientific-skills-optimize-for-gpu-skill-md",
+          "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-cosmos-py-skill-md",
+          "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md",
+          "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md",
+          "microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md",
+          "microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md",
+          "microsoft-skills-github-plugins-azure-sdk-typescript-skills-react-flow-node-ts-skill-md",
+          "microsoft-skills-github-plugins-azure-sdk-typescript-skills-zustand-store-ts-skill-md",
+          "microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md",
+          "microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md",
+          "trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md",
+          "trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md",
+          "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-atheris-skill-md",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-coverage-analysis-skill-md",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-libfuzzer-skill-md",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-ruzzy-skill-md",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-wycheproof-skill-md",
+          "trailofbits-skills-plugins-trailmark-skills-genotoxic-skill-md",
+          "trailofbits-skills-plugins-trailmark-skills-vector-forge-skill-md",
+          "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md",
+          "zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md",
+          "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md",
+          "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+          "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md",
+          "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+          "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+          "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md"
+        ]
+      },
+      "8": {
+        "order": [
+          "direct",
+          "library"
+        ],
+        "skills": [
+          "affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md",
+          "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+          "anthropics-skills-skills-skill-creator-skill-md",
+          "anthropics-skills-skills-webapp-testing-skill-md",
+          "microsoft-skills-github-plugins-azure-sdk-typescript-skills-react-flow-node-ts-skill-md",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-atheris-skill-md",
+          "trailofbits-skills-plugins-testing-handbook-skills-skills-coverage-analysis-skill-md",
+          "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md"
+        ]
+      }
+    },
+    "target": "python-ordered-work",
+    "tree": "05ed047e5c315759757dafa4d305f67af6ab7be4"
+  },
+  "reports": {
+    "1": {
+      "bytes_saved_with_project_by_library": -215,
+      "environment": {
+        "client_sha256": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+        "controller_sha256": "24cf7322aba9817cfa5ea1b7ec6f5a735be77a43a96e828f32b721ed802c5837",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "cpu_count": 1,
+          "executable_workspace": true,
+          "memory_bytes": 1073741824,
+          "pids_limit": 80,
+          "repository_bytes": 134217728,
+          "repository_executable": true,
+          "repository_workspace": true,
+          "task_workspace": false,
+          "tmpfs_bytes": 536870912
+        },
+        "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305"
+      },
+      "layouts": {
+        "direct": {
+          "activation_target": "python-ordered-work",
+          "clean_requests_sha256": "586d09254a2aeb766ad47e032c157d0e3052f84cff9d2e8b0538e1476b263c5f",
+          "explicit_activation_bytes": 690,
+          "listed": 4,
+          "listing_bytes": 612,
+          "listing_with_project_bytes": 772,
+          "manifest_sha256": "b2c1ccd81e8302c15c30188c4f4cf5ef0acdfc906ca37ad2359d5f9e5b19969d",
+          "message_bytes": {
+            "active": 28193,
+            "disabled": 27503,
+            "documented": 28305,
+            "empty": 27503,
+            "exposed": 27606,
+            "hidden": 27503,
+            "installed": 27503,
+            "muted": 28082,
+            "neutral": 27533,
+            "removed": 27503,
+            "replay": 27503,
+            "restored": 27533,
+            "visible": 28145
+          },
+          "requests_sha256": "595afe860a01ba13b2ccf4f4b80203ff77e6ddb6e93e2becd0840c3866e7813e"
+        },
+        "library": {
+          "activation_target": "skill-library",
+          "clean_requests_sha256": "13f5ce1e4381661933a0256f145310f7ed92c878fb9e7711b1dff25b6b1bce3a",
+          "explicit_activation_bytes": 1370,
+          "listed": 4,
+          "listing_bytes": 600,
+          "listing_with_project_bytes": 987,
+          "manifest_sha256": "9747fc0a2d2e0be613c74259fdf2e9c5e401266a6d9e7931651b21cb62c66b55",
+          "message_bytes": {
+            "active": 28867,
+            "disabled": 27497,
+            "documented": 28520,
+            "empty": 27497,
+            "exposed": 27600,
+            "hidden": 27497,
+            "installed": 27497,
+            "muted": 28082,
+            "neutral": 27533,
+            "removed": 27497,
+            "replay": 27497,
+            "restored": 27533,
+            "visible": 28133
+          },
+          "requests_sha256": "253233f233b440b7673d60c9bc9edcaa200c698139048233469d63963bf813ec"
+        }
+      },
+      "neutral_bytes_saved_by_library": 12,
+      "ok": true,
+      "schema_version": 1,
+      "scope": "Scripted first-request message text in UTF-8 bytes. No model inference, token counts or task scores.",
+      "skills": 1,
+      "tree": "05ed047e5c315759757dafa4d305f67af6ab7be4"
+    },
+    "4": {
+      "bytes_saved_with_project_by_library": 2,
+      "environment": {
+        "client_sha256": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+        "controller_sha256": "24cf7322aba9817cfa5ea1b7ec6f5a735be77a43a96e828f32b721ed802c5837",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "cpu_count": 1,
+          "executable_workspace": true,
+          "memory_bytes": 1073741824,
+          "pids_limit": 80,
+          "repository_bytes": 134217728,
+          "repository_executable": true,
+          "repository_workspace": true,
+          "task_workspace": false,
+          "tmpfs_bytes": 536870912
+        },
+        "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305"
+      },
+      "layouts": {
+        "direct": {
+          "activation_target": "python-ordered-work",
+          "clean_requests_sha256": "dc1488443cf39812c4ff891dbe2e8f0bf6dda4165d559e4b67e301adec59165e",
+          "explicit_activation_bytes": 690,
+          "listed": 7,
+          "listing_bytes": 829,
+          "listing_with_project_bytes": 989,
+          "manifest_sha256": "3549a37fd15a31783e3f729823a44f8f3e9f9ea99294aa1f095280b15357da4f",
+          "message_bytes": {
+            "active": 28193,
+            "disabled": 27503,
+            "documented": 28522,
+            "empty": 27503,
+            "exposed": 27606,
+            "hidden": 27503,
+            "installed": 27503,
+            "muted": 28299,
+            "neutral": 27533,
+            "removed": 27503,
+            "replay": 27503,
+            "restored": 27533,
+            "visible": 28362
+          },
+          "requests_sha256": "5ef17a28099b1a3fa0ab39a63a03959b7913f5651599cac4bafb6930db8f581e"
+        },
+        "library": {
+          "activation_target": "skill-library",
+          "clean_requests_sha256": "666f9f913200aa904d4f38bab74709d7f8ff87407d9f0c29171488d5b4c0015d",
+          "explicit_activation_bytes": 1370,
+          "listed": 4,
+          "listing_bytes": 600,
+          "listing_with_project_bytes": 987,
+          "manifest_sha256": "f0c689ec3622d33cd20f0772d91b0a0a6f102e5753d9ba112c8b0622c45ecae2",
+          "message_bytes": {
+            "active": 28867,
+            "disabled": 27497,
+            "documented": 28520,
+            "empty": 27497,
+            "exposed": 27600,
+            "hidden": 27497,
+            "installed": 27497,
+            "muted": 28082,
+            "neutral": 27533,
+            "removed": 27497,
+            "replay": 27497,
+            "restored": 27533,
+            "visible": 28133
+          },
+          "requests_sha256": "c2e005b5c017ff1391c3a69304271c604850e069f11a0c76aa7d9438501da5a1"
+        }
+      },
+      "neutral_bytes_saved_by_library": 229,
+      "ok": true,
+      "schema_version": 1,
+      "scope": "Scripted first-request message text in UTF-8 bytes. No model inference, token counts or task scores.",
+      "skills": 4,
+      "tree": "05ed047e5c315759757dafa4d305f67af6ab7be4"
+    },
+    "48": {
+      "bytes_saved_with_project_by_library": 3068,
+      "environment": {
+        "client_sha256": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+        "controller_sha256": "24cf7322aba9817cfa5ea1b7ec6f5a735be77a43a96e828f32b721ed802c5837",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "cpu_count": 1,
+          "executable_workspace": true,
+          "memory_bytes": 1073741824,
+          "pids_limit": 80,
+          "repository_bytes": 134217728,
+          "repository_executable": true,
+          "repository_workspace": true,
+          "task_workspace": false,
+          "tmpfs_bytes": 536870912
+        },
+        "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305"
+      },
+      "layouts": {
+        "direct": {
+          "activation_target": "python-ordered-work",
+          "clean_requests_sha256": "483c71ab1db0437d1a25d7b9c84b8ca0b682fb655eea631e8536a69d408678d6",
+          "explicit_activation_bytes": 690,
+          "listed": 51,
+          "listing_bytes": 3895,
+          "listing_with_project_bytes": 4055,
+          "manifest_sha256": "3d4d06f8ec999da460e0c2561109f91ded3ad855be9f4f84494f8b06e34c7758",
+          "message_bytes": {
+            "active": 28193,
+            "disabled": 27503,
+            "documented": 31588,
+            "empty": 27503,
+            "exposed": 27606,
+            "hidden": 27503,
+            "installed": 27503,
+            "muted": 31365,
+            "neutral": 27533,
+            "removed": 27503,
+            "replay": 27503,
+            "restored": 27533,
+            "visible": 31428
+          },
+          "requests_sha256": "d3e8dad7d4605098367738362e89e758f9f38bd1f9bb9d7e970a0f10a669301f"
+        },
+        "library": {
+          "activation_target": "skill-library",
+          "clean_requests_sha256": "052ab06a3f31b9d784cabeeb649729e4ed3965d933a72989d880d2148c7f08e6",
+          "explicit_activation_bytes": 1370,
+          "listed": 4,
+          "listing_bytes": 600,
+          "listing_with_project_bytes": 987,
+          "manifest_sha256": "1bafe0df7d61eed65e6231b2ab896a968d087f2f0a5c72501f062edaacadf4b7",
+          "message_bytes": {
+            "active": 28867,
+            "disabled": 27497,
+            "documented": 28520,
+            "empty": 27497,
+            "exposed": 27600,
+            "hidden": 27497,
+            "installed": 27497,
+            "muted": 28082,
+            "neutral": 27533,
+            "removed": 27497,
+            "replay": 27497,
+            "restored": 27533,
+            "visible": 28133
+          },
+          "requests_sha256": "079772e17c869a030954653a208554bea4789e52ebea654859fdeae3204c7c8d"
+        }
+      },
+      "neutral_bytes_saved_by_library": 3295,
+      "ok": true,
+      "schema_version": 1,
+      "scope": "Scripted first-request message text in UTF-8 bytes. No model inference, token counts or task scores.",
+      "skills": 48,
+      "tree": "05ed047e5c315759757dafa4d305f67af6ab7be4"
+    },
+    "8": {
+      "bytes_saved_with_project_by_library": 280,
+      "environment": {
+        "client_sha256": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+        "controller_sha256": "24cf7322aba9817cfa5ea1b7ec6f5a735be77a43a96e828f32b721ed802c5837",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "cpu_count": 1,
+          "executable_workspace": true,
+          "memory_bytes": 1073741824,
+          "pids_limit": 80,
+          "repository_bytes": 134217728,
+          "repository_executable": true,
+          "repository_workspace": true,
+          "task_workspace": false,
+          "tmpfs_bytes": 536870912
+        },
+        "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305"
+      },
+      "layouts": {
+        "direct": {
+          "activation_target": "python-ordered-work",
+          "clean_requests_sha256": "01f9905ca78603425454df2e8712bdd1818d91044e02e2125a4390f0cd38388f",
+          "explicit_activation_bytes": 690,
+          "listed": 11,
+          "listing_bytes": 1107,
+          "listing_with_project_bytes": 1267,
+          "manifest_sha256": "4c72666f780e5ac486fefbf2465b6fee866c5810b0d8b176e77306211fa7fdd3",
+          "message_bytes": {
+            "active": 28193,
+            "disabled": 27503,
+            "documented": 28800,
+            "empty": 27503,
+            "exposed": 27606,
+            "hidden": 27503,
+            "installed": 27503,
+            "muted": 28577,
+            "neutral": 27533,
+            "removed": 27503,
+            "replay": 27503,
+            "restored": 27533,
+            "visible": 28640
+          },
+          "requests_sha256": "5e250f4f10ee74be78e0bd38b6a3a2c4c500e61879ad3f278b687c8770e44215"
+        },
+        "library": {
+          "activation_target": "skill-library",
+          "clean_requests_sha256": "99452476da984b19ab654150e6a16d2383f02afd950ec802afd9a7e4e6304926",
+          "explicit_activation_bytes": 1370,
+          "listed": 4,
+          "listing_bytes": 600,
+          "listing_with_project_bytes": 987,
+          "manifest_sha256": "856106a120ae057c62252c8f3b9fb91351e286dae477365a3184b97166770ca5",
+          "message_bytes": {
+            "active": 28867,
+            "disabled": 27497,
+            "documented": 28520,
+            "empty": 27497,
+            "exposed": 27600,
+            "hidden": 27497,
+            "installed": 27497,
+            "muted": 28082,
+            "neutral": 27533,
+            "removed": 27497,
+            "replay": 27497,
+            "restored": 27533,
+            "visible": 28133
+          },
+          "requests_sha256": "02ff87bf1e959cd4f63a1fcd5f5070693fe8f11f4b6a9fd71cf1250ded887cf4"
+        }
+      },
+      "neutral_bytes_saved_by_library": 507,
+      "ok": true,
+      "schema_version": 1,
+      "scope": "Scripted first-request message text in UTF-8 bytes. No model inference, token counts or task scores.",
+      "skills": 8,
+      "tree": "05ed047e5c315759757dafa4d305f67af6ab7be4"
+    }
+  }
+}

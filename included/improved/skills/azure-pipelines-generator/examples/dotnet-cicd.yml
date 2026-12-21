@@ -1,5 +1,7 @@
 # .NET CI/CD Pipeline
-# Build, test, and deploy .NET application to Azure App Service
+# App.slnx contains one web app and one single-target VSTest project with coverlet.collector.
+# Configure the Web Apps for the target runtime, supply the connection and replace both names.
+# The build artifact is an unpacked directory. Both apps must expose /health.
 
 trigger:
   branches:
@@ -9,8 +11,8 @@ trigger:
 
 variables:
   buildConfiguration: 'Release'
-  dotnetVersion: '8.x'
-  vmImageName: 'ubuntu-22.04'
+  dotnetVersion: '11.x'
+  vmImageName: 'ubuntu-24.04'
 
 stages:
   - stage: Build
@@ -28,65 +30,62 @@ stages:
               version: $(dotnetVersion)
               packageType: 'sdk'
 
-          - task: Cache@2
-            displayName: 'Cache NuGet packages'
+          - task: DotNetCoreCLI@2
+            displayName: Restore solution
             inputs:
-              key: 'nuget | "$(Agent.OS)" | **/packages.lock.json'
-              restoreKeys: |
-                nuget | "$(Agent.OS)"
-              path: $(Pipeline.Workspace)/.nuget/packages
+              command: restore
+              projects: App.slnx
 
           - task: DotNetCoreCLI@2
-            displayName: 'Restore NuGet packages'
+            displayName: Build solution
             inputs:
-              command: 'restore'
-              projects: '**/*.csproj'
-
-          - task: DotNetCoreCLI@2
-            displayName: 'Build solution'
-            inputs:
-              command: 'build'
-              projects: '**/*.csproj'
+              command: build
+              projects: App.slnx
               arguments: '--configuration $(buildConfiguration) --no-restore'
 
           - task: DotNetCoreCLI@2
-            displayName: 'Run unit tests'
+            displayName: Run VSTest and collect coverage
             inputs:
-              command: 'test'
-              projects: '**/*Tests/*.csproj'
-              arguments: '--configuration $(buildConfiguration) --no-build --collect:"XPlat Code Coverage"'
+              command: test
+              projects: tests/App.Tests/App.Tests.csproj
+              publishTestResults: false
+              arguments: >-
+                --configuration $(buildConfiguration) --no-build
+                --logger "trx;LogFileName=tests.trx"
+                --results-directory "$(Agent.TempDirectory)/dotnet-reports"
+                --collect:"XPlat Code Coverage"
+                -- RunConfiguration.TreatNoTestsAsError=true
 
           - task: PublishTestResults@2
             condition: succeededOrFailed()
-            displayName: 'Publish test results'
             inputs:
-              testResultsFormat: 'VSTest'
-              testResultsFiles: '**/*.trx'
-              mergeTestResults: true
+              testResultsFormat: VSTest
+              searchFolder: '$(Agent.TempDirectory)/dotnet-reports'
+              testResultsFiles: tests.trx
               failTaskOnFailedTests: true
+              failTaskOnFailureToPublishResults: true
+              failTaskOnMissingResultsFile: true
 
-          - task: PublishCodeCoverageResults@1
+          - task: PublishCodeCoverageResults@2
             condition: succeededOrFailed()
-            displayName: 'Publish code coverage'
             inputs:
-              codeCoverageTool: 'Cobertura'
-              summaryFileLocation: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
+              summaryFileLocation: '$(Agent.TempDirectory)/dotnet-reports/*/coverage.cobertura.xml'
+              failIfCoverageEmpty: true
 
           - task: DotNetCoreCLI@2
-            displayName: 'Publish application'
+            displayName: Publish only the web project
             inputs:
-              command: 'publish'
-              projects: '**/*.csproj'
-              arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory) --no-build'
-              zipAfterPublish: true
+              command: publish
+              publishWebProjects: false
+              projects: src/App/App.csproj
+              arguments: '--configuration $(buildConfiguration) --no-build --output "$(Build.ArtifactStagingDirectory)/app"'
+              zipAfterPublish: false
               modifyOutputPath: false
 
           - task: PublishPipelineArtifact@1
-            displayName: 'Publish artifacts'
             inputs:
-              targetPath: '$(Build.ArtifactStagingDirectory)'
-              artifact: 'webapp'
-              publishLocation: 'pipeline'
+              targetPath: '$(Build.ArtifactStagingDirectory)/app'
+              artifact: webapp
 
   - stage: DeployStaging
     displayName: 'Deploy to Staging'
@@ -111,9 +110,13 @@ stages:
                   inputs:
                     azureSubscription: 'AzureServiceConnection'
                     appType: 'webAppLinux'
-                    appName: 'myapp-staging'
-                    package: '$(Pipeline.Workspace)/webapp/**/*.zip'
-                    runtimeStack: 'DOTNETCORE|8.0'
+                    appName: REPLACE_WITH_STAGING_APP
+                    package: '$(Pipeline.Workspace)/webapp'
+            postRouteTraffic:
+              steps:
+                - template: templates/check-health.yml
+                  parameters:
+                    url: 'https://REPLACE_WITH_STAGING_APP.azurewebsites.net/health'
 
   - stage: DeployProduction
     displayName: 'Deploy to Production'
@@ -138,6 +141,10 @@ stages:
                   inputs:
                     azureSubscription: 'AzureServiceConnection'
                     appType: 'webAppLinux'
-                    appName: 'myapp-prod'
-                    package: '$(Pipeline.Workspace)/webapp/**/*.zip'
-                    runtimeStack: 'DOTNETCORE|8.0'
+                    appName: REPLACE_WITH_PROD_APP
+                    package: '$(Pipeline.Workspace)/webapp'
+            postRouteTraffic:
+              steps:
+                - template: templates/check-health.yml
+                  parameters:
+                    url: 'https://REPLACE_WITH_PROD_APP.azurewebsites.net/health'

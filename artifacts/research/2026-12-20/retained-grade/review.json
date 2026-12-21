@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "800fb21c4261b7506e912f5f7956a2ed71975cb3",
+  "source_sha256": {
+    "tools/grade_swe_skills_submission.py": "dd73ddfedb00405433d4bdd5bf9afe998c41f3cfaa81209208f286c0f0e50245",
+    "tools/qualify_native_trial_boundary.py": "9530cf44eacd2f7873f523187780455d5f9ff09c6ad4a0e40b295888fe81ce31",
+    "tests/test_native_trial_boundary.py": "a5f727dc1199226c3d844336b378a425275dfee79d107f82ce7ad7cb3359a328",
+    "tools/verify_swe_skills_bench_pytest_result.py": "2b3f917fd9cd7edba89555d0fd2474c124d7d8d60dbf53ad45754b7e9b558f64",
+    "tests/test_grade_swe_skills_submission.py": "a528afc8908ead7cbccf155509ca180846949c8d998b571982b74d704f5d90b3",
+    "tests/test_verify_swe_skills_bench_pytest_result.py": "8feeaf34cd2f89cc8547c34f5950e15453712c5f348d4c2aaeb12d11e45e18ed",
+    "tests/test_native_image_archive.py": "ebb26918989a52b33438deed213cdfcb002d8d924391dc739b25e81041d06142",
+    "tests/test_swe_skills_bench_aggregate.py": "5cafbb6b006c18927416be0b3c576877b6d8e2b70961421b802d5dcd53afbbdd",
+    "tests/test_trial_workspace_changes.py": "0e65ae506b06046e64e1fb10846b983d8cbef13fef43220aeb47cd9eac447c56",
+    "tests/test_native_trial_runner.py": "282309c7786d91ee2b4629835270eec7ad413a3bf965e7b559ed92786926db53"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_grade_swe_skills_submission.py tests/test_verify_swe_skills_bench_pytest_result.py tests/test_native_image_archive.py tests/test_swe_skills_bench_aggregate.py tests/test_trial_workspace_changes.py tests/test_native_trial_boundary.py tests/test_native_trial_runner.py",
+  "passed_per_platform": {
+    "tests.test_grade_swe_skills_submission": 61,
+    "tests.test_verify_swe_skills_bench_pytest_result": 54,
+    "tests.test_native_image_archive": 30,
+    "tests.test_swe_skills_bench_aggregate": 28,
+    "tests.test_trial_workspace_changes": 17,
+    "tests.test_native_trial_boundary": 77,
+    "tests.test_native_trial_runner": 39
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "native_controls": {
+    "task": "swe-skills-bench/batch2/mypy-type-checking",
+    "verifier_sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf",
+    "inventory_sha256": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+    "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "leases_closed": 6,
+    "cases": {
+      "pristine": {
+        "counts": {
+          "passed": 0,
+          "failed": 19,
+          "skipped": 0,
+          "errors": 0,
+          "total": 19
+        },
+        "result_sha256": "bd02f201fa4cbb80fb7c5713b089395e240fe2d614b4061e8ec7522f52b27777",
+        "files": {
+          "execution.json": "f50752b4523a6b80ece1c123081f075885be593c121a1b59d8429ec22d73f1d1",
+          "publisher.json": "2c9cf7f69e0840739290daaeebfc197bf8bd621891013b13438da78cb12641f6",
+          "dependencies.native.json": "0879b6513c7dd7a298ec7641613082eeb2c79842bae500b4e89e1a12a42cae36",
+          "dependencies-after.native.json": "71e485aa4f3dbb99ffe07dc238358e3cdbdfb891f75f734ecf7d1c39dd99dc40",
+          "publisher-result.json": "e848244c61f64cc4e00a7d2e12c6dbe54c74ba19d60100eb044f40dbe25fcf1d",
+          "reconstruction.native.json": "04c59c841a4efaf3f4bb32ed17992d383796bf7b77cf4b9842d42a2e80f38797",
+          "pytest.stdout.native": "a0aa3293e84d691abe2861a69b62c1fcd5b81781e6988ad61b42a24b291af6d4",
+          "pytest.xml.native": "7741d1a3c38bfc6ab0da7492c0e2821eca1857217b00a02130db95a3f053e3a1",
+          "admission.json": "c43ec8c35e9f808196e1173c5bacab26b611df2c4d00e91e6787605b1eede3d0"
+        }
+      },
+      "reference": {
+        "counts": {
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0,
+          "errors": 0,
+          "total": 19
+        },
+        "result_sha256": "e16f4a1bfd8706695a4a1a2325039a48c9ad86437188183c74373fff49aac462",
+        "files": {
+          "execution.json": "2821a8d5c8ffa88813aa5c960e2abb0c389e63e3786b5de9238dca3aaf1ddeb1",
+          "publisher.json": "b0ce5d130a0aa56e0073d27439c271bfee731dbc9e312ab16708428bc27cf91c",
+          "dependencies.native.json": "0879b6513c7dd7a298ec7641613082eeb2c79842bae500b4e89e1a12a42cae36",
+          "dependencies-after.native.json": "71e485aa4f3dbb99ffe07dc238358e3cdbdfb891f75f734ecf7d1c39dd99dc40",
+          "publisher-result.json": "dc5db13d831d50872c52bf6fec2242ca27bf4e6e4a160b4d05b24ca3c5cc13b3",
+          "reconstruction.native.json": "ed354a7ddff5372806ab3b409e6c64aab177a3ad0b6c970924e62797c6d387c3",
+          "pytest.stdout.native": "4cd9975b4e5712ca987dd226d970c16246428d6754ceaa770d69728b40acfc1a",
+          "pytest.xml.native": "080c02ffd78b04689c63e2624391ddc0a1655ec64de7f8793a228da21acf85c7",
+          "admission.json": "f551af9bd97d82fe3f5ab005f1810ba1112587bfc2d8e73bf8d6beb79a0cf7f4"
+        }
+      },
+      "strict_fit": {
+        "counts": {
+          "passed": 11,
+          "failed": 8,
+          "skipped": 0,
+          "errors": 0,
+          "total": 19
+        },
+        "result_sha256": "232c1866441f5ddc983ae37a59537ea3e8aefce8ed7b9f19b5fce37fcf650075",
+        "files": {
+          "execution.json": "194276b98c7bc668d3b183c3070520122c9f9aadbf02cde4132da9e31e43052b",
+          "publisher.json": "5dccfc84c0f0f7892eb0af8c85b5a1f0a431c920c1e9f4519446b3d228d2aada",
+          "dependencies.native.json": "0879b6513c7dd7a298ec7641613082eeb2c79842bae500b4e89e1a12a42cae36",
+          "dependencies-after.native.json": "71e485aa4f3dbb99ffe07dc238358e3cdbdfb891f75f734ecf7d1c39dd99dc40",
+          "publisher-result.json": "2552cfb21cad5cf080e08849cf86c469d6f3f075c033bf4dbd0cbe971f18db74",
+          "reconstruction.native.json": "600cee0442a1467ebefedf34b42a54a81f1b6b30c6c74775ff7187e48318bd0d",
+          "pytest.stdout.native": "fd1b393aca13b5af42bfdc0e4f846968f21f580d3ebf847e2e105225a5ea1ece",
+          "pytest.xml.native": "814f7e0ade0bfeddd011a5b446a6366eed9cd66b05ad02d9adec659f54862689",
+          "admission.json": "d9ee1191c505a9f13eb878013cca2810a00dbc0c37ab7e45c5e5ab7dcd3752c6"
+        }
+      }
+    },
+    "altered_copy_rejections": [
+      [
+        "execution.json",
+        "Native pytest invocation differs from the frozen task"
+      ],
+      [
+        "execution.json",
+        "Archived grader runtime differs from the frozen task"
+      ],
+      [
+        "execution.json",
+        "Archived grader runtime differs from the frozen task"
+      ],
+      [
+        "dependencies.native.json",
+        "Archived Python dependencies changed"
+      ],
+      [
+        "dependencies-after.native.json",
+        "Archived Python dependencies changed"
+      ],
+      [
+        "publisher.json",
+        "Archived grader runtime differs from the frozen task"
+      ],
+      [
+        "publisher-result.json",
+        "Archived publisher verdict or command differs"
+      ],
+      [
+        "admission.json",
+        "Stored grade differs from replayed evidence"
+      ],
+      [
+        "reconstruction.native.json",
+        "Reconstruction receipt differs from the completed submission"
+      ],
+      [
+        "pytest.xml.native",
+        "Malformed archived pytest XML"
+      ],
+      [
+        "pytest.stdout.native",
+        "Console did not report the full frozen case inventory"
+      ]
+    ]
+  },
+  "scope": "Regraded three frozen Black captures using the original verifier and mapper. The boundary independently replayed each retained result from native streams and checked nine files per grade. Isolated copies of the reference rejected altered evidence and accepted the unmodified records before and after mutation. No model evaluation or production subject qualification."
+}

@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+from functools import partial
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -315,11 +316,9 @@ def test_history_scans_deleted_binary_carriers(tmp_path, monkeypatch):
             capture_output=True,
             env=env,
         )
-    for key in list(os.environ):
-        if key.startswith("GIT_"):
-            monkeypatch.delenv(key, raising=False)
-    for key in ("GIT_CONFIG_NOSYSTEM", "GIT_CONFIG_GLOBAL", "GIT_TERMINAL_PROMPT"):
-        monkeypatch.setenv(key, env[key])
+    # Keep Git settings local to the child processes. On Windows, restoring
+    # empty values through putenv removes them from the worker environment.
+    monkeypatch.setattr(subprocess, "Popen", partial(subprocess.Popen, env=env))
     monkeypatch.setattr(check_no_secret_patterns, "ROOT", tmp_path)
     assert any("carrier.bin:1: google_api_key" in item for item in check_no_secret_patterns.scan_history())
 

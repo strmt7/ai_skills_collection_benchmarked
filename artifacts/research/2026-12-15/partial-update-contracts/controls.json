@@ -1,0 +1,274 @@
+{
+  "matrix": {
+    "cp3.11.18": {
+      "graph": {
+        "annotated-doc": "0.0.7",
+        "annotated-types": "0.8.0",
+        "anyio": "4.16.0",
+        "fastapi": "0.168.1",
+        "h11": "0.16.0",
+        "httpcore2": "2.18.1",
+        "httpx2": "2.18.1",
+        "idna": "3.22",
+        "opentelemetry-api": "1.46.1",
+        "pydantic": "2.14.4",
+        "pydantic_core": "2.50.5",
+        "starlette": "1.10.0",
+        "truststore": "0.10.5",
+        "typing-inspection": "0.4.5",
+        "typing_extensions": "4.16.0"
+      },
+      "layouts": {
+        "verified direct": {
+          "pydantic-partial-updates/examples/bounds.py": [
+            "{\"firstIndex\":0,\"lastIndex\":5,\"label\":null,\"enabled\":true}"
+          ],
+          "fastapi-router-contracts/examples/books.py": [
+            "201 b'{\"id\":7,\"title\":\"North\",\"stars\":3,\"note\":null}'",
+            "200 b'{\"id\":7,\"title\":\"North\",\"stars\":0,\"note\":null}'",
+            "204 b''"
+          ],
+          "passed": 9
+        },
+        "verified library": {
+          "pydantic-partial-updates/examples/bounds.py": [
+            "{\"firstIndex\":0,\"lastIndex\":5,\"label\":null,\"enabled\":true}"
+          ],
+          "fastapi-router-contracts/examples/books.py": [
+            "201 b'{\"id\":7,\"title\":\"North\",\"stars\":3,\"note\":null}'",
+            "200 b'{\"id\":7,\"title\":\"North\",\"stars\":0,\"note\":null}'",
+            "204 b''"
+          ],
+          "passed": 9
+        }
+      },
+      "observations": {
+        "required_nullable": true,
+        "required_without_ellipsis": true,
+        "legacy_warning": true,
+        "leading_underscore_rejected": true,
+        "copy_invalid": {
+          "low": 2,
+          "high": 1
+        },
+        "excluded_defaults": {},
+        "sent": {
+          "summary": null,
+          "size": 0
+        },
+        "sync_worker_separate": true,
+        "inferred_response": 200
+      },
+      "faults_rejected": 4
+    },
+    "cp3.12.16": {
+      "graph": {
+        "annotated-doc": "0.0.7",
+        "annotated-types": "0.8.0",
+        "anyio": "4.16.0",
+        "fastapi": "0.168.1",
+        "h11": "0.16.0",
+        "httpcore2": "2.18.1",
+        "httpx2": "2.18.1",
+        "idna": "3.22",
+        "opentelemetry-api": "1.46.1",
+        "pydantic": "2.14.4",
+        "pydantic_core": "2.50.5",
+        "starlette": "1.10.0",
+        "truststore": "0.10.5",
+        "typing-inspection": "0.4.5",
+        "typing_extensions": "4.16.0"
+      },
+      "layouts": {
+        "verified direct": {
+          "pydantic-partial-updates/examples/bounds.py": [
+            "{\"firstIndex\":0,\"lastIndex\":5,\"label\":null,\"enabled\":true}"
+          ],
+          "fastapi-router-contracts/examples/books.py": [
+            "201 b'{\"id\":7,\"title\":\"North\",\"stars\":3,\"note\":null}'",
+            "200 b'{\"id\":7,\"title\":\"North\",\"stars\":0,\"note\":null}'",
+            "204 b''"
+          ],
+          "passed": 9
+        },
+        "verified library": {
+          "pydantic-partial-updates/examples/bounds.py": [
+            "{\"firstIndex\":0,\"lastIndex\":5,\"label\":null,\"enabled\":true}"
+          ],
+          "fastapi-router-contracts/examples/books.py": [
+            "201 b'{\"id\":7,\"title\":\"North\",\"stars\":3,\"note\":null}'",
+            "200 b'{\"id\":7,\"title\":\"North\",\"stars\":0,\"note\":null}'",
+            "204 b''"
+          ],
+          "passed": 9
+        }
+      },
+      "observations": {
+        "required_nullable": true,
+        "required_without_ellipsis": true,
+        "legacy_warning": true,
+        "leading_underscore_rejected": true,
+        "copy_invalid": {
+          "low": 2,
+          "high": 1
+        },
+        "excluded_defaults": {},
+        "sent": {
+          "summary": null,
+          "size": 0
+        },
+        "sync_worker_separate": true,
+        "inferred_response": 200
+      },
+      "faults_rejected": 4
+    },
+    "cp3.13.18": {
+      "graph": {
+        "annotated-doc": "0.0.7",
+        "annotated-types": "0.8.0",
+        "anyio": "4.16.0",
+        "fastapi": "0.168.1",
+        "h11": "0.16.0",
+        "httpcore2": "2.18.1",
+        "httpx2": "2.18.1",
+        "idna": "3.22",
+        "opentelemetry-api": "1.46.1",
+        "pydantic": "2.14.4",
+        "pydantic_core": "2.50.5",
+        "starlette": "1.10.0",
+        "truststore": "0.10.5",
+        "typing-inspection": "0.4.5",
+        "typing_extensions": "4.16.0"
+      },
+      "layouts": {
+        "verified direct": {
+          "pydantic-partial-updates/examples/bounds.py": [
+            "{\"firstIndex\":0,\"lastIndex\":5,\"label\":null,\"enabled\":true}"
+          ],
+          "fastapi-router-contracts/examples/books.py": [
+            "201 b'{\"id\":7,\"title\":\"North\",\"stars\":3,\"note\":null}'",
+            "200 b'{\"id\":7,\"title\":\"North\",\"stars\":0,\"note\":null}'",
+            "204 b''"
+          ],
+          "passed": 9
+        },
+        "verified library": {
+          "pydantic-partial-updates/examples/bounds.py": [
+            "{\"firstIndex\":0,\"lastIndex\":5,\"label\":null,\"enabled\":true}"
+          ],
+          "fastapi-router-contracts/examples/books.py": [
+            "201 b'{\"id\":7,\"title\":\"North\",\"stars\":3,\"note\":null}'",
+            "200 b'{\"id\":7,\"title\":\"North\",\"stars\":0,\"note\":null}'",
+            "204 b''"
+          ],
+          "passed": 9
+        }
+      },
+      "observations": {
+        "required_nullable": true,
+        "required_without_ellipsis": true,
+        "legacy_warning": true,
+        "leading_underscore_rejected": true,
+        "copy_invalid": {
+          "low": 2,
+          "high": 1
+        },
+        "excluded_defaults": {},
+        "sent": {
+          "summary": null,
+          "size": 0
+        },
+        "sync_worker_separate": true,
+        "inferred_response": 200
+      },
+      "faults_rejected": 4
+    },
+    "cp3.14.10": {
+      "graph": {
+        "annotated-doc": "0.0.7",
+        "annotated-types": "0.8.0",
+        "anyio": "4.16.0",
+        "fastapi": "0.168.1",
+        "h11": "0.16.0",
+        "httpcore2": "2.18.1",
+        "httpx2": "2.18.1",
+        "idna": "3.22",
+        "opentelemetry-api": "1.46.1",
+        "pydantic": "2.14.4",
+        "pydantic_core": "2.50.5",
+        "starlette": "1.10.0",
+        "truststore": "0.10.5",
+        "typing-inspection": "0.4.5",
+        "typing_extensions": "4.16.0"
+      },
+      "layouts": {
+        "verified direct": {
+          "pydantic-partial-updates/examples/bounds.py": [
+            "{\"firstIndex\":0,\"lastIndex\":5,\"label\":null,\"enabled\":true}"
+          ],
+          "fastapi-router-contracts/examples/books.py": [
+            "201 b'{\"id\":7,\"title\":\"North\",\"stars\":3,\"note\":null}'",
+            "200 b'{\"id\":7,\"title\":\"North\",\"stars\":0,\"note\":null}'",
+            "204 b''"
+          ],
+          "passed": 9
+        },
+        "verified library": {
+          "pydantic-partial-updates/examples/bounds.py": [
+            "{\"firstIndex\":0,\"lastIndex\":5,\"label\":null,\"enabled\":true}"
+          ],
+          "fastapi-router-contracts/examples/books.py": [
+            "201 b'{\"id\":7,\"title\":\"North\",\"stars\":3,\"note\":null}'",
+            "200 b'{\"id\":7,\"title\":\"North\",\"stars\":0,\"note\":null}'",
+            "204 b''"
+          ],
+          "passed": 9
+        }
+      },
+      "observations": {
+        "required_nullable": true,
+        "required_without_ellipsis": true,
+        "legacy_warning": true,
+        "leading_underscore_rejected": true,
+        "copy_invalid": {
+          "low": 2,
+          "high": 1
+        },
+        "excluded_defaults": {},
+        "sent": {
+          "summary": null,
+          "size": 0
+        },
+        "sync_worker_separate": true,
+        "inferred_response": 200
+      },
+      "faults_rejected": 4
+    }
+  },
+  "faults": [
+    {
+      "example": "pydantic-partial-updates/examples/bounds.py",
+      "replace": "return Bounds.model_validate(merged, by_alias=False, by_name=True)",
+      "substitute": "return current.model_copy(update=changes)",
+      "expected_failure": "test_validate_final_state_once"
+    },
+    {
+      "example": "fastapi-router-contracts/examples/books.py",
+      "replace": "exclude_unset=True",
+      "substitute": "exclude_defaults=True",
+      "expected_failure": "test_explicit_resets_and_empty_patch"
+    },
+    {
+      "example": "fastapi-router-contracts/examples/books.py",
+      "replace": "@router.get(\"/{book_id}\", response_model=BookView)",
+      "substitute": "@router.get(\"/{book_id}\", response_model=StoredBook)",
+      "expected_failure": "test_openapi_agrees_with_mounted_routes"
+    },
+    {
+      "example": "fastapi-router-contracts/examples/books.py",
+      "replace": "return Response(status_code=status.HTTP_204_NO_CONTENT)",
+      "substitute": "return Response(content=\"deleted\", status_code=status.HTTP_204_NO_CONTENT)",
+      "expected_failure": "test_missing_and_delete"
+    }
+  ]
+}

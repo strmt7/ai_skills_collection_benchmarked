@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "93313cff411cde36aa79039ee7c8a5bc3701bf95",
+  "source_sha256": {
+    "tests/test_verify_swe_skills_bench_pytest_result.py": "59e9319a858e9946739f8295323b3cc3c3f20c075a0c5700fa14f3d19c492604",
+    "tools/verify_swe_skills_bench_pytest_result.py": "bc172a9234515eff7e60d3e6e5a6f4e50b358b88a80269ec8e0405954042b3ff",
+    "artifacts/research/2026-12-13/gitlab-offline-inputs/controls.json": "680cb05cf67275014ce68581ae19742010051b23e3e9537870578a8b5f5e896a",
+    "tests/test_grade_swe_skills_submission.py": "0ea2531206bc2463ed8a7f00121eb85c2c89c6703ca0de03063596019f1cbb45"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_verify_swe_skills_bench_pytest_result.py tests/test_grade_swe_skills_submission.py",
+  "passed_per_platform": {
+    "tests.test_verify_swe_skills_bench_pytest_result": 49,
+    "tests.test_grade_swe_skills_submission": 45
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "previous_verifier_sha256": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899",
+  "retained_gitlab_junit": {
+    "pristine": {
+      "junit_sha256": "128b33cdb6ba4ceace6fa1ae47f3dd499ad4d8ad45e196951f3c7882f336e168",
+      "stdout_sha256": "b739735fb9059731344dd0984406406f4dcb5103cd7b6be7a9d54f6be6690d0d",
+      "counts": {
+        "failed": 23
+      }
+    },
+    "reference": {
+      "junit_sha256": "a5338135f316d89bda0b631784bc9f037eeb94e4f69ffd5f791f5e60859366ae",
+      "stdout_sha256": "e476f826ef5d06aee91f6396e5158acd264b22fbbc6b3a2644492e74d2b00414",
+      "counts": {
+        "passed": 23
+      }
+    }
+  },
+  "scope": "Four previously admitted contradictions are rejected. A fresh native pytest run with 21 passes, one failure and one explained skip matched the declared outcomes on both platforms. Reparsed two retained GitLab JUnit files and verified the same 23 identities. The retained quiet consoles lack verbose progress and cannot qualify a publisher score. No model or GitLab grader ran."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "c4322d6a8efe75b4d43e1e4f7c61ce216d491ff0",
+  "source_sha256": {
+    "tools/summarize_multi_task_trials.py": "52c1338a4456a8651afcfd69d55b7ad82ff759b57ceac2394ffdfac560dcfe53",
+    "tests/test_summarize_multi_task_trials.py": "44431d897a6a6a65844020793688d169996fb1b0e0f4e77716617eca04131bd1",
+    "docs/agent-trial-protocol.md": "b968f266c64379ec47ec37feb729bf37d550783471e915cf0262a812bf3c1df3",
+    "tests/test_summarize_agent_trials.py": "229fc52135a0ebe9632bfb4a2477a7164403ff27e143424a28a4f9b2c3154bfa",
+    "tests/test_analyze_paired_task_outcomes.py": "abc0ee75405b722a32c065df823415a38bc2fa6e360ea5e562322409d2f6adb5",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/_trial_summary.py": "14cf711d5ba6a760035c40d574ba1fb23db9a6f82af7e9afbb1797c840f1133a",
+    "tools/_trial_comparisons.py": "fda308dc35b24f588be4bf458d12a407c357754b2e0ef581db7fb172087e4018",
+    "tools/summarize_agent_trials.py": "79f576175e655616871997843047d813838e4609418f2e80fe27ea7832ad8809",
+    "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+    "benchmarks/agent-effectiveness/development/multi-task-historical-example.json": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5"
+  },
+  "artifacts": {
+    "controls.json": "ebe50595d24b46fdcf31fbfe1244da850a0e76c62f5f70cee6e1995231bce92e"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_summarize_multi_task_trials.py tests/test_summarize_agent_trials.py tests/test_analyze_paired_task_outcomes.py",
+  "platforms": {
+    "Windows": {
+      "passed": 302
+    },
+    "Linux": {
+      "passed": 302
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Windows and Linux. The subset tests enumerate every completion of small incomplete count profiles and every subset for sizes up to six. Additional Windows controls checked all ordered patterns through eight attempts. Replayed the development example with K from one through four. On a temporary copy the CLI rejected an extra result and a missing result and accepted the restored records. The historical data tie on all supported sizes. No independent task sample or new model run."
+}

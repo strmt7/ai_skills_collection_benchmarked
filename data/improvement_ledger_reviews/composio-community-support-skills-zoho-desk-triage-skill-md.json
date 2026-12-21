@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-triage/findings.md",
+          "sha256": "c002df6d08253a975c7cc1ba60c541e0be8eb6855900a621f1e483bf4f1a39e0"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed department display, creation ordering, detail retrieval and urgency classification. Added organization scope and transfer reconciliation.",
+          "sha256": "9ee8a71d3ba76df2088de9308b099d5f43e3cfec4e4b18d2f5d4fbed1d14d1b7",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/zoho-department-triage/SKILL.md",
+          "sha256": "65e33d08edd4d92b4179f4d7f31f386e937a3b16cc0a246dd21531bb89180c5b"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "863c4c420a3b1b1f9c96fecb9896ecd15c5a4a0a442ae0be1010f1faab0a33f9",
+    "skill_file_sha256": "9ee8a71d3ba76df2088de9308b099d5f43e3cfec4e4b18d2f5d4fbed1d14d1b7"
+  }
+}

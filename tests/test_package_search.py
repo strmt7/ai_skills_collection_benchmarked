@@ -12,12 +12,19 @@ def entry(identifier, alias, overlay=None):
         "category": "Web development",
         "description": "Evaluate café layouts using C++ and visual tests.",
         "source_repo": "example/user-interface",
-        "maintained": {"install_name": overlay} if overlay else None,
+        "maintained": {"install_name": overlay, "description": "Review contrast ratios."} if overlay else None,
     }
 
 
 def lookup(items, query="", limit=5, offset=0, maintained=False):
     return _package_search.page(items, query, maintained=maintained, limit=limit, offset=offset)
+
+
+def test_maintained_terms_combine_with_catalog_metadata_only_when_requested():
+    item = entry("z", "visual", "alternate")
+    assert lookup([item], "contrast")["total"] == 0
+    assert lookup([item], "café contrast", maintained=True)["matches"] == [item]
+    assert lookup([item], "contrast missing", maintained=True)["total"] == 0
 
 
 def test_lookup_prioritizes_ids_then_aliases_without_losing_collisions():

@@ -1,0 +1,144 @@
+{
+  "reports": {
+    "control": {
+      "axes_facecolor": "#1e1e1e",
+      "labels": [
+        "short",
+        "long"
+      ],
+      "medians": [
+        3,
+        6
+      ]
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "plots": {
+      "3d": "rendered",
+      "all": "missing scipy",
+      "bar": "rendered",
+      "box": "unsupported labels",
+      "contour": "rendered",
+      "heatmap": "rendered",
+      "histogram": "missing scipy",
+      "line": "rendered",
+      "scatter": "rendered",
+      "violin": "rendered"
+    },
+    "resources": [
+      {
+        "path": "SKILL.md",
+        "sha256": "100faa8c78a29b9746e017b0f18c20830428ad6f8662457ddb794f1c72e8fd2e"
+      },
+      {
+        "path": "references/api_reference.md",
+        "sha256": "988c2afffa9488bce338720f7b16719ea9bee95fbe3d2d0128139eafc99a65a2"
+      },
+      {
+        "path": "references/common_issues.md",
+        "sha256": "16fecf7bb99b830053cece408af4673feabd3f3e2696377c85909ffe14774868"
+      },
+      {
+        "path": "references/plot_types.md",
+        "sha256": "24501746fc5a6ae26a354cc14d9fed393e8efb96de64fe4bb9bf7a6fc4fb9f3e"
+      },
+      {
+        "path": "references/styling_guide.md",
+        "sha256": "1b39f691ac6fc33e4584893c05d0126a954dead08b8850473e5b9a912eeff37a"
+      },
+      {
+        "path": "scripts/plot_template.py",
+        "sha256": "670e4879a39ef9a06a0221b80a68fddea4ade9311245652283ce2045103d752b"
+      },
+      {
+        "path": "scripts/style_configurator.py",
+        "sha256": "cb3dacaffed417ddca5d5e9afa530ab2d9fb0f9ef761146efb07dbeb835f9500"
+      }
+    ],
+    "scipy": null,
+    "style_mismatches": {
+      "dark": [
+        "axes.facecolor",
+        "figure.edgecolor",
+        "figure.facecolor",
+        "legend.facecolor",
+        "savefig.facecolor"
+      ],
+      "minimal": [],
+      "presentation": [],
+      "publication": [],
+      "web": []
+    }
+  },
+  "scipy": {
+    "control": {
+      "axes_facecolor": "#1e1e1e",
+      "labels": [
+        "short",
+        "long"
+      ],
+      "medians": [
+        3,
+        6
+      ]
+    },
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "plots": {
+      "3d": "rendered",
+      "all": "unsupported labels",
+      "bar": "rendered",
+      "box": "unsupported labels",
+      "contour": "rendered",
+      "heatmap": "rendered",
+      "histogram": "rendered",
+      "line": "rendered",
+      "scatter": "rendered",
+      "violin": "rendered"
+    },
+    "resources": [
+      {
+        "path": "SKILL.md",
+        "sha256": "100faa8c78a29b9746e017b0f18c20830428ad6f8662457ddb794f1c72e8fd2e"
+      },
+      {
+        "path": "references/api_reference.md",
+        "sha256": "988c2afffa9488bce338720f7b16719ea9bee95fbe3d2d0128139eafc99a65a2"
+      },
+      {
+        "path": "references/common_issues.md",
+        "sha256": "16fecf7bb99b830053cece408af4673feabd3f3e2696377c85909ffe14774868"
+      },
+      {
+        "path": "references/plot_types.md",
+        "sha256": "24501746fc5a6ae26a354cc14d9fed393e8efb96de64fe4bb9bf7a6fc4fb9f3e"
+      },
+      {
+        "path": "references/styling_guide.md",
+        "sha256": "1b39f691ac6fc33e4584893c05d0126a954dead08b8850473e5b9a912eeff37a"
+      },
+      {
+        "path": "scripts/plot_template.py",
+        "sha256": "670e4879a39ef9a06a0221b80a68fddea4ade9311245652283ce2045103d752b"
+      },
+      {
+        "path": "scripts/style_configurator.py",
+        "sha256": "cb3dacaffed417ddca5d5e9afa530ab2d9fb0f9ef761146efb07dbeb835f9500"
+      }
+    ],
+    "scipy": "1.18.1",
+    "style_mismatches": {
+      "dark": [
+        "axes.facecolor",
+        "figure.edgecolor",
+        "figure.facecolor",
+        "legend.facecolor",
+        "savefig.facecolor"
+      ],
+      "minimal": [],
+      "presentation": [],
+      "publication": [],
+      "web": []
+    }
+  }
+}

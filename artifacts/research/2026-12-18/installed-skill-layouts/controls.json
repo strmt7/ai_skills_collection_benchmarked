@@ -1,0 +1,72 @@
+{
+  "anonymous_windows_discovery": {
+    "mode": "discovery",
+    "ok": false,
+    "observed_fixture_entrypoints": 3,
+    "prompt_requests": 0,
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+    "context_sha256": "95bf340193ea14a4c60c3852f25cda75faf98b2f900078307f534779b92545bf",
+    "controller_sha256": "1be5ecd720b24fd3009039846522c06211ed682a9ede71bd26ae059ec89d7d84"
+  },
+  "prior_tree_layouts": [
+    {
+      "scope": "maintained_layout",
+      "collection_tree": "c465250fc3ef3caddfc43336851d63adaa65f7fe",
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "skills": 40,
+      "files": 367,
+      "uncompressed_bytes": 4603940,
+      "checkout_targets": 11
+    },
+    {
+      "scope": "maintained_layout",
+      "collection_tree": "c465250fc3ef3caddfc43336851d63adaa65f7fe",
+      "layout": "direct",
+      "linux_cocoindex": true,
+      "skills": 40,
+      "files": 372,
+      "uncompressed_bytes": 4667682,
+      "checkout_targets": 11
+    },
+    {
+      "scope": "maintained_layout",
+      "collection_tree": "c465250fc3ef3caddfc43336851d63adaa65f7fe",
+      "layout": "library",
+      "linux_cocoindex": false,
+      "skills": 40,
+      "files": 380,
+      "uncompressed_bytes": 4657906,
+      "checkout_targets": 11
+    },
+    {
+      "scope": "maintained_layout",
+      "collection_tree": "c465250fc3ef3caddfc43336851d63adaa65f7fe",
+      "layout": "library",
+      "linux_cocoindex": true,
+      "skills": 40,
+      "files": 385,
+      "uncompressed_bytes": 4721648,
+      "checkout_targets": 11
+    }
+  ],
+  "test_files": [
+    "tests/test_package_skills.py",
+    "tests/test_package_activation.py",
+    "tests/test_skill_inventory.py",
+    "tests/test_trial_context.py",
+    "tests/test_backend_control_evidence.py"
+  ],
+  "passed": 430,
+  "skipped": 1,
+  "skip_reason": "POSIX extraction reserves an empty destination directory"
+}

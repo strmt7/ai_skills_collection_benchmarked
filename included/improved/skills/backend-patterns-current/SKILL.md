@@ -6,8 +6,7 @@ license: MIT
 
 # Backend boundaries
 
-Apply the repository's [mandatory agent tools](../../../../docs/agent-tools.md)
-and controlling instructions before relevant work. The original catalog text is
+The original catalog text is
 preserved in `provenance/`; agent efficacy remains unbenchmarked.
 
 Trace the actual request, data ownership and failure path before adding patterns.

@@ -1,0 +1,113 @@
+{
+  "repository_partition": {
+    "summary": {
+      "ok": true,
+      "changed_sources": [],
+      "expected": 317,
+      "selected": 317,
+      "missing": [],
+      "unexpected": [],
+      "overlap": []
+    },
+    "matched_test_ids_on_each_platform": 317,
+    "job_counts": [
+      98,
+      219
+    ],
+    "reference_sha256": "48ffa85f4972de12d05ec2ff68c516ade839050d71ae8b418f7a69d5b7d2494f"
+  },
+  "repository_check": {
+    "witness": "tests/test_summarize_multi_task_trials.py::test_subset_consistency_and_retry_success_can_rank_conditions_differently",
+    "whole_file_passed": 131
+  },
+  "previous_tree": "1bee705fa7b61cb7221df4d073d461f039c14fa8",
+  "prior_example_sha256": "2b828f17d86e41cae8dfba9548e15793f11cc65264a4b2aa03631a179540cd1a",
+  "before": {
+    "test_sha256": "87ec2a633b2090d6bf106722212161c1e775ab93e7eaf9dfc6e2062a36c35968",
+    "helper_misattributed": true,
+    "false_passes": 4,
+    "controls": 4,
+    "direct_failure_line": 7,
+    "restored": true
+  },
+  "after": {
+    "test_sha256": "87ec2a633b2090d6bf106722212161c1e775ab93e7eaf9dfc6e2062a36c35968",
+    "helper_misattributed": false,
+    "false_passes": 0,
+    "controls": 4,
+    "direct_failure_line": 7,
+    "restored": true
+  },
+  "windows_previews": {
+    "direct": {
+      "manifest_sha256": "aa6a56ec9a44ee68c8e6e9c9737a93e42af3fa0488348d5ba62fe60ed201eb96",
+      "example": "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+      "results": {
+        "test_sha256": "87ec2a633b2090d6bf106722212161c1e775ab93e7eaf9dfc6e2062a36c35968",
+        "helper_misattributed": false,
+        "false_passes": 0,
+        "controls": 4,
+        "direct_failure_line": 7,
+        "restored": true
+      }
+    },
+    "inline": {
+      "manifest_sha256": "49f242601d9d1e2030094546b8f83a20ac743098b4659a398758e64a9d567e3e",
+      "example": "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+      "results": {
+        "test_sha256": "87ec2a633b2090d6bf106722212161c1e775ab93e7eaf9dfc6e2062a36c35968",
+        "helper_misattributed": false,
+        "false_passes": 0,
+        "controls": 4,
+        "direct_failure_line": 7,
+        "restored": true
+      }
+    },
+    "library": {
+      "manifest_sha256": "26bab15b38a1ba83200a814858bb2b15e6768259046862d3d12b0fcb513ac802",
+      "example": "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+      "results": {
+        "test_sha256": "87ec2a633b2090d6bf106722212161c1e775ab93e7eaf9dfc6e2062a36c35968",
+        "helper_misattributed": false,
+        "false_passes": 0,
+        "controls": 4,
+        "direct_failure_line": 7,
+        "restored": true
+      }
+    }
+  },
+  "windows_runtimes": {
+    "3.11.18": {
+      "test_sha256": "87ec2a633b2090d6bf106722212161c1e775ab93e7eaf9dfc6e2062a36c35968",
+      "helper_misattributed": false,
+      "false_passes": 0,
+      "controls": 4,
+      "direct_failure_line": 7,
+      "restored": true
+    },
+    "3.12.16": {
+      "test_sha256": "87ec2a633b2090d6bf106722212161c1e775ab93e7eaf9dfc6e2062a36c35968",
+      "helper_misattributed": false,
+      "false_passes": 0,
+      "controls": 4,
+      "direct_failure_line": 7,
+      "restored": true
+    },
+    "3.13.18": {
+      "test_sha256": "87ec2a633b2090d6bf106722212161c1e775ab93e7eaf9dfc6e2062a36c35968",
+      "helper_misattributed": false,
+      "false_passes": 0,
+      "controls": 4,
+      "direct_failure_line": 7,
+      "restored": true
+    },
+    "3.14.11": {
+      "test_sha256": "87ec2a633b2090d6bf106722212161c1e775ab93e7eaf9dfc6e2062a36c35968",
+      "helper_misattributed": false,
+      "false_passes": 0,
+      "controls": 4,
+      "direct_failure_line": 7,
+      "restored": true
+    }
+  }
+}

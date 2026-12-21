@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_report_worker_context.py": "1b3c43d772c6ea2bd5f7c1a6c19dac6ca09e41ca798d7faadc0b825af17439ac",
+    "tests/test_worker_discovery.py": "044a3f2c20244a7b2f4bbbaf90c580fb11b96ada397b1157e8221f0edde07677",
+    "tests/test_worker_requests.py": "47bfe623a3e100d095ba69d1eeade6c34eefb2f6810dd9efa075279c4fc2468e"
+  },
+  "outcomes": {
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[container]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[duplicate]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[installation]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[listing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[neutral]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[replaced]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[resources]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_measures_message_bytes_without_disclosing_text": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_clean_discovery_rechecks_worker_contents_and_inventory": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_clean_worker_admission_precedes_container_creation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_client_verifies_package_and_executable": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_discovery_rejects_ambiguous_source[args0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_discovery_rejects_ambiguous_source[args1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_discovery_rejects_ambiguous_source[args2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_discovery_rejects_ambiguous_source[args3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_duplicate_or_outside_entry[installed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_duplicate_or_outside_entry[outside]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_native_response_requires_expected_worker_and_order": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_offline_recheck_reconciles_evidence": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_phase_inventory[empty-skills-outside]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_phase_inventory[fixtures-cwd-/workspace/other]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_phase_inventory[fixtures-skills-installed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_phase_inventory[installed-errors-value7]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_phase_inventory[outside-skills-value3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_phase_inventory[removed-skills-installed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_phase_inventory[repeat-skills-value5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_phase_inventory[reset-skills-installed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_preview_replay_rejects_changed_tree": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_rejects_replaced_entry[description-changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_rejects_replaced_entry[enabled-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_rejects_replaced_entry[enabled-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_rejects_replaced_entry[name-other]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_rejects_replaced_entry[path-/workspace/home/.agents/skills/example/SKILL.md]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_rejects_replaced_entry[pluginId-fixture]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_rejects_replaced_entry[scope-user]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_stable_replacement_cannot_change_routing[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_stable_replacement_cannot_change_routing[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_stable_replacement_cannot_change_routing[Unrelated routing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_stable_replacement_cannot_change_routing[]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_discovery.test_staging_failure_closes_lease": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_another_valid_day_preserves_the_profile": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[active]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[disabled]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[documented]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[empty]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[exposed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[hidden]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[installed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[muted]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[neutral]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[removed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[replay]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[restored]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_any_extra_instruction_is_rejected[visible]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_clean_lease_requires_independent_sessions_and_installation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[extra-documented]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[extra-muted]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[extra-visible]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[missing-documented]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[missing-muted]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[missing-visible]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[path-documented]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[path-muted]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[path-visible]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[role-documented]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[role-muted]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[role-visible]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[twice-documented]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[twice-muted]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_discovery_listing_is_exact_and_isolated[twice-visible]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_do_not_accept_common_skill_listing_in_all_baselines": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_document_control_follows_packaged_bytes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_drift_in_model_settings_and_tool_definitions[active]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_drift_in_model_settings_and_tool_definitions[exposed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_drift_in_model_settings_and_tool_definitions[replay]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_extra_tools_across_all_conditions": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_identical_drift_in_both_workers[date]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_identical_drift_in_both_workers[developer]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_identical_drift_in_both_workers[environment]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_identical_drift_in_both_workers[second_date]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_identical_drift_in_both_workers[settings]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_identical_drift_in_both_workers[tool]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_linux_worker_pins_match_the_reviewed_offline_control": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_matching_requests_and_original_wrapper": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_no_hidden_skill_or_named_hint_in_neutral_request": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_only_installation_metadata_may_differ_across_workers": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_only_installed_subjects_are_eligible[]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_only_installed_subjects_are_eligible[caveman]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_only_installed_subjects_are_eligible[not-installed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_only_installed_subjects_are_eligible[outside]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_repeated_session_is_not_an_independent_control": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_replay_requires_two_equivalent_workers[container_sha256-staged-distinct containers]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_replay_requires_two_equivalent_workers[image_id-other-matching images]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_replay_requires_two_equivalent_workers[packet_sha256-staged-distinct containers]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_replay_requires_two_equivalent_workers[resources-replacement3-matching images]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_required_positive_control_cannot_be_omitted": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_shared_client_originator_change_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_worker_requests.test_wrong_thread_and_failed_tool_startup": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

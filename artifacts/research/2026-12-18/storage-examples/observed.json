@@ -1,0 +1,6 @@
+[
+  "azure-blob-download",
+  "azure-datalake-append",
+  "azure-files-directory",
+  "azure-queue-processing"
+]

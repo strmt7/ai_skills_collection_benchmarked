@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "5ab35e775679de47d25d400e5fe3e522817bc1f3",
+  "source_sha256": {
+    "docs/improvement-plan.md": "5de4cc615c106d9ddb34e33482635540ff288e337fb739c8b83c6a8591fd51a9",
+    "tests/test_compare_upstream_skill_trees.py": "e8c5f366eec5a3e35aff9fe8514698e651265ca1d233a849c8e5ed50a80348a3",
+    "tests/test_compare_upstream_trees.py": "64e257ec3b5431fa1f164da08b348c2ef76f8c02d893ab860831bbbdf5c6c9a8",
+    "tests/test_upstream_inspection.py": "0b6807e4697baa4e04e4537f60d7f727ab6872d7841e183fe71fa88598b5a8d8",
+    "tests/test_upstream_skill_snapshot_index.py": "4e41c0eaf2561c229f5616fb4c058505647695ab8d995d732c18cf9d2f0ec4ac",
+    "tests/test_validate_source_lock.py": "298e0deeffc34b7a866d4ff34c3efd469b53b48d56f46ab1f48596bb6a6243b0",
+    "tests/test_development_plan_report.py": "bce144ee537ee558bbae338eb2f4cec9251b66c70b7721c00451e016ed88884f",
+    "data/source_lock.json": "1b3a8c2615f839fbc8d1af9fbc115e6bdd15c050d90c2ceec3111c76efaf74e1",
+    "tools/compare_upstream_skill_trees.py": "ff0a4ad835b385892df24f01e5050344486b2f852f82ab31a9ce658fddc79ed6",
+    "tools/inspect_upstream_sources.py": "2c07038a1fd13b0edc8b823a268bb09203f3f68af612240dda58aaac8ad7a59b",
+    "artifacts/research/2026-10-28/scientific-upstream-relocation-delta.json": "18d2206f73571787a992e4b3c95fd41027dbce423fa8880029d73e7889551aab"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_compare_upstream_skill_trees.py tests/test_compare_upstream_trees.py tests/test_upstream_inspection.py tests/test_upstream_skill_snapshot_index.py tests/test_validate_source_lock.py tests/test_development_plan_report.py",
+  "platforms": {
+    "Windows": {
+      "passed": 131
+    },
+    "Linux": {
+      "passed": 131
+    }
+  },
+  "inventory": {
+    "community_baseline": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+    "hosted_base": "513d6f6223924c2e05d534a9f62de498f3203b26",
+    "offline_run": 49516907131,
+    "counts": {
+      "changed_entry": 198,
+      "same_directory": 82,
+      "path_missing": 171,
+      "moved_same_directory": 42,
+      "same_text_changed_directory": 30,
+      "held": 73,
+      "same": 70,
+      "unresolved": 2,
+      "moved_same_text": 1,
+      "retained": 4
+    },
+    "sources": [
+      {
+        "index": 0,
+        "repo": "strmt7/simple_ai_bitcoin_trading_binance",
+        "locked": "451d77df90621e3b666581d9835d246fb7147349",
+        "count": 2,
+        "target": "7885e60e71433bf668dc5dca435fde4520c259fe",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "no latest release (404)",
+        "target_tree": "472b4df56f903304fddca3538d31bf7d4e04c12e",
+        "entrypoints": {
+          "changed_entry": 2
+        }
+      },
+      {
+        "index": 1,
+        "repo": "strmt7/ome-zarr-C",
+        "locked": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+        "count": 17,
+        "target": "ef09a573eddb9197bc656e1954e3dbaf083e172b",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "no latest release (404)",
+        "target_tree": "405cd9a0747b6e032e555b875aa676f3129c1656",
+        "entrypoints": {
+          "same_directory": 12,
+          "changed_entry": 5
+        }
+      },
+      {
+        "index": 2,
+        "repo": "strmt7/project_air_defense",
+        "locked": "77f082fe23a86ded15e696a22955b2a890da2fce",
+        "count": 18,
+        "target": "6fd2fcc77038ab6e53a93cc488e892831a39f024",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "no latest release (404)",
+        "target_tree": "0f396666fd1fdea7905edf029c827b76abf5aabe",
+        "entrypoints": {
+          "same_directory": 15,
+          "changed_entry": 3
+        }
+      },
+      {
+        "index": 3,
+        "repo": "ZMB-UZH/omero-docker-extended",
+        "locked": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+        "count": 43,
+        "target": "269bd4b7545813b2bf367fa279686213392d95a3",
+        "ref": "HEAD",
+        "state": "different",
+        "release": "1.4.0-main.1",
+        "release_sha256": "c70124ab7ce23191b0a42b866c1ac3cbc3e63d314a13c208816dfc469c6a0bac",
+        "target_tree": "da8895ff50fcdf7a216731f62b5bacad266ce607",
+        "entrypoints": {
+          "changed_entry": 25,
+          "same_directory": 2,
+          "path_missing": 4,
+          "moved_same_directory": 12
+        }
+      },
+      {
+        "index": 4,
+        "repo": "anthropics/skills",
+        "locked": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
+        "count": 17,
+        "target": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "no latest release (404)",
+        "target_tree": "8362535156441f6c6a533c8549daffd80b24cae1",
+        "entrypoints": {
+          "same_text_changed_directory": 9,
+          "changed_entry": 7,
+          "same_directory": 1
+        }
+      },
+      {
+        "index": 5,
+        "repo": "K-Dense-AI/scientific-agent-skills",
+        "locked": "eb20fb0dcb0b1dadaa3db2737188f0755bbc4770",
+        "count": 134,
+        "target": "526ebce143bc326f44471554e33d66a19c840360",
+        "ref": "v2.72.0",
+        "state": "different",
+        "release": "v2.72.0",
+        "release_sha256": "5ab0a82d2f56ce3e3d0b40fb0605d949341c5e90b53e8e9680b6afe7ba435c3f",
+        "target_tree": "bd99d572702e6c9aa02be8ea9edd9c11c82523ce",
+        "entrypoints": {
+          "path_missing": 134
+        }
+      },
+      {
+        "index": 6,
+        "repo": "microsoft/skills",
+        "locked": "a2c05249c4a20103dd954ca702467aa328aac031",
+        "count": 177,
+        "target": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "no latest release (404)",
+        "target_tree": "3fdb56daf6c01cd26c92da470e6ec294972c936c",
+        "entrypoints": {
+          "changed_entry": 140,
+          "same_text_changed_directory": 21,
+          "path_missing": 5,
+          "same_directory": 11
+        }
+      },
+      {
+        "index": 7,
+        "repo": "trailofbits/skills",
+        "locked": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+        "count": 73,
+        "target": null,
+        "ref": "HEAD",
+        "state": "held"
+      },
+      {
+        "index": 8,
+        "repo": "ahmedasmar/devops-claude-skills",
+        "locked": "1489c33ad8829a11219e423327d6b59f8339cee4",
+        "count": 6,
+        "target": "1489c33ad8829a11219e423327d6b59f8339cee4",
+        "ref": "HEAD",
+        "state": "same",
+        "release_lookup": "no latest release (404)"
+      },
+      {
+        "index": 9,
+        "repo": "akin-ozer/cc-devops-skills",
+        "locked": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+        "count": 31,
+        "target": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+        "ref": "v1.0.0",
+        "state": "same",
+        "release": "v1.0.0",
+        "release_sha256": "b70ff4dde990e2ed3fa8f72d35f1e54bca306714ed8051dfa257b18ee3f8610f"
+      },
+      {
+        "index": 10,
+        "repo": "composio-community/support-skills",
+        "locked": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+        "count": 40,
+        "target": "83382c4b055fc4e5b055044adb5bfb7585484c9a",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "no latest release (404)",
+        "target_tree": "d64f65d1b124347ed7c8e7793f61dd61cf822560",
+        "entrypoints": {
+          "same_directory": 40
+        }
+      },
+      {
+        "index": 11,
+        "repo": "browser-act/skills",
+        "locked": "749ed52133b85606cf402b7fda95949542cbb8f8",
+        "count": 32,
+        "target": "593316aa0f8ccd88bdf745c92b24a50641701973",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "no latest release (404)",
+        "target_tree": "a4af600d687afaf015170bcf8791c2f112fafc84",
+        "entrypoints": {
+          "moved_same_directory": 30,
+          "changed_entry": 1,
+          "path_missing": 1
+        }
+      },
+      {
+        "index": 12,
+        "repo": "lackeyjb/playwright-skill",
+        "locked": "289abdea7df857dc7a6ece937dbe0c5ecc964ccd",
+        "count": 1,
+        "target": "289abdea7df857dc7a6ece937dbe0c5ecc964ccd",
+        "ref": "v5.0.0",
+        "state": "same",
+        "release": "v5.0.0",
+        "release_sha256": "72008c5ee7c29eeaea9c7bf9cbcdacd08d441681e13b5db4496e1f1e56214360"
+      },
+      {
+        "index": 13,
+        "repo": "twwch/comfyui-workflow-skill",
+        "locked": "61e6b7984de7f415a8df59c97522265cac6d3b1b",
+        "count": 1,
+        "target": "61e6b7984de7f415a8df59c97522265cac6d3b1b",
+        "ref": "HEAD",
+        "state": "same",
+        "release_lookup": "unchecked"
+      },
+      {
+        "index": 14,
+        "repo": "EvoLinkAI/video-generation-skill-for-openclaw",
+        "locked": "83723cdfa9d43eb8dd79287651f0e3e291802e90",
+        "count": 1,
+        "target": null,
+        "ref": "HEAD",
+        "state": "unresolved",
+        "release_lookup": "unchecked"
+      },
+      {
+        "index": 15,
+        "repo": "EvoLinkAI/music-generation-skill-for-openclaw",
+        "locked": "a37e5b6ef986c952d0d5ba57ddc6e6f0c3abd858",
+        "count": 1,
+        "target": null,
+        "ref": "HEAD",
+        "state": "unresolved",
+        "release_lookup": "unchecked"
+      },
+      {
+        "index": 16,
+        "repo": "designrique/ai-graphic-design-skill",
+        "locked": "7d9d03b290f076e51d0b574659cda2ca9347651e",
+        "count": 1,
+        "target": "7d9d03b290f076e51d0b574659cda2ca9347651e",
+        "ref": "HEAD",
+        "state": "same",
+        "release_lookup": "unchecked"
+      },
+      {
+        "index": 17,
+        "repo": "yuvalsuede/agent-media-skill",
+        "locked": "c37c209942bad44588f4d93b744473d733f95e6d",
+        "count": 1,
+        "target": "3896eddbc527fd5031c7ebb9f787748f1c070d28",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "unchecked",
+        "target_tree": "38f15dad2c96810d22024c088b58cd2f68754f42",
+        "entrypoints": {
+          "changed_entry": 1
+        }
+      },
+      {
+        "index": 18,
+        "repo": "Raven7979/ai-video-editing-skill",
+        "locked": "9bf0a9c3396c181dca45ee969de72bfa57602d4c",
+        "count": 1,
+        "target": "9bf0a9c3396c181dca45ee969de72bfa57602d4c",
+        "ref": "HEAD",
+        "state": "same",
+        "release_lookup": "unchecked"
+      },
+      {
+        "index": 19,
+        "repo": "ztj7728/gemini-image-generation",
+        "locked": "9d2727cab3ab9e50d20f4ba4ae57aa57755edecd",
+        "count": 1,
+        "target": "9d2727cab3ab9e50d20f4ba4ae57aa57755edecd",
+        "ref": "HEAD",
+        "state": "same",
+        "release_lookup": "unchecked"
+      },
+      {
+        "index": 20,
+        "repo": "fruteroclub/marketing-designer",
+        "locked": "c8f65f94fc3a1b99bafcfe334d3fae3347d94433",
+        "count": 1,
+        "target": "c8f65f94fc3a1b99bafcfe334d3fae3347d94433",
+        "ref": "HEAD",
+        "state": "same",
+        "release_lookup": "unchecked"
+      },
+      {
+        "index": 21,
+        "repo": "Bria-AI/bria-skill",
+        "locked": "b0e107b0f4667f0e1c9177bcd491b7d436c6932d",
+        "count": 4,
+        "target": "32d117a012abc530c63b1cfb8a904235b32da935",
+        "ref": "v1.8.2",
+        "state": "different",
+        "release": "v1.8.2",
+        "release_sha256": "0d3f711f1517806479baa02c8a6f4dbfd8e3fd5a97c0c94e65f1b69f92e6469f",
+        "target_tree": "4a4723ebad5d0cbb84474f9a8e44db14463ea38a",
+        "entrypoints": {
+          "changed_entry": 4
+        }
+      },
+      {
+        "index": 22,
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "locked": "07f4ef3ac2568c25a3b0c8ef5165a86abc3e56e4",
+        "count": 7,
+        "target": "a38d04c3d5c298c851dbe5e6ee1965ee3de42cb5",
+        "ref": "v2.15.0",
+        "state": "different",
+        "release": "v2.15.0",
+        "release_sha256": "50735cf8afa9eba6a554015c8ab90895b266bbac0d1fe0154db205b4f82def68",
+        "target_tree": "a6bd87aeb83d5354ecec528eff7652b8e6019f85",
+        "entrypoints": {
+          "changed_entry": 7
+        }
+      },
+      {
+        "index": 23,
+        "repo": "guinacio/claude-image-gen",
+        "locked": "6f25d226f906db0420b2ceaa51f32de253eb2f22",
+        "count": 1,
+        "target": "b87b7327f3418012e35d2d1ab9bc2711fbe63be8",
+        "ref": "1.3.0",
+        "state": "different",
+        "release": "1.3.0",
+        "release_sha256": "56aefb4f5e97ea419351fb5683d71a8b9c9ad7092d7d2ff843eb3885fa7cd3b0",
+        "target_tree": "f4c3ca6c5f4849e5cd472e674b281500be42b86e",
+        "entrypoints": {
+          "changed_entry": 1
+        }
+      },
+      {
+        "index": 24,
+        "repo": "hugohe3/ppt-master",
+        "locked": "a50758ac29ec027e85966db33e2ae80031446756",
+        "count": 1,
+        "target": "54e7cf09fe9ce31d82360ab84c9e54a20865c460",
+        "ref": "v7.4.0",
+        "state": "different",
+        "release": "v7.4.0",
+        "release_sha256": "fb5cf0ccba054aa117c1f9873c2880f24a4c89303276e07cd1c9ff186bdaa6c9",
+        "target_tree": "ff428995bec9ba105eb95f1bb98f460a97d83ed3",
+        "entrypoints": {
+          "changed_entry": 1
+        }
+      },
+      {
+        "index": 25,
+        "repo": "aizzaku/create-infographics",
+        "locked": "5c8c8821026e7ee5998c886780237e64193e54c3",
+        "count": 1,
+        "target": "4cb7acb98ae5a8cc1b7445f3c3d070281bb285f7",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "unchecked",
+        "target_tree": "e14a280509077187d587bcc25342d7455b5af110",
+        "entrypoints": {
+          "changed_entry": 1
+        }
+      },
+      {
+        "index": 26,
+        "repo": "Varnan-Tech/opendirectory",
+        "locked": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+        "count": 28,
+        "target": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "no latest release (404)",
+        "target_tree": "64195a45103c4e40497badd4768dde9e82d5f77a",
+        "entrypoints": {
+          "path_missing": 27,
+          "moved_same_text": 1
+        }
+      },
+      {
+        "index": 27,
+        "repo": "supermemoryai/skills",
+        "locked": "10d5e16780b446c5ce58968bcde528766699cdf2",
+        "count": 1,
+        "target": "529d3bd632bae70651f74a75eb34eb56b6228ac2",
+        "ref": "HEAD",
+        "state": "different",
+        "release_lookup": "unchecked",
+        "target_tree": "2879e6a2dbaf19c8e7d9dc0d62463997ccfd4d7f",
+        "entrypoints": {
+          "same_directory": 1
+        }
+      },
+      {
+        "index": 28,
+        "repo": "hardikpandya/stop-slop",
+        "locked": "8da1f030185bdfe8471220585162991eaeb970e9",
+        "count": 1,
+        "target": "8da1f030185bdfe8471220585162991eaeb970e9",
+        "ref": "HEAD",
+        "state": "same",
+        "release_lookup": "unchecked"
+      },
+      {
+        "index": 29,
+        "repo": "affaan-m/everything-claude-code",
+        "locked": "846ffb75da9a5f4e677d927af1ad4a1951652267",
+        "count": 4,
+        "target": "846ffb75da9a5f4e677d927af1ad4a1951652267",
+        "ref": "v1.10.0",
+        "state": "retained"
+      },
+      {
+        "index": 30,
+        "repo": "affaan-m/everything-claude-code",
+        "locked": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+        "count": 26,
+        "target": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+        "ref": "v2.2.3",
+        "state": "same",
+        "release": "v2.2.3",
+        "release_sha256": "c5effd2db5e7427851c73b9c19c69cd764a8b8d0bd20a6faee41d9b4631ade85"
+      }
+    ]
+  },
+  "scope": "Recorded branch HEAD or published release tags compared with 31 lock records. GitHub latest-release checks included tagged sources and multi-entry branch sources outside the hold. Single-entry branch release discovery remains open. Two public 404 responses do not prove deletion. For 17 changed revisions, verified recursive Git tree hashes against the locked trees and the target commit objects, then compared entrypoint blobs and directory trees. A move denotes a unique identical SKILL.md blob elsewhere, not verified continuity. Resource paths can include nested packages. No version admission, source changes, publisher verification or model efficacy claim."
+}

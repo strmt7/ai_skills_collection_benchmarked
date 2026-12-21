@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_azure_pipeline_examples.py": {
+      "source_sha256": "1a276aa9d18b9e02612d0931362f8d03b51833e575bb9e53fd10ea322ed1aab6",
+      "tests": 32,
+      "test_names_sha256": "6b1a730bfccf5775ca743ca768600dc55af8654cbd63b3066bb06c76b6cec6ea"
+    },
+    "tests/test_azure_pipeline_sequence_preflight.py": {
+      "source_sha256": "d68387ea101cba792be33faa4b7aab51a11bc0a041f711de981d55322ebb4c7d",
+      "tests": 29,
+      "test_names_sha256": "4a118aea916ea0ed49f73949c908c60b02427b2c6189820808add5b7c33f9855"
+    },
+    "tests/test_azure_pipelines_node_repair.py": {
+      "source_sha256": "434542b213cf19d5237f60d8a93867a6dca6e1f9ca4746d9295d9b4672108ef9",
+      "tests": 17,
+      "test_names_sha256": "f65d7e951495f3f33de107d88fb0fc6bb0b0b9cf538067d55312a797df20291e"
+    },
+    "tests/test_collect_testeval_reply.py": {
+      "source_sha256": "921e8569daff4d1f486bae5583ff90fc3837fd544db35d7d3b83233d4d99a726",
+      "tests": 17,
+      "test_names_sha256": "e1186460315c10c758728b08d41cdd02881dad6db781211c7eb4eb91ac6161bc"
+    },
+    "tests/test_collect_testeval_submission.py": {
+      "source_sha256": "f63e29029fe8e7c0bac9b281341f807140b387108d13c6ec886b131e4de0ee65",
+      "tests": 30,
+      "test_names_sha256": "232101a6353c9c53d735412a00e14754c951f7f272a77172d08b8301cfa3dcca"
+    },
+    "tests/test_grade_swe_skills_submission.py": {
+      "source_sha256": "0ea2531206bc2463ed8a7f00121eb85c2c89c6703ca0de03063596019f1cbb45",
+      "tests": 45,
+      "test_names_sha256": "25872d2514cb22871c33c949a736f7015c425d33e250490aec39821bbdcd5024"
+    },
+    "tests/test_grade_testeval_submission.py": {
+      "source_sha256": "04a4b5b83dd82a23b3a952b165d7498cf986aab76f523abb7949f1c5c50d34a8",
+      "tests": 29,
+      "test_names_sha256": "a40a7b699ef3355f95c53fe66e45d4b66d9ba6c4047b7a7ff81ca8cf18043d5f"
+    },
+    "tests/test_improved_skills.py": {
+      "source_sha256": "cf73ab649f539cf33d4c499c2d7cad3eef1d823e813b40728a8247629ea20161",
+      "tests": 57,
+      "test_names_sha256": "156bd8dc2c6ff81f6c83e2f3c60e948bbd520f354d7f0b11d9eac119a9dfc767"
+    },
+    "tests/test_installed_guides.py": {
+      "source_sha256": "0c52b9ad3efd27fdcee42d81657a1e327f413f3655f52563a8d9fc524e2acb62",
+      "tests": 7,
+      "test_names_sha256": "35b66db0e6e6c7a3b418493cd831a06c6a1a83f78c045cbff6e2a5a039d6cbb9"
+    },
+    "tests/test_native_readiness_command.py": {
+      "source_sha256": "423ba6ccf08ba12137f7426a6f8f41fa61d0fb9c7aa2fa65cd79ac98d37aa806",
+      "tests": 17,
+      "test_names_sha256": "176383b5c71973bca01b6f6e84e5bb10906cacc828c9cb286adafc4d34fd9598"
+    },
+    "tests/test_native_trial_boundary.py": {
+      "source_sha256": "b11de0545d32ce4c54fadfdbb27157881d0ed4bdac23acec265865f1902d89c0",
+      "tests": 59,
+      "test_names_sha256": "9ebfc6ea5d1093ada0ac4c6d8d16c4f3fac1512be5ed4dfcea5a3e4f2f5ef73a"
+    },
+    "tests/test_native_trial_plan.py": {
+      "source_sha256": "eadb246d3ad72b8fc66c1a2e81566ff928f23fa7ddadf087eb4f3c5e1b017912",
+      "tests": 88,
+      "test_names_sha256": "5a2107f5cc8c16ec8de92b37548d5f184ced2c7a67d79464ee885e513516d829"
+    },
+    "tests/test_native_trial_runner.py": {
+      "source_sha256": "967e3529e67dd3f30a72a8fead7b2d0e7cc5b8b51be5355fcde61532b8abd4d2",
+      "tests": 35,
+      "test_names_sha256": "58828347e9804c40551880da8e03becd196ae861c467329dd5e83eab0f2210d7"
+    },
+    "tests/test_package_activation.py": {
+      "source_sha256": "911b2df408292651f2a4ec0624728275e7a6f9294d0ac58ebe0a8e075e2366fb",
+      "tests": 109,
+      "test_names_sha256": "7238985bcbe13de082d6efabadc6d46ad05d2041c849c4a258d215f7e3783ecc"
+    },
+    "tests/test_package_library.py": {
+      "source_sha256": "6bf883d5fb3d8a7fdbdc8711e51ed286f8bdae50cbb3b0abe6464ebb67f1576a",
+      "tests": 19,
+      "test_names_sha256": "125b6690398438a4794f3d4827c3fc2ac873ebc7c8780737a17cf8d1fd817698"
+    },
+    "tests/test_package_ranking.py": {
+      "source_sha256": "c3b5ad1adca16501efe813bd81ab12f79be5bffd2881b5a4a780a2810f49bbd3",
+      "tests": 33,
+      "test_names_sha256": "acd8170e4135b6b02aa72b1670c546681178cc95009c9147eb5642e2af92c79b"
+    },
+    "tests/test_package_search.py": {
+      "source_sha256": "bfbe51253631cbc37e1aa874dafc459a7a61bc07e4502ae686d9a3b77e59ee53",
+      "tests": 7,
+      "test_names_sha256": "9034b1ae5567a92100dfb001e02458efe8fc73b57f96c45929952e3ebdc1d9c3"
+    },
+    "tests/test_package_skills.py": {
+      "source_sha256": "b6c4af0d2c1bef4a6d33b30bf0f6e8b8ae49cc0f87409c545f12d54ab7694812",
+      "tests": 164,
+      "test_names_sha256": "52278c4fd120ed5df6b18a98c028b132877e2a4b296d887fd37a22edac8c7b34"
+    },
+    "tests/test_python_delivery.py": {
+      "source_sha256": "28bd462e511867a76b2c48adabc196f10482c9731f00e1c6044b52f1b1278b17",
+      "tests": 31,
+      "test_names_sha256": "aba13ece5c46137b6c75e1527c49a599f1bb95e1c2c56d34a3a1cd283b557fc7"
+    },
+    "tests/test_testeval_collector_archive.py": {
+      "source_sha256": "2031f8cbec4deaaaf2fc1b892fc3de0ec0efa8cd885e3a177ba9f1b389024fb2",
+      "tests": 2,
+      "test_names_sha256": "56d42bc049ae05f181a8dce61a86d6961d29c8b39a455b77cdb638ed894c3429"
+    },
+    "tests/test_testeval_subject_handoff.py": {
+      "source_sha256": "703390d026514ce89495dbc1af7aafcc4b7a0b726ecc833a7a948f709622c05a",
+      "tests": 11,
+      "test_names_sha256": "b98bcbcd60c7d2001cc351fcd112ebec55aba4ef607132996f30b7d278ba9a23"
+    },
+    "tests/test_testeval_worker.py": {
+      "source_sha256": "2d05424937e088ac80f21cd16a5e6002a48dbb9a6dc0b1d4f694c2f93e49af92",
+      "tests": 28,
+      "test_names_sha256": "8ead549b0581e2935c0ab74d3c9804d0565f03549b39fae6fe3f1fa4ec5d299f"
+    },
+    "tests/test_trial_account_readiness.py": {
+      "source_sha256": "f36a40740aa5f77b8fa8ca33694724fb60cbdf6ab9a3f5cb9a49d029e443f3f0",
+      "tests": 64,
+      "test_names_sha256": "57ef484c1017c839753738c8309acace494d060dcae810cd67a02a68f6c65d19"
+    },
+    "tests/test_trial_signin.py": {
+      "source_sha256": "905028cc2b2aa9cadd3be6486bdc21b74b48415d2fbcb2c59745e1afb27d4ee3",
+      "tests": 58,
+      "test_names_sha256": "1eeaaa9f5ab71756a018a71882c1bd0d6e8347436c2080e7d0e2728c2ebb9269"
+    },
+    "tests/test_trial_workspace_changes.py": {
+      "source_sha256": "0e65ae506b06046e64e1fb10846b983d8cbef13fef43220aeb47cd9eac447c56",
+      "tests": 17,
+      "test_names_sha256": "e46cf374bcdb0c6a912a002851a87e8c4d147a5b747f8af8435e77f6f9be990f"
+    },
+    "tests/test_validate_testeval_calibration.py": {
+      "source_sha256": "f97fdb25b584c0df886e746cfb86d4d0d0b132b706130863c8f0f03fa3c54c88",
+      "tests": 21,
+      "test_names_sha256": "01b3e60181689810db0da0bef99c2368407208a95b27daee2e503f915872cbf4"
+    },
+    "tests/test_worker_commands.py": {
+      "source_sha256": "f28b0f0d4d98e3fab6848c0d36c7bc8b6faaa2b87a61fd7e68cff33fbbcaf318",
+      "tests": 44,
+      "test_names_sha256": "fce884ae7460ce50e4b562452304deabb374e3c8a1b181f55cf8875668030e2e"
+    },
+    "tests/test_worker_discovery.py": {
+      "source_sha256": "7b064a37f2a6a11aedab8a4ca9f2bde15b06887a68b3a5940f55273a92059dab",
+      "tests": 28,
+      "test_names_sha256": "23bca610e1450de9c9ae7baa60016960ca605c0561334012d3cfa2166694b56c"
+    }
+  },
+  "skipped": {
+    "Windows": [
+      "tests.test_azure_pipeline_examples.test_go_example_preserves_test_exit_and_collects_available_reports[0-True]",
+      "tests.test_azure_pipeline_examples.test_go_example_preserves_test_exit_and_collects_available_reports[42-False]",
+      "tests.test_azure_pipeline_examples.test_go_example_preserves_test_exit_and_collects_available_reports[42-True]",
+      "tests.test_azure_pipeline_examples.test_health_step_requires_direct_success[200]",
+      "tests.test_azure_pipeline_examples.test_health_step_requires_direct_success[204]",
+      "tests.test_azure_pipeline_examples.test_health_step_requires_direct_success[302]",
+      "tests.test_azure_pipeline_examples.test_health_step_requires_direct_success[404]",
+      "tests.test_azure_pipeline_examples.test_health_step_requires_direct_success[503]",
+      "tests.test_azure_pipeline_examples.test_node_reporting_rejects_stale_or_missing_outputs[0-False]",
+      "tests.test_azure_pipeline_examples.test_node_reporting_rejects_stale_or_missing_outputs[0-None]",
+      "tests.test_azure_pipeline_examples.test_node_reporting_rejects_stale_or_missing_outputs[0-True]",
+      "tests.test_azure_pipeline_examples.test_node_reporting_rejects_stale_or_missing_outputs[37-True]",
+      "tests.test_azure_pipeline_examples.test_python_deployment_requires_one_wheel_and_propagates_project_status[1]",
+      "tests.test_azure_pipeline_examples.test_python_deployment_requires_one_wheel_and_propagates_project_status[2]",
+      "tests.test_package_skills.test_failed_install_keeps_rename_and_cleanup_errors"
+    ],
+    "Linux": []
+  },
+  "method": "Each module digest covers its sorted JUnit classname.name values joined by LF without a final newline. Both platforms collected identical names. All unlisted outcomes passed."
+}

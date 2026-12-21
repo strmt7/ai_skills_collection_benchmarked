@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "0c77ef18da29d70baa4ee244140c6087d1b77399",
+  "source_sha256": {
+    "tools/_trial_signin.py": "1c5ad83f45b034948516c49c3085a5ba5130135abcf2c434d2d557cf88cc0741",
+    "tools/qualify_skill_inventory.py": "23c87961431a96b1191d18d10547acb2ef51a9e1e0649cdb744530e5fac2c25c",
+    "tests/test_trial_signin.py": "905028cc2b2aa9cadd3be6486bdc21b74b48415d2fbcb2c59745e1afb27d4ee3",
+    "docs/native-benchmark-controller.md": "5cde5004479cb1fe223f777435377231bc66e216516b7972ded560c21767c5ef"
+  },
+  "prior_sha256": {
+    "tools/_trial_signin.py": "410275cb2b024be7736a0cd8a3a9000e86942552ba8ab73a4958141a1fba590b",
+    "tools/qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+    "tests/test_trial_signin.py": "f64ae98a854edb483e30b6bcefdddc030c8cf4c28db196054996b56d457dba1c",
+    "docs/native-benchmark-controller.md": "eb4934432765e2d7d6d6e145179b4f6c9d8f8d115a01b490a01965d1e27d97a4"
+  },
+  "artifacts": {
+    "README.md": "b46c138486401284fcced46094bcd65e95cbe3410f3f7eea8ecf8f042fc7aadf",
+    "controls.json": "365b0edba10f1a1250af33b1b597adbb693ebbf5a80f1335e50b964c5a6f84b0"
+  },
+  "sources": [
+    "https://learn.chatgpt.com/docs/config-file/config-reference"
+  ],
+  "model_attempts": 0
+}

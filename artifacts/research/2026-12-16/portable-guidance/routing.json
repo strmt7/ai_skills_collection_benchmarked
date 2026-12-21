@@ -1,0 +1,475 @@
+{
+  "archives": [
+    "51a976c35ceb39552232a6869e932d55d0b472e3f16b2c09f71058567e2a7e0a",
+    "1689d2a2c5dd386a432daf921ecf2dd68f61753dc80bc018011d258ad25afbed"
+  ],
+  "exact_matches": 39,
+  "groups": {
+    "context-budget-current": {
+      "after": {
+        "first": 2,
+        "suggested": 4,
+        "top3": 4,
+        "total": 4
+      },
+      "items": [
+        {
+          "hits": [
+            "context-budget-current",
+            "property-testing-current",
+            "search-first-current"
+          ],
+          "query": "A long maintenance session keeps reopening generated code. Which reads can we avoid while preserving the original failure?",
+          "targets": [
+            "context-budget-current"
+          ]
+        },
+        {
+          "hits": [
+            "mcp-builder-current",
+            "context-budget-current",
+            "python-ordered-work"
+          ],
+          "query": "Measure how much of this assistant's context window is taken by tool schemas and the available skill list.",
+          "targets": [
+            "context-budget-current"
+          ]
+        },
+        {
+          "hits": [
+            "python-config-precedence",
+            "context-budget-current",
+            "skill-authoring-current"
+          ],
+          "query": "Do the text files on disk explain why this agent run consumed so many tokens?",
+          "targets": [
+            "context-budget-current"
+          ]
+        },
+        {
+          "hits": [
+            "context-budget-current",
+            "clarify-when-needed",
+            "eval-harness-integrity"
+          ],
+          "query": "Reduce the prompt overhead of our coding assistant without changing its permissions or dropping evidence.",
+          "targets": [
+            "context-budget-current"
+          ]
+        }
+      ]
+    },
+    "outside": {
+      "after": {
+        "first": 0,
+        "suggested": 7,
+        "top3": 0,
+        "total": 10
+      },
+      "before": {
+        "first": 0,
+        "suggested": 7,
+        "top3": 0,
+        "total": 10
+      },
+      "changed": [
+        {
+          "after": [
+            "azure-servicebus-python",
+            "wiki-llms-index",
+            "repository-conventions-current"
+          ],
+          "before": [
+            "wiki-llms-index",
+            "azure-servicebus-python",
+            "repository-conventions-current"
+          ],
+          "query": "I need a short birthday message for my sister.",
+          "targets": []
+        },
+        {
+          "after": [
+            "pytest-required-cases",
+            "clarify-when-needed",
+            "context-budget-current"
+          ],
+          "before": [
+            "pytest-required-cases",
+            "clarify-when-needed",
+            "coding-standards-current"
+          ],
+          "query": "Explain why the Moon has phases.",
+          "targets": []
+        },
+        {
+          "after": [
+            "pytest-split-coverage",
+            "mutation-testing-current",
+            "context-budget-current"
+          ],
+          "before": [
+            "pytest-split-coverage",
+            "mutation-testing-current",
+            "api-design-current"
+          ],
+          "query": "Find travel directions from Cambridge to Oxford by train.",
+          "targets": []
+        },
+        {
+          "after": [
+            "fastapi-router-contracts",
+            "workflow-call-inputs",
+            "context-budget-current"
+          ],
+          "before": [
+            "fastapi-router-contracts",
+            "workflow-call-inputs",
+            "paired-api-regression"
+          ],
+          "query": "Suggest a name for our neighborhood book club.",
+          "targets": []
+        }
+      ]
+    },
+    "prior": {
+      "after": {
+        "first": 28,
+        "suggested": 34,
+        "top3": 32,
+        "total": 34
+      },
+      "before": {
+        "first": 27,
+        "suggested": 34,
+        "top3": 32,
+        "total": 34
+      },
+      "changed": [
+        {
+          "after": [
+            "api-design-current",
+            "backend-patterns-current",
+            "webapp-testing-current"
+          ],
+          "before": [
+            "api-design-current",
+            "backend-patterns-current",
+            "pytest-split-coverage"
+          ],
+          "query": "How should I split data access, application logic and HTTP handlers in our server?",
+          "targets": [
+            "backend-patterns-current"
+          ]
+        },
+        {
+          "after": [
+            "e2e-testing-current",
+            "search-first-current",
+            "webapp-testing-current"
+          ],
+          "before": [
+            "e2e-testing-current",
+            "webapp-testing-current",
+            "makefile-generator-cpp"
+          ],
+          "query": "Build a repeatable Playwright check that takes a visitor from product search through checkout.",
+          "targets": [
+            "e2e-testing-current",
+            "webapp-testing-current"
+          ]
+        },
+        {
+          "after": [
+            "repository-conventions-current",
+            "tdd-workflow-current",
+            "search-first-current"
+          ],
+          "before": [
+            "repository-conventions-current",
+            "tdd-workflow-current",
+            "bun-runtime-current"
+          ],
+          "query": "Before adding a new module, identify the naming, layout and test conventions in this repository.",
+          "targets": [
+            "repository-conventions-current"
+          ]
+        },
+        {
+          "after": [
+            "verification-loop-shell-status",
+            "python-ordered-work",
+            "e2e-testing-current"
+          ],
+          "before": [
+            "verification-loop-shell-status",
+            "python-ordered-work",
+            "makefile-generator-cpp"
+          ],
+          "query": "A shell script reports success when an earlier build step exited with code 7. Make its exit status reliable.",
+          "targets": [
+            "verification-loop-shell-status"
+          ]
+        },
+        {
+          "after": [
+            "makefile-generator-cpp",
+            "context-budget-current",
+            "verification-loop-shell-status"
+          ],
+          "before": [
+            "makefile-generator-cpp",
+            "verification-loop-shell-status",
+            "property-testing-current"
+          ],
+          "query": "Write a Makefile for a C++ library so changing a header rebuilds affected objects.",
+          "targets": [
+            "makefile-generator-cpp"
+          ]
+        },
+        {
+          "after": [
+            "mcp-builder-current",
+            "context-budget-current",
+            "fastapi-router-contracts"
+          ],
+          "before": [
+            "mcp-builder-current",
+            "fastapi-router-contracts",
+            "backend-patterns-current"
+          ],
+          "query": "Expose our issue tracker to chat clients through a Model Context Protocol server.",
+          "targets": [
+            "mcp-builder-current"
+          ]
+        },
+        {
+          "after": [
+            "skill-authoring-current",
+            "makefile-generator-cpp",
+            "api-design-current"
+          ],
+          "before": [
+            "skill-authoring-current",
+            "makefile-generator-cpp",
+            "workflow-call-inputs"
+          ],
+          "query": "Create a reusable agent skill that explains how to work with our company's design system.",
+          "targets": [
+            "skill-authoring-current"
+          ]
+        },
+        {
+          "after": [
+            "gpu-workload-evaluation",
+            "context-budget-current",
+            "makefile-generator-cpp"
+          ],
+          "before": [
+            "gpu-workload-evaluation",
+            "makefile-generator-cpp",
+            "mutation-testing-current"
+          ],
+          "query": "Is our numerical computation faster on the GPU once transfer costs are included?",
+          "targets": [
+            "gpu-workload-evaluation"
+          ]
+        },
+        {
+          "after": [
+            "wiki-changelog-evidence",
+            "wiki-llms-index",
+            "context-budget-current"
+          ],
+          "before": [
+            "wiki-changelog-evidence",
+            "wiki-llms-index",
+            "mutation-testing-current"
+          ],
+          "query": "Summarize the changes between two releases with links back to the commits that support each entry.",
+          "targets": [
+            "wiki-changelog-evidence"
+          ]
+        },
+        {
+          "after": [
+            "wiki-llms-index",
+            "cover-image-workflow-current",
+            "context-budget-current"
+          ],
+          "before": [
+            "wiki-llms-index",
+            "cover-image-workflow-current",
+            "pytest-split-coverage"
+          ],
+          "query": "Generate an llms.txt file so assistants can find the important guides on our documentation site.",
+          "targets": [
+            "wiki-llms-index"
+          ]
+        },
+        {
+          "after": [
+            "mutation-testing-current",
+            "pytest-required-cases",
+            "tdd-workflow-current"
+          ],
+          "before": [
+            "tdd-workflow-current",
+            "mutation-testing-current",
+            "pytest-required-cases"
+          ],
+          "query": "Check whether my tests would notice if I swapped a comparison operator in the production code.",
+          "targets": [
+            "mutation-testing-current"
+          ]
+        },
+        {
+          "after": [
+            "azure-cosmos-container",
+            "python-config-precedence",
+            "context-budget-current"
+          ],
+          "before": [
+            "azure-cosmos-container",
+            "python-config-precedence",
+            "azure-servicebus-python"
+          ],
+          "query": "A Python service reads options from CLI flags, environment and a settings file. Decide which takes priority.",
+          "targets": [
+            "python-config-precedence"
+          ]
+        },
+        {
+          "after": [
+            "pytest-required-cases",
+            "pytest-split-coverage",
+            "genotoxic-current"
+          ],
+          "before": [
+            "pytest-required-cases",
+            "pytest-split-coverage",
+            "property-testing-current"
+          ],
+          "query": "The pytest job exits successfully after skipping the one test case the release depends on. Make that case mandatory.",
+          "targets": [
+            "pytest-required-cases"
+          ]
+        }
+      ]
+    },
+    "search-first-current": {
+      "after": {
+        "first": 3,
+        "suggested": 4,
+        "top3": 4,
+        "total": 4
+      },
+      "items": [
+        {
+          "hits": [
+            "search-first-current",
+            "coding-standards-current",
+            "tdd-workflow-current"
+          ],
+          "query": "Before adding a dependency, see if the project already provides the behavior.",
+          "targets": [
+            "search-first-current"
+          ]
+        },
+        {
+          "hits": [
+            "search-first-current",
+            "verification-loop-shell-status",
+            "bun-runtime-current"
+          ],
+          "query": "A helper seems missing in this checkout but appears in the proposed commit. Check what exists before implementing another one.",
+          "targets": [
+            "search-first-current"
+          ]
+        },
+        {
+          "hits": [
+            "search-first-current",
+            "makefile-generator-cpp",
+            "bun-runtime-current"
+          ],
+          "query": "Should we reuse our existing package or build a conversion utility from scratch?",
+          "targets": [
+            "search-first-current"
+          ]
+        },
+        {
+          "hits": [
+            "tdd-workflow-current",
+            "pytest-required-cases",
+            "search-first-current"
+          ],
+          "query": "Find existing code for a retry policy and confirm which implementation the caller actually uses.",
+          "targets": [
+            "search-first-current"
+          ]
+        }
+      ]
+    },
+    "short": {
+      "after": {
+        "first": 8,
+        "suggested": 8,
+        "top3": 8,
+        "total": 8
+      },
+      "before": {
+        "first": 8,
+        "suggested": 8,
+        "top3": 8,
+        "total": 8
+      },
+      "changed": []
+    },
+    "unrelated": {
+      "after": {
+        "first": 0,
+        "suggested": 4,
+        "top3": 0,
+        "total": 4
+      },
+      "items": [
+        {
+          "hits": [
+            "pytest-split-coverage",
+            "mutation-testing-current",
+            "context-budget-current"
+          ],
+          "query": "Find the nearest airport to my hotel.",
+          "targets": []
+        },
+        {
+          "hits": [
+            "wiki-changelog-evidence",
+            "strategic-compact-resume",
+            "mutation-testing-current"
+          ],
+          "query": "Summarize last quarter's sales emails.",
+          "targets": []
+        },
+        {
+          "hits": [
+            "search-first-current",
+            "python-ordered-work",
+            "e2e-testing-current"
+          ],
+          "query": "Search the hiking trail map for water stops.",
+          "targets": []
+        },
+        {
+          "hits": [
+            "context-budget-current",
+            "property-testing-current",
+            "azure-eventhub-python"
+          ],
+          "query": "How much should I budget for a new desk?",
+          "targets": []
+        }
+      ]
+    }
+  }
+}

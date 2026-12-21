@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-triage/findings.md",
+          "sha256": "c002df6d08253a975c7cc1ba60c541e0be8eb6855900a621f1e483bf4f1a39e0"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed CRM lookup, revenue and lifecycle signals, dashboard and Slack confirmation. Added ambiguous account matching and entitlement boundaries.",
+          "sha256": "438abbcc82c43de58efa11881063b8101a7b98c90d1327fe1f1a160555109800",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-account-priority/SKILL.md",
+          "sha256": "a032e9e5b50de06da18d873073e3cf74913c20112534ff68d967047a4fa2632d"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "d897c5ed38717a623f00b138458801d893b183d784e4012f9ff4785c40d8ee1c",
+    "skill_file_sha256": "438abbcc82c43de58efa11881063b8101a7b98c90d1327fe1f1a160555109800"
+  }
+}

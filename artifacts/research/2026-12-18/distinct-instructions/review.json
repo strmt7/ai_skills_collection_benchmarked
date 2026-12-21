@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    "docs/installation.md": "cc9f6e6563b5a5e75d1a1a190a59bc7407a4df5a2b2b6bacd2f2f173ed305c51",
+    "tests/test_package_skills.py": "f12870247042702eb74ea20c2d2b75ce089dbb32aba25126ff90029080097f6a",
+    "tools/package_skills.py": "a9f96f64c5947ef981cf7d7a18c6b610e738bf3fac460581da17d68debe5a4d8"
+  },
+  "prior_sha256": {
+    "docs/installation.md": "098303771672bd83247b79f8bab3111f17f36e11c4e8fce2a9e100e4af6e85dc",
+    "tests/test_package_skills.py": "25073a1102e070fb4ac4fd8b55e728b369d396f9886b8d0a9c325786e6ac0297",
+    "tools/package_skills.py": "db724809d96a946cd20739071f6bfe10d3e5b0bc6601ec3c57cefbc8e2fe2f9d"
+  },
+  "artifacts": {
+    "queries.json": "9600dc17baf515227bc58a0ff527c7b3cc069d7e2a1be86be54a6dcd8ec579ac",
+    "results.json": "894cb0c5cc8eb3b85cd47b4a6289638c586dce0a40da358cdb52e5ff6f139191"
+  },
+  "scope": "Illustrative original catalog searches. Counts of distinct instruction files in the first five results with and without grouping. No relevance judgments or model trials.",
+  "model_attempts": 0,
+  "original_entries": 673,
+  "distinct_instruction_files": 659,
+  "default_distinct_slots": 56,
+  "grouped_distinct_slots": 60
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "prior_tree": "f06660ebf241afc3c7af0ff59212bdaeef76bc00",
+  "sources": [
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates?view=azure-devops",
+      "native_result_sha256": "5e26ffbb61eb65e7db113829e27552f817bae4dc1797014dbe075bf9dde965fc",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions?view=azure-devops",
+      "native_result_sha256": "f2ea5547e7ba982f9d8b957fe3cbc9a9c3e6043b662352df670b6d0994b169bd",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions?tabs=yaml%2Cstages&view=azure-devops",
+      "native_result_sha256": "cecccdfa4ed5bc0445395121b583e125be77480edee552d78e7831bdf69f1ada",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "before": "${{ parameters.stageCondition }}",
+  "after": "and(succeeded(), ${{ parameters.stageCondition }})",
+  "files": {
+    "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md": "3f8db7b1582cc81620c97674768aafedd552e9a341e07c08cb026047830e996b",
+    "included/improved/skills/azure-pipelines-generator/examples/template-usage.yml": "6fc8a70001ae8c60b1f5c58e8bcab6e11e91fff8233681c143dba39d68d3b64c",
+    "included/improved/skills/azure-pipelines-generator/examples/templates/deploy-template.yml": "7f45e040095988f4eaf9ff265fe4c664b1a98399e903726b62a5d875f3d05d1d",
+    "data/improved_skills_manifest.json": "83568c846cbd11695cc32652fbac37bff6400d01d0f7d57d7d593bae378fb5bb",
+    "tests/test_azure_pipeline_examples.py": "d331c050cde1975e2dff46ccccb259f9da419a4396329a6b2a4f726ad852e76e"
+  },
+  "scope": "Reviewed template guide and local consumers. YAML structure, artifact handoff, dependency and branch predicates only. No Azure service execution or model attempts."
+}

@@ -90,6 +90,29 @@ def test_ensure_reports_existing_configuration_drift(cosmos_cli, capsys, paths, 
     assert not capture.out and message in capture.err
 
 
+@pytest.mark.parametrize(
+    "creation",
+    [
+        ["--partition-key", "/other"],
+        ["--ttl", "30"],
+        ["--throughput", "400"],
+        ["--serverless"],
+        ["--exclude-paths", "/large/*"],
+        ["--composite-index", "/tenant", "/day"],
+    ],
+)
+def test_inspection_rejects_creation_options_before_connecting(cosmos_cli, capsys, monkeypatch, creation):
+    cli, client, _, _ = cosmos_cli
+    connect = Mock(return_value=nullcontext(client))
+    monkeypatch.setattr(cli, "environment_client", connect)
+    with pytest.raises(SystemExit) as failure:
+        cli.main([*OPTIONS, "--info", *creation])
+    assert failure.value.code == 2
+    output = capsys.readouterr()
+    assert not output.out and "--info" in output.err and creation[0] in output.err
+    connect.assert_not_called()
+
+
 def test_validation_precedes_client_creation(cosmos_cli, capsys):
     cli, client, _, _ = cosmos_cli
     with pytest.raises(SystemExit) as failure:

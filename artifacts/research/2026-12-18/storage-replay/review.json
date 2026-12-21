@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "f7c418ac5f0194558dbab870bc20038784f64b6c",
+  "source_sha256": {
+    ".github/workflows/offline-validation.yml": "40f8dd6662f2a195e38a38b9b8ea5ce4ae6a440ba90e9950c6bc14ca30956cba",
+    "docs/development.md": "883bceba49237296435e7ab6d281564ce5d2e47d7469ddb5d1c309be4e227207",
+    "tests/storage_replay.py": "c4885fc0aa9b3efae1415aca517f5d4d719f1db63e65e491493f08f239e7d45d"
+  },
+  "artifacts": {
+    "tests.json": "5cf2abfa09fe4ae9d43d4648b1cc93c1715fbca737b671e6b84d33ea7b065200"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 102
+    },
+    "Linux": {
+      "passed": 102
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Six Azure Storage SDK replay groups plus workflow policy and coverage regressions on Windows and Linux. Separate temporary Windows copies rejected all four prior helpers with their corresponding source digests, a Boolean changed to the integer one, and an altered shared fixture. No live service or hosted workflow was exercised."
+}

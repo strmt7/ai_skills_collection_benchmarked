@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-17",
+  "prior_candidate_tree": "41923f40a37f93f4e2bccffe92084950c30e585b",
+  "package_source_tree": "63001d86a7e503b3cd057d8219fa3dd9f857fcdc",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "7445e7d4e2471c6a74e608d2aecaf8246f3e027859df560c68506dbc1d0734ff",
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "6833d65dbedf8addc9e8a5a3ff3b53b84278ac1b97235e7987aa736d4a2331d3",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "702a8d6fd28287d0b2fcdbb268efe2630c48f1167737a9e8b78644c4f3877373",
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "1b0ccb04bffc395b0e4df4f89e72fa5303957a2ab223ee81f55a1f8c023d2e49"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "6b90d8fd9b2f3e038d2c0239b017fa5ee4e4fc14e9a893d3bd0bf555a8133157",
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "329f2f953da24a0f90669c24e6ed46521e1692c98c986f2aeeda84912d6362cb",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "f00e6608ff3219e54a650ad24f4c7e9b42c9b3dc331a9593041e6bd3079d4bef",
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "32861c607129dafed371aed369d0f182cde7c376d4564e2dc81b1a05e74ab1b2"
+  },
+  "artifacts": {
+    "README.md": "5f5ea2753ce2f47ec73d3d223afd06b4c45edb1d027cac321316702e82c31fe9",
+    "matrix.json": "adb32b8f5db162cde2ea391e28466baeae7126501587ab7f40c2da01ae2d1b8a",
+    "check_formats.py": "2d008a6426bbc92d01cfc7b9f23a2481257f3babc4b45a602bf24a1bbd11f706"
+  },
+  "control_inputs": {
+    "artifacts/research/2026-12-15/partial-update-contracts/verify.py": "81f3cabe5caddde18e28205f276c5d700f2b1f53efcd1e2d9521000b217b5c80",
+    "artifacts/research/2026-12-15/partial-update-contracts/requirements.lock": "c1cc4184f77cabff17e5607ad47798c015a14f4d4a17e24966b35f3e0dac566d",
+    "artifacts/research/2026-12-15/partial-update-contracts/check_contracts.py": "bd05a08527f35056c1bf7332126c56b796ef46d28d9fd97f0037dc370e3378c6",
+    "artifacts/research/2026-12-15/partial-update-contracts/probes.py": "93eb9ef8c37ee2bc16cef0dcc2c73e8dbf37206f0946e1d3f1da685fdf6d8a36",
+    "artifacts/research/2026-12-15/partial-update-contracts/controls.json": "fafe37bb655de46f6e461f7153b26ae7c8e83f00baa7b945980f9952d3d0d24d"
+  },
+  "sources": [
+    {
+      "native_url": "https://fastapi.tiangolo.com/tutorial/body-updates/",
+      "native_result_sha256": "3b9ab8f526c83c1b640e925d022a7b2afe1076849cb48f78ab9c26d27d13d888",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "native_url": "https://www.rfc-editor.org/rfc/rfc7396.html",
+      "native_result_sha256": "03e3fc3739d62563b8a0e405ba044110787e7c8e0574a7f2a20fc90278355ced",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

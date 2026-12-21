@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-17",
+  "prior_candidate_tree": "0b3a0ef780569efc06de63506dea4acea94648fe",
+  "package_source_tree": "5ec3b009521585ddcd46e6ad6ea7b50f25dd5394",
+  "source_sha256": {
+    "docs/installation.md": "4e3bf2f713d88fd32e49cbe8595bb5bbf15cb358b94ecbfa942d19e7d88c01a9",
+    "tests/test_package_ranking.py": "c3b5ad1adca16501efe813bd81ab12f79be5bffd2881b5a4a780a2810f49bbd3",
+    "tests/test_package_skills.py": "adf1a4377a204435791b5f26e4ca813c11a49cf8aa5fa905b7864c1c31a39c90",
+    "tools/_installed_search.py": "0c932e6facc51e80557adb409cb0f7afe62c976de39586b084bbb343b6b96308",
+    "tools/_package_library.py": "1af6ea9fc60c1f95adea3827b38c3e4da166ea498b2e5fc91841c4bbb2dbddbc",
+    "tools/package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+  },
+  "prior_sha256": {
+    "docs/installation.md": "562485d5792d5538a0948ebd6af14fb5ea40ee012bc6ddebf6116c5101a361e3",
+    "tests/test_package_ranking.py": "4a6c12ee2394a7e7a8f0fe0660d5acd7dcf83be55ad7e63b668c42f3b1343961",
+    "tests/test_package_skills.py": "25907b2c86269847d3b4869ae507f68d4b0b34e6a19a2a2889bd53bec8227162",
+    "tools/_installed_search.py": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d",
+    "tools/_package_library.py": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a",
+    "tools/package_skills.py": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+  },
+  "artifacts": {
+    "README.md": "b0a9e9615a165f743e6fa1aa5aa4e53f64e2a4acf63f64e21ae4fda568eadfde",
+    "builds.json": "5d0457bed0eb89a5beac6964b3d7fe944d03716d8ff551eaaadcac9660523fea",
+    "cases.tsv": "0721feaaf90f70eab8a5ceb05383987caaf74cd201e1e5f24b55699a1ba3d235",
+    "evaluate.py": "d90f1d59e9a4156868e1ea2416989712128f7ff188a5010a4919da4dfff71c00",
+    "results.json": "0b05737712439d12dc289a77c87b9b037e4adbaf008256495776fef512f21397"
+  },
+  "tests": [
+    "tests/test_package_skills.py",
+    "tests/test_package_ranking.py",
+    "tests/test_agent_tool_policy.py"
+  ],
+  "passed": 196,
+  "skipped": 1,
+  "model_attempts": 0
+}

@@ -18,6 +18,12 @@ Use full commit IDs when a remote link is unavailable.
 python scripts/collect_changelog.py --repo /path/to/checkout --base PREVIOUS --head CURRENT
 ```
 
+Read `shallow` and `truncated` before drafting. If either is true, label the
+summary as partial and state the range and limit. For a merge, inspect both
+parents. A single user-visible change may appear in several commits and in
+the merge subject. Check the net effect with `git diff BASE HEAD` and account
+for reversions before describing what users will see.
+
 Group related changes by user impact. Lead with breaking changes and verify
 migration steps against the affected code or guides. Treat commit subjects as
 source material and inspect the relevant diff before making behavior claims.

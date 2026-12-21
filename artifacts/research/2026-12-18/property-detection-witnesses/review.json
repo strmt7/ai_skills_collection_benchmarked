@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "92ddbac48dea83a6d07ba2b396b890e13b484ac1",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "f116055d91ee4a4e3e50f2aafc0d39ab4c90637bac5c0e4451251757e1555312",
+    "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json": "c6bb1e8a632674c25c3f7064559c0268e4b8370232a665127604d36284422d7d",
+    "included/improved/skills/property-testing-current/SKILL.md": "ac97747dfde81f2c407487d9d74d403acd1cc01744a7f98e4142ea9556518bf5",
+    "included/improved/skills/property-testing-current/references/controls.md": "ac39625db9fc541cd655a9eade1ea512566f0f328d489bac0c6e2a2d35938a9c",
+    "tests/test_property_oracle_optimization.py": "67095e7b06b5987cd129eac400df28f25e469353e77dc99d387fdf1b2d62d02d"
+  },
+  "artifacts": {
+    "tests.json": "5fabe04c6bd735b66d8b8407972ac90471b46ddc390a58beb80e9a4eee53145c"
+  },
+  "suite": "python -B -m pytest -q -n 2 followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 307,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 308
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Maintained property-testing instructions, executable example, ledger and package controls. The bounded search exercise demonstrates replacement of one defect witness by another. This is a functional example without a measured model effect."
+}

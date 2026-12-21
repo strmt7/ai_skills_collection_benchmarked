@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Resolve retained and current groups separately. Reject missing or moved release pins. Bind comparisons to a unique repository and original commit, and snapshots to exact input bytes.",
+  "source_sha256": {
+    "docs/upstream-tree-comparison.md": "fc09f1256caa94edad1b966102fdf6aa8993db9f561a622690b939676952140f",
+    "tests/test_compare_upstream_trees.py": "64e257ec3b5431fa1f164da08b348c2ef76f8c02d893ab860831bbbdf5c6c9a8",
+    "tests/test_upstream_inspection.py": "0b6807e4697baa4e04e4537f60d7f727ab6872d7841e183fe71fa88598b5a8d8",
+    "tools/compare_upstream_trees.py": "acc1ce2e7d3f9ae490c26c719ce4e9c47f6a1399c155163550fc6cc5fb69bf18",
+    "tools/inspect_upstream_sources.py": "2c07038a1fd13b0edc8b823a268bb09203f3f68af612240dda58aaac8ad7a59b"
+  },
+  "prior_sha256": {
+    "docs/upstream-tree-comparison.md": "cdb87441bf0124c9ad14ab7634e4b46a79d87a7070c376f2be1f18400c1a6b37",
+    "tests/test_compare_upstream_trees.py": "3dbb8940341e6ca2b6fc99ed4018fec1348021bce4519c9f1b43bd20ef8b9306",
+    "tests/test_upstream_inspection.py": "1f9a7145cfe3e0b3d984781270b0c63beac8e4c08204b5be1c97f203ada4d98c",
+    "tools/compare_upstream_trees.py": "35debb44990b54553d84cf8c75d82d8e23bd73ff2bc57090098a79b51e0bac4e",
+    "tools/inspect_upstream_sources.py": "0acff349e6bcf83bb1ad9df2e427034a5bbf371a82b8edba3389d88acb3bfb15"
+  },
+  "artifacts": {},
+  "verification": {
+    "command": "python -m pytest -q tests/test_upstream_inspection.py tests/test_compare_upstream_trees.py",
+    "isolated_passed": 47,
+    "regressions_reproduced_before_fix": [
+      "split repository rejected",
+      "retained tag queried as latest release",
+      "missing release silently fell back to branch",
+      "CRLF lock digest normalized"
+    ],
+    "limits": "Fixture and selection controls only. No upstream change admitted or model outcome measured."
+  }
+}

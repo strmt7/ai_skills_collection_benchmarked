@@ -100,6 +100,35 @@ def test_blocking_paths_keep_one_shortest_route_and_skip_completed_tasks(plan: d
         summarize(plan, blocking=True)
 
 
+def test_blocking_report_separates_holds_and_dependency_ready_work(
+    plan: dict[str, Any], tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    p0, p1, p2 = plan["tasks"]
+    plan["tasks"].extend(
+        [
+            {**p1, "id": "P3", "status": "active"},
+            {**p2, "id": "P4", "depends_on": ["P3", "P2", "P1"]},
+            {**p0, "id": "outside", "status": "pending"},
+        ]
+    )
+    path = tmp_path / "plan.json"
+    path.write_text(json.dumps(plan), encoding="utf-8")
+    args = ["--plan", str(path), "--task", "P4", "--blocking"]
+    assert main(args) == 0
+    output = capsys.readouterr().out
+    assert "excluding holds)  P3\n" in output
+    assert "Held prerequisites  P1\n" in output
+    assert main([*args, "--json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["available_prerequisites"] == ["P3"]
+    assert report["held_prerequisites"] == ["P1"]
+    p1["status"] = "complete"
+    updated = summarize(plan, "P4", blocking=True)
+    assert updated["available_prerequisites"] == ["P2", "P3"]
+    assert updated["held_prerequisites"] == []
+    assert summarize(plan, "P1", blocking=True)["available_prerequisites"] == []
+
+
 def test_json_cli_selects_or_reports_missing_task(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], plan: dict[str, Any]
 ) -> None:

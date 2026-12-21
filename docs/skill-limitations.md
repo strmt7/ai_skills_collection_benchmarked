@@ -125,7 +125,26 @@ Some reviewed instructions have known limitations:
 - The ECC Python testing example checks a constructor it never calls.
   [Verifying a Python regression](../included/improved/skills/pytest-required-cases/SKILL.md)
   exercises the caller and checks execution of the selected pytest cases.
+  [Empty and duplicate results](../artifacts/research/2026-12-18/pytest-assertions/README.md)
+  show how a passing test can miss a regression and how to compare changed
+  tests with the same ID across jobs.
   See the [controls and limits for all three examples](../artifacts/research/2026-12-15/python-and-api-contracts/review.json).
+- The repository-specific Python testing and configuration guides assume
+  files and helper modules from their original checkout. For portable examples,
+  [check pytest partitions](../included/improved/skills/pytest-split-coverage/SKILL.md)
+  or [resolve Python settings](../included/improved/skills/python-config-precedence/SKILL.md).
+  The reference rejects deselected cases and skipped collectors. Check
+  intended roots separately for files ignored before discovery. Use
+  `--with-sources` across checkouts to catch changed test files even if
+  the IDs match. Check dependencies and implementation revisions separately. Run the
+  jobs to establish which cases passed.
+- When comparing a Python implementation with a port, decide whether order
+  and duplicate counts matter before choosing assertions. A set comparison
+  loses both. Use sequence equality for ordered output or
+  [assertCountEqual](https://docs.python.org/3/library/unittest.html#unittest.TestCase.assertCountEqual)
+  for unordered output with meaningful duplicates. Run each implementation on
+  a fresh copy of the input and compare mutations and errors separately.
+  [Python review and controls](../artifacts/research/2026-12-15/python-delivery-contracts/review.json)
 - The pull-request explanation skill can miss later changes when it reads only
   the start of a large diff. A [review-scope overlay](../included/repaired/skills/by-category/coding-refactoring-repository-automation/reddit-verified-gtm-registry/explain-this-pr/SKILL.md)
   makes incomplete coverage explicit. [See the control](research-explain-this-pr.md).
@@ -159,6 +178,11 @@ Some reviewed instructions have known limitations:
   preserves the link contract and uses actual project tests. Its optional
   scaffold supports flat `.cpp`/`.cc`/`.cxx` sources; Windows qualification covers
   file generation, while Linux controls exercise compilation and rebuilding.
+  [Source removal and restoration](../artifacts/research/2026-12-18/makefile-membership/README.md)
+  trigger a relink even when no remaining input is newer. The scaffold
+  [tracks compiler and linker options](../artifacts/research/2026-12-18/makefile-flags/README.md)
+  separately. Run a clean build after replacing a compiler in place, changing a
+  response file or editing a source without advancing its timestamp.
   [See the qualified scope and remaining work](../artifacts/research/2026-11-13/makefile-cpp/review.json).
 
 - Its Go wrapper can retain an old executable after an embedded resource changes

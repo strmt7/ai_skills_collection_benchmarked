@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Reconstruct three complete publisher sources. Verify one sealed handoff and two instruction conflicts. Reserve the override instruction name and track Windows discovery dependencies.",
+  "source_sha256": {
+    ".github/workflows/windows-baseline.yml": "cf0eff1af546c35c9b3c38fed809bd0c06e18e1fbea3f9c6ee19167b553c5255",
+    "docs/development-status.md": "cd3f8d5574532b042441b308c7b7b3cbcba499a7ccc282dc37ba2ba2569cc9d1",
+    "docs/native-source-topology.md": "1d34abe15961a4f29f6a2ab2c8267d01b9ae4237cf6e015f0bfcc9bb722e7e19",
+    "tests/test_trial_protocol.py": "099aa2186f7c6a4b250ea999e8145a94dea532b5abbc6c1fc0df68a78b0efea8",
+    "tests/test_windows_baseline.py": "7ccab59d3d85b75185c07215859ab4da37ab48a6c6b424f642115a62a690472c",
+    "tools/_trial_collection_policy.py": "73150c139d5b46117b2bc0531947e342db17ddcc58c260b6e142ec07701fc0c6"
+  },
+  "prior_sha256": {
+    ".github/workflows/windows-baseline.yml": "66db89d9de64eab4a3ae04e4dd4ac3201980141aad5640c77fce2313309e1cfc",
+    "docs/development-status.md": "d70f10f9a23c00647aed9b32eab41d30d91a1e259b0635b87f367337f22e7bd7",
+    "docs/native-source-topology.md": "e71dbca2ae6d2307ea61a380e93159eaf027cfa16c2dd21c18df4bf09b45d997",
+    "tests/test_trial_protocol.py": "66d2399685d4f08a8d5f877d59aa8d768a0ddb6469ac71f61a53d36a89065e71",
+    "tests/test_windows_baseline.py": "e055dfd1490dae8fee505bc57214f988ea0a45aeabdc4d832858b6f7862f521c",
+    "tools/_trial_collection_policy.py": "d7c2822d8300024b5bce740e8f95ca06293b68afb21619e577b98f49983ee49d"
+  },
+  "artifacts": {
+    "README.md": "fa6a7d5dd76987ba7f731f02524b16886486a82d7993f6539eb2822472163d66",
+    "controls.json": "a62040c217286beb1cc78fbd07aacdc19aa2ee98cca5ee27a7d6a2032094dff1",
+    "reproduce.py": "485df93b0d3e27ec0667587b77ee019e126a32c6cc5f491a1e27d66b9ffffa4c"
+  },
+  "runtime_sha256": {
+    "tools/report_publisher_cohort.py": "a46314b55b3880c71299f6f942b564c557c6c3aee98f1dd278c80927a8f13807",
+    "tools/_trial_collection_policy.py": "73150c139d5b46117b2bc0531947e342db17ddcc58c260b6e142ec07701fc0c6",
+    "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+    "tools/_trial_protocol.py": "dd65ef1ab2ca50003504647ba14f9fb7b6fcbffcd2f8c4777dba940cc2c5e885",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+    "tools/transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+    "tools/transfer_benchmark_topology.py": "8cac88fbd68d94b17f493655b91b45f1d1bb9b9a1993faed247bacf29d48931b"
+  },
+  "verification": {
+    "previously_accepted": [
+      "AGENTS.override.md",
+      "agents.OVERRIDE.MD"
+    ],
+    "previous_workflow_missing_source": "tools/_trial_collection_policy.py",
+    "model_attempts": 0,
+    "limits": "No hosted run, evaluator or signed-in session."
+  }
+}

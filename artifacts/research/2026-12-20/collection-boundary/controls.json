@@ -1,0 +1,82 @@
+{
+  "repository_partition": {
+    "summary": {
+      "ok": true,
+      "changed_sources": [],
+      "expected": 306,
+      "selected": 306,
+      "missing": [],
+      "unexpected": [],
+      "overlap": []
+    },
+    "matched_test_ids_on_each_platform": 306,
+    "job_counts": [
+      79,
+      227
+    ],
+    "reference_sha256": "84a93ff465ffc46b6ef1210adb9403330d740d49bad0319881e7958af465f612"
+  },
+  "previous_tree": "121e0d0ea53fe9ae19e631d20d98919d95383702",
+  "prior_example_sha256": "911bfd7159490bde8d32590603100d29d2680c92ea3e0ee572ed17d3e1852c42",
+  "before": {
+    "interrupted_inventories": 4,
+    "cleanup_discrepancies": 2,
+    "partition_cases": 2
+  },
+  "after": {
+    "interrupted_inventories": 0,
+    "cleanup_discrepancies": 0,
+    "partition_cases": 2
+  },
+  "windows_previews": {
+    "direct": {
+      "manifest_sha256": "d24d62ed528fed2c21789490eb78055e1b8b8a0303095225a6ca172329f27bcb",
+      "example": "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+      "results": {
+        "interrupted_inventories": 0,
+        "cleanup_discrepancies": 0,
+        "partition_cases": 2
+      }
+    },
+    "inline": {
+      "manifest_sha256": "138464c19ce01e8f07226da8e839696d958381d05da07d222a77fe63bd481e45",
+      "example": "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+      "results": {
+        "interrupted_inventories": 0,
+        "cleanup_discrepancies": 0,
+        "partition_cases": 2
+      }
+    },
+    "library": {
+      "manifest_sha256": "6e07ffda617684bb1f62d97d50e7861b037fba45f8126c554516f93298ee9565",
+      "example": "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+      "results": {
+        "interrupted_inventories": 0,
+        "cleanup_discrepancies": 0,
+        "partition_cases": 2
+      }
+    }
+  },
+  "windows_runtimes": {
+    "3.11.18": {
+      "interrupted_inventories": 0,
+      "cleanup_discrepancies": 0,
+      "partition_cases": 2
+    },
+    "3.12.16": {
+      "interrupted_inventories": 0,
+      "cleanup_discrepancies": 0,
+      "partition_cases": 2
+    },
+    "3.13.18": {
+      "interrupted_inventories": 0,
+      "cleanup_discrepancies": 0,
+      "partition_cases": 2
+    },
+    "3.14.11": {
+      "interrupted_inventories": 0,
+      "cleanup_discrepancies": 0,
+      "partition_cases": 2
+    }
+  }
+}

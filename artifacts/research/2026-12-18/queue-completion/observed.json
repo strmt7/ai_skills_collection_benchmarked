@@ -1,0 +1,39 @@
+{
+  "current": {
+    "deferred": [
+      "PUT",
+      "rejected",
+      "CORO_CLOSED"
+    ],
+    "durable": [
+      "PUT",
+      "effect",
+      "DELETE"
+    ],
+    "false": [
+      "PUT",
+      "rejected"
+    ]
+  },
+  "current_example_sha256": "8f8a9382be959cc1a0e1e4d0439620f31b1c7be26564b4f8083d1b5b2a961479",
+  "fixture_sha256": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+  "model_inferences": 0,
+  "previous": {
+    "deferred": [
+      "PUT",
+      "DELETE",
+      "CORO_CREATED"
+    ],
+    "durable": [
+      "PUT",
+      "effect",
+      "DELETE"
+    ],
+    "false": [
+      "PUT",
+      "DELETE"
+    ]
+  },
+  "previous_example_sha256": "159c8b3c175e80b832878ed06559a42af7896c66fcb42fdf25e067667481938a",
+  "previous_tree": "0d7efae9e83bc6f4fcc0ccdf5358b818feec6e81"
+}

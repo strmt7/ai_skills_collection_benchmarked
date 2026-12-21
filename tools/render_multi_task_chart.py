@@ -7,13 +7,16 @@ import io
 import json
 from collections import Counter, defaultdict
 from fractions import Fraction
+from math import ceil, floor
 from pathlib import Path
 from textwrap import fill
 from typing import Any
+from xml.etree import ElementTree as ET
 
 from _lib_b.io_utils import write_bytes
 from _trial_comparisons import OUTCOMES, STATUSES, compare_blocks
 from _trial_summary import (
+    _joint_outcomes,
     aggregate,
     missing_outcome_sensitivity,
     same_report_value,
@@ -643,6 +646,123 @@ def render_svg(report: dict[str, Any]) -> bytes:
     return output.getvalue()
 
 
+def render_joint_svg(report: dict[str, Any]) -> bytes:
+    """Render matched outcomes and exact equal-task bounds for three conditions."""
+    names, tasks = chart_inputs(report)
+    conditions = {"default", *names}
+    if len(conditions) != 3 or set(report["condition_definitions"]) != conditions:
+        raise ValueError("Joint charts require three original conditions")
+    for task in tasks:
+        blocks = compare_blocks(task["attempts"], conditions)
+        if not same_report_value(blocks, task["block_comparison"]):
+            raise ValueError("Recorded blocks disagree with attempts")
+        observed = _attempt_status_counts(task["attempts"])
+        expected = {name: {status: observed[name][status] for status in STATUSES} for name in conditions}
+        if not same_report_value(expected, task["attempt_status_counts"]):
+            raise ValueError("Task statuses disagree with attempts")
+    joint = _joint_outcomes(tasks, conditions)
+    if not same_report_value(joint, report["joint_outcomes"]):
+        raise ValueError("Joint outcomes disagree with attempts")
+    order = joint["condition_order"]
+    counts = joint["pooled_block_counts"]
+    total = joint["planned_blocks"]
+    styles = {
+        "P": ("Pass", "#d4f4e7", "#00543d"),
+        "F": ("Fail", "#ffe4da", "#8c300f"),
+        "?": ("Unscored", "#edf0f7", "#39455a"),
+    }
+    column = max(174, max(map(len, order)) * 14 + 24)
+    width = 400 + 3 * column
+    bottom = 154 + 42 * len(counts)
+    height = bottom + 392
+    root = ET.Element(
+        "svg",
+        xmlns="http://www.w3.org/2000/svg",
+        viewBox=f"0 0 {width} {height}",
+        role="img",
+        attrib={"aria-labelledby": "title description", "font-family": "Arial, sans-serif"},
+    )
+    ET.SubElement(root, "title", id="title").text = "Matched outcomes across three conditions"
+    description = ET.SubElement(root, "desc", id="description")
+    details = ["Condition order is " + ", ".join(order) + "."]
+
+    def text(x: int, y: int, label: str, *, size: int = 16, center: bool = False, color: str = "#16263e") -> None:
+        ET.SubElement(
+            root,
+            "text",
+            x=str(x),
+            y=str(y),
+            fill=color,
+            attrib={"font-size": str(size), "text-anchor": "middle" if center else "start"},
+        ).text = label
+
+    def rect(x: int, y: int, length: int, depth: int, color: str) -> None:
+        ET.SubElement(root, "rect", x=str(x), y=str(y), width=str(length), height=str(depth), rx="5", fill=color)
+
+    rect(0, 0, width, height, "#ffffff")
+    text(32, 42, f"Matched outcomes  /  {report['partition']}", size=28)
+    overview = f"Tasks {len(tasks)}    /    Matched blocks {total}    /    Blocks with unscored attempts {joint['unscored_blocks']}"
+    text(32, 76, overview)
+    details.append(overview + ".")
+    centers = [32 + i * column + column // 2 for i in range(3)]
+    for x, name in zip(centers, order, strict=True):
+        text(x, 118, name, center=True)
+    bar = 56 + 3 * column
+    text(bar, 118, "Block count")
+    for i, (pattern, count) in enumerate(sorted(counts.items(), key=lambda item: (-item[1], item[0]))):
+        y = 148 + i * 42
+        details.append(f"{count} × " + " / ".join(styles[item][0] for item in pattern) + ".")
+        for x, item in zip(centers, pattern, strict=True):
+            label, background, ink = styles[item]
+            rect(x - column // 2 + 4, y - 17, column - 8, 34, background)
+            text(x, y + 6, label, center=True, color=ink)
+        rect(bar, y - 6, 200, 12, "#edf0f7")
+        rect(bar, y - 6, round(200 * count / total), 12, "#3454aa")
+        text(bar + 218, y + 6, str(count))
+
+    rect(32, bottom, width - 64, 1, "#c8d1df")
+    text(32, bottom + 32, "Equal task weight", size=20)
+    for x, name in zip(centers, order, strict=True):
+        text(x, bottom + 66, name, center=True)
+        for offset, key, label in (
+            (98, "only_pass", "Only condition to pass"),
+            (128, "only_failure", "Only condition to fail"),
+        ):
+            limits = joint["equal_task_weight"][name][key]
+            low, high = (Fraction(**limits[edge]) for edge in ("lower", "upper"))
+            value = str(low) if low == high else f"{low} to {high}"
+            display = value
+            if len(value) > 16:
+                # Bound long fractions outwards. Keep exact values in the accessible description.
+                display = f"{floor(low * 1000) / 10:g}% to {ceil(high * 1000) / 10:g}%"
+            text(x, bottom + offset, display, center=True)
+            details.append(f"{name} — {label.lower()} in a fraction of {value}.")
+    text(bar, bottom + 98, "Only condition to pass")
+    text(bar, bottom + 128, "Only condition to fail")
+    rect(32, bottom + 151, width - 64, 1, "#c8d1df")
+    text(32, bottom + 183, "Task counts by pass rate relative to both alternatives", size=20)
+    for x, name in zip(centers, order, strict=True):
+        text(x, bottom + 216, name, center=True)
+    for offset, key, label in (
+        (246, "strictly_best", "Strictly best"),
+        (276, "tied_for_best", "Tied for best"),
+        (306, "below_best", "Below best"),
+    ):
+        text(bar, bottom + offset, label)
+        for x, name in zip(centers, order, strict=True):
+            bounds = joint["task_pass_rates"][name][key]
+            lower, upper = bounds["lower"], bounds["upper"]
+            count_label = str(lower) if lower == upper else f"{lower} to {upper}"
+            text(x, bottom + offset, count_label, center=True)
+            unit = "task" if lower == upper == 1 else "tasks"
+            details.append(f"{name} — {label.lower()} on {count_label} {unit}.")
+    caveat = "Ranges reflect unscored attempts. These observations cannot establish superiority."
+    text(32, bottom + 350, caveat, size=15)
+    text(32, bottom + 373, f"Plan {report['plan_sha256'][:12]}   /   Model snapshots are unverified.", size=13)
+    description.text = " ".join([*details, caveat])
+    return ET.tostring(root, encoding="utf-8") + b"\n"
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Create the multi-task chart command's argument parser.
 
@@ -655,7 +775,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--baseline", default="default", help="Declared baseline condition (default: default)")
-    parser.add_argument("--view", choices=("difference", "paired"), default="difference")
+    parser.add_argument("--view", choices=("difference", "paired", "joint"), default="difference")
     parser.add_argument("--check", action="store_true", help="Compare an existing SVG without writing")
     return parser
 
@@ -675,8 +795,11 @@ def main(argv: list[str] | None = None) -> int:
     """
     args = build_parser().parse_args(argv)
     try:
+        if args.view == "joint" and args.baseline != "default":
+            raise ValueError("The joint view uses every condition without projecting a baseline")
         report = baseline_chart_view(run_plan(args.plan), args.baseline)
-        rendered = render_paired_svg(report) if args.view == "paired" else render_svg(report)
+        renderer = {"joint": render_joint_svg, "paired": render_paired_svg, "difference": render_svg}
+        rendered = renderer[args.view](report)
         if args.check:
             if args.output.read_bytes().replace(b"\r\n", b"\n") != rendered.replace(b"\r\n", b"\n"):
                 raise ValueError("Chart differs from the current verified report")

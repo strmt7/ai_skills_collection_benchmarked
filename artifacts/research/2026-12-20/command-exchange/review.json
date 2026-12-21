@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "d214f7cdc103ceaf374712396b5ddf0e2d243363",
+  "source_sha256": {
+    "tests/test_worker_commands.py": "b029893ab28d4cf3c04bbc7d72a4d48a6d0af1b7bb9b4cc6607af9a21a7db8ae",
+    "tools/_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+    "tools/_command_evidence.py": "5eb0c84d50976a67ecade01aee45c4c762cb4dd891b852f60d67bb7bbf996567"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -q tests/test_worker_commands.py --cov=_command_worker",
+  "scope": "Offline command exchange and evidence validation. The test substitutes memory streams and a temporary process tree. No live model, container or operating system process shutdown is certified.",
+  "platforms": {
+    "Windows": {
+      "passed": 61,
+      "skipped": 0
+    },
+    "Linux": {
+      "passed": 61,
+      "skipped": 0
+    }
+  },
+  "new_cases": [
+    "test_exchange_cannot_report_success_on_incomplete_shutdown[bad_exit]",
+    "test_exchange_cannot_report_success_on_incomplete_shutdown[late_reply]",
+    "test_exchange_cannot_report_success_on_incomplete_shutdown[truncated]",
+    "test_exchange_frame_limit_counts_newline_and_rejects_before_next_reply",
+    "test_exchange_preserves_command_outcome_and_request_scope[0]",
+    "test_exchange_preserves_command_outcome_and_request_scope[17]",
+    "test_exchange_requires_process_exit_after_interruption[ack_first]",
+    "test_exchange_requires_process_exit_after_interruption[surviving_child]",
+    "test_exchange_requires_process_exit_after_interruption[terminal_first]",
+    "test_exchange_stops_before_execution_on_invalid_handshake[-Missing or oversized]",
+    "test_exchange_stops_before_execution_on_invalid_handshake[stream7-event budget exceeded]",
+    "test_exchange_stops_before_execution_on_invalid_handshake[{\"id\":1,\"error\":{}}\\n-command failed]",
+    "test_exchange_stops_before_execution_on_invalid_handshake[{\"id\":1,\"id\":2}\\n-duplicate JSON key]",
+    "test_exchange_stops_before_execution_on_invalid_handshake[{\"id\":1,\"result\":{}}-Missing or oversized]",
+    "test_exchange_stops_before_execution_on_invalid_handshake[{\"id\":1}\\n-Unexpected app-server reply]",
+    "test_exchange_stops_before_execution_on_invalid_handshake[{\"id\":2,\"result\":{}}\\n-Unexpected app-server reply]",
+    "test_exchange_stops_before_execution_on_invalid_handshake[{\"method\":\"error\"}\\n-command failed]"
+  ],
+  "worker_statements_exercised": 127,
+  "worker_branches_exercised": 49
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "52c645eaea8f4134433bde97665d544255e9070a",
+  "source_sha256": {
+    "docs/development-status.md": "979c609091c726bd898eff438a88d54e7f4d8bb85675d81da283d2861df93df2"
+  },
+  "artifacts": {
+    "tests.json": "e8706ff95d7d31f292745ac4e4d808ed8a010423b42b95396a495a16a1b357b8",
+    "README.md": "735908846b88a3564614fe3cc5e71df921e88ae84ad0e16092f9f6febc2cc1c7",
+    "check_storage.py": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+    "observed.json": "5e8fcd94d77d9b785df96ebc6feab6401ecfc0a879c1456bfdb0a2bf3274c75f",
+    "requirements.lock": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867",
+    "upstream.json": "70f2f079f1d28a77b609009417ae2b1c4dfafc4642b51fa51603fc2205de2f85"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 139
+    },
+    "Linux": {
+      "passed": 139
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Four synchronous Azure Storage SDK clients were exercised on local transports with CPython 3.14.10 on Windows and Linux. Platform counts below cover ledger and package controls. No cloud requests or model trials were performed."
+}

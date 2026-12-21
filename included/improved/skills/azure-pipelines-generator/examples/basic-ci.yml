@@ -17,17 +17,17 @@ pr:
       - main
 
 pool:
-  vmImage: 'ubuntu-22.04'
+  vmImage: 'ubuntu-24.04'
 
 variables:
-  nodeVersion: '20.x'
-  buildConfiguration: 'Release'
+  nodeVersion: '26.x'
 
 steps:
-  - task: NodeTool@0
+  - task: UseNode@1
     displayName: 'Install Node.js'
     inputs:
-      versionSpec: $(nodeVersion)
+      versionSource: spec
+      version: $(nodeVersion)
 
   - task: Cache@2
     displayName: 'Cache npm packages'
@@ -37,33 +37,16 @@ steps:
         npm | "$(Agent.OS)"
       path: $(Pipeline.Workspace)/.npm
 
-  - script: npm ci --cache $(Pipeline.Workspace)/.npm
+  - script: npm ci --cache "$(Pipeline.Workspace)/.npm"
     displayName: 'Install dependencies'
 
   - script: npm run lint
     displayName: 'Run linter'
-    continueOnError: true
 
   - script: npm run build
     displayName: 'Build application'
 
-  - script: npm test -- --coverage
-    displayName: 'Run tests with coverage'
-
-  - task: PublishTestResults@2
-    condition: succeededOrFailed()
-    displayName: 'Publish test results'
-    inputs:
-      testResultsFormat: 'JUnit'
-      testResultsFiles: '**/test-results.xml'
-      failTaskOnFailedTests: true
-
-  - task: PublishCodeCoverageResults@1
-    condition: succeededOrFailed()
-    displayName: 'Publish code coverage'
-    inputs:
-      codeCoverageTool: 'Cobertura'
-      summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/coverage/cobertura-coverage.xml'
+  - template: templates/node-tests.yml
 
   - task: PublishPipelineArtifact@1
     displayName: 'Publish build artifacts'

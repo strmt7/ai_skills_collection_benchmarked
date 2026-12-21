@@ -68,6 +68,26 @@ def test_sequential_batch_progress(failure: str) -> None:
     context.update_checkpoint.assert_awaited_once_with(items[-1])
 
 
+@pytest.mark.parametrize("replacement", [["42", "43"], ["90"], ["41", "42", "43", "90"], []])
+def test_batch_membership_is_fixed_before_the_first_await(replacement: list[str]) -> None:
+    handler = runpy.run_path(str(EXAMPLES / "consume.py"))["on_event_batch"]
+    items = ["41", "42", "43"]
+    context = AsyncMock()
+    effects = []
+
+    async def commit(_context: object, event: str) -> bool:
+        effects.append(event)
+        if len(effects) == 1:
+            asyncio.get_running_loop().call_soon(items.__setitem__, slice(None), replacement)
+            await asyncio.sleep(0)
+        return True
+
+    asyncio.run(handler(context, items, commit=commit))
+    assert items == replacement
+    assert effects == ["41", "42", "43"]
+    context.update_checkpoint.assert_awaited_once_with("43")
+
+
 class _Batch(list[bytes]):
     def add(self, event: bytes) -> None:
         if sum(map(len, self)) + len(event) > 5:

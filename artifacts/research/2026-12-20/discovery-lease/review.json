@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "a16082f3c4765f3ac338aa45bba32aa05039acd2",
+  "source_sha256": {
+    "tools/qualify_worker_discovery.py": "397b720b5904df7a53168be181ae2814601eb86570883cf0665d08099e92447d",
+    "tests/test_worker_discovery.py": "43a6c05f127ae91a80e20d1ff0060ac04e70a6f122893ae722f6c9a39d50a3c1",
+    "tests/test_worker_shutdown.py": "fc5f7b60b316ae9a07ae70b55a19380ce23b57747e9d021c31c36c41713076b0",
+    "tests/test_worker_commands.py": "b029893ab28d4cf3c04bbc7d72a4d48a6d0af1b7bb9b4cc6607af9a21a7db8ae",
+    "tests/test_worker_requests.py": "47bfe623a3e100d095ba69d1eeade6c34eefb2f6810dd9efa075279c4fc2468e",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "tools/_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "tools/qualify_trial_context.py": "4593fe8a5d3602f32a5f483a9eb3850466bb0cac352bb8a2e8135fce70e427e0",
+    "tools/_worker_request_check.py": "56f355becad226cd0f2ed4cd241af215d20a88d9d3c222e92ee10a29806325c4",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1"
+  },
+  "artifacts": {
+    "controls.json": "3386a47d1b240b435b1473b26e35dd3ab4d548e194796c6743fc51cd31458c63"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_worker_shutdown.py tests/test_worker_commands.py tests/test_worker_discovery.py tests/test_worker_requests.py",
+  "platforms": {
+    "Windows": {
+      "passed": 210
+    },
+    "Linux": {
+      "passed": 210
+    }
+  },
+  "scope": "Python 3.14.11 on isolated Windows and Linux checkouts. Verify both discovery profiles, including resource types and lease identity, against independent fixtures. Recorded controls cover only the package-free side. No live container, model inference or new package qualification."
+}

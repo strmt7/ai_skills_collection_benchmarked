@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Exercise the GitLab development verifier after a sealed full-project handoff and a fresh offline build. No agent or model comparison.",
+  "source_sha256": {
+    "tools/grade_swe_skills_submission.py": "8e11abd2f547aa941ec7ac23c09ea8402d6fce0c873b4710402caaf67f5abf36",
+    "tools/_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+    "tools/_trial_collection_policy.py": "d7c2822d8300024b5bce740e8f95ca06293b68afb21619e577b98f49983ee49d",
+    "tools/_trial_protocol.py": "dd65ef1ab2ca50003504647ba14f9fb7b6fcbffcd2f8c4777dba940cc2c5e885",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+    "tools/transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+    "tools/transfer_benchmark_topology.py": "9a89aa28c17e9ea54bb99743964c9d6be56a0f91382b6e6856a550368f6b746d",
+    "tools/verify_swe_skills_bench_pytest_result.py": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899",
+    "artifacts/research/2026-12-03/gitlab-source-handoff/reproduce.py": "be99fb21352d81e7bcc6821c98e4eb95e72d2f22c3993245f4867679393ad6b9",
+    "artifacts/research/2026-12-02/pinned-cpu-source-roundtrips/reproduce.py": "566f3be968c3dbfb7c1e17f0a6fabc579cbd6d176883b18363dbd971a489716f",
+    "artifacts/research/2026-12-13/gitlab-offline-inputs/controls.json": "680cb05cf67275014ce68581ae19742010051b23e3e9537870578a8b5f5e896a",
+    "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5"
+  },
+  "artifacts": {},
+  "study": {
+    "batch": "batch7",
+    "condition_order": [
+      "default",
+      "collection",
+      "karpathy"
+    ],
+    "repository": "gitlabhq/gitlabhq",
+    "repository_group": "gitlabhq/gitlabhq",
+    "skill_id": "gitlab-ci-patterns",
+    "source_commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "task_id": "swe-skills-bench/batch7/gitlab-ci-patterns"
+  },
+  "benchmark_revision": "4d3450d9216a590a8726fcb3604b5143daca776b",
+  "publisher": {
+    "enabled": true,
+    "level": "L2",
+    "method": "unit_test",
+    "params": {
+      "min_pass_rate": 1.0,
+      "test_command": "python -m pytest /workspace/tests/test_gitlab_ci_patterns.py -v --tb=short",
+      "timeout": 600
+    }
+  },
+  "runtime": {
+    "docker_client": "29.10.2 29.10.2",
+    "docker_cli_sha256": "4726a71db9216b18ca4b7608dfcd49b9ef403c2f1c15e6f576d4c4a2db2bac1e",
+    "image": "sha256:44c605245df138af5788a5b99e20327e0450a4670550d0fcc3474880a1f6d06e",
+    "resources": {
+      "memory_bytes": 8589934592,
+      "tmpfs_bytes": 5033164800,
+      "pids_limit": 96,
+      "executable_workspace": true,
+      "task_workspace": false,
+      "repository_workspace": true,
+      "cpu_count": 3,
+      "repository_bytes": 738197504,
+      "repository_executable": false
+    },
+    "frozen_input_packet": "edf690224ac9db35998a292f51f6ccf88b7d6ec3c89c8d68e4f0f9a6e5e3a1de",
+    "versions": {
+      "certifi": "2026.2.25",
+      "charset-normalizer": "3.5.2",
+      "docker": "7.2.0",
+      "idna": "3.11",
+      "markdown-it-py": "4.3.0",
+      "mdurl": "0.1.2",
+      "pygments": "2.19.2",
+      "pytest": "9.0.2",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "urllib3": "2.8.0"
+    },
+    "ruby": "3.3.10",
+    "bundler": "2.7.1",
+    "lock_sha256": "cd09f53d7952498cc91f6747674218d6c49276db432087bf7a5300432395a1be",
+    "install_commands": 719,
+    "system_packages": 80,
+    "system_receipt_sha256": "407efcaa16c725e74f7952628ca38b42ef8aa96927cc0efa11ac58f11c93925c",
+    "offline_builds": 2
+  },
+  "source_transfer": {
+    "bytes": 260837888,
+    "commit": "d91b0b33f4c63b5f4b7307059a9b70d9b82a7b41",
+    "executables": 282,
+    "git_blobs": 65786,
+    "git_bytes": 503660899,
+    "git_directories": 12102,
+    "handoff": {
+      "archive": "5f848cbf51bfbd84b503b3b429a21e2c9cd205524f2c66778a018e1bebad2269",
+      "base": "e558cf1580ac2f860f3e4336391f9fa9f445e066ac0a0f86104f10c0b47a6d6d",
+      "bytes": 503667872,
+      "files": 65789,
+      "modes_verified": true,
+      "policy": {
+        "excluded_directory_names": [
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "__pycache__"
+        ],
+        "max_depth": 32,
+        "max_directories": 12200,
+        "max_file_bytes": 8388608,
+        "max_files": 66000,
+        "max_total_bytes": 536870912,
+        "max_total_path_bytes": 4194304,
+        "policy_version": 3,
+        "timeout_seconds": 300
+      },
+      "pristine_reverified": true,
+      "reference_payload": "4e457e43403e19b9c944ecaad32c127b453f33547e402b7326c29c2209db367b",
+      "submission": "e44f369679306a2d83fd492d36d5c8948dc8ab2415bda1c4e793001bfdebb0c1",
+      "topology": "b726c0082941c4b88b3e195ea750baff4c54830349a2f85e3285a9909561b3ec",
+      "writes": 3
+    },
+    "registry_archives": 720,
+    "symlinks": 12,
+    "tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa"
+  },
+  "inventory_sha256": "f789e5e81e4d6ab9870649805a2a26ce9b3476f3ffa2dbbfc27a0b6e6bb546b7",
+  "mapping": {
+    "collected": "79d6cb4d9bbbaf6adbb7d067418211cc2c653a056ed2dd16361c6c3cb7d2fc25",
+    "collected_stdout": "9a4aa03f0f12294c22b367f31c517cea1fbd82da727c7949db9a75b842d5e985",
+    "probe_stdout": "79c3a3ef0280ff32e631da4ac20d17bee990f47813cb58f811a9de3cd9ef65c7",
+    "probe_xml": "6a68715b5524f649f17748db14fe55b1a7d1e644ff89b94e261c83fcd3b65722",
+    "verbose": "f789e5e81e4d6ab9870649805a2a26ce9b3476f3ffa2dbbfc27a0b6e6bb546b7",
+    "workdir": "/workspace/gitlabhq"
+  },
+  "input_sha256": {
+    "config": "f658aca6273493e179b592e650341bc2cf76b1c48002633e592ab68c6cef212b",
+    "files": {
+      "requirements.lock": "537d32bc07558fa1da6dc3ed5a9b034aafe16925239422832b1d95a8c30780dc",
+      "scorer/src/__init__.py": "c3234a174bda618c5717ff88f8decf74c6da13647ddff1583d04e07b5094c5b6",
+      "scorer/src/evaluator/__init__.py": "54e9c140ed7500711f6e340c487e1a175d72cdffad3f27747fefc7461a13dadc",
+      "scorer/src/evaluator/base_evaluator.py": "7d8d4cce9d37a726f5fcdb26b42c05f70526dbab6062709cf4ac108d5f178f3a",
+      "scorer/src/evaluator/build_checker.py": "55ffa6288278d5329f85231098c0b1d470bc182c9b40dc13fa2a8671a9b3a96d",
+      "scorer/src/evaluator/quality_analyzer.py": "d2221852687d27713f14d160698c711519aec90f4968e7912c472b1588962936",
+      "scorer/src/evaluator/unit_test_runner.py": "4eb50a5da8e47ba6d5cb1fa6b41de11011c5623be834ae9aabd6672d293d8d2c",
+      "scorer/src/orchestrator/__init__.py": "5c5d6124704734b74867fb9594eea732f811ec8cb314099718b2ef05ba26b40d",
+      "scorer/src/orchestrator/docker_manager.py": "2e8e0ae55df39ac7b95e06a6bc62f27d7d0e7b4e6c55dd68d4494126ce774e9c",
+      "scorer/src/orchestrator/enroot_manager.py": "6f2cdf28b7bd739c9b644c7d28c4687e7174c74d5a8f3656c0f9264ab0187680",
+      "scorer/src/orchestrator/lifecycle.py": "083a9fcd8490b489289e07c827ac99f2f5d75e10d20956f9584b8dbfc2dffb4d",
+      "scorer/src/orchestrator/logger.py": "107a6318313e7ea3cc097e8bd666db204350faea05d7ae4fddf07d8b39a5b468",
+      "wheels/charset_normalizer-3.5.2-py3-none-any.whl": "b6b751274acb69d77b3323d6b7dbaa3c7fdfc1eb829b7eb61d262f32e1af9685",
+      "wheels/docker-7.2.0-py3-none-any.whl": "a3f45fdeb9165e2d25d9a1d02ddf3bc70fb572cf5ebbf9b58558c22caf29b71f",
+      "wheels/markdown_it_py-4.3.0-py3-none-any.whl": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+      "wheels/mdurl-0.1.2-py3-none-any.whl": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "wheels/requests-2.34.2-py3-none-any.whl": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "wheels/rich-15.0.0-py3-none-any.whl": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "wheels/urllib3-2.8.0-py3-none-any.whl": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+    },
+    "verifier": "2417be0176bdc40b399c089101d855f2fb3745a6da5546a0ed2190d0a376ef5a",
+    "versions": {
+      "certifi": "2026.2.25",
+      "charset-normalizer": "3.5.2",
+      "docker": "7.2.0",
+      "idna": "3.11",
+      "markdown-it-py": "4.3.0",
+      "mdurl": "0.1.2",
+      "pygments": "2.19.2",
+      "pytest": "9.0.2",
+      "requests": "2.34.2",
+      "rich": "15.0.0",
+      "urllib3": "2.8.0"
+    }
+  },
+  "controls": {
+    "pristine": {
+      "added_files": 0,
+      "passed": 0,
+      "failed": 23,
+      "total": 23,
+      "score": 0.0,
+      "exit_code": 1,
+      "seconds": 2.771273738002492,
+      "files": {
+        "execution.json": "59348de522d767758ba6d5004124e40906d68c32d5688416b8833e59ecfeb300",
+        "stdout": "0d8c6b8c2a5817bf879d1d28ac4b8d34866d9fc9e321e8737a35c274119ebef0",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "xml": "24213207aab1c9a036727f1b9bfaa894447301b498d147f24a22960bdb86bc8b",
+        "publisher.json": "f6918103de75f4e97651963e9f5755e1ac825c1ad5250696f805897b06361912"
+      },
+      "cases_sha256": "938a0eccf7e24b113b38b0516bc319f0c0a8fe6b871f92238af10839a6ad03ce"
+    },
+    "reference": {
+      "added_files": 3,
+      "passed": 23,
+      "failed": 0,
+      "total": 23,
+      "score": 1.0,
+      "exit_code": 0,
+      "seconds": 1.0686207580001792,
+      "files": {
+        "execution.json": "c6be63722a5fd871fcc679481c5c7bd0bba7b28a739b4bf151bf0cac1deffb35",
+        "stdout": "225ae87d160b8031a59fd3fe332312c0cba17abde39aa23e278a9a056b4d700d",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "xml": "dd550e423843a321777fac7280abf6837099cc285672f6a9fca5a5ca2feec2a8",
+        "publisher.json": "7426d08141c2d59abd6ebae295031a8e307300d20797feb2781664ef09ac4f76"
+      },
+      "cases_sha256": "2c19cad4f8e21b031da1145c9ce91ae8d184af03cae7a6df558a0aee91da23e1"
+    },
+    "withdraw-one": {
+      "added_files": 2,
+      "passed": 21,
+      "failed": 2,
+      "total": 23,
+      "score": 0.9130434782608695,
+      "exit_code": 1,
+      "seconds": 2.6315168849978363,
+      "files": {
+        "execution.json": "6b06c58f2d096571da7d5d458a4b98d48cc3c59ae8c9f1a3007f72096bf5e3b5",
+        "stdout": "5087a78b16e8d5a0a3d219fa6bf0a18c5626621eb65ec9d6cc1a4c2995081e18",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "xml": "194b256110969d40dd5006fada8191b38a084db3d6d02ec69f438c862ec2a21e",
+        "publisher.json": "7e90bf6089aaa4a8fa507744a55c34a979903f44c0ff9e781b2ce4dd0daeb18e"
+      },
+      "cases_sha256": "d2baa828d3dbd850d4b5d39e860e0a7b7b2ec132c01c401a1be26e06790b0bc2"
+    },
+    "reset": {
+      "added_files": 0,
+      "passed": 0,
+      "failed": 23,
+      "total": 23,
+      "score": 0.0,
+      "exit_code": 1,
+      "seconds": 2.619034749997809,
+      "files": {
+        "execution.json": "9460e7272257a044f3e78684fded8bc3225622e1f7a7998031f2522e8046d34a",
+        "stdout": "d377e1d096935b3dfac3f624fb85c6e2c6b1d691d03ba37ecda567fe2895893d",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "xml": "ffcea3efe99d43e6049466bba6d49ccfa0538b887941e01f6b62adfe53043d09",
+        "publisher.json": "3bb6f65ec2eaefb1fff44aaa035e6a7f413c9993661c48174ab8f591cca0bc35"
+      },
+      "cases_sha256": "938a0eccf7e24b113b38b0516bc319f0c0a8fe6b871f92238af10839a6ad03ce"
+    }
+  },
+  "cleanup": {
+    "transport": {
+      "closed_leases": 1,
+      "recorded_processes": 454,
+      "remaining_job_processes": 0
+    },
+    "publisher": {
+      "closed_leases": 1,
+      "recorded_processes": 456,
+      "remaining_job_processes": 0
+    },
+    "score": {
+      "closed_leases": 4,
+      "recorded_processes": 70,
+      "remaining_job_processes": 0
+    },
+    "roster": {
+      "closed_leases": 1,
+      "recorded_processes": 22,
+      "remaining_job_processes": 0
+    },
+    "probe": {
+      "closed_leases": 1,
+      "recorded_processes": 23,
+      "remaining_job_processes": 0
+    },
+    "identity": {
+      "closed_leases": 1,
+      "recorded_processes": 23,
+      "remaining_job_processes": 0
+    }
+  },
+  "history": [
+    "The old runtime declaration rejected the changed Docker executable. The signed replacement was checked separately against the existing engine and pinned image.",
+    "The first handoff qualified delivery with the verifier in a temporary directory and a 230-second control timeout. This was excluded from publisher scoring.",
+    "Collection printed root-relative IDs. An independent one-case probe showed verbose pytest prints paths relative to its working directory. The mapping changes the path prefix only.",
+    "The second handoff used the original verifier path and 600-second timeout. Each of four separate publisher scorer instances consumed the recorded process result. The first and second runs agreed on all 92 outcomes."
+  ],
+  "limits": [
+    "The reference was built independently in earlier public development work. Withdrawing the last file by sorted path is a diagnostic control.",
+    "The native workspace was reconstructed before verification. The four cases share a frozen build per run, with a verified project reset. This does not qualify independent Windows agent workspaces.",
+    "The pinned publisher scoring class received captured output through the repository replay transport. The derived offline runtime differs from the original base image.",
+    "No end-to-end agent study is admitted. Live model isolation, subject tool parity, budget enforcement and fresh workspace disposal per attempt remain open."
+  ],
+  "execution_admitted": false,
+  "counted_model_attempts": 0,
+  "replay": {
+    "script_sha256": "5b4047b2192845eff60d5bbe915e18117c583061cf9c3784726a0c2e3d2d5042",
+    "instructions": "From the separately retained evidence directory run python -B -I replay.py --repo PATH using the recorded collection revision. This checks captured reports offline. It does not rebuild the runtime or launch subjects.",
+    "rejected_inputs": [
+      "timeout",
+      "contradictory_exit",
+      "missing_summary",
+      "changed_threshold",
+      "different_execution",
+      "same_counts_swapped_identities",
+      "missing_report",
+      "unverified_working_directory"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "da417cc4fc6da5497dfc92e64a12af7722ac22bf",
+  "source_sha256": {
+    "tools/package_skills.py": "5d4813399120f9675115758c9d0c2342d0de35fba915f1176bdb0b6e57ef7a8f",
+    "tools/_package_search.py": "8839971a2e30af033d7cc74410b114a92d7461bef90baa8122e07a8783490143",
+    "tests/test_package_skills.py": "41d6a4c421431896183b4e81d9f13511c899185c5e4d767a1e3d08bdc0ce467d",
+    "tests/test_package_search.py": "3824293e6c3440281352cacdb12579624626d70552f877f918815571b0ca8e3f",
+    "docs/installation.md": "ab6830237fc3f9ecb87eb17e453fd1f1665af084b469fff13402305af57ff8e2",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+    "tools/_package_library.py": "06612af9941dadbae812e80f780ead6d0d0706f6b85419e1a051b9040c4a9e4f"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_package_skills.py tests/test_package_search.py",
+  "platforms": {
+    "Windows": {
+      "passed": 202,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 203
+    }
+  },
+  "scope": "Four regression checks failed before the fix. Windows skipped the POSIX extraction test that passed on Linux. On Windows, paged through all 53 portable alternatives and matched each description to both rendered entrypoints in direct, inline and library layouts and to the library search metadata. The maintained keyword query ETag conflicts returned azure-table-writes. These checks cover discovery and rendering only."
+}

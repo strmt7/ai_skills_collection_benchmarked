@@ -76,6 +76,115 @@ pairs. For mutable payloads, capture the fields whose values must survive the
 call. Keep the independent expected result separate from the mutated object.
 [Hypothesis introduction](https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html)
 
+## Stateful operations
+
+Save this example as `test_queue.py` and run `python -m pytest -q test_queue.py`
+with Hypothesis and pytest installed. The system under test is a bounded
+Python deque. On a full nonempty queue, appending evicts the leftmost item,
+but inserting at the front must raise `IndexError` without changing the queue.
+At zero capacity even a successful append leaves the queue empty.
+
+The model uses an immutable tuple. It predicts rejection from its own length.
+Checking only the final state would miss a rejected insert that silently
+dropped the leftmost item if the next append would have evicted it anyway.
+
+```python
+from collections import deque
+
+import pytest
+from hypothesis import example, given
+from hypothesis import strategies as st
+
+
+operation = st.one_of(
+    st.tuples(st.sampled_from(("append", "front")), st.integers(-2, 2)),
+    st.just(("take", None)),
+)
+
+
+@given(st.integers(0, 4), st.lists(operation, min_size=1, max_size=30))
+@example(0, [("append", 1), ("front", 1), ("take", None)])
+@example(2, [("append", 1), ("append", 1), ("take", None), ("take", None)])
+@example(2, [("append", 2), ("front", 1), ("front", 0), ("append", 1), ("take", None)])
+def test_bounded_queue(capacity, steps):
+    queue = deque(maxlen=capacity)
+    expected = ()
+    for action, value in steps:
+        if action == "append":
+            result = queue.append(value)
+            assert result is None
+            expected = (expected + (value,))[-capacity:] if capacity else ()
+        elif action == "front":
+            if len(expected) == capacity:
+                with pytest.raises(IndexError):
+                    queue.insert(0, value)
+            else:
+                result = queue.insert(0, value)
+                assert result is None
+                expected = (value,) + expected
+        elif action == "take":
+            if expected:
+                removed = queue.popleft()
+                assert removed == expected[0]
+                expected = expected[1:]
+            else:
+                with pytest.raises(IndexError):
+                    queue.popleft()
+        else:
+            raise ValueError(action)
+        assert tuple(queue) == expected
+```
+
+To check the oracle, try removing an item just before raising the expected
+error on a full nonempty queue. The state comparison should fail at that
+step. Then restore the original implementation. When adapting the example,
+derive the overflow rule from the project's contract. A queue that rejects
+every write when full needs a different model.
+
+## Compare two test revisions
+
+Suppose a refactor replaces an equal-key example with a search that starts
+inside the list. Both examples pass on the correct implementation. Do they
+protect the same behavior?
+
+Run this example in a Python shell. Each case gives the sorted keys, probe,
+lower bound and expected absolute index. For a tie, insertion belongs before
+the first equal key. Searching from index 1 must leave the prefix untouched.
+
+```pycon
+>>> from bisect import bisect_left, bisect_right
+>>> tie = ([2, 2], 2, 0, 0)
+>>> offset = ([1, 3], 2, 1, 1)
+>>> def relative(keys, probe, lo):
+...     return bisect_left(keys[lo:], probe)
+...
+>>> def rejected(cases):
+...     defects = {"after tie": bisect_right, "relative index": relative}
+...     found = set()
+...     for keys, probe, lo, expected in cases:
+...         if bisect_left(keys, probe, lo) != expected:
+...             raise ValueError("Check the example against the contract")
+...         for name, search in defects.items():
+...             if search(keys, probe, lo) != expected:
+...                 found.add(name)
+...     return found
+...
+>>> before, after = rejected([tie]), rejected([offset])
+>>> sorted(before - after), sorted(after - before)
+(['after tie'], ['relative index'])
+>>> sorted(rejected([tie, offset]))
+['after tie', 'relative index']
+
+```
+
+Each revision detects one defect. Keep both examples so neither boundary
+can regress silently. For a generated property, save the concrete inputs
+before changing the generator. Replay them in both versions to separate the
+effect of the assertion from changes in input selection. Then run fresh
+generation. Record a skipped case, timeout or fixture failure as unmeasured
+for that comparison. A crash in the test setup tells you nothing about
+whether the assertion would catch the defect.
+
 ## Fixture lifetime and replay
 
 The current Python controls reproduced the fixture-lifetime guard and the

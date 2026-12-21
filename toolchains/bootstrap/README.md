@@ -47,6 +47,12 @@ under the selected temporary directory in `ai-skills-frontend-<unique-id>`;
 command and handoff records remain in the managed cache. This option applies
 only to the `python` operation.
 
+Development commands normally allow 64 concurrent processes. When you run
+`tools/qualify_package_activation.py` or `tools/qualify_skill_inventory.py`
+directly through the Python launcher, the limit rises to 124 to accommodate
+the client's 120-process job. Inventory with `--check-discovery` keeps the
+ordinary limit. Check `command-resources.json` for the selected ceiling.
+
 Output and errors use standard PowerShell streams, so assignments, pipelines,
 redirection and `Tee-Object` can consume the results. Native output is replayed
 after the owned process finishes. The diagnostic files retain its exact bytes;
@@ -67,10 +73,11 @@ context qualification; model trials remain disabled until the complete runner
 boundary is qualified. Provisioning the CLI does not authorize a model request.
 
 The active package and complete payload are pinned in [codex.json](codex.json).
-Codex 0.177.4 passed fresh Windows x64 setup, verified reuse and disposal on a
-relocated checkout and cache. The repository also verified actual native
-requests against a local scripted peer.
-[Codex CLI 0.177.4 runtime qualification](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/4da98c1c1674b321bcec5df0b16cbc3d0dd9de0a/artifacts/research/2026-12-13/codex-0177-runtime/review.json)
+Codex 0.179.0 passed a fresh Windows x64 installation and cache reuse in a
+relocated checkout. Each run verified all 47 files and three public resources.
+Windows checks also covered scripted requests for direct and library
+installations. In a full source checkout, see
+`artifacts/research/2026-12-18/codex-0179-runtime/README.md` for the results.
 
 The [0.169.0 CLI and 0.13.8 installer review](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json)
 records publisher integrity, nine native setup controls and Windows source,

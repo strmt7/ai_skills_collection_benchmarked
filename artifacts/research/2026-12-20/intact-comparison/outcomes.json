@@ -1,0 +1,53 @@
+{
+  "attempts": {
+    "intact_pass": 0,
+    "rebuilt_pass": 30,
+    "rebuilt_pass_intact_fail": 30,
+    "rebuilt_pass_uncompilable": 8,
+    "total": 32,
+    "unfiltered_pass": 0
+  },
+  "conflicts": [],
+  "distinct": {
+    "intact_pass": 0,
+    "rebuilt_pass": 23,
+    "rebuilt_pass_intact_fail": 23,
+    "rebuilt_pass_uncompilable": 7,
+    "total": 24,
+    "unfiltered_pass": 0
+  },
+  "repeats": [
+    [
+      "case-1/s1-b0",
+      "case-1/s2-b0"
+    ],
+    [
+      "case-1/s1-bk",
+      "case-1/s2-bk"
+    ],
+    [
+      "case-2/s1-b0",
+      "case-2/s2-b0"
+    ],
+    [
+      "case-2/s1-bk",
+      "case-2/s2-bk"
+    ],
+    [
+      "case-3/s1-b0",
+      "case-3/s2-b0"
+    ],
+    [
+      "case-3/s1-bk",
+      "case-3/s2-bk"
+    ],
+    [
+      "case-4/s1-b0",
+      "case-4/s2-b0"
+    ],
+    [
+      "case-4/s1-bk",
+      "case-4/s2-bk"
+    ]
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "af4c0177bd1d2f789e75bbbe2544c85bac1e7c91",
+  "source_sha256": {
+    "included/improved/skills/pytest-required-cases/SKILL.md": "5546a3baeabecd4b0e5e6ddf04a5bd846436072919b3ce4b447d07ecf0c72c8c",
+    "included/improved/skills/pytest-required-cases/scripts/require_cases.py": "af502d7cc31f3be7d77026bf2530d17cd9425503a65bf69a704bc47f14692ff9",
+    "data/improved_skills_manifest.json": "7c52e37a7d5ccf07fe204b14e524a093dcc8a1ac21c94e0ecb8d7e56ee0cbb2d",
+    "tests/test_skill_contract_examples.py": "e61b4c03d8c7bf4bafa5c384004ca25ac37553aedeaf8fa4e659abf2d92cc4a1",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json": "446fa5be4bd02a879b0fcac7e11ef36dff4bbffa2b56df3399ac116084ba01f1",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tools/package_skills.py": "036786dbb994510d38361fd085720a4220058e2440a75c55b8471f667671087c",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {
+    "outcomes.json": "3003374204cdab70d8616ead1f91ff35ccc5fbf3c51d36512b1c45191097f5f1",
+    "controls.py": "dc898e672a88d25fe9091041d0579f79ddb8d481e071521b85771a7b462c44b4"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_skill_contract_examples.py tests/test_improved_skills.py tests/test_improvement_ledger.py",
+  "platforms": {
+    "Windows": {
+      "passed": 220
+    },
+    "Linux": {
+      "passed": 220
+    }
+  },
+  "scope": "Run python -I -B artifacts/research/2026-12-20/whole-file/controls.py from the repository root with locked development dependencies. Each pair records the exit codes for the focused run and the whole-file run. Both accept the clean file. Only the whole-file run detects a neighboring failure, skip, expected failure, deselection, setup error or teardown error. The probe disables third-party plugin autoloading. Selected suites and three package layouts ran on Python 3.14.10 on Windows and Linux. No model inference."
+}

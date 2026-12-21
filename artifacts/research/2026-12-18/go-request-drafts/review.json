@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "c465250fc3ef3caddfc43336851d63adaa65f7fe",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "9238b4d42b66446a152ff5513aba7f629d657df9a7d8a7c4a0fc0d1d25c3819d",
+    "included/improved/skills/api-design-current/SKILL.md": "43d450d546c84a7296093b6c90922ad511d51ebec31fba2fbd0e0ba74e9542a4"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "9f532e33d86d0371d601ed93909854232f128694d657fe4018430ca7ac2b5bfa",
+    "included/improved/skills/api-design-current/SKILL.md": "7111eb70b3523d0b96183625525bf737ab8a0f335ae8a101fed05148b07d4a6f"
+  },
+  "artifacts": {
+    "README.md": "3dbab4732a59f90e4abf01d78e24fad1ac244dc0d507afd84c8e52ae8e7b5464",
+    "results.json": "084c616a28d9ee1f93de36f3ccf2666214dabcd3f02cb9aa635dad8ff0ad994a",
+    "check.py": "20785646409b4f6787007e5bfc9331a49fa7f467d3f4a13e50bea1d117c7b071",
+    "contract_test.go": "48531e2870025c1b3077167274aa708c08a122d6ddc97c0b69935c1fa788e332"
+  },
+  "sources": [
+    {
+      "native_url": "https://pkg.go.dev/encoding/json",
+      "native_result_sha256": "6971c8ffe5f848b8ffd95541b221e09e1ed2a95ce5a92e6bd3abb46e826b37b0",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

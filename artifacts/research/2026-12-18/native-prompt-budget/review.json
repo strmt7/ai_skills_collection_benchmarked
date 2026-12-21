@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "b95528d5c5a70f107663e00ed68d824dd0be0a5d",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "a7f4fc8bdc88b1371bd946de6992937e34c239d212c004e21fc042f4fcb0a39e",
+    "tests/test_native_trial_plan.py": "96b0e9929ac74a4d00e8454efbdcc790355ed5eb35e84c8a637aeb64d63dbf0e",
+    "tests/test_native_trial_runner.py": "282309c7786d91ee2b4629835270eec7ad413a3bf965e7b559ed92786926db53",
+    "tools/_native_trial_plan.py": "56cfcf3d0442c5324ed107ac6af2e9fa18b59de9b07958c1859ed9ccb35930f3",
+    "tools/run_swe_skills_trial.py": "990f0a1b35ec3b4afcdcdd4082cbd5ef61c48a45c7a6e9a0772637345a30a745"
+  },
+  "artifacts": {
+    "tests.json": "089a712082d257d6b12b082be91b14a59c53d7010f52bc668180dfc526e95429"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 359
+    },
+    "Linux": {
+      "passed": 332,
+      "skipped": 27
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Admission rejects duplicate intervention text across distinct files and counts separators in UTF-8. Synthetic attempts accept an exact one-MiB input and refuse a one-byte overrun including the runtime suffix before launch. No model was invoked. These are local component checks. Requalify the complete boundary before any new trial."
+}

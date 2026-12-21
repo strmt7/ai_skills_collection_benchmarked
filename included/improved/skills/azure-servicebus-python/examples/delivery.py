@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sqlite3
 from contextlib import closing
 from enum import Enum, auto
@@ -42,12 +43,15 @@ async def settle(
 
 def record_scan(database: Path, operation_id: str, item: str) -> Outcome:
     """Count one item per business operation in a local file-backed SQLite database."""
+    if not isinstance(operation_id, str) or not isinstance(item, str):
+        raise TypeError("Decode the operation ID and item to text before recording a scan")
     if not operation_id.strip() or not item.strip():
         return Outcome.INVALID
-    if str(database) in ("", ":memory:"):
-        raise ValueError("Replay requires persistent storage")
+    filename = os.fspath(database)
+    if not isinstance(filename, str) or filename in ("", ":memory:") or filename.startswith("file:"):
+        raise ValueError("Replay requires a persistent file path, not a SQLite URI or binary filename")
 
-    with closing(sqlite3.connect(database, isolation_level="IMMEDIATE")) as db, db:
+    with closing(sqlite3.connect(filename, isolation_level="IMMEDIATE")) as db, db:
         db.execute("CREATE TABLE IF NOT EXISTS scans (operation_id TEXT PRIMARY KEY, item TEXT NOT NULL)")
         db.execute("CREATE TABLE IF NOT EXISTS totals (item TEXT PRIMARY KEY, quantity INTEGER NOT NULL)")
         inserted = db.execute(
@@ -58,5 +62,9 @@ def record_scan(database: Path, operation_id: str, item: str) -> Outcome:
             if previous != (item,):
                 raise ValueError("Operation ID reused for a different item")
             return Outcome.DUPLICATE
-        db.execute("INSERT INTO totals VALUES (?, 1) ON CONFLICT(item) DO UPDATE SET quantity = quantity + 1", (item,))
+        effect = db.execute(
+            "INSERT INTO totals VALUES (?, 1) ON CONFLICT(item) DO UPDATE SET quantity = quantity + 1", (item,)
+        )
+        if effect.rowcount != 1:
+            raise RuntimeError("The scan did not update exactly one inventory total")
         return Outcome.COMMITTED

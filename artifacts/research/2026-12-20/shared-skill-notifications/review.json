@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "3f2ad3311af4721ec72555532da59f0910552e6d",
+  "source_sha256": {
+    "tools/_windows_trial_profile.py": "25fe05155936edcaf9293ae0c8097dae32bdc57466578af15513763ce1e6b12b",
+    "tools/_trial_provider.py": "6d3d0cf5c5fdc22c49ec01e538b14a9f26080b564ba351c9d67858347ceb9c21",
+    "tests/test_trial_signin.py": "96d6ae2126be25e9d806d15fe5f7b4d62cdeb34090bae90a0ef012a828d95f26",
+    "tests/test_native_trial_runner.py": "d9a794762b5a364f5365c14545ca24441bed765202fc0adbd59ff3a474ce99a4",
+    "docs/native-benchmark-controller.md": "3dae17a06e2c219ade937e97fcf1b63a621e8beac225b6b082d11449481bd1e5",
+    "tests/test_trial_provider.py": "5985a7d918f5f800325356dd50622e0492e37869ac66259376464481da748140",
+    "tests/test_trial_account_readiness.py": "ef5c113793096feebdd86e510fe87ee5896e0cfa25819ae1f6720bd4f0371e53",
+    "tests/test_trial_execution_evidence.py": "239bde8c79eb8e59288eb97c0ae58972f13c546a4ee6e6aacf3c3b4b3e7cbdd0",
+    "tests/test_trial_catalog.py": "30a15ebd1874ad33424fc397fa3df5438487ef76af5284e783902fed1203d851",
+    "tests/test_trial_context.py": "80771e5ae8a719f47d9aa8dd1f1cba34495a31c3a2560d1fb38e686c1e85a247",
+    "tests/test_native_trial_plan.py": "96b0e9929ac74a4d00e8454efbdcc790355ed5eb35e84c8a637aeb64d63dbf0e",
+    "tests/test_native_trial_boundary.py": "7f4b58957244edf7ef702f1cbf6eb64ed48381703a662472e51994b4704847ee",
+    "tests/test_qualify_trial_context.py": "24146b88aedd8e459cfbf8b72253442e8575112dd958b4ca40b9e3ef70957e99",
+    "tests/test_frontmatter_utils.py": "6451cd38f49747b30b0fc37240f2f63d722cb5ca05f64fca28f52cecb416a2b7",
+    "tools/_trial_signin.py": "d5e512dfc9b8751ec6cd9abc75b290b5e3a20560557a168caf755df29a4b703e",
+    "tools/_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+    "tools/_trial_context.py": "cfd0a51fd2f2583c07a24909df5194b48f6bd0f6767e3899f877d245f49dafff"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_trial_signin.py tests/test_trial_provider.py tests/test_trial_account_readiness.py tests/test_trial_execution_evidence.py tests/test_trial_catalog.py tests/test_trial_context.py tests/test_native_trial_runner.py tests/test_native_trial_plan.py tests/test_native_trial_boundary.py tests/test_qualify_trial_context.py tests/test_frontmatter_utils.py",
+  "platforms": {
+    "Windows": {
+      "passed": 629
+    },
+    "Linux": {
+      "passed": 605,
+      "skipped": 24
+    }
+  },
+  "windows_watch": {
+    "counts": {
+      "clean": 100,
+      "transient": 100,
+      "interrupt": 100
+    },
+    "before": 138,
+    "after": 138
+  },
+  "scope": "Six transient shared-skill controls initially escaped the profile checks. Disposable Windows directories covered absent and present path components, temporary entries, renames, unrelated activity and interruptions. The user root and .agents watches observe immediate directory names only. Shared skills are monitored during subject execution. No inference, account access, personal file edits or claim of complete isolation."
+}

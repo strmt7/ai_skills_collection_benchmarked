@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import json
+import shlex
 import subprocess
 from importlib.metadata import requires
+from itertools import takewhile
 from pathlib import Path
+from typing import Any
 
 import pytest
 import verify_dependency_lock as lockcheck
+import yaml
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
@@ -116,7 +121,44 @@ def test_report_projection_preserves_active_pins_and_their_hashes():
     ]
 
 
-@pytest.mark.parametrize("python_version", ["3.11.18", "3.12.14", "3.13.18", "3.14.10"])
+def _workflow_jobs(name: str) -> dict[str, Any]:
+    path = lockcheck.ROOT / ".github" / "workflows" / f"{name}.yml"
+    jobs: dict[str, Any] = yaml.safe_load(path.read_bytes())["jobs"]
+    return jobs
+
+
+def test_python_matrix_matches_validation_bootstrap_and_coverage():
+    jobs = _workflow_jobs("offline-validation")
+    matrix = jobs["validate"]["strategy"]["matrix"]
+    versions = matrix["python-version"]
+    series = ["3.11", "3.12", "3.13", "3.14"]
+    assert [version.rsplit(".", 1)[0] for version in versions] == series
+    for job in ("latest-test-dependencies", "report-compatibility"):
+        assert jobs[job]["strategy"]["matrix"]["python-version"] == versions
+    types = _workflow_jobs("mypy")["type-check"]["strategy"]["matrix"]
+    assert types["python-version"] == series
+    assert [(row["python-version"], row["runtime"]) for row in types["include"]] == list(
+        zip(series, versions, strict=True)
+    )
+    bootstrap = json.loads((lockcheck.ROOT / "toolchains/bootstrap/manifest.json").read_bytes())
+    runtime = bootstrap["profiles"]["validation"]["python"]
+    assert runtime == versions[-1] == bootstrap["pythons"][runtime]["version"]
+    assert matrix["os"] == ["ubuntu-latest"]
+    for job in ("validate", "latest-test-dependencies"):
+        includes = jobs[job]["strategy"]["matrix"]["include"]
+        assert [row["python-version"] for row in includes if row["os"] == "windows-latest"] == [runtime]
+    lanes = {f"coverage-ubuntu-latest-{version}" for version in versions} | {f"coverage-windows-latest-{runtime}"}
+    (command,) = (step["run"] for step in jobs["coverage"]["steps"] if "--expected-lanes" in step.get("run", ""))
+    args = shlex.split(command)
+    assert int(args[args.index("--expected-reports") + 1]) == len(lanes)
+    expected = takewhile(lambda arg: not arg.startswith("--"), args[args.index("--expected-lanes") + 1 :])
+    assert sorted(expected) == sorted(lanes)
+
+
+@pytest.mark.parametrize(
+    "python_version",
+    _workflow_jobs("offline-validation")["report-compatibility"]["strategy"]["matrix"]["python-version"],
+)
 def test_report_lock_includes_active_referencing_dependencies(python_version):
     env = {"python_version": python_version.rsplit(".", 1)[0], "python_full_version": python_version}
     text = (lockcheck.ROOT / "requirements-reports-lock.txt").read_text(encoding="utf-8")

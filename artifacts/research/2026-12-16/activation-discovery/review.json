@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-16",
+  "parent": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Closing inventory checks and outside discovery stability across repeated explicit activation controls.",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "d2b9832a908a814baad27cf859d911918984111104835f459db7758e0af68d25",
+    "tests/test_package_activation.py": "733e61f7b8a4badcb40190d7a3df0f404296ce888c09096a8699cf3f4c24b0f2",
+    "tools/qualify_package_activation.py": "7cfd3c8c3ffad096907ac086e0dc615ae557112a24213df79dc0b1b6953d2b2c"
+  },
+  "artifacts": {
+    "controls.json": "ca70268000e72d0b2092da9db3425a6958bfe3541fcd4c610abf40ab53b30b8c",
+    "protocol.md": "e14334dbb5ef50a0c429b38ac215526cc6fec9e15574ff15ff842cb86df70817"
+  },
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

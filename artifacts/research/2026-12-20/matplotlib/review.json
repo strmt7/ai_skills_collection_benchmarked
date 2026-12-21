@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "c6d54780be9f8829c4d157909d0fdad2af8fe930",
+  "source_sha256": {
+    "docs/README.md": "8a7e36659bf4e7898c9d9e3af22e05f6cf4581ad4370e3bfdef88d24ac2fc507",
+    "data/improvement_ledger_reviews/k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md.json": "92440feeaf7b9913ddd7a22b02443015c3e6c8e3fe21b9dd8a6f0d1c5186cba7",
+    "artifacts/research/2026-12-20/matplotlib/outcomes.json": "f7719ce30e663830e688d341f85fe7f5c822b46697a63c8e15f9ad056b179e57",
+    "artifacts/research/2026-12-20/matplotlib/probe.py": "1a7b8bbb0a7311973b31ce1ef3ac70885351488c51c9dba184153a3eae1ec814",
+    "artifacts/research/2026-12-20/matplotlib/README.md": "b1659e5e01e2dd2521176426cca7b2291ff8b2668cc2446d289521c115b4d002",
+    "artifacts/research/2026-12-20/matplotlib/scipy.txt": "24780509031c3695ac276ee5705020a9f8f6de2af9022667bdd8910abd644bf7",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_testgeneval_guidance.py": "b43ae56441c23ba6f586f32d9694527996cbe9bc7a0fbf9af30dcead4689e7b7",
+    "tests/test_catalog_validator_contracts.py": "2aa6127df6bc5591fcded9eeec1705da6e89d1d6b58a063868c422e18b6d58be",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3"
+  },
+  "artifacts": {
+    "guide.json": "5858d260dbfaec0e1e27d492d11d3c8d47d84e2a6d6b9d2be4d2d337e16962b2",
+    "outcomes.json": "c7b2f42b27e9856cdcf45d69c9106721495e3e01925f9035d043801236f00487"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_improvement_ledger.py tests/test_testgeneval_guidance.py tests/test_catalog_validator_contracts.py",
+  "platforms": {
+    "Windows": {
+      "passed": 116
+    },
+    "Linux": {
+      "passed": 116
+    }
+  },
+  "scope": "On Windows and Linux the fenced Python example in the Matplotlib guide ran under Agg with the locked development and reporting packages. It verified category labels and both median positions, wrote a nonblank 960 by 720 PNG and left no open figures. The earlier mirror replay ran against the tree in guide.json, with and without the separately pinned SciPy wheel. See README.md for the replay and its limits. No model inference.",
+  "serialization": {
+    "previous_outcomes_sha256": "f7719ce30e663830e688d341f85fe7f5c822b46697a63c8e15f9ad056b179e57",
+    "change": "Resource paths and digests now use explicit records. Rebuilding each resources map from its path and sha256 fields recovers the original output byte for byte. The original source bindings and observations are unchanged."
+  }
+}

@@ -70,6 +70,7 @@ EXECUTION_SOURCES = tuple(
             "tools/_trial_protocol.py",
             "tools/_trial_provider.py",
             "tools/_trial_signin.py",
+            "tools/_windows_trial_profile.py",
             "tools/_trial_account_readiness.py",
             "tools/check_native_trial_readiness.py",
             "tools/_trial_patch.py",

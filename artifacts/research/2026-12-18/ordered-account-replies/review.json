@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "b1a162d9add7912ddeb0088da68aac5b8cf66714",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "ae51aa3085a7816e5c4a3f3ff28df2a893feb7719518fb1e3e095da66c2fa841",
+    "tests/test_trial_account_readiness.py": "b3c79d2ce6e315ddf118d50fb7b753299b178a8e519d1215e0a61a69d78ee7a9",
+    "tools/_trial_account_readiness.py": "fd1f6243d1c4e0954f473cd8f021082ed3c6be23142baf84e70d6a9d56d4a4fa"
+  },
+  "artifacts": {
+    "tests.json": "7e4e491515f2a1a592c80da649c437b5bc90bbce61b9493e61c335559ac37917"
+  },
+  "suite": "python -B -m pytest -q -n 2 followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 95
+    },
+    "Linux": {
+      "passed": 95
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Simulated native account client and command tests cover ordered responses, notifications, duplicate replies and shutdown. No live account eligibility, model trial or benefit is established."
+}

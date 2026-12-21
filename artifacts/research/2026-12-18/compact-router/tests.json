@@ -1,0 +1,798 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_report_worker_context.py": "aab3d9d8dca450b6e4fe14480484bc2054b775bc5c32f6c99b3f216091c4e5ce",
+    "tests/test_package_library.py": "6bf883d5fb3d8a7fdbdc8711e51ed286f8bdae50cbb3b0abe6464ebb67f1576a",
+    "tests/test_package_skills.py": "7aecaa3ab3ae1e40532c3cdd2ed00c5c3a6d1cd28b2dc39a6e09231bba8ee583"
+  },
+  "outcomes": {
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[a](]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[two words]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[x--y]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[16]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[17]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[300]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[32]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[99]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_old_directory_bytes_and_new_names_are_independent": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[2.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[3.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_archive_checks_links_without_checkout_copies[images/Logo.svg]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_archive_checks_links_without_checkout_copies[images/missing%20file.svg]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_archive_checks_links_without_checkout_copies[missing.md]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_archive_writes_during_verification_invalidate_the_result[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_archive_writes_during_verification_invalidate_the_result[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_assembly_and_verification_use_the_same_manifest_byte_budget": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_assembly_rejects_non_commit_ids_before_selection[HEAD:data/skills_catalog.json]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_assembly_rejects_non_commit_ids_before_selection[HEAD^{tree}]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_assembly_resolves_the_revision_before_recording_it[HEAD]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_assembly_resolves_the_revision_before_recording_it[abbreviated]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_checkout_citations_leave_code_policy_and_remote_links_alone": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_concurrent_extract_publishes_one_installation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_directory_sorts_splits_and_quotes_descriptions": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_distinct_cli_uses_the_selected_variant[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_distinct_cli_uses_the_selected_variant[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_distinct_grouping_preserves_rank_and_provenance": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_distinct_requires_task_before_reading_sources": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_checks_git_framing_after_the_last_wrapper": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_pins_checkout_citations_and_replays_adjusted_bytes[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_pins_checkout_citations_and_replays_adjusted_bytes[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_rejects_normalized_original_drift[False-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_rejects_normalized_original_drift[False-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_rejects_normalized_original_drift[True-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_rejects_normalized_original_drift[True-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_requires_matching_committed_audit[absent]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_requires_matching_committed_audit[duplicate]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_requires_matching_committed_audit[missing-detail]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_requires_matching_committed_audit[wrong-count]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_requires_matching_committed_audit[wrong-level]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_requires_matching_committed_audit[wrong-source]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_routes_placeholders_to_the_original_directory": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_export_uses_lock_and_resolves_all_delivered_routes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_extract_does_not_replace_an_existing_installation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_failed_export_leaves_existing_user_files_untouched": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_failed_install_keeps_rename_and_cleanup_errors": [
+      "skipped",
+      "passed"
+    ],
+    "tests.test_package_skills.test_find_and_export_bind_the_same_committed_package": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_find_excludes_checkout_only_packages": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_git_path_batches_preserve_groups_and_count_utf8": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_installed_names_preserve_portable_path_identity[paths0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_installed_names_preserve_portable_path_identity[paths1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_installed_names_preserve_portable_path_identity[paths2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_installed_names_preserve_portable_path_identity[paths3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_installed_names_preserve_portable_path_identity[paths4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_installed_names_preserve_portable_path_identity[paths5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_invalid_task_stops_before_reading_any_repository[blank]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_invalid_task_stops_before_reading_any_repository[missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_invalid_task_stops_before_reading_any_repository[overlong]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_layout_preflight_finds_missing_runtime_in_index_only": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_layout_preflight_matches_export_without_opening_a_zip[False-direct]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_layout_preflight_matches_export_without_opening_a_zip[False-library]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_layout_preflight_matches_export_without_opening_a_zip[True-direct]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_layout_preflight_matches_export_without_opening_a_zip[True-library]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_legacy_overlay_identifies_missing_or_invalid_digest[42]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_legacy_overlay_identifies_missing_or_invalid_digest[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_legacy_overlay_identifies_missing_or_invalid_digest[ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_legacy_overlay_identifies_missing_or_invalid_digest[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_library_cli_installs_a_single_router[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_library_cli_installs_a_single_router[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_library_rejects_rehashed_routing_changes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_library_selection_does_not_expand_empty_filters": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_library_verifies_and_extracts_older_layouts[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_library_verifies_and_extracts_older_layouts[2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_link_inventory_handles_directories_escaped_names_and_html": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_linux_export_requires_complete_revision_bound_runtime[missing-linux-tool-Linux CocoIndex runtime differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_linux_export_requires_complete_revision_bound_runtime[missing-profile-Linux CocoIndex runtime differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_linux_export_requires_complete_revision_bound_runtime[wrong-linux-blob-Git blob checksum differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_lookup_rejects_mismatched_metadata[data/improved_skills_manifest.json]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_lookup_rejects_mismatched_metadata[data/skill_risk_audit.json]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_lookup_rejects_mismatched_metadata[data/source_lock.json]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_maintained_export_binds_the_renamed_repository_to_the_committed_lock": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_maintained_export_preserves_original_source_and_relational_routes[False-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_maintained_export_preserves_original_source_and_relational_routes[False-example/renamed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_maintained_export_preserves_original_source_and_relational_routes[True-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_maintained_export_preserves_original_source_and_relational_routes[True-archive/example]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_maintained_export_requires_exact_committed_overlay": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_malformed_manifest_fails_verification_and_extraction[boolean-size-Package file metadata differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_malformed_manifest_fails_verification_and_extraction[file-record-Package file metadata must be a JSON object]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_malformed_manifest_fails_verification_and_extraction[missing-manifest-Package manifest is missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_malformed_manifest_fails_verification_and_extraction[noninteger-size-Package file metadata differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_malformed_manifest_fails_verification_and_extraction[skill-record-A packaged skill must be a JSON object]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_malformed_manifest_fails_verification_and_extraction[source-notice-inconsistent source or entrypoint]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_mirror_stream_limits_command_size_without_reordering": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_missing_link_rejected_even_with_matching_package_hashes[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_missing_link_rejected_even_with_matching_package_hashes[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_ordered_snapshot_round_trips_git_order_and_rejects_ambiguous_paths": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_overlay_stream_retains_git_order_across_batches[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_overlay_stream_retains_git_order_across_batches[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_package_cli_reports_the_requested_output_parent[False-export]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_package_cli_reports_the_requested_output_parent[False-extract]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_package_cli_reports_the_requested_output_parent[True-export]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_package_cli_reports_the_requested_output_parent[True-extract]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_package_cli_reports_unsupported_zip_version[extract]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_package_cli_reports_unsupported_zip_version[verify]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_package_git_preserves_parent_configuration": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_portable_inventory_keeps_each_original_unicode_spelling": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_preflight_and_export_reject_trailing_undeclared_file": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_preflight_checks_only_the_selected_tree_without_export": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_preflight_refuses_invalid_scope": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_previous_focused_library_rebuilds[EXPANDED_INSTRUCTIONS-826ab89d576014de9f6bbc2ce64e8c91175d4c6946447ded1bde227a794b594b]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_previous_focused_library_rebuilds[PREVIOUS_FOCUSED_INSTRUCTIONS-ae77c746fa9255c07bbaacd483e7c880d7cd3c2f4923591096e41a66d09bcb88]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_project_instructions_must_route_the_installed_package[layout-False-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_project_instructions_must_route_the_installed_package[layout-False-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_project_instructions_must_route_the_installed_package[layout-True-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_project_instructions_must_route_the_installed_package[layout-True-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_project_instructions_must_route_the_installed_package[link-False-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_project_instructions_must_route_the_installed_package[link-False-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_project_instructions_must_route_the_installed_package[link-True-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_project_instructions_must_route_the_installed_package[link-True-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_published_package_fixture_copies_worktree_and_git_objects": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_rebase_rejects_ambiguous_wrapper_routes[  source_mirror:-  source_mirror: wrong-route\\n-header or title]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_rebase_rejects_ambiguous_wrapper_routes[- Source mirror:-- Source mirror: missing\\n-source route]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_rebase_rejects_ambiguous_wrapper_routes[- [Static benchmark results]-- [Static benchmark results](wrong-route)\\n-Static benchmark results link]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_rebase_rejects_ambiguous_wrapper_routes[Before repository work-[Mandatory agent tools](wrong-route)\\n\\n-Mandatory agent tools link]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_rebuild_maintained_from_historical_provenance[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_rebuild_maintained_from_historical_provenance[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_rebuild_verifies_selected_package_from_commit[False-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_rebuild_verifies_selected_package_from_commit[False-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_rebuild_verifies_selected_package_from_commit[True-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_rebuild_verifies_selected_package_from_commit[True-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_recover_verified_source[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_recover_verified_source[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_recovery_records_reproduce_reviewed_files": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_router_keeps_discovery_paths_within_context_budget": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_selected_rows_preserves_duplicate_diagnostics[data/skills_catalog.json-Expected one catalog entry]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_selected_rows_preserves_duplicate_diagnostics[data/source_lock.json-Expected one source lock]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_snapshot_reads_separate_blobs_under_the_batch_budget": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_standalone_verification_does_not_prove_reproducibility[readme]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_standalone_verification_does_not_prove_reproducibility[tree]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_task_lookup_reads_only_committed_variant_and_reports_the_original_audit": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_task_lookup_rejects_source_drift[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_task_lookup_rejects_source_drift[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_tree_discovery_matches_exported_payload_without_claiming_a_commit[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_tree_discovery_matches_exported_payload_without_claiming_a_commit[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_tree_discovery_rejects_commit_and_duplicate_selection": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_tree_lookup_keeps_preview_and_export_identities_separate": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_verify_rejects_an_incomplete_maintained_package[missing-blob]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_verify_rejects_an_incomplete_maintained_package[missing-original]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_verify_rejects_an_incomplete_maintained_package[wrong-upstream]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_verify_rejects_inconsistent_delivery_metadata[duplicate-route-inconsistent source or entrypoint]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_verify_rejects_inconsistent_delivery_metadata[extra-entrypoint-skill discovery inventory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_verify_rejects_inconsistent_delivery_metadata[wrong-git-blob-Git blob checksum differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_verify_requires_exact_contents_and_runtime[bad-digest]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_verify_requires_exact_contents_and_runtime[missing-runtime]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrapper_verification_accepts_exact_byte_limit[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrapper_verification_accepts_exact_byte_limit[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrapper_verification_uses_only_bounded_maintained_frontmatter": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-  category:-  extra: field\\n  category:-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-  category:-  extra: field\\n  category:-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-  source_mirror: \"-  source_mirror: \"../wrong/-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-  source_mirror: \"-  source_mirror: \"../wrong/-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-  source_skill_id: -  source_skill_id: other--False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-  source_skill_id: -  source_skill_id: other--True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-- Source commit: `-- Source commit: `different--False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-- Source commit: `-- Source commit: `different--True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-- Source mirror: `-- Source mirror: `../wrong/-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-- Source mirror: `-- Source mirror: `../wrong/-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-Use this skill when-Read details; open `wrong` only when needed. Use this skill when-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-Use this skill when-Read details; open `wrong` only when needed. Use this skill when-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-[Mandatory agent tools](-[Mandatory agent tools](../wrong/-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-[Mandatory agent tools](-[Mandatory agent tools](../wrong/-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-[Static benchmark results](-[Static benchmark results](../wrong/-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[False-[Static benchmark results](-[Static benchmark results](../wrong/-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[True-[maintained instructions](-[maintained instructions](../wrong/-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[True-[maintained instructions](-[maintained instructions](../wrong/-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[True-source_skill_id: -source_skill_id: other--False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_skills.test_wrong_wrapper_with_matching_digest_is_not_deliverable[True-source_skill_id: -source_skill_id: other--True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[container]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[duplicate]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[installation]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[listing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[neutral]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[replaced]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[resources]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_disagreement_rejects_pair[settings]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_measures_message_bytes_without_disclosing_text": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_report_worker_context.test_project_guidance_can_reverse_listing_savings": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

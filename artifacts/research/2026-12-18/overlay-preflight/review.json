@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "f06fba8d2a5f7131fa9c43585c9d0112fc20c73d",
+  "source_sha256": {
+    "tools/package_skills.py": "c67e3acc00f04982cbc543f421db2e397890e7b79b0aea672e11b40f154c7d50",
+    "tests/test_package_skills.py": "f4a5720f397c0b6270aa0a11cb82af31eda907e2e306cbed47c4afdea4efc0f9",
+    "docs/installation.md": "3ef74a15ec0d89aac10f234cfed6e4b746c9759bdc87b22db278994db22163b1"
+  },
+  "prior_sha256": {
+    "tools/package_skills.py": "998864af65ac10cd5aab6ea91410af4cb54095a85960c2b6a876592ab704c83c",
+    "tests/test_package_skills.py": "106b0b6da8fe5b7346a856afb37f71ede37348ffecccfcd434a8ddfdba14a0dc",
+    "docs/installation.md": "fc6f5f08f359dcea643e7225baaae93fad8729e0c5979ecb9848f30f07cbfc0b"
+  },
+  "artifacts": {
+    "README.md": "addfc193f071a61e691b088ce72ba5e0dd020b8b463ac65ca7488549b03d223b",
+    "selection.json": "de2717a3ab1876cacfec00d189bffa68ddb746ce68da4ec00fe0a6e5a8f3ee50",
+    "comparison.json": "77582b76ff6699b6ccc3761de74f5e6db860b834979ca58b67ba51b41cdb6dd5"
+  },
+  "model_attempts": 0
+}

@@ -6,6 +6,11 @@
         {
           "path": "artifacts/research/2026-12-15/python-and-api-contracts/review.json",
           "sha256": "fcbfc94f74105cb320e1cc576750aabc79d1605d1e5e4634c2d3174582bb9ffe"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/ordered-results/review.json",
+          "sha256": "ecadc7da7c1a33b69577058677d4515760954d03d0497005e132d646f88686e7",
+          "scope": "Lifetime of unconsumed results and iterator references while exceptions retain tracebacks."
         }
       ],
       "resource_hash_policy": "catalog-canonical-v1",
@@ -23,6 +28,22 @@
         {
           "path": "artifacts/research/2026-12-15/python-and-api-contracts/review.json",
           "sha256": "fcbfc94f74105cb320e1cc576750aabc79d1605d1e5e4634c2d3174582bb9ffe"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/ordered-input-lifetime/review.json",
+          "sha256": "b10ee72b94108a6d3fbc9eebc402edb74c461f68467d04ea1862f7659d8b8e1c"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/ordered-results/review.json",
+          "sha256": "ecadc7da7c1a33b69577058677d4515760954d03d0497005e132d646f88686e7"
+        },
+        {
+          "path": "included/improved/skills/python-ordered-work/SKILL.md",
+          "sha256": "a47fb6de17859180d9da2727d204824840858479497b0592585f83891ee1ef7c"
+        },
+        {
+          "path": "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
+          "sha256": "04d284c5d51ca5cb8141b158f8aa84acfdfad96074ae02c9efeebf8b9970354b"
         }
       ],
       "status": "complete"

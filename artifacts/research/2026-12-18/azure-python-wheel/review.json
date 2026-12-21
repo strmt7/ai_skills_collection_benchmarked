@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "7706209ecb15807f48b9d5ebed846c2826e02d63",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "044623dbf9b5104bf69ceed3423fdd9cd5e27abb066bac29de2f74922d7e7f8a",
+    "tests/test_azure_pipeline_examples.py": "838e82a5a5684ea76a3dde53560a8b5a618e4e82bab1393352c77d69bbd65943",
+    "included/improved/skills/azure-pipelines-generator/NOTICE.md": "e0811553c6b53c352d3113481b2e5beebe25c9bc62bfef62aac282b0b15f892f",
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "e2255dff50aefe548926ca4d066b0cbd9c796db41fbc9f6bd861dd772abcbe38",
+    "included/improved/skills/azure-pipelines-generator/examples/python-cicd.yml": "c1f8b7db4bbb2213877c8b0edf729d639f0a9252aa857e24b805fdd709df0541",
+    "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json": "f890cdc4c3c1b2b241ad43950e4f963b87c3fb64adeffa2f3df3d63de13addfc"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "c78f5bfec7955a31ff1c58a69d335d0d7c3bf0d960de6ceac53e065f97673815",
+    "tests/test_azure_pipeline_examples.py": "7da33845d0979321c7580a5119c0c4dc06c20430405564d9c5f0dc0de0018d1b",
+    "included/improved/skills/azure-pipelines-generator/NOTICE.md": "71402b67ba894cfb398368fb8511d125a46e9386a98f6933b1e83149dcbb9a68",
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "c48cea73893eb0929547e7fe7729fc8d2b4cbf2db8e56632383871c47ebca53e",
+    "included/improved/skills/azure-pipelines-generator/examples/python-cicd.yml": "b910f8757cf026d5e35af1d017418b8ae3e0eb74eba3e6f01d386fc59b157220",
+    "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json": "1b482c67492a0ef0f7344ca5ef29a82298a81afc31eebeeb9e56725da5d043c2"
+  },
+  "artifacts": {
+    "README.md": "0d12f799ad91c933110ac2dbb3946cca478f7b5ff76876dcc594d2e5102bed25",
+    "results.json": "6aecb8e88ba381ce2479de6c35d65973c09da232e84ec99f3ac69e85371df972",
+    "packages.json": "086f06e748793a44c0f3696ad5cc6ba481528d86a52d6212d40bde4203dd523c",
+    "controls.json": "5010656dc3609431d80cd70cdf3a6687dbbafd1a44ee8368fb9096b1908260c0"
+  },
+  "sources": [
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-code-coverage-results-v2?view=azure-pipelines",
+      "native_result_sha256": "7535a0d68c36018b43374d976b5a3dc7349bbf022f7fd7ad94e716300f1be800",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-test-results-v2?view=azure-pipelines&tabs=trx%2Ctrxattachments%2Cyaml",
+      "native_result_sha256": "59648d7180c68927acf005d87caa593d74e8e0f5898f835b8efb0640f8fd0937",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "9769e9ceb0845aebfac19b75cc57a76f8773647b",
+  "source_sha256": {
+    "included/improved/skills/support-bug-report/LICENSE": "7705b4095f63394b045dcdbdb4ab8b5cb769f9d023d80ffd19242c8193c995e6",
+    "included/improved/skills/support-bug-report/SKILL.md": "e411cbc399d4f2ff66d3904ed976e98db98604bcad24812a116ec77406e40e14",
+    "included/improved/skills/support-bug-report/provenance/original-SKILL.md": "d4d661390d0f183a7105700b0ff9380265f5b83a6ee9f615728038e2698143f2",
+    "data/improvement_ledger_reviews/composio-community-support-skills-bug-report-skill-md.json": "75b4653cc5db5a8d61ac4c00c8c81954e24f503e522371ea967619576f395f6c",
+    "included/improved/skills/support-escalation/LICENSE": "4841eee882bb57f29d8e598c39774ab8768a3971863c653472dd34381bfb99ea",
+    "included/improved/skills/support-escalation/SKILL.md": "5940bbbdc494ea0768dcb3ff10253904d0cd806bc6ee67b611b01bc25ff9c634",
+    "included/improved/skills/support-escalation/provenance/original-SKILL.md": "f9aed8746188eab8885d3ecf6105d64412a4f43304adccb43b18e4738c5ba1ba",
+    "data/improvement_ledger_reviews/composio-community-support-skills-escalate-skill-md.json": "f7f6be6661aff5b271e574f65f286398cfd508caa750125f0bf90ca5774cbf9d",
+    "included/improved/skills/support-shift-handoff/LICENSE": "68cce0731e090f9da3de0726f4688ff599a122a2e3f623a7b56d428e2efdb079",
+    "included/improved/skills/support-shift-handoff/SKILL.md": "e5a7ad13834a75b014ff8d701b69a662f0083353f4ef01464e93a7869c7aff68",
+    "included/improved/skills/support-shift-handoff/provenance/original-SKILL.md": "e8f1ea713d3ba56dae562cd7af928e76c0181132db4ba8ecc9d7b9d0035837fa",
+    "data/improvement_ledger_reviews/composio-community-support-skills-handoff-notes-skill-md.json": "90b509cd09a3932442c754bf195e297751ee4a75fb671f2a5a7c6c9436297c35",
+    "included/improved/skills/support-cause-analysis/LICENSE": "d9268150417fd1baa82431fb488baf10b79d0b65b46265cccc4d01ffee50c70d",
+    "included/improved/skills/support-cause-analysis/SKILL.md": "c9e41d6decb5735f088f260e97946933a789e2f78adb750f3bef2a55c21322c2",
+    "included/improved/skills/support-cause-analysis/provenance/original-SKILL.md": "34ff5fc2d11922d0a24715e2e70d2b9f08a9babe5b7447328c55a35f5c418be7",
+    "data/improvement_ledger_reviews/composio-community-support-skills-root-cause-skill-md.json": "e74e3dc8cd6ae38f17d02fc2cdb50a99f495f5698c5eb98f17e258d97a84f512",
+    "included/improved/skills/support-ticket-summary/LICENSE": "6feb69f023e57eec9862aede4ffc062d382f845d8039afcf51dac9408714447c",
+    "included/improved/skills/support-ticket-summary/SKILL.md": "9dc229b43dde1e562efb63706d568a9ecdef5108b8ceaa64f3df27b363f0126f",
+    "included/improved/skills/support-ticket-summary/provenance/original-SKILL.md": "b877c8607ff8bab5a1b166e5b42a68c5ea42464b019fa112cb092abed8db3e2c",
+    "data/improvement_ledger_reviews/composio-community-support-skills-ticket-summarize-skill-md.json": "27c431a9bed3e79550edc0f33db186151e3d95137bfbf02096bc3416f4cb4693",
+    "included/improved/skills/support-queue-triage/LICENSE": "99e096a247ae8b669f90cf64bab4261691b367fede527f65909d0552b72b036d",
+    "included/improved/skills/support-queue-triage/SKILL.md": "bccacd9f5a7444130da9af5721929f270924ccb39a894cd4f4f2b66903fb5144",
+    "included/improved/skills/support-queue-triage/provenance/original-SKILL.md": "82cddb8a546d44289b90c1c7cc85ec946dd61d70df0066efe6d4166908071fd8",
+    "data/improvement_ledger_reviews/composio-community-support-skills-ticket-triage-skill-md.json": "261a355899facc45dca51119de481467b721ed519bf6c55315154867dfabbff6",
+    "data/improved_skills_manifest.json": "86963ac64c6fe41d5c14243ecb3d8e85ab3b5b2656342686e1fb93f1a2d03fc4",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_package_skills.py": "193f406a9712c9cf2a09fc897b100e2b3805bab983e0b7130987ef8e073c6f85",
+    "tests/test_package_ranking.py": "d2e88c9249229da19c999a1b200bc4bd7b1639dc816ee03c709763edee2271ec",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/package_skills.py": "86c9673cfcefd8b20d493160f96b49387af71bc9ec0d1edfff95bb2bf3cd6b7a",
+    "tools/validate_improved_skills.py": "97198c1e78cf8079e5fb99e1f366622d68cb93e87a035cc2ae690c3aadac351e",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+    "tools/_installed_search.py": "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84"
+  },
+  "artifacts": {
+    "layouts.json": "3d7b5d1956be82f2fcb368ba98e007c3720e22c5efbc4be65a11a021124037c2",
+    "findings.md": "931452034fa267ad0932448b1d0cc169589db7705a9c68bf40d547235f28a272"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_package_skills.py tests/test_package_ranking.py",
+  "platforms": {
+    "Windows": {
+      "passed": 386,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 387
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Windows and Linux. The POSIX rename and cleanup test skipped on Windows passed on Linux. On Windows, rendered all six packages in direct, inline and library layouts. Compared guide, license and original bytes, checked explicit-request descriptions and verified linked paths or inline instructions. Ranked six author-written examples in the six-guide library and the maintained catalog with a limit of five. These are development diagnostics. Host routing is not enforced by prose. No live support actions, deployment or model comparison."
+}

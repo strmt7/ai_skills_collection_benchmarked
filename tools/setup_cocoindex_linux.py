@@ -465,6 +465,21 @@ def worker(args: list[str]) -> int:
     return 0
 
 
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``setup_cocoindex_linux.py``.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("setup", "check"))
+    parser.add_argument("--uv", type=Path, help="Trusted uv executable. Defaults to uv on PATH.")
+    parser.add_argument("--offline", action="store_true", help="Use only existing checkout-owned caches.")
+    return parser
+
+
 def main(argv: list[str] | None = None) -> int:
     """Set up or verify the checkout-owned Linux CPU provider.
 
@@ -487,10 +502,7 @@ def main(argv: list[str] | None = None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
     if arguments[:1] == ["_worker"]:
         return worker(arguments[1:])
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("setup", "check"))
-    parser.add_argument("--uv", type=Path, help="Trusted uv executable. Defaults to uv on PATH.")
-    parser.add_argument("--offline", action="store_true", help="Use only existing checkout-owned caches.")
+    parser = build_parser()
     args = parser.parse_args(arguments)
     try:
         require_linux()

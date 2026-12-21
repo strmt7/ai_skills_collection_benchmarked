@@ -153,6 +153,13 @@ def relative_path(value: Any, *, workspace: bool = False) -> str:
             )
         ):
             raise ValueError("trial paths must have portable file identities")
-    if workspace and path.parts[0].casefold() in {".git", ".agents", ".codex", ".trial-profile", "agents.md"}:
+    if workspace and path.parts[0].casefold() in {
+        ".git",
+        ".agents",
+        ".codex",
+        ".trial-profile",
+        "agents.md",
+        "agents.override.md",
+    }:
         raise ValueError("trial workspace paths must not introduce agent context or profiles")
     return value

@@ -60,9 +60,109 @@ def download(directory: Path) -> Path:
     return path
 
 
+def check_case(
+    actionlint: Path, root: Path, name: str, files: dict[str, str], expected: tuple[str, str] | None
+) -> dict[str, object]:
+    """Require one specific diagnostic on the caller, or an empty result for a clean case."""
+    for filename, content in files.items():
+        (root / filename).write_text(content, encoding="utf-8", newline="\n")
+    proc = subprocess.run(
+        [str(actionlint), "-format", "{{json .}}", *files],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+    )
+    if proc.returncode != int(expected is not None) or proc.stderr:
+        raise ValueError(f"{name}: unexpected actionlint result {proc.returncode}: {proc.stdout} {proc.stderr}")
+    diagnostics = json.loads(proc.stdout)
+    if expected is None:
+        if diagnostics != []:
+            raise ValueError(f"{name}: expected no diagnostic")
+    else:
+        kind, message = expected
+        if not isinstance(diagnostics, list) or len(diagnostics) != 1 or not isinstance(diagnostics[0], dict):
+            raise ValueError(f"{name}: expected one diagnostic")
+        error = diagnostics[0]
+        if (
+            error.get("kind") != kind
+            or error.get("filepath") != next(iter(files))
+            or not isinstance(error.get("message"), str)
+            or message not in error["message"]
+            or (kind in {"events", "syntax-check"} and "workflow_call" not in error["message"])
+        ):
+            raise ValueError(f"{name}: incorrect diagnostic: {error}")
+    return {
+        "case": name,
+        "input_sha256": sha256(next(iter(files.values())).encode()),
+        "files": {path: sha256(content.encode()) for path, content in files.items()},
+        "exit_code": proc.returncode,
+        "diagnostics": diagnostics,
+    }
+
+
+def caller_cases(
+    actionlint: Path, directory: Path, example: str, caller: str
+) -> tuple[list[dict[str, object]], list[dict[str, object]]]:
+    """Check independent caller contracts and retain known gaps separately from valid pairs."""
+    root = directory / "project"
+    root.mkdir()
+    subprocess.run(["git", "init", "--quiet", "--template=", "--initial-branch=main"], cwd=root, check=True, timeout=30)
+    (root / ".github/workflows").mkdir(parents=True)
+    callee = """on:
+  workflow_call:
+    inputs:
+      retries:
+        required: true
+        type: number
+      trace:
+        type: boolean
+        default: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
+"""
+    prefix = """on:
+  workflow_dispatch:
+    inputs:
+      label:
+        type: string
+      copies:
+        type: number
+jobs:
+  delegate:
+    uses: ./.github/workflows/reusable.yml
+    with:
+      """
+    cases = (
+        ("literal", "retries: 3", None),
+        ("optional", "retries: 1\n      trace: false", None),
+        ("typed-expression", "retries: ${{ inputs.copies }}", None),
+        ("missing", "trace: true", ("workflow-call", 'input "retries" is required')),
+        ("unknown", "retries: 3\n      unknown: false", ("workflow-call", 'input "unknown" is not defined')),
+        ("wrong-literal", "retries: bad", ("expression", 'input "retries" is typed as number')),
+        ("wrong-expression", "retries: ${{ inputs.label }}", ("expression", 'input "retries" is typed as number')),
+        ("wrong-boolean", "retries: ${{ true }}", ("expression", 'input "retries" is typed as number')),
+    )
+    paths = (".github/workflows/caller.yml", ".github/workflows/reusable.yml")
+    results = []
+    for label, inputs, expected in cases:
+        files = {paths[0]: prefix + inputs + "\n", paths[1]: callee}
+        results.append(check_case(actionlint, root, label, files, expected))
+    results.append(check_case(actionlint, root, "maintained-pair", {paths[0]: caller, paths[1]: example}, None))
+    missed = []
+    for label, value in (("string-to-boolean", "maybe"), ("number-to-boolean", "${{ inputs.copies }}")):
+        files = {paths[0]: prefix + "retries: 1\n      trace: " + value + "\n", paths[1]: callee}
+        missed.append(check_case(actionlint, root, label, files, None))
+    return results, missed
+
+
 def run(actionlint: Path, directory: Path) -> dict[str, object]:
     version = subprocess.run([str(actionlint), "-version"], check=True, capture_output=True, text=True, timeout=30)
-    if version.stdout.splitlines()[0] != VERSION:
+    if version.stdout.splitlines()[:1] != [VERSION]:
         raise ValueError("Unexpected actionlint version")
     template = TEMPLATE.read_bytes().replace(b"\r\n", b"\n")
     if (
@@ -71,9 +171,9 @@ def run(actionlint: Path, directory: Path) -> dict[str, object]:
     ):
         raise ValueError("The source template changed; review the baseline")
     skill = SKILL.read_text(encoding="utf-8")
-    examples = re.findall(r"(?ms)^```yaml\n(.*?)^```\s*$", skill)
-    if len(examples) != 1:
-        raise ValueError("Expected one maintained YAML workflow example")
+    examples = re.findall(r"(?ms)^```ya?ml\n(.*?)^```\s*$", skill)
+    if len(examples) != 2:
+        raise ValueError("Expected one maintained YAML workflow example and one caller")
     cases = []
     for event in ("workflow_call", "workflow_dispatch"):
         for kind in ("boolean", "number", "string", "choice", "environment"):
@@ -103,26 +203,11 @@ def run(actionlint: Path, directory: Path) -> dict[str, object]:
     cases.append(("maintained-example", examples[0], None))
     outcomes = []
     for name, content, expected_diagnostic in cases:
-        path = directory / f"{name}.yml"
-        path.write_text(content, encoding="utf-8", newline="\n")
-        proc = subprocess.run(
-            [str(actionlint), "-no-color", str(path)], capture_output=True, text=True, timeout=30, check=False
-        )
-        if (proc.returncode == 0) != (expected_diagnostic is None):
-            raise ValueError(f"{name}: unexpected actionlint result {proc.returncode}: {proc.stdout} {proc.stderr}")
-        if expected_diagnostic is not None and (
-            expected_diagnostic not in proc.stdout or "workflow_call" not in proc.stdout
-        ):
-            raise ValueError(f"{name}: expected the workflow_call input diagnostic")
-        outcomes.append(
-            {
-                "case": name,
-                "input_sha256": sha256(content.encode()),
-                "exit_code": proc.returncode,
-                "stdout": proc.stdout,
-                "stderr": proc.stderr,
-            }
-        )
+        expected = None
+        if expected_diagnostic:
+            expected = ("syntax-check" if expected_diagnostic == "invalid value" else "events", expected_diagnostic)
+        outcomes.append(check_case(actionlint, directory, name, {f"{name}.yml": content}, expected))
+    pairs, missed = caller_cases(actionlint, directory, examples[0], examples[1])
     return {
         "actionlint_version": VERSION,
         "actionlint_executable_sha256": sha256(actionlint.read_bytes()),
@@ -130,6 +215,8 @@ def run(actionlint: Path, directory: Path) -> dict[str, object]:
         "template_sha256": sha256(template),
         "skill_sha256": sha256(SKILL.read_bytes()),
         "cases": outcomes,
+        "caller_pairs": pairs,
+        "undetected_type_mismatches": missed,
         "scope": "Static input-type component controls; no hosted workflow execution or agent trial.",
     }
 

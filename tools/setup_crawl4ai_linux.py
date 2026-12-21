@@ -365,6 +365,33 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
         }
 
 
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``setup_crawl4ai_linux.py``.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--home", type=Path, default=ROOT / ".venv/agent-tools/crawl4ai-linux")
+    operations = parser.add_subparsers(dest="operation", required=True)
+    setup = operations.add_parser("setup", help="Install or verify the pinned profile")
+    setup.add_argument("--wheel", type=Path)
+    setup.add_argument("--browser-cache", type=Path)
+    setup.add_argument("--python", type=Path, default=Path(sys.executable))
+    setup.add_argument("--uv", type=Path, default=Path(shutil.which("uv") or "uv"))
+    setup.add_argument("--uv-cache", type=Path)
+    setup.add_argument("--offline", action="store_true")
+    operations.add_parser("check", help="Verify the active runtime and browser files")
+    capture = operations.add_parser("crawl", help="Capture an explicit public document using the active profile")
+    capture.add_argument("--url", required=True)
+    capture.add_argument("--output", type=Path, required=True)
+    capture.add_argument("--metadata", type=Path, required=True)
+    capture.add_argument("--check-robots", action="store_true", help="Enforce robots.txt for this capture")
+    return parser
+
+
 def main(argv: list[str] | None = None) -> int:
     """Dispatch the selected Linux crawler profile operation.
 
@@ -384,22 +411,7 @@ def main(argv: list[str] | None = None) -> int:
     SystemExit
         If argparse displays help or rejects the normal command arguments.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--home", type=Path, default=ROOT / ".venv/agent-tools/crawl4ai-linux")
-    operations = parser.add_subparsers(dest="operation", required=True)
-    setup = operations.add_parser("setup", help="Install or verify the pinned profile")
-    setup.add_argument("--wheel", type=Path)
-    setup.add_argument("--browser-cache", type=Path)
-    setup.add_argument("--python", type=Path, default=Path(sys.executable))
-    setup.add_argument("--uv", type=Path, default=Path(shutil.which("uv") or "uv"))
-    setup.add_argument("--uv-cache", type=Path)
-    setup.add_argument("--offline", action="store_true")
-    operations.add_parser("check", help="Verify the active runtime and browser files")
-    capture = operations.add_parser("crawl", help="Capture an explicit public document using the active profile")
-    capture.add_argument("--url", required=True)
-    capture.add_argument("--output", type=Path, required=True)
-    capture.add_argument("--metadata", type=Path, required=True)
-    capture.add_argument("--check-robots", action="store_true", help="Enforce robots.txt for this capture")
+    parser = build_parser()
     try:
         result = execute(parser.parse_args(argv))
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:

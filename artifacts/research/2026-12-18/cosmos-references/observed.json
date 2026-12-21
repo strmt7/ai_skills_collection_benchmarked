@@ -1,0 +1,67 @@
+{
+  "requests": [
+    [
+      "GET",
+      [
+        "north",
+        "2025-12-31"
+      ],
+      null
+    ],
+    [
+      "POST",
+      [
+        "north"
+      ],
+      null
+    ],
+    [
+      "POST",
+      [
+        "north"
+      ],
+      "next"
+    ],
+    [
+      "POST",
+      [
+        "north"
+      ],
+      "last"
+    ],
+    [
+      "POST",
+      [
+        "north"
+      ],
+      null
+    ]
+  ],
+  "event": {
+    "id": "e1",
+    "tenant": "north",
+    "day": "2025-12-31",
+    "occurred": "2025-12-31T23:00:00+00:00"
+  },
+  "first": [
+    [
+      {
+        "id": "start",
+        "state": "open"
+      }
+    ],
+    "next"
+  ],
+  "resumed": [
+    [
+      [
+        {
+          "id": "a",
+          "state": "open"
+        }
+      ],
+      null
+    ]
+  ],
+  "rejected_groups": 5
+}

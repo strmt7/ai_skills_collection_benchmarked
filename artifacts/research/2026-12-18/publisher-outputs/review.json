@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "4d9f3608bd44b02b94f64e89f466ffe67dde90e6",
+  "source_sha256": {
+    "docs/development-status.md": "32948621ef23a6409b03cd17173c3dad02a92db4a258b1bd345966242c34b4e5",
+    "docs/research-skillsbench-native.md": "879f31484e57935fa601b7dcebed85b313f73bbdb47295a2c9c1dfcf5acf7e77"
+  },
+  "artifacts": {
+    "tests.json": "a2a60bea3fa8d11bb9df3e8d9f0666fb24810d71475cad4f3be6b2c7f99b97fc",
+    "observations.json": "020615d457fef2b7200cb86fe816ac27a9cd3846becd61fec695a3e7a36c45e3"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 28
+    },
+    "Linux": {
+      "passed": 28
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Six isolated verifier controls on the tagged dialogue-parser task with the Python graphviz wheel and no system dot executable. Unchanged producer output differs from the earlier reported filename. The transformed control is inadmissible for efficacy. Source binding covers the replay interpretation and development priorities. Test totals refer to verifier regressions. No model attempts."
+}

@@ -6,6 +6,11 @@
         {
           "path": "artifacts/research/2026-12-15/python-and-api-contracts/review.json",
           "sha256": "fcbfc94f74105cb320e1cc576750aabc79d1605d1e5e4634c2d3174582bb9ffe"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/test-isolation/review.json",
+          "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908",
+          "scope": "Shared mutable parameters, case order and independent state snapshots."
         }
       ],
       "resource_hash_policy": "catalog-canonical-v1",
@@ -23,6 +28,37 @@
         {
           "path": "artifacts/research/2026-12-15/python-and-api-contracts/review.json",
           "sha256": "fcbfc94f74105cb320e1cc576750aabc79d1605d1e5e4634c2d3174582bb9ffe"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/pytest-assertion-execution/review.json",
+          "sha256": "58d1179afd24295132b8b99a33c79f34a1ac835878d5e8e2f95cad7630badc57"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/pytest-fresh-imports/review.json",
+          "sha256": "6b19651a7f405387136593afc9b554598be563e0954c005be22cabcd28f48b99"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/test-isolation/review.json",
+          "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/pytest-assertions/review.json",
+          "sha256": "2d4e8d47fa7f9b090af195f4fad51d53edc96da4c6a53c6c5725f9785751ba71"
+        },
+        {
+          "path": "included/improved/skills/pytest-required-cases/SKILL.md",
+          "sha256": "72856b692439c7b063dfaad792a7cd619a3edf59d43c126def817b91a0aff956",
+          "scope": "Required pytest subtest counts or exact labels per parent, phase order, incomplete execution, serial collection and whole-file checks of neighboring tests. No agent evaluation."
+        },
+        {
+          "path": "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+          "sha256": "ea4c9741f3779ba9bd0cfb3a45e388c456297a8c526231c58d144a28f6c81e5d",
+          "scope": "Required pytest subtest counts or exact labels per parent, phase order, incomplete execution, serial collection and whole-file checks of neighboring tests. No agent evaluation."
+        },
+        {
+          "path": "tests/test_skill_contract_examples.py",
+          "sha256": "5058ad601e1afe9bae52f8e2a439b897768f5096740244e6b2d4088dce8212d0",
+          "scope": "Required pytest subtest counts or exact labels per parent, phase order, incomplete execution, serial collection and whole-file checks of neighboring tests. No agent evaluation."
         }
       ],
       "status": "complete"

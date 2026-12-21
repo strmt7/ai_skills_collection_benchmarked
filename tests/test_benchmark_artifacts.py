@@ -1,5 +1,7 @@
 import copy
+import hashlib
 import json
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -462,6 +464,301 @@ def test_benchmark_artifact_checker_accepts_complete_artifact_and_rejects_incomp
         assert any("visual" in error for error in result["errors"])
 
 
+@pytest.mark.parametrize("defect", ["empty", "blank", "missing", "self", "transcript", "evidence", "unreadable"])
+def test_incomplete_files_cannot_support_a_record(tmp_path, defect):
+    artifact = _complete_provenance_fixture(tmp_path)
+    if defect == "transcript":
+        (tmp_path / "transcript.txt").write_bytes(b" \n\t")
+    elif defect == "evidence":
+        (tmp_path / "extra").write_bytes(b"")
+        artifact["evidence"]["artifact_paths"].append("extra")
+    elif defect in ("empty", "blank"):
+        (tmp_path / "result.json").write_bytes(b"" if defect == "empty" else b"   ")
+    else:
+        artifact["outputs"]["path"] = {"missing": "other.json", "self": "artifact.json", "unreadable": "a\0b"}[defect]
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_incomplete"
+
+
+@pytest.mark.parametrize("kind", ["independent_benchmark", "provenance_check"])
+def test_changed_result_bytes_invalidate_recorded_digest(tmp_path, kind):
+    source = next(
+        p
+        for p in (ROOT / "artifacts/benchmark-runs").rglob("artifact.json")
+        if json.loads(p.read_bytes())["artifact_kind"] == kind
+    )
+    shutil.copytree(source.parent, tmp_path, dirs_exist_ok=True)
+    artifact = json.loads(source.read_bytes())
+    path = tmp_path / artifact["outputs"]["path"]
+    original = path.read_bytes().replace(b"\r\n", b"\n")
+    for ending in (b"\n", b"\r\n"):
+        path.write_bytes(original.replace(b"\n", ending))
+        assert _check_record(tmp_path, artifact)["verdict"] == "artifact_complete"
+    payload = json.loads(original)
+    payload["changed"] = True
+    path.write_text(json.dumps(payload), encoding="utf-8")
+    result = _check_record(tmp_path, artifact)
+    assert any("result_sha256" in error for error in result["errors"])
+
+
+@pytest.mark.parametrize(
+    "defect", ["digest", "score", "verdict", "identity", "checks", "duplicate", "boolean", "omission"]
+)
+def test_scored_result_must_support_its_summary(tmp_path, defect):
+    artifact = _token_record(tmp_path)
+    artifact["runner"]["tool"] = "tools/create_independent_runtime_batch.py"
+    names = sorted(check_benchmark_artifact.READINESS_CHECKS)
+    metrics = {
+        "benchmark_verdict": "passed",
+        "score_percent": 100.0,
+        "checks_passed": len(names),
+        "checks_total": len(names),
+        "blocking_failure_count": 0,
+    }
+    artifact["metrics"] = metrics.copy()
+    result = {
+        "inputs": {key: artifact[key] for key in ("skill_id", "scenario_id")},
+        "metrics": metrics,
+        "outputs": {
+            "checks": [{"name": name, "passed": True} for name in names],
+            "blocking_failures": [],
+            "benchmark_verdict": "passed",
+            "score_percent": 100.0,
+        },
+    }
+
+    def save_result():
+        payload = json.dumps(result).encode()
+        (tmp_path / "result.json").write_bytes(payload)
+        artifact["outputs"]["result_sha256"] = hashlib.sha256(payload).hexdigest()
+
+    save_result()
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_complete"
+    if defect == "score":
+        artifact["metrics"]["score_percent"] = 99
+    elif defect == "verdict":
+        result["outputs"]["benchmark_verdict"] = "failed"
+    elif defect == "identity":
+        result["inputs"]["skill_id"] = "another-skill"
+    elif defect == "checks":
+        result["outputs"]["checks"][0]["passed"] = False
+    elif defect == "duplicate":
+        result["outputs"]["checks"][0]["name"] = names[1]
+    elif defect == "omission":
+        result["outputs"]["checks"].pop()
+        for key in ("checks_passed", "checks_total"):
+            metrics[key] = artifact["metrics"][key] = len(names) - 1
+    elif defect == "boolean":
+        metrics["blocking_failure_count"] = artifact["metrics"]["blocking_failure_count"] = False
+    save_result()
+    if defect == "digest":
+        del artifact["outputs"]["result_sha256"]
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_incomplete"
+
+
+def _token_record(tmp_path, *, provenance=False):
+    artifact = _complete_provenance_fixture(tmp_path)
+    if not provenance:
+        entry = load("data/skills_catalog.json")[0]
+        scenario = next(
+            row
+            for row in load("data/benchmark_scenarios.json")
+            if row["id"] in entry["benchmark_scenarios"] and row["dataset_track_id"] != "source-skill-repository"
+        )
+        artifact.update(scenario_id=scenario["id"], objective_checks=scenario["objective_checks"])
+        artifact["artifact_kind"] = "independent_benchmark"
+        artifact["independence"].update(
+            task_defined_outside_skill=True,
+            expected_result_defined_outside_skill=True,
+            uses_exact_skill_content_for_expected_result=False,
+            skill_content_usage="instructions only",
+        )
+    artifact["scenario_requirements"]["token_efficiency_claim"] = True
+    artifact["evidence"]["context_memory"] = {
+        "token_usage_before": 100,
+        "token_usage_after": 80,
+        "quality_delta": 0,
+        "quality_deltas_by_check": dict.fromkeys(artifact["objective_checks"], 0),
+    }
+    return artifact
+
+
+def _check_record(tmp_path, artifact):
+    path = tmp_path / "artifact.json"
+    path.write_text(json.dumps(artifact), encoding="utf-8")
+    return check_benchmark_artifact.validate_artifact(path)
+
+
+@pytest.mark.parametrize("context", [False, True])
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("token_usage_before", True),
+        ("token_usage_after", True),
+        ("token_usage_after", 0),
+        ("token_usage_after", 80.5),
+        ("token_usage_after", 100),
+        ("token_usage_after", 101),
+        ("quality_delta", False),
+        ("quality_delta", "-1"),
+        ("quality_delta", -0.01),
+        ("quality_delta", None),
+    ],
+)
+def test_token_claim_requires_savings_without_quality_loss(tmp_path, context, field, value):
+    artifact = _token_record(tmp_path)
+    artifact["scenario_requirements"]["context_memory"] = context
+    memory = artifact["evidence"]["context_memory"]
+    if context:
+        memory["delayed_recall_probes"] = ["check prior decision"]
+    if value is None:
+        del memory[field]
+    else:
+        memory[field] = value
+    result = _check_record(tmp_path, artifact)
+    assert result["verdict"] == "artifact_incomplete" and result["errors"]
+
+
+@pytest.mark.parametrize(
+    "deltas",
+    [
+        None,
+        [],
+        {"build": 1},
+        {"build": 1, "other": 0},
+        {"build": 1, "tests": 0, "other": 0},
+        {"build": 1, "tests": False},
+        {"build": 1, "tests": "0"},
+        {"build": 1, "tests": -0.5},
+    ],
+)
+def test_token_claim_cannot_average_away_regressions(tmp_path, deltas):
+    artifact = _token_record(tmp_path)
+    if isinstance(deltas, dict):
+        deltas = dict.fromkeys(artifact["objective_checks"], 0) | deltas
+    artifact["objective_checks"].extend(["build", "tests"])
+    memory = artifact["evidence"]["context_memory"]
+    memory.update(quality_delta=0.25, quality_deltas_by_check=deltas)
+    result = _check_record(tmp_path, artifact)
+    assert result["verdict"] == "artifact_incomplete"
+    assert any("quality_deltas_by_check" in error for error in result["errors"])
+
+
+@pytest.mark.parametrize("substitute", [False, True])
+def test_token_claim_cannot_drop_a_required_check_from_both_lists(tmp_path, substitute):
+    artifact = _token_record(tmp_path)
+    omitted = artifact["objective_checks"].pop()
+    deltas = artifact["evidence"]["context_memory"]["quality_deltas_by_check"]
+    del deltas[omitted]
+    if substitute:
+        artifact["objective_checks"].append("different measurement")
+        deltas["different measurement"] = 1
+    result = _check_record(tmp_path, artifact)
+    assert result["verdict"] == "artifact_incomplete"
+    assert any(omitted in error for error in result["errors"])
+
+
+@pytest.mark.parametrize("checks", [None, [], [" "], ["duplicate", "duplicate"], [[]]])
+def test_token_claim_needs_a_usable_scenario_contract(tmp_path, checks):
+    artifact = _token_record(tmp_path)
+    path = tmp_path / "artifact.json"
+    path.write_text(json.dumps(artifact), encoding="utf-8")
+    scenarios = tmp_path / "scenarios.json"
+    scenarios.write_text(json.dumps([{"id": artifact["scenario_id"], "objective_checks": checks}]), encoding="utf-8")
+    result = check_benchmark_artifact.validate_artifact(path, scenarios_path=scenarios)
+    assert result["verdict"] == "artifact_incomplete"
+    assert any("scenario" in error for error in result["errors"])
+
+
+def test_token_claim_rejects_conflicting_scenario_definitions(tmp_path):
+    artifact = _token_record(tmp_path)
+    path = tmp_path / "artifact.json"
+    path.write_text(json.dumps(artifact), encoding="utf-8")
+    scenarios = tmp_path / "scenarios.json"
+    row = {"id": artifact["scenario_id"], "objective_checks": artifact["objective_checks"]}
+    scenarios.write_text(json.dumps([dict(row, objective_checks=["missing"]), row]), encoding="utf-8")
+    result = check_benchmark_artifact.validate_artifact(path, scenarios_path=scenarios)
+    assert result["verdict"] == "artifact_incomplete"
+    assert any("Duplicate scenario ID" in error for error in result["errors"])
+
+
+def test_token_claim_uses_archived_checks_for_reused_scenario_ids(tmp_path, monkeypatch):
+    artifact = _token_record(tmp_path)
+    version = {"entry": load("data/skills_catalog.json")[0]}
+    monkeypatch.setattr(check_benchmark_artifact, "resolve_version", lambda *args: (version, True))
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_incomplete"
+    version["scenarios"] = [
+        {"id": artifact["scenario_id"], "dataset_track_id": "original", "objective_checks": ["legacy check"]}
+    ]
+    result = _check_record(tmp_path, artifact)
+    assert any("legacy check" in error for error in result["errors"])
+    artifact["objective_checks"] = ["legacy check"]
+    artifact["evidence"]["context_memory"]["quality_deltas_by_check"] = {"legacy check": 0}
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_complete"
+
+
+def test_token_claim_requires_unambiguous_check_ids(tmp_path):
+    artifact = _token_record(tmp_path)
+    memory = artifact["evidence"]["context_memory"]
+    del memory["quality_deltas_by_check"]
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_incomplete"
+    memory["quality_deltas_by_check"] = dict.fromkeys(artifact["objective_checks"], 0) | {"build": 0, "tests": 0.5}
+    memory["quality_delta"] = 0.25
+    artifact["objective_checks"] = ["tests", "build", *reversed(artifact["objective_checks"])]
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_complete"
+    artifact["objective_checks"].append(" ")
+    memory["quality_deltas_by_check"][" "] = 0
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_incomplete"
+    artifact["objective_checks"].pop()
+    del memory["quality_deltas_by_check"][" "]
+    artifact["objective_checks"].append("tests")
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_incomplete"
+    artifact["scenario_requirements"]["token_efficiency_claim"] = False
+    artifact["objective_checks"].pop()
+    memory["quality_deltas_by_check"]["tests"] = -0.5
+    memory["quality_delta"] = -0.25
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_complete"
+
+
+@pytest.mark.parametrize("delta", [0, 0.25])
+def test_token_claim_does_not_require_recall_unless_declared(tmp_path, delta):
+    artifact = _token_record(tmp_path)
+    memory = artifact["evidence"]["context_memory"]
+    memory["quality_delta"] = delta
+    memory["quality_deltas_by_check"] = dict.fromkeys(artifact["objective_checks"], delta)
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_complete"
+    artifact["scenario_requirements"]["context_memory"] = True
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_incomplete"
+    memory["delayed_recall_probes"] = ["check prior decision"]
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_complete"
+
+
+def test_token_claim_rejects_negative_delta_rounded_to_zero(tmp_path):
+    artifact = _token_record(tmp_path)
+    artifact["evidence"]["context_memory"]["quality_delta"] = "delta"
+    path = tmp_path / "artifact.json"
+    path.write_text(json.dumps(artifact).replace('"delta"', "-1e-500"), encoding="utf-8")
+    assert check_benchmark_artifact.validate_artifact(path)["verdict"] == "artifact_invalid"
+    path.write_text(json.dumps(artifact).replace('"delta"', "-0.00E-500"), encoding="utf-8")
+    assert check_benchmark_artifact.validate_artifact(path)["verdict"] == "artifact_complete"
+
+
+def test_token_claim_cannot_use_provenance_or_omit_measurements(tmp_path):
+    assert _check_record(tmp_path, _token_record(tmp_path, provenance=True))["verdict"] == "artifact_incomplete"
+    artifact = _token_record(tmp_path)
+    del artifact["evidence"]["context_memory"]
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_incomplete"
+
+
+def test_descriptive_memory_record_can_report_a_regression(tmp_path):
+    artifact = _token_record(tmp_path)
+    artifact["scenario_requirements"].update(context_memory=True, token_efficiency_claim=False)
+    memory = artifact["evidence"]["context_memory"]
+    memory.update(token_usage_after=120, quality_delta=-1, delayed_recall_probes=["earlier constraint"])
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_complete"
+    memory["quality_delta"] = True
+    assert _check_record(tmp_path, artifact)["verdict"] == "artifact_incomplete"
+
+
 def test_benchmark_artifact_checker_rejects_missing_required_field():
     """True-positive: dropping a required top-level field must be flagged."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -689,6 +986,85 @@ def test_artifact_rejects_duplicate_object_keys(tmp_path):
     result = check_benchmark_artifact.validate_artifact(path)
     assert result["verdict"] == "artifact_invalid"
     assert any("duplicate" in error for error in result["errors"])
+
+
+def test_batch_requires_at_least_one_record(tmp_path, capsys):
+    assert check_benchmark_artifact.main(["--validate-all", str(tmp_path)]) != 0
+    assert "no artifact.json" in capsys.readouterr().err
+
+
+def test_batch_reads_registry_once_per_call_and_rechecks_files(tmp_path, monkeypatch):
+    for name in ("first", "second"):
+        folder = tmp_path / name
+        folder.mkdir()
+        record = _complete_provenance_fixture(folder)
+        (folder / "artifact.json").write_text(json.dumps(record), encoding="utf-8")
+    reads = []
+    original = check_benchmark_artifact.load_json
+
+    def observe(path):
+        reads.append(path)
+        return original(path)
+
+    monkeypatch.setattr(check_benchmark_artifact, "load_json", observe)
+    args = ["--validate-all", str(tmp_path)]
+    assert check_benchmark_artifact.main(args) == 0
+    (tmp_path / "second/transcript.txt").unlink()
+    assert check_benchmark_artifact.main(args) == 2
+    for path in ("data/skills_catalog.json", "data/benchmark_scenarios.json"):
+        assert reads.count(ROOT / path) == 2
+
+
+@pytest.mark.parametrize("args", [[], ["--check"]])
+def test_static_report_refuses_to_drop_bad_artifacts(tmp_path, monkeypatch, capsys, args):
+    data = tmp_path / "data"
+    data.mkdir()
+    for name in ("skills_catalog", "benchmark_scenarios", "benchmark_assignments", "benchmark_tracks"):
+        shutil.copyfile(ROOT / "data" / f"{name}.json", data / f"{name}.json")
+    runs = tmp_path / "artifacts/benchmark-runs"
+    for name in ("first", "second"):
+        folder = runs / name
+        folder.mkdir(parents=True)
+        (folder / "artifact.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(run_static_benchmarks, "ROOT", tmp_path)
+    monkeypatch.setattr(run_static_benchmarks, "_check_entry", lambda *a: pytest.fail("invalid inputs reached scoring"))
+    assert run_static_benchmarks.main(args) == 1
+    message = capsys.readouterr().err
+    assert "first/artifact.json" in message and "second/artifact.json" in message
+
+
+def test_static_report_keeps_validated_record_and_scopes_historical_scenarios(tmp_path, monkeypatch):
+    registry = check_benchmark_artifact.BenchmarkRegistry.load(
+        ROOT / "data/skills_catalog.json", ROOT / "data/benchmark_scenarios.json"
+    )
+    runs = tmp_path / "artifacts/benchmark-runs"
+    for name in ("archived", "current"):
+        folder = runs / name
+        folder.mkdir(parents=True)
+        artifact = _token_record(folder)
+        if name == "archived":
+            artifact["source_commit"] = "a" * 40
+        (folder / "artifact.json").write_text(json.dumps(artifact), encoding="utf-8")
+    current = registry.scenarios[artifact["scenario_id"]]
+    original = check_benchmark_artifact.inspect_artifact
+
+    def resolve(root, entry, skill_id, commit):
+        if commit == "a" * 40:
+            return {"entry": entry, "scenarios": [dict(current, dataset_track_id="past")]}, True
+        return {"entry": entry}, False
+
+    def inspect_then_replace(path, index):
+        inspection = original(path, index)
+        path.write_text("{}", encoding="utf-8")
+        return inspection
+
+    monkeypatch.setattr(run_static_benchmarks, "ROOT", tmp_path)
+    monkeypatch.setattr(check_benchmark_artifact, "resolve_version", resolve)
+    monkeypatch.setattr(check_benchmark_artifact, "inspect_artifact", inspect_then_replace)
+    rows, counts = run_static_benchmarks._read_artifacts(registry)
+    assert [row["source_commit"] for row in rows] == ["a" * 40, artifact["source_commit"]]
+    assert counts == {"past": 1, current["dataset_track_id"]: 1}
+    assert registry.scenarios[artifact["scenario_id"]] == current
 
 
 def test_benchmark_artifact_validate_all_passes_on_recorded_artifacts():

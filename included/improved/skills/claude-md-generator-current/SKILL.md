@@ -5,8 +5,7 @@ description: Create, update, or review Claude Code project instructions using th
 
 # Maintain Claude Code project instructions
 
-Apply the [mandatory agent tools](../../../../docs/agent-tools.md) and target
-repository instructions. This guide is experimental.
+This guide is experimental.
 
 Choose review, create, or update for the requested project or directory. Read
 applicable instructions, including ancestor files, `.claude/rules/`, and shared

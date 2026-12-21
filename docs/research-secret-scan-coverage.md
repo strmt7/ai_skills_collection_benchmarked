@@ -21,8 +21,7 @@ ordinary lines. Existing binary/non-text and ignored-file scope is unchanged.
 Owned temporary Git controls qualify root, separate-ref, merge-only and newline
 filename cases. Pattern controls qualify overlapping findings, sensitive key
 families and non-secret placeholders. Header bounds/EOF and CLI infrastructure
-failures are exercised. Temporary commits use command-scoped `AI agent <>`
-identities; the collection's actual repository history was not altered.
+failures are exercised. The temporary fixture commits did not change collection history.
 
 The actual expanded worktree scan exposes eleven Stripe-shaped examples. The
 all-local-ref history scan exposes twenty-two occurrences. Findings contain

@@ -215,7 +215,7 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="PATH",
         help="Two or more absolute paths in each ascending composite index",
     )
-    parser.add_argument("--info", action="store_true", help="Read the existing container properties")
+    parser.add_argument("--info", action="store_true", help="Read existing properties without creation options")
     parser.add_argument("--output", "-o", choices=("json", "text"), default="text")
     return parser
 
@@ -240,6 +240,11 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.info:
+        for name in ("partition_key", "ttl", "throughput", "serverless", "exclude_paths", "composite_index"):
+            value = getattr(args, name)
+            if value is not None and value is not False:
+                parser.error(f"--info cannot be combined with --{name.replace('_', '-')}")
     if not args.info and not args.partition_key:
         parser.error("--partition-key is required when creating a container")
     if args.partition_key:

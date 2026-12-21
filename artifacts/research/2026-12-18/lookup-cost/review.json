@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "c4e45eb24a061b67a4d864c06a09c0c99527b1b6",
+  "source_sha256": {
+    "docs/installation.md": "c38d7cf6f001842a6f5566bbb7b0e9ba75583c13c823f914e92620030bef4e1b"
+  },
+  "artifacts": {
+    "tests.json": "015a1d4a2425a73cfd87702da41fb62025ab6f68b87ad2a6bfff93ab85d26321",
+    "README.md": "9bf8c60d214b3a8f273aa8eef2fb5b91b08437abe6e4c40df8a4f32a1dcd1c6f",
+    "verify.py": "5e9208c297cf395a4588c8710ad9f39fc03ddc031fd490754a5dd248a6dbef83",
+    "observations.json": "68d6680148c9ffdc4444dd383dfe37b462bf88586c692cf299c88d68a86348f1"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 193,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 194
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Local package, library and reporting regression checks. The recorded comparisons combine prior worker request sizes with offline reads of both layouts and one default search per selection. The measurements were reproduced from the two historical trees in observations.json. No token usage or task score is inferred."
+}

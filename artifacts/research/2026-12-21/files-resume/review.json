@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "tested_source_tree": "457a7d116f9e766f1cab9a187b4f877e4cdb8f53",
+  "source_sha256": {
+    "tests/fixtures/check_files_resume.py": "a4386578ddc731b8f2db7937a27c17fc719b7f6f6365267eead1650711f59141",
+    "tests/skill_sdk_replay.py": "3f57f4b17370b29c11ea23893155971c5624b7e606572c3200d3276050810d14",
+    "included/improved/skills/azure-files-directory/SKILL.md": "225a681bd1705b6dc670c5b73b8aea1655ebf023816cf48ec88c5ae095cfb52b",
+    "included/improved/skills/azure-files-directory/examples/inventory.py": "f2570d5a328be476826098bc17940c749ea5fcab52c659c1b31551d052dadf13",
+    "data/improved_skills_manifest.json": "1e451e5f5f062a3080f689b5ca51df5933b68d7b245b81c462d9ee9089ec9641",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json": "feb2da51000bfbfdd3df4f90e1dbd2c4dc8cd0bfb224f5f274906e72ad485b63",
+    "tests/test_offline_checks.py": "ae333ba25e8e4a67a213d2158e93da417671ec2baa2adca00ce282fa80f8721d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tests/fixtures/run_offline_checks.py": "8a220309086b21408bbc84d0b0285cd6f235108b1504761a15ad7d418cbab3e7",
+    "included/improved/skills/azure-files-directory/examples/listing.py": "957a96c250566a84e99a5a04aedfc108f1db4e6df5d3f7d15fae324272538d18",
+    "artifacts/research/2026-12-18/storage-contracts/requirements.lock": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867",
+    "artifacts/research/2026-12-18/storage-contracts/check_storage.py": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+    "artifacts/research/2026-12-18/files-listing/check_listing.py": "0a8aa699df261e2a6081803679165ecd6f701b7523ecced607404bc4428926b3",
+    "artifacts/research/2026-12-18/files-listing/observed.json": "c06cf9cf07813183de5199b690822cc104d38ec6e283f3a8abd90600787bd7f7",
+    ".github/workflows/offline-validation.yml": "d6f0013331ca53397309c6d13aa00386b98f65add4d3dfad5fbdcf92608a3e71"
+  },
+  "artifacts": {
+    "controls.json": "579cb37ad3c863c93f1e92ddbc37e9b554d67e0df3bcf73616e24bdd5f585f12",
+    "findings.md": "244916e5002e56c71482b8f82743776f51720147dd3a9e9a27c5ceb01b9564b7"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_offline_checks.py tests/test_improvement_ledger.py tests/test_improved_skills.py",
+  "platforms": {
+    "Windows": {
+      "passed": 173
+    },
+    "Linux": {
+      "passed": 173
+    }
+  },
+  "scope": "Isolated Python 3.14.11 checks on Windows and Linux including nine nested Azure Files recovery tests with the SDK, synthetic XML responses and SQLite. Separate Windows Python 3.14.10 controls rejected eight altered copies and resumed after process termination inside the database transaction. Three maintained layouts checked. No live Azure, hosted CI or agent comparison."
+}

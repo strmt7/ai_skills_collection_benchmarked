@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "7c128c9e9d1158c160df2739dee6a56c3817fae1",
+  "source_sha256": {
+    "tools/report_worker_context.py": "4608833d6d6ca1a70461fc5f446895ce2bf90f4163184ade737154bb19152c9c",
+    "tests/test_report_worker_context.py": "0770babc554cd9399b518e60fb45feb92ad1bbc51f25b8a0325bc83ad24f8cfa",
+    "docs/native-benchmark-controller.md": "809b7db3f03a46839e2b09d95a054e019f014cd97bf9b96a482cfc0c3a578192",
+    "tools/qualify_worker_discovery.py": "24ee46e8071ebf36c9cb5d3dc7d9894c0dda00c5699d2bb97cdfc837e29e5070",
+    "tests/test_worker_requests.py": "47bfe623a3e100d095ba69d1eeade6c34eefb2f6810dd9efa075279c4fc2468e",
+    "tests/test_worker_discovery.py": "044a3f2c20244a7b2f4bbbaf90c580fb11b96ada397b1157e8221f0edde07677",
+    "tests/test_skill_inventory.py": "37464bb971988b92347dd988d4a022fa5437f19dd2d2ad9dfd3b26d139fb7a6c",
+    "tools/_worker_request_check.py": "56f355becad226cd0f2ed4cd241af215d20a88d9d3c222e92ee10a29806325c4",
+    "tools/package_skills.py": "d77a39f789a082679b7d13e78d9b2e75714f98c535c0fc7c2f38c09714384230"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_report_worker_context.py tests/test_worker_requests.py tests/test_worker_discovery.py tests/test_skill_inventory.py",
+  "platforms": {
+    "Windows": {
+      "passed": 261
+    },
+    "Linux": {
+      "passed": 239,
+      "skipped": 22
+    }
+  },
+  "native_controls": {
+    "ok": true,
+    "schema_version": 1,
+    "tree": "7c128c9e9d1158c160df2739dee6a56c3817fae1",
+    "skills": 52,
+    "maintained_guide": {
+      "path": "included/improved/skills/fastapi-router-contracts/SKILL.md",
+      "sha256": "a6b95be25a47adb8d28715501fa7e55523818ccf08af9d8d10b0b56d4919f35c",
+      "bytes": 6301,
+      "verbatim_in_activation": {
+        "direct": false,
+        "library": false
+      }
+    },
+    "environment": {
+      "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+      "resources": {
+        "memory_bytes": 1073741824,
+        "tmpfs_bytes": 536870912,
+        "pids_limit": 80,
+        "executable_workspace": true,
+        "task_workspace": false,
+        "repository_workspace": true,
+        "cpu_count": 1,
+        "repository_bytes": 134217728,
+        "repository_executable": true
+      },
+      "client_sha256": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "24ee46e8071ebf36c9cb5d3dc7d9894c0dda00c5699d2bb97cdfc837e29e5070"
+    },
+    "scope": "Scripted first-request message text in UTF-8 bytes. No model inference, token counts or task scores.",
+    "layouts": {
+      "direct": {
+        "manifest_sha256": "b1d9902b00ece9ca5d2b76b8a3c62afde5ab962b730a26bc0c077879c21ff26d",
+        "requests_sha256": "2ceba03ca3fd3b29b7db41cb93611b7e73e8dd09d9c5f25d45f7b747a990db3f",
+        "clean_requests_sha256": "c2f855a13045517832f361f928b95b527ae796c82e3e9dac51ec3f246390af42",
+        "listed": 55,
+        "activation_target": "fastapi-router-contracts",
+        "message_bytes": {
+          "empty": 27508,
+          "replay": 27508,
+          "neutral": 27533,
+          "hidden": 27508,
+          "exposed": 27611,
+          "installed": 27508,
+          "active": 28277,
+          "disabled": 27508,
+          "visible": 31694,
+          "documented": 31854,
+          "muted": 31621,
+          "removed": 27508,
+          "restored": 27533
+        },
+        "listing_bytes": 4161,
+        "listing_with_project_bytes": 4321,
+        "explicit_activation_bytes": 769
+      },
+      "library": {
+        "manifest_sha256": "af562a8d0d12803d7dd911746f9ea93c759edf88db2f2f604640e3baa32d88f7",
+        "requests_sha256": "324a45c0ccb4485a58cd84f09ce49f792bb8d33528d55004bad50637b44ba55b",
+        "clean_requests_sha256": "f0bae67208cfaae6e0941ca729947e79c01b263532062aaf0f949b11794713f7",
+        "listed": 4,
+        "activation_target": "skill-library",
+        "message_bytes": {
+          "empty": 27497,
+          "replay": 27497,
+          "neutral": 27533,
+          "hidden": 27497,
+          "exposed": 27600,
+          "installed": 27497,
+          "active": 28459,
+          "disabled": 27497,
+          "visible": 28133,
+          "documented": 28520,
+          "muted": 28082,
+          "removed": 27497,
+          "restored": 27533
+        },
+        "listing_bytes": 600,
+        "listing_with_project_bytes": 987,
+        "explicit_activation_bytes": 962
+      }
+    },
+    "neutral_bytes_saved_by_library": 3561,
+    "bytes_saved_with_project_by_library": 3334
+  },
+  "confirmed_sessions": 32,
+  "previous_tree": "caed7532cd4933d13949410e4fc4df02002fb110",
+  "previous_sessions": 32,
+  "distinct_workers_closed": 8,
+  "entrypoints_checked_per_layout": 52,
+  "exact_id_lookups": 52,
+  "full_guide_in_entrypoints": 0,
+  "rendered_guides_different_from_checkout": 1,
+  "development_lookups": [
+    {
+      "task": "A FastAPI PATCH works in a standalone test but the deployed app returns 404 under /v2. Reproduce it through the real application.",
+      "intended": "fastapi-router-contracts",
+      "default_rank": 1,
+      "focused_rank": 1,
+      "output_bytes": 705
+    },
+    {
+      "task": "Updating the display name also clears the stored phone number. Distinguish an omitted field from explicit null in Pydantic.",
+      "intended": "pydantic-partial-updates",
+      "default_rank": 1,
+      "focused_rank": 1,
+      "output_bytes": 706
+    },
+    {
+      "task": "After restarting the Python Event Hubs consumer, some sensor readings disappear between checkpoints.",
+      "intended": "azure-eventhub-python",
+      "default_rank": 1,
+      "focused_rank": null,
+      "output_bytes": 705
+    },
+    {
+      "task": "A Python worker handles an Azure Storage Queue message twice when processing lasts longer than the visibility timeout.",
+      "intended": "azure-queue-processing",
+      "default_rank": 1,
+      "focused_rank": 1,
+      "output_bytes": 704
+    },
+    {
+      "task": "A Service Bus subscription starts redelivering messages during slow database writes. Investigate lock renewal in the Python client.",
+      "intended": "azure-servicebus-python",
+      "default_rank": 1,
+      "focused_rank": 1,
+      "output_bytes": 704
+    },
+    {
+      "task": "Downloading large Azure blobs to a local file exhausts RAM and sometimes leaves a truncated file.",
+      "intended": "azure-blob-download",
+      "default_rank": 1,
+      "focused_rank": null,
+      "output_bytes": 699
+    },
+    {
+      "task": "A reusable GitHub Actions workflow receives false as a string and runs the publish job anyway.",
+      "intended": "workflow-call-inputs",
+      "default_rank": 1,
+      "focused_rank": 1,
+      "output_bytes": 706
+    },
+    {
+      "task": "Our pytest job stays green after the payment tests are renamed and silently deselected. Make the job prove they executed.",
+      "intended": "pytest-required-cases",
+      "default_rank": 2,
+      "focused_rank": null,
+      "output_bytes": 700
+    },
+    {
+      "task": "Combine branch coverage from pytest shards and detect a missing shard before upload.",
+      "intended": "pytest-split-coverage",
+      "default_rank": 1,
+      "focused_rank": null,
+      "output_bytes": 701
+    },
+    {
+      "task": "An older search completes after the latest query and overwrites the Zustand store.",
+      "intended": "zustand-request-state",
+      "default_rank": 1,
+      "focused_rank": null,
+      "output_bytes": 705
+    },
+    {
+      "task": "The Python command reads a YAML default even though the operator passed an explicit zero on the command line.",
+      "intended": "python-config-precedence",
+      "default_rank": 1,
+      "focused_rank": 1,
+      "output_bytes": 708
+    },
+    {
+      "task": "Parallel Python jobs finish in random order. Stream results in input order without submitting a million futures.",
+      "intended": "python-ordered-work",
+      "default_rank": 1,
+      "focused_rank": 1,
+      "output_bytes": 700
+    }
+  ],
+  "scope": "Both offline pairs had identical request inputs for all phases after dropping only item IDs. The second pair exercised the revised replay controller. Only the FastAPI entrypoint and library router were explicitly activated. No account or model calls. Lookup prompts are local development examples with manually chosen targets. A null rank means absent from the returned results. No general retrieval accuracy or capability gain follows."
+}

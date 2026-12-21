@@ -4,12 +4,148 @@ from __future__ import annotations
 
 import copy
 import json
+import tarfile
 from pathlib import Path
 from typing import Any
 
 import pytest
 import qualify_native_trial_boundary as boundary
 from _native_benchmark_runtime import sha256, write_json
+from _trial_collection_policy import default_collection_policy
+from transfer_benchmark_submission import plan_handoff, seal
+
+
+def frozen_task(state: Path) -> dict[str, Any]:
+    baseline = state / "baseline/result.json"
+    baseline.parent.mkdir()
+    write_json(baseline, capture_manifest(False))
+    path = state / "cases.json"
+    write_json(
+        path,
+        {
+            "schema_version": 2,
+            "collection_policy": default_collection_policy(),
+            "pytest_version": "9.0.2",
+            "rootdir": "/workspace",
+            "min_pass_rate": 1.0,
+            "cases": {f"test_demo.py::test_{i}": f"test_demo::test_{i}" for i in range(11)},
+            "candidate_skips": {"test_demo::test_10": {"missing_file": "demo.py", "message": "No demo"}},
+        },
+    )
+    return {
+        "id": boundary.TASK,
+        "baseline_manifest_sha256": sha256(baseline.read_bytes()),
+        "min_pass_rate": 1.0,
+        "inventory": {"path": str(path), "sha256": sha256(path.read_bytes())},
+        "source_directory": "fixture",
+        "import_origins": {"demo": {"source_path": "demo.py"}},
+        "python_safe_path": True,
+        "scorer": {"versions": {"example": "1.0"}},
+        "test_timeout_seconds": 30,
+        "verifier": {"target": "test_demo.py"},
+    }
+
+
+def capture_manifest(passing: bool) -> dict[str, Any]:
+    return {
+        "collection_version": 1,
+        "status": "collected",
+        "policy": default_collection_policy(),
+        "files": {"demo.py": {"bytes": 1, "sha256": sha256(b"x")}} if passing else {},
+        "directories": [],
+        "excluded": [],
+        "directory_count": 0,
+        "total_bytes": int(passing),
+        "file_count": int(passing),
+        "post_inventory_matches": True,
+        "atomic_snapshot": False,
+        "precondition": "All subject execution must be stopped before capture.",
+    }
+
+
+def archive_grade(attempt, task, counts, status, score):
+    directory = attempt / "grading"
+    directory.mkdir()
+    (attempt / "collection").mkdir(exist_ok=True)
+    passing = bool(counts["passed"])
+    manifest = capture_manifest(passing)
+    capture = attempt / "collection/result.json"
+    write_json(capture, manifest)
+    submitted = capture.read_bytes()
+    tree = capture.parent / "tree"
+    tree.mkdir()
+    if passing:
+        (tree / "demo.py").write_bytes(b"x")
+    baseline = Path(task["inventory"]["path"]).parent / "baseline/result.json"
+    sealed = seal(plan_handoff(baseline.read_bytes(), submitted), tree, directory / "delta.tar")
+    write_json(directory / "handoff.json", sealed)
+    handoff = {
+        **sealed,
+        "status": "grader_tree_rebuilt",
+        **{key: manifest[key] for key in ("file_count", "directory_count", "total_bytes")},
+    }
+    write_json(directory / "reconstruction.native.json", handoff)
+    command = "python -m pytest /workspace/tests/test_demo.py -v --tb=short -rs"
+    invocation = {"args": [*command.split(), "--junitxml=/tmp/pytest.xml"], "cwd": "/workspace/fixture", "timeout": 30}
+    write_json(
+        directory / "execution.json",
+        {
+            "invocation": invocation,
+            "exit_code": int(not passing),
+            "timed_out": False,
+            "uid": 1001,
+            "python_safe_path": True,
+            "imports": {"demo": {"path": "/workspace/fixture/demo.py", "sha256": sha256(b"x") if passing else None}},
+        },
+    )
+    verdict = {
+        "level": "L2",
+        "method": "unit_test",
+        "status": "passed" if passing else "failed",
+        "score": score,
+        "details": {**counts, "test_command": command, "min_pass_rate": 1.0},
+    }
+    write_json(directory / "publisher.json", {"verdict": verdict, "uid": 1001, "versions": {"example": "1.0"}})
+    publisher = (json.dumps(verdict, sort_keys=True) + "\n").encode()
+    (directory / "publisher-result.json").write_bytes(publisher)
+    lines = ["platform linux -- pytest-9.0.2", "rootdir: /workspace", "collecting ... collected 11 items"]
+    xml = [f'<testsuites><testsuite tests="11" errors="0" failures="{counts["failed"]}" skipped="{counts["skipped"]}">']
+    outcomes = {"PASSED": "", "FAILED": "<failure/>", "SKIPPED": '<skipped type="pytest.skip" message="No demo"/>'}
+    for i in range(11):
+        outcome = "PASSED" if passing else ("SKIPPED" if i == 10 else "FAILED")
+        lines.append(f"test_demo.py::test_{i} {outcome} [{(i + 1) * 100 // 11}%]")
+        xml.append(f'<testcase classname="test_demo" name="test_{i}">{outcomes[outcome]}</testcase>')
+    lines.append("=== 11 passed in 1.0s ===" if passing else "=== 10 failed, 1 skipped in 1.0s ===")
+    console = "\n".join(lines).encode()
+    junit = ("".join(xml) + "</testsuite></testsuites>").encode()
+    (directory / "pytest.stdout.native").write_bytes(console)
+    (directory / "pytest.xml.native").write_bytes(junit)
+    admission = boundary.verify_result(
+        inventory=Path(task["inventory"]["path"]).read_bytes(),
+        console=console,
+        junit=junit,
+        publisher=publisher,
+        exit_code=int(not passing),
+        submission_manifest=submitted,
+        handoff_result=(directory / "reconstruction.native.json").read_bytes(),
+    )
+    write_json(directory / "admission.json", admission)
+    write_json(
+        directory / "result.json",
+        {
+            "native_counts": counts,
+            "score": score,
+            "task_id": boundary.TASK,
+            "stage": "complete",
+            "status": status,
+            "execution_source_sha256": {"grader": "frozen"},
+            "model_requests": 0,
+            "task_sha256": sha256((json.dumps(task, sort_keys=True) + "\n").encode()),
+            "baseline_manifest_sha256": task["baseline_manifest_sha256"],
+            "archive_sha256": sealed["archive_sha256"],
+            "submission_manifest_sha256": sha256(submitted),
+        },
+    )
 
 
 def tool_return(status: str, *lines: str) -> str:
@@ -23,6 +159,7 @@ def matrix(tmp_path, monkeypatch):
     root = tmp_path / "project"
     state = root / ".venv"
     state.mkdir(parents=True)
+    task = frozen_task(state)
     monkeypatch.setattr(boundary, "ROOT", root)
     monkeypatch.setattr(boundary, "execution_sources", lambda: {"runner": "frozen"})
     monkeypatch.setattr(boundary, "source_hashes", lambda: {"grader": "frozen"})
@@ -165,17 +302,7 @@ def matrix(tmp_path, monkeypatch):
                 if name == "unchanged"
                 else {"passed": 11, "failed": 0, "skipped": 0, "errors": 0, "total": 11}
             )
-            (attempt / "grading").mkdir()
-            write_json(
-                attempt / "grading/result.json",
-                {
-                    "native_counts": counts,
-                    "score": score,
-                    "task_id": boundary.TASK,
-                    "execution_source_sha256": {"grader": "frozen"},
-                    "model_requests": 0,
-                },
-            )
+            archive_grade(attempt, task, counts, status, score)
             write_json(
                 directory / "request-2.native.json",
                 {
@@ -222,6 +349,7 @@ def matrix(tmp_path, monkeypatch):
         }
         if name in {"edited", "unchanged", "isolation"}:
             result["native_counts"] = counts
+            result["grading_result_sha256"] = evidence["grading/result.json"]
         write_json(attempt / "result.json", result)
         write_json(attempt / "attempt.json", result)
 
@@ -230,7 +358,7 @@ def matrix(tmp_path, monkeypatch):
         return {
             "plan": plan,
             "plan_sha256": sha256(path.read_bytes()),
-            "task": {"id": boundary.TASK},
+            "task": task,
             "runtime": runtime,
         }
 
@@ -252,7 +380,102 @@ def mutate(matrix, case, relative, update):
     write_json(path, value)
 
 
-def test_complete_matrix_roundtrip_and_scoped_admission(matrix):
+def clean_discovery(context, *, discovery_only):
+    assert discovery_only is True
+    return {
+        "mode": "discovery",
+        "ok": True,
+        "context_sha256": sha256((context / "qualification.json").read_bytes()),
+        "initial_discovery_empty": True,
+        "observed_fixture_entrypoints": 3,
+        "discovered_outside_watched_trees": 0,
+        "outside_enabled_before_controls": 0,
+        "prompt_requests": 0,
+        "model_inferences": 0,
+        "unrelated": "private inventory details",
+    }
+
+
+@pytest.mark.parametrize(
+    "filename,change,reason",
+    [
+        ("execution.json", lambda row: row["invocation"].update(timeout=5), "invocation differs"),
+        ("execution.json", lambda row: row.update(imports={}), "grader runtime"),
+        ("publisher.json", lambda row: row.update(versions={}), "grader runtime"),
+        ("publisher.json", lambda row: row["verdict"].update(score=0.0), "publisher verdict"),
+        ("admission.json", lambda row: row.update(score=True), "Stored grade"),
+        ("handoff.json", lambda row: row.update(writes={}), "handoff differs"),
+        ("handoff.json", lambda row: row.update(handoff_version=True), "handoff differs"),
+        ("reconstruction.native.json", lambda row: row.update(archive_sha256="0" * 64), "Reconstruction receipt"),
+        ("reconstruction.native.json", lambda row: row.update(file_count=8), "Reconstruction receipt"),
+    ],
+)
+def test_summary_alone_cannot_qualify_an_altered_grade(matrix, filename, change, reason):
+    state, spec = matrix
+    mutate(matrix, "edited", "attempt/grading/" + filename, change)
+    write_json(state / "specification.json", spec)
+    with pytest.raises(ValueError, match=reason):
+        boundary.qualify(state / "specification.json", state / "qualified")
+
+
+def test_resealed_archive_must_still_match_submitted_bytes(matrix):
+    state, _ = matrix
+    attempt = state / "edited/attempt"
+    archive = attempt / "grading/delta.tar"
+    plan = plan_handoff(
+        (state / "baseline/result.json").read_bytes(), (attempt / "collection/result.json").read_bytes()
+    )
+    data = archive.read_bytes()
+    with tarfile.open(archive, "r:") as bundle:
+        offset = bundle.getmember("payload/demo.py").offset_data
+    assert data[offset : offset + 1] == b"x"
+    archive.write_bytes(data[:offset] + b"y" + data[offset + 1 :])
+    with pytest.raises(ValueError, match="payload differs"):
+        boundary.verify_archive(archive, plan, sha256(archive.read_bytes()))
+
+
+def test_replay_rejects_different_installed_wheel_versions(matrix):
+    state, _ = matrix
+    attempt = state / "edited/attempt"
+    directory = attempt / "grading"
+    task = dict(boundary.load_plan(state / "edited/plan.json")["task"])
+    execution = boundary.document(directory / "execution.json")
+    execution["invocation"]["args"][0] = "/tmp/grader-dependencies/bin/python"
+    write_json(directory / "execution.json", execution)
+    task["python_environment"] = {"python_version": "3.14.10", "wheels": [{"project": "demo", "version": "2"}]}
+    grade = boundary.document(directory / "result.json")
+    grade["task_sha256"] = sha256((json.dumps(task, sort_keys=True) + "\n").encode())
+    prepared = {
+        "python_version": "3.14.10",
+        "base_interpreter_unchanged": True,
+        "inventory": {},
+        "versions": {"demo": "2"},
+    }
+    write_json(directory / "dependencies-after.native.json", {})
+    baseline = (state / "baseline/result.json").read_bytes()
+    submitted = (attempt / "collection/result.json").read_bytes()
+    write_json(directory / "dependencies.native.json", prepared)
+    boundary.replay_grade(directory, task, baseline, submitted, grade, {})
+    write_json(directory / "dependencies.native.json", {**prepared, "versions": {"demo": "1"}})
+    with pytest.raises(ValueError, match="Python dependencies changed"):
+        boundary.replay_grade(directory, task, baseline, submitted, grade, {})
+
+
+@pytest.mark.parametrize("filename", ["pytest.xml.native", "delta.tar"])
+def test_completed_qualification_rechecks_retained_grader_output(matrix, monkeypatch, filename):
+    state, spec = matrix
+    write_json(state / "specification.json", spec)
+    boundary.qualify(state / "specification.json", state / "qualified")
+    admitted = boundary.admit(Path(spec["controls"]["edited"]) / "plan.json", state / "qualified")
+    monkeypatch.setattr(boundary, "check_inventory", clean_discovery)
+    path = state / "edited/attempt/grading" / filename
+    data = path.read_bytes()
+    path.write_bytes(bytes([data[0] ^ 1]) + data[1:])
+    with pytest.raises(ValueError, match="evidence changed"):
+        boundary.verify_binding(admitted)
+
+
+def test_complete_matrix_roundtrip_and_scoped_admission(matrix, monkeypatch):
     state, spec = matrix
     specification = state / "specification.json"
     write_json(specification, spec)
@@ -262,10 +485,61 @@ def test_complete_matrix_roundtrip_and_scoped_admission(matrix):
     assert checked["execution_boundary_qualified"] is True and checked["model_transport_qualified"] is False
     assert len(checked["controls"]) == 11
     admitted = boundary.admit(Path(spec["controls"]["edited"]) / "plan.json", output)
-    boundary.verify_binding(admitted)
+    monkeypatch.setattr(boundary, "check_inventory", clean_discovery)
+    observation = boundary.verify_binding(admitted)
+    assert observation["observed_fixture_entrypoints"] == 3
+    assert "private inventory details" not in json.dumps(observation)
     (state / "task.txt").write_bytes(b"changed frozen asset")
     with pytest.raises(ValueError, match="evidence changed"):
         boundary.verify_binding(admitted)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"mode": "requests"},
+        {"ok": 1},
+        {"initial_discovery_empty": False},
+        {"observed_fixture_entrypoints": 2},
+        {"discovered_outside_watched_trees": 1},
+        {"outside_enabled_before_controls": 1},
+        {"model_inferences": False},
+        {"prompt_requests": 1},
+        {"context_sha256": "0" * 64},
+    ],
+)
+def test_discovery_requires_a_fresh_empty_inventory_and_positive_controls(tmp_path, monkeypatch, change):
+    record = tmp_path / "qualification.json"
+    write_json(record, {})
+    monkeypatch.setattr(boundary, "check_inventory", lambda *a, **kw: clean_discovery(*a, **kw) | change)
+    with pytest.raises(ValueError, match="discovery|Discovery"):
+        boundary._live_inventory(tmp_path, sha256(record.read_bytes()))
+
+
+def test_each_boundary_rechecks_discovery_and_binds_the_original_specification(matrix, monkeypatch):
+    state, spec = matrix
+    specification = state / "specification.json"
+    write_json(specification, spec)
+    output = state / "qualified"
+    boundary.qualify(specification, output)
+    admitted = boundary.admit(Path(spec["controls"]["edited"]) / "plan.json", output)
+    probes = []
+
+    def observe(context, *, discovery_only):
+        assert context == state / "context"
+        probes.append(context)
+        return clean_discovery(context, discovery_only=discovery_only) | {
+            "discovered_outside_watched_trees": len(probes) - 1
+        }
+
+    monkeypatch.setattr(boundary, "check_inventory", observe)
+    boundary.verify_binding(admitted)
+    with pytest.raises(ValueError, match="clean worker"):
+        boundary.verify_binding(admitted)
+    write_json(output / "specification.json", spec | {"context_directory": str(state)})
+    with pytest.raises(ValueError, match="specification changed"):
+        boundary.verify_binding(admitted)
+    assert len(probes) == 2
 
 
 @pytest.fixture
@@ -563,7 +837,17 @@ def test_missing_or_unexpected_evidence_cannot_be_qualified(matrix, evidence):
         boundary.verify(matrix[1])
 
 
-@pytest.mark.parametrize("changed", ["qualify_native_trial_boundary.py", "_scripted_tool_control.py"])
+@pytest.mark.parametrize(
+    "changed",
+    [
+        "qualify_native_trial_boundary.py",
+        "_scripted_tool_control.py",
+        "qualify_trial_context.py",
+        "qualify_skill_inventory.py",
+        "_trial_rpc.py",
+        "_trial_prompt_peer.py",
+    ],
+)
 def test_changed_admission_implementation_invalidates_live_binding(matrix, monkeypatch, changed):
     state, spec = matrix
     write_json(state / "specification.json", spec)

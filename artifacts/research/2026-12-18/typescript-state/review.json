@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "ee16479c4e6f28f1bce48ae66807309128f9e19e23bf7b55fb38bc5e23b3c106",
+    "included/improved/skills/react-flow-title-editor/SKILL.md": "30acb20d8cd339438c80f2addb495f04708ac79da74a94ec5792843082ba2512",
+    "included/improved/skills/react-flow-title-editor/examples/TaskNode.tsx": "f063d0989eb89a18e47572cf03093b53d9b4d7095da1571b99401640d2177678",
+    "included/improved/skills/react-flow-title-editor/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/react-flow-title-editor/provenance/original-SKILL.md": "094fdaa49e8f74e43a61e70b017b1ea488c30a4d405e49915e1accec5ef91c19",
+    "included/improved/skills/zustand-request-state/SKILL.md": "316ef722ff24e62aebf2ea17f34bc2de28386f878b5e74c5e7c37ba696a03b79",
+    "included/improved/skills/zustand-request-state/examples/tasks.ts": "e39ff60113238ed0d4146141399986b955fcc203fcc8c048f80355c82f631e9f",
+    "included/improved/skills/zustand-request-state/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/zustand-request-state/provenance/original-SKILL.md": "dd69536e2f18a09eac999d036f963dbbf6874f44fe4ac73a6df89170de4a542b",
+    "docs/development-status.md": "8118cd5a50cc40f80f1d4fafa348977e901a7d30a9ddd3031172164b6199cf52",
+    "docs/improvement-plan.md": "bec5e7b9d419355caccf99c651b39f0c4cfa57b8c282b69fd4bd402b3469e74d"
+  },
+  "entries": {
+    "microsoft-skills-github-plugins-azure-sdk-typescript-skills-react-flow-node-ts-skill-md": {
+      "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-typescript/skills/react-flow-node-ts/SKILL.md",
+      "signature": "cb87518425deea3daa06b558e75049b114da7bedd09f2bebcc259cf99bac790e",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "094fdaa49e8f74e43a61e70b017b1ea488c30a4d405e49915e1accec5ef91c19",
+          "status": "reviewed",
+          "review_scope": "Checked the node contract, handle placement and menu integration. The sample assumes project aliases and a canvas store. Its two template paths resolve."
+        },
+        "assets/template.tsx": {
+          "sha256": "14ac42584a4e2a1596f2e0a00c8a7e41154fe6fc08bf69e3ec5e6b12ee40b1fb",
+          "status": "reviewed",
+          "review_scope": "Rendered the placeholders and compiled with typed host declarations. Node, NodeProps and the data interface triggered TS1484. The editable input lacks an accessible label and gesture exclusions."
+        },
+        "assets/types.template.ts": {
+          "sha256": "01ad6a31c74461606764349b47d080c03027eb364769ac18bd9097efd5d0fe25",
+          "status": "reviewed",
+          "review_scope": "Checked the literal type and data record. The Node import triggered TS1484 with verbatim module syntax."
+        },
+        "references/acceptance-criteria.md": {
+          "sha256": "3c4581b97c8d1b38d37bce85b1b62cf6318aae94d1819c9cedfeb5365e1815f4",
+          "status": "reviewed",
+          "review_scope": "Reviewed imports, memoization, handles, registration, updates, defaults and styling. Comparing handle IDs alone can reject connections between distinct nodes with absent IDs. Treat the checklist as guidance, not an independent evaluator."
+        }
+      },
+      "overlay": "included/improved/skills/react-flow-title-editor"
+    },
+    "microsoft-skills-github-plugins-azure-sdk-typescript-skills-zustand-store-ts-skill-md": {
+      "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-typescript/skills/zustand-store-ts/SKILL.md",
+      "signature": "ab554bc49f7580af0006ebc7f7ccbf2dd7b8cf65481c72c65797412aa035804e",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "dd69536e2f18a09eac999d036f963dbbf6874f44fe4ac73a6df89170de4a542b",
+          "status": "reviewed",
+          "review_scope": "Reviewed state and action separation, subscription and selector advice. A selector subscription needs a lifetime owner. Individual React selectors do not require the external subscription middleware."
+        },
+        "assets/template.ts": {
+          "sha256": "532f21cb1ed04b6abfef86586670ea6037370869a5c460b45408b03c151ad6d0",
+          "status": "reviewed",
+          "review_scope": "Compiled the rendered store. Reproduced removal after null insertion and stale writes after reset and reverse completion with a controlled fetch replacing the placeholder."
+        },
+        "references/acceptance-criteria.md": {
+          "sha256": "09d27b66b8762b630d8c46e2c76ced88058bc0f88763354aea3111f0a1511abd",
+          "status": "reviewed",
+          "review_scope": "Reviewed selectors, persistence, Immer, async actions, slices and reset patterns. The asynchronous example has no request identity and reset alone cannot cancel pending completions. Persistence and hydration were not tested."
+        }
+      },
+      "overlay": "included/improved/skills/zustand-request-state"
+    }
+  },
+  "artifacts": {
+    "README.md": "dd468a870ae49e527bef97fc0c41f2cd311fb9122cacfbd6e0fe22b45fad8e00",
+    "browser.py": "5b812fa35bf0317ad9c4143bdf62c03a6e9d55ffeac38be5cbd4f5002dbe614f",
+    "check.mjs": "b0518e692ae231e870cc44563d6b354ef0c01f45cb7423745766c1bfd226cc26",
+    "baseline.mjs": "2e0218ab7add50f2064f8ef82a9c686cb33ac2e9aab891138c27c3a4f47261d3",
+    "npm-input.json": "cd4508d7426c56ff0d9fc5ba85cad5fedd76ecd24e3ac0f184276ce277598c49",
+    "npm-lock.json": "c9ba68ea30653b031c3682fa9902a92ea61b846d657f8a5f69b352db6c1506dd"
+  },
+  "node": "24.22.3",
+  "npm": "11.19.1",
+  "playwright": "1.62.0",
+  "prior": {
+    "typescript_diagnostics": [
+      "TS1484",
+      "TS1484",
+      "TS1484",
+      "TS1484"
+    ],
+    "late": "old",
+    "reset": 1,
+    "removal": "TypeError"
+  },
+  "maintained": {
+    "strict_compile": "passed",
+    "store": "passed",
+    "controlled_canvas": "passed"
+  },
+  "scope": "Two Microsoft TypeScript skill source reviews and local integration examples. No application deployment, performance claim or independent model evaluation.",
+  "model_attempts": 0
+}

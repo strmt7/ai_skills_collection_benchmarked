@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "f715b406dacb4f439c6039bd29a723b58f0d263d",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "1b1e7f13c5083ae0ef07d11e549695d8ddb5f89b0ddb514634361462a0f7cbef",
+    "tools/qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+    "tests/test_package_activation.py": "53480c9ef1505df8ee85a7b201ab58bf934cc4e7c6d6b642399b9ac77c6c254b"
+  },
+  "prior_sha256": {
+    "docs/native-benchmark-controller.md": "de7c6391168391710f224f42c0e0d7eab410d36b4b7de19283293d0336ebbcb0",
+    "tools/qualify_package_activation.py": "931163d16fbdd8fcef32b3a488fd9b3fadda92d7ad7c3c13096a391ba11e4a27",
+    "tests/test_package_activation.py": "38b9036e59a2f6149e5cf815dbcf0bf34ddd0de4f9ec929269ab06b106605c94"
+  },
+  "artifacts": {
+    "README.md": "1930554d7e4bcf86301f399f4da3ad35e8c9363f567f652332240de9019e188e",
+    "controls.json": "cc56d4587ba206756171d1dcf1b47c7e0a0ec0212abc67f14b0a778deafcb5b6"
+  },
+  "sources": [
+    "https://learn.chatgpt.com/docs/build-skills"
+  ],
+  "model_attempts": 0
+}

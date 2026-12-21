@@ -1,0 +1,322 @@
+[
+  {
+    "tasks": 12,
+    "candidate_rate": "0.30",
+    "both_favorable_bounds": [
+      0.000148241,
+      0.002067733
+    ],
+    "both_margin_probability_bounds": [
+      1.079e-06,
+      3.512e-06
+    ],
+    "both_favorable_and_margin_bounds": [
+      1.079e-06,
+      3.512e-06
+    ]
+  },
+  {
+    "tasks": 12,
+    "candidate_rate": "0.45",
+    "both_favorable_bounds": [
+      4.844e-06,
+      0.002067733
+    ],
+    "both_margin_probability_bounds": [
+      0.0,
+      3.512e-06
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.0,
+      3.512e-06
+    ]
+  },
+  {
+    "tasks": 12,
+    "candidate_rate": "0.60",
+    "both_favorable_bounds": [
+      0.0,
+      0.002067733
+    ],
+    "both_margin_probability_bounds": [
+      0.0,
+      3.512e-06
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.0,
+      3.512e-06
+    ]
+  },
+  {
+    "tasks": 12,
+    "candidate_rate": "0.75",
+    "both_favorable_bounds": [
+      0.0,
+      0.001999041
+    ],
+    "both_margin_probability_bounds": [
+      0.0,
+      3.512e-06
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.0,
+      3.512e-06
+    ]
+  },
+  {
+    "tasks": 12,
+    "candidate_rate": "0.80",
+    "both_favorable_bounds": [
+      0.0,
+      0.001711179
+    ],
+    "both_margin_probability_bounds": [
+      0.0,
+      3.445e-06
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.0,
+      3.445e-06
+    ]
+  },
+  {
+    "tasks": 100,
+    "candidate_rate": "0.30",
+    "both_favorable_bounds": [
+      0.050641604,
+      0.165257633
+    ],
+    "both_margin_probability_bounds": [
+      8.3742e-05,
+      0.004060043
+    ],
+    "both_favorable_and_margin_bounds": [
+      8.3742e-05,
+      0.004060043
+    ]
+  },
+  {
+    "tasks": 100,
+    "candidate_rate": "0.45",
+    "both_favorable_bounds": [
+      0.032397941,
+      0.166511157
+    ],
+    "both_margin_probability_bounds": [
+      6.82e-06,
+      0.004261736
+    ],
+    "both_favorable_and_margin_bounds": [
+      6.82e-06,
+      0.004261736
+    ]
+  },
+  {
+    "tasks": 100,
+    "candidate_rate": "0.60",
+    "both_favorable_bounds": [
+      0.029539859,
+      0.166346951
+    ],
+    "both_margin_probability_bounds": [
+      2.42e-06,
+      0.004207433
+    ],
+    "both_favorable_and_margin_bounds": [
+      2.42e-06,
+      0.004207433
+    ]
+  },
+  {
+    "tasks": 100,
+    "candidate_rate": "0.75",
+    "both_favorable_bounds": [
+      0.040192704,
+      0.164433122
+    ],
+    "both_margin_probability_bounds": [
+      7.028e-06,
+      0.003864652
+    ],
+    "both_favorable_and_margin_bounds": [
+      7.028e-06,
+      0.003864652
+    ]
+  },
+  {
+    "tasks": 100,
+    "candidate_rate": "0.80",
+    "both_favorable_bounds": [
+      0.051973535,
+      0.161370337
+    ],
+    "both_margin_probability_bounds": [
+      1.855e-05,
+      0.003541886
+    ],
+    "both_favorable_and_margin_bounds": [
+      1.855e-05,
+      0.003541886
+    ]
+  },
+  {
+    "tasks": 400,
+    "candidate_rate": "0.30",
+    "both_favorable_bounds": [
+      0.64547187,
+      0.701176501
+    ],
+    "both_margin_probability_bounds": [
+      0.004553475,
+      0.04018998
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.004553475,
+      0.04018998
+    ]
+  },
+  {
+    "tasks": 400,
+    "candidate_rate": "0.45",
+    "both_favorable_bounds": [
+      0.633401122,
+      0.701183578
+    ],
+    "both_margin_probability_bounds": [
+      0.001370628,
+      0.041379989
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.001370628,
+      0.041379989
+    ]
+  },
+  {
+    "tasks": 400,
+    "candidate_rate": "0.60",
+    "both_favorable_bounds": [
+      0.631420239,
+      0.70118333
+    ],
+    "both_margin_probability_bounds": [
+      0.000874682,
+      0.041180454
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.000874682,
+      0.041180454
+    ]
+  },
+  {
+    "tasks": 400,
+    "candidate_rate": "0.75",
+    "both_favorable_bounds": [
+      0.637896111,
+      0.701169499
+    ],
+    "both_margin_probability_bounds": [
+      0.00152187,
+      0.03962551
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.00152187,
+      0.03962551
+    ]
+  },
+  {
+    "tasks": 400,
+    "candidate_rate": "0.80",
+    "both_favorable_bounds": [
+      0.644772314,
+      0.701117137
+    ],
+    "both_margin_probability_bounds": [
+      0.002526707,
+      0.038233239
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.002526707,
+      0.038233239
+    ]
+  },
+  {
+    "tasks": 1000,
+    "candidate_rate": "0.30",
+    "both_favorable_bounds": [
+      0.98516824,
+      0.986612611
+    ],
+    "both_margin_probability_bounds": [
+      0.081897297,
+      0.193768072
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.081897297,
+      0.193768072
+    ]
+  },
+  {
+    "tasks": 1000,
+    "candidate_rate": "0.45",
+    "both_favorable_bounds": [
+      0.985122726,
+      0.9866129
+    ],
+    "both_margin_probability_bounds": [
+      0.052854986,
+      0.194469072
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.052854986,
+      0.194469072
+    ]
+  },
+  {
+    "tasks": 1000,
+    "candidate_rate": "0.60",
+    "both_favorable_bounds": [
+      0.985120261,
+      0.986612693
+    ],
+    "both_margin_probability_bounds": [
+      0.045287165,
+      0.194398716
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.045287165,
+      0.194398716
+    ]
+  },
+  {
+    "tasks": 1000,
+    "candidate_rate": "0.75",
+    "both_favorable_bounds": [
+      0.985125675,
+      0.986608513
+    ],
+    "both_margin_probability_bounds": [
+      0.054479382,
+      0.193410339
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.054479382,
+      0.193410339
+    ]
+  },
+  {
+    "tasks": 1000,
+    "candidate_rate": "0.80",
+    "both_favorable_bounds": [
+      0.985140713,
+      0.986599574
+    ],
+    "both_margin_probability_bounds": [
+      0.065166629,
+      0.191845205
+    ],
+    "both_favorable_and_margin_bounds": [
+      0.065166629,
+      0.191845205
+    ]
+  }
+]

@@ -1,0 +1,316 @@
+[
+  {
+    "name": "passing",
+    "source_sha256": "363d90cb6e5e0db4a53e61c087a4bbeca7e2ea9ad2819858a8b44b42cb73fa4b",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml"
+    ],
+    "exit": 0,
+    "markers": [
+      "sibling",
+      "required-entered",
+      "assertion-returned"
+    ],
+    "ci_rejected_only": false,
+    "report": [
+      {
+        "title": "unrelated",
+        "line": "4",
+        "assertions": "1",
+        "children": []
+      },
+      {
+        "title": "round up",
+        "line": "5",
+        "assertions": "1",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "regression",
+    "source_sha256": "6d640bb25bd34c4925559dc3e5e0046bb82aba23a4b3245b6443912ddafc9787",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml"
+    ],
+    "exit": 1,
+    "markers": [
+      "sibling",
+      "required-entered"
+    ],
+    "ci_rejected_only": false,
+    "report": [
+      {
+        "title": "unrelated",
+        "line": "4",
+        "assertions": "1",
+        "children": []
+      },
+      {
+        "title": "round up",
+        "line": "5",
+        "assertions": "1",
+        "children": [
+          "failure"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "expected-failure",
+    "source_sha256": "0f5dcfb0bb936d1cf6f395ebde38da89d162bef044c626530561e9b14acd84f2",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml"
+    ],
+    "exit": 0,
+    "markers": [
+      "sibling",
+      "required-entered"
+    ],
+    "ci_rejected_only": false,
+    "report": [
+      {
+        "title": "unrelated",
+        "line": "4",
+        "assertions": "1",
+        "children": []
+      },
+      {
+        "title": "round up",
+        "line": "5",
+        "assertions": "1",
+        "children": []
+      }
+    ]
+  },
+  {
+    "name": "unexpected-pass",
+    "source_sha256": "47ce80c8c86fdd6ecf4026a592da721c004cfe9287d752ce36cc1173998b738e",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml"
+    ],
+    "exit": 1,
+    "markers": [
+      "sibling",
+      "required-entered",
+      "assertion-returned"
+    ],
+    "ci_rejected_only": false,
+    "report": [
+      {
+        "title": "unrelated",
+        "line": "4",
+        "assertions": "1",
+        "children": []
+      },
+      {
+        "title": "round up",
+        "line": "5",
+        "assertions": "1",
+        "children": [
+          "failure"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "skip",
+    "source_sha256": "f609b1f0d3cb0cd83554f86b87ab6d8c62cf8c633233fd4744eedabfa6248c3d",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml"
+    ],
+    "exit": 0,
+    "markers": [
+      "sibling"
+    ],
+    "ci_rejected_only": false,
+    "report": [
+      {
+        "title": "unrelated",
+        "line": "4",
+        "assertions": "1",
+        "children": []
+      },
+      {
+        "title": "round up",
+        "line": "5",
+        "assertions": "0",
+        "children": [
+          "skipped"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "todo",
+    "source_sha256": "16afddcbeb7bc49629736f532f59bb2e2e1e5409c69f310362a3d4ea9bb1d5e5",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml"
+    ],
+    "exit": 0,
+    "markers": [
+      "sibling"
+    ],
+    "ci_rejected_only": false,
+    "report": [
+      {
+        "title": "unrelated",
+        "line": "4",
+        "assertions": "1",
+        "children": []
+      },
+      {
+        "title": "round up",
+        "line": "5",
+        "assertions": "0",
+        "children": [
+          "skipped"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "only",
+    "source_sha256": "eef01ae4d74ae0520b40b523042737b0fc80ffbbf007cc72866558da9a001a95",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml"
+    ],
+    "exit": 1,
+    "markers": [],
+    "ci_rejected_only": true,
+    "report": null
+  },
+  {
+    "name": "only-flag",
+    "source_sha256": "eef01ae4d74ae0520b40b523042737b0fc80ffbbf007cc72866558da9a001a95",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml",
+      "--only"
+    ],
+    "exit": 1,
+    "markers": [],
+    "ci_rejected_only": true,
+    "report": null
+  },
+  {
+    "name": "filter-sibling",
+    "source_sha256": "6d640bb25bd34c4925559dc3e5e0046bb82aba23a4b3245b6443912ddafc9787",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml",
+      "-t",
+      "unrelated"
+    ],
+    "exit": 0,
+    "markers": [
+      "sibling"
+    ],
+    "ci_rejected_only": false,
+    "report": [
+      {
+        "title": "unrelated",
+        "line": "4",
+        "assertions": "1",
+        "children": []
+      },
+      {
+        "title": "round up",
+        "line": "5",
+        "assertions": "0",
+        "children": [
+          "skipped"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "filter-none",
+    "source_sha256": "6d640bb25bd34c4925559dc3e5e0046bb82aba23a4b3245b6443912ddafc9787",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml",
+      "-t",
+      "absent"
+    ],
+    "exit": 1,
+    "markers": [],
+    "ci_rejected_only": false,
+    "report": [
+      {
+        "title": "unrelated",
+        "line": "4",
+        "assertions": "0",
+        "children": [
+          "skipped"
+        ]
+      },
+      {
+        "title": "round up",
+        "line": "5",
+        "assertions": "0",
+        "children": [
+          "skipped"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "duplicate-title",
+    "source_sha256": "c9792484c84628b67d441cbd08ba32ec937f506007cc5ace9596b26ac44a1c74",
+    "arguments": [
+      "test",
+      "./sample.test.js",
+      "--reporter=junit",
+      "--reporter-outfile=./report.xml"
+    ],
+    "exit": 0,
+    "markers": [
+      "sibling"
+    ],
+    "ci_rejected_only": false,
+    "report": [
+      {
+        "title": "round up",
+        "line": "4",
+        "assertions": "1",
+        "children": []
+      },
+      {
+        "title": "round up",
+        "line": "5",
+        "assertions": "0",
+        "children": [
+          "skipped"
+        ]
+      }
+    ]
+  }
+]

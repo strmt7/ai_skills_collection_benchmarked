@@ -1,0 +1,402 @@
+{
+  "plan_sha256": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5",
+  "unchanged_default_report": true,
+  "report_sha256": "62932b2d70c7ba363766c953e669f4387fe59be38294d7ce103ccbd50bb0bc4d",
+  "previous_tree": "21f5274f52984dc2fe41e9610e065b9e3ce1af28",
+  "unchanged_marginals": true,
+  "equal_task_bounds": {
+    "1": {
+      "default": {
+        "any_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "any_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      },
+      "improved": {
+        "any_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "any_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      },
+      "karpathy": {
+        "any_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "any_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      }
+    },
+    "2": {
+      "default": {
+        "any_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "any_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      },
+      "improved": {
+        "any_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "any_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      },
+      "karpathy": {
+        "any_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "any_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      }
+    },
+    "3": {
+      "default": {
+        "any_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "any_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      },
+      "improved": {
+        "any_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "any_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      },
+      "karpathy": {
+        "any_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_success": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "all_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        },
+        "any_pass_only_failure": {
+          "lower": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 0,
+            "denominator": 1
+          }
+        }
+      }
+    },
+    "4": null
+  },
+  "enumeration": {
+    "seed": 458,
+    "multisets_through_three": 4059,
+    "additional_profiles": 40,
+    "completions": 53476,
+    "interval_comparisons": 143820
+  },
+  "replay_sha256": "604ce5e220ddbd20298e7422c58da6208c91586d4111724433620d3fa7a9e2b5"
+}

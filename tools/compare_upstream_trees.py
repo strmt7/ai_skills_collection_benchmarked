@@ -355,10 +355,13 @@ def compare(
         raise ValueError(f"Unsupported source lock: {'; '.join(errors)}")
     sources = lock["sources"]
     selected = [source for source in sources if isinstance(source, dict) and source.get("repo") == repo]
-    if len(selected) != 1:
-        raise ValueError("Expected exactly one locked source for the selected repository")
-    source = selected[0]
     old_id, old_root = commit_tree(old_commit)
+    matching = [source for source in selected if source.get("commit_sha") == old_id]
+    if selected and not matching:
+        raise ValueError("Old commit does not match the selected source lock")
+    if len(matching) != 1:
+        raise ValueError("Expected exactly one locked source for the selected repository")
+    source = matching[0]
     new_id, new_root = commit_tree(new_commit)
     release_evidence = None
     if release is not None or tag is not None:
@@ -386,8 +389,6 @@ def compare(
         if timestamp.utcoffset() is None:
             raise ValueError("release publication timestamp must include a timezone")
         release_evidence = {"tag_name": name, "published_at": published}
-    if source.get("commit_sha") != old_id:
-        raise ValueError("Old commit does not match the selected source lock")
     if "tree_sha" in source and source["tree_sha"] != old_root:
         raise ValueError("Old tree does not match the selected source lock")
     if relocation is not None and match_moves:

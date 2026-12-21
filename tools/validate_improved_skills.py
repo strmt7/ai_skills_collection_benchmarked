@@ -20,14 +20,15 @@ from _overlay_inventory import (
     MANIFEST_PATH,
     canonical_package_path,
     committed_overlay,
+    frontmatter_errors,
     has_supported_manifest_version,
+    original_bytes_match,
     verified_overlay_files,
 )
-from _source_history import historical_entries
-from build_catalog import sha256_file
+from _source_history import historical_entries, resolve_entry
+from build_catalog import sha256_file, sha256_normalized_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 
 
 def inside(root: Path, value: Any) -> Path:
@@ -253,8 +254,11 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
             if not original.resolve().is_relative_to(overlay.resolve()):
                 errors.append(f"{skill_id}: original provenance must be inside overlay")
             expected = source["skill_file_sha256"]
-            if item.get("source_file_sha256") != expected or sha256_file(original) != expected:
+            preserved = original.read_bytes()
+            if item.get("source_file_sha256") != expected or sha256_normalized_bytes(preserved) != expected:
                 errors.append(f"{skill_id}: original provenance differs from locked source")
+            elif not original_bytes_match(item, preserved):
+                errors.append(f"{skill_id}: original provenance bytes differ from the recorded SHA-256")
             if sha256_file(mirror / "SKILL.md") != current["skill_file_sha256"]:
                 errors.append(f"{skill_id}: immutable source mirror was changed")
             if item.get("source_url") != source["immutable_source_url"]:
@@ -266,21 +270,7 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
             if not meta:
                 errors.append(f"{skill_id}: missing YAML frontmatter")
                 continue
-            name = meta.get("name")
-            if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
-                errors.append(f"{skill_id}: invalid skill name")
-            elif name != overlay.name:
-                errors.append(f"{skill_id}: skill name differs from directory")
-            description = meta.get("description")
-            if not isinstance(description, str) or not 1 <= len(description.strip()) <= 1024:
-                errors.append(f"{skill_id}: invalid description")
-            if meta.keys() - ALLOWED_FIELDS:
-                errors.append(f"{skill_id}: unsupported frontmatter fields")
-            metadata = meta.get("metadata", {})
-            if not isinstance(metadata, dict) or not all(
-                isinstance(key, str) and isinstance(value, str) for key, value in metadata.items()
-            ):
-                errors.append(f"{skill_id}: metadata must contain string keys and values")
+            errors.extend(f"{skill_id}: {error}" for error in frontmatter_errors(meta, overlay.name))
             if meta.get("license") != item.get("license") or not (overlay / "LICENSE").is_file():
                 errors.append(f"{skill_id}: missing or inconsistent license notice")
             elif sha256_file(overlay / "LICENSE") != item.get("license_file_sha256"):
@@ -311,6 +301,47 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
     return errors
 
 
+def _compare_original(
+    manifest: dict[str, Any], catalog: list[dict[str, Any]], skill_id: str, filename: str, blob: str
+) -> dict[str, Any]:
+    """Compare a validated overlay with caller-supplied bytes from its pinned Git blob."""
+    item = committed_overlay(manifest, skill_id)
+    current = next(entry for entry in catalog if entry["id"] == skill_id)
+    source, historical = resolve_entry(ROOT, current, skill_id, item["source_commit"])
+    upstream = Path(filename)
+    if not upstream.is_file() or upstream.is_symlink():
+        raise ValueError("Supply a regular upstream file")
+    with upstream.open("rb") as stream:
+        raw = stream.read(1024**2 + 1)
+    if not 0 < len(raw) <= 1024**2:
+        raise ValueError("Upstream skill must contain 1 to 1048576 bytes")
+    identity = hashlib.sha1(f"blob {len(raw)}\0".encode() + raw, usedforsecurity=False).hexdigest()
+    if identity != blob:
+        raise ValueError("Upstream bytes differ from the supplied Git blob ID")
+    policy = source.get("credential_policy_version", 1)
+    transformed = sha256_normalized_bytes(raw, credential_policy=policy)
+    if transformed != source["skill_file_sha256"]:
+        raise ValueError("Upstream bytes do not reproduce the pinned catalog digest")
+    preserved = inside(ROOT, item["original_path"]).read_bytes()
+    if not original_bytes_match(item, preserved):
+        raise ValueError("Original provenance changed during comparison")
+    saved = hashlib.sha256(preserved).hexdigest()
+    if raw != preserved and transformed != saved:
+        raise ValueError("Preserved bytes match neither the upstream blob nor the catalog transformation")
+    return {
+        "skill_id": skill_id,
+        "source_url": source["immutable_source_url"],
+        "source_commit": source["commit_sha"],
+        "historical": historical,
+        "credential_policy_version": policy,
+        "upstream_blob": identity,
+        "upstream_sha256": hashlib.sha256(raw).hexdigest(),
+        "catalog_sha256": transformed,
+        "preserved_sha256": saved,
+        "comparison": "exact" if raw == preserved else "catalog_transform",
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Declare the maintained package inspection and refresh options.
 
@@ -322,6 +353,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=ROOT / MANIFEST_PATH)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--compare-original",
+        nargs=3,
+        metavar=("SKILL_ID", "UPSTREAM_FILE", "GIT_BLOB"),
+        help="Check a preserved original against an independently obtained pinned source file and its Git blob ID.",
+    )
     mode.add_argument(
         "--refresh-package",
         action="append",
@@ -373,11 +410,19 @@ def main(argv: list[str] | None = None) -> int:
             candidate = (
                 manifest if args.refresh_package is None else refresh_packages(manifest, args.refresh_package, ROOT)
             )
-            errors = validate(candidate, read_json(ROOT / "data/skills_catalog.json"), ROOT)
+            catalog = read_json(ROOT / "data/skills_catalog.json")
+            errors = validate(candidate, catalog, ROOT)
+            if args.compare_original is not None and not errors:
+                report = _compare_original(candidate, catalog, *args.compare_original)
+                print(json.dumps({"errors": [], **report}, indent=2, sort_keys=True))
+                return 0
             if args.refresh_package is not None and not errors and candidate != manifest:
                 write_json(manifest_path, candidate)
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         errors = [str(exc)]
+    if args.compare_original is not None and not args.json:
+        print(f"Original comparison failed. {errors[0]}")
+        return 1
     if args.package_inventory is not None and not args.json:
         print(f"Overlay package inventory failed. {errors[0]}")
         return 1

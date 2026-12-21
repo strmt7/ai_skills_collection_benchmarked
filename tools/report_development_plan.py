@@ -28,7 +28,8 @@ def summarize(plan: object, task_id: str | None = None, *, blocking: bool = Fals
     blocking : bool, default=False
         Include one shortest path to each incomplete prerequisite of the
         selected task. Equal-length paths follow the work order's dependency
-        order.
+        order. Also group open prerequisites whose own dependencies are
+        complete, keeping explicit holds separate from available work.
 
     Returns
     -------
@@ -125,7 +126,15 @@ def summarize(plan: object, task_id: str | None = None, *, blocking: bool = Fals
     if blocking:
         if task_id is None:
             raise ValueError("Select one task to show its blocking paths")
-        result["blocking_paths"] = _blocking_paths(graph, by_id, task_id)
+        paths = _blocking_paths(graph, by_id, task_id)
+        result["blocking_paths"] = paths
+        open_ids = {row["path"][-1] for row in paths}
+        result["available_prerequisites"] = [
+            name
+            for name in by_id
+            if name in open_ids and by_id[name]["status"] != "held" and open_ids.isdisjoint(graph[name])
+        ]
+        result["held_prerequisites"] = [name for name in by_id if name in open_ids and by_id[name]["status"] == "held"]
     return result
 
 
@@ -164,6 +173,22 @@ def _blocking_paths(
     return result
 
 
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``report_development_plan.py``.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, default=PLAN, help="Development work-order JSON")
+    parser.add_argument("--task", help="Limit output to one task identifier")
+    parser.add_argument("--blocking", action="store_true", help="Show shortest incomplete paths for the selected task")
+    parser.add_argument("--json", action="store_true", help="Emit a JSON report")
+    return parser
+
+
 def main(argv: list[str] | None = None) -> int:
     """Print the validated work order or one task and its prerequisites.
 
@@ -178,11 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     int
         Zero for a valid work order and one for invalid or unreadable input.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--plan", type=Path, default=PLAN, help="Development work-order JSON")
-    parser.add_argument("--task", help="Limit output to one task identifier")
-    parser.add_argument("--blocking", action="store_true", help="Show shortest incomplete paths for the selected task")
-    parser.add_argument("--json", action="store_true", help="Emit a JSON report")
+    parser = build_parser()
     args = parser.parse_args(argv)
     try:
         report = summarize(strict_json(args.plan.read_bytes()), args.task, blocking=args.blocking)
@@ -202,6 +223,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  {task['next_action']}")
         if args.blocking:
             if paths := report["blocking_paths"]:
+                available = report["available_prerequisites"]
+                print("Prerequisites with dependencies complete (excluding holds)  " + (", ".join(available) or "none"))
+                if held := report["held_prerequisites"]:
+                    print("Held prerequisites  " + ", ".join(held))
                 print("Incomplete prerequisite paths")
                 for row in paths:
                     print(f"  {' -> '.join(row['path'])} ({row['status']})")

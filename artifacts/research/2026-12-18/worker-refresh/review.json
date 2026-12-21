@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "fc7d6b75625c324dcd3279adb7bf3bd0e709b558a1882b34b79ce9bbed2d7039",
+    "tests/test_bash_generator_repair.py": "4ee2c8d8595c99a664655af9e0ba535deec8c4446246349ac0d2c11b7b0d818d",
+    "tests/test_worker_shutdown.py": "4478e60408f856741898163da5a05a2f6da35aa7ca21b0e5a5944e2c5fc41c99",
+    "toolchains/bootstrap/README.md": "4f10bd537a816621a777ab6fbe0964073cdf5ee101b38ff4edb77e9a28c10873"
+  },
+  "prior_sha256": {
+    "docs/native-benchmark-controller.md": "134970b645d1fcf05382d0a4ac26e04b0bff657934ab6dd55dbf3577bc37de2e",
+    "tests/test_bash_generator_repair.py": "5e07b9e5c4236d4be090e5d0ac9f2ff53be72f139d9731af5d2d59fa045cfc9d",
+    "tests/test_worker_shutdown.py": "7983e1f1e2398be9586a14f2d57a19bdfe7d95e117d17f3d8cfb86f65187b397",
+    "toolchains/bootstrap/README.md": "d4340d51dae6db9489c8d45bd89afaf6bd811dfa4d4fdaadeb2b9d3aba2471ae"
+  },
+  "artifacts": {
+    "shutdown.json": "b325625cf0e7f5fae2e2a043b3c7d4a3f7dbc2f9e8f2a8a69c829009bada54ca"
+  },
+  "model_attempts": 0,
+  "tests_per_interpreter": 42,
+  "test_files": [
+    "tests/test_worker_shutdown.py",
+    "tests/test_bash_generator_repair.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_installed_guides.py"
+  ],
+  "python": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.10"
+  ],
+  "scope": "Offline shutdown and replay with Codex 0.179.0. The previous capture remains a negative control. Bash child processes receive the discovered utility directory. Documentation checks cover the source and portable layouts. No model or end-to-end trial was qualified."
+}

@@ -1,0 +1,26 @@
+{
+  "previous_tree": "13a162547be6e53fd14847fa6dbacb73d19103f1",
+  "prior_status_vs_expected": {
+    "201 != 400": 2,
+    "200 != 400": 2,
+    "201 != 422": 4,
+    "200 != 422": 4
+  },
+  "windows_previews": {
+    "direct": {
+      "manifest_sha256": "1ba51f9393cc84954f87d67b71173b8788e2d581c6c837dd1607755daeed2395",
+      "example": "included/improved/skills/fastapi-router-contracts/examples/books.py",
+      "passed": 5
+    },
+    "inline": {
+      "manifest_sha256": "d546e826c343cf59fe36f5cdf20e23605c699f43379d13dca3f955a046325c7c",
+      "example": "included/improved/skills/fastapi-router-contracts/examples/books.py",
+      "passed": 5
+    },
+    "library": {
+      "manifest_sha256": "8107cf7057f44b59fbfc65341e4ca481bfa715ad61511a09a23537a6824c0608",
+      "example": "included/improved/skills/fastapi-router-contracts/examples/books.py",
+      "passed": 5
+    }
+  }
+}

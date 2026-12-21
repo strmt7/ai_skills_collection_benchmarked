@@ -11,7 +11,7 @@ import time
 from typing import TYPE_CHECKING, Any
 
 from _trial_provider import provider_options, validate_provider
-from _trial_signin import SigninAdmissionError, global_instructions_present, read_signin_status, signin_home
+from _trial_signin import SigninAdmissionError, read_signin_status, signin_home, trial_context_issues
 from _trial_transcript import strict_json
 
 if TYPE_CHECKING:
@@ -42,24 +42,47 @@ class _Capture(io.BytesIO):
             return self.getvalue()
 
 
-def _reply(capture: _Capture, identifier: int, worker: threading.Thread, deadline: float) -> dict[str, Any]:
-    while time.monotonic() < deadline:
-        stopped = not worker.is_alive()
-        raw = capture.snapshot()
-        if len(raw) > OUTPUT_LIMIT:
-            raise ValueError("Native account output exceeds its protocol budget")
-        for line in raw.splitlines(keepends=True):
-            if not line.endswith(b"\n"):
+class _Replies(_Capture):
+    """Consume one ordered response per request, allowing interleaved notifications."""
+
+    _start = 0
+    _scanned = 0
+
+    def _consume(self, identifier: int | None) -> dict[str, Any] | None:
+        raw = self.snapshot()
+        response = None
+        while (end := raw.find(b"\n", self._scanned)) >= 0:
+            row = strict_json(raw[self._start : end].decode("utf-8"))
+            self._start = self._scanned = end + 1
+            if not isinstance(row, dict):
+                raise ValueError("Invalid native account message")
+            if "id" not in row and isinstance(row.get("method"), str) and not {"result", "error"}.intersection(row):
                 continue
-            row = strict_json(line.decode("utf-8"))
-            if isinstance(row, dict) and type(row.get("id")) is int and row["id"] == identifier:
-                if ("result" in row) == ("error" in row):
-                    raise ValueError("Native account response has an ambiguous envelope")
-                return row
-        if stopped:
-            raise RuntimeError("Native account process stopped before its reply")
-        time.sleep(0.02)
-    raise TimeoutError("Native account response deadline exceeded")
+            if type(row.get("id")) is not int or row["id"] != identifier or response is not None:
+                raise ValueError("Unexpected native account response")
+            if "method" in row or ("result" in row) == ("error" in row):
+                raise ValueError("Native account response has an ambiguous envelope")
+            response = row
+        self._scanned = len(raw)
+        return response
+
+    def reply(self, identifier: int, worker: threading.Thread, deadline: float) -> dict[str, Any]:
+        """Wait for the outstanding request within the shared deadline."""
+        while time.monotonic() < deadline:
+            stopped = not worker.is_alive()
+            response = self._consume(identifier)
+            if response is not None:
+                return response
+            if stopped:
+                raise RuntimeError("Native account process stopped before its reply")
+            time.sleep(0.02)
+        raise TimeoutError("Native account response deadline exceeded")
+
+    def finish(self) -> None:
+        """After process completion only complete notifications may remain."""
+        self._consume(None)
+        if self._start != self._scanned:
+            raise ValueError("Incomplete native account message")
 
 
 def _result(reply: Any) -> dict[str, Any]:
@@ -201,7 +224,9 @@ def _completed(process: Any, captured_bytes: int) -> bool:
     )
 
 
-def probe(context: TrialContext, provider: Any, model: str, effort: str) -> dict[str, Any]:
+def probe(
+    context: TrialContext, provider: Any, model: str, effort: str, *, require_clean_profile: bool = False
+) -> dict[str, Any]:
     """Use only initialize, config/read, account/read, account/rateLimits/read and model/list.
 
     Raw stdout, stderr and account details stay in memory and are discarded.
@@ -226,12 +251,28 @@ def probe(context: TrialContext, provider: Any, model: str, effort: str) -> dict
     }
     observed: dict[str, Any] = {}
     methods: list[str] = []
+    report["methods"] = methods
+    if require_clean_profile:
+        report["scope"] = "account_quota_model_metadata_and_profile"
+
+    def profile_rejected(stage: str) -> bool:
+        issues = list(dict.fromkeys([*report.get("profile_context_issues", []), *trial_context_issues(profile)]))
+        report["profile_context_issues"] = issues
+        report["global_instruction_entries_present"] = "global_instructions_present" in issues
+        if not require_clean_profile or not issues:
+            return False
+        report.update(status="ineligible", eligible=False, stage=stage, reasons=[*report.get("reasons", []), *issues])
+        return True
+
     try:
         profile = signin_home(context, declared)
-        report["global_instruction_entries_present"] = global_instructions_present(profile)
+        if profile_rejected("before_signin"):
+            return report
         report["signin_status_process"] = read_signin_status(context, profile, declared["credential_store"])
+        if require_clean_profile and profile_rejected("after_signin"):
+            return report
         environment = {**context.controller_environment, "CODEX_HOME": str(profile)}
-        with _Capture() as stdout, _Capture() as stderr:
+        with _Replies() as stdout, _Capture() as stderr:
             report["stage"] = "account_metadata"
             invocation = [
                 str(context.cli),
@@ -291,7 +332,7 @@ def probe(context: TrialContext, provider: Any, model: str, effort: str) -> dict
                         writer.write(
                             (json.dumps({"id": identifier, "method": method, "params": params}) + "\n").encode()
                         )
-                        return _reply(stdout, identifier, worker, deadline)
+                        return stdout.reply(identifier, worker, deadline)
 
                     initialized = request("initialize", {"clientInfo": {"name": "ai-skills-readiness", "version": "1"}})
                     if "error" in initialized:
@@ -345,14 +386,14 @@ def probe(context: TrialContext, provider: Any, model: str, effort: str) -> dict
             report["stage"] = "process_completion"
             if observed.get("process_error") or not _completed(report["process"], size):
                 raise RuntimeError("Native readiness process did not complete its owned contract")
-            present = global_instructions_present(profile)
-            report["global_instruction_entries_present"] = report["global_instruction_entries_present"] or present
+            stdout.finish()
             report.update(observed["assessment"])
+            if profile_rejected("after_metadata"):
+                return report
             report["status"] = "eligible" if report["eligible"] else "ineligible"
             report["stage"] = "complete"
     except (OSError, RuntimeError, ValueError, TimeoutError) as error:
         report.update(status="harness_error", eligible=False, error_type=type(error).__name__)
         if isinstance(error, SigninAdmissionError):
             report["native_signin_admission"] = error.admission
-    report["methods"] = methods
     return report

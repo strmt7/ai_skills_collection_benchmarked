@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "3e2bfecc50587b5b5510433044ad2d123b3fa984",
+  "source_sha256": {
+    "tests/skill_sdk_replay.py": "33577b61608a75bca346bba1bd23e809ec1b9e36de188ad66ec9f84d3904f664",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_offline_checks.py tests/test_agent_tool_policy.py tests/test_coverage_bundle.py",
+  "passed_per_platform": {
+    "tests.skill_sdk_replay": 18,
+    "tests.test_improved_skills": 63,
+    "tests.test_improvement_ledger": 77,
+    "tests.test_offline_checks": 7,
+    "tests.test_agent_tool_policy": 42,
+    "tests.test_coverage_bundle": 54
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "scope": "The old comparison accepted duplicate names, NaN and overflowing exponents. Six controls exercise those cases separately in recorded data and subprocess output. All twelve existing SDK checks also passed with the shared strict decoder. Offline replay only."
+}

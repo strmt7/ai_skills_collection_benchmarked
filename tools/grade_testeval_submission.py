@@ -13,7 +13,7 @@ from xml.etree.ElementTree import ParseError
 
 from _trial_transcript import strict_json
 from defusedxml.common import DefusedXmlException
-from validate_testeval_calibration import evidence_stream, publisher_metrics, pytest_report, read_evidence
+from validate_testeval_calibration import evidence_stream, ordered_pytest_report, publisher_metrics, read_evidence
 
 SHA256 = re.compile(r"[a-f0-9]{64}")
 COMMIT = re.compile(r"[a-f0-9]{40}")
@@ -26,6 +26,20 @@ CAPTURE_EVIDENCE = {"task_plan": "task-plan.json", "handoff": "handoff.json"}
 CAPTURE_FIELDS = {"schema_version", "plan_sha256", "publisher", "variants"}
 TEST_SUBMISSION = "tests.json"
 MAX_SNIPPETS = 20
+
+# JUnit keeps a non-strict XPASS indistinguishable from an ordinary pass.
+# Annotate the item before pytest creates the teardown report used by JUnit.
+XPASS_PLUGIN = b"""
+import pytest
+
+@pytest.hookimpl(wrapper=True, tryfirst=True)
+def pytest_runtest_makereport(item, call):
+    report = yield
+    if report.when == "call":
+        outcome = "xpass" if report.passed and hasattr(report, "wasxfail") else report.outcome
+        item.user_properties.append(("testeval.call", outcome))
+    return report
+"""
 
 
 def sha256(content: bytes) -> str:
@@ -179,10 +193,11 @@ def pytest_outcome(
     stage: dict[str, Any],
     program_sha256: str,
     suite_sha256: str,
-    expected: set[str] | None,
+    expected: set[str] | tuple[str, ...] | None,
     *,
     require_inventory: bool = False,
-) -> tuple[dict[str, Any], set[str] | None]:
+    require_plugin: bool = False,
+) -> tuple[dict[str, Any], tuple[str, ...] | None]:
     if stage.keys() != {"program_sha256", "subject_suite_sha256", "termination", "exit_code", "junit"}:
         raise ValueError("Variant capture fields differ from the grading contract")
     termination, exit_code, content = verify_capture(root, stage, "junit")
@@ -196,20 +211,43 @@ def pytest_outcome(
     if content is None:
         return {"status": "report_missing", "exit_code": exit_code, "counts": None}, None
     try:
-        counts, seen = pytest_report(content, str(exit_code).encode("ascii"))
-        if expected is not None and seen != expected:
+        counts, seen = ordered_pytest_report(content, str(exit_code).encode("ascii"), require_plugin=require_plugin)
+        if expected is not None and set(seen) != set(expected):
             raise ValueError("Independent pytest collected a different case set")
     except EVIDENCE_ERRORS:
         return {"status": "report_invalid", "exit_code": exit_code, "counts": None}, None
     if require_inventory and expected is None:
         status = "reference_inventory_unavailable"
+    elif isinstance(expected, tuple) and seen != expected:
+        status = "pytest_order_mismatch"
     elif counts["errors"]:
         status = "pytest_case_error"
     elif counts["skipped"]:
         status = "pytest_case_skipped"
+    elif counts.get("strict_xpasses") or counts.get("non_strict_xpasses"):
+        status = "pytest_unexpected_pass"
     else:
         status = "test_failed" if counts["failures"] else "passed"
     return {"status": status, "exit_code": exit_code, "counts": counts}, seen
+
+
+def snippet_module(index: int) -> str:
+    """Return the module name assigned to a one-based sealed submission slot."""
+    return f"test_subject_{index:02}"
+
+
+def snippet_mismatch(cases: set[str], count: int) -> dict[str, Any]:
+    """Check module coverage independently of the number of cases per snippet."""
+    expected = {snippet_module(index): index for index in range(1, count + 1)}
+    # JUnit classnames can include nested classes. Parameter IDs belong to the case name.
+    observed = {case.partition("::")[0].partition(".")[0] for case in cases}
+    if observed == expected.keys():
+        return {}
+    return {
+        "status": "pytest_snippet_mismatch",
+        "missing_snippets": sorted(expected[name] for name in expected.keys() - observed),
+        "unexpected_modules": sorted(observed - expected.keys()),
+    }
 
 
 def sensitivity(reference: str, variants: dict[str, str]) -> dict[str, int | None]:
@@ -226,7 +264,7 @@ def sensitivity(reference: str, variants: dict[str, str]) -> dict[str, int | Non
     }
 
 
-def grade(plan_bytes: bytes, capture_file: Path) -> dict[str, Any]:
+def grade(plan_bytes: bytes, capture_file: Path, *, require_plugin: bool = False) -> dict[str, Any]:
     plan = strict_json(plan_bytes.decode("utf-8"))
     if not isinstance(plan, dict):
         raise ValueError("TestEval grade plan must be a JSON object")
@@ -238,12 +276,15 @@ def grade(plan_bytes: bytes, capture_file: Path) -> dict[str, Any]:
     capture = strict_json(capture_bytes.decode("utf-8"))
     if (
         not isinstance(capture, dict)
-        or capture.keys() != CAPTURE_FIELDS
+        or capture.keys() - {"pytest_plugin_sha256"} != CAPTURE_FIELDS
         or type(capture["schema_version"]) is not int
         or capture["schema_version"] != version
         or capture["plan_sha256"] != plan_digest
     ):
         raise ValueError("Grade capture does not identify the supplied frozen plan")
+    instrumented = "pytest_plugin_sha256" in capture
+    if (require_plugin or instrumented) and capture.get("pytest_plugin_sha256") != sha256(XPASS_PLUGIN):
+        raise ValueError("Missing or different TestEval pytest plugin identity")
     variants = capture["variants"]
     if not isinstance(variants, dict) or variants.keys() != plan["programs"].keys():
         raise ValueError("Grade capture must account for every planned program")
@@ -252,15 +293,33 @@ def grade(plan_bytes: bytes, capture_file: Path) -> dict[str, Any]:
     root = capture_path.parent
     admission = submission_evidence(root, plan) if version == 2 else {}
     native = publisher_outcome(root, capture["publisher"], plan)
-    expected = set(plan["pytest_cases"]) if version == 1 else None
+    planned = set(plan["pytest_cases"]) if version == 1 else None
     reference, observed_cases = pytest_outcome(
-        root, variants["reference"], plan["programs"]["reference"], plan["subject_suite_sha256"], expected
+        root,
+        variants["reference"],
+        plan["programs"]["reference"],
+        plan["subject_suite_sha256"],
+        planned,
+        require_plugin=instrumented,
     )
-    if version == 2:
-        expected = observed_cases
+    # Plans declare membership. The serial reference run supplies the comparison order.
+    expected = observed_cases if observed_cases is not None else planned
+    if (
+        version == 2
+        and observed_cases
+        and (mismatch := snippet_mismatch(set(observed_cases), admission["submission_snippets"]))
+    ):
+        reference = {**reference, "observed_status": reference["status"], **mismatch}
+        expected = None
     outcomes = {
         name: pytest_outcome(
-            root, row, plan["programs"][name], plan["subject_suite_sha256"], expected, require_inventory=version == 2
+            root,
+            row,
+            plan["programs"][name],
+            plan["subject_suite_sha256"],
+            expected,
+            require_inventory=version == 2,
+            require_plugin=instrumented,
         )[0]
         for name, row in variants.items()
         if name != "reference"
@@ -275,6 +334,7 @@ def grade(plan_bytes: bytes, capture_file: Path) -> dict[str, Any]:
         "task_id": plan["task_id"],
         "plan_sha256": plan_digest,
         "capture_sha256": sha256(capture_bytes),
+        **({"pytest_plugin_sha256": capture["pytest_plugin_sha256"]} if instrumented else {}),
         "native_test_eval": native,
         "reference": reference,
         "defects": outcomes,
@@ -298,6 +358,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--capture", type=Path, required=True, help="Controller-owned capture alongside its native reports"
     )
     parser.add_argument("--check", type=Path, metavar="RESULT", help="Compare the computed result with this JSON file")
+    parser.add_argument(
+        "--require-plugin",
+        action="store_true",
+        help="Reject historical captures without the current pytest outcome plugin identity",
+    )
     return parser
 
 
@@ -317,7 +382,7 @@ def main(argv: list[str] | None = None) -> int:
     """
     args = build_parser().parse_args(argv)
     try:
-        result = grade(read_evidence(args.plan), args.capture)
+        result = grade(read_evidence(args.plan), args.capture, require_plugin=args.require_plugin)
         output = {"ok": True, "result": result}
         if args.check and output != strict_json(read_evidence(args.check).decode("utf-8")):
             raise ValueError("Stored TestEval grade differs from the validated observations")

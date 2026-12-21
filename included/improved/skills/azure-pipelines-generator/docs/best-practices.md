@@ -28,22 +28,23 @@ variables:
   value: $(SecretApiKey)  # From pipeline variables marked as secret
 ```
 
-### 2. Pin Image and Task Versions
+### 2. Select an image and task major
 
-❌ **Bad**:
+Choose an image with the required toolchain. Pin the task major and use
+the repository's Dockerfile and build context. This example builds a
+local image on the agent without publishing it.
+
 ```yaml
 pool:
-  vmImage: 'ubuntu-latest'
-
+  vmImage: ubuntu-24.04
+steps:
 - task: Docker@2
-```
-
-✅ **Good**:
-```yaml
-pool:
-  vmImage: 'ubuntu-22.04'  # Specific version
-
-- task: Docker@2  # Specific major version
+  inputs:
+    command: build
+    Dockerfile: Dockerfile
+    buildContext: .
+    repository: app
+    tags: $(Build.BuildId)
 ```
 
 ### 3. Use Service Connections
@@ -100,10 +101,12 @@ stages:
   jobs:
   - job: BuildFrontend
     steps:
+    - script: npm ci
     - script: npm run build:frontend
 
   - job: BuildBackend
     steps:
+    - script: npm ci
     - script: npm run build:backend
 
 - stage: Test
@@ -112,12 +115,14 @@ stages:
   - job: TestFrontend
     dependsOn: []  # Can start immediately after Build stage
     steps:
-    - script: npm test:frontend
+    - script: npm ci
+    - script: npm run test:frontend
 
   - job: TestBackend
     dependsOn: []  # Can start immediately after Build stage
     steps:
-    - script: npm test:backend
+    - script: npm ci
+    - script: npm run test:backend
 ```
 
 ### 3. Use Shallow Clone
@@ -152,12 +157,12 @@ Test across multiple configurations in parallel.
 ```yaml
 strategy:
   matrix:
-    node18:
-      nodeVersion: '18'
-    node20:
-      nodeVersion: '20'
     node22:
       nodeVersion: '22'
+    node24:
+      nodeVersion: '24'
+    node26:
+      nodeVersion: '26'
   maxParallel: 3  # Run 3 at a time
 ```
 
@@ -237,95 +242,50 @@ consistent with the repository provider. [Trigger schema](yaml-schema.md#trigger
 
 ## Deployment Best Practices
 
-### 1. Use Deployment Jobs for Environments
+### Use deployment jobs for environments
+
+The [multi-stage example](../examples/multi-stage-cicd.yml) publishes one
+directory, deploys to staging and checks the application before production.
+Configure approvals on the production environment in Azure DevOps.
+
+For a canary, pass $(strategy.increment) to the actual rollout operation.
+Validate that increment in postRouteTraffic before allowing another.
+See the [canary fragment](yaml-schema.md#canary-strategy). Verify the
+previous artifact remains available and test the rollback command against
+a disposable environment. A failure notification cannot restore a release.
+
+For example, the following hook uses the rollout artifact from the canary
+fragment. A nonzero verification exit stops a failed rollout.
 
 ```yaml
-- deployment: DeployWeb
-  displayName: 'Deploy to Production'
-  pool:
-    vmImage: 'ubuntu-22.04'
-  environment:
-    name: production
-    resourceName: webapp
-  strategy:
-    runOnce:
-      deploy:
-        steps:
-        - script: echo "Deploying"
-```
-
-### 2. Add Manual Approval for Production
-
-Configure approvals in the environment settings in Azure DevOps.
-
-### 3. Use Deployment Strategies
-
-```yaml
-# For zero-downtime deployments
-strategy:
-  canary:
-    increments: [10, 25, 50, 100]
-    preDeploy:
-      steps:
-      - script: echo "Pre-deploy checks"
-    deploy:
-      steps:
-      - script: echo "Deploy to $(strategy.canary.increment)% of instances"
-    postDeploy:
-      steps:
-      - script: echo "Monitor deployment"
-```
-
-### 4. Implement Rollback Strategy
-
-```yaml
-strategy:
-  runOnce:
-    deploy:
-      steps:
-      - script: ./deploy.sh
-
-    on:
-      failure:
-        steps:
-        - script: ./rollback.sh
-          displayName: 'Rollback on failure'
+postRouteTraffic:
+  steps:
+  - download: current
+    artifact: rollout
+  - bash: bash "$(Pipeline.Workspace)/rollout/verify.sh" "$(strategy.increment)"
 ```
 
 ## Testing
 
-### 1. Publish Test Results
+### 1. Publish test results and coverage together
+
+For Jest projects, use the [report steps](../examples/templates/node-tests.yml)
+with the project's locked jest-junit dependency. Select the JUnit reporter
+and Cobertura coverage writer explicitly. Publish the exact output files,
+including after failed tests. Check that the coverage publisher resolves
+source paths from the tested package directory.
+
+### 2. Keep required checks blocking
+
+Run the project's lint command after installing locked dependencies.
+Keep a nonzero exit from lint or tests. Publish available reports even when
+the tests fail. Check that empty suites and missing reports fail the run.
 
 ```yaml
-- script: npm test -- --coverage --ci --reporters=default --reporters=jest-junit
-  displayName: 'Run tests'
-
-- task: PublishTestResults@2
-  condition: succeededOrFailed()  # Always publish results
-  inputs:
-    testResultsFormat: 'JUnit'
-    testResultsFiles: '**/junit.xml'
-    failTaskOnFailedTests: true
-```
-
-### 2. Publish Code Coverage
-
-```yaml
-- task: PublishCodeCoverageResults@1
-  inputs:
-    codeCoverageTool: 'Cobertura'
-    summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/coverage/cobertura-coverage.xml'
-```
-
-### 3. Run Linting and Security Scans
-
-```yaml
+steps:
+- script: npm ci
 - script: npm run lint
-  displayName: 'Run ESLint'
-
-- script: npm audit
-  displayName: 'Security audit'
-  continueOnError: true  # Don't fail build on audit issues
+- script: npm test
 ```
 
 ## Error Handling
@@ -358,13 +318,12 @@ jobs:
   condition: succeeded()
 ```
 
-### 3. Use continueOnError for Non-Critical Steps
+### 3. Check failure paths
 
-```yaml
-- script: npm run lint
-  displayName: 'Run linter'
-  continueOnError: true  # Don't fail the pipeline if linting fails
-```
+Exercise a failed build, a failed test and a missing report independently.
+Confirm none publishes an application artifact or triggers deployment.
+Use the [.NET example](../examples/dotnet-cicd.yml) for explicit report
+locations and failure settings.
 
 ## CI/CD Patterns
 
@@ -372,7 +331,11 @@ jobs:
 
 Expand boolean parameters when the plan compiles and evaluate stage status at
 runtime. Production requires both its parameter and a successful staging
-deployment. Substitute the project's build and deployment commands before use.
+deployment. Restrict production to the intended branch using environment
+checks. The Linux build script must test the application and populate
+release/ with the application and deploy.sh. The deployment job downloads
+the current pipeline artifacts automatically. The script must verify the
+target after deployment and return a nonzero status on failure.
 
 ```yaml
 parameters:
@@ -390,7 +353,9 @@ stages:
   jobs:
   - job: Package
     steps:
-    - bash: printf 'Run the project build\n'
+    - bash: bash scripts/build-and-test.sh
+    - publish: release
+      artifact: release
 
 - stage: DeployStaging
   dependsOn: Build
@@ -402,7 +367,7 @@ stages:
       runOnce:
         deploy:
           steps:
-          - bash: printf 'Run the staging deployment\n'
+          - bash: bash "$(Pipeline.Workspace)/release/deploy.sh" staging
 
 - stage: DeployProduction
   dependsOn: [Build, DeployStaging]
@@ -414,39 +379,16 @@ stages:
       runOnce:
         deploy:
           steps:
-          - bash: printf 'Run the production deployment\n'
+          - bash: bash "$(Pipeline.Workspace)/release/deploy.sh" production
 ```
 
 [Parameters in conditions](provider-sources.md#parameters-in-conditions)
 
 ### 2. Feature Branch Builds
 
-Trigger builds on `main` and feature branches. A deployment stage can depend on
-the build while restricting its own runs to `main`. Replace the two example
-commands with the build and deployment for the project.
-
-```yaml
-trigger:
-  branches:
-    include: [main, feature/*]
-pool:
-  vmImage: ubuntu-22.04
-stages:
-- stage: Build
-  jobs:
-  - job: Package
-    steps:
-    - bash: printf 'Run the project build\n'
-- stage: Deploy
-  dependsOn: Build
-  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
-  jobs:
-  - job: DeployMain
-    steps:
-    - bash: printf 'Run the project deployment\n'
-```
-
-[Pipeline conditions](provider-sources.md#pipeline-conditions)
+Build the candidate on feature branches and require both succeeded() and
+a branch match on deployment stages. Check the [template consumer](../examples/template-usage.yml)
+for the distinction between branch selection and dependency success.
 
 ### 3. Pull Request Validation
 
@@ -467,7 +409,7 @@ stages:
   jobs:
   - job: BuildAndTest
     steps:
-    - script: npm install
+    - script: npm ci
     - script: npm run build
     - script: npm test
     - script: npm run lint

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "39a5aad0a655e252304f3d652984f968eaffc108",
+  "source_sha256": {
+    "tools/package_skills.py": "d7534b6167d8a0b4ffb254e5d87ff0e1734bca6e832b3d8d7de8e05794bae83b",
+    "tests/test_package_skills.py": "f34cadad7f58ccd766ff591d67f96876390a1e3e962adf44970b7973a9b0c049",
+    "docs/installation.md": "fc0bc254c25d7856f742f686172ab3fff3e981e6c84531c2e6124cb598af207c",
+    ".github/workflows/offline-validation.yml": "df72409699f8a175c9c1ff66b66ec5e1e0fbf0b27155b4ac6e55ef8d3893f5d5",
+    "tests/test_agent_tool_policy.py": "f6f5fd702c15ecaefc832da78ba902f9adab1cd4cb929af29b9b061d6874dcc8",
+    "tests/test_coverage_bundle.py": "f1d085819b29756e17bcc085899c1a4a89fe978af91164f9ac8c4e28a6175186",
+    "tools/_overlay_inventory.py": "9f1ee38990a9e666fc1da1928de996bc38aa2d243375534c7db60aa6a6170c13",
+    "data/improved_skills_manifest.json": "8216118f229ab1e942a2ea25b9ff06a1cb303fce73f1112a228ea438e4ad00b4"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_package_skills.py tests/test_agent_tool_policy.py tests/test_coverage_bundle.py",
+  "platforms": {
+    "Windows": {
+      "passed": 288,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 289
+    }
+  },
+  "layouts": [
+    {
+      "scope": "maintained_layout",
+      "collection_tree": "39a5aad0a655e252304f3d652984f968eaffc108",
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "skills": 52,
+      "files": 437,
+      "uncompressed_bytes": 4997341,
+      "checkout_targets": 11,
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ]
+    },
+    {
+      "scope": "maintained_layout",
+      "collection_tree": "39a5aad0a655e252304f3d652984f968eaffc108",
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "inline": true,
+      "skills": 52,
+      "files": 437,
+      "uncompressed_bytes": 5181619,
+      "checkout_targets": 11,
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ]
+    },
+    {
+      "scope": "maintained_layout",
+      "collection_tree": "39a5aad0a655e252304f3d652984f968eaffc108",
+      "layout": "library",
+      "linux_cocoindex": true,
+      "skills": 52,
+      "files": 455,
+      "uncompressed_bytes": 5123777,
+      "checkout_targets": 11,
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ]
+    }
+  ],
+  "scope": "All 52 portable maintained skills together. Two checkout-only repairs reported separately. Windows skipped the POSIX-only extraction test covered on Linux. Windows checked direct, inline and library with and without the Linux runtime. Linux ran the three workflow commands using the candidate tree in place of HEAD and returned identical reports. No ZIP publication, hosted run or model trial."
+}

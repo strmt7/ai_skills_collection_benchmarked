@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-16",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "17acab54b1b12fc35f859f9e8d57b5c5d617eada",
+  "source_sha256": {
+    "tools/qualify_package_activation.py": "28339534925b7f1ba64cd83c9fad7edecb58d94f40329c3fee86bc4b739b3b4b",
+    "tests/test_package_activation.py": "df209dde5d2944572fd495978cabfdbb392464d7ac10950a88668fa47968ccce",
+    "docs/native-benchmark-controller.md": "02676b3ea473a913ec76a2932d78629b22f8e974fb893659eb0703081f5cf6fc"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 38,
+      "last_line": 41,
+      "sha256": "28339534925b7f1ba64cd83c9fad7edecb58d94f40329c3fee86bc4b739b3b4b"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 53,
+      "last_line": 64,
+      "sha256": "28339534925b7f1ba64cd83c9fad7edecb58d94f40329c3fee86bc4b739b3b4b"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 72,
+      "last_line": 72,
+      "sha256": "28339534925b7f1ba64cd83c9fad7edecb58d94f40329c3fee86bc4b739b3b4b"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 90,
+      "last_line": 91,
+      "sha256": "28339534925b7f1ba64cd83c9fad7edecb58d94f40329c3fee86bc4b739b3b4b"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 132,
+      "last_line": 133,
+      "sha256": "28339534925b7f1ba64cd83c9fad7edecb58d94f40329c3fee86bc4b739b3b4b"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 135,
+      "last_line": 136,
+      "sha256": "28339534925b7f1ba64cd83c9fad7edecb58d94f40329c3fee86bc4b739b3b4b"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 142,
+      "last_line": 142,
+      "sha256": "28339534925b7f1ba64cd83c9fad7edecb58d94f40329c3fee86bc4b739b3b4b"
+    },
+    {
+      "path": "tests/test_package_activation.py",
+      "first_line": 78,
+      "last_line": 86,
+      "sha256": "df209dde5d2944572fd495978cabfdbb392464d7ac10950a88668fa47968ccce"
+    },
+    {
+      "path": "tests/test_package_activation.py",
+      "first_line": 217,
+      "last_line": 230,
+      "sha256": "df209dde5d2944572fd495978cabfdbb392464d7ac10950a88668fa47968ccce"
+    }
+  ],
+  "range_scope": "Changed Python lines reviewed against the previous candidate.",
+  "artifacts": {
+    "controls.json": "5b0717fb317ae2dadfdbc0f05798349d8b3049e596a633e408f844858d2a073d",
+    "probe.py": "43d375d86032353fc8d98c728dee08d23be93138b7b084a49e9e0637c922d303",
+    "REPRODUCE.md": "9183ccf8fd0a95d3ebe563546b8ecd1f955901346a01d323c78070c6f1b43cd0"
+  },
+  "model_attempts": 0,
+  "scope": "Windows anonymous skill discovery and request comparability across every explicit package activation.",
+  "sources": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "intended_url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "native_result_sha256": "4670ec9aeac16b6c98dee43ef2b0d6c16f02ae0758abf7db8582e188a10945df",
+      "status_code": 200
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/features/src/lib.rs",
+      "git_blob": "8fbdaf366c1b4c2c1fd9c0b886b72784edf7a43e"
+    }
+  ],
+  "method": "Held package, native client, context and order fixed. Compared original and revised controls and tested four paired changes. Alternated the discovery setting with three fixtures. See REPRODUCE.md.",
+  "observations": [
+    "Earlier controls accepted four matched changes. Revised tests reject them.",
+    "The two settings returned identical listings for each phase. Disabling by name left all skills discoverable.",
+    "The revised control verified 37 direct wrappers and the library router against startup."
+  ],
+  "limits": "The earlier intermittent failure remains unexplained. A scripted responder cannot demonstrate a signed-in route, clean profile or model benefit."
+}

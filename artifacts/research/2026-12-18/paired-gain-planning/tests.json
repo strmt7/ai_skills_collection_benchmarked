@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_plan_paired_task_power.py": "6e849749c1475605625d3040afe43079e87475e7507405d6577fad3f793da7d6"
+  },
+  "outcomes": {
+    "tests.test_plan_paired_task_power.test_cli_reports_assumptions_and_exact_threshold": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_comparison_count_alone_does_not_invent_another_baseline": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_binomial_probability_rejects_invalid_domains[-1-0-0.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_binomial_probability_rejects_invalid_domains[3--1-0.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_binomial_probability_rejects_invalid_domains[3-1--0.1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_binomial_probability_rejects_invalid_domains[3-1-1.1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_binomial_probability_rejects_invalid_domains[3-1-nan]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_binomial_probability_rejects_invalid_domains[3-4-1.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_critical_tail_rejects_invalid_domains[-1-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_critical_tail_rejects_invalid_domains[6-alpha2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_critical_tail_rejects_invalid_domains[6-alpha3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_critical_tail_rejects_invalid_domains[True-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_power_rejects_invalid_assumptions[-1-0.3-0.1-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_power_rejects_invalid_assumptions[6--0.1-0.2-alpha2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_power_rejects_invalid_assumptions[6-0-0-alpha5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_power_rejects_invalid_assumptions[6-0.3-0.1-alpha6]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_power_rejects_invalid_assumptions[6-0.3-NaN-alpha3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_power_rejects_invalid_assumptions[6-0.8-0.3-alpha4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_power_rejects_invalid_assumptions[6-1e-101-0.1-alpha7]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_power_rejects_invalid_assumptions[True-0.3-0.1-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direct_zero_and_degenerate_distributions_remain_valid": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_direction_symmetry_and_bonferroni": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_cli_matches_its_analysis_choice": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_distinguishes_the_reversed_effect": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[1-0.1-0.4-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[1-0.1-0.4-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[1-0.25-0.25-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[1-0.25-0.25-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[1-0.4-0.1-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[1-0.4-0.1-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[1-1-0-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[1-1-0-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[4-0.1-0.4-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[4-0.1-0.4-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[4-0.25-0.25-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[4-0.25-0.25-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[4-0.4-0.1-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[4-0.4-0.1-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[4-1-0-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[4-1-0-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[6-0.1-0.4-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[6-0.1-0.4-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[6-0.25-0.25-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[6-0.25-0.25-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[6-0.4-0.1-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[6-0.4-0.1-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[6-1-0-alpha0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_power_matches_independent_sequence_enumeration[6-1-0-alpha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_scipy_reference_values[20-0.3-0.1-0.05-0.26254610703540504]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_scipy_reference_values[40-0.45-0.15-0.025-0.636284118268727]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_scipy_reference_values[50-0.1-0.3-0.05-1.51732752592772e-05]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_directional_scipy_reference_values[80-0.2-0.2-0.05-0.03599404426915759]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_exact_boundary_and_null_case": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_favorable_outcomes_match_independent_sequences[0-greater]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_favorable_outcomes_match_independent_sequences[0-two-sided]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_favorable_outcomes_match_independent_sequences[0.5-greater]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_favorable_outcomes_match_independent_sequences[0.5-two-sided]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_favorable_outcomes_match_independent_sequences[0.500000000000000000000000000001-greater]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_favorable_outcomes_match_independent_sequences[0.500000000000000000000000000001-two-sided]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_favorable_outcomes_match_independent_sequences[1-greater]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_favorable_outcomes_match_independent_sequences[1-two-sided]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_high_two_sided_power_can_be_entirely_a_regression": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_invalid_arguments_fail[arguments0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_invalid_arguments_fail[arguments1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_invalid_arguments_fail[arguments2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_invalid_arguments_fail[arguments3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_invalid_arguments_fail[arguments4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_invalid_arguments_fail[arguments5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_invalid_arguments_fail[arguments6]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_joint_bounds_allow_shared_tasks_and_distinct_baselines": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_joint_bounds_apply_the_same_gain_and_direction_to_each_comparison": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_power_rejection_regions_match_the_paired_analyzer[alpha0-greater]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_power_rejection_regions_match_the_paired_analyzer[alpha0-two-sided]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_power_rejection_regions_match_the_paired_analyzer[alpha1-greater]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_power_rejection_regions_match_the_paired_analyzer[alpha1-two-sided]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_power_reuses_one_log_probability_per_distribution": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_reject_inconsistent_joint_scenarios[extra0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_reject_inconsistent_joint_scenarios[extra1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_reject_inconsistent_joint_scenarios[extra2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_reject_inconsistent_joint_scenarios[extra3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_scipy_reference_values[20-0.3-0.1-0.05-0.17370558536171574]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_scipy_reference_values[40-0.45-0.15-0.05-0.636285176962004]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_scipy_reference_values[50-0.1-0.3-0.025-0.4245057211283559]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_scipy_reference_values[80-0.2-0.2-0.05-0.03137762475818667]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[4-0.25-0.25]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[4-0.4-0.1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[4-1-0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[5-0.25-0.25]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[5-0.4-0.1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[5-1-0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[6-0.25-0.25]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[6-0.4-0.1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[6-1-0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[7-0.25-0.25]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[7-0.4-0.1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_plan_paired_task_power.test_small_sample_matches_explicit_sequence_enumeration[7-1-0]": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

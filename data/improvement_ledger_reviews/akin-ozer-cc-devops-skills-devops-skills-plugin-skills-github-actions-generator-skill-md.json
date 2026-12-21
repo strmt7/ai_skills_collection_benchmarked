@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "ad12681f72f03fb26b2ab796262217e88f825da615ef43ff352fb1779f2881b8",
+    "skill_file_sha256": "485a62c648f2a163fe479948409bd4b146dd3b47712f742452efadeab6dcbe3a"
+  },
+  "base_phases_sha256": "6b1d12c4407fd647a1f42bb407f04b15535939f0444e1f68a98be409132c330d",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/source-review.json",
+          "sha256": "e23f58adfca724dfe5c7a354416ed09e58de55e16a5cde5d606eadb05323ab36"
+        },
+        {
+          "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
+          "sha256": "b740531ae5218bab76dcefbb97174f01eac11e00208acaf307b868761e5ab953"
+        },
+        {
+          "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/report.json",
+          "sha256": "729944944d23862caf802c459f199490cf6c8a55888250eafa320e6d2de23a48"
+        },
+        {
+          "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/capture-context-proof.json",
+          "sha256": "3697518b53344b67a1aced3e397ddeb4e7b9591613f8c36f9b727f26b5ca1c9e"
+        },
+        {
+          "path": "docs/research-workflow-call-inputs.md",
+          "sha256": "391e10b25128fdb4d8ec01c38d63b577a137eb8bfac8c6fa0e1cce282a15aa02"
+        },
+        {
+          "path": "benchmarks/component-controls/workflow-call-inputs/controls.py",
+          "sha256": "c0345d099a84e469f983ea1fbd7dd9a614e8775a9625c3d188a5bffa08f6afb3"
+        },
+        {
+          "path": "artifacts/research/2026-11-02/workflow-call-inputs/qualification.json",
+          "sha256": "dc52645a921ab7dee7ce36959bba9ab7d648fa72dfa0b75d4c518fae0daf53c5"
+        },
+        {
+          "path": "docs/research-npm-cache-install.md",
+          "sha256": "46d4725e785433a4b061ee6103e1ae60f4fbaf05c7765a64ddde59eacf0f370d"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/npm-cache-install-v1/reproduce.py",
+          "sha256": "6e0723f33cf4fce2ae1502b5fb7afcc392c95e2b4e3472a6a093ada7794bd3c9"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/npm-cache-install-v1/qualification.json",
+          "sha256": "9eed2c1eaaa34497d4dc58fe292d9caad969da7ed3644716f1b15379bec85a32"
+        },
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/workflow-pairs/review.json",
+          "sha256": "f129cc9cee782210320f8073a247524bf7ce58f605e3332521d15d88b3693a1e",
+          "scope": "Local reusable workflow caller contracts on Windows and Linux including two actionlint type mismatches that went undetected."
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Complete immutable mirrored text read; static review only. Source instructions and attack examples were not executed.",
+          "sha256": "485a62c648f2a163fe479948409bd4b146dd3b47712f742452efadeab6dcbe3a",
+          "status": "reviewed"
+        },
+        "assets/templates/action/composite/action.yml": {
+          "sha256": "f9a0231356d14b14bd02be5cf0bc0161a126b6a7e9e6d1381d8244b42a0cb8f0",
+          "status": "pending"
+        },
+        "assets/templates/action/docker/Dockerfile": {
+          "sha256": "188cd5f39442d1a7c3c3ba6b89b838331eb56c5f12c1e5f0d6e60282a4f7fc5a",
+          "status": "pending"
+        },
+        "assets/templates/action/docker/action.yml": {
+          "sha256": "6ef15a09c03b8c09bc5c6d0c2dcfb2e7e673b7f177a19c4c9d48245e18c54b3a",
+          "status": "pending"
+        },
+        "assets/templates/action/docker/entrypoint.sh": {
+          "sha256": "97d4b1237e3e898430cd6a43fad310753cb72e6a8584ede5150101b09020ad3e",
+          "status": "pending"
+        },
+        "assets/templates/action/javascript/action.yml": {
+          "sha256": "0f6e61d3d7b49be8d3d5eafc20812e9941a2f805c6936f66089f5891f59b16ad",
+          "status": "pending"
+        },
+        "assets/templates/action/javascript/index.js": {
+          "sha256": "a7d5beb424699e730c6479b4d23492ff92f846ddf4b6e0c6849abcc7d7726b9e",
+          "status": "pending"
+        },
+        "assets/templates/action/javascript/package.json": {
+          "sha256": "b559ed9fe50f2d061032677c06c7e74de450475da3b9c5413b6f352dc7e06015",
+          "status": "pending"
+        },
+        "assets/templates/workflow/basic_workflow.yml": {
+          "sha256": "d582e5597795858341ff6f9d28fd287f88b130a8dbc7477f246581038b09925b",
+          "status": "pending"
+        },
+        "assets/templates/workflow/reusable_workflow.yml": {
+          "partial_review_scope": "Input type declaration and examples only; other template sections remain unreviewed.",
+          "sha256": "b1182c8e00dff00587f462cdafb514c3fb45a7a4604090a8a93384c03777be1c",
+          "status": "pending"
+        },
+        "examples/README.md": {
+          "sha256": "f310d20d0ea6204fabff67c9c9d54b1b4d02ae3d095449404895db5641cf8c2c",
+          "status": "pending"
+        },
+        "examples/actions/setup-node-cached/action.yml": {
+          "review_scope": "Complete source text inspected; npm cache-hit behavior and lockfile failures tested on local synthetic fixtures. Yarn and pnpm behavior remains unqualified.",
+          "sha256": "6df9f7fb7b7034bbd8e66ecd2ae7342028a47a5d25136f8592b6c7e611b69add",
+          "status": "reviewed"
+        },
+        "examples/caching/docker-buildkit.yml": {
+          "sha256": "9a87d25deddd97734718146da855f311b6493967eb336fab1520368cea30b1c3",
+          "status": "pending"
+        },
+        "examples/security/dependency-review.yml": {
+          "sha256": "78c31974eace09528c00eeba9c235431a1a74b1a4455d8dcb293d18921bff62f",
+          "status": "pending"
+        },
+        "examples/security/sbom-attestation.yml": {
+          "sha256": "a3c261fdaf48175d3a367a38512efcfd8552a5b32defce3ce995cfc9121f81ec",
+          "status": "pending"
+        },
+        "examples/triggers/chatops-commands.yml": {
+          "sha256": "49b0c06939ca54c44ab8d272981d3c2e858c855e231efff9771f601995d0872a",
+          "status": "pending"
+        },
+        "examples/triggers/repository-dispatch.yml": {
+          "sha256": "98ef38fc3543813e9d070070a5a01061ed980697cbc9c8661559ceff608c2e95",
+          "status": "pending"
+        },
+        "examples/triggers/workflow-orchestration.yml": {
+          "sha256": "e15b0744bff068474c0f9ed9bfe34ed3b7257d839420fce1831c08b535e8c692",
+          "status": "pending"
+        },
+        "examples/workflows/docker-build-push.yml": {
+          "sha256": "ac4841c37796da115f76d7474268931ef5722bf8067e09a21d9f941541b6827c",
+          "status": "pending"
+        },
+        "examples/workflows/go-ci.yml": {
+          "sha256": "51e4e24005da8357bb55b7bba4656c19ce87e1defe762f0dd9d167a28dfb4970",
+          "status": "pending"
+        },
+        "examples/workflows/monorepo-ci.yml": {
+          "sha256": "d07c0ea76ae9d5ce230ffeb9fbf44fd8dc23e504b59600e0174dec0d9c5723ef",
+          "status": "pending"
+        },
+        "examples/workflows/multi-environment-deploy.yml": {
+          "sha256": "207eac66955962e2e8c69b692d922fbd592fb54cb735ddbd68fe1a97702e21a0",
+          "status": "pending"
+        },
+        "examples/workflows/nodejs-ci.yml": {
+          "sha256": "bef502eba4c8bfe14fbe2072804f5ddd2d1b661ebb85fe9080fb33279dba7f77",
+          "status": "pending"
+        },
+        "examples/workflows/python-ci.yml": {
+          "sha256": "2f44e22bdf83dea240c58c22825b4b4250b233ace8ba01c3fac3da7494b3f57a",
+          "status": "pending"
+        },
+        "examples/workflows/scheduled-tasks.yml": {
+          "sha256": "a37e01bc19168ae994f0e6cba1b362b15fc6f0a4f00673ed724f7b65b7e38358",
+          "status": "pending"
+        },
+        "references/advanced-triggers.md": {
+          "sha256": "40a08745081222b5806ad8b67a200e5a6bc0efdcce7aab9a6bce42da07c57eef",
+          "status": "pending"
+        },
+        "references/best-practices.md": {
+          "partial_review_scope": "First 190 lines covering pinning, permissions, secrets, input handling and the beginning of SBOM guidance. Remaining sections are unread; resource remains pending.",
+          "sha256": "9ceeb4410b70fe7c5dab87299c33b6da958c38998c5630aa4eaf473c12594fb5",
+          "status": "pending"
+        },
+        "references/common-actions.md": {
+          "sha256": "cf627dffa0caa6ef0eaf7ed7dd794343e7456be949f591afb4636dea70687d70",
+          "status": "pending"
+        },
+        "references/custom-actions.md": {
+          "sha256": "22a5fa499d4143073b11d81c6c0f1b379da1fd25749082db14a7785c6d65050a",
+          "status": "pending"
+        },
+        "references/expressions-and-contexts.md": {
+          "sha256": "5e8197a10f389221429c25173413bfa3c4b2caf43b60a5820d388daf607bdc02",
+          "status": "pending"
+        },
+        "references/modern-features.md": {
+          "sha256": "c83a2e087f5177800d7436a2813ce286c50d539b314fed61095809261ba950a4",
+          "status": "pending"
+        },
+        "scripts/test_generator.sh": {
+          "sha256": "21cb0f9cb568ded69ce3bdcccf96f3c79d64e41593164009cd74fef5c3585659",
+          "status": "pending"
+        }
+      },
+      "status": "in_progress"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/workflow-call-inputs/SKILL.md",
+          "sha256": "749763d2d08eab4d80cfc9187c566cf341212a8a943699085a724b8dcdb0d902"
+        },
+        {
+          "path": "included/repaired/skills/by-category/devops-cloud-operations/latest-release-devops/npm-cache-install/repair.json",
+          "sha256": "4b68c5773e16747c2cf955068cd4fa120067f6cc6f3358831975653c5b7f5b52"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/workflow-pairs/review.json",
+          "sha256": "f129cc9cee782210320f8073a247524bf7ce58f605e3332521d15d88b3693a1e"
+        }
+      ],
+      "status": "in_progress"
+    }
+  }
+}

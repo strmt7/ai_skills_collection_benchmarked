@@ -667,8 +667,13 @@ def _check_entrypoints(report: Report, catalog: list[dict[str, Any]]) -> None:
         for phrase in DELEGATION_FORBIDDEN_PHRASES:
             report.require(phrase not in text, f"{relative} recommends delegated AI work: {phrase}")
         if record is not None:
+            try:
+                rendered = build_catalog.render_agent_ready_skill(record, root=ROOT)
+            except (OSError, ValueError) as error:
+                report.fail(f"{relative} cannot render agent-ready SKILL.md: {error}")
+                continue
             report.require(
-                actual == build_catalog.render_agent_ready_skill(record).encode("utf-8"),
+                actual == rendered.encode("utf-8"),
                 f"{record['id']} generated agent-ready SKILL.md differs from the canonical layout",
             )
     for missing, absent in expected.items():

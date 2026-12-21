@@ -1,0 +1,525 @@
+{
+  "archive": "https://registry.npmjs.org/@openai/codex/-/codex-0.179.0-win32-x64.tgz",
+  "integrity": "sha512-+5PWoSzczP4pq5IiBTSSyQme0kbpYBRYqKbpZ8lxkH3InEa93WlHhYEAJ/yWem1zE2/YboHeF4hgoSC8Aj+mdg==",
+  "bootstrap": {
+    "candidate_pin_sha256": "e60badfeee31ea964a06a346d040e55e4d349cfa596aab4536838a5755af10e0",
+    "version": "0.179.0",
+    "source_projection_sha256": {
+      "dev.ps1": "63da59b9e22b64432dc6379126cf14e170dbf70f99d91be12c6e84784722e2b2",
+      "pyproject.toml": "ed6648f6fa4d4bb1fbd4ce0302a9c5f833fa320221ac15921ddef80dac1cd893",
+      "tools/_bootstrap_doctor.py": "da8855605255c10ae4f43e316691bdbf1e30b04f46aad987bd287f6d5cd70c58",
+      "tools/_bootstrap_launch.py": "7841205166c3def1d4cb2a27880307f026dd48e86255e50ccb840b6dda7b0697",
+      "tools/_bootstrap_archive.py": "95e3c6ee00e0a5d0bc4b88f9170fe55273aa5bc85643cb09c931a578f20f97eb",
+      "toolchains/bootstrap/ArchiveLayers.ps1": "ec95601fb4a835576126b49fa4ba53156a73434531e54dc298e8fd1fb6050266",
+      "toolchains/bootstrap/bootstrap.ps1": "88f6af09d634ffcc7f102fc8d6eccb4bfe5ad424ee89250e50d72cee6a819865",
+      "toolchains/bootstrap/build_supervisor.ps1": "87971225642f874daea0fbb1dbec41cd603ac39630304ed04298a3763c72bceb",
+      "toolchains/bootstrap/codex.json": "e60badfeee31ea964a06a346d040e55e4d349cfa596aab4536838a5755af10e0",
+      "toolchains/bootstrap/CompileSupervisor.ps1": "45c2e16bba6111204d8fbaf5390646fc124c81574ae03ef28b0182fcef5050b4",
+      "toolchains/bootstrap/framework-reference-source.json": "c00d112f22c1afcb00b8cb6b7da48a13962d73325443b1a6fb8ddb384a61bb77",
+      "toolchains/bootstrap/FRAMEWORK-REFERENCES-LICENSE.txt": "d4610d405ef708b4af60529fcbe8e61ece6f8a3b9ed1988b6cd0274abd406f97",
+      "toolchains/bootstrap/framework-references.json": "9a8d2add32b4433407b854e443bdfbb291e87654a86b06c793b115bce8f2f893",
+      "toolchains/bootstrap/manifest.json": "15633be65e7a02b77008adef9753a02efac9fb8c2fa2825055634c070d0cfa2f",
+      "toolchains/bootstrap/NativeCabinet.cs": "1309feaf17aa57e41b22885f35609118798780c49c59a70b2ee02c4d6ffcaf0a",
+      "toolchains/bootstrap/NativeSupervisor.dll": "f0a41795d31c5841d4e81d9e5dd109a8f0809a8c707bbceec8efd48e30c54cdb",
+      "toolchains/bootstrap/OwnedProcess.cs": "74196cb95ebda326993a2bb44d90171436cad93d575a298acbfea79d972dfaa7",
+      "toolchains/bootstrap/powershell.json": "d5c147eba4fc753ba3c73ecf8a13010d7da5f67a3161c0404ad1115686761fcc",
+      "toolchains/bootstrap/README.md": "1e78735a52fdeeca2b8846a0bedf457862d7afb8f8b956ba3557d67c06a2f2ca",
+      "toolchains/bootstrap/requirements.txt": "7ad2c662f0b44a4f44f46c2941880f605c02d5995808973e128b5857f59ac024",
+      "toolchains/bootstrap/supervisor.json": "c56e235f8ca80840ca4f97b8ee1183d8cf3535b81dc921eeffb2a91496b815bd",
+      "toolchains/bootstrap/uv.toml": "7325e8becc765e6e2a5f6a945fc61375338d9f0e36508d48aa7a74768d1d96ad"
+    },
+    "installations": {
+      "cold": {
+        "version": "0.179.0",
+        "remaining_processes": 0,
+        "installed_files": 47,
+        "verified_public_resources": 3,
+        "process_sha256": "8664145bd5e59b370c7dc0017fc104283fb55a002b044d6a9ac655bc62a58455"
+      },
+      "reuse": {
+        "version": "0.179.0",
+        "remaining_processes": 0,
+        "installed_files": 47,
+        "verified_public_resources": 3,
+        "process_sha256": "438c2593604e6136b6fd372ca70a157c6fa81f422676639476e77bb206c33043"
+      }
+    },
+    "native_frontend": "dev.ps1 codex",
+    "relocated_project_and_cache": true,
+    "model_inferences": 0,
+    "scratch_cleaned": true
+  },
+  "comparisons": {
+    "pin": {
+      "version": "0.177.4",
+      "source_commit": "50c90d2e9294930c2a5ee77eb106498f1e2a096e",
+      "pin_sha256": "328c8cdec25c558685a03618fb0479e42b10d732d065f8101ee2a379692675e3",
+      "checks": {
+        "declared_specification": true,
+        "explicit_git_initialization": true,
+        "git_identity_unchanged": true,
+        "positive_transport": true,
+        "positive_process": true,
+        "positive_markers": true,
+        "baseline_transport": true,
+        "baseline_process": true,
+        "baseline_markers": true,
+        "intervention_transport": true,
+        "intervention_process": true,
+        "intervention_markers": true,
+        "profile-skill-present_transport": true,
+        "profile-skill-present_process": true,
+        "profile-skill-present_markers": true,
+        "profile-skill-disabled_transport": true,
+        "profile-skill-disabled_process": true,
+        "profile-skill-disabled_markers": true,
+        "matched_prefix": true,
+        "matched_request_options": true,
+        "profile_skill_fixture": true,
+        "profile_skill_addition": true,
+        "matched_disabled_profile_context": true,
+        "declared_intervention_only": true,
+        "host_countercontrol": true,
+        "native_command": true,
+        "native_cleanup": true,
+        "model_free_methods": true,
+        "declared_probe": true,
+        "declared_command_only": true,
+        "sources_unchanged": true
+      },
+      "installations": [
+        {
+          "layout": "direct",
+          "name": "eval-harness-integrity",
+          "order": "disabled-first",
+          "observation": {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 367,
+              "sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "fb063e38d6de83d074844d28b4ce3893399bcca1e6cb348483a09820bf0d9f23",
+            "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 40,
+            "checked_entrypoints": [
+              {
+                "name": "eval-harness-integrity",
+                "sha256": "481b281503419b8d10f7441e900ae90b1d4736d00a6f56a2039520639c5e14e7",
+                "bytes": 523,
+                "positive_first": false
+              }
+            ],
+            "distinct_sessions": 4,
+            "mention": "name"
+          },
+          "job_peak_memory_used_bytes": 118808576
+        },
+        {
+          "layout": "library",
+          "name": "skill-library",
+          "order": "enabled-first",
+          "observation": {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 380,
+              "sha256": "e845ace42ff20190cc9f062886d72210420451bcdf5924098be89b53681059b1",
+              "library": true,
+              "variant": "maintained"
+            },
+            "qualification_sha256": "fb063e38d6de83d074844d28b4ce3893399bcca1e6cb348483a09820bf0d9f23",
+            "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "skill-library",
+                "sha256": "ae77c746fa9255c07bbaacd483e7c880d7cd3c2f4923591096e41a66d09bcb88",
+                "bytes": 1185,
+                "positive_first": true
+              }
+            ],
+            "distinct_sessions": 4,
+            "mention": "name"
+          },
+          "job_peak_memory_used_bytes": 86409216
+        },
+        {
+          "layout": "library",
+          "name": "skill-library",
+          "order": "disabled-first",
+          "observation": {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 380,
+              "sha256": "e845ace42ff20190cc9f062886d72210420451bcdf5924098be89b53681059b1",
+              "library": true,
+              "variant": "maintained"
+            },
+            "qualification_sha256": "fb063e38d6de83d074844d28b4ce3893399bcca1e6cb348483a09820bf0d9f23",
+            "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "skill-library",
+                "sha256": "ae77c746fa9255c07bbaacd483e7c880d7cd3c2f4923591096e41a66d09bcb88",
+                "bytes": 1185,
+                "positive_first": false
+              }
+            ],
+            "distinct_sessions": 4,
+            "mention": "linked"
+          },
+          "job_peak_memory_used_bytes": 84385792
+        },
+        {
+          "layout": "direct",
+          "name": "fastapi-router-contracts",
+          "order": "enabled-first",
+          "observation": {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 367,
+              "sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "fb063e38d6de83d074844d28b4ce3893399bcca1e6cb348483a09820bf0d9f23",
+            "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 40,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": true
+              }
+            ],
+            "distinct_sessions": 4,
+            "mention": "linked"
+          },
+          "job_peak_memory_used_bytes": 115036160
+        }
+      ],
+      "controller_sources": {
+        "tools/_lib_b/__init__.py": "b4919932818ddea16dd8695b282e3c8e0708bb0c89f5ab4d41adacf3e83878f9",
+        "tools/_lib_b/io_utils.py": "f8baf361b5695bd7c1458234ba4f74a307e56ee9d1fc69dc095118010e91e31c",
+        "tools/_trial_catalog.py": "36906f720b06cda62c2bf5966ef94889f636ed020ecc0ed24612d38d5c50ac02",
+        "tools/_trial_collection_policy.py": "d7c2822d8300024b5bce740e8f95ca06293b68afb21619e577b98f49983ee49d",
+        "tools/_trial_context.py": "1985a4da7786b2e57d49902a73750f5316cb7a51b8bbf195598472e9c3638ad9",
+        "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+        "tools/_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+        "tools/_trial_protocol.py": "dd65ef1ab2ca50003504647ba14f9fb7b6fcbffcd2f8c4777dba940cc2c5e885",
+        "tools/_trial_provider.py": "f8b35a67b28a8e9fdb6a83ddd6d2a5012e6e76d81965ab2fc031d5332b600894",
+        "tools/_trial_rpc.py": "8c5865c823b30d60caa80d0c0021de63fa4dc41ab4f2e25074746400b75e3ce9",
+        "tools/_trial_signin.py": "410275cb2b024be7736a0cd8a3a9000e86942552ba8ab73a4958141a1fba590b",
+        "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+        "tools/_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+        "tools/_windows_directory_reader.py": "b6037f8801f2f1b2f5f7939f4a90eb155c6f5f416107ad87698f1164047e8169",
+        "tools/_windows_owned_python.py": "acf5b4e2d94758065cef125e5d6386ff741fe75e80bde2e66e0e67ac5e4a2651",
+        "tools/_windows_storage_budget.py": "3ab9e8b4e864a463280aa936e6cb1464db9a7d56710b4cec9f6dc0c8d931451a",
+        "tools/_windows_submission_reader.py": "27cd274f560c34c1101ccb1a5d0d2f1a7b4806a587ec90799475cb689bda42ba",
+        "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+        "tools/qualify_trial_context.py": "f9f1daf41ff79347b82a65d992ea3cdb59d3e51e1fc93d55f9589d59aa917546"
+      }
+    },
+    "current": {
+      "version": "0.179.0",
+      "source_commit": "def35dcf1e9d26e96d542cbe87d9db15d088cb6b",
+      "pin_sha256": "e60badfeee31ea964a06a346d040e55e4d349cfa596aab4536838a5755af10e0",
+      "checks": {
+        "declared_specification": true,
+        "explicit_git_initialization": true,
+        "git_identity_unchanged": true,
+        "positive_transport": true,
+        "positive_process": true,
+        "positive_markers": true,
+        "baseline_transport": true,
+        "baseline_process": true,
+        "baseline_markers": true,
+        "intervention_transport": true,
+        "intervention_process": true,
+        "intervention_markers": true,
+        "profile-skill-present_transport": true,
+        "profile-skill-present_process": true,
+        "profile-skill-present_markers": true,
+        "profile-skill-disabled_transport": true,
+        "profile-skill-disabled_process": true,
+        "profile-skill-disabled_markers": true,
+        "matched_prefix": true,
+        "matched_request_options": true,
+        "profile_skill_fixture": true,
+        "profile_skill_addition": true,
+        "matched_disabled_profile_context": true,
+        "declared_intervention_only": true,
+        "host_countercontrol": true,
+        "native_command": true,
+        "native_cleanup": true,
+        "model_free_methods": true,
+        "declared_probe": true,
+        "declared_command_only": true,
+        "sources_unchanged": true
+      },
+      "installations": [
+        {
+          "layout": "direct",
+          "name": "eval-harness-integrity",
+          "order": "disabled-first",
+          "observation": {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 367,
+              "sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "874f1557479cff11b935d872104a669f743e8f5213019f0d690d375a8bf5d455",
+            "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 40,
+            "checked_entrypoints": [
+              {
+                "name": "eval-harness-integrity",
+                "sha256": "481b281503419b8d10f7441e900ae90b1d4736d00a6f56a2039520639c5e14e7",
+                "bytes": 523,
+                "positive_first": false
+              }
+            ],
+            "distinct_sessions": 4,
+            "mention": "name"
+          },
+          "job_peak_memory_used_bytes": 449818624
+        },
+        {
+          "layout": "library",
+          "name": "skill-library",
+          "order": "enabled-first",
+          "observation": {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 380,
+              "sha256": "e845ace42ff20190cc9f062886d72210420451bcdf5924098be89b53681059b1",
+              "library": true,
+              "variant": "maintained"
+            },
+            "qualification_sha256": "874f1557479cff11b935d872104a669f743e8f5213019f0d690d375a8bf5d455",
+            "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "skill-library",
+                "sha256": "ae77c746fa9255c07bbaacd483e7c880d7cd3c2f4923591096e41a66d09bcb88",
+                "bytes": 1185,
+                "positive_first": true
+              }
+            ],
+            "distinct_sessions": 4,
+            "mention": "name"
+          },
+          "job_peak_memory_used_bytes": 89292800
+        },
+        {
+          "layout": "library",
+          "name": "skill-library",
+          "order": "disabled-first",
+          "observation": {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 380,
+              "sha256": "e845ace42ff20190cc9f062886d72210420451bcdf5924098be89b53681059b1",
+              "library": true,
+              "variant": "maintained"
+            },
+            "qualification_sha256": "874f1557479cff11b935d872104a669f743e8f5213019f0d690d375a8bf5d455",
+            "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "skill-library",
+                "sha256": "ae77c746fa9255c07bbaacd483e7c880d7cd3c2f4923591096e41a66d09bcb88",
+                "bytes": 1185,
+                "positive_first": false
+              }
+            ],
+            "distinct_sessions": 4,
+            "mention": "linked"
+          },
+          "job_peak_memory_used_bytes": 87945216
+        },
+        {
+          "layout": "direct",
+          "name": "fastapi-router-contracts",
+          "order": "enabled-first",
+          "observation": {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 367,
+              "sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "874f1557479cff11b935d872104a669f743e8f5213019f0d690d375a8bf5d455",
+            "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 40,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": true
+              }
+            ],
+            "distinct_sessions": 4,
+            "mention": "linked"
+          },
+          "job_peak_memory_used_bytes": 448634880
+        }
+      ],
+      "controller_sources": {
+        "tools/_lib_b/__init__.py": "b4919932818ddea16dd8695b282e3c8e0708bb0c89f5ab4d41adacf3e83878f9",
+        "tools/_lib_b/io_utils.py": "f8baf361b5695bd7c1458234ba4f74a307e56ee9d1fc69dc095118010e91e31c",
+        "tools/_trial_catalog.py": "36906f720b06cda62c2bf5966ef94889f636ed020ecc0ed24612d38d5c50ac02",
+        "tools/_trial_collection_policy.py": "d7c2822d8300024b5bce740e8f95ca06293b68afb21619e577b98f49983ee49d",
+        "tools/_trial_context.py": "1985a4da7786b2e57d49902a73750f5316cb7a51b8bbf195598472e9c3638ad9",
+        "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+        "tools/_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+        "tools/_trial_protocol.py": "dd65ef1ab2ca50003504647ba14f9fb7b6fcbffcd2f8c4777dba940cc2c5e885",
+        "tools/_trial_provider.py": "f8b35a67b28a8e9fdb6a83ddd6d2a5012e6e76d81965ab2fc031d5332b600894",
+        "tools/_trial_rpc.py": "8c5865c823b30d60caa80d0c0021de63fa4dc41ab4f2e25074746400b75e3ce9",
+        "tools/_trial_signin.py": "410275cb2b024be7736a0cd8a3a9000e86942552ba8ab73a4958141a1fba590b",
+        "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+        "tools/_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+        "tools/_windows_directory_reader.py": "b6037f8801f2f1b2f5f7939f4a90eb155c6f5f416107ad87698f1164047e8169",
+        "tools/_windows_owned_python.py": "acf5b4e2d94758065cef125e5d6386ff741fe75e80bde2e66e0e67ac5e4a2651",
+        "tools/_windows_storage_budget.py": "3ab9e8b4e864a463280aa936e6cb1464db9a7d56710b4cec9f6dc0c8d931451a",
+        "tools/_windows_submission_reader.py": "27cd274f560c34c1101ccb1a5d0d2f1a7b4806a587ec90799475cb689bda42ba",
+        "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+        "tools/qualify_trial_context.py": "f9f1daf41ff79347b82a65d992ea3cdb59d3e51e1fc93d55f9589d59aa917546"
+      }
+    }
+  },
+  "model_inferences": 0
+}

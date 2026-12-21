@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "c248cfd652f85f995d28ae62069d66a6ea0a0b12",
+  "source_sha256": {
+    "data/package_recovery.json": "38f4c612763224c3e6a03b2ef3aa6269ad56c337515b7af9de146e5070e84679",
+    "docs/installation.md": "be6476a120b75d324b1c6e2fd0606aac0a912dac07c8a5d7e35782016b958d42",
+    "tests/test_package_skills.py": "e20150f62d9c5967b67554e06bc86a012bfe737e48522a2e72fec4208d9ccc51",
+    "tools/_package_recovery.py": "0d60a4f653ff01f78f1fbd862bd310ad019df99237788daf3dff2eb1a325a9f5",
+    "tools/package_skills.py": "ee861d4412c36c1aed8267bf39b409e966c24564aac82d9c6fcea0341e6c6e48"
+  },
+  "artifacts": {
+    "exports.json": "24289aca72ce2d92a43b8dad3bb08096711cdb156b9aa37dc7e1502f67231f34"
+  },
+  "scope": "Six recovered files in both direct and library ZIPs from the recorded historical commit. Each output matched the independently retrieved Git blob. Does not qualify a release build or measure model performance.",
+  "model_attempts": 0
+}

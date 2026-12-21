@@ -244,6 +244,35 @@ The [native build controls](../artifacts/research/2026-12-13/gitlab-offline-inpu
 record the exact image and input identities. The [intake evidence](../artifacts/research/2026-12-13/gitlab-streamed-intake/controls.json)
 retains the original image, source and [Ruby gem inventory](../artifacts/research/2026-12-13/gitlab-streamed-intake/gem-lock.json).
 
+The [fresh grading control](../artifacts/research/2026-12-20/gitlab-fresh-grading/review.json)
+repeated both grades in separate offline environments. Each grader rebuilt
+the pinned source, applied the archived transfer and verified every file
+before and after testing. Each used a fresh dependency build and a separate
+publisher scoring worker. All 23 case outcomes per tree matched the earlier
+shared build. Swapping the console, JUnit or publisher result between runs
+failed verification in both directions.
+
+For a replay that checks the submission as well as the test results, use a
+schema-2 pytest inventory with the original collection policy. Pass the
+unchanged capture as `--submission-manifest` and the grader's reconstruction
+receipt as `--handoff-result`. Each can be up to 16 MiB. The inventory,
+console, JUnit and publisher reports each retain their 512 KiB limit.
+When using a projected tree, supply its transport manifest. A large native
+file may occupy several entries in that manifest.
+
+For a repeat verification, save the original admission's `sha256` object
+separately when collecting the run. Pass that JSON object to
+`--expected-evidence` on replay. The verifier compares every input digest,
+including the manifest and reconstruction receipt for schema 2. Without
+the saved object, a consistent manifest and receipt from another run can
+pass the standalone consistency checks. Generating the expected hashes
+from the files being replayed would miss that mistake.
+
+These are scripted controls. The control recorded JUnit under a condition-specific
+filename and used the standalone publisher mapper. The production runner
+requires its own recorded invocation with `/tmp/pytest.xml`. Keep that
+requirement when qualifying the complete runner.
+
 Live model evaluation also needs the qualified subject launcher and matched
 experimental conditions described in the
 [benchmark execution plan](benchmark-execution-plan.md).
@@ -324,6 +353,53 @@ no grade. A failed tool call inside an exit-zero turn was recorded as a
 missing submission. Live model admission remains a separate gate.
 [Native controls and reproduction](../artifacts/research/2026-11-26/testeval-native-subject/review.json)
 
+### Replay a TestEval submission through the worker
+
+The [development study](../artifacts/research/2026-12-15/testeval-worker/review.json)
+uses public task 1805. The current qualification adds two suites to the
+four historical controls. Each suite passes through the offline client
+one at a time. The client sees a task prompt and one scripted submission.
+The controller verifies the returned bytes after the client exits and seals
+the submission. Three fresh workers run the original publisher evaluator,
+the reference program and a version with a known defect. This is a check
+of the measurement process. It contains no model-generated answers.
+
+Start with the [prepared TestEval assets](benchmark-execution-plan.md#capture-and-grade-public-testeval-submissions)
+and the command worker runtime. The controller constructs a variant that
+retains leading zeros in nonzero integers. It verifies both program digests
+before starting the client. The two programs stay outside the subject worker.
+
+```powershell
+./dev.ps1 python tools/qualify_testeval_worker.py --runtime runtime.json --assets .venv/testeval/assets --output .venv/testeval/controls --json
+./dev.ps1 python tools/qualify_testeval_worker.py --check .venv/testeval/controls --json
+```
+
+The worker requires the current pytest outcome plugin for replay. The
+first additional control marks one weak test as an expected failure. Both programs
+must produce two native passes, including exactly one unexpected pass, and
+exit zero. Neither outcome qualifies for defect credit.
+
+The timeout control waits only when the changed program returns the wrong
+value. The publisher and reference should complete normally. The independent
+defect run must reach its 30-second limit. Replay checks each process against
+its container, command, deadline, exit and cleanup record. A timeout counts
+as one planned, inconclusive defect. It provides no detection or survival
+credit. The six scripted submissions use 24 distinct containers.
+
+Keep the full capture private for local replay. To regrade the published
+reports without a container, run `python -m pytest tests/test_testeval_worker.py`.
+
+| Submission | Publisher line coverage | Reference | Independent defect check |
+| --- | ---: | --- | --- |
+| Exact assertion | 94.44% | Passed | Detected |
+| Weak assertion | 94.44% | Passed | Missed |
+| Wrong expected value | 94.44% | Failed | Ineligible |
+| One omitted snippet | 100% | Incomplete | Ineligible |
+
+The [original evaluator](https://github.com/LLM4SoftwareTesting/TestEval/blob/6f67dee71de6ccda1767b8c219a93f4ae0a7ce90/eval_overall.py)
+counts an assertion failure as executable. Keep that metric intact. Check
+the reference result and case inventory before interpreting defect detection.
+
 ### Software repair plans
 
 A schema-1 plan declares `id`, `partition`, `condition`, `model`,
@@ -331,8 +407,11 @@ A schema-1 plan declares `id`, `partition`, `condition`, `model`,
 `task`, `prompt`, `interventions`, `subject_runtime`, `grader_runtime` and
 `execution_source_sha256`. Each input asset declares exactly an absolute
 `path` and `sha256`. The default condition requires an empty intervention list.
-Repeated interventions and instructions identical to evaluator assets are
-rejected. All prompt text together must fit one MiB; inputs are never truncated.
+Interventions must have distinct paths and distinct content. Instructions
+identical to evaluator assets are rejected. The complete CLI input must fit
+one MiB in UTF-8, including separators, the Python executable path and any
+toolchain instructions. The runner checks the frozen text at admission and
+the final text before launch. It rejects oversized inputs without truncation.
 `_native_trial_plan.execution_sources()` produces the source binding.
 
 Schema-2 plans add `write_io_limit_bytes`, an integer from 1 byte to one GiB.
@@ -399,6 +478,24 @@ budgets to the qualified profile. It permits HTTP Responses on numeric IPv4
 loopback only. The plan is checked again before setup; the receipt and its
 evidence are checked before execution and after grading. A mismatch withholds
 the score. Holdouts and other task/runtime combinations require separate work.
+
+The qualified trial runner also repeats live skill discovery before preparing
+the subject workspace and after grading. Use a worker with an empty skill
+inventory. Disabling a personal skill still leaves it discoverable. To check
+the worker without starting a trial, run the following against the same
+context directory used by the boundary specification.
+
+```powershell
+./dev.ps1 python tools/qualify_skill_inventory.py --qualification $context --check-discovery --json
+```
+
+The check must start empty, observe all three temporary guides and return
+to empty after removal. Each successful observation records counts and the
+context digest in `discovery_before` or `discovery_after`. A failed check
+blocks launch or withholds the score. For `SkillDiscoveryMismatch`, rerun the
+discovery command on a clean worker. These two observations cannot detect
+every transient change during a trial. Keep the worker dedicated throughout
+the experiment. Offline receipt verification does not probe the current host.
 
 Execution-boundary qualification does not establish the backend's actual model
 identity, local generation compatibility, matched model comparisons or skill
@@ -559,6 +656,12 @@ captured source tree, and admitted runtime roots. A plan or destination error
 in this step returns a structured `harness_error` with exit code 2 before
 creating evidence at the requested path.
 
+A qualification receipt binds the admission checks and all source files listed
+by the context qualifier. The controller checks those identities again before
+execution and before accepting results. If a helper changes, rerun qualification
+with the current controller and matching evidence. Keep earlier receipts with
+the implementation that produced them.
+
 Attempt evidence retains its exact plan, input assets, implementation sources,
 launch, transcript, process result, collection and native grading result.
 Changed frozen inputs withhold the score. Credentials remain in the controller
@@ -651,6 +754,19 @@ publisher stages before running a model.
 
 ## Account, quota and model metadata
 
+Before preparing a runtime or plan, screen the intended Windows worker.
+
+```powershell
+.\dev.ps1 python tools/check_native_trial_readiness.py --check-shared-skills
+```
+
+This checks whether the Windows user's shared skills directory contains
+any entries. It opens no skill files and makes no sign-in or model request.
+Exit 1 means use a dedicated worker and keep existing skills intact. Exit 2
+means the check could not run. Exit 0 clears only this preliminary check.
+The report keeps `eligible` false until a separate full check is performed.
+Run that check with `--require-clean-profile` before independent trials.
+
 Use a fresh source-bound native plan to check the existing official CLI sign-in
 without starting a thread, model turn or subject command:
 
@@ -667,8 +783,31 @@ Add `--summary` for a smaller console report with the eligibility decision,
 reason codes and actionable diagnostics. It preserves the exit status and
 the full `readiness.json` written by the check.
 
+For automated benchmark preparation, add `--require-clean-profile`. This mode
+checks the selected profile before invoking the CLI, after sign-in status and
+after the metadata check. It stops at the first observation of global
+instructions, user rules or a populated skills directory. On Windows,
+`shared_user_skills_not_empty` means the operating system user's
+`.agents/skills` directory contains an entry. Redirecting `HOME`,
+`USERPROFILE` or `CODEX_HOME` does not isolate this directory. Use a
+dedicated worker and leave the existing files intact. Exit status 1
+indicates rejection. The report names the stage (`before_signin`,
+`after_signin` or `after_metadata`) and lists the reasons without file contents.
+The first stage can reject a profile without contacting the account service.
+Use a separate signed-in profile and keep personal files intact.
+
+Without that flag, read `profile_context_issues` even when the command exits successfully.
+Both the full report and `--summary` list the categories observed before
+sign-in verification and again after the metadata check. A category seen
+at either point appears once. Global instructions, user rules or a populated
+skills directory disqualify that profile for an independent comparison.
+Use a separate profile without changing personal files. An empty list
+cannot establish continuous isolation or exclude skills discovered elsewhere.
+An incomplete check may lack the second observation or the entire field.
+
 Exit status 0 means the selected CLI profile supplied eligible account/quota/model
-metadata. Status 1 means metadata did not establish eligibility; status 2 means
+metadata and passed any requested profile checks. Status 1 means the requested
+checks did not establish eligibility. Status 2 means
 setup or execution was incomplete. The checker requires a ChatGPT account,
 explicit permission for ordinary included usage, consistent account identity
 before and after the reads, and a complete model inventory supporting the
@@ -676,7 +815,14 @@ requested model and reasoning effort. It requests no token export, interactive
 login, Reserve operation or explicit forced refresh. Native authentication can
 still refresh credentials when its normal lifecycle requires it.
 
-The metadata check accepts a declared sign-in profile with global instruction
+The checker processes replies in request order. Each request must receive
+one matching response. Notifications may appear between responses or during
+shutdown. A duplicate, unexpected reply or incomplete final message invalidates
+the check, even if the earlier replies appeared to establish eligibility.
+Exit status 2 in this case indicates a protocol failure. Discard the result
+and check the client version before retrying.
+
+The default metadata check accepts a declared sign-in profile with global instruction
 entries and reports their presence from filesystem metadata. Subject launch
 still requires an instruction-free profile and a source-bound execution
 qualification.
@@ -729,14 +875,14 @@ success or a specific backend weights snapshot.
 
 ## Vendor catalog and shared-profile limits
 
-The admitted CLI is 0.177.4. Native signed-in subjects use the unmodified model
+The Windows CLI is 0.179.0. Native signed-in subjects use the unmodified model
 catalog from that exact public source commit, through the supported
 `model_catalog_json` option. Both maintained runners verify executable and catalog
 sizes and hashes before execution and again before grading. Execution evidence
 retains the public pin and binds it to the protocol source digest; archived command
 validation does not require the original host installation. All experimental
 conditions use identical vendor metadata and retain the vendor's default model
-instructions. The 0.172.0 and 0.177.4 public catalogs list `gpt-6.2-sol` with
+instructions. The 0.179.0 public catalog lists `gpt-6.2-sol` with
 `max` reasoning. The listing gives the benchmark its requested settings.
 Account eligibility and the model actually served require live evidence.
 
@@ -746,7 +892,7 @@ A project skill in the positive control proves that the client includes the
 skill body when it is available. The clean baseline and intervention share the
 same runtime options, and the intervention adds only its declared prompt suffix.
 The qualifier checks the recorded request and verifies process cleanup.
-[Codex CLI 0.177.4 qualification](../artifacts/research/2026-12-13/codex-0177-runtime/review.json)
+[Windows CLI comparison and limits](../artifacts/research/2026-12-18/codex-0179-runtime/README.md)
 
 The qualifier also installs one synthetic skill in its private user profile. The
 current native options let the client append that skill body to the request.
@@ -778,7 +924,7 @@ the one defined by the controller. A changed specification requires a new
 qualification.
 
 Each request must have internally consistent model, effort, session, turn,
-window and prompt-cache metadata. Sessions and turns must be distinct across
+window and prompt-cache metadata. Sessions, turns and context windows must be distinct across
 the five captures. The four paired captures must agree on all other request
 settings, including fields newly added by the client. The positive control
 deliberately uses a different profile and permission setup.
@@ -794,14 +940,586 @@ The [native replay results](../artifacts/research/2026-12-15/native-request-comp
 cover scripted local requests. They establish neither a signed-in session
 nor the model that a remote service would actually serve.
 
-### Check the baseline for unrelated skills
+### Check explicit skill activation in a ZIP
 
-Run the following command on Windows with a fresh, trusted local result from
-`qualify_trial_context.py`. Use the same checkout and toolchain. Substitute
-the directory containing `qualification.json` for `<context-output>`.
+On Windows, use the same local `$output` qualification as above and a
+[skill ZIP](installation.md) you built or verified. The checker extracts
+the archive into a temporary workspace. For a direct package it tests each
+selected wrapper. For a library it tests the single `skill-library` router.
+It also checks that the three required development skills are discoverable.
 
 ```powershell
-./dev.ps1 python tools/qualify_skill_inventory.py --qualification <context-output> --json
+$archive = "path/to/skills.zip"
+./dev.ps1 python tools/qualify_package_activation.py --qualification $output --archive $archive --json
+if ($LASTEXITCODE) { throw "Package activation check failed" }
+```
+
+The default prompt mentions the installed name as `$name`. To test the
+client’s linked syntax separately, add `--linked`. In both requests, the checker
+links the label `$name` to the absolute path of the installed `SKILL.md`.
+It rejects paths
+that contain a closing parenthesis or nonprintable characters. It never
+retries a failed name mention as a link. The JSON `mention` field identifies
+the form used for the entire invocation.
+
+#### Compare the same skill across two installations
+
+Export two different selections of maintained guides from the same commit
+using the direct layout. Use the same installed name in both. With the
+anonymous context already verified, run the following command.
+
+```powershell
+./dev.ps1 python tools/qualify_package_activation.py --qualification $output `
+  --archive $firstZip --compare-archive $secondZip --name $installedName --json
+```
+
+The checker verifies both archives before starting the client. The shared
+guides, their resources, project instructions and support files must match.
+Selection-specific guides and the generated benchmark summary can differ.
+The check uses four fresh installations and tracks the outside skill
+inventory across all four. Keep the whole JSON report.
+
+| Installation | Archive | First request in the pair |
+| --- | --- | --- |
+| 1 | A, supplied by `--archive` | Disabled |
+| 2 | B, supplied by `--compare-archive` | Enabled |
+| 3 | B | Disabled |
+| 4 | A | Enabled |
+
+The command sets its own order and count. Omit `--repeat` and `--order`.
+A verified omission remains a failure and the schedule continues. If
+`stopped` is set, treat the comparison as incomplete or invalid even when
+individual observations passed. Exit zero requires all four checks and
+the closing archive checks to pass. Use `--linked` for a separate experiment
+with file links. Check library wrappers separately with one archive.
+See the [installation comparison](../artifacts/research/2026-12-18/paired-installations/README.md)
+and [mention forms](../artifacts/research/2026-12-18/mention-form/README.md).
+
+#### Inspect individual requests
+
+For a faster check, add `--name` with an exact installed name. Compare
+`checked_entrypoints` with `available_entrypoints` before reporting coverage.
+If a request pair fails, `failed_pair` identifies its one-based position in
+the selected list, the list size and whether the enabled request ran first.
+The full run orders the installed skill directories by path and excludes
+the three development tools. By default the first pair starts with the
+disabled request. To reproduce a failure where `positive_first` was true,
+combine `--name` with `--order enabled-first`. This restores the pair order
+without replaying earlier entries. Preserve the original failure even if
+the retry passes.
+
+To test both orders, preselect `--repeat 2 --order crossover`. The first
+installation starts disabled and the second starts enabled. Within each
+installation, consecutive pairs alternate. A larger even count repeats
+this schedule. Each attempt keeps its actual order. Successful observations
+must agree on every other field. A stopped series may be unbalanced.
+The default repeat mode preserves the same order across installations.
+
+The checker distinguishes a change
+in message count, a changed prefix and an incorrect wrapper. It never gives
+partial credit for earlier pairs in a failed run.
+
+Before each pair, the native listing must enable only the requested name
+at its installed path and repository scope. A matching count alone cannot
+identify the enabled skill. The listing and prompt use separate processes,
+so inspect the actual wrapper in the request as well.
+
+A change to the client’s environment date invalidates the comparison, even
+when all other fields match. Schedule long runs away from local midnight.
+Keep failed observations separate from subsequent runs. The date diagnostic
+does not discard the date or permit a mismatch.
+
+For a message mismatch, inspect `activation_observation` in the JSON report.
+It identifies the expected entrypoint by SHA-256 and reports the message
+counts with the skill disabled and enabled. `exact_wrapper_messages` counts
+complete matches to the expected role, path and installed text.
+`original_prefix_preserved` tells you whether the original messages still
+appear unchanged at the start of the enabled request.
+
+Equal counts, a preserved prefix and zero matches mean that the wrapper
+was absent. An extra message alone cannot prove activation. Compare the
+archive, client, qualification and checker digests in `verified_inputs`
+before attributing a difference to a client version. The checker emits
+those identities only after cleanup and revalidation. A message mismatch
+must pass the same closing checks as a successful pair. The checker reloads
+the disabled inventory under observation, then restores discovery and
+compares it with the original inventory. A failed check invalidates the
+comparison and stops the series.
+
+To investigate a failure, keep the full archive and try the same guide
+alone at the same source revision. Verify that both installed wrappers
+have identical bytes. Alternate client order with fresh workspaces and
+keep every observation. Avoid changing a guide to pass one client's
+discovery test. See the [Windows comparison](../artifacts/research/2026-12-16/activation-compatibility/review.json).
+
+### Windows process capacity
+
+Run the prompt checks as direct script paths through `dev.ps1 python`.
+The [launcher check](../artifacts/research/2026-12-18/launcher-capacity/README.md)
+covers the enclosing 124-process job. A shell or CI runner with a lower limit
+can still prevent skill loading. Inspect enclosing jobs before retrying.
+
+The anonymous skill prompt checker monitors its Windows job and allows up
+to 120 processes under the same 2 GiB and 40 second limits. Ordinary
+context checks still use 32. Any enclosing worker must have room for the
+checker and its children. Treat a process-limit signal or a client skill
+load error as an invalid capture. Repeat the qualification with the new
+controller before comparing results. See the [capacity controls](../artifacts/research/2026-12-18/skill-process-limits/README.md)
+for the 40-guide retest. These checks do not qualify a signed-in runner.
+
+### Earlier observations with the 32-process limit
+
+On Windows, Codex 0.178.0 omitted the explicitly requested
+`eval-harness-integrity` wrapper in both fresh installations of the
+39-guide archive with the revised checker. The enabled and disabled
+requests each contained seven messages with an identical prefix.
+Both closing inventory checks passed. These observations leave the cause
+open. Repeat these controls on a clean worker before generalizing.
+The [revised checks](../artifacts/research/2026-12-16/activation-discovery/review.json)
+include a separate follow-up for `verification-loop-shell-status`.
+The shared host had 35 outside user skills and could not qualify a
+no-skills baseline.
+
+In the [40-guide Windows comparison](../artifacts/research/2026-12-18/activation-order/README.md),
+0.178.0 omitted the explicitly requested `fastapi-router-contracts` wrapper
+with either starting order. The earlier 0.177.4 included it in both orders.
+Both clients included the library wrapper. These are focused checks on a
+shared worker. Neither full direct run on 0.178.0 passed.
+
+Use `--repeat 2` to check two fresh installations in a single invocation.
+Set the count before running. Each installation must discover the same
+outside skill metadata and enabled set as the first, even after an
+omission. Equal counts can hide a replacement. The comparison keeps
+these digests in memory and stops before prompting on a changed listing.
+Separate command invocations do not share that state.
+
+A verified message mismatch is retained
+and the next scheduled installation still runs. Other control failures
+and changes between successful observations stop the series. In the JSON
+report, compare `requested` with the length of `attempts`. The command
+exits successfully only when every requested check passed with matching
+reports. A successful retry never cancels a failure.
+
+Each package needs two startup checks, then two fresh requests per
+entrypoint. The client sends each explicit mention to a scripted local
+responder twice. The checker disables all listed skills for one request
+and enables only the named entry for the other. It alternates which comes
+first and compares the normalized requests. Only the exact installed
+entrypoint may be added. If a personal skill shares its name and is also
+enabled, the check fails. Use a separate runner for that package.
+
+Each disabled request must also match the startup baseline. The checker
+verifies the exact final user prompt for the selected skill before setting
+its content aside. It still compares the rest of that message, all earlier
+messages, the tool list and the normalized settings. This catches changes
+that affect both requests in a pair, even when they agree with each other.
+
+The checker compares the installed `AGENTS.md` digest with the extracted
+manifest. It holds the file read-only through the guarded replay, all pairs
+and the final guarded discovery. A writer, a different digest or an extra
+`AGENTS.override.md` invalidates the comparison. The report identifies the
+installed instructions by `instructions_sha256`.
+
+A pass shows that the client delivered the wrapper. It says nothing about
+automatic selection, following linked instructions or solving the task.
+Outside skills can still be discoverable. The report includes their counts
+and always leaves model qualification closed. Use the separate baseline
+check below before considering an experiment.
+
+### Check package discovery without host skills
+
+On a Windows x64 controller with the local Linux x64 Docker engine, use
+the [TestEval image](../benchmarks/agent-effectiveness/development/testeval-pilot-v2/native-profile.json)
+and a schema 1 runtime declaration. Choose a verified skill ZIP up to 64 MiB
+uncompressed and a new output directory. Both direct and library layouts work.
+
+```powershell
+./dev.ps1 python tools/qualify_worker_discovery.py --archive skills.zip --runtime runtime.json --output .venv/discovery --json
+./dev.ps1 python tools/qualify_worker_discovery.py --archive skills.zip --check .venv/discovery --json
+```
+
+### Preview a maintained skill before publication
+
+When the current checkout and the last published manifest differ, use a Git
+tree to check discovery without creating a distributable ZIP. Run from the
+same checkout that contains the candidate tools. Use the full tree ID and
+one or more exact maintained IDs. Choose a new output directory.
+
+```powershell
+$tree = git write-tree
+$selection = @("--tree", $tree, "--skill", $skillId)
+./dev.ps1 python tools/qualify_worker_discovery.py @selection --runtime runtime.json --output .venv/tree-check --json
+./dev.ps1 python tools/qualify_worker_discovery.py @selection --check .venv/tree-check --json
+```
+
+Set `$skillId` to an ID from `package_skills.py find --tree $tree --maintained`.
+Only indexed changes appear in `git write-tree`. Repeat `--skill` to include
+other guides. Add `--library` to both commands to test the library router.
+Use `--request-skill` on both commands for the scripted request comparison.
+Use the installed entrypoint name in direct mode and `skill-library` in
+library mode. Keep the Git objects available for replay.
+
+The controller renders files into a temporary directory, records
+`collection_tree` and the manifest digest, and removes the files after use.
+An `offline_tree_discovery` result covers discovery only. Checkout citations
+can contain an unpublished tree ID. Once published, export the exact commit
+and repeat both checks with `--archive` to verify the final ZIP and links.
+
+### Worker profile and inputs
+
+Use the [0.179.0 Linux worker profile](../artifacts/research/2026-12-18/worker-client/README.md)
+for new captures. Replay older observations with their original controller
+and checker. A changed tool description or client metadata field can affect
+both workers identically, even when neither has any installed skills.
+
+The first command downloads the pinned official Codex Linux x64 npm package
+automatically. To reuse an existing tarball, pass `--client-archive PATH`.
+The controller verifies both the archive and executable, stages the complete
+package and removes its temporary files. It keeps native diagnostics in the
+output directory. The second command rechecks the ZIP and observations offline.
+
+The disposable worker has no network connection, credentials or mounted home
+directory. With bundled skills disabled, it checks for an empty inventory,
+introduces a synthetic user skill and independently tests three profile
+and project locations. After removal it checks for an empty inventory again,
+installs the package, checks two fresh listings and verifies removal. The
+[client protocol](https://learn.chatgpt.com/docs/app-server) requests a fresh
+listing at every step. Direct packages expose the selected skills and the three
+required tools. Library packages expose the router and those tools.
+
+Both installed listings must match the name and description in each public
+entrypoint, along with its expected path and scope. Matching each other alone
+could hide a stale description that changes when the client selects a skill.
+Library discovery checks the router and tool entries. Guides behind the router
+require separate retrieval checks.
+
+Review the [recorded controls and limits](../artifacts/research/2026-12-15/worker-discovery/review.json).
+This measures discovery only. It sends no prompt, runs no packaged code and
+cannot qualify a Windows profile or a signed-in model trial. Keep the Windows
+baseline check separate.
+
+### Compare explicit and neutral requests in the disposable worker
+
+To check explicit activation and what the agent sees without a named
+skill, add `--request-skill` to both commands.
+Choose an installed entrypoint from the direct ZIP. For a library ZIP use
+`skill-library`, which measures only the router. For example, with a direct
+package containing `pytest-split-coverage`, run the following commands.
+
+```powershell
+./dev.ps1 python tools/qualify_worker_discovery.py --archive skills.zip --runtime runtime.json --output .venv/requests --request-skill pytest-split-coverage --json
+./dev.ps1 python tools/qualify_worker_discovery.py --archive skills.zip --check .venv/requests --request-skill pytest-split-coverage --json
+```
+
+The controller checks the client and its Code Mode helper against the same
+published archive. With `--request-skill` it starts two offline workers in
+sequence. Each [ephemeral command](https://learn.chatgpt.com/docs/non-interactive-mode)
+gets one scripted reply. Keep raw requests local because they contain client
+instructions and session identifiers. No sign-in, API key or model is involved.
+
+1. The first worker receives only the client, helper and probe files. It
+   reports their hashes before launching the client. Discovery must return
+   zero entries. Two fresh sessions receive a prompt that names the skill.
+   A third receives a review task without the name. The controller removes
+   this worker before starting the next one.
+2. The second worker receives the package, checks discovery and runs 13
+   sessions. Its three initial messages must match the package-free captures.
+   The checker requires distinct containers, packets and installations. It
+   compares the image, resource limits and normalized request settings.
+   Only the two matching copies of the installation ID may change between
+   workers beyond the standard per-turn identifiers and start time.
+
+The first request, its replay and the final request after removal must match.
+The [project instruction control](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+requires the exact added text when enabled and no change when disabled.
+With the package installed, the selected skill must add exactly its verified
+entrypoint between two disabled controls. The checker compares the client
+settings and messages, requires fresh sessions and rejects diagnostic errors
+in the command event stream even when the process exits successfully.
+
+The CLI still reports discovery warnings about bundled bubblewrap and project
+trust. See [the paired checks](../artifacts/research/2026-12-15/worker-package-free/review.json).
+Keep the `clean` subdirectory when replaying a capture. Earlier eight-session
+captures lack an independent worker and cannot satisfy this check.
+
+For the neutral task the client includes available skill instructions.
+The [measured requests](../artifacts/research/2026-12-15/package-discovery/review.json)
+show a list of names and paths. The checker verifies every entry against the
+selected package. Disabling one skill must remove exactly that entry.
+Enabling project documents must add exactly the packaged `AGENTS.md`.
+After removal the neutral request must match the original baseline.
+Earlier ten-session captures cover explicit activation only.
+
+The report measures the list and project document in UTF-8 bytes.
+Token cost depends on the client and tokenizer. A correct listing cannot
+establish that a model chose or followed a skill. A scored trial needs
+separate workspaces,
+verified shell behavior, a qualified grader and an approved signed-in route.
+The [CLI sign-in guide](https://learn.chatgpt.com/docs/auth?surface=cli)
+describes interactive authorization for headless clients. Keep personal
+profiles and credentials out of these workers and their evidence.
+
+### Compare the context used by two layouts
+
+Run the same tree selection twice with fresh workers. Use the installed
+skill name for the direct run and `--library --request-skill skill-library`
+for the other. Keep both captures private. From the same checkout, reuse
+`$selection` with the tree and skill IDs only.
+
+```powershell
+./dev.ps1 python tools/report_worker_context.py @selection --direct .venv/direct --library .venv/library --request-skill $installedName --json
+```
+
+The command replays both captures offline and requires four distinct workers
+and installations. Neutral input must match across layouts before installation
+and after removal, apart from item IDs. Compare `listing_bytes` for the
+increment above that baseline and `listing_with_project_bytes` for the
+increment including project instructions. A negative saving means the
+library listing was larger. Message sizes exclude tool definitions and
+request envelopes.
+
+Explicit activation measures the extra message for each named target.
+The direct run requests the selected skill. The library run requests its
+router. The report checks that both packages contain identical guide bytes
+after export rewrites links. It gives the packaged guide's path, SHA-256 and
+size under `maintained_guide`.
+
+To measure the cost of embedding a guide, keep `--direct` linked and add
+`--compare-inline .venv/inline` with a separate direct capture made using
+`--inline`. The report requires six distinct workers and installations.
+It checks the relocated guide body and compares the two direct runs across
+all phases, allowing only the extra activation message to differ after
+item IDs are removed. A positive `activation_delta_vs_linked_bytes` means
+embedding sent more UTF-8 bytes. This does not measure subsequent file reads,
+token usage or task quality.
+
+Each `verbatim_in_activation` flag requires the entire file, including
+frontmatter, in that one extra message. A link alone leaves the flag false.
+The check cannot detect paraphrases, later reads or whether a model used
+the guide. Record subsequent reads separately and retain missed activations
+in the assigned condition when grading model trials.
+
+To test embedded instructions, add `--inline` to the direct tree run,
+its offline replay and the comparison command. Keep the library run
+unchanged. Require `maintained_guide.direct_inline_body_verified=true`.
+This verifies the complete body with relocated links in the additional
+activation message. The full-file match can still be false because the
+installed header and link destinations differ. Compare the neutral and
+activated message sizes separately.
+
+### Verify shell commands before a trial
+
+Run this check on the same Windows controller with the pinned offline Linux
+worker. Keep the output directory private. It contains native client messages.
+
+```powershell
+./dev.ps1 python tools/qualify_worker_commands.py --runtime runtime.json --output .venv/commands --json
+./dev.ps1 python tools/qualify_worker_commands.py --check .venv/commands --json
+```
+
+The worker checks the client, Code Mode helper and bundled bubblewrap binary
+against the published package. It starts without any catalog skills. Three
+ephemeral sessions receive the same neutral prompt. In the first two, a
+scripted peer asks the client to print the working directory and read a fixture.
+One command succeeds and the other deliberately exits with code 17.
+
+The checker compares the direct command, the client's execution events and
+the tool result sent back to the peer. All three must agree on output and
+exit status. An outer process can exit successfully even if a nested command
+failed. Use the [recorded controls](../artifacts/research/2026-12-15/worker-commands/review.json)
+to see which cases were exercised.
+
+The third session tests two separate stop paths. A direct command has a
+400 ms deadline. It must exit with code 124 and leave neither the shell nor
+its child in the process table. A second command runs inside a turn. After
+observing the shell and child, the worker sends `turn/interrupt` for that
+specific turn. The [protocol](https://learn.chatgpt.com/docs/app-server)
+requires an acknowledgement and an interrupted terminal event.
+
+The [live controls](../artifacts/research/2026-12-15/worker-interruption/review.json)
+found both processes still present at interruption. Close the client, verify
+both process IDs disappeared before natural expiry and discard the workspace.
+Never grade the interrupted attempt or reuse its session. The offline check
+also requires clean Windows process records and an empty final container
+listing for the lease. Keep the complete private directory for replay.
+Older two-session captures remain historical evidence.
+
+The client reports that this container cannot create a nested user namespace.
+Only inside the existing offline lease, the
+[app server](https://learn.chatgpt.com/docs/app-server) uses its documented
+`externalSandbox` policy with restricted networking. The container provides
+isolation. The launcher retains its read-only root, disposable workspace,
+unprivileged client, network block and process, memory and time limits.
+The report includes the namespace diagnostics. The check never runs these
+commands on the host. A passing control establishes neither a signed-in
+model route nor isolation of private graders from a real benchmark subject.
+
+### Verify automatic cleanup after controller loss
+
+Run the following checks on the same offline worker setup. The first
+command starts two disposable controllers in sequence. One exits abruptly.
+The other exceeds a 4,096-byte output limit by one byte. Both stop during
+a live command. The second command replays the private evidence offline.
+
+```powershell
+./dev.ps1 python tools/qualify_worker_shutdown.py --runtime runtime.json --output .venv/shutdown --json
+./dev.ps1 python tools/qualify_worker_shutdown.py --check .venv/shutdown --json
+```
+
+In the [observed runs](../artifacts/research/2026-12-15/worker-shutdown/review.json),
+the Windows job had no active members while the command still ran in Docker.
+The observer checked the same shell and child on both sides of controller
+exit using their process IDs, parent relationships and
+[start times](https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html).
+The lease watchdog recorded heartbeat expiry. The observer then checked
+container removal by both ID and ownership label. This matters because a
+[Docker exec command](https://docs.docker.com/reference/cli/docker/container/exec/)
+can run for as long as the container's primary process remains active.
+
+Preserve the interrupted journal alongside the closed recovery journal.
+An interrupted run has no grade. A partial capture, manual recovery or
+failed observation cannot establish automatic cleanup.
+
+### Check the baseline for unrelated skills
+
+Run [Windows baseline discovery](../.github/workflows/windows-baseline.yml)
+from GitHub Actions on `main` to test a fresh Windows x64 worker.
+The workflow also runs when its listed inputs change on `main`.
+It installs the pinned CLI and development tools in runner storage,
+captures a model-free context and checks discovery without a sign-in.
+The summary reports the revision, digests and counts. Raw requests
+stay on the disposable runner.
+
+If the anonymous context fails, discovery does not run. The job reports the
+number of failed checks. For a failed native command it also shows the Windows
+exit code when the saved observation matches the capture digest and contains
+a valid integer status. A zero exit can still fail the expected output check.
+Malformed or inconsistent evidence fails the job without publishing the raw
+response. Repeat the context capture on the intended Windows user session
+before drawing conclusions about skill discovery.
+
+A pass requires an empty starting inventory, discovery of three temporary
+guides and restoration of the starting inventory. An outside entry fails
+the job even when disabled. In that case the inventory check sends no requests.
+
+On an empty worker, the same temporary context continues with scripted local
+responses. The job checks six matched requests within 18 sessions, including
+positive controls, temporary changes in four skill roots and changes to both
+instruction filenames. Missing controls or an ordinary diagnostic run fail the
+job. No model is called. Repeat these checks on the intended trial worker.
+See the [local workflow checks](../artifacts/research/2026-12-18/hosted-discovery/README.md).
+
+
+Use the same Windows checkout, toolchain and verified `$output` directory
+as above. First check whether the client discovers outside skills, including
+those already disabled. This step sends no prompts.
+
+```powershell
+./dev.ps1 python tools/qualify_skill_inventory.py --qualification $output --check-discovery --json
+if ($LASTEXITCODE -eq 3) { throw "Outside skills found. Use an isolated runner." }
+if ($LASTEXITCODE) { throw "Could not verify skill discovery." }
+```
+
+Exit `0` requires empty listings before and after the client discovers all
+three fixtures. Each fixture must match its expected name, description, scope, directory
+and relative path. The three descriptions differ so that exchanging two routing
+signals fails the check even when every file is in the right place. A client that always returns an empty list fails. Exit `3`
+means the listings were stable but contained outside skills. Exit `1` means
+the control failed. The JSON reports counts without listing personal paths
+or skill names. A passing result covers these snapshots only. It cannot
+authorize a signed-in trial.
+
+#### Screen a proposed sign-in profile
+
+Before spending a model attempt, repeat the discovery check with the absolute
+path to the proposed local Codex home. Set `$signinHome` explicitly. The
+controller uses the anonymous fixture for discovery and never starts the
+client with the proposed profile. It does not open profile file contents,
+copy login data or modify that directory.
+
+```powershell
+./dev.ps1 python tools/qualify_skill_inventory.py --qualification $output `
+  --check-discovery --signin-home $signinHome --json
+if ($LASTEXITCODE -eq 3) { throw "Review profile observations and outside skills." }
+if ($LASTEXITCODE) { throw "Could not verify the baseline." }
+```
+
+Read `signin_home_observations` separately from `initial_discovery_empty`.
+The former checks the proposed profile before and after the latter's three
+anonymous listings. A clean profile can still have outside discoveries
+through the operating system's user directory.
+
+The sign-in profile check and trial admission use the same metadata
+checks. A signed-in trial checks the profile before and after the native
+status check and again when the subject returns, before grading. A missing
+or replaced profile directory, global instructions, user rules or a populated
+`skills` directory invalidates the attempt. Even an empty subdirectory
+counts as an entry. An interrupted attempt keeps its original error.
+On Windows the trial also watches file and directory names under the
+selected profile during subject execution. Creating, removing or renaming
+either global instruction file or an entry under `rules` or `skills`
+invalidates the attempt even if the change is reversed. The watch rejects
+lost notifications and excessive backlog. It reads no file contents and
+starts no background service. It does not cover changes before the watch
+starts, edits in place or other discovery locations.
+
+On Windows, the signed-in trial also watches the path to the shared
+`.agents/skills` directory. It checks immediate directory names in the user
+profile and, if present, in `.agents`. It never recursively watches the
+user profile. Creating, removing or renaming either path component, or
+adding even a temporary file in the empty skills directory, invalidates the
+trial. Prepare this path before launch and keep it stable. No names are
+written to the report. Other platforms use the boundary checks only.
+Use a separate profile and leave personal files in place. The profile
+check cannot replace anonymous discovery. In the
+[Windows comparison](../artifacts/research/2026-12-18/profile-independence/README.md),
+an empty profile still coincided with 35 outside user skills.
+
+| Result | Next step |
+| --- | --- |
+| Exit 1 with `ContextSourcesChanged` | Recapture and verify the anonymous context in a new output directory with the current tools. Keep the prior evidence. |
+| Exit 1 with another error | Check the context record, directory availability and stability. A failed observation gives no baseline result. |
+| Exit 3 with `global_instructions_present` or `global_rules_present` | Use a separate, clean sign-in environment. Leave shared files in place. |
+| Exit 3 with `skills_directory_not_empty` | Inspect the proposed profile separately. A directory entry alone does not establish a loaded skill. |
+| Exit 3 with outside discoveries | Use an isolated worker and verify its user discovery roots. |
+| Exit 0 | Continue to the request controls. The check neither verifies login nor admits model execution. |
+
+These are snapshots. Matching observations cannot exclude transient changes,
+replacement of one populated directory with another or other context channels.
+The [client's user roots][skill-roots] include both `$CODEX_HOME/skills` and
+`.agents/skills` under the operating system user's home. On Windows, setting
+`HOME`, `USERPROFILE` and `CODEX_HOME` to temporary directories can still
+leave the second directory visible. If user entries remain, use a dedicated
+worker with a clean user profile. Leave your regular profile intact.
+
+[skill-roots]: https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/ext/skills/src/host_roots.rs#L136-L178
+
+#### Require empty discovery before comparing requests
+
+Empty discovery is the default. Use `--require-empty` to state that requirement
+explicitly in automation. The check repeats discovery in the
+temporary context that will run the scripted request checks. It adds and
+removes three guides and checks that the original inventory returns.
+
+```powershell
+./dev.ps1 python tools/qualify_skill_inventory.py --qualification $output --require-empty --json
+```
+
+An outside skill, even a disabled one, stops the run before the first
+request with exit 3. Failed or inconsistent observations exit 1. Require
+exit 0, `mode=requests`, `empty_discovery_required=true` and
+`initial_discovery_empty=true` together. This anonymous test does not
+qualify a signed-in session or measure model performance.
+
+#### Compare requests with the listed skills disabled
+
+For a separate diagnostic, test whether disabling the discovered skills
+keeps the requests comparable. This diagnostic can pass on a shared host.
+It can send scripted requests even when outside skills are present. A pass
+checks suppression only. Use `--require-empty` for baseline qualification.
+
+```powershell
+./dev.ps1 python tools/qualify_skill_inventory.py --qualification $output --diagnose-suppression --json
 ```
 
 The check uses an anonymous profile and a scripted local response. It asks
@@ -817,7 +1535,7 @@ from the following locations.
 
 The [skill discovery guide](https://learn.chatgpt.com/docs/build-skills)
 describes the repository and user locations. The pinned
-[client implementation](https://github.com/openai/codex/blob/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/ext/skills/src/host_roots.rs#L136-L178)
+[client implementation][skill-roots]
 also checks a project's configuration directory. A temporary skill in that
 directory reached a request while the original before and after listings
 agreed. See the [reproduction and results](../artifacts/research/2026-12-15/native-project-skill-isolation/review.json).
@@ -829,6 +1547,13 @@ private launcher directory. Tool declarations and model settings remain in
 the comparison.
 
 ### What the comparison checks
+
+For each positive control, the exact user prompt must be followed by one
+complete message for each of the three expected skills. The checker verifies
+each name, source path, description and body even when discovery order changes.
+It repeats this check after replacing the user skill body. A marker in the
+prompt, a partial skill, a duplicated message or a stale body fails the check.
+These scripted responses test the client without measuring a model.
 
 The first scripted request initializes client state. Its normalized contents
 must match a second request under observation. Both the app server and the
@@ -861,14 +1586,32 @@ before discovery.
   and subdirectories), 1 MiB of UTF-8 relative paths and 32 components per
   path. A repeated parent counts in each path. An ambiguous name, a reparse
   point or an exceeded limit invalidates the run.
-- The profile root must start without `AGENTS.md` or `AGENTS.override.md`.
-  Each temporary global file must reach the captured request and invalidate
-  the observation after removal.
+- For the inventory test, both the profile and workspace must start without
+  `AGENTS.md` or `AGENTS.override.md`. Both roots have nonrecursive name
+  watches. Each control adds one file and removes it before the second
+  listing. The change must still invalidate the observation.
 
-A passing run reports four `transient_changes_rejected`, three
-`protected_fixture_entrypoints` in the initial populated fixture and both
-names under `global_changes_rejected`. A signal from the wrong directory,
-a failed setup, a wait error or a failed handle close invalidates the test.
+The client must start a fresh session, turn and context window for each of
+the 18 requests, including positive controls and temporary changes. The
+controller checks these identifiers before comparing normalized requests.
+The report gives the count as `distinct_sessions` and omits the identifiers.
+Only the six requests in `matched_requests` must have identical normalized
+content.
+
+A passing run reports four `transient_changes_rejected` and three
+`protected_fixture_entrypoints` in the initial populated fixture.
+Each field below must list both filenames. A missing signal, a signal
+from another directory, incorrect prompt content or a failed setup,
+wait or handle close invalidates the test.
+
+| Report field | File location | Required observation |
+| --- | --- | --- |
+| `global_changes_rejected` | Profile | The temporary instruction reached the request. |
+| `project_changes_rejected` | Workspace | The instruction reached the request with a 65,536-byte project document budget. |
+| `suppressed_project_changes_rejected` | Workspace | With the normal zero-byte budget, the normalized request still matched the baseline. |
+
+The positive project control changes only the [document budget](https://learn.chatgpt.com/docs/config-file/config-reference)
+in the anonymous invocation. Never change a real profile for this check.
 
 Inspect these fields together before interpreting a pass.
 
@@ -881,7 +1624,7 @@ Inspect these fields together before interpreting a pass.
 
 When adding fixtures, the controller checks which external entries are enabled.
 A matching total can conceal one skill replacing another. The report omits
-names and paths. The pinned CLI's [user discovery rules](https://github.com/openai/codex/blob/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/ext/skills/src/host_roots.rs)
+names and paths. The pinned CLI's [user discovery rules][skill-roots]
 include both a configuration location and a home-directory location. A temporary
 profile can therefore still see external entries. Keep shared user directories
 unchanged. For an independent comparison, use an isolated runner and verify

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "d7197343cf096d2b0eb3dcf6b3319e0b5ceda1d4",
+  "source_sha256": {
+    "included/improved/skills/pytest-required-cases/SKILL.md": "7b6254f0d306113108f75b1bfb0c5000e78cc446b351b1f338471dfda054f114",
+    "included/improved/skills/pytest-required-cases/scripts/require_cases.py": "ea4c9741f3779ba9bd0cfb3a45e388c456297a8c526231c58d144a28f6c81e5d",
+    "tests/test_skill_contract_examples.py": "5058ad601e1afe9bae52f8e2a439b897768f5096740244e6b2d4088dce8212d0",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json": "b437df1d13e889fa50ee656261bc36dd10df22ceb7558c76f744acb29f639323",
+    "data/improved_skills_manifest.json": "9dd74b726b9368bdb1d6fb6a8632115f23b1fe298651e4fd948e87d7c7bdd11a",
+    "tests/test_python_delivery.py": "24e0179eed9a282df00912b95128e336b93d72ee4cd3410fcaa531a28ec9053a",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_summarize_multi_task_trials.py": "44431d897a6a6a65844020793688d169996fb1b0e0f4e77716617eca04131bd1",
+    "included/improved/skills/pytest-split-coverage/scripts/partition.py": "4d727db5ab72707a9643a2aa1bd6ffb6484e6a679f742f74d127dee157d039ac",
+    "tools/summarize_multi_task_trials.py": "52c1338a4456a8651afcfd69d55b7ad82ff759b57ceac2394ffdfac560dcfe53",
+    "tools/_trial_summary.py": "14cf711d5ba6a760035c40d574ba1fb23db9a6f82af7e9afbb1797c840f1133a",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/package_skills.py": "86c9673cfcefd8b20d493160f96b49387af71bc9ec0d1edfff95bb2bf3cd6b7a",
+    "tools/validate_improved_skills.py": "97198c1e78cf8079e5fb99e1f366622d68cb93e87a035cc2ae690c3aadac351e",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3"
+  },
+  "artifacts": {
+    "controls.json": "4e6dd2755311bfa685e3a70d6ca394e18f0fab8f9eb4382653a9397fb91c881b",
+    "replay.py": "61afc532016af96bfb1ba52966669a8bd462b7c8509675b75592214d73061c2e"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_python_delivery.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_skill_contract_examples.py",
+  "platforms": {
+    "Windows": {
+      "passed": 317
+    },
+    "Linux": {
+      "passed": 317
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Windows and Linux. Run python -I -B artifacts/research/2026-12-20/required-case-identity/replay.py from the repository root with the locked development dependencies. The Windows comparison keeps the test bytes fixed. Four substitutions or report-only runs previously passed, and a helper failure was misattributed. The revised checker rejects all four and distinguishes the direct assertion from the helper. Verified on four Python versions and three rendered previews. Separate Windows checks exercised a repository witness and all 131 tests in its file. No model inference or agent efficacy claim."
+}

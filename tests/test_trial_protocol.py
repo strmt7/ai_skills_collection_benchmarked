@@ -169,7 +169,16 @@ def test_noncanonical_or_ambiguous_paths_are_rejected(path):
 
 
 @pytest.mark.parametrize(
-    "path", [".trial-profile/temp.txt", "AGENTS.md", ".Agents/skills/a.md", ".codex/config.toml", ".git/config"]
+    "path",
+    [
+        ".trial-profile/temp.txt",
+        "AGENTS.md",
+        "AGENTS.override.md",
+        "agents.OVERRIDE.MD",
+        ".Agents/skills/a.md",
+        ".codex/config.toml",
+        ".git/config",
+    ],
 )
 def test_workspace_cannot_inject_automatic_context(protocol, path):
     protocol["workspace_scaffold"] = {path: "owned marker"}

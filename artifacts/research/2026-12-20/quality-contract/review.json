@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "2fceccc6ef605eb61154abb9036eb6f346e160a0",
+  "source_sha256": {
+    "tools/check_benchmark_artifact.py": "a12fea2b40ab00b820ec006d988349295e1790e239ea7f47587b5fb26143ae5e",
+    "tests/test_benchmark_artifacts.py": "9873a417e01ad60eacd7303d1f6a7d01db2308dfa5d35f349932a399b641f350",
+    "docs/agent-trial-protocol.md": "99ba48da4bf24fd0878597d9c6c886171d578c50e4a32fe0804c78586a0315ce",
+    "tests/test_catalog_validator_contracts.py": "2aa6127df6bc5591fcded9eeec1705da6e89d1d6b58a063868c422e18b6d58be",
+    "tests/test_agent_tool_policy.py": "f6f5fd702c15ecaefc832da78ba902f9adab1cd4cb929af29b9b061d6874dcc8",
+    "evaluators/benchmark_run_artifact.schema.json": "525679d7888edaf312b94126141f22ab56f13a23c82c2da2b5e94c90656b1386",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "data/benchmark_scenarios.json": "65189485147d0c24e66d2aad3f3dba948624650dc6b041bb8421aed7b6ecb5d3",
+    "data/skills_catalog.json": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+    "tools/_source_history.py": "a555da2c343bbcaf72d3cefc15de85c81a4d0f0b17ee2bae3a924b59f1c1cac5",
+    "tests/helpers.py": "2bc3d4f81e8efc622215f3fb16228a167a4c6c9101167cead1708e559eaa25a1"
+  },
+  "artifacts": {
+    "outcomes.json": "d83567e3027a0e00e5453b146c6699410d119492753fc2b251a6959b143f9dfc",
+    "probe.py": "ebc44e04bcf1329489c50197dcf391403c026b296a93e6ccf6b6b704e7237644"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_benchmark_artifacts.py tests/test_catalog_validator_contracts.py tests/test_agent_tool_policy.py",
+  "platforms": {
+    "Windows": {
+      "passed": 157
+    },
+    "Linux": {
+      "passed": 157
+    }
+  },
+  "scope": "The previous validator accepted seven synthetic claims with omitted or substituted checks or unusable scenario definitions. On both hosts, 45 complete synthetic controls were accepted. For all 135 required checks, removing or replacing the check in both the artifact list and its deltas was rejected. To reproduce, run python -I -B artifacts/research/2026-12-20/quality-contract/probe.py from the repository root with the locked development dependencies. The probe uses one assigned skill per independent scenario and synthetic data only. It tests the validator and does not establish measured token savings, quality preservation or agent effectiveness."
+}

@@ -204,7 +204,8 @@ try {
         $context = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($context))
         $program = @'
 $data = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('__CONTEXT__')) | ConvertFrom-Json
-& $data.entry --cache-root $data.cache python -c 'import json,sys;print(json.dumps(sys.argv[1:]))' 2 '02' -3 1.25 $false
+$probe = 'import json,sys; assert sys.flags.dont_write_bytecode and sys.dont_write_bytecode; assert sys.argv[1:3] == ["-B", "--target=" + sys.argv[3]]; print(json.dumps(sys.argv[4:]))'
+& $data.entry --cache-root $data.cache python -B -c $probe '-B' ("--target=" + $data.cache) $data.cache 2 '02' -3 1.25 $false
 exit $LASTEXITCODE
 '@
         $program = $program.Replace('__CONTEXT__',$context)

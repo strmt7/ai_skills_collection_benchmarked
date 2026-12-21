@@ -37,6 +37,7 @@ SOURCES = (
     "tools/_trial_provider.py",
     "tools/_trial_rpc.py",
     "tools/_trial_signin.py",
+    "tools/_windows_trial_profile.py",
     "tools/_trial_transcript.py",
     "tools/_windows_appcontainer.py",
     "tools/_windows_directory_reader.py",
@@ -121,7 +122,17 @@ def sources() -> dict[str, str]:
     return {name: digest(ROOT / name) for name in SOURCES}
 
 
-def capture(context: TrialContext, command: list[str], output: Path) -> dict[str, Any]:
+# The Windows client may launch helper processes for concurrent skill reads.
+# Keep the allowance separate from ordinary context and model runs.
+SKILL_CAPTURE_PROCESS_LIMIT = 120
+
+
+def capture(
+    context: TrialContext, command: list[str], output: Path, *, skill_discovery: bool = False
+) -> dict[str, Any]:
+    """Capture a bounded request and monitor process exhaustion during anonymous skill checks."""
+    if skill_discovery and context.signin is not None:
+        raise ValueError("Skill qualification requires an anonymous profile")
     output.mkdir(parents=True, exist_ok=False)
     (output / "stdin.native").write_bytes(b"")
     with (
@@ -138,7 +149,8 @@ def capture(context: TrialContext, command: list[str], output: Path) -> dict[str
             timeout=40,
             output_limit=8 * 1024**2,
             memory_limit=2 * 1024**3,
-            process_limit=32,
+            process_limit=SKILL_CAPTURE_PROCESS_LIMIT if skill_discovery else 32,
+            monitor_active_process_limit=skill_discovery,
             environment=context.controller_environment,
         )
     write_json(output / "process.json", process)
@@ -197,9 +209,14 @@ def initialize_fixture(git: Path, workspace: Path, output: Path) -> None:
             raise ValueError("Owned fixture Git initialization failed; native evidence retained")
 
 
-def comparable_settings(request: dict[str, Any]) -> str:
+RequestIds = set[tuple[str, str]]
+
+
+def comparable_settings(request: dict[str, Any], seen: RequestIds) -> str:
     """Compare every non-message field except validated per-turn identifiers and start time.
 
+    Check freshness before discarding identifiers. The caller shares one set
+    across the whole run, including positive controls and nonadjacent pairs.
     The first native request can omit an empty top-level tools list. Tool
     declarations inside additional_tools messages are compared with the input.
     Preserve unknown fields and distinguish JSON booleans from numeric values.
@@ -244,6 +261,10 @@ def comparable_settings(request: dict[str, Any]) -> str:
             raise ValueError("Unexpected native session metadata")
     except (KeyError, TypeError) as exc:
         raise ValueError("Incomplete native request settings") from exc
+    current = {(key, turn[key]) for key in ("session_id", "turn_id", "context_window_id")}
+    if not seen.isdisjoint(current):
+        raise ValueError("Native request reused a session, turn or context window")
+    seen.update(current)
     for key in (*identities, "window_id"):
         del turn[key]
     meta["x-codex-turn-metadata"] = turn
@@ -253,14 +274,14 @@ def comparable_settings(request: dict[str, Any]) -> str:
 
 def matching_requests(requests: dict[str, dict[str, Any]]) -> bool:
     """Require fresh native sessions and identical settings across paired conditions."""
+    if set(requests) != set(PROMPT_CONDITIONS):
+        return False
+    seen: RequestIds = set()
     try:
-        settings = {condition: comparable_settings(request) for condition, request in requests.items()}
+        settings = {condition: comparable_settings(request, seen) for condition, request in requests.items()}
     except ValueError:
         return False
-    return all(settings[condition] == settings["baseline"] for condition in PAIRED_PROMPT_CONDITIONS) and all(
-        len({request["client_metadata"][key] for request in requests.values()}) == len(requests)
-        for key in ("session_id", "turn_id")
-    )
+    return all(settings[condition] == settings["baseline"] for condition in PAIRED_PROMPT_CONDITIONS)
 
 
 def same_json(left: Any, right: Any) -> bool:

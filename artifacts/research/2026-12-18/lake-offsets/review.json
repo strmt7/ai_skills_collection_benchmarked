@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "5d0892e0e4e0cf4fb5445299f58019a2032ebfb7",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "993371f00ae00a8b93658494a216d266fa0d7916ced52084799bb2e6aa90b96b",
+    "included/improved/skills/azure-datalake-append/SKILL.md": "597229896d6bc382d52c83c73762c5bc644b9cdc036a026d32a01a90d08e72ad",
+    "included/improved/skills/azure-datalake-append/examples/append.py": "1a4d31bc3171b3cae7f1e420f685eae4f0fef6539b3af5742ab22103894218f8"
+  },
+  "artifacts": {
+    "tests.json": "7e72cdaf9374d7d43af9809bfa63cdfa444e2bd093698a7058a29f19ebf6a7d3",
+    "check_append.py": "9a553adeef87d4bcf783b9ad6d46b6955730040c93b86aad3bc52c2f6dc93863",
+    "observed.json": "1f4af2582e237525ddcfc23e1bb596639dd47f00959a33c70232cd98fb071cce"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 140
+    },
+    "Linux": {
+      "passed": 140
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "The real Data Lake Python SDK sent append requests at byte one for boolean True and float 1.5. The updated helper rejects both. Previous observations include only the original calling convention. The new lease path checks committed size before consuming input and propagates the lease through every request. Eleven local transport controls include stale length, append and flush lease failures, and lost flush acknowledgement. Run check_append.py with azure-datalake-append/examples/append.py and the sibling storage-contracts/check_storage.py as positional arguments in the locked storage environment. Both Windows and Linux checked the new controls and earlier storage examples. Both package layouts passed preflight. This does not test remote durability or model performance."
+}

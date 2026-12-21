@@ -1,0 +1,117 @@
+{
+  "groups": [
+    {
+      "name": "present",
+      "requests": 34,
+      "hits": 32,
+      "nonempty": 34,
+      "lost_cases": [
+        6,
+        28
+      ],
+      "newly_empty": []
+    },
+    {
+      "name": "unrelated",
+      "requests": 10,
+      "hits": 0,
+      "nonempty": 7,
+      "lost_cases": [],
+      "newly_empty": [
+        39,
+        42,
+        43
+      ]
+    },
+    {
+      "name": "short",
+      "requests": 8,
+      "hits": 8,
+      "nonempty": 8,
+      "lost_cases": [],
+      "newly_empty": []
+    }
+  ],
+  "scripted_router": {
+    "sessions": 16,
+    "rejected_changes": 24,
+    "report_sha256": "88708973db16259cdda7ea1d4495ce763fdd2942489e51f4285e4320f8650009"
+  },
+  "discovery": {
+    "direct": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "cef2a9f544099c76f776760a1610ae0eceb3ce3c",
+        "skills": 37,
+        "files": 355,
+        "sha256": "62c2cd6e63f5d302624e4ecec218905aa6e2ebfa35c2e6be4b6682a8b55050ce",
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 40,
+        "repeat": 40,
+        "removed": 0
+      },
+      "packet_sha256": "7894d1797fb9cd427371774bc3cae574b52a5801b45dd22b8d149bc6baf33ec6",
+      "responses_sha256": "b8d0a09276d359fd5965be51403c5eb1d0f3c0420faeb2010fd1b0d2b68c18d7"
+    },
+    "library": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "cef2a9f544099c76f776760a1610ae0eceb3ce3c",
+        "skills": 37,
+        "files": 368,
+        "sha256": "51a976c35ceb39552232a6869e932d55d0b472e3f16b2c09f71058567e2a7e0a",
+        "library": true,
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 4,
+        "repeat": 4,
+        "removed": 0
+      },
+      "packet_sha256": "00f2c54f14ccd564a3a4248560c63056727426369377f2985dabe641dd69d469",
+      "responses_sha256": "c070d8f64e6673cd7c23a6e00d43a41646e41797f894feb9be9fcb947c6d6173"
+    }
+  },
+  "exact": 37,
+  "task_comparisons": 104,
+  "medians": {
+    "extra_bytes": 168.0,
+    "plain_ns": 166945550.0,
+    "explained_ns": 168668350.0
+  },
+  "added_bytes_range": [
+    0,
+    169
+  ],
+  "evidence": {
+    "observations.json": "616c25857dea30c148a85255a20d7ea701e3dba48c4d98eec39446e9d9c89be1",
+    "verify_install.py": "aa8082e343548ce26e908e8ba2d1e9c2c0ca55af9ae8b5bbf903a0bc7ef3c7b1",
+    "compatibility.json": "06f0c42b9cc215ea13090d8134a199e00398a77608ab633a620247a41f9aa718"
+  }
+}

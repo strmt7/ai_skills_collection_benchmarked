@@ -372,9 +372,22 @@ Recheck a capture without launching a container.
 The grade reconciles publisher inputs, program and suite identities, case
 outcomes, and native exits. An incorrect reference result leaves sensitivity
 unmeasured. A skipped, missing, or interrupted defect remains in the planned
-count. TestEval's coverage measures code execution and can match even when
-assertions check different behavior. The independent pytest outcomes measure
-whether the suite passes on the reference and detects each prepared defect.
+count. Pytest records a [strict unexpected pass](https://docs.pytest.org/en/stable/reference/reference.html#pytest.mark.xfail)
+as a failure and a non-strict unexpected pass as a pass. The independent
+collector records each pytest call in JUnit and binds the plugin digest to
+the capture. A missing, duplicated or contradictory call on a passing or
+failing case makes that report invalid. Setup skips and errors can occur
+before the call phase. The marker checks consistency within the report.
+It cannot independently attest to the process that produced it. The grader
+preserves both native counts. Either kind of unexpected pass makes the
+variant inconclusive. On the reference it leaves sensitivity unmeasured.
+Use `--require-plugin` when regrading new captures to reject legacy inputs.
+Check the reference and all defect statuses even when the stored grade
+matches. Older reports without the collector marker cannot distinguish non-strict
+unexpected passes from ordinary passes. Recollect them before making that
+distinction. The report alone cannot prove which assertion ran or why the test failed. Review the failure against
+the independent defect witness before interpreting sensitivity. Publisher
+coverage measures execution and can match even when assertions differ.
 
 Admission for a model study still requires a qualified launcher, protected
 submission handoff, and independent defect witnesses for the frozen study.
@@ -427,9 +440,29 @@ Pass the archive digest returned by the seal operation.
 ```
 
 The companion grader reads the complete case inventory from the native
-reference execution and verifies that each defect executed the same cases.
-Each submitted snippet gets its own pytest module. Different or missing case
-inventories make a defect run inconclusive. A failed reference leaves
+reference execution. The serial runner requires each variant to report
+the same cases in the same JUnit order. A changed order can expose shared
+test state even when the program is unchanged. The grader retains counts
+and records `pytest_order_mismatch` as inconclusive, whether the tests
+passed or failed. Check parameter generation and fixture isolation before
+interpreting the result. Matching order alone cannot establish independence.
+The publisher's coverage metrics are unchanged.
+Each submitted snippet gets its own pytest module. At least one case must
+come from each module, with no outside modules. Two tests from the first
+snippet cannot stand in for an uncollected second snippet. On a
+`pytest_snippet_mismatch`, inspect the one-based `missing_snippets` and
+`unexpected_modules` in the reference result. The grade retains the observed
+pytest status, counts and case names. Keep the attempt in its assigned slot
+with sensitivity unmeasured. Module presence alone cannot establish that a
+test exercises the requested behavior.
+
+In the [sealed controls](../artifacts/research/2026-12-15/testeval-snippet-inventory/review.json),
+one submission reached full publisher line coverage and passed two reference
+cases. Both cases came from the first of two snippets. Replay the four native
+examples with `python -m pytest tests/test_collect_testeval_submission.py -k native_snippet_controls`.
+
+Different or missing case inventories on a defect make that run inconclusive.
+A failed reference leaves
 sensitivity unmeasured. The publisher reports its own coverage and
 executability independently. In particular, its pinned evaluator can count
 an assertion failure as executable.

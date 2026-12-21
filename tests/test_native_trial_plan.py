@@ -209,6 +209,23 @@ def test_intervention_assets_cannot_be_repeated_or_carry_extra_values(frozen):
         load(frozen)
 
 
+def test_identical_guidance_under_different_names_is_rejected(frozen):
+    path, plan, _ = frozen
+    plan["condition"] = "candidate"
+    plan["interventions"] = [ref(path.parent / name, b"Same guidance") for name in ("first", "second")]
+    with pytest.raises(ValueError, match="repeat"):
+        load(frozen)
+
+
+def test_prompt_limit_includes_utf8_and_instruction_separator(frozen):
+    path, plan, _ = frozen
+    plan["condition"] = "candidate"
+    plan["interventions"] = [ref(path.parent / "guide", "Ω".encode())]
+    plan["prompt"] = ref(path.parent / "brief", b"x" * (1024**2 - 3))
+    with pytest.raises(ValueError, match="one-MiB"):
+        load(frozen)
+
+
 def test_evaluator_bytes_cannot_be_used_as_subject_instructions(frozen):
     plan = frozen[1]
     task = json.loads(Path(plan["task"]["path"]).read_bytes())

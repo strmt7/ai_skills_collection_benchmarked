@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "9aaef3acdbb771637da69035e4478dc652ce1e85",
+  "source_sha256": {
+    "included/improved/skills/azure-blob-download/SKILL.md": "e4c0b9c6342eb7cc496170257a9826b2fc1a9f5ed9f7dd1f227fd418dbf492b6",
+    "included/improved/skills/azure-blob-download/examples/publish.py": "570ef158e64630189bca370b1e57fc0bc96f85eaa30b480705531f8a9f824fdf",
+    "data/improved_skills_manifest.json": "4a499106427abe2791e16b3ad16f500f797fb6c73c760e7c4a68a016867772b1",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md.json": "4ecab5330977ca07d0e1a99f2f86148924ac2c050b32b4f648bc155d8d17d778",
+    "tests/skill_sdk_replay.py": "b35eac3de10dd1b905134d1b4f4215b0394670e192113df17b82a9ecd0ac65ef",
+    "tests/fixtures/check_blob_publication.py": "b4d876124f2ae30861e5dc859e4f69385d017bcc9ab213cc3e77325dde07f026",
+    "included/improved/skills/azure-blob-download/examples/download.py": "746d3ad4db2c12560dd5fd8d0d7a439ab435645a7989a8f15d59e4afc563bcff",
+    "tests/fixtures/run_offline_checks.py": "8a220309086b21408bbc84d0b0285cd6f235108b1504761a15ad7d418cbab3e7",
+    "artifacts/research/2026-12-18/blob-completion/check_download.py": "bb85f34a4514005a1a9a4e4f31fa341567e2f11e54c2bbc9b84617eff4c9eca4",
+    "artifacts/research/2026-12-18/storage-contracts/check_storage.py": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+    "artifacts/research/2026-12-18/storage-contracts/requirements.lock": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867"
+  },
+  "artifacts": {},
+  "publication_checks_python_windows": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.10",
+    "3.14.11"
+  ],
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_offline_checks.py tests/test_agent_tool_policy.py tests/test_coverage_bundle.py",
+  "passed_per_platform": {
+    "tests.skill_sdk_replay": 19,
+    "tests.test_improved_skills": 63,
+    "tests.test_improvement_ledger": 77,
+    "tests.test_offline_checks": 7,
+    "tests.test_agent_tool_policy": 42,
+    "tests.test_coverage_bundle": 54
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "scope": "Direct overwrite left a partial file after an interrupted transfer. Checked staged replacement with a known SHA-256 digest on real temporary files. Six cases cover multiple SDK ranges, changed content of the same length, interruption, denied replacement, empty creation and malformed digest. Local SDK transport only. No live service or model result."
+}

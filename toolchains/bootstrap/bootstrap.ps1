@@ -29,6 +29,19 @@ $manifest = [IO.File]::ReadAllText($manifestPath) | ConvertFrom-Json
 $spec = if ($Profile -in @('git','codex','supervisor-build')) { @{python='none'; requirements=@()} } else { $manifest.profiles.$Profile }
 if ($Profile -in @('git','codex','supervisor-build') -and -not [string]::IsNullOrEmpty($CommandBase64)) { throw 'The selected tool-only profile cannot execute Python commands' }
 if (-not [string]::IsNullOrEmpty($CredentialEnvironmentBase64) -and [string]::IsNullOrEmpty($CommandBase64)) { throw 'Credential forwarding requires a development command' }
+function Get-CommandProcessLimit([string]$Checkout, [string[]]$Command) {
+    # Skill prompt captures own up to 120 processes. Leave room for the
+    # controller inside the engine's 128-process job.
+    if ($Command[0].StartsWith('-')) { return 64 }
+    $scriptPath = [IO.Path]::GetFullPath([IO.Path]::Combine($Checkout, $Command[0]))
+    if ($scriptPath -eq (Join-Path $Checkout 'tools\qualify_package_activation.py') -or
+        ($scriptPath -eq (Join-Path $Checkout 'tools\qualify_skill_inventory.py') -and
+         $Command -cnotcontains '--check-discovery')) {
+        return 124
+    }
+    return 64
+}
+
 function Forward-CredentialEnvironment([string]$Encoded,$Variables) {
     if ([string]::IsNullOrEmpty($Encoded)) { return }
     if ($Encoded.Length -gt 8192) { throw 'Credential environment declaration exceeds its bound' }
@@ -428,7 +441,7 @@ try {
         $environment['JAVA_HOME']=$javaHome
     }
     if($spec.python -eq '3.13.18') {
-        $archiveHome=Ensure-Tool 'python-archive-helper' $manifest.pythons.'3.14.10' $toolRoot
+        $archiveHome=Ensure-Tool 'python-archive-helper' $manifest.pythons.($manifest.profiles.validation.python) $toolRoot
         $archivePython=Join-Path $archiveHome 'tools/python.exe'
     }
     $pythonHome = Ensure-Tool ('python-' + $spec.python) $manifest.pythons.($spec.python) $toolRoot
@@ -514,8 +527,9 @@ if ([string]::IsNullOrEmpty($CommandBase64)) {
     Forward-CredentialEnvironment $CredentialEnvironmentBase64 $environment
     $arguments = Python-Arguments (Join-Path $rootPath 'tools/_bootstrap_launch.py') (@('--packages',(Native-Path $packages -ForceExtended),'--root',$rootPath,'--') + $command)
     $stdout = Join-Path $logs 'command.stdout.native'; $stderr = Join-Path $logs 'command.stderr.native'
-    Write-Json (Join-Path $logs 'command-resources.json') @{memory_limit_bytes=$commandMemoryBytes; wall_time_limit_seconds=1800; output_limit_bytes=16777216; process_limit=64; scope='Declared development-command budget; nested operations retain their own limits'}
-    $process = [SkillsBootstrap.OwnedProcess]::Run($python,$arguments,$rootPath,$environment,$stdout,$stderr,1800,16777216,$commandMemoryBytes,64)
+    $commandProcessLimit = Get-CommandProcessLimit $rootPath $command
+    Write-Json (Join-Path $logs 'command-resources.json') @{memory_limit_bytes=$commandMemoryBytes; wall_time_limit_seconds=1800; output_limit_bytes=16777216; process_limit=$commandProcessLimit; scope='Declared development-command budget; nested operations retain their own limits'}
+    $process = [SkillsBootstrap.OwnedProcess]::Run($python,$arguments,$rootPath,$environment,$stdout,$stderr,1800,16777216,$commandMemoryBytes,$commandProcessLimit)
     Write-Json (Join-Path $logs 'command.process.json') $process
     [Console]::Out.Write([IO.File]::ReadAllText($stdout,$utf8)); [Console]::Error.Write([IO.File]::ReadAllText($stderr,$utf8))
     if ($null -ne $process.termination_reason -or $process.active_processes_after_cleanup -ne 0) { throw "Development command did not complete normally; retained diagnostics: $logs" }

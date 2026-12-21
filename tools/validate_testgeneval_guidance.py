@@ -306,6 +306,7 @@ def check_attempt(
         used.add(log)
         check_log(data[log], native, row["publisher_summary"])
         result.update(inspect_sessions(data[log], native))
+        result.update(rebuilt_pass=native["tests_passed"], unfiltered_pass=native["unfiltered_tests_passed"])
     return used, result
 
 

@@ -40,8 +40,14 @@ def _packet(files: dict[str, bytes]) -> Record:
 
 
 def _drafts(schedule: list[Record]) -> dict[tuple[int, str], bytes]:
+    """Keep the original draft lookup used by archived revision replays."""
+    return _graded_drafts(schedule)[0]
+
+
+def _graded_drafts(schedule: list[Record]) -> tuple[dict[tuple[int, str], bytes], dict[str, Record]]:
     """Recover every draft from the verified response, retaining repeated predictions."""
     drafts = {}
+    grades = {}
     slots = iter(sorted(schedule, key=lambda row: history.STUDIES.index(row["study"])))
     for index, name in enumerate(history.STUDIES, 1):
         path = history.ROOT / name
@@ -62,8 +68,49 @@ def _drafts(schedule: list[Record]) -> dict[tuple[int, str], bytes]:
                 prediction = parts[1] if len(parts) > 1 else "compilation error"
                 drafts[case, label] = prediction.encode()
                 same(digest(prediction.encode()), slot["draft_sha256"], "extracted submission")
+                grades[f"case-{case}/{label}"] = {
+                    field: verified[key].get(field) for field in ("file_compiles", "rebuilt_pass", "unfiltered_pass")
+                }
     same(len(drafts), len(schedule), "schedule length")
-    return drafts
+    return drafts, grades
+
+
+def _grade_counts(rows: list[Record]) -> Record:
+    intact = [row["outcome"] in ("clean", "passed_with_exclusions") for row in rows]
+    return {
+        "total": len(rows),
+        "rebuilt_pass": sum(row["rebuilt_pass"] for row in rows),
+        "intact_pass": sum(intact),
+        "unfiltered_pass": sum(row["unfiltered_pass"] for row in rows),
+        "rebuilt_pass_intact_fail": sum(row["rebuilt_pass"] and not ok for row, ok in zip(rows, intact, strict=True)),
+        "rebuilt_pass_uncompilable": sum(row["rebuilt_pass"] and not row["file_compiles"] for row in rows),
+    }
+
+
+def compare_grades(schedule: list[Record], results: dict[str, Record]) -> Record:
+    """Keep every attempt and summarize repeated predictions only when the grades agree."""
+    groups: dict[tuple[str, ...], list[str]] = {}
+    fields = ("file_compiles", "rebuilt_pass", "unfiltered_pass")
+    keys = [f"case-{slot['case']}/{slot['name']}" for slot in schedule]
+    same(sorted(keys), sorted(results), "grade roster")
+    for key, slot in zip(keys, schedule, strict=True):
+        row = results[key]
+        same(row["draft_sha256"], slot["draft_sha256"], "graded prediction")
+        require(all(type(row.get(field)) is bool for field in fields), f"Missing or invalid grade for {key}")
+        identity = tuple(slot[k] for k in ("project", "task", "base", "patch", "image", "draft_sha256"))
+        groups.setdefault((*identity, row["python"], row["pytest"]), []).append(key)
+    repeats = sorted(sorted(group) for group in groups.values() if len(group) > 1)
+    conflicts = [
+        group
+        for group in repeats
+        if len({tuple(results[key][field] for field in (*fields, "outcome")) for key in group}) != 1
+    ]
+    return {
+        "attempts": _grade_counts(list(results.values())),
+        "distinct": None if conflicts else _grade_counts([results[group[0]] for group in groups.values()]),
+        "repeats": repeats,
+        "conflicts": conflicts,
+    }
 
 
 def _terminal_counts(output: bytes) -> Counter[str]:
@@ -227,12 +274,53 @@ def fault_detections(reference: Record, altered: Record) -> list[str]:
     A failure on both versions supplies no evidence of detection.
     """
     before, after = _executed_items(reference), _executed_items(altered)
+    draft = reference.get("draft_sha256")
+    require(
+        isinstance(draft, str)
+        and re.fullmatch("[a-f0-9]{64}", draft) is not None
+        and draft == altered.get("draft_sha256"),
+        "Fault comparison requires identical draft bytes",
+    )
     require(before.keys() == after.keys(), "Fault changed the test roster")
+    require(
+        all(run.get("execution_order_changed", False) is False for run in (reference, altered))
+        and list(before) == list(after),
+        "Fault comparison requires identical serial test order",
+    )
     for phases in (before, after):
         require(
             all(events in (_PASS, _FAIL) for events in phases.values()), "Fault pair has exclusions or fixture errors"
         )
     return sorted(key for key, events in before.items() if events == _PASS and after[key] == _FAIL)
+
+
+def compare_faults(
+    before: Record, before_faults: dict[str, Record], after: Record, after_faults: dict[str, Record]
+) -> Record:
+    """Compare two drafts against the same independently verified, named faults.
+
+    A fault remains detected if any test still witnesses it. Retain all node
+    IDs so a replacement witness can be distinguished from a lost detection.
+    Never drop a fault from the denominator when its evidence is incomplete.
+    """
+    require(
+        bool(before_faults)
+        and before_faults.keys() == after_faults.keys()
+        and all(isinstance(name, str) and name and name == name.strip() for name in before_faults),
+        "Expected the same nonempty set of named faults",
+    )
+    witnesses = {
+        name: {
+            "before": fault_detections(before, before_faults[name]),
+            "after": fault_detections(after, after_faults[name]),
+        }
+        for name in sorted(before_faults)
+    }
+    return {
+        "lost_faults": [name for name, row in witnesses.items() if row["before"] and not row["after"]],
+        "gained_faults": [name for name, row in witnesses.items() if row["after"] and not row["before"]],
+        "witnesses": witnesses,
+    }
 
 
 def compare_items(before: Record, after: Record) -> Record:
@@ -424,7 +512,7 @@ def verify(folder: Path = STUDY, *, focus: str | None = None) -> Record:
     same(digest(raw), SCHEDULE, "frozen schedule")
     plan = decode(raw)
     schedule = plan["schedule"]
-    drafts = _drafts(schedule)
+    drafts, grades = _graded_drafts(schedule)
     archive_path = folder / "native.zip"
     require(archive_path.stat().st_size <= 2**21, "Oversized archive")
     same(digest(archive_path.read_bytes()), ARCHIVE, "archived observations")
@@ -447,6 +535,9 @@ def verify(folder: Path = STUDY, *, focus: str | None = None) -> Record:
     for n in range(1, len(history.FRAME) + 1):
         results.update(_case(n, schedule, drafts, data, files, plan["controls"]))
     same(len(results), len(schedule), "attempt count")
+    for key, row in results.items():
+        row.update(grades[key])
+    comparison = compare_grades(schedule, results)
     if focus is not None:
         require(focus in results, "Unknown attempt. Choose a key from the JSON attempts object.")
         row = results[focus]
@@ -472,7 +563,12 @@ def verify(folder: Path = STUDY, *, focus: str | None = None) -> Record:
             "sampled_errors": dict(Counter(failure["error"] for row in rows for failure in row["failures"])),
             "omitted_failures": sum(row["omitted_failures"] for row in rows),
         }
-    return {"studies": studies, "unique_files": len(set(drafts.values())), "attempts": results}
+    return {
+        "studies": studies,
+        "unique_files": len(set(drafts.values())),
+        "comparison": comparison,
+        "attempts": results,
+    }
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -488,7 +584,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--check", required=True, action="store_true", help="Rebuild the observation report from the retained evidence"
     )
     parser.add_argument("--json", action="store_true", help="Include per-file observations")
-    parser.add_argument("--focus", metavar="ATTEMPT", help="Show one diagnostic and bounded draft excerpt as JSON")
+    view = parser.add_mutually_exclusive_group()
+    view.add_argument("--focus", metavar="ATTEMPT", help="Show one diagnostic and bounded draft excerpt as JSON")
+    view.add_argument("--summary", action="store_true", help="Show study totals and grade comparisons as compact JSON")
     return parser
 
 
@@ -521,7 +619,9 @@ def main(argv: list[str] | None = None) -> int:
         zipfile.BadZipFile,
     ) as exc:
         errors.append(str(exc))
-    if args.json or args.focus is not None:
+    if args.summary:
+        report.pop("attempts", None)
+    if args.json or args.summary or args.focus is not None:
         print(json.dumps({"ok": not errors, "errors": errors, **report}))
     else:
         for name, row in report.get("studies", {}).items():

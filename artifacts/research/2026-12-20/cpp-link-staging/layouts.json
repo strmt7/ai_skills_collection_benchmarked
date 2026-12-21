@@ -1,0 +1,63 @@
+{
+  "layouts": {
+    "direct": {
+      "makefile_sha256": "2d250eba08315ca75b1cf7e4de401ac605b48375e6f53d036877eb82932e774e",
+      "portable": 93,
+      "manifest_sha256": "13b07b67cd43effc989990dc6178ebb7094c47bb27eedd01abc2d7c0167320c0",
+      "checked": [
+        "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md"
+      ]
+    },
+    "library": {
+      "makefile_sha256": "2d250eba08315ca75b1cf7e4de401ac605b48375e6f53d036877eb82932e774e",
+      "portable": 93,
+      "manifest_sha256": "7b6381257b1457f62ebea355cc6a8c6bedbb96302b3516ef303dd2bacf408822",
+      "checked": [
+        "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md"
+      ]
+    },
+    "inline": {
+      "makefile_sha256": "2d250eba08315ca75b1cf7e4de401ac605b48375e6f53d036877eb82932e774e",
+      "portable": 93,
+      "manifest_sha256": "ecaed41735eafed3e2b847e451bd0b071d1c5efef758640cef584153288da818",
+      "checked": [
+        "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md"
+      ]
+    }
+  },
+  "interruption": {
+    "interrupted": true,
+    "preserved": true,
+    "retry_exit": 11,
+    "current": true
+  },
+  "interruption_script_sha256": "b5d9e4e2791de8213ddbcbd25bf021d1afe0c353d6f64647025abb25584d5e7b",
+  "linux_controls": [
+    "test_distinct_extensions_keep_same_stem_objects_separate",
+    "test_executable_name_cannot_collide_with_object_directory",
+    "test_failed_configuration_cannot_replace_the_last_dependency_graph",
+    "test_failed_exclusive_copy_removes_its_incomplete_destination",
+    "test_failed_link_never_publishes_partial_or_stale_output",
+    "test_link_only_flags_and_failed_rebuilds",
+    "test_linker_failure_is_preserved_and_no_test_target_is_invented",
+    "test_local_link_inputs_relink_without_recompilation",
+    "test_missing_template_never_creates_output",
+    "test_no_overwrite_invalid_name_and_freshness_check",
+    "test_partial_flag_change_does_not_mark_other_objects_current",
+    "test_removed_source_and_backdated_replacement_change_the_program",
+    "test_runtime_flags_reach_compilation_and_linking",
+    "test_scaffold_can_use_an_exclusive_copy_when_links_are_unavailable",
+    "test_transitive_header_change_rebuilds_and_unchanged_graph_does_not",
+    "test_write_failure_leaves_the_destination_available_for_retry"
+  ],
+  "order": {
+    "program_exit_codes": [
+      7,
+      29,
+      29
+    ],
+    "missing_repeat_failed": true,
+    "previous_executable_preserved": true,
+    "makefile_sha256": "2d250eba08315ca75b1cf7e4de401ac605b48375e6f53d036877eb82932e774e"
+  }
+}

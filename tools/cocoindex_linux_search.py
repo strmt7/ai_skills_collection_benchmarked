@@ -387,6 +387,31 @@ def search_summary(report: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``cocoindex_linux_search.py``.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=provider.ROOT, help="Git project to index")
+    parser.add_argument("--uv", type=Path, help="Trusted uv executable. Defaults to uv on PATH.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    index = commands.add_parser("index")
+    index.add_argument("--prefix", action="append", required=True)
+    search = commands.add_parser("search")
+    search.add_argument("--query", required=True)
+    search.add_argument("--path", action="append", default=[])
+    search.add_argument("--limit", type=int, choices=range(1, 21), default=5)
+    search.add_argument("--summary", action="store_true", help="Print source locations and the complete receipt path.")
+    for command in (index, search):
+        command.add_argument("--corpus", type=Path, required=True)
+        command.add_argument("--output", type=Path)
+    return parser
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run local CPU indexing or source-verified search and print the result.
 
@@ -409,20 +434,7 @@ def main(argv: list[str] | None = None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
     if arguments[:1] == ["_worker"]:
         return worker(arguments[1:])
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=provider.ROOT, help="Git project to index")
-    parser.add_argument("--uv", type=Path, help="Trusted uv executable. Defaults to uv on PATH.")
-    commands = parser.add_subparsers(dest="command", required=True)
-    index = commands.add_parser("index")
-    index.add_argument("--prefix", action="append", required=True)
-    search = commands.add_parser("search")
-    search.add_argument("--query", required=True)
-    search.add_argument("--path", action="append", default=[])
-    search.add_argument("--limit", type=int, choices=range(1, 21), default=5)
-    search.add_argument("--summary", action="store_true", help="Print source locations and the complete receipt path.")
-    for command in (index, search):
-        command.add_argument("--corpus", type=Path, required=True)
-        command.add_argument("--output", type=Path)
+    parser = build_parser()
     args = parser.parse_args(arguments)
     try:
         result = execute(args)

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "cdc1afe4889dd19161540da955662f190675aacb",
+  "source_sha256": {
+    "tools/qualify_worker_discovery.py": "b7a370102663786822cafebc99700e3a734480c76dc900bf7f27615e5c648173",
+    "tools/_worker_request_check.py": "56f355becad226cd0f2ed4cd241af215d20a88d9d3c222e92ee10a29806325c4",
+    "tests/test_worker_requests.py": "dcd404af3fc4e68eb4f10fc1034e7e6b45f16618c40341b1d2960853c3b3eea3",
+    "docs/native-benchmark-controller.md": "8d2252dffb56d171386c3339806d4b83b5d156da3a1ead3a430fcc7c4c0e9752"
+  },
+  "prior_sha256": {
+    "tools/qualify_worker_discovery.py": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+    "tools/_worker_request_check.py": "6c12902c6a14bd3e855af4aeb6424d90e4f06ca167c6b242ef5ad2a236fbc523",
+    "tests/test_worker_requests.py": "578273f79039aaac11829e26f4d58a6e2eb6ac89b1f1b26924d9b5c8d9405c2f",
+    "docs/native-benchmark-controller.md": "c65fe9ce9bdb1ebbc88804205b2b95908e3afb7801ba837922e4f2af3268c882"
+  },
+  "artifacts": {
+    "README.md": "ff027903c4c202d6e0b2c9fbe19568890a1c141776ac9a248a59de3235a21518",
+    "controls.json": "88e43b26ed477af2c33acb0bc630c106f4e3475202063485db866000d3eadba6"
+  },
+  "sources": [
+    {
+      "native_url": "https://raw.githubusercontent.com/openai/codex/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/ext/skills/src/host_roots.rs",
+      "native_result_sha256": "d7953ff32d11406d81a45fea00b56bbb1c2afa89e932d7bf00d64396f3e43b93",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

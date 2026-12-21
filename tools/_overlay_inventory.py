@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections.abc import Iterable, Iterator
 from pathlib import PurePosixPath
@@ -12,6 +13,34 @@ from _trial_protocol import relative_path
 from build_catalog import sha256_normalized_bytes
 
 MANIFEST_PATH = "data/improved_skills_manifest.json"
+ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+
+
+def frontmatter_errors(meta: dict[str, Any], directory: str) -> list[str]:
+    """Apply the same maintained-skill contract before refreshing hashes or exporting a wrapper."""
+    errors = []
+    name = meta.get("name")
+    if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", name) or len(name) > 64:
+        errors.append("invalid skill name")
+    elif name != directory:
+        errors.append("skill name differs from directory")
+    description = meta.get("description")
+    if not isinstance(description, str) or not description.strip() or len(description) > 1024:
+        errors.append("invalid description")
+    if meta.keys() - ALLOWED_FIELDS:
+        errors.append("unsupported frontmatter fields")
+    metadata = meta.get("metadata", {})
+    if not isinstance(metadata, dict) or not all(
+        isinstance(key, str) and isinstance(value, str) for key, value in metadata.items()
+    ):
+        errors.append("metadata must contain string keys and values")
+    if "compatibility" in meta:
+        value = meta["compatibility"]
+        if not isinstance(value, str) or not value.strip() or len(value) > 500:
+            errors.append("compatibility must contain 1 to 500 characters and cannot be blank")
+    if "allowed-tools" in meta and not isinstance(meta["allowed-tools"], str):
+        errors.append("allowed-tools must be a string")
+    return errors
 
 
 def has_supported_manifest_version(manifest: Any) -> bool:
@@ -60,6 +89,11 @@ def canonical_package_path(name: Any) -> bool:
     )
 
 
+def original_bytes_match(item: dict[str, Any], data: bytes) -> bool:
+    """Compare the preserved copy before catalog whitespace normalization."""
+    return hashlib.sha256(data).hexdigest() == item.get("original_raw_sha256")
+
+
 def committed_overlay(manifest: Any, skill_id: str) -> dict[str, Any]:
     """Resolve a selected record and its declared committed inventory.
 
@@ -98,6 +132,9 @@ def committed_overlay(manifest: Any, skill_id: str) -> dict[str, Any]:
         raise ValueError(f"{skill_id}: complete recorded package file hashes required")
     if not original.startswith(prefix) or original.removeprefix(prefix) not in declared:
         raise ValueError(f"{skill_id}: original provenance must be a declared package file")
+    original_digest = item.get("original_raw_sha256")
+    if not isinstance(original_digest, str) or not re.fullmatch(r"[0-9a-f]{64}", original_digest):
+        raise ValueError(f"{skill_id}: missing or invalid original_raw_sha256 in the committed overlay manifest")
     return item
 
 
@@ -121,7 +158,7 @@ def verified_overlay_files(
     Raises
     ------
     ValueError
-        If a Git entry or its normalized hash differs from the inventory.
+        If an entry, normalized hash or original byte digest differs from the inventory.
     """
     skill_id = item["skill_id"]
     prefix = item["overlay_path"] + "/"
@@ -133,6 +170,8 @@ def verified_overlay_files(
             raise ValueError(f"{skill_id}: committed package inventory differs from the manifest")
         if sha256_normalized_bytes(data) != declared[name]:
             raise ValueError(f"{skill_id}: committed package bytes differ from the normalized digest for {name}")
+        if path == item["original_path"] and not original_bytes_match(item, data):
+            raise ValueError(f"{skill_id}: original provenance bytes differ from the recorded SHA-256")
         seen.add(name)
         yield path, mode, blob, data
     if seen != declared.keys():

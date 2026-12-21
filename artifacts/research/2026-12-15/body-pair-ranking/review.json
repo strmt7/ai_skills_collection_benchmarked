@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_base_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Measure changes in the first three suggested skills on two disjoint groups of SkillRet training requests. Replay ordered lists and relevance outcomes. No model evaluation.",
+  "source_sha256": {
+    "docs/installation.md": "06bcf9ccf3fbac0eb4f3d2ecbb33d8343b9600559f039f9952cfdd38131d17a3",
+    "tests/test_package_ranking.py": "8a8e0ac38c73cd0da60f4e9f0fbdc4f03731d3c648e71354fbcd5b8d6fa83bd7",
+    "tools/_installed_search.py": "4be12f3b423b27758446079efef92a31429ac587d7875eb68eab4ef9653fcbd2",
+    "tools/_package_library.py": "66f9b13d49cb80319b5c4f0fde4e601920297b7f5056814fbc61834492b56ec6",
+    "tools/_package_ranking.py": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8",
+    "tools/package_skills.py": "7ac1390700116b4fc4b534d2edcdff64252c34c51a212abfd74f4fecddfc3ca8"
+  },
+  "artifacts": {
+    "REPRODUCE.md": "37f1ed94d38bdac030b1d6ae964899ab2cb7273a1ab8f9ce7f6a8596c3914d18",
+    "hits.tsv": "23885e55fd1891cfa79d77ebb1951e09a4b3d75c050cbf2eb522bcf289f7a2e8",
+    "protocol.md": "53951f082bdfc7c128330a049837d8b6f5d536625746c25180413bbc111bedc6",
+    "results.json": "c88eff31cd26e0964fec4bbabc90b659f6a3f9be0edde1d89722693aa5a71296",
+    "verify.py": "bca65e9e3b5a351aa192440efa4ec8109a94de66b5383de6402c657d2c97b5b1"
+  },
+  "code_read_ranges": [
+    {
+      "path": "docs/installation.md",
+      "first_line": 52,
+      "last_line": 66,
+      "sha256": "06bcf9ccf3fbac0eb4f3d2ecbb33d8343b9600559f039f9952cfdd38131d17a3"
+    },
+    {
+      "path": "docs/installation.md",
+      "first_line": 148,
+      "last_line": 160,
+      "sha256": "06bcf9ccf3fbac0eb4f3d2ecbb33d8343b9600559f039f9952cfdd38131d17a3"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 1,
+      "last_line": 77,
+      "sha256": "66f9b13d49cb80319b5c4f0fde4e601920297b7f5056814fbc61834492b56ec6"
+    },
+    {
+      "path": "tools/_package_ranking.py",
+      "first_line": 1,
+      "last_line": 288,
+      "sha256": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "first_line": 1,
+      "last_line": 216,
+      "sha256": "8a8e0ac38c73cd0da60f4e9f0fbdc4f03731d3c648e71354fbcd5b8d6fa83bd7"
+    }
+  ],
+  "reproduction": "python -I -B artifacts/research/2026-12-15/body-pair-ranking/verify.py",
+  "costs": {
+    "reusable_index": {
+      "previous": {
+        "source": "599601e1f3ec30ef0cf9ea3518abd0dbeda3dc80d3db551a8bc86e4bc0db79bb",
+        "python": "3.14.10",
+        "build": 7.339564900001278,
+        "runs": [
+          {
+            "count": 4096,
+            "top10": "2d1c1f8e04e3a638c136d1e056c0d8fc0a22541a51e742055d704e3afc5e4087",
+            "seconds": 85.69893540012708,
+            "peak_bytes": 477982720
+          },
+          {
+            "count": 4096,
+            "top10": "16be6f9e3870e655062e3fc258051c11816315ae1e9af3cddd9cfef36efb69da",
+            "seconds": 84.79769199995644,
+            "peak_bytes": 477982720
+          }
+        ],
+        "build_peak_bytes": 477507584
+      },
+      "current": {
+        "source": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8",
+        "python": "3.14.10",
+        "build": 13.647754800000257,
+        "runs": [
+          {
+            "count": 4096,
+            "top10": "57a24f97a379db71ae17a25a430009a326432ab36922a94782cbbb100d00aadb",
+            "seconds": 91.70780869984083,
+            "peak_bytes": 695373824
+          },
+          {
+            "count": 4096,
+            "top10": "8736f9d31d7842bc5bb445e79483c543568f8388182336f4408d29e58ae86945",
+            "seconds": 87.2320730999927,
+            "peak_bytes": 695373824
+          }
+        ],
+        "build_peak_bytes": 695373824
+      }
+    },
+    "one_request": [
+      {
+        "source": "599601e1f3ec30ef0cf9ea3518abd0dbeda3dc80d3db551a8bc86e4bc0db79bb",
+        "before": 43958272,
+        "after": 47796224,
+        "requests": 16,
+        "median": 0.3283194999985426
+      },
+      {
+        "source": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8",
+        "before": 43745280,
+        "after": 48189440,
+        "requests": 16,
+        "median": 0.30396104999999807
+      },
+      {
+        "source": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8",
+        "before": 43757568,
+        "after": 47849472,
+        "requests": 16,
+        "median": 0.3201579500000662
+      },
+      {
+        "source": "599601e1f3ec30ef0cf9ea3518abd0dbeda3dc80d3db551a8bc86e4bc0db79bb",
+        "before": 43950080,
+        "after": 47681536,
+        "requests": 16,
+        "median": 0.2781943500012858
+      }
+    ],
+    "units": "Times in seconds. Peak process working set in bytes. Single requests use in-memory catalog documents."
+  },
+  "limitations": [
+    "Training requests share a document corpus. Similar topics may occur on both sides of the split.",
+    "Rankings measure discovery. Agent activation, task success and model comparisons require independent trials."
+  ]
+}

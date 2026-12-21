@@ -1,16 +1,8 @@
 # Agent tool execution reference
 
-Use the [mandatory tool policy](agent-tools.md) to choose the required tools and
-check task completion. Follow this reference for setup and receipt details.
+See [Agent tools](agent-tools.md) for selection. Set up only the tools you need.
 
 ## Source-bound execution
-
-The required roles match the inspected FlitzZip setup: Caveman governs internal
-communication, CocoIndex Code routes broad navigation and Crawl4AI reads web
-pages. FlitzZip permits documented alternatives after a crawler restriction;
-this collection follows its owner's stricter no-bypass policy. Restore a failed
-required provider before dependent work. The native API/archive transport
-exception below remains explicit.
 
 Caveman is an instruction overlay and needs no external runtime, hooks, plugin
 installer or worker agents. Read the local skill and preserve normal public
@@ -80,11 +72,8 @@ the browser before it activates a profile. Use `check` to verify the active
 profile and `crawl` to capture a public page with new result destinations.
 [Linux installation](../toolchains/crawl4ai/README.md#install-and-use-on-linux-x86_64) · [Native setup replay](../artifacts/research/2026-12-02/linux-crawler-setup/reproduce.py)
 
-If a required provider is unavailable or stale, diagnose and disclose the exact
-limitation, then restore it before dependent work. Do not bypass a mandatory tool.
-Broad navigation must wait for CocoIndex Code; `rg` is not a substitute for its
-required search. Failed crawling does not admit another reader or search snippets
-as page content. Continue only independent work outside the affected operation.
+If a provider fails, preserve the error. A substitute must independently
+satisfy the task. Search snippets cannot establish page contents.
 
 These tools are development aids, not catalog runtime dependencies. Keep browser,
 model and index caches out of Git. Do not automatically install unpinned extras,
@@ -98,7 +87,7 @@ an omitted policy link in any catalog entrypoint. Generated entrypoints inherit
 this requirement from their generator; regeneration must preserve it. Audited
 upstream mirrors remain unchanged.
 
-Before accepting task completion, validate the job's evidence independently:
+To verify a recorded claim, run
 
 ```text
 python tools/validate_agent_tool_policy.py --execution-receipt <receipt> --json
@@ -106,9 +95,11 @@ python tools/validate_agent_tool_policy.py --execution-receipt <receipt> --json
 
 This checks the supplied receipt without traversing the entire catalog.
 Use both flags to check task evidence and repository routing together.
-Declare `schema_version: 1`, `source_root`,
-and boolean `task_scope.broad_navigation` and `task_scope.web_research` values.
-Record `caveman.applied: true` and the local skill's exact `skill_sha256`.
+Use `schema_version: 2` and the absolute checkout path in `source_root`.
+Include only the tools used. Unknown fields and incomplete claims fail.
+For Caveman, include `caveman.applied: true` and the local skill's exact
+`caveman.skill_sha256`. Version 1 receipts still require Caveman and both
+boolean `task_scope` flags (`broad_navigation` and `web_research`).
 For broad navigation, `cocoindex_code` supplies the actual search JSON's absolute
 `path`, `sha256` and isolated `corpus` path. The validator uses the result limit
 recorded in the native request. For web research, `crawl4ai` supplies
@@ -127,7 +118,7 @@ scope review remain reviewable agent assertions, not independent observation.
 
 This is an executable repository contract, not a way to observe arbitrary
 external agents' internal behavior. Review actual task receipts before accepting
-claims of CocoIndex or Crawl4AI use. Caveman application is an agent obligation;
+claims of CocoIndex or Crawl4AI use. Caveman use is self-reported and
 a file hash cannot measure communication quality. Tool use does not prove skill
 efficacy, runtime readiness, security completeness or benchmark superiority.
 

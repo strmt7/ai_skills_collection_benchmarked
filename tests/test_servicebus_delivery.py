@@ -91,6 +91,45 @@ def test_failed_effect_rolls_back_deduplication_record(tmp_path: Path) -> None:
     assert record_scan(db, "02", "blue") is Outcome.COMMITTED
 
 
+@pytest.mark.parametrize("operation", ["INSERT", "UPDATE"])
+def test_silently_ignored_effect_cannot_settle_or_block_replay(tmp_path: Path, operation: str) -> None:
+    db = tmp_path / "scans.db"
+    receiver = _receiver()
+    initial = int(operation == "UPDATE")
+    record_scan(db, "01", "red" if initial else "blue")
+
+    async def handle(_message: object) -> object:
+        return record_scan(db, "02", "red")
+
+    with closing(sqlite3.connect(db)) as check:
+        check.execute(f"CREATE TRIGGER skip BEFORE {operation} ON totals BEGIN SELECT RAISE(IGNORE); END")
+        with pytest.raises(RuntimeError, match="total"):
+            asyncio.run(settle(receiver, object(), handle))
+        assert not receiver.mock_calls
+        assert check.execute("SELECT operation_id FROM scans").fetchall() == [("01",)]
+        check.execute("DROP TRIGGER skip")
+    assert asyncio.run(settle(receiver, object(), handle)) is Outcome.COMMITTED
+    assert record_scan(db, "02", "red") is Outcome.DUPLICATE
+    with closing(sqlite3.connect(db)) as check:
+        assert check.execute("SELECT quantity FROM totals WHERE item='red'").fetchall() == [(initial + 1,)]
+
+
+@pytest.mark.parametrize("path", [b"", b":memory:", Path("file::memory:?cache=shared"), Path("file:queue?mode=memory")])
+def test_temporary_or_uri_store_cannot_confirm_delivery(
+    path: object, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    receiver = _receiver()
+
+    async def handle(_message: object) -> object:
+        return record_scan(path, "01", "tea")
+
+    with pytest.raises(ValueError, match="persistent"):
+        asyncio.run(settle(receiver, object(), handle))
+    assert not receiver.mock_calls
+    assert not list(tmp_path.iterdir())
+
+
 def test_two_workers_can_claim_one_operation_only_once(tmp_path: Path) -> None:
     db = tmp_path / "scans.db"
     with ThreadPoolExecutor(max_workers=2) as workers:

@@ -80,6 +80,47 @@ def test_missing_pairs_cannot_award_wins_or_disappear(reason: str) -> None:
     assert result["cohorts"]["excluding_marshmallow"]["mean_recall"]["maintained"] == 0.5
 
 
+def test_equal_recall_can_hide_different_detections_on_the_same_run() -> None:
+    packet = _packet()
+    packet["observations"][-1]["detected"] = [3]
+    cohorts = bench.analyze(FRAME, packet)["cohorts"]
+    full = cohorts["canonical"]
+    assert full["maintained_minus"]["karpathy"]["mean_delta"] == 0
+    assert full["paired_fault_counts"]["karpathy"] == {
+        "both": 5,
+        "maintained_only": 1,
+        "reference_only": 1,
+        "neither": 17,
+        "unobserved": 0,
+    }
+    assert cohorts["excluding_marshmallow"]["paired_fault_counts"]["karpathy"] == {
+        "both": 3,
+        "maintained_only": 0,
+        "reference_only": 0,
+        "neither": 12,
+        "unobserved": 0,
+    }
+
+
+def test_missing_repeated_faults_are_counted_once_per_pair_and_per_reference() -> None:
+    packet = _packet()
+    for row in packet["observations"]:
+        if row["problem"] == "large" and row["run"] == 2 and row["arm"] != "karpathy":
+            row.update(status="timeout", detected=None)
+        if row["problem"] == "small" and row["run"] == 3 and row["arm"] == "ordinary":
+            row.update(status="not_run", detected=None)
+    counts = bench.analyze(FRAME, packet)["cohorts"]["canonical"]["paired_fault_counts"]
+    assert counts["ordinary"] == {
+        "both": 0,
+        "maintained_only": 5,
+        "reference_only": 8,
+        "neither": 6,
+        "unobserved": 5,
+    }
+    assert counts["karpathy"]["unobserved"] == 4
+    assert sum(counts["karpathy"].values()) == 24
+
+
 def test_one_missing_reference_only_blocks_its_own_contrast() -> None:
     packet = _packet()
     packet["observations"][0].update(status="timeout", detected=None)
@@ -165,6 +206,8 @@ def test_complete_schedule_without_measurements_is_not_a_score(
     assert bench.main(["--check", "--observations", str(path)]) == 0
     result = json.loads(capsys.readouterr().out)["analysis"]
     assert result["status_counts"]["ordinary"] == {"not_run": 300}
+    for counts in result["cohorts"]["canonical"]["paired_fault_counts"].values():
+        assert counts["unobserved"] == sum(counts.values()) == 365 * 3
     assert result["cohorts"]["excluding_marshmallow"]["problems"] == 96
     full = result["cohorts"]["canonical"]
     assert set(full["mean_recall"].values()) == {None}

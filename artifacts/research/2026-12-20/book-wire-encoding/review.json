@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "62c884bf22486ed37bcf5cc6bb153b6509068aab",
+  "source_sha256": {
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "39cb02576120937c7dca976c3082971177b20c7847e177540555b8d9e2710214",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "b812b9668437ac24114a7f1d66484590014a8397b3366142a25622bd407d4b6d",
+    "tests/fixtures/check_book_media.py": "cb1d4d7538f596198ff8aee54904713802b5a437755098e540192b3beb53caf5",
+    "tests/skill_sdk_replay.py": "4df1e8e072b25c7adeb415fb9c4c82440608af2102c47c8416a258e7a71a0482",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json": "6312aeda7855bbe98c43aa747e15dbb93b70590c7bd168590e4017032134e10f",
+    "data/improved_skills_manifest.json": "2ee3875f798ad801a6fb4e3ea1937be6154c443bebf137bcefea26e5e3c44a42",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_offline_checks.py": "ae333ba25e8e4a67a213d2158e93da417671ec2baa2adca00ce282fa80f8721d",
+    "tests/test_skill_contract_examples.py": "07e10419fa7b51ac95988b518229643d2e6232a90c9aa331147c7015eb52f8ba",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "artifacts/research/2026-12-18/book-responses/requirements.lock": "ac90204d98c4cc14411f1aece81c7b6424fb311d590bc342d3cfdae39d744266",
+    "tests/fixtures/run_offline_checks.py": "8a220309086b21408bbc84d0b0285cd6f235108b1504761a15ad7d418cbab3e7",
+    "tools/package_skills.py": "86c9673cfcefd8b20d493160f96b49387af71bc9ec0d1edfff95bb2bf3cd6b7a"
+  },
+  "artifacts": {
+    "layouts.json": "690c8477d211750ed12d76b2a1a636c06de0c0d0f74cbfa5493ea3f0a4579dce"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_offline_checks.py tests/test_skill_contract_examples.py",
+  "platforms": {
+    "Windows": {
+      "passed": 255
+    },
+    "Linux": {
+      "passed": 255
+    }
+  },
+  "scope": "The original example accepted all twelve UTF-16 and UTF-32 requests in the new Windows control. Both hosts checked POST and PATCH rejection before persistence, revision stability, literal UTF-8 round trips and an optional leading UTF-8 signature. On Windows the five media checks also passed against byte-identical example files from three maintained layout previews. This checks rendered content, not installation of a published archive, live service behavior or model efficacy."
+}

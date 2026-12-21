@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
@@ -45,6 +46,39 @@ def github(endpoint: str) -> Any:
     return json.loads(result.stdout)
 
 
+def _resolve(repo: str, ref: str, fetch: Callable[[str], Any]) -> str:
+    """Resolve an explicit branch or tag without relying on short-name precedence."""
+    commit = fetch(f"repos/{repo}/commits/{quote(ref, safe='')}")
+    sha = commit["sha"]
+    if not isinstance(sha, str) or len(sha) != 40 or any(char not in "0123456789abcdef" for char in sha):
+        raise ValueError("GitHub returned an invalid resolved commit SHA")
+    return sha
+
+
+def _select_ref(repo: str, pinned: str, policy: str, branch: str, fetch: Callable[[str], Any]) -> tuple[str, str, str]:
+    """Keep retained package groups on their tag and never downgrade a release pin to HEAD."""
+    if not isinstance(pinned, str) or not pinned.strip():
+        raise ValueError("Invalid locked reference")
+    if not isinstance(policy, str):
+        raise ValueError("Invalid selection policy")
+    if policy.startswith("retained packages"):
+        if policy != f"retained packages from {pinned}" or pinned == "default-branch HEAD":
+            raise ValueError("Retained package policy disagrees with its tag")
+        return "tags", pinned, policy
+    try:
+        release = fetch(f"repos/{repo}/releases/latest")
+    except RuntimeError as exc:
+        if pinned != "default-branch HEAD" or not str(exc).endswith("(HTTP 404)"):
+            raise
+        return "heads", branch, "default-branch HEAD (no release)"
+    if not isinstance(release, dict) or release.get("draft") is not False or release.get("prerelease") is not False:
+        raise ValueError("Expected a published full release")
+    ref = release["tag_name"]
+    if not isinstance(ref, str) or not ref.strip():
+        raise ValueError("Missing release tag")
+    return "tags", ref, "latest release"
+
+
 def inspect_source(source: dict[str, Any], fetch=github) -> dict[str, Any]:
     """Resolve the declared upstream source's current selected revision.
 
@@ -62,27 +96,28 @@ def inspect_source(source: dict[str, Any], fetch=github) -> dict[str, Any]:
         Revision availability does not imply update admission.
     """
     repo = source["repo"]
-    result: dict[str, Any] = {"repo": repo, "pinned_commit": source["commit_sha"]}
+    pinned = source.get("selected_ref", "default-branch HEAD")
+    result: dict[str, Any] = {"repo": repo, "pinned_commit": source["commit_sha"], "pinned_ref": pinned}
     try:
         metadata = fetch(f"repos/{repo}")
         result["canonical_repo"] = metadata["full_name"]
         result["default_branch"] = metadata["default_branch"]
         result["license"] = (metadata.get("license") or {}).get("spdx_id")
         result["archived"] = metadata.get("archived", False)
-        try:
-            release = fetch(f"repos/{repo}/releases/latest")
-        except RuntimeError as exc:
-            if "HTTP 404" not in str(exc):
-                raise
-            release = None
-        ref = release["tag_name"] if release else metadata["default_branch"]
-        commit = fetch(f"repos/{repo}/commits/{quote(ref, safe='')}")
-        sha = commit["sha"]
-        if not isinstance(sha, str) or len(sha) != 40 or any(char not in "0123456789abcdef" for char in sha):
-            raise ValueError("GitHub returned an invalid resolved commit SHA")
+        namespace, ref, policy = _select_ref(
+            repo, pinned, source.get("selection_policy", ""), metadata["default_branch"], fetch
+        )
+        if pinned != "default-branch HEAD":
+            resolved = _resolve(repo, f"refs/tags/{pinned}", fetch)
+            if resolved != source["commit_sha"]:
+                raise ValueError(f"Locked tag {pinned} now resolves to {resolved}")
+        if pinned != "default-branch HEAD" and ref == pinned:
+            sha = source["commit_sha"]
+        else:
+            sha = _resolve(repo, f"refs/{namespace}/{ref}", fetch)
         result.update(
             selected_ref=ref,
-            selection_policy="latest release" if release else "default-branch HEAD (no release)",
+            selection_policy=policy,
             current_commit=sha,
             changed=sha != source["commit_sha"],
             status="update_available" if sha != source["commit_sha"] else "current",
@@ -159,7 +194,8 @@ def main(argv: list[str] | None = None) -> int:
     ):
         print("Owner repositories remain deferred by the hard time gate")
         return 3
-    lock = read_json(args.lock)
+    raw_lock = args.lock.read_bytes()
+    lock = json.loads(raw_lock.decode("utf-8"))
     eligible, deferred = partition_sources(lock["sources"], args.include_owner)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(inspect_source, eligible))
@@ -168,7 +204,7 @@ def main(argv: list[str] | None = None) -> int:
     snapshot = {
         "snapshot_version": 1,
         "observed_at_utc": args.observed_at_utc,
-        "source_lock_sha256": hashlib.sha256(args.lock.read_text(encoding="utf-8").encode()).hexdigest(),
+        "source_lock_sha256": hashlib.sha256(raw_lock).hexdigest(),
         "sources": results,
         "note": "Revision availability is not a reviewed, licensed, or applied source update.",
     }

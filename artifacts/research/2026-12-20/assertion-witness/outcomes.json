@@ -1,0 +1,67 @@
+{
+  "layouts": {
+    "direct": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "93fc7e6460d338c23169f7fea4bc84177c743c85",
+      "files": 442,
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "manifest_sha256": "94d2c9ff165bca4aca3f9d4a79d455eed131c77b1b90786fe9f26e864cd9ff19",
+      "preview_uncompressed_bytes": 5027941,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5027943
+    },
+    "inline": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "93fc7e6460d338c23169f7fea4bc84177c743c85",
+      "files": 442,
+      "inline": true,
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "manifest_sha256": "c34751b04eb3f52a8b79750f008d1bf067fdf089138eb17bd70c2238a6553ac6",
+      "preview_uncompressed_bytes": 5220314,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5220316
+    },
+    "library": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "93fc7e6460d338c23169f7fea4bc84177c743c85",
+      "files": 460,
+      "layout": "library",
+      "linux_cocoindex": true,
+      "manifest_sha256": "b1404d52efb0fbb5155b0dd4fc2f41eab339cedd5f0933dbce94a23ec7adb10d",
+      "preview_uncompressed_bytes": 5155638,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5155640
+    }
+  },
+  "sqlite": {
+    "original": {
+      "reference": "passed",
+      "missing_commit": "assertion line=10",
+      "wrong_return": "assertion line=8",
+      "unrelated": null
+    },
+    "weakened": {
+      "reference": "passed",
+      "missing_commit": "passed",
+      "wrong_return": "assertion line=8",
+      "unrelated": null
+    }
+  }
+}

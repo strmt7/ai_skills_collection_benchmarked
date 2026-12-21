@@ -1,0 +1,112 @@
+{
+  "head": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "locked": "a2c05249c4a20103dd954ca702467aa328aac031",
+  "prefix": ".github/plugins/azure-sdk-python/skills/",
+  "repository": "microsoft/skills",
+  "resources": {
+    "a2c05249c4a20103dd954ca702467aa328aac031": {
+      "azure-storage-blob-py/SKILL.md": {
+        "lines": 223,
+        "python_blocks": 10,
+        "sha256": "232d3ffc9e18181aca29491818d6d909328405890bb47272ef0ced27c5f4ba1f"
+      },
+      "azure-storage-blob-py/references/acceptance-criteria.md": {
+        "lines": 230,
+        "python_blocks": 23,
+        "sha256": "e16cb4ba1bd5abd6f38eb49c9bbc8b3f4f98bead4334ec200cc9f48c753e3bca"
+      },
+      "azure-storage-file-datalake-py/SKILL.md": {
+        "lines": 215,
+        "python_blocks": 10,
+        "sha256": "cc34133cb191610831fe6fa65798657191baf07d119b354fa78b9aaf8ca05b18"
+      },
+      "azure-storage-file-datalake-py/references/acceptance-criteria.md": {
+        "lines": 200,
+        "python_blocks": 16,
+        "sha256": "5156ac120e378e6b09f3c2753eabf26bd1b343569b1e352f4ad11a573810d1ef"
+      },
+      "azure-storage-file-share-py/SKILL.md": {
+        "lines": 242,
+        "python_blocks": 19,
+        "sha256": "e5a4e28de36f7af1402b3892de0f697498e3ed54d65ba39f6cd526171914221c"
+      },
+      "azure-storage-file-share-py/references/acceptance-criteria.md": {
+        "lines": 243,
+        "python_blocks": 23,
+        "sha256": "d5d4fa972d5bec96912ed5b21b06b8c66bd73c1dfaf393c5b614b0ce8f479e82"
+      },
+      "azure-storage-queue-py/SKILL.md": {
+        "lines": 217,
+        "python_blocks": 11,
+        "sha256": "f267db840b0ebd936129504bb6108549588eb68fa8bab77620a7a7f610dc66f5"
+      },
+      "azure-storage-queue-py/references/acceptance-criteria.md": {
+        "lines": 270,
+        "python_blocks": 22,
+        "sha256": "e91b505e76368cb2c369791081e11f3e43bef53a4452f9deea083de580884287"
+      }
+    },
+    "a50fc3f32c922763fef923d8ce4623fd5badbf73": {
+      "azure-storage-blob-py/SKILL.md": {
+        "lines": 264,
+        "python_blocks": 10,
+        "sha256": "036cde228f87b9e6aacbd3ec317bd504cb5639e04aec81f1b3ef631a9b240622"
+      },
+      "azure-storage-blob-py/references/capabilities.md": {
+        "lines": 32,
+        "python_blocks": 0,
+        "sha256": "5f07b3f4925a40b16c7f5aaa4ad7e61524142a72a7d88de4031773297d67b942"
+      },
+      "azure-storage-blob-py/references/non-hero-scenarios.md": {
+        "lines": 47,
+        "python_blocks": 2,
+        "sha256": "b0ad5f98350ef38460ebda48b5ae2299b24a7b93dec149610ee5b10911533db6"
+      },
+      "azure-storage-file-datalake-py/SKILL.md": {
+        "lines": 242,
+        "python_blocks": 10,
+        "sha256": "a8a7321f17a1097d0c418cf1e57b3c8758f25e986fb4f35f8de408f6d8c43d95"
+      },
+      "azure-storage-file-datalake-py/references/capabilities.md": {
+        "lines": 36,
+        "python_blocks": 0,
+        "sha256": "e4344ff6d4c9ae5008bdd43035bcf827c98ed3d84aa8a67c2ec6eaa8e99b2ead"
+      },
+      "azure-storage-file-datalake-py/references/non-hero-scenarios.md": {
+        "lines": 77,
+        "python_blocks": 4,
+        "sha256": "e9b1e3ab80d3d532c85bbc29710bca59ac92fe41342ae33b4c937d6ff03ecaed"
+      },
+      "azure-storage-file-share-py/SKILL.md": {
+        "lines": 252,
+        "python_blocks": 18,
+        "sha256": "428aed569ce9865e7629c565eff62cedbcdb1155533603ed9aa75f888d8c8730"
+      },
+      "azure-storage-file-share-py/references/capabilities.md": {
+        "lines": 34,
+        "python_blocks": 0,
+        "sha256": "983c7542e01a5a82cba7d83b6765e9f5bac84861806f59d2947955afe2f81c3b"
+      },
+      "azure-storage-file-share-py/references/non-hero-scenarios.md": {
+        "lines": 46,
+        "python_blocks": 3,
+        "sha256": "858429a6b5543b6487bc72f633bc080f97d06340c268c3681f5c4e18271ddd03"
+      },
+      "azure-storage-queue-py/SKILL.md": {
+        "lines": 246,
+        "python_blocks": 11,
+        "sha256": "7a348472e13aaafa5d631b39dc9198d5b90123ea00b4cac4d359cbcaf886bc45"
+      },
+      "azure-storage-queue-py/references/capabilities.md": {
+        "lines": 40,
+        "python_blocks": 0,
+        "sha256": "a5d7c3fb5e84b54acbe547f78f2777f4e34f643fff973ab9691909c8f5b64235"
+      },
+      "azure-storage-queue-py/references/non-hero-scenarios.md": {
+        "lines": 101,
+        "python_blocks": 6,
+        "sha256": "baff50197077731400be53613caec9687ebabcfe3e06d6adb3abf249d6fbdc20"
+      }
+    }
+  }
+}

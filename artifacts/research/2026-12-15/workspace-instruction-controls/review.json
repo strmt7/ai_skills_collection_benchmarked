@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Windows anonymous client controls with scripted responses. Installed package comparisons reuse frozen archives from the earlier delivery test.",
+  "source_sha256": {
+    "tools/qualify_skill_inventory.py": "a8f223fcf5a1b8981cb652cce349221bcfd2148939efd5ecc4a894204538ba16",
+    "tools/qualify_package_activation.py": "f35410a3444f7c220a11e57e1472940ef029f936220357838bdc02b8513ce9fa",
+    "tests/test_skill_inventory.py": "52e8f7e923395ec703ef234825da3e1c1f873a96577a264812e3e53de447a27c",
+    "tests/test_package_activation.py": "80d31b49ed0b522951fd8b08b930c9be6202704eaf6d25539d90e07ec423eaec",
+    "docs/native-benchmark-controller.md": "96a7840f2070f73103fa749879e69e1b1b9d4a3ff0ef4a7b43202b09ee380747"
+  },
+  "artifacts": {},
+  "client": "0.177.4",
+  "prior_controller_sha256": "5b1e95be3a333222b13a4d06d254da70dde00f5dc8ef9fb9db5dfd48419f57a7",
+  "before": [
+    {
+      "name": "AGENTS.md",
+      "enabled": false,
+      "received": false,
+      "matched": true,
+      "detected": false
+    },
+    {
+      "name": "AGENTS.override.md",
+      "enabled": false,
+      "received": false,
+      "matched": true,
+      "detected": false
+    },
+    {
+      "name": "AGENTS.md",
+      "enabled": true,
+      "received": true,
+      "matched": false,
+      "detected": false
+    },
+    {
+      "name": "AGENTS.override.md",
+      "enabled": true,
+      "received": true,
+      "matched": false,
+      "detected": false
+    }
+  ],
+  "after": [
+    {
+      "name": "AGENTS.md",
+      "enabled": false,
+      "received": false,
+      "matched": true,
+      "detected": true
+    },
+    {
+      "name": "AGENTS.override.md",
+      "enabled": false,
+      "received": false,
+      "matched": true,
+      "detected": true
+    },
+    {
+      "name": "AGENTS.md",
+      "enabled": true,
+      "received": true,
+      "matched": false,
+      "detected": true
+    },
+    {
+      "name": "AGENTS.override.md",
+      "enabled": true,
+      "received": true,
+      "matched": false,
+      "detected": true
+    }
+  ],
+  "method": "Write each file exclusively in a disposable Git workspace after the first guarded listing. Capture the request and delete the file before the second listing. Compare with the normalized startup request. The positive control changes only project_doc_max_bytes from 0 to 65536.",
+  "inventory": {
+    "mode": "requests",
+    "ok": true,
+    "initial_names": 38,
+    "updated_names": 39,
+    "outside_enabled_with_controls": 0,
+    "protected_fixture_entrypoints": 3,
+    "drift_rejected_before_launch": [
+      "relocated",
+      "added"
+    ],
+    "transient_changes_rejected": 4,
+    "global_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "project_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "suppressed_project_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "distinct_sessions": 18,
+    "matched_requests": [
+      "startup",
+      "empty",
+      "baseline",
+      "intervention",
+      "replacement",
+      "refrozen"
+    ],
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "context_sha256": "772b9d337ac5d560b7cfdd13543e6da5701379cf9fb6b699bf1a46ae27b91bbf",
+    "controller_sha256": "a8f223fcf5a1b8981cb652cce349221bcfd2148939efd5ecc4a894204538ba16"
+  },
+  "regression": "The first workspace check rejected the installed library because the distribution includes AGENTS.md. Package checks now require the installed manifest digest and hold that file read-only. Undeclared overrides and profile instructions remain inadmissible.",
+  "packages": {
+    "library": {
+      "package": {
+        "collection_commit": "beb919eaddb02e009bc3c9451ba50ad976feb6ea",
+        "skills": 33,
+        "files": 346,
+        "sha256": "a77357769049230c489683d784eaad71c09cb53b7d6b2adc9df898299bcc97fe",
+        "library": true,
+        "variant": "maintained"
+      },
+      "instructions_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+      "entrypoints": 1,
+      "sessions": 4,
+      "report_sha256": "999bb68ba8b7f50d1933bd1935002a455a60f1951baabe935ad6203772a98672"
+    },
+    "direct": {
+      "package": {
+        "collection_commit": "beb919eaddb02e009bc3c9451ba50ad976feb6ea",
+        "skills": 33,
+        "files": 333,
+        "sha256": "6a5e05570bd429dc686520443f23c1c0f33c32696580e8f58bf99eb0bec1dd78",
+        "variant": "maintained"
+      },
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+      "entrypoints": 33,
+      "sessions": 68,
+      "report_sha256": "966fdde3543d4637a87b4d80209daf762a049c5d68fac10ec86dabd360221988"
+    }
+  },
+  "limits": [
+    "The package collection_commit values identify earlier private Git trees. These are replay inputs, not published revisions.",
+    "No observation of shared directory changes or isolated signed-in route. Suppression of observed names cannot establish empty discovery.",
+    "Explicit activation checks only the requested wrapper or router. No automatic selection or task outcome was scored."
+  ],
+  "counted_model_attempts": 0,
+  "execution_admitted": false
+}

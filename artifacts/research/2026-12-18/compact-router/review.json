@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "cc77d88f2f28df2ebcd860a672fa7dacd928a870",
+  "source_sha256": {
+    "tests/test_package_skills.py": "7aecaa3ab3ae1e40532c3cdd2ed00c5c3a6d1cd28b2dc39a6e09231bba8ee583",
+    "tools/_package_library.py": "06612af9941dadbae812e80f780ead6d0d0706f6b85419e1a051b9040c4a9e4f",
+    "tools/package_skills.py": "d77a39f789a082679b7d13e78d9b2e75714f98c535c0fc7c2f38c09714384230"
+  },
+  "artifacts": {
+    "tests.json": "d1bc2956ed1c114b2642e596964aab8887d7b68042abe4e581725d186110ddbd"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 195,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 196
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Library generation and reconstruction of both earlier focused routers, package verification and worker reporting tests. The generated router is 848 UTF-8 bytes versus 1,256 previously. The five detached layout comparisons preserved direct manifest digests and changed only the library router and its manifest. No live model or token reduction is claimed."
+}

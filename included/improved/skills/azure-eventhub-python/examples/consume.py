@@ -32,9 +32,11 @@ async def on_event_batch(
     commit: Callable[[AsyncPartitionContext, EventData], Awaitable[bool]],
 ) -> None:
     """One checkpoint after the whole batch. A failed prefix can replay."""
-    if not events:
+    # A caller can reuse the list while the sink is suspended.
+    batch = tuple(events)
+    if not batch:
         return
-    for event in events:
+    for event in batch:
         if await commit(context, event) is not True:
             raise RuntimeError("Sink did not confirm the event")
-    await context.update_checkpoint(events[-1])
+    await context.update_checkpoint(batch[-1])

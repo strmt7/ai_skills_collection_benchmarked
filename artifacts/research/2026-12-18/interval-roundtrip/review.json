@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "38f52409c1d04e5183c326b40d89245d599b99d1",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "08a03f94fd99ae1e06a38862b582305ecb6003f46e7ca773f57f302c2e6e7994",
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "40b843e8111d8c2e18fb27f76d1eb55613870f1b85c3fa27291d0c6340baa786",
+    "included/improved/skills/pydantic-partial-updates/examples/bounds.py": "2dc3251502727caaa15868f1d755a8f9116f68e9ff57e5044e6c5a96621ac747"
+  },
+  "artifacts": {
+    "tests.json": "e8706ff95d7d31f292745ac4e4d808ed8a010423b42b95396a495a16a1b357b8",
+    "README.md": "d6e1580ac65d7bb5aec5be9da0f6a8769d45e121b6510f312c4adae0f01231b7",
+    "check_interval.py": "c1ca173b1e1923759b659bce646e0d7cb0af1e6e1e98fbc81a8d5526c0db8cf4",
+    "observed.json": "c002a0362c149ff532fef4e4c4d03c85291370391befcc4f80583e3e62ac8481"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 139
+    },
+    "Linux": {
+      "passed": 139
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Pydantic 2.14.4 replay checked schema direction and 162 updates on Windows with Python 3.11.18, 3.12.16, 3.13.18 and 3.14.10 and on Linux with 3.14.10. Platform counts below refer to package and ledger tests. Both delivery layouts passed source-tree preflight. No external service or model was used."
+}

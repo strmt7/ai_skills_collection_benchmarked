@@ -6,8 +6,7 @@ license: MIT
 
 # Verify repository conventions
 
-Apply the repository's [mandatory agent tools](../../../../docs/agent-tools.md)
-and controlling instructions before relevant work. This experimental adaptation
+This experimental adaptation
 preserves its original project-specific profile in `provenance/`. It does not
 turn that historical profile into a policy for every repository. Agent efficacy
 is unbenchmarked.

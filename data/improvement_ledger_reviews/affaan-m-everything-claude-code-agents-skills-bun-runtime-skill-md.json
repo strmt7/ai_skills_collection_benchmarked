@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "d506e0a286ae4bcbdf84821e63b9f85ef99aa5ea11d4344ce87c66930d41f244",
+    "skill_file_sha256": "b93720b74ea93e870ca87418f490f939b16e4cddace7fb3c97d2fa21398cc985"
+  },
+  "base_phases_sha256": "ace39e3a3ea3eca9eb7dd650dbe3a6e26d072f3670fc4785b32bd1862758158a",
+  "phases": {
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/repaired-skill-readiness/bun-runtime-v2/review.json",
+          "scope": "Publication source, normal entrypoints and measured functional scope.",
+          "sha256": "f726bcd98f7ce5b2b9facd6c6be67e83401fb72caf8ae821ed98726b7104aff9"
+        },
+        {
+          "path": "included/improved/skills/bun-runtime-current/SKILL.md",
+          "sha256": "2dc1bfc261f7e20c05517c0864a7fbcb12199236695c2624eec0a7d2e382ce4e"
+        },
+        {
+          "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
+          "sha256": "0a8867b881abef7f94c99c8ff57b22e3d6b897450268380acc3d78e0c0231339"
+        }
+      ],
+      "status": "complete"
+    }
+  }
+}

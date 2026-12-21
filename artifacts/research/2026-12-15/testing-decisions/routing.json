@@ -1,0 +1,970 @@
+{
+  "scope": "Single-author exploratory development set, with candidate revisions made after inspecting baseline misses. No model evaluation or independent benchmark score.",
+  "requests_sha256": "4df12072fc5ecdaf5ed0cfb867493f7446ee882c37f9ec597b90f86c593ad47f",
+  "packages": {
+    "previous": "c5feeb483abbbc7fdf68f40fcf5843bbdcbb45ebaa82e3b3ea8d8a59a16d41ca",
+    "current": "732084ffa6e74a7a642bd3755423f574f204c8e4b6d2ae4d11b02dc4213fde4f"
+  },
+  "summary": {
+    "previous": {
+      "first": 26,
+      "top_three": 29,
+      "empty_on_unrelated": 3
+    },
+    "current": {
+      "first": 27,
+      "top_three": 32,
+      "empty_on_unrelated": 3
+    },
+    "two_terms": {
+      "first": 27,
+      "top_three": 32,
+      "empty_on_unrelated": 8
+    }
+  },
+  "requests": [
+    {
+      "task": "Design a public HTTP endpoint for listing invoices, with paging and consistent error replies.",
+      "targets": [
+        "api-design-current"
+      ],
+      "previous": [
+        "api-design-current",
+        "mcp-builder-current",
+        "paired-api-regression"
+      ],
+      "current": [
+        "api-design-current",
+        "mcp-builder-current",
+        "paired-api-regression"
+      ],
+      "two_terms": [
+        "api-design-current",
+        "mcp-builder-current",
+        "paired-api-regression"
+      ]
+    },
+    {
+      "task": "How should I split data access, application logic and HTTP handlers in our server?",
+      "targets": [
+        "backend-patterns-current"
+      ],
+      "previous": [
+        "api-design-current",
+        "backend-patterns-current",
+        "webapp-testing-current"
+      ],
+      "current": [
+        "api-design-current",
+        "backend-patterns-current",
+        "webapp-testing-current"
+      ],
+      "two_terms": [
+        "api-design-current",
+        "backend-patterns-current",
+        "webapp-testing-current"
+      ]
+    },
+    {
+      "task": "Our node utility is moving to Bun. Which compatibility assumptions should I verify before deployment?",
+      "targets": [
+        "bun-runtime-current"
+      ],
+      "previous": [
+        "bun-runtime-current",
+        "azure-pipelines-generator",
+        "loki-storage-config-current"
+      ],
+      "current": [
+        "bun-runtime-current",
+        "azure-pipelines-generator",
+        "loki-storage-config-current"
+      ],
+      "two_terms": [
+        "bun-runtime-current",
+        "azure-pipelines-generator",
+        "loki-storage-config-current"
+      ]
+    },
+    {
+      "task": "Review this TypeScript patch for naming, readability and maintainability.",
+      "targets": [
+        "coding-standards-current"
+      ],
+      "previous": [
+        "coding-standards-current",
+        "mcp-builder-current",
+        "pytest-required-cases"
+      ],
+      "current": [
+        "coding-standards-current",
+        "mcp-builder-current",
+        "frontend-patterns-current"
+      ],
+      "two_terms": [
+        "coding-standards-current",
+        "mcp-builder-current",
+        "frontend-patterns-current"
+      ]
+    },
+    {
+      "task": "Build a repeatable Playwright check that takes a visitor from product search through checkout.",
+      "targets": [
+        "e2e-testing-current",
+        "webapp-testing-current"
+      ],
+      "previous": [
+        "e2e-testing-current",
+        "webapp-testing-current",
+        "makefile-generator-cpp"
+      ],
+      "current": [
+        "e2e-testing-current",
+        "webapp-testing-current",
+        "makefile-generator-cpp"
+      ],
+      "two_terms": [
+        "e2e-testing-current",
+        "webapp-testing-current",
+        "makefile-generator-cpp"
+      ]
+    },
+    {
+      "task": "An automated evaluator gives full credit to an empty answer. How can we validate the scoring rule?",
+      "targets": [
+        "eval-harness-integrity"
+      ],
+      "previous": [
+        "eval-harness-integrity",
+        "workflow-call-inputs",
+        "wiki-llms-index"
+      ],
+      "current": [
+        "eval-harness-integrity",
+        "workflow-call-inputs",
+        "wiki-llms-index"
+      ],
+      "two_terms": [
+        "eval-harness-integrity",
+        "property-testing-current",
+        "mcp-builder-current"
+      ]
+    },
+    {
+      "task": "Before adding a new module, identify the naming, layout and test conventions in this repository.",
+      "targets": [
+        "repository-conventions-current"
+      ],
+      "previous": [
+        "repository-conventions-current",
+        "tdd-workflow-current",
+        "frontend-patterns-current"
+      ],
+      "current": [
+        "repository-conventions-current",
+        "tdd-workflow-current",
+        "frontend-patterns-current"
+      ],
+      "two_terms": [
+        "repository-conventions-current",
+        "tdd-workflow-current",
+        "frontend-patterns-current"
+      ]
+    },
+    {
+      "task": "Help me structure state and reusable components in a React settings form.",
+      "targets": [
+        "frontend-patterns-current"
+      ],
+      "previous": [
+        "azure-pipelines-generator",
+        "frontend-patterns-current",
+        "workflow-call-inputs"
+      ],
+      "current": [
+        "azure-pipelines-generator",
+        "frontend-patterns-current",
+        "workflow-call-inputs"
+      ],
+      "two_terms": [
+        "azure-pipelines-generator",
+        "frontend-patterns-current",
+        "coding-standards-current"
+      ]
+    },
+    {
+      "task": "Why does the Next.js dev server show content left over from a previous build under Turbopack?",
+      "targets": [
+        "nextjs-turbopack-cache"
+      ],
+      "previous": [
+        "nextjs-turbopack-cache",
+        "e2e-testing-current",
+        "mcp-builder-current"
+      ],
+      "current": [
+        "nextjs-turbopack-cache",
+        "e2e-testing-current",
+        "mcp-builder-current"
+      ],
+      "two_terms": [
+        "nextjs-turbopack-cache",
+        "e2e-testing-current",
+        "mcp-builder-current"
+      ]
+    },
+    {
+      "task": "We are running out of context. Leave enough information to restart this work in another chat.",
+      "targets": [
+        "strategic-compact-resume"
+      ],
+      "previous": [
+        "strategic-compact-resume",
+        "azure-eventhub-python",
+        "python-ordered-work"
+      ],
+      "current": [
+        "strategic-compact-resume",
+        "azure-eventhub-python",
+        "python-ordered-work"
+      ],
+      "two_terms": [
+        "strategic-compact-resume",
+        "azure-eventhub-python",
+        "python-ordered-work"
+      ]
+    },
+    {
+      "task": "Walk me through writing a failing test before implementing a new discount policy.",
+      "targets": [
+        "tdd-workflow-current"
+      ],
+      "previous": [
+        "azure-pipelines-generator",
+        "bun-runtime-current",
+        "makefile-generator-cpp"
+      ],
+      "current": [
+        "tdd-workflow-current",
+        "azure-pipelines-generator",
+        "bun-runtime-current"
+      ],
+      "two_terms": [
+        "tdd-workflow-current",
+        "azure-pipelines-generator",
+        "bun-runtime-current"
+      ]
+    },
+    {
+      "task": "A shell script reports success when an earlier build step exited with code 7. Make its exit status reliable.",
+      "targets": [
+        "verification-loop-shell-status"
+      ],
+      "previous": [
+        "verification-loop-shell-status",
+        "python-ordered-work",
+        "makefile-generator-cpp"
+      ],
+      "current": [
+        "verification-loop-shell-status",
+        "python-ordered-work",
+        "makefile-generator-cpp"
+      ],
+      "two_terms": [
+        "verification-loop-shell-status",
+        "python-ordered-work",
+        "makefile-generator-cpp"
+      ]
+    },
+    {
+      "task": "Produce an Azure DevOps YAML pipeline that builds our app and publishes its artifacts.",
+      "targets": [
+        "azure-pipelines-generator"
+      ],
+      "previous": [
+        "azure-pipelines-generator",
+        "azure-cosmos-container",
+        "makefile-generator-cpp"
+      ],
+      "current": [
+        "azure-pipelines-generator",
+        "azure-cosmos-container",
+        "makefile-generator-cpp"
+      ],
+      "two_terms": [
+        "azure-pipelines-generator",
+        "azure-cosmos-container",
+        "workflow-call-inputs"
+      ]
+    },
+    {
+      "task": "I'm extracting a reusable GitHub Actions workflow. How should the caller pass a boolean and an optional string?",
+      "targets": [
+        "workflow-call-inputs"
+      ],
+      "previous": [
+        "workflow-call-inputs",
+        "tdd-workflow-current",
+        "mcp-builder-current"
+      ],
+      "current": [
+        "workflow-call-inputs",
+        "mcp-builder-current",
+        "azure-pipelines-generator"
+      ],
+      "two_terms": [
+        "workflow-call-inputs",
+        "mcp-builder-current",
+        "azure-pipelines-generator"
+      ]
+    },
+    {
+      "task": "Set up Grafana Loki to store logs in our object store. Which schema and retention settings should we check?",
+      "targets": [
+        "loki-storage-config-current"
+      ],
+      "previous": [
+        "loki-storage-config-current",
+        "api-design-current",
+        "azure-cosmos-container"
+      ],
+      "current": [
+        "loki-storage-config-current",
+        "api-design-current",
+        "azure-cosmos-container"
+      ],
+      "two_terms": [
+        "loki-storage-config-current",
+        "api-design-current",
+        "azure-cosmos-container"
+      ]
+    },
+    {
+      "task": "Write a Makefile for a C++ library so changing a header rebuilds affected objects.",
+      "targets": [
+        "makefile-generator-cpp"
+      ],
+      "previous": [
+        "makefile-generator-cpp",
+        "tdd-workflow-current",
+        "verification-loop-shell-status"
+      ],
+      "current": [
+        "makefile-generator-cpp",
+        "verification-loop-shell-status",
+        "property-testing-current"
+      ],
+      "two_terms": [
+        "makefile-generator-cpp",
+        "python-config-precedence",
+        "backend-patterns-current"
+      ]
+    },
+    {
+      "task": "Expose our issue tracker to chat clients through a Model Context Protocol server.",
+      "targets": [
+        "mcp-builder-current"
+      ],
+      "previous": [
+        "mcp-builder-current",
+        "backend-patterns-current",
+        "azure-eventhub-python"
+      ],
+      "current": [
+        "mcp-builder-current",
+        "backend-patterns-current",
+        "azure-eventhub-python"
+      ],
+      "two_terms": [
+        "mcp-builder-current",
+        "backend-patterns-current",
+        "e2e-testing-current"
+      ]
+    },
+    {
+      "task": "Create a reusable agent skill that explains how to work with our company's design system.",
+      "targets": [
+        "skill-authoring-current"
+      ],
+      "previous": [
+        "skill-authoring-current",
+        "makefile-generator-cpp",
+        "api-design-current"
+      ],
+      "current": [
+        "skill-authoring-current",
+        "makefile-generator-cpp",
+        "api-design-current"
+      ],
+      "two_terms": [
+        "skill-authoring-current",
+        "makefile-generator-cpp",
+        "api-design-current"
+      ]
+    },
+    {
+      "task": "Open our local web app in a browser and confirm clicking Save updates the page.",
+      "targets": [
+        "webapp-testing-current",
+        "e2e-testing-current"
+      ],
+      "previous": [
+        "webapp-testing-current",
+        "e2e-testing-current",
+        "frontend-patterns-current"
+      ],
+      "current": [
+        "webapp-testing-current",
+        "e2e-testing-current",
+        "frontend-patterns-current"
+      ],
+      "two_terms": [
+        "webapp-testing-current",
+        "e2e-testing-current",
+        "frontend-patterns-current"
+      ]
+    },
+    {
+      "task": "Is our numerical computation faster on the GPU once transfer costs are included?",
+      "targets": [
+        "gpu-workload-evaluation"
+      ],
+      "previous": [
+        "gpu-workload-evaluation",
+        "makefile-generator-cpp",
+        "mutation-testing-current"
+      ],
+      "current": [
+        "gpu-workload-evaluation",
+        "makefile-generator-cpp",
+        "mutation-testing-current"
+      ],
+      "two_terms": [
+        "gpu-workload-evaluation"
+      ]
+    },
+    {
+      "task": "Our Cosmos DB partition key changed. What should the Python client verify when opening the container?",
+      "targets": [
+        "azure-cosmos-container"
+      ],
+      "previous": [
+        "azure-cosmos-container",
+        "azure-eventhub-python",
+        "api-design-current"
+      ],
+      "current": [
+        "azure-cosmos-container",
+        "azure-eventhub-python",
+        "api-design-current"
+      ],
+      "two_terms": [
+        "azure-cosmos-container",
+        "azure-eventhub-python",
+        "api-design-current"
+      ]
+    },
+    {
+      "task": "Resume my Azure Event Hubs Python consumer at the correct checkpoint after a restart.",
+      "targets": [
+        "azure-eventhub-python"
+      ],
+      "previous": [
+        "azure-eventhub-python",
+        "azure-servicebus-python",
+        "strategic-compact-resume"
+      ],
+      "current": [
+        "azure-eventhub-python",
+        "azure-servicebus-python",
+        "strategic-compact-resume"
+      ],
+      "two_terms": [
+        "azure-eventhub-python",
+        "azure-servicebus-python",
+        "strategic-compact-resume"
+      ]
+    },
+    {
+      "task": "How should a Python worker acknowledge messages received from an Azure Service Bus queue?",
+      "targets": [
+        "azure-servicebus-python"
+      ],
+      "previous": [
+        "azure-servicebus-python",
+        "azure-eventhub-python",
+        "azure-pipelines-generator"
+      ],
+      "current": [
+        "azure-servicebus-python",
+        "azure-eventhub-python",
+        "azure-pipelines-generator"
+      ],
+      "two_terms": [
+        "azure-servicebus-python",
+        "azure-eventhub-python",
+        "azure-pipelines-generator"
+      ]
+    },
+    {
+      "task": "Summarize the changes between two releases with links back to the commits that support each entry.",
+      "targets": [
+        "wiki-changelog-evidence"
+      ],
+      "previous": [
+        "wiki-changelog-evidence",
+        "wiki-llms-index",
+        "paired-api-regression"
+      ],
+      "current": [
+        "wiki-changelog-evidence",
+        "wiki-llms-index",
+        "mutation-testing-current"
+      ],
+      "two_terms": [
+        "wiki-changelog-evidence",
+        "wiki-llms-index",
+        "mutation-testing-current"
+      ]
+    },
+    {
+      "task": "Generate an llms.txt file so assistants can find the important guides on our documentation site.",
+      "targets": [
+        "wiki-llms-index"
+      ],
+      "previous": [
+        "wiki-llms-index",
+        "cover-image-workflow-current",
+        "pytest-split-coverage"
+      ],
+      "current": [
+        "wiki-llms-index",
+        "cover-image-workflow-current",
+        "pytest-split-coverage"
+      ],
+      "two_terms": [
+        "wiki-llms-index",
+        "cover-image-workflow-current",
+        "pytest-split-coverage"
+      ]
+    },
+    {
+      "task": "The change request says to make this faster but gives no workload or latency goal. What should I ask before implementation?",
+      "targets": [
+        "clarify-when-needed"
+      ],
+      "previous": [
+        "gpu-workload-evaluation",
+        "python-ordered-work",
+        "property-testing-current"
+      ],
+      "current": [
+        "gpu-workload-evaluation",
+        "python-ordered-work",
+        "property-testing-current"
+      ],
+      "two_terms": [
+        "gpu-workload-evaluation",
+        "python-ordered-work",
+        "property-testing-current"
+      ]
+    },
+    {
+      "task": "Check whether my tests would notice if I swapped a comparison operator in the production code.",
+      "targets": [
+        "mutation-testing-current"
+      ],
+      "previous": [
+        "pytest-required-cases",
+        "tdd-workflow-current",
+        "property-testing-current"
+      ],
+      "current": [
+        "tdd-workflow-current",
+        "mutation-testing-current",
+        "pytest-required-cases"
+      ],
+      "two_terms": [
+        "tdd-workflow-current",
+        "mutation-testing-current",
+        "pytest-required-cases"
+      ]
+    },
+    {
+      "task": "Generate random structured values to check that parsing after serialization always reproduces the original.",
+      "targets": [
+        "property-testing-current"
+      ],
+      "previous": [
+        "loki-storage-config-current",
+        "python-ordered-work",
+        "cover-image-workflow-current"
+      ],
+      "current": [
+        "loki-storage-config-current",
+        "property-testing-current",
+        "python-ordered-work"
+      ],
+      "two_terms": [
+        "loki-storage-config-current",
+        "property-testing-current",
+        "python-ordered-work"
+      ]
+    },
+    {
+      "task": "Prepare a cover image for the article I am about to publish.",
+      "targets": [
+        "cover-image-workflow-current"
+      ],
+      "previous": [
+        "cover-image-workflow-current",
+        "clarify-when-needed",
+        "azure-pipelines-generator"
+      ],
+      "current": [
+        "cover-image-workflow-current",
+        "clarify-when-needed",
+        "azure-pipelines-generator"
+      ],
+      "two_terms": [
+        "cover-image-workflow-current",
+        "azure-pipelines-generator"
+      ]
+    },
+    {
+      "task": "A Python service reads options from CLI flags, environment and a settings file. Decide which takes priority.",
+      "targets": [
+        "python-config-precedence"
+      ],
+      "previous": [
+        "azure-cosmos-container",
+        "python-config-precedence",
+        "azure-servicebus-python"
+      ],
+      "current": [
+        "azure-cosmos-container",
+        "python-config-precedence",
+        "azure-servicebus-python"
+      ],
+      "two_terms": [
+        "azure-cosmos-container",
+        "python-config-precedence",
+        "azure-servicebus-python"
+      ]
+    },
+    {
+      "task": "Our pytest shards finish in different orders. Check that their combined test IDs cover the full suite.",
+      "targets": [
+        "pytest-split-coverage"
+      ],
+      "previous": [
+        "pytest-split-coverage",
+        "pytest-required-cases",
+        "mutation-testing-current"
+      ],
+      "current": [
+        "pytest-split-coverage",
+        "pytest-required-cases",
+        "azure-cosmos-container"
+      ],
+      "two_terms": [
+        "pytest-split-coverage",
+        "pytest-required-cases",
+        "azure-cosmos-container"
+      ]
+    },
+    {
+      "task": "Compare responses from the previous and proposed versions of a service on the exact same inputs.",
+      "targets": [
+        "paired-api-regression"
+      ],
+      "previous": [
+        "tdd-workflow-current",
+        "bun-runtime-current",
+        "property-testing-current"
+      ],
+      "current": [
+        "bun-runtime-current",
+        "tdd-workflow-current",
+        "property-testing-current"
+      ],
+      "two_terms": [
+        "bun-runtime-current",
+        "tdd-workflow-current",
+        "property-testing-current"
+      ]
+    },
+    {
+      "task": "My Python pool finishes jobs out of order. Return the results in submission order without loading the entire input.",
+      "targets": [
+        "python-ordered-work"
+      ],
+      "previous": [
+        "python-ordered-work",
+        "frontend-patterns-current",
+        "pytest-split-coverage"
+      ],
+      "current": [
+        "python-ordered-work",
+        "frontend-patterns-current",
+        "property-testing-current"
+      ],
+      "two_terms": [
+        "python-ordered-work",
+        "frontend-patterns-current",
+        "property-testing-current"
+      ]
+    },
+    {
+      "task": "The pytest job exits successfully after skipping the one test case the release depends on. Make that case mandatory.",
+      "targets": [
+        "pytest-required-cases"
+      ],
+      "previous": [
+        "pytest-required-cases",
+        "pytest-split-coverage",
+        "property-testing-current"
+      ],
+      "current": [
+        "pytest-required-cases",
+        "pytest-split-coverage",
+        "property-testing-current"
+      ],
+      "two_terms": [
+        "pytest-required-cases",
+        "pytest-split-coverage",
+        "property-testing-current"
+      ]
+    },
+    {
+      "task": "What is the capital of Portugal?",
+      "targets": [],
+      "previous": [],
+      "current": [],
+      "two_terms": []
+    },
+    {
+      "task": "Convert three tablespoons of olive oil to milliliters.",
+      "targets": [],
+      "previous": [],
+      "current": [],
+      "two_terms": []
+    },
+    {
+      "task": "Translate this paragraph into conversational French.",
+      "targets": [],
+      "previous": [],
+      "current": [],
+      "two_terms": []
+    },
+    {
+      "task": "I need a short birthday message for my sister.",
+      "targets": [],
+      "previous": [
+        "wiki-llms-index",
+        "azure-servicebus-python",
+        "repository-conventions-current"
+      ],
+      "current": [
+        "wiki-llms-index",
+        "azure-servicebus-python",
+        "repository-conventions-current"
+      ],
+      "two_terms": [
+        "wiki-llms-index",
+        "repository-conventions-current"
+      ]
+    },
+    {
+      "task": "Explain why the Moon has phases.",
+      "targets": [],
+      "previous": [
+        "pytest-required-cases",
+        "clarify-when-needed",
+        "coding-standards-current"
+      ],
+      "current": [
+        "pytest-required-cases",
+        "clarify-when-needed",
+        "coding-standards-current"
+      ],
+      "two_terms": []
+    },
+    {
+      "task": "Find travel directions from Cambridge to Oxford by train.",
+      "targets": [],
+      "previous": [
+        "pytest-split-coverage",
+        "api-design-current",
+        "bun-runtime-current"
+      ],
+      "current": [
+        "pytest-split-coverage",
+        "mutation-testing-current",
+        "api-design-current"
+      ],
+      "two_terms": []
+    },
+    {
+      "task": "Reformat the dates in this dinner invitation using British spelling.",
+      "targets": [],
+      "previous": [
+        "nextjs-turbopack-cache",
+        "eval-harness-integrity",
+        "coding-standards-current"
+      ],
+      "current": [
+        "nextjs-turbopack-cache",
+        "eval-harness-integrity",
+        "coding-standards-current"
+      ],
+      "two_terms": []
+    },
+    {
+      "task": "Calculate the area of a circle with radius 7.",
+      "targets": [],
+      "previous": [
+        "loki-storage-config-current"
+      ],
+      "current": [
+        "loki-storage-config-current"
+      ],
+      "two_terms": []
+    },
+    {
+      "task": "Suggest a name for our neighborhood book club.",
+      "targets": [],
+      "previous": [
+        "workflow-call-inputs",
+        "paired-api-regression",
+        "coding-standards-current"
+      ],
+      "current": [
+        "workflow-call-inputs",
+        "paired-api-regression",
+        "coding-standards-current"
+      ],
+      "two_terms": []
+    },
+    {
+      "task": "Write a bedtime story about two dogs taking a ferry.",
+      "targets": [],
+      "previous": [
+        "clarify-when-needed",
+        "python-config-precedence",
+        "paired-api-regression"
+      ],
+      "current": [
+        "clarify-when-needed",
+        "python-config-precedence",
+        "paired-api-regression"
+      ],
+      "two_terms": [
+        "clarify-when-needed",
+        "python-config-precedence",
+        "paired-api-regression"
+      ]
+    }
+  ],
+  "filter_rule": "Exploratory only. Keep the existing order and require matches on at least two distinct normalized request words, or one for a single-word query.",
+  "short_query_probes": [
+    {
+      "query": "Turbopack invalidation",
+      "target": "nextjs-turbopack-cache",
+      "unfiltered": [
+        "nextjs-turbopack-cache",
+        "api-design-current"
+      ],
+      "filtered": []
+    },
+    {
+      "query": "Loki compactor",
+      "target": "loki-storage-config-current",
+      "unfiltered": [
+        "loki-storage-config-current"
+      ],
+      "filtered": [
+        "loki-storage-config-current"
+      ]
+    },
+    {
+      "query": "React hydration",
+      "target": "frontend-patterns-current",
+      "unfiltered": [
+        "frontend-patterns-current",
+        "coding-standards-current"
+      ],
+      "filtered": []
+    },
+    {
+      "query": "Bun polyfills",
+      "target": "bun-runtime-current",
+      "unfiltered": [
+        "bun-runtime-current"
+      ],
+      "filtered": []
+    },
+    {
+      "query": "Cosmos autoscaling",
+      "target": "azure-cosmos-container",
+      "unfiltered": [
+        "azure-cosmos-container"
+      ],
+      "filtered": []
+    },
+    {
+      "query": "Makefile depfiles",
+      "target": "makefile-generator-cpp",
+      "unfiltered": [
+        "makefile-generator-cpp"
+      ],
+      "filtered": []
+    },
+    {
+      "query": "Playwright screenshots",
+      "target": "webapp-testing-current",
+      "unfiltered": [
+        "webapp-testing-current",
+        "e2e-testing-current",
+        "cover-image-workflow-current"
+      ],
+      "filtered": [
+        "webapp-testing-current",
+        "e2e-testing-current"
+      ]
+    },
+    {
+      "query": "ServiceBus deadlettering",
+      "target": "azure-servicebus-python",
+      "unfiltered": [
+        "azure-servicebus-python"
+      ],
+      "filtered": []
+    }
+  ],
+  "example_controls": {
+    "boundary_failures_after": [],
+    "boundary_failures_before": [
+      65535
+    ],
+    "delivery": [
+      "stale rejected",
+      "current accepted"
+    ],
+    "examples": 151,
+    "known_vector": "0102",
+    "opposite_vector": "0201",
+    "roundtrips_accepted": 65536,
+    "unchanged_wire_values": 256,
+    "wrong_wire_values": 65280
+  },
+  "guide_task": {
+    "task": "Test a parser with generated inputs and round-trip properties",
+    "count": 41,
+    "ranked": [
+      "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+      "k-dense-ai-scientific-agent-skills-scientific-skills-optimize-for-gpu-skill-md",
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-atheris-skill-md"
+    ]
+  }
+}

@@ -27,7 +27,7 @@ jobs:
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.14.10"
+          python-version: "3.14.11"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version-file: ${{ github.workspace }}/toolchains/bootstrap/uv.toml
@@ -90,10 +90,18 @@ jobs:
           print(match.group("body").strip() + "\n")
           PY
 
+      - name: Verify the release assets before publishing
+        shell: python
+        run: |
+          from pathlib import Path
+
+          for pattern in ("dist/*.tar.gz", "dist/*.whl", "requirements-lock.txt", "coverage.xml"):
+              matches = list(Path().glob(pattern))
+              if len(matches) != 1 or not matches[0].is_file() or not matches[0].stat().st_size:
+                  raise SystemExit(f"Expected one nonempty file for {pattern}")
+
       - name: Create GitHub Release
-        # softprops/action-gh-release v3.0.6, verified immutable commit.
-        # https://github.com/softprops/action-gh-release/releases/tag/v3.0.6
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           tag_name: ${{ github.event.inputs.tag || github.ref_name }}
           name: ${{ github.event.inputs.tag || github.ref_name }}
@@ -105,4 +113,4 @@ jobs:
             dist/*.whl
             requirements-lock.txt
             coverage.xml
-          fail_on_unmatched_files: false
+          fail_on_unmatched_files: true

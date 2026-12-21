@@ -1,0 +1,220 @@
+{
+  "primary_sources": [
+    {
+      "native_url": "https://git-scm.com/docs/git-grep",
+      "native_result_sha256": "ccc930647899164c5318f6451c8e3c7987bd2ea8b3f10d3e41b24d4e4b26be8b",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://docs.pytest.org/en/stable/example/parametrize.html",
+      "native_result_sha256": "09067a779c0d15d0f9bc8f3f268bf7a27585ce909bbcf6d9ff1e4947163a3fc2",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://docs.python.org/3/library/timeit.html",
+      "native_result_sha256": "e0b498283bc7663feaddac10672c2dda5f58d699c095a483a12bda4cabdb0c00",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "package_input_tree": "7f1a37d357d22ca250e2223b3fbdf7398b4f4116",
+  "scripted_client": {
+    "skill-library": {
+      "layout": "library",
+      "archive_sha256": "1689d2a2c5dd386a432daf921ecf2dd68f61753dc80bc018011d258ad25afbed",
+      "client": "0.177.4",
+      "sessions": 16,
+      "rejected_changes": 24,
+      "neutral": {
+        "listed": 4,
+        "listing_bytes": 600,
+        "document_bytes": 307,
+        "document_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+        "listing_sha256": "a1a5f901e90e15aa4399f661e402add6e796ee3563f332e4666b97a91d6bfefd"
+      },
+      "wrapper_bytes": 1039,
+      "wrapper_sha256": "124f4971943ab2e5461e77c000dfd8648fd06180aa19dd0dd953fccb8c36658e"
+    },
+    "context-budget-current": {
+      "layout": "direct",
+      "archive_sha256": "b1a02e42b9950b725bead04ac3ba2a11aa8514cac3d7ee1db16369d8b0df7945",
+      "client": "0.177.4",
+      "sessions": 16,
+      "rejected_changes": 24,
+      "neutral": {
+        "listed": 42,
+        "listing_bytes": 3264,
+        "document_bytes": 80,
+        "document_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+        "listing_sha256": "4c9059d40403eb80f710e4e7dbfb63784f22bc3fa2b2f56552c3e559d57d3edf"
+      },
+      "wrapper_bytes": 543,
+      "wrapper_sha256": "b726576167dbd29411f319463505425f91099a34d4f4dc70b203d72cb4291c54",
+      "guide_bytes": 2889,
+      "guide_sha256": "921e58a1fcb46a46ac6d0db2043931f7c604fcf1fa3ad07d95c312ed0ef34eb9"
+    },
+    "search-first-current": {
+      "layout": "direct",
+      "archive_sha256": "b1a02e42b9950b725bead04ac3ba2a11aa8514cac3d7ee1db16369d8b0df7945",
+      "client": "0.177.4",
+      "sessions": 16,
+      "rejected_changes": 24,
+      "neutral": {
+        "listed": 42,
+        "listing_bytes": 3264,
+        "document_bytes": 80,
+        "document_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+        "listing_sha256": "4c9059d40403eb80f710e4e7dbfb63784f22bc3fa2b2f56552c3e559d57d3edf"
+      },
+      "wrapper_bytes": 537,
+      "wrapper_sha256": "556ff14594fa08d5476962975fe214aa61320668da21ed9df924de47e1eb893e",
+      "guide_bytes": 2746,
+      "guide_sha256": "52e59dcf1f8ceccaf95305ecab5f2e1de5cde80fec21c59bad56388a0e7484f9"
+    }
+  },
+  "model_inferences": 0,
+  "reviewed": {
+    "strmt7-simple-ai-bitcoin-trading-binance-agents-skills-context-budget-skill-md": {
+      "source": {
+        "commit_sha": "451d77df90621e3b666581d9835d246fb7147349",
+        "skill_dir_sha256": "1191f4d54e099c4fff1a74aaa88de4149c3107096ec7306cceea3112e613eae5",
+        "skill_file_sha256": "ae259dc7adb506e068e2361bb724e9bb603c3c9eed0d777b0e9cceb451777da4"
+      },
+      "resources": {
+        "SKILL.md": "ae259dc7adb506e068e2361bb724e9bb603c3c9eed0d777b0e9cceb451777da4"
+      },
+      "decision": "The one-source, one-test and one-guide starting set limits repeated reads. The single extra pair can omit a second producer. Preserve the limit as local policy and record unresolved dependencies. This plain Markdown file has no discovery front matter.",
+      "revision": null
+    },
+    "zmb-uzh-omero-docker-extended-agents-skills-ai-regression-testing-skill-md": {
+      "source": {
+        "commit_sha": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+        "skill_dir_sha256": "12de024880a4139f017ddede419b15d8eb516a3446167603c5284eb695ad0602",
+        "skill_file_sha256": "10e3d43ebade9b583f937d641b08d1ea1ead8da16907c8274cdb829c9a79b6ee"
+      },
+      "resources": {
+        "SKILL.md": "10e3d43ebade9b583f937d641b08d1ea1ead8da16907c8274cdb829c9a79b6ee",
+        "agents/openai.yaml": "a3ef9ba700e4c10d5c63560ca75cd7e3477b8b110a44687a00ec089530e34d5a"
+      },
+      "decision": "The split pytest lanes distinguish helper, consumer, host and service failures. Shell parsing alone cannot show an entrypoint works. The local ECC and triage references need the parent project. Preserve that boundary during reuse.",
+      "revision": null
+    },
+    "zmb-uzh-omero-docker-extended-agents-skills-context-budget-skill-md": {
+      "source": {
+        "commit_sha": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+        "skill_dir_sha256": "2e74bae5d545ecfffb2c691324476ef749f4ee8c6fc91de8d5e06f5f72e64824",
+        "skill_file_sha256": "f16879c57332f3e00781100501ae0ed1e5a8a3ad09c1a6195f463947c8f6bc92"
+      },
+      "resources": {
+        "SKILL.md": "f16879c57332f3e00781100501ae0ed1e5a8a3ad09c1a6195f463947c8f6bc92",
+        "agents/openai.yaml": "6839dab2299c26cca6738b1ce1b4958c939b98f21ee26087e182d01155a47854"
+      },
+      "decision": "The local route allows four initial files, two refinement loops and three extra files per escalation, then a review after eight. Apply the local CI limit only in its project. Required checks survive any context reduction.",
+      "revision": null
+    },
+    "zmb-uzh-omero-docker-extended-agents-skills-search-first-skill-md": {
+      "source": {
+        "commit_sha": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+        "skill_dir_sha256": "1720d26d94e505b96dc385c44df32f7772c005467c063af3b17872fe6bf711e2",
+        "skill_file_sha256": "2bd05c5c8cb218f4de363036fa98009359634112742d1e3509e1366c22b48ada"
+      },
+      "resources": {
+        "SKILL.md": "2bd05c5c8cb218f4de363036fa98009359634112742d1e3509e1366c22b48ada",
+        "agents/openai.yaml": "fde061ff793e9deb0ca9bc5c1ee420d2b14b37a1680e3ce3351400272cb7fb8d"
+      },
+      "decision": "Exact local search covers tests, package behavior and env/*_example.env before versioned documentation. The local routing and frozen references are unavailable to standalone users. Confirm which build consumes the result.",
+      "revision": null
+    },
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md": {
+      "source": {
+        "commit_sha": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+        "skill_dir_sha256": "46c5db08571c11a2b4813ea80b59398d7272f98e6c8be94905d678143dd6e422",
+        "skill_file_sha256": "85b32e7dd4ddb8f936a7f8c880df0ceff0954e55e93ac88095e4415b52ccb95a"
+      },
+      "resources": {
+        "SKILL.md": "85b32e7dd4ddb8f936a7f8c880df0ceff0954e55e93ac88095e4415b52ccb95a"
+      },
+      "decision": "The guide treats installed bodies as loaded and estimates tokens using 1.3 per word, four characters per token and 500 per MCP with a fixed 200K context. The replacement distinguishes installed files, discovery text and actual requests. Compare matched measurements before narrowing any input. Preserve mandatory tools.",
+      "revision": "included/improved/skills/context-budget-current"
+    },
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md": {
+      "source": {
+        "commit_sha": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+        "skill_dir_sha256": "25fba968a9549f06adf8020829d71f0260125c606261249f53cc0a6596beb12f",
+        "skill_file_sha256": "752b24a8a06b3df1ce35598a789af92a72b61ecbb3c73e69d9af38708015d903"
+      },
+      "resources": {
+        "SKILL.md": "752b24a8a06b3df1ce35598a789af92a72b61ecbb3c73e69d9af38708015d903"
+      },
+      "decision": "Keep local discovery and the reuse, extension or implementation decision. Replace assumptions about researcher delegation, user settings and automatic installation with version checks, caller observations and a test for duplicated retries. Identify working files, index and pinned tree separately.",
+      "revision": "included/improved/skills/search-first-current"
+    },
+    "strmt7-ome-zarr-c-agents-skills-ai-regression-testing-skill-md": {
+      "source": {
+        "commit_sha": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+        "skill_dir_sha256": "b9461de950c8bf5ce3d9de910b4f75c14a78393acfda6162de31aaa62d5d332e",
+        "skill_file_sha256": "cd08927aebc6b000df78ea0845d3adafa60bd64ae52c7f2fabe64f72f7e8041f"
+      },
+      "resources": {
+        "SKILL.md": "cd08927aebc6b000df78ea0845d3adafa60bd64ae52c7f2fabe64f72f7e8041f"
+      },
+      "decision": "Exhaust finite domains and sample larger ones with replayable inputs. Check the nearest failure and contractual messages. Agreement between two paths can miss the same defect. Add a table of expected results and check observable side effects independently.",
+      "revision": null
+    },
+    "strmt7-ome-zarr-c-agents-skills-benchmark-first-skill-md": {
+      "source": {
+        "commit_sha": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+        "skill_dir_sha256": "f48c3c6714cb9e0dd6a436c13a8f3dbfa46328da38434529205e31f9700c2b68",
+        "skill_file_sha256": "d061607ca7df456d444c458172dcd218b0a03b1f869d9113f3d9330a4afc9a51"
+      },
+      "resources": {
+        "SKILL.md": "d061607ca7df456d444c458172dcd218b0a03b1f869d9113f3d9330a4afc9a51"
+      },
+      "decision": "Retain the frozen source, identical input, representative workload, version records and repeated summaries. Match work before comparing time. Record setup and garbage collection policy, alternate order and choose aggregation appropriate to the metric. Local C++ guidance requires the project.",
+      "revision": null
+    },
+    "strmt7-ome-zarr-c-agents-skills-context-budget-skill-md": {
+      "source": {
+        "commit_sha": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+        "skill_dir_sha256": "53f9305d1f5aa913801c3440edebac442473211df2343f405debcae0ca2d7a88",
+        "skill_file_sha256": "ce30f3a1f52362bf9286c32445200abe8b0da6f2bc97d78b508e01ae6d20d9a1"
+      },
+      "resources": {
+        "SKILL.md": "ce30f3a1f52362bf9286c32445200abe8b0da6f2bc97d78b508e01ae6d20d9a1"
+      },
+      "decision": "Start with the local routing file and one implementation and test pair. Avoid reading bulk frozen code. Expand on a named evidence gap and recheck changed dependencies before relying on earlier observations.",
+      "revision": null
+    },
+    "strmt7-ome-zarr-c-agents-skills-search-first-skill-md": {
+      "source": {
+        "commit_sha": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+        "skill_dir_sha256": "6c57ebfc0f5de9106c3e1aebd265e29bfb8a1865b98977fab0c10a3d8d08d64a",
+        "skill_file_sha256": "e29fd16759ddf80733a8e1616a3055f5a1d6679cfa8a382096d7a9b1d102f26f"
+      },
+      "resources": {
+        "SKILL.md": "e29fd16759ddf80733a8e1616a3055f5a1d6679cfa8a382096d7a9b1d102f26f"
+      },
+      "decision": "The pinned source_code_v.0.15.0/ reference is useful in its project. Verify the actual revision, configuration, tests and installed implementation before customization. A negative search on tracked files cannot exclude local untracked code.",
+      "revision": null
+    }
+  },
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "eef94f3528913859b959da731b07899d9577195de8f6a39cca4635dc666f71b3",
+    "included/improved/skills/context-budget-current/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+    "included/improved/skills/context-budget-current/SKILL.md": "921e58a1fcb46a46ac6d0db2043931f7c604fcf1fa3ad07d95c312ed0ef34eb9",
+    "included/improved/skills/context-budget-current/provenance/original-SKILL.md": "85b32e7dd4ddb8f936a7f8c880df0ceff0954e55e93ac88095e4415b52ccb95a",
+    "included/improved/skills/search-first-current/LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+    "included/improved/skills/search-first-current/SKILL.md": "52e59dcf1f8ceccaf95305ecab5f2e1de5cde80fec21c59bad56388a0e7484f9",
+    "included/improved/skills/search-first-current/provenance/original-SKILL.md": "752b24a8a06b3df1ce35598a789af92a72b61ecbb3c73e69d9af38708015d903"
+  },
+  "artifacts": {
+    "controls.json": "ebc4d51e0f8ff5f0546f83fe8a1ac6c7fdd0d7e1a7fc57378fdafa95312b63f8",
+    "controls.py": "482a31606438368d64e83e2b9873f89f2ea1dc59415dee028bd3b8969d2711fe",
+    "prompts.json": "678ce40ec33cda7158fab59c27be5e29b731b0e664dc72cac3df90dd120e8e1e",
+    "protocol.md": "e10b326e076f3ca112122d523fc1a0544ea9448ef924f90548263c87c054e24c",
+    "README.md": "8907dfc2e2d5e0710053a155e848cc2ff1318ad234b75105d149d82cb6cfb1eb",
+    "routing.json": "45c713d70614f05b532c55a324bf564b1c3c4bbe9e1587cb6188ae143262a233"
+  }
+}

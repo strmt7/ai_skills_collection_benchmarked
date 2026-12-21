@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "ab554bc49f7580af0006ebc7f7ccbf2dd7b8cf65481c72c65797412aa035804e",
+    "skill_file_sha256": "dd69536e2f18a09eac999d036f963dbbf6874f44fe4ac73a6df89170de4a542b"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/typescript-state/review.json",
+          "sha256": "af191ac7ac00a190fc73aa4d8edacc0f62695f971473457c086a653cb2ef3fbb"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "dd69536e2f18a09eac999d036f963dbbf6874f44fe4ac73a6df89170de4a542b",
+          "status": "reviewed",
+          "review_scope": "Reviewed state and action separation, subscription and selector advice. A selector subscription needs a lifetime owner. Individual React selectors do not require the external subscription middleware."
+        },
+        "assets/template.ts": {
+          "sha256": "532f21cb1ed04b6abfef86586670ea6037370869a5c460b45408b03c151ad6d0",
+          "status": "reviewed",
+          "review_scope": "Compiled the rendered store. Reproduced removal after null insertion and stale writes after reset and reverse completion with a controlled fetch replacing the placeholder."
+        },
+        "references/acceptance-criteria.md": {
+          "sha256": "09d27b66b8762b630d8c46e2c76ced88058bc0f88763354aea3111f0a1511abd",
+          "status": "reviewed",
+          "review_scope": "Reviewed selectors, persistence, Immer, async actions, slices and reset patterns. The asynchronous example has no request identity and reset alone cannot cancel pending completions. Persistence and hydration were not tested."
+        }
+      }
+    },
+    "revision": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/typescript-state/review.json",
+          "sha256": "af191ac7ac00a190fc73aa4d8edacc0f62695f971473457c086a653cb2ef3fbb"
+        }
+      ]
+    }
+  }
+}

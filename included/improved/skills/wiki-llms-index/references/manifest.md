@@ -26,6 +26,12 @@ and entry order follow the manifest. The title alone can produce a valid index.
 }
 ```
 
+Write the project title, section titles and link labels as ordinary text.
+The renderer escapes Markdown punctuation in those names. For example,
+`List<T>` stays visible and `*args` keeps its asterisk. Page bodies in the
+expanded export retain their own Markdown. Review the short index and
+expanded export separately.
+
 Set `url` to a relative documentation path or an absolute HTTP or HTTPS URL.
 Put the manifest beside the planned output. The formatter checks relative routes
 from that directory. Check published URLs separately. Text fields use one line each. The formatter caps the

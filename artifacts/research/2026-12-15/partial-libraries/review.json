@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "b869baf9b8b6896965130fc4c3af4283c1159499",
+  "package_source_tree": "96e3721c0ef4a31cddb825ed688e24a5efa42eee",
+  "source_sha256": {
+    "docs/installation.md": "1e9a0d6cdd3a3d8be237008371a1400a6345323e662068f8426c2bba41b3ba25",
+    "tests/test_installed_search.py": "823818577a1cbdfdf004cd5feaae62fec2c58a250c68abd28a00245daaa21072",
+    "tests/test_package_ranking.py": "8a59ed2946d7bb84c144f18b96b78bd84925db69d5d829a04b1196ae04cd3a17",
+    "tests/test_package_skills.py": "5952236fd24c1afc784f3fa76caecc817f821b7acd5b8698193b06e103f99cc3",
+    "tools/_installed_search.py": "597a7308575f3b5808bb7fd0cca2f5ba39b452952a44bbcf196957c11ce3db05",
+    "tools/_package_library.py": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be",
+    "tools/package_skills.py": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+  },
+  "code_read_ranges": [
+    {
+      "path": "docs/installation.md",
+      "first_line": 174,
+      "last_line": 186,
+      "sha256": "1e9a0d6cdd3a3d8be237008371a1400a6345323e662068f8426c2bba41b3ba25"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "first_line": 87,
+      "last_line": 115,
+      "sha256": "823818577a1cbdfdf004cd5feaae62fec2c58a250c68abd28a00245daaa21072"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "first_line": 134,
+      "last_line": 134,
+      "sha256": "8a59ed2946d7bb84c144f18b96b78bd84925db69d5d829a04b1196ae04cd3a17"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "first_line": 136,
+      "last_line": 136,
+      "sha256": "8a59ed2946d7bb84c144f18b96b78bd84925db69d5d829a04b1196ae04cd3a17"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "first_line": 180,
+      "last_line": 230,
+      "sha256": "8a59ed2946d7bb84c144f18b96b78bd84925db69d5d829a04b1196ae04cd3a17"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 1146,
+      "last_line": 1147,
+      "sha256": "5952236fd24c1afc784f3fa76caecc817f821b7acd5b8698193b06e103f99cc3"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 1152,
+      "last_line": 1162,
+      "sha256": "5952236fd24c1afc784f3fa76caecc817f821b7acd5b8698193b06e103f99cc3"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 102,
+      "last_line": 102,
+      "sha256": "597a7308575f3b5808bb7fd0cca2f5ba39b452952a44bbcf196957c11ce3db05"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 121,
+      "last_line": 121,
+      "sha256": "597a7308575f3b5808bb7fd0cca2f5ba39b452952a44bbcf196957c11ce3db05"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 123,
+      "last_line": 127,
+      "sha256": "597a7308575f3b5808bb7fd0cca2f5ba39b452952a44bbcf196957c11ce3db05"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 137,
+      "last_line": 139,
+      "sha256": "597a7308575f3b5808bb7fd0cca2f5ba39b452952a44bbcf196957c11ce3db05"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 149,
+      "last_line": 153,
+      "sha256": "597a7308575f3b5808bb7fd0cca2f5ba39b452952a44bbcf196957c11ce3db05"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 43,
+      "last_line": 43,
+      "sha256": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 53,
+      "last_line": 57,
+      "sha256": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 69,
+      "last_line": 70,
+      "sha256": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 78,
+      "last_line": 78,
+      "sha256": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 80,
+      "last_line": 80,
+      "sha256": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 102,
+      "last_line": 107,
+      "sha256": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 127,
+      "last_line": 127,
+      "sha256": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 146,
+      "last_line": 166,
+      "sha256": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 173,
+      "last_line": 175,
+      "sha256": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 216,
+      "last_line": 217,
+      "sha256": "f496370ad8c1c4b2d057e89c5ed21058d1709d9a20d7350fb1c062d165c3e1be"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1155,
+      "last_line": 1155,
+      "sha256": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1157,
+      "last_line": 1160,
+      "sha256": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1162,
+      "last_line": 1163,
+      "sha256": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1312,
+      "last_line": 1312,
+      "sha256": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1402,
+      "last_line": 1403,
+      "sha256": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1405,
+      "last_line": 1405,
+      "sha256": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1417,
+      "last_line": 1417,
+      "sha256": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1576,
+      "last_line": 1578,
+      "sha256": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1580,
+      "last_line": 1580,
+      "sha256": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+    },
+    {
+      "path": "artifacts/research/2026-12-15/partial-libraries/experiment.py",
+      "first_line": 1,
+      "last_line": 129,
+      "sha256": "5b569dc73442d77d1ce89b866142476e171ef14fc00614f196f1355a98a43e4a"
+    },
+    {
+      "path": "artifacts/research/2026-12-15/partial-libraries/verify.py",
+      "first_line": 1,
+      "last_line": 156,
+      "sha256": "f3045135cf3ddc2b12d29bd3cf896a5e2bceb923446638eac4aefe42dabc6f87"
+    }
+  ],
+  "range_scope": "Changed lines present in this revision relative to the prior candidate and new study programs.",
+  "artifacts": {
+    "experiment.py": "5b569dc73442d77d1ce89b866142476e171ef14fc00614f196f1355a98a43e4a",
+    "verify.py": "f3045135cf3ddc2b12d29bd3cf896a5e2bceb923446638eac4aefe42dabc6f87",
+    "protocol.md": "aa6919b01b3c31734f7e1a9568f32959e8419a5c85df3c06bfa2df9784e6f183",
+    "results.json": "f0ff03fd16314525d6b90353d801bf8d215d0f03b826783c096ace6d09aad7a8",
+    "outcomes.tsv": "13ea189369629928e2533ae5a780e13c079e4f0c738b42e7d7de58523406a2ca",
+    "REPRODUCE.md": "c217552b9e828d5928fea49345ac9ab9f37a08e7a73a4b38f977570f450923ac",
+    "controls.json": "5cdd55668697203c2f854025876883af4f9f4e77adf0fc53d815c4fa5e1fe18e"
+  },
+  "model_attempts": 0,
+  "scope": "Partial training libraries and delivery of optional skill descriptions. The package source identifier is a private tree.",
+  "sources": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "intended_url": "https://huggingface.co/datasets/anonymous-ed-benchmark/SKILLRET",
+      "native_result_sha256": "76037816091176c8cbd65714c7f50227828297f1a68af83ab76dca0bd1cdd7fb",
+      "status_code": 200
+    }
+  ],
+  "method": "Use the frozen protocol and retain both failed rounds. Test both deterministic package layouts, the new router with a scripted offline peer and the installed command from another working directory.",
+  "observations": [
+    "The candidate filter missed the decision criteria in both cohorts. Keep the existing ranking.",
+    "All 35 exact details queries returned matching IDs, paths and complete descriptions. Thirty descriptions differed from their previews. All 44 earlier task queries retained the compact results and ordering.",
+    "The router control used two clean installations and 16 distinct scripted sessions. Replay rejected 24 alterations. Both layouts passed ordinary discovery. All four temporary containers were absent after cleanup.",
+    "The current verifier accepted four earlier packages from two private source trees."
+  ],
+  "limits": "Earlier development requests and SkillRet training requests cannot establish a confirmatory or official score. Scope checks on the command and router do not measure whether an agent selects the right skill or performs better."
+}

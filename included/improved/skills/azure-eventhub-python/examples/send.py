@@ -15,6 +15,8 @@ def send_bodies(
     """Keep one route per call. Earlier sends may have succeeded on failure."""
     if partition_id is not None and partition_key is not None:
         raise ValueError("Choose either a partition ID or a partition key")
+    if any(value is not None and not isinstance(value, str) for value in (partition_id, partition_key)):
+        raise TypeError("Partition IDs and keys must be text")
     if partition_key == "" or partition_id == "":
         raise ValueError("An empty route can silently change distribution")
     if isinstance(bodies, (str, bytes)):

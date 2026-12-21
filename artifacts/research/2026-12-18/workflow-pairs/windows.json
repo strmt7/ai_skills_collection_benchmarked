@@ -1,0 +1,358 @@
+{
+  "actionlint_version": "1.7.12",
+  "actionlint_executable_sha256": "54ca21be3de4c7cfa26914aa8b61bd76bf573ef3caac5f80d110558cdf241718",
+  "platform": "Windows",
+  "template_sha256": "b1182c8e00dff00587f462cdafb514c3fb45a7a4604090a8a93384c03777be1c",
+  "skill_sha256": "9130f7d0df8060d1d4a2be07e7b43916c9b5df1735fea7b02b59ae2cb330d583",
+  "cases": [
+    {
+      "case": "workflow_call-boolean",
+      "input_sha256": "e1111b9aed051a3acf97dcd3d22efa123377be98288b9762fdb90696c0892f6e",
+      "files": {
+        "workflow_call-boolean.yml": "e1111b9aed051a3acf97dcd3d22efa123377be98288b9762fdb90696c0892f6e"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "workflow_call-number",
+      "input_sha256": "a62092da34cf7159d149d951e85a1cdc82ab5b69fcfe707de36ec9dbedc3d7ba",
+      "files": {
+        "workflow_call-number.yml": "a62092da34cf7159d149d951e85a1cdc82ab5b69fcfe707de36ec9dbedc3d7ba"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "workflow_call-string",
+      "input_sha256": "cbb4d9cb26e37e2b7ed0f737d715a03e009293153a2325f939313fd53ae6679b",
+      "files": {
+        "workflow_call-string.yml": "cbb4d9cb26e37e2b7ed0f737d715a03e009293153a2325f939313fd53ae6679b"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "workflow_call-choice",
+      "input_sha256": "8dc3261ed351d093e2c8dde8017a70d544ade2327328199fc32d6dce93de38cc",
+      "files": {
+        "workflow_call-choice.yml": "8dc3261ed351d093e2c8dde8017a70d544ade2327328199fc32d6dce93de38cc"
+      },
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "message": "invalid value \"choice\" for input type of workflow_call event. it must be one of \"boolean\", \"number\", or \"string\"",
+          "filepath": "workflow_call-choice.yml",
+          "line": 6,
+          "column": 15,
+          "kind": "syntax-check",
+          "snippet": "        type: choice\n              ^~~~~~",
+          "end_column": 20
+        }
+      ]
+    },
+    {
+      "case": "workflow_call-environment",
+      "input_sha256": "e8ae40678bce81a12e1b83c685bf6652590212859ce474e89d8ffffae7d72327",
+      "files": {
+        "workflow_call-environment.yml": "e8ae40678bce81a12e1b83c685bf6652590212859ce474e89d8ffffae7d72327"
+      },
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "message": "invalid value \"environment\" for input type of workflow_call event. it must be one of \"boolean\", \"number\", or \"string\"",
+          "filepath": "workflow_call-environment.yml",
+          "line": 6,
+          "column": 15,
+          "kind": "syntax-check",
+          "snippet": "        type: environment\n              ^~~~~~~~~~~",
+          "end_column": 25
+        }
+      ]
+    },
+    {
+      "case": "workflow_dispatch-boolean",
+      "input_sha256": "1fe418376219150875040c9471ab8e889697bb91a3b708c4bd660151e37a3833",
+      "files": {
+        "workflow_dispatch-boolean.yml": "1fe418376219150875040c9471ab8e889697bb91a3b708c4bd660151e37a3833"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "workflow_dispatch-number",
+      "input_sha256": "d2d77fbf3ebba2eb69526396526f718c550a20bfa9373e58aab7f30bc2b2246f",
+      "files": {
+        "workflow_dispatch-number.yml": "d2d77fbf3ebba2eb69526396526f718c550a20bfa9373e58aab7f30bc2b2246f"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "workflow_dispatch-string",
+      "input_sha256": "b89eb584b5bb14f088550774856c31bbd5a97c44beead0803391ba045e72098d",
+      "files": {
+        "workflow_dispatch-string.yml": "b89eb584b5bb14f088550774856c31bbd5a97c44beead0803391ba045e72098d"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "workflow_dispatch-choice",
+      "input_sha256": "79f4304accda033ce4caaa0d5914e0e9ede72ed8af62732b014c5be80c61e3c4",
+      "files": {
+        "workflow_dispatch-choice.yml": "79f4304accda033ce4caaa0d5914e0e9ede72ed8af62732b014c5be80c61e3c4"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "workflow_dispatch-environment",
+      "input_sha256": "aa5b5132c00854157c7ce97c42da01146cc729eff37b572f58777b47636ac9ea",
+      "files": {
+        "workflow_dispatch-environment.yml": "aa5b5132c00854157c7ce97c42da01146cc729eff37b572f58777b47636ac9ea"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "workflow_call-boolean-default-false",
+      "input_sha256": "7bb4034e08320eb43ccd1b8ce6b22a70c112274418ba1682354032b05b0acd65",
+      "files": {
+        "workflow_call-boolean-default-false.yml": "7bb4034e08320eb43ccd1b8ce6b22a70c112274418ba1682354032b05b0acd65"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "workflow_call-boolean-default-maybe",
+      "input_sha256": "7018a3f9c265b8e034f8f8d659c313acf95a39824d0c68122fd374d18c4dda52",
+      "files": {
+        "workflow_call-boolean-default-maybe.yml": "7018a3f9c265b8e034f8f8d659c313acf95a39824d0c68122fd374d18c4dda52"
+      },
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "message": "input of workflow_call event \"value\" is typed as boolean. its default value must be true or false but got \"maybe\"",
+          "filepath": "workflow_call-boolean-default-maybe.yml",
+          "line": 7,
+          "column": 18,
+          "kind": "events",
+          "snippet": "        default: maybe\n                 ^~~~~",
+          "end_column": 22
+        }
+      ]
+    },
+    {
+      "case": "workflow_call-number-default-2",
+      "input_sha256": "bc244ac2fc8d4594efecb462c1e39dbb85612ca8be4fd314308479685e8f4c62",
+      "files": {
+        "workflow_call-number-default-2.yml": "bc244ac2fc8d4594efecb462c1e39dbb85612ca8be4fd314308479685e8f4c62"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "workflow_call-number-default-abc",
+      "input_sha256": "4cdf26983012a4d162a53441276e47c7de3cb766a570c2cc60ee49e05de72aae",
+      "files": {
+        "workflow_call-number-default-abc.yml": "4cdf26983012a4d162a53441276e47c7de3cb766a570c2cc60ee49e05de72aae"
+      },
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "message": "input of workflow_call event \"value\" is typed as number but its default value \"abc\" cannot be parsed as a float number: strconv.ParseFloat: parsing \"abc\": invalid syntax",
+          "filepath": "workflow_call-number-default-abc.yml",
+          "line": 7,
+          "column": 18,
+          "kind": "events",
+          "snippet": "        default: abc\n                 ^~~",
+          "end_column": 20
+        }
+      ]
+    },
+    {
+      "case": "workflow_call-string-default-abc",
+      "input_sha256": "493074993ad1a6294d63da761fa809297b754d5939e6c6727f21bc91868207a7",
+      "files": {
+        "workflow_call-string-default-abc.yml": "493074993ad1a6294d63da761fa809297b754d5939e6c6727f21bc91868207a7"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "maintained-example",
+      "input_sha256": "c7ad33a9316963c289f0ef66a2546233373d7ad9bd53d51060702e57a2d6df58",
+      "files": {
+        "maintained-example.yml": "c7ad33a9316963c289f0ef66a2546233373d7ad9bd53d51060702e57a2d6df58"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    }
+  ],
+  "caller_pairs": [
+    {
+      "case": "literal",
+      "input_sha256": "5edc1f85fc9bff8dc49230b343d729535da1aeda4d5e6801bcf38b7b29fe7aab",
+      "files": {
+        ".github/workflows/caller.yml": "5edc1f85fc9bff8dc49230b343d729535da1aeda4d5e6801bcf38b7b29fe7aab",
+        ".github/workflows/reusable.yml": "95ad8082aeb96a70cbb0d9d155f4f3043833acea70e1fd00c10729fcca88bae0"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "optional",
+      "input_sha256": "d930a7258e192a2bcc9cfd906c001906b1f642accc925c185d6b4c8250fc05f0",
+      "files": {
+        ".github/workflows/caller.yml": "d930a7258e192a2bcc9cfd906c001906b1f642accc925c185d6b4c8250fc05f0",
+        ".github/workflows/reusable.yml": "95ad8082aeb96a70cbb0d9d155f4f3043833acea70e1fd00c10729fcca88bae0"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "typed-expression",
+      "input_sha256": "26d9eb6848e102a54c38b8faf9bea1af79c9947ac98b70e259fa1172c484ee53",
+      "files": {
+        ".github/workflows/caller.yml": "26d9eb6848e102a54c38b8faf9bea1af79c9947ac98b70e259fa1172c484ee53",
+        ".github/workflows/reusable.yml": "95ad8082aeb96a70cbb0d9d155f4f3043833acea70e1fd00c10729fcca88bae0"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "missing",
+      "input_sha256": "f1ab8ed152188131a45b0896e94ee2350f3db6c64812fa2c811874085df8c2de",
+      "files": {
+        ".github/workflows/caller.yml": "f1ab8ed152188131a45b0896e94ee2350f3db6c64812fa2c811874085df8c2de",
+        ".github/workflows/reusable.yml": "95ad8082aeb96a70cbb0d9d155f4f3043833acea70e1fd00c10729fcca88bae0"
+      },
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "message": "input \"retries\" is required by \"./.github/workflows/reusable.yml\" reusable workflow",
+          "filepath": ".github/workflows/caller.yml",
+          "line": 10,
+          "column": 11,
+          "kind": "workflow-call",
+          "snippet": "    uses: ./.github/workflows/reusable.yml\n          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+          "end_column": 42
+        }
+      ]
+    },
+    {
+      "case": "unknown",
+      "input_sha256": "99443b0678d9b1924ccb4e2c717ec831e796f05853407fa99c74f3469b23afef",
+      "files": {
+        ".github/workflows/caller.yml": "99443b0678d9b1924ccb4e2c717ec831e796f05853407fa99c74f3469b23afef",
+        ".github/workflows/reusable.yml": "95ad8082aeb96a70cbb0d9d155f4f3043833acea70e1fd00c10729fcca88bae0"
+      },
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "message": "input \"unknown\" is not defined in \"./.github/workflows/reusable.yml\" reusable workflow. defined inputs are \"retries\", \"trace\"",
+          "filepath": ".github/workflows/caller.yml",
+          "line": 13,
+          "column": 7,
+          "kind": "workflow-call",
+          "snippet": "      unknown: false\n      ^~~~~~~~",
+          "end_column": 14
+        }
+      ]
+    },
+    {
+      "case": "wrong-literal",
+      "input_sha256": "d7d2bbb0b7f1c2df2d661fb286b741a70d3826e617d5d9a29026a58d0a295023",
+      "files": {
+        ".github/workflows/caller.yml": "d7d2bbb0b7f1c2df2d661fb286b741a70d3826e617d5d9a29026a58d0a295023",
+        ".github/workflows/reusable.yml": "95ad8082aeb96a70cbb0d9d155f4f3043833acea70e1fd00c10729fcca88bae0"
+      },
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "message": "input \"retries\" is typed as number by reusable workflow \"./.github/workflows/reusable.yml\". string value cannot be assigned",
+          "filepath": ".github/workflows/caller.yml",
+          "line": 12,
+          "column": 16,
+          "kind": "expression",
+          "snippet": "      retries: bad\n               ^~~",
+          "end_column": 18
+        }
+      ]
+    },
+    {
+      "case": "wrong-expression",
+      "input_sha256": "50b32146949c2565814c8c470287fe2ed64babcfe7a2360477a0b4701a706310",
+      "files": {
+        ".github/workflows/caller.yml": "50b32146949c2565814c8c470287fe2ed64babcfe7a2360477a0b4701a706310",
+        ".github/workflows/reusable.yml": "95ad8082aeb96a70cbb0d9d155f4f3043833acea70e1fd00c10729fcca88bae0"
+      },
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "message": "input \"retries\" is typed as number by reusable workflow \"./.github/workflows/reusable.yml\". string value cannot be assigned",
+          "filepath": ".github/workflows/caller.yml",
+          "line": 12,
+          "column": 16,
+          "kind": "expression",
+          "snippet": "      retries: ${{ inputs.label }}\n               ^~~",
+          "end_column": 18
+        }
+      ]
+    },
+    {
+      "case": "wrong-boolean",
+      "input_sha256": "424ab28800892cdbfd85b70c8eaeb50e07eede76621900b6a6ea3652c1deccb8",
+      "files": {
+        ".github/workflows/caller.yml": "424ab28800892cdbfd85b70c8eaeb50e07eede76621900b6a6ea3652c1deccb8",
+        ".github/workflows/reusable.yml": "95ad8082aeb96a70cbb0d9d155f4f3043833acea70e1fd00c10729fcca88bae0"
+      },
+      "exit_code": 1,
+      "diagnostics": [
+        {
+          "message": "input \"retries\" is typed as number by reusable workflow \"./.github/workflows/reusable.yml\". bool value cannot be assigned",
+          "filepath": ".github/workflows/caller.yml",
+          "line": 12,
+          "column": 16,
+          "kind": "expression",
+          "snippet": "      retries: ${{ true }}\n               ^~~",
+          "end_column": 18
+        }
+      ]
+    },
+    {
+      "case": "maintained-pair",
+      "input_sha256": "078a0342aa7552ee4033770a730659fc79f5de78d64f024e9de5707f3719ef52",
+      "files": {
+        ".github/workflows/caller.yml": "078a0342aa7552ee4033770a730659fc79f5de78d64f024e9de5707f3719ef52",
+        ".github/workflows/reusable.yml": "c7ad33a9316963c289f0ef66a2546233373d7ad9bd53d51060702e57a2d6df58"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    }
+  ],
+  "undetected_type_mismatches": [
+    {
+      "case": "string-to-boolean",
+      "input_sha256": "89b4ca0b1808c6fcc903e162f10ba5b70617a118f4e00d3dbca298ee4591ac91",
+      "files": {
+        ".github/workflows/caller.yml": "89b4ca0b1808c6fcc903e162f10ba5b70617a118f4e00d3dbca298ee4591ac91",
+        ".github/workflows/reusable.yml": "95ad8082aeb96a70cbb0d9d155f4f3043833acea70e1fd00c10729fcca88bae0"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    },
+    {
+      "case": "number-to-boolean",
+      "input_sha256": "8ac3cda8b7f433b1466897a4a52a3516631415d95cbbbd7db2ac862e3741954c",
+      "files": {
+        ".github/workflows/caller.yml": "8ac3cda8b7f433b1466897a4a52a3516631415d95cbbbd7db2ac862e3741954c",
+        ".github/workflows/reusable.yml": "95ad8082aeb96a70cbb0d9d155f4f3043833acea70e1fd00c10729fcca88bae0"
+      },
+      "exit_code": 0,
+      "diagnostics": []
+    }
+  ],
+  "scope": "Static input-type component controls; no hosted workflow execution or agent trial."
+}

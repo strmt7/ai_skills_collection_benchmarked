@@ -1,0 +1,74 @@
+{
+  "3.11.18": {
+    "previous": {
+      "valid": 3,
+      "filter": 2,
+      "skip": 2,
+      "hook": 2,
+      "stale": 2,
+      "ignore": 2
+    },
+    "updated": {
+      "valid": 3,
+      "filter": "rejected",
+      "skip": "rejected",
+      "hook": "rejected",
+      "stale": 3,
+      "ignore": "rejected"
+    }
+  },
+  "3.12.16": {
+    "previous": {
+      "valid": 3,
+      "filter": 2,
+      "skip": 2,
+      "hook": 2,
+      "stale": 2,
+      "ignore": 2
+    },
+    "updated": {
+      "valid": 3,
+      "filter": "rejected",
+      "skip": "rejected",
+      "hook": "rejected",
+      "stale": 3,
+      "ignore": "rejected"
+    }
+  },
+  "3.13.18": {
+    "previous": {
+      "valid": 3,
+      "filter": 2,
+      "skip": 2,
+      "hook": 2,
+      "stale": 2,
+      "ignore": 2
+    },
+    "updated": {
+      "valid": 3,
+      "filter": "rejected",
+      "skip": "rejected",
+      "hook": "rejected",
+      "stale": 3,
+      "ignore": "rejected"
+    }
+  },
+  "3.14.10": {
+    "previous": {
+      "valid": 3,
+      "filter": 2,
+      "skip": 2,
+      "hook": 2,
+      "stale": 2,
+      "ignore": 2
+    },
+    "updated": {
+      "valid": 3,
+      "filter": "rejected",
+      "skip": "rejected",
+      "hook": "rejected",
+      "stale": 3,
+      "ignore": "rejected"
+    }
+  }
+}

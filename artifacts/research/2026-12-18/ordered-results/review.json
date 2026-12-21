@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "15bf2c2549648113a078703e3a1b9e0ce40eb3a4",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "ae140b6ccd256deae8a67663dfc056ec68ecf33dd7eacb6324dc76cfcfcc2720",
+    "tests/test_skill_contract_examples.py": "bac931f93354764247eb604dbfc4260152200ea4d049e2174332cafafafdd35d",
+    "included/improved/skills/python-ordered-work/SKILL.md": "9ea09ab7a5c2c6a23f0e1e405a5ef2030c122355805269abd0a9f3be7ea7b6b2",
+    "included/improved/skills/python-ordered-work/scripts/ordered_window.py": "1388ff11a83c3e1ee66eadcf0219703b12994e30f3ba391c8bfebaf3cdc52079"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "73d9182b5a73ad91d02a0b78429ad359c902175c1d3660f711147cefd28e18b8",
+    "tests/test_skill_contract_examples.py": "a380995cddfac8b1193f34653db04cdfb4b23e3fc9e3b316750472d240470a44",
+    "included/improved/skills/python-ordered-work/SKILL.md": "94b3b4534f2f0153f8b549b4ff01521419ce432471f360ff1de3e15161f9680f",
+    "included/improved/skills/python-ordered-work/scripts/ordered_window.py": "48d7469ac6f6ec6bb39f7f9d523b989cb078f01f79505fec1e479f58d3d90c09"
+  },
+  "artifacts": {
+    "README.md": "e0159b91dd44062e5725dd01aa0723fc50ac6a3b61f07df32459f56c75d15d5e",
+    "results.json": "b3ef91d2f1cf9aaa3288d81254b9a7045cf160a522ae6b24fe47e4bdc32c1825",
+    "probe.py": "0dadaac0815ea5b2032b31dbf3a130d8c7288ece94d3d92314d868e0a8e8067f"
+  },
+  "sources": [
+    {
+      "native_url": "https://docs.python.org/3.14/reference/compound_stmts.html",
+      "native_result_sha256": "a55fb848f0d4bc9a76e143b82e4e9ea396d7ad93d9e42e23a50445a2f1a031f1",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

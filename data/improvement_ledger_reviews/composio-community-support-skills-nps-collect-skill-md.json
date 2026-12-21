@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-measurement/findings.md",
+          "sha256": "e47f882de18650cdc253864d37f425343f1cd7e66114b1206a1f6197166d27b9"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Analysis and sending modes, participant selection, confirmation and dispatch, score and response rates, comparisons, detractors, promoters and follow-up actions.",
+          "sha256": "fec7e7253c75201faa77388b8d499273690d9f445c419c4b9a9d61ced9d81429",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-survey-analysis/SKILL.md",
+          "sha256": "87edb8317dff1424a881c4f0f275f4b87ac08042b7fa9307c0dc3a4ac8b18347"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "3b08ceb497564e633cb1f3fa564c1fa615acc0ddc394fec302a8e8dcd5a6e164",
+    "skill_file_sha256": "fec7e7253c75201faa77388b8d499273690d9f445c419c4b9a9d61ced9d81429"
+  }
+}

@@ -142,6 +142,13 @@ def subject_runtime(entry: Any) -> dict[str, Any]:
     }
 
 
+def bounded_prompt(text: str) -> str:
+    """Apply the same UTF-8 byte limit to frozen instructions and final CLI input."""
+    if len(text.encode("utf-8")) > 1024**2:
+        raise ValueError("Native attempt prompt exceeds the one-MiB input budget")
+    return text
+
+
 def input_assets(plan: dict[str, Any], runtime: dict[str, Any] | None = None) -> dict[str, Any]:
     """Name frozen inputs independently of their source filenames."""
     return {
@@ -253,8 +260,9 @@ def load_plan(path: Path) -> dict[str, Any]:
     interventions = [asset(entry).decode("utf-8") for entry in plan["interventions"]]
     if any(not text.strip() for text in interventions):
         raise ValueError("A native intervention cannot be empty")
-    if sum(len(text.encode("utf-8")) for text in [prompt, *interventions]) > 1024**2:
-        raise ValueError("Native attempt prompt exceeds the one-MiB input budget")
+    if len(set(interventions)) != len(interventions):
+        raise ValueError("A native condition must not repeat intervention content")
+    combined_prompt = bounded_prompt("\n\n".join([prompt, *interventions]))
     runtime = subject_runtime(plan["subject_runtime"])
     if "local_catalog" in runtime:
         catalog = runtime["local_catalog"]
@@ -294,6 +302,6 @@ def load_plan(path: Path) -> dict[str, Any]:
         "before": before,
         "tree": tree,
         "runtime": runtime,
-        "prompt": "\n\n".join([prompt, *interventions]),
+        "prompt": combined_prompt,
         "grader_runtime": Path(plan["grader_runtime"]["path"]),
     }

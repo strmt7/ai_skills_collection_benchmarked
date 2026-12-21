@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "a8286c945ab2802e05f66cc7dc387a4d7d604729",
+  "source_sha256": {
+    "docs/development-status.md": "55fab5154ba19d617598647f184059e4d406664deadf13d89164f1571c87a39f",
+    "docs/improvement-plan.md": "49ccd1d9ed5cb4df912d6e380fc673e2ac4e0dd43ef35424bebce684cdf3a948",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3"
+  },
+  "artifacts": {
+    "tests.json": "7e72cdaf9374d7d43af9809bfa63cdfa444e2bd093698a7058a29f19ebf6a7d3"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 140
+    },
+    "Linux": {
+      "passed": 140
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Ledger and package tests on Windows and Linux. Global counts matched the per-category sums for every phase and status across 673 skills. The plan and status guide describe evidence boundaries. No new model results."
+}

@@ -1,0 +1,11 @@
+{
+  "previous_tree": "294dcc6ed561ecf846284947ad59cc463313c5be",
+  "prior_analyzer_sha256": "ea9292551cb278912494864be5830f696634b67127100128fedf411f54146fa6",
+  "comparison_script_sha256": "8ccba376009feae1be9b300a2b939d327f67459084d8311f18a6c178319bd1e3",
+  "per_host": {
+    "synthetic_reports": 4096,
+    "comparisons": 8192,
+    "endpoint_checks": 16384,
+    "prior_decision_changes": 0
+  }
+}

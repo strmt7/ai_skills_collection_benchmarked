@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "arms": {
+    "source": {
+      "node": {
+        "post-valid-created": true,
+        "post-schema-rejected": true,
+        "post-malformed-json": false,
+        "auth-valid": true,
+        "auth-scheme-case": false,
+        "auth-challenge": false,
+        "auth-invalid": true,
+        "auth-downstream-sync": false,
+        "auth-downstream-async": true,
+        "auth-verifier-unavailable": false,
+        "retry-transient-recovery": true,
+        "retry-permanent-stop": false,
+        "retry-cancelled-before-start": false,
+        "zod4-error-issues": false,
+        "log-context-integrity": false,
+        "exception-provenance": false
+      },
+      "go": {
+        "valid-object": true,
+        "trailing-whitespace": true,
+        "concatenated-values": false,
+        "trailing-garbage": false,
+        "wrong-field-type": true,
+        "body-budget": false
+      },
+      "typecheck_exit_code": 2
+    },
+    "maintained": {
+      "node": {
+        "post-valid-created": true,
+        "post-schema-rejected": true,
+        "post-malformed-json": true,
+        "auth-valid": true,
+        "auth-scheme-case": true,
+        "auth-challenge": true,
+        "auth-invalid": true,
+        "auth-downstream-sync": true,
+        "auth-downstream-async": true,
+        "auth-verifier-unavailable": true,
+        "retry-transient-recovery": true,
+        "retry-permanent-stop": true,
+        "retry-cancelled-before-start": true,
+        "zod4-error-issues": true,
+        "log-context-integrity": true,
+        "exception-provenance": true
+      },
+      "go": {
+        "valid-object": true,
+        "trailing-whitespace": true,
+        "concatenated-values": true,
+        "trailing-garbage": true,
+        "wrong-field-type": true,
+        "body-budget": true
+      },
+      "typecheck_exit_code": 0
+    }
+  },
+  "model_attempts": 0,
+  "scope": "Windows native replay after optional tool guidance changed. The previous binding rejected the new input. The generated Node and Go programs matched byte for byte and all control outcomes reproduced, including the original misses. Original native logs retained.",
+  "previous_result_sha256": "5e1824a5706e6faaeb349ed439b572c4256a061ef2494e75f2b2d8b1fdfb12d6",
+  "previous_requalification": {
+    "path": "artifacts/research/2026-11-25/backend-durable-jobs/component-native-replay.json",
+    "sha256": "c2cdb35874828c0ed98bb1f305aba82dc115489a49652d508fb8ed2656087281"
+  },
+  "generated_program_sha256": {
+    "source.mts": "8fbf025ef5db5710011443af7933a445eb5b33635e16323472196b57c5942eb2",
+    "maintained.mts": "2b4df7957fb4cdc989bf48949264cbcfb4ce488f652b57a03ffd054096fcb498",
+    "request-json.mts": "5b4b5289755e86c8d6d60ed19ca3bdb442260dbd6262c3bb5ce075e76774d5a5",
+    "boundaries.mts": "5b35c0dbfcb17c26b55954ef7753da946bb09b56bc2f1b36cbaedb50c3431bb9",
+    "source-go/source.go": "6b0d1affd271027cb044270f037d8bed7e304da419fbbf81de7bfc6ce9f73bc7",
+    "maintained-go/decode.go": "e79cf06922afe5da7739ec94d9cd2c8a1bc851f9a0b48819049b622a897765d8",
+    "maintained-go/fixture.go": "e5ec58c5f492b094869e25c7c2273ce21d8d6960da5ad8eb687748c98b09d063",
+    "source-go/controls_test.go": "50f57c6d7e53e33cc3a835b2e5d0ef2a5b6a560debc5a9afdff34f31950d1417",
+    "source-go/cases.json": "a06e60035747563b61b756cf94e4cdf9f81263e86c19d90bd2eccff773c8e587",
+    "maintained-go/controls_test.go": "50f57c6d7e53e33cc3a835b2e5d0ef2a5b6a560debc5a9afdff34f31950d1417",
+    "maintained-go/cases.json": "a06e60035747563b61b756cf94e4cdf9f81263e86c19d90bd2eccff773c8e587"
+  },
+  "profile_sha256": "d73bb686455ab25fe451a9a46dd32dc9669a9a926bba328bc33b1e224739d253",
+  "native_capture_sha256": {
+    "go-telemetry-off.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "go-telemetry-off.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "go-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "go-version.stdout.log": "8a7482001971a0707b9cb457418796cfa6dcb3cdfcc3ff560a2f1d87635285c4",
+    "maintained-compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-compile.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-go-vet.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-go-vet.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-go.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-go.stdout.log": "7b25d8f55bc3af5fd939460f55f0f6005eb127445e0521f21fb15964a6dfbe1c",
+    "maintained-node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-node.stdout.log": "5ad140b413919903fed7fb63b18a737ecca1ff6a560d5f0a95218d193ff02749",
+    "node-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "node-version.stdout.log": "8414c2bd27b97e294970d0f1c728101d493b3594597935181c891c1286e1ab8c",
+    "processes.json": "1b9936b26642e8649cec0e0862f98375dd2e7430d4d5043f2d36e6bb46c32843",
+    "qualification.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification.stdout.log": "01e76abb6749720d90fe065ec830af009c4b0a6503161026b181f761866caaa9",
+    "source-compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-compile.stdout.log": "4733550ede1adebf5b37f7db3153b370a4945c2afccec0b6297bad815416d8f0",
+    "source-go.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-go.stdout.log": "307ecee862b34ec385e785698b9486f07287ce1f82178d9ae2cfe6503094d976",
+    "source-node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-node.stdout.log": "e08e0b9231318bbd7b74deb6f0a011564539f3a3ed785c8cf2f173456a994c1f"
+  }
+}

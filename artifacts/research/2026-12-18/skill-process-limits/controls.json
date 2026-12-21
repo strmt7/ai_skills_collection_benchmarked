@@ -1,0 +1,1307 @@
+{
+  "client_version": "0.178.0",
+  "runs": {
+    "final": {
+      "process_limit": 32,
+      "outer_limit": 96,
+      "context_source_sha256": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d",
+      "sources": {
+        "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+        "qualify_skill_inventory.py": "1b8dc2a56e6b5c9de294897bd8379ae0e6409654d0968278cd9240b5efa0a29a",
+        "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+      },
+      "comparison": {
+        "scope": "matched_package_activation",
+        "ok": false,
+        "requested": 4,
+        "order": "crossover",
+        "passed": 2,
+        "stopped": null,
+        "attempts": [
+          {
+            "ok": false,
+            "error": "Unexpected activated message count",
+            "complete_trial_boundary_qualified": false,
+            "failed_pair": {
+              "position": 1,
+              "selected": 1,
+              "positive_first": false
+            },
+            "verified_inputs": {
+              "archive_sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+              "qualification_sha256": "5d802764ad50acac70b96d6f2c42799e7b274df0d02df279cbde903fef442c31",
+              "source_sha256": {
+                "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+                "qualify_skill_inventory.py": "1b8dc2a56e6b5c9de294897bd8379ae0e6409654d0968278cd9240b5efa0a29a",
+                "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+              }
+            },
+            "activation_observation": {
+              "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+              "disabled_messages": 7,
+              "enabled_messages": 7,
+              "original_prefix_preserved": true,
+              "exact_wrapper_messages": 0
+            }
+          },
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+              "qualify_skill_inventory.py": "1b8dc2a56e6b5c9de294897bd8379ae0e6409654d0968278cd9240b5efa0a29a",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 1,
+              "files": 72,
+              "sha256": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "5d802764ad50acac70b96d6f2c42799e7b274df0d02df279cbde903fef442c31",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": true
+              }
+            ],
+            "distinct_sessions": 4
+          },
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+              "qualify_skill_inventory.py": "1b8dc2a56e6b5c9de294897bd8379ae0e6409654d0968278cd9240b5efa0a29a",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 1,
+              "files": 72,
+              "sha256": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "5d802764ad50acac70b96d6f2c42799e7b274df0d02df279cbde903fef442c31",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": false
+              }
+            ],
+            "distinct_sessions": 4
+          },
+          {
+            "ok": false,
+            "error": "Unexpected activated message count",
+            "complete_trial_boundary_qualified": false,
+            "failed_pair": {
+              "position": 1,
+              "selected": 1,
+              "positive_first": true
+            },
+            "verified_inputs": {
+              "archive_sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+              "qualification_sha256": "5d802764ad50acac70b96d6f2c42799e7b274df0d02df279cbde903fef442c31",
+              "source_sha256": {
+                "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+                "qualify_skill_inventory.py": "1b8dc2a56e6b5c9de294897bd8379ae0e6409654d0968278cd9240b5efa0a29a",
+                "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+              }
+            },
+            "activation_observation": {
+              "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+              "disabled_messages": 7,
+              "enabled_messages": 7,
+              "original_prefix_preserved": true,
+              "exact_wrapper_messages": 0
+            }
+          }
+        ],
+        "complete_trial_boundary_qualified": false,
+        "model_inferences": 0,
+        "comparison": {
+          "A": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+          "B": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+          "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+          "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd"
+        },
+        "schedule": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "mention": "name"
+      },
+      "captures": [
+        {
+          "disabled": 78,
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 78,
+          "stderr_error_lines": 29
+        },
+        {
+          "disabled": 78,
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 77,
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 39,
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 38,
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 38,
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 78,
+          "stderr_error_lines": 29
+        },
+        {
+          "disabled": 78,
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 77,
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 78,
+          "stderr_error_lines": 29
+        }
+      ]
+    },
+    "detail": {
+      "process_limit": 32,
+      "outer_limit": 96,
+      "context_source_sha256": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d",
+      "sources": {
+        "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+        "qualify_skill_inventory.py": "757eb93c7f23305f92bc0d2025d518583cf1de8ebcbaee8981e2fc5e2c199440",
+        "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+      },
+      "comparison": {
+        "scope": "matched_package_activation",
+        "ok": false,
+        "requested": 4,
+        "order": "crossover",
+        "passed": 2,
+        "stopped": null,
+        "attempts": [
+          {
+            "ok": false,
+            "error": "Unexpected activated message count",
+            "complete_trial_boundary_qualified": false,
+            "failed_pair": {
+              "position": 1,
+              "selected": 1,
+              "positive_first": false
+            },
+            "verified_inputs": {
+              "archive_sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+              "qualification_sha256": "a706bb421b46c511904eaae9d5191a7aef8733989d22908c0ebcdec14f9800b6",
+              "source_sha256": {
+                "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+                "qualify_skill_inventory.py": "757eb93c7f23305f92bc0d2025d518583cf1de8ebcbaee8981e2fc5e2c199440",
+                "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+              }
+            },
+            "activation_observation": {
+              "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+              "disabled_messages": 7,
+              "enabled_messages": 7,
+              "original_prefix_preserved": true,
+              "exact_wrapper_messages": 0
+            }
+          },
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+              "qualify_skill_inventory.py": "757eb93c7f23305f92bc0d2025d518583cf1de8ebcbaee8981e2fc5e2c199440",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 1,
+              "files": 72,
+              "sha256": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "a706bb421b46c511904eaae9d5191a7aef8733989d22908c0ebcdec14f9800b6",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": true
+              }
+            ],
+            "distinct_sessions": 4
+          },
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+              "qualify_skill_inventory.py": "757eb93c7f23305f92bc0d2025d518583cf1de8ebcbaee8981e2fc5e2c199440",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 1,
+              "files": 72,
+              "sha256": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "a706bb421b46c511904eaae9d5191a7aef8733989d22908c0ebcdec14f9800b6",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": false
+              }
+            ],
+            "distinct_sessions": 4
+          },
+          {
+            "ok": false,
+            "error": "Unexpected activated message count",
+            "complete_trial_boundary_qualified": false,
+            "failed_pair": {
+              "position": 1,
+              "selected": 1,
+              "positive_first": true
+            },
+            "verified_inputs": {
+              "archive_sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+              "qualification_sha256": "a706bb421b46c511904eaae9d5191a7aef8733989d22908c0ebcdec14f9800b6",
+              "source_sha256": {
+                "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+                "qualify_skill_inventory.py": "757eb93c7f23305f92bc0d2025d518583cf1de8ebcbaee8981e2fc5e2c199440",
+                "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+              }
+            },
+            "activation_observation": {
+              "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+              "disabled_messages": 7,
+              "enabled_messages": 7,
+              "original_prefix_preserved": true,
+              "exact_wrapper_messages": 0
+            }
+          }
+        ],
+        "complete_trial_boundary_qualified": false,
+        "model_inferences": 0,
+        "comparison": {
+          "A": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+          "B": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+          "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+          "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd"
+        },
+        "schedule": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "mention": "name"
+      },
+      "captures": [
+        {
+          "disabled": 78,
+          "count": 28,
+          "target_failure": 1,
+          "target_enabled": false,
+          "os_errors": {
+            "os error 1816": 16
+          },
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 78,
+          "count": 28,
+          "target_failure": 1,
+          "target_enabled": false,
+          "os_errors": {
+            "os error 1816": 7
+          },
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 78,
+          "count": 28,
+          "target_failure": 1,
+          "target_enabled": false,
+          "os_errors": {
+            "os error 1816": 14
+          },
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 77,
+          "count": 29,
+          "target_failure": 1,
+          "target_enabled": true,
+          "os_errors": {
+            "os error 1816": 16
+          },
+          "stderr_error_lines": 29
+        },
+        {
+          "disabled": 39,
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 38,
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": true,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 38,
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": true,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 78,
+          "count": 28,
+          "target_failure": 1,
+          "target_enabled": false,
+          "os_errors": {
+            "os error 1816": 17
+          },
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 78,
+          "count": 28,
+          "target_failure": 1,
+          "target_enabled": false,
+          "os_errors": {
+            "os error 1816": 17
+          },
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 77,
+          "count": 28,
+          "target_failure": 1,
+          "target_enabled": true,
+          "os_errors": {
+            "os error 1816": 18
+          },
+          "stderr_error_lines": 28
+        },
+        {
+          "disabled": 78,
+          "count": 29,
+          "target_failure": 1,
+          "target_enabled": false,
+          "os_errors": {
+            "os error 1816": 14
+          },
+          "stderr_error_lines": 29
+        }
+      ]
+    },
+    "cap32": {
+      "process_limit": 32,
+      "outer_limit": 96,
+      "context_source_sha256": "4113705ed332fdc723bb9e01836fd689fb0ebf02a03a22b49132fbcd5e59db6e",
+      "sources": {
+        "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+        "qualify_skill_inventory.py": "505422604765f796aeac4d8cb7ffa180916cd0d4ae7c1a12f6f7466350538462",
+        "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+      },
+      "comparison": {
+        "scope": "matched_package_activation",
+        "ok": false,
+        "requested": 4,
+        "order": "crossover",
+        "passed": 0,
+        "stopped": "Control failed before a verified message comparison",
+        "attempts": [
+          {
+            "ok": false,
+            "error": "ValueError",
+            "complete_trial_boundary_qualified": false
+          }
+        ],
+        "complete_trial_boundary_qualified": false,
+        "model_inferences": 0,
+        "comparison": {
+          "A": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+          "B": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+          "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+          "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd"
+        },
+        "schedule": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "mention": "name"
+      },
+      "captures": [
+        {
+          "disabled": 78,
+          "process": {
+            "active_process_limit": 32,
+            "active_process_limit_observation": {
+              "notification_observed": true,
+              "error": null
+            },
+            "termination_reason": "active_process_limit",
+            "job_peak_memory_used_bytes": 162631680,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        }
+      ]
+    },
+    "cap80": {
+      "process_limit": 80,
+      "outer_limit": 96,
+      "context_source_sha256": "02df44dbb51a243cbd0caed171d3fb4bae79f73854c85f08666aff9e20d4bf77",
+      "sources": {
+        "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+        "qualify_skill_inventory.py": "92b264289307825bb98080f9a7c40dbcfa34b623aeb9ff3ede41e0e9f5851e46",
+        "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+      },
+      "comparison": {
+        "scope": "matched_package_activation",
+        "ok": false,
+        "requested": 4,
+        "order": "crossover",
+        "passed": 0,
+        "stopped": "Control failed before a verified message comparison",
+        "attempts": [
+          {
+            "ok": false,
+            "error": "ValueError",
+            "complete_trial_boundary_qualified": false
+          }
+        ],
+        "complete_trial_boundary_qualified": false,
+        "model_inferences": 0,
+        "comparison": {
+          "A": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+          "B": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+          "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+          "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd"
+        },
+        "schedule": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "mention": "name"
+      },
+      "captures": [
+        {
+          "disabled": 78,
+          "process": {
+            "active_process_limit": 80,
+            "active_process_limit_observation": {
+              "notification_observed": true,
+              "error": null
+            },
+            "termination_reason": "active_process_limit",
+            "job_peak_memory_used_bytes": 377069568,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        }
+      ]
+    },
+    "cap120": {
+      "process_limit": 120,
+      "outer_limit": 128,
+      "context_source_sha256": "99edd1af850ea28f896694b1b3a1a6fd1d1b2f3a205f1edc094adbfcf1bf2916",
+      "sources": {
+        "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+        "qualify_skill_inventory.py": "0d5f2c59aa1361d214a0c67c1debec22cb64c0f6ab395d87bf7fea8d22339da7",
+        "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+      },
+      "comparison": {
+        "scope": "matched_package_activation",
+        "ok": true,
+        "requested": 4,
+        "order": "crossover",
+        "passed": 4,
+        "stopped": null,
+        "attempts": [
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+              "qualify_skill_inventory.py": "0d5f2c59aa1361d214a0c67c1debec22cb64c0f6ab395d87bf7fea8d22339da7",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 367,
+              "sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "5a349dbe684c8184572ea2bb0b280c930d7b6dd0366f3fb09b5abe75dc105b68",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 40,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": false
+              }
+            ],
+            "distinct_sessions": 4
+          },
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+              "qualify_skill_inventory.py": "0d5f2c59aa1361d214a0c67c1debec22cb64c0f6ab395d87bf7fea8d22339da7",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 1,
+              "files": 72,
+              "sha256": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "5a349dbe684c8184572ea2bb0b280c930d7b6dd0366f3fb09b5abe75dc105b68",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": true
+              }
+            ],
+            "distinct_sessions": 4
+          },
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+              "qualify_skill_inventory.py": "0d5f2c59aa1361d214a0c67c1debec22cb64c0f6ab395d87bf7fea8d22339da7",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 1,
+              "files": 72,
+              "sha256": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "5a349dbe684c8184572ea2bb0b280c930d7b6dd0366f3fb09b5abe75dc105b68",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": false
+              }
+            ],
+            "distinct_sessions": 4
+          },
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "f8b0d93f82418aaf049d50bb6c253e448790e10c32b5653cc488dbb1fe57279e",
+              "qualify_skill_inventory.py": "0d5f2c59aa1361d214a0c67c1debec22cb64c0f6ab395d87bf7fea8d22339da7",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 367,
+              "sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "5a349dbe684c8184572ea2bb0b280c930d7b6dd0366f3fb09b5abe75dc105b68",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 40,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": true
+              }
+            ],
+            "distinct_sessions": 4
+          }
+        ],
+        "complete_trial_boundary_qualified": false,
+        "model_inferences": 0,
+        "comparison": {
+          "A": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+          "B": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+          "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+          "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd"
+        },
+        "schedule": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "mention": "name"
+      },
+      "captures": [
+        {
+          "disabled": 78,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 409894912,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 78,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 408694784,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 78,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 408059904,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 77,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 411254784,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": true,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 56553472,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 55173120,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 38,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 55799808,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": true,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 53985280,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 55578624,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 55336960,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 39,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 54296576,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 38,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 55861248,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": true,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 78,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 408236032,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 78,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 408371200,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 77,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 410513408,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": true,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        },
+        {
+          "disabled": 78,
+          "process": {
+            "active_process_limit": 120,
+            "active_process_limit_observation": {
+              "notification_observed": false,
+              "error": null
+            },
+            "termination_reason": null,
+            "job_peak_memory_used_bytes": 410226688,
+            "job_active_processes_after_cleanup": 0
+          },
+          "count": 0,
+          "target_failure": 0,
+          "target_enabled": false,
+          "os_errors": {},
+          "stderr_error_lines": 0
+        }
+      ]
+    },
+    "ready": {
+      "process_limit": 120,
+      "outer_limit": 128,
+      "context_source_sha256": "f9f1daf41ff79347b82a65d992ea3cdb59d3e51e1fc93d55f9589d59aa917546",
+      "sources": {
+        "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+        "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+        "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+      },
+      "comparison": {
+        "scope": "matched_package_activation",
+        "ok": true,
+        "requested": 4,
+        "order": "crossover",
+        "passed": 4,
+        "stopped": null,
+        "attempts": [
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 367,
+              "sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "8baeb96e940dd35549d1ae2e3c807817487bc3e97bbb5e92c950e361ca1792b2",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 40,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": false
+              }
+            ],
+            "distinct_sessions": 4
+          },
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 1,
+              "files": 72,
+              "sha256": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "8baeb96e940dd35549d1ae2e3c807817487bc3e97bbb5e92c950e361ca1792b2",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": true
+              }
+            ],
+            "distinct_sessions": 4
+          },
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 1,
+              "files": 72,
+              "sha256": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "8baeb96e940dd35549d1ae2e3c807817487bc3e97bbb5e92c950e361ca1792b2",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 1,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": false
+              }
+            ],
+            "distinct_sessions": 4
+          },
+          {
+            "ok": true,
+            "scope": "explicit_package_activation",
+            "source_sha256": {
+              "qualify_package_activation.py": "739cae225cc7d9cebb3fd2d807be4ef8662737009d2f7d2cb6926a3be7234188",
+              "qualify_skill_inventory.py": "7c9b9c3858c12bffb1f9e5e110a34dbfd3a59825ce3b01749ba77380c7b14edd",
+              "package_skills.py": "141673ab169daf92d4ea303f5fb0aa65deb99caac76d932717c98b1dc16b33c6"
+            },
+            "package": {
+              "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+              "skills": 40,
+              "files": 367,
+              "sha256": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+              "variant": "maintained"
+            },
+            "qualification_sha256": "8baeb96e940dd35549d1ae2e3c807817487bc3e97bbb5e92c950e361ca1792b2",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "complete_trial_boundary_qualified": false,
+            "model_inferences": 0,
+            "discovered_outside_watched_trees": 35,
+            "outside_by_scope": {
+              "user": 35,
+              "repo": 0
+            },
+            "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "available_entrypoints": 40,
+            "checked_entrypoints": [
+              {
+                "name": "fastapi-router-contracts",
+                "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+                "bytes": 633,
+                "positive_first": true
+              }
+            ],
+            "distinct_sessions": 4
+          }
+        ],
+        "complete_trial_boundary_qualified": false,
+        "model_inferences": 0,
+        "comparison": {
+          "A": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+          "B": "126990fcb09f8f3f9706f7083a05bd3f9cf119ccf09ea79c5d85d91362cd702b",
+          "entry_sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+          "collection_commit": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd"
+        },
+        "schedule": [
+          "A",
+          "B",
+          "B",
+          "A"
+        ],
+        "mention": "name"
+      }
+    }
+  }
+}

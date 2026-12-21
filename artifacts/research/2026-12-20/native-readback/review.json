@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "6e7f0de470b3e589701170b5aa8932ce8001b061",
+  "source_sha256": {
+    "tools/transfer_benchmark_topology.py": "b095799c6025b888230dbb90102a4ecfdf3f739327e771d1ff847b4317b56929",
+    "tests/test_transfer_benchmark_topology.py": "d9fe7a834c29e39820f831f3dea06370ef9de1f167f01da132e4909fbc1c0e4d",
+    "docs/native-source-topology.md": "dcb1af83ece9eba793013fa8aba66127784af98bf20ea6be04310979b50ed25b",
+    "artifacts/research/2026-12-03/gitlab-source-handoff/controls.json": "604969a6466513b79882a017c3e07236bf6687cdbadcc9d5e4a136b82d1758be",
+    "tools/transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+    "tests/test_transfer_benchmark_submission.py": "bb33b44f52c42fa7de108ed9d3a39fa93309e8b7390f61ff0a31371382ba5a30",
+    "tests/test_tools_cli_contract.py": "e9900d2d86e891bb8aebcb71d090bbea3091ccbd32d7e9ea9043828ac9868fae"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -q tests/test_transfer_benchmark_topology.py tests/test_transfer_benchmark_submission.py tests/test_tools_cli_contract.py",
+  "linux_passed": {
+    "tests.test_transfer_benchmark_topology": 27,
+    "tests.test_transfer_benchmark_submission": 31,
+    "tests.test_tools_cli_contract": 290
+  },
+  "gitlab_control": {
+    "source_tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+    "leaves": 65786,
+    "directories": 12102,
+    "verified": {
+      "capture_sha256": "2848bbc4da39f81fbd08eaafcec95ab4770859181a01bae9c994b0b6d0ed079c",
+      "status": "topology_verified",
+      "topology_sha256": "6f266ce7646441a6aada0650cd765ad1e5f8a6de04dced6fbfcde3d8f1938144"
+    },
+    "mode_change": {
+      "error": "Native topology differs from the projection receipt",
+      "status": "topology_unverified"
+    },
+    "removed": true
+  },
+  "scope": "Linux readback of the frozen GitLab source matched both archived projection digests. Clearing one owner executable bit failed topology verification without changing the byte capture. The first launch used Python isolated mode and failed to import sibling modules. The script entrypoint succeeded with user site packages and Python environment overrides disabled. No subject code, model or grader ran in this readback control."
+}

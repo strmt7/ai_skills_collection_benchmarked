@@ -1992,7 +1992,41 @@ def mirror_all_skills(
         raise
 
 
-def render_agent_ready_skill(entry: dict[str, Any]) -> str:
+def manual_invocation(source: bytes, limit: int = 1024**2) -> bool:
+    """Read the pinned invocation rule without decoding the body or a truncated header."""
+    from _lib_b.frontmatter_utils import parse
+
+    prefix = source[:limit].removeprefix(b"\xef\xbb\xbf")
+    if not prefix.startswith((b"---\n", b"---\r\n")):
+        return False
+    fence = re.search(rb"\n---(?:\r?\n|\Z)", prefix)
+    if not fence or (len(source) > limit and not prefix[: fence.end()].endswith(b"\n")):
+        raise ValueError("Missing or oversized original header")
+    metadata, _ = parse(prefix[: fence.end()].decode("utf-8"))
+    value = metadata.get("disable-model-invocation", False)
+    if not isinstance(value, bool):
+        raise ValueError("Original disable-model-invocation must be boolean")
+    return value
+
+
+def mirror_header(alias: str, description: str, identifier: str, category: str, source: str, manual_only: bool) -> str:
+    """Emit the same discovery metadata in the checkout and relocated packages."""
+    return "\n".join(
+        (
+            "---",
+            f"name: {json.dumps(alias)}",
+            f"description: {json.dumps(description)}",
+            *(["disable-model-invocation: true"] if manual_only else []),
+            "metadata:",
+            f"  source_skill_id: {json.dumps(identifier)}",
+            f"  category: {json.dumps(category)}",
+            f"  source_mirror: {json.dumps(source)}",
+            '  benchmark_status: "artifact_gated"',
+        )
+    )
+
+
+def render_agent_ready_skill(entry: dict[str, Any], *, root: Path | None = None) -> str:
     """Render an entrypoint with canonical names and checkout-relative resources."""
     parent = PurePosixPath(entry["agent_ready_path"]).parent
     name = agent_ready_name(entry["install_name"])
@@ -2001,21 +2035,25 @@ def render_agent_ready_skill(entry: dict[str, Any]) -> str:
     rel_source = posixpath.relpath(PurePosixPath(entry["mirrored_path"]) / "SKILL.md", parent)
     rel_policy = posixpath.relpath("docs/agent-tools.md", parent)
     rel_results = posixpath.relpath("docs/benchmark-results.md", parent)
-    return f"""---
-name: {json.dumps(name)}
-description: {json.dumps(entry["description"])}
-metadata:
-  source_skill_id: {json.dumps(entry["id"])}
-  category: {json.dumps(entry["category"])}
-  source_mirror: {json.dumps(rel_source)}
-  benchmark_status: "artifact_gated"
+    manual_only = False
+    if "disable-model-invocation" in entry.get("frontmatter_keys", []):
+        path = publication.checked_path(root or ROOT, entry["mirrored_path"] + "/SKILL.md")
+        with path.open("rb") as stream:
+            manual_only = manual_invocation(stream.read(1024**2 + 1))
+    header = mirror_header(name, entry["description"], entry["id"], entry["category"], rel_source, manual_only)
+    activation = (
+        "Use only on explicit request."
+        if manual_only
+        else "Use this skill when its description matches the task or the source path clearly applies."
+    )
+    return f"""{header}
 ---
 
 # {entry["name"]}
 
-Use this skill when its description matches the task or the source path clearly applies. Open the source mirror below only for needed implementation details, commands, assets, or references.
+{activation} Open the source mirror below only for needed implementation details, commands, assets, or references.
 
-Before repository work, read and apply [Mandatory agent tools]({rel_policy}): Caveman for every task, CocoIndex Code before broad code navigation, and Crawl4AI for web-page research. Retain actual execution evidence; do not claim unavailable tools ran. Repository-level rules remain controlling.
+[Agent tools]({rel_policy}) are optional.
 
 Follow `AGENTS.md` in one AI session. Support claims with files, commands, citations, or benchmark artifacts.
 
@@ -2043,7 +2081,7 @@ def write_agent_ready_skills(entries: list[dict[str, Any]], *, output_root: Path
         if relative != entry["agent_ready_path"]:
             raise ValueError(f"agent-ready path differs from the canonical layout: {entry['id']}")
         names.add(name)
-        rendered[relative] = render_agent_ready_skill(entry)
+        rendered[relative] = render_agent_ready_skill(entry, root=root)
 
     target = root / "included" / "agent-ready"
     if target.exists():
@@ -2060,7 +2098,7 @@ def write_agent_ready_skills(entries: list[dict[str, Any]], *, output_root: Path
         f"# Agent-Ready Skills\n\n"
         f"This directory contains `{len(entries)}` compact skill entrypoints, grouped by category and source tier. Each entrypoint is a separate `SKILL.md` file with frontmatter and a local pointer to the audited source mirror under `included/skills/`.\n\n"
         "Use these files when an agent needs a concise starting point. Use the source mirrors when full upstream detail is required.\n\n"
-        "Every agent working in this repository must apply [Mandatory agent tools](../../docs/agent-tools.md): Caveman, CocoIndex Code and Crawl4AI, within their required task scopes.\n",
+        "[Agent tools](../../docs/agent-tools.md) are optional.\n",
         encoding="utf-8",
         newline="\n",
     )
@@ -2539,7 +2577,7 @@ def verify_generated_outputs(root: Path, entries: list[dict[str, Any]], source_l
     for entry in entries:
         _verify_mirror(publication.checked_path(root, entry["mirrored_path"]), entry)
         ready = publication.checked_path(root, entry["agent_ready_path"])
-        if ready.read_bytes() != render_agent_ready_skill(entry).encode("utf-8"):
+        if ready.read_bytes() != render_agent_ready_skill(entry, root=root).encode("utf-8"):
             raise ValueError(f"staged agent entrypoint differs from catalog: {entry['id']}")
 
 

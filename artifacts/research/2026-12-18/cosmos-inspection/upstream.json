@@ -1,0 +1,19 @@
+{
+  "git_blobs": {
+    "a2c05249c4a20103dd954ca702467aa328aac031": {
+      "SKILL.md": "df5b5e301f82569c4bd1d10bce62ad714412a17f",
+      "references/acceptance-criteria.md": "9f315980514fd87ff2a8dc3effec03fc7c1da32d",
+      "references/partitioning.md": "91e2ea93f99996179a93b0f140acbce895aba4ec",
+      "references/query-patterns.md": "217430ea497ee9c7457efefca48b87afe9919430",
+      "scripts/setup_cosmos_container.py": "88cb5d064a1c74201a72ec7ea953bab92f5143c7"
+    },
+    "a50fc3f32c922763fef923d8ce4623fd5badbf73": {
+      "SKILL.md": "9800d67e64c753e221128e38c43a81bfabdff944",
+      "references/partitioning.md": "91e2ea93f99996179a93b0f140acbce895aba4ec",
+      "references/query-patterns.md": "217430ea497ee9c7457efefca48b87afe9919430"
+    }
+  },
+  "locked": "a2c05249c4a20103dd954ca702467aa328aac031",
+  "prefix": ".github/plugins/azure-sdk-python/skills/azure-cosmos-py/",
+  "repository": "microsoft/skills"
+}

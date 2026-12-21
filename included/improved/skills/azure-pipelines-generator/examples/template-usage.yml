@@ -19,13 +19,13 @@ stages:
       - job: BuildApp
         displayName: 'Build with Template'
         pool:
-          vmImage: 'ubuntu-22.04'
+          vmImage: 'ubuntu-24.04'
 
         steps:
           # Use the reusable build template
           - template: templates/build-template.yml
             parameters:
-              nodeVersion: '20.x'
+              nodeVersion: '26.x'
               workingDirectory: '.'
               runTests: true
               publishArtifacts: true
@@ -34,7 +34,7 @@ stages:
   - template: templates/deploy-template.yml
     parameters:
       environment: 'staging'
-      stageCondition: 'succeeded()'
+      stageCondition: "in(variables['Build.SourceBranch'], 'refs/heads/main', 'refs/heads/develop')"
       azureSubscription: $(azureSubscription)
       appName: '$(appNameBase)-staging'
       appType: 'webAppLinux'
@@ -47,7 +47,7 @@ stages:
       environment: 'production'
       dependsOn:
         - Deploy_staging
-      stageCondition: "and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))"
+      stageCondition: "eq(variables['Build.SourceBranch'], 'refs/heads/main')"
       azureSubscription: $(azureSubscription)
       appName: '$(appNameBase)-prod'
       appType: 'webAppLinux'

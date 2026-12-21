@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "d8f7240a8b006184e3c19cd9c042f16dc6b8327e",
+  "source_sha256": {
+    "tools/qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+    "tests/test_skill_inventory.py": "8f15a3dba7d66629731a330db46ccf459d0c8b6092f90627fc74365856d09311",
+    "docs/native-benchmark-controller.md": "449fb6202ee8ae02306c6f01a90a61ab2cd02ae1323086d0221bcfb4a1b98eb7",
+    "tools/qualify_package_activation.py": "3e34e241a029a5b5d2df5a3e81be8934af0daeb05883982c6aab3ed9b5c53902",
+    "tests/test_package_activation.py": "3e69b972058d949066da3588f26ad722082c1d2d4755196c01e1b336a461c10f"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 8,
+      "last_line": 8,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 20,
+      "last_line": 20,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 22,
+      "last_line": 22,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 37,
+      "last_line": 37,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 53,
+      "last_line": 56,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 572,
+      "last_line": 572,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 574,
+      "last_line": 575,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 617,
+      "last_line": 637,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 652,
+      "last_line": 656,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 675,
+      "last_line": 678,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 680,
+      "last_line": 680,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 682,
+      "last_line": 686,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 697,
+      "last_line": 701,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 707,
+      "last_line": 708,
+      "sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "first_line": 813,
+      "last_line": 911,
+      "sha256": "8f15a3dba7d66629731a330db46ccf459d0c8b6092f90627fc74365856d09311"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 22,
+      "last_line": 29,
+      "sha256": "3e34e241a029a5b5d2df5a3e81be8934af0daeb05883982c6aab3ed9b5c53902"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 82,
+      "last_line": 87,
+      "sha256": "3e34e241a029a5b5d2df5a3e81be8934af0daeb05883982c6aab3ed9b5c53902"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 126,
+      "last_line": 133,
+      "sha256": "3e34e241a029a5b5d2df5a3e81be8934af0daeb05883982c6aab3ed9b5c53902"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 205,
+      "last_line": 206,
+      "sha256": "3e34e241a029a5b5d2df5a3e81be8934af0daeb05883982c6aab3ed9b5c53902"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 216,
+      "last_line": 218,
+      "sha256": "3e34e241a029a5b5d2df5a3e81be8934af0daeb05883982c6aab3ed9b5c53902"
+    },
+    {
+      "path": "tests/test_package_activation.py",
+      "first_line": 216,
+      "last_line": 259,
+      "sha256": "3e69b972058d949066da3588f26ad722082c1d2d4755196c01e1b336a461c10f"
+    }
+  ],
+  "range_scope": "New and replaced Python lines reviewed against the previous local candidate.",
+  "artifacts": {
+    "activation.json": "de3c5b557a23bc17aeb81722fa56a630933fd3fd40db9ea7f40dd40051b98a84",
+    "anonymous.json": "3d5154a70459b4297629b4cfab049fec8c7764b35534da8156956388f3970805",
+    "REPRODUCE.md": "939c0aee37509f7415298a937f2aa4abbc6531e39ccb8c83121ca7e3410da3b9"
+  },
+  "model_attempts": 0,
+  "scope": "Windows sign-in profile metadata, anonymous skill discovery and explicit package activation with Codex CLI 0.177.4.",
+  "sources": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "intended_url": "https://learn.chatgpt.com/docs/config-file/config-reference",
+      "native_result_sha256": "887d1b0831352d92c510cd8069554903002dfa0cf2396e5ee4f88df22d7f8099",
+      "status_code": 200
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/ext/skills/src/host_roots.rs",
+      "git_blob": "69bdf9bc9b63e2cf40d8ac64563f285781acb958"
+    }
+  ],
+  "method": "Reproduced an opaque discovery failure with two previous context records, regenerated the context, compared the public and direct commands and ran both complete package activation checks. See REPRODUCE.md.",
+  "observations": [
+    "The initial direct comparison failed with a message mismatch. The tool did not identify which pair failed. Three individual retries passed, which cannot explain or invalidate the failed full run. Subsequent comparisons distinguish message count, prefix and wrapper errors and preserve the failed pair position and order.",
+    "Thirty-one anonymous context checks passed. Anonymous discovery found 35 outside user skills, even when the proposed profile was empty. Sign-in directory observations and discovery are separate.",
+    "All 37 direct entrypoints and the library router added exactly their intended wrapper in the enabled request compared with its disabled pair. Each archive reproduced the reported entrypoint sizes and digests.",
+    "The scripted request diagnostic suppressed outside entries during its controls. The empty-baseline requirement remains unmet."
+  ],
+  "limits": "Point-in-time profile observations cannot prove continuous isolation. Scripted requests neither establish real login eligibility nor score model behavior. Keep the model trial on hold. The initial mismatch is unresolved. A clean repeat alone cannot establish reliability."
+}

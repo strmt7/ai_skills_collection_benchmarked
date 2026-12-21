@@ -1,0 +1,271 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "01acbc91cd9cad399f7351fedb3a2b49287d9ea6",
+  "source_sha256": {
+    "tools/_installed_search.py": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+    "tools/_package_library.py": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a",
+    "tools/package_skills.py": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb",
+    "tests/test_installed_search.py": "d19546fe54740d609536e6123dc2372a5301c72ffccdf9dabc0f38b294026fc7",
+    "tests/test_package_ranking.py": "4a6c12ee2394a7e7a8f0fe0660d5acd7dcf83be55ad7e63b668c42f3b1343961",
+    "tests/test_package_skills.py": "fa19d20b07ad6dd1d31aa1ef13cb0a19160a1bbd2dcde38a8495373e7d6ecf3e",
+    "docs/installation.md": "562485d5792d5538a0948ebd6af14fb5ea40ee012bc6ddebf6116c5101a361e3"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 14,
+      "last_line": 14,
+      "sha256": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 102,
+      "last_line": 104,
+      "sha256": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 106,
+      "last_line": 107,
+      "sha256": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 121,
+      "last_line": 121,
+      "sha256": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 124,
+      "last_line": 125,
+      "sha256": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 133,
+      "last_line": 136,
+      "sha256": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 149,
+      "last_line": 153,
+      "sha256": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "first_line": 169,
+      "last_line": 169,
+      "sha256": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d"
+    },
+    {
+      "path": "tools/_package_ranking.py",
+      "first_line": 190,
+      "last_line": 193,
+      "sha256": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7"
+    },
+    {
+      "path": "tools/_package_ranking.py",
+      "first_line": 277,
+      "last_line": 295,
+      "sha256": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7"
+    },
+    {
+      "path": "tools/_package_ranking.py",
+      "first_line": 300,
+      "last_line": 310,
+      "sha256": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 7,
+      "last_line": 7,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 44,
+      "last_line": 44,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 48,
+      "last_line": 48,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 54,
+      "last_line": 58,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 75,
+      "last_line": 84,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 92,
+      "last_line": 98,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 124,
+      "last_line": 131,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 172,
+      "last_line": 172,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 192,
+      "last_line": 199,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 208,
+      "last_line": 208,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "first_line": 250,
+      "last_line": 254,
+      "sha256": "034969c482549b0343e2d98c1a1e14d62e436c1abfaf8c2b47abf639a59d291a"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1155,
+      "last_line": 1155,
+      "sha256": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1160,
+      "last_line": 1160,
+      "sha256": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1162,
+      "last_line": 1162,
+      "sha256": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1164,
+      "last_line": 1165,
+      "sha256": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1314,
+      "last_line": 1314,
+      "sha256": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1404,
+      "last_line": 1404,
+      "sha256": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1407,
+      "last_line": 1407,
+      "sha256": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1419,
+      "last_line": 1419,
+      "sha256": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1579,
+      "last_line": 1580,
+      "sha256": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "first_line": 166,
+      "last_line": 214,
+      "sha256": "d19546fe54740d609536e6123dc2372a5301c72ffccdf9dabc0f38b294026fc7"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "first_line": 134,
+      "last_line": 141,
+      "sha256": "4a6c12ee2394a7e7a8f0fe0660d5acd7dcf83be55ad7e63b668c42f3b1343961"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "first_line": 143,
+      "last_line": 146,
+      "sha256": "4a6c12ee2394a7e7a8f0fe0660d5acd7dcf83be55ad7e63b668c42f3b1343961"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "first_line": 151,
+      "last_line": 155,
+      "sha256": "4a6c12ee2394a7e7a8f0fe0660d5acd7dcf83be55ad7e63b668c42f3b1343961"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "first_line": 283,
+      "last_line": 309,
+      "sha256": "4a6c12ee2394a7e7a8f0fe0660d5acd7dcf83be55ad7e63b668c42f3b1343961"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 1148,
+      "last_line": 1148,
+      "sha256": "fa19d20b07ad6dd1d31aa1ef13cb0a19160a1bbd2dcde38a8495373e7d6ecf3e"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 1156,
+      "last_line": 1167,
+      "sha256": "fa19d20b07ad6dd1d31aa1ef13cb0a19160a1bbd2dcde38a8495373e7d6ecf3e"
+    }
+  ],
+  "range_scope": "New and replaced Python lines reviewed against the previous local candidate.",
+  "artifacts": {
+    "controls.json": "185ceb893b04cd8f88d91cdc49012c63ec1b107a1f50d930670a77eafd4e1b41",
+    "counts.jsonl": "0d678f43c6b906c7e4c6b1caf988b732b7f8402468c49a7637e6b5a73d7c7559",
+    "protocol.md": "2ec416fbafca71dc1588fc2f2f642acc0d6a637afbe7e27a21f9edccda99d06f",
+    "REPRODUCE.md": "3b60a98ddfa0b83cceb58beb85a0e6e6e023b733cad1ad53b520778396f2d225",
+    "study.py": "9e78236db913c001fa1891b6eea4a7767de3a1f5ba04745279df97d9477367fa",
+    "summary.json": "34eca926e74935ad1515cb3bfeecd9f4f233f5cae7076854d59ab007179b0822"
+  },
+  "model_attempts": 0,
+  "scope": "Installed library task explanations, ranking equivalence, compatibility and packaged discovery.",
+  "sources": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "intended_url": "https://learn.chatgpt.com/docs/build-skills",
+      "native_result_sha256": "54cb5104a7119286da81b45b66c64960359c8b517856b08a0c0409904da90703",
+      "status_code": 200
+    }
+  ],
+  "method": "Recomputed the original training panels with both tokenizer revisions. Compared old and new CLI output with independent term counts, verified prior archives and replayed the offline client. See REPRODUCE.md.",
+  "observations": [
+    "Discarding instruction-only suggestions would remove 15 correct top-three results and empty nine additional missing-target lists.",
+    "All 104 task comparisons and all 37 exact lookups preserved the default output. The opt-in explanation reads no extra instruction files."
+  ],
+  "limits": "An instruction-only first match occurred just 17 times in development, below the planned minimum of 20. No confidence threshold, model efficacy or clean user profile is established."
+}

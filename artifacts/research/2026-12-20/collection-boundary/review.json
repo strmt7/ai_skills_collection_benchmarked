@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "bc8447e99f01901d52c4f5918156f7940b2af199",
+  "source_sha256": {
+    "included/improved/skills/pytest-split-coverage/SKILL.md": "374abe0f5f55e4936ab8f768aea56f31c028ffaae451a63066fb2ee6e855e1a3",
+    "included/improved/skills/pytest-split-coverage/scripts/partition.py": "4d727db5ab72707a9643a2aa1bd6ffb6484e6a679f742f74d127dee157d039ac",
+    "tests/test_python_delivery.py": "24e0179eed9a282df00912b95128e336b93d72ee4cd3410fcaa531a28ec9053a",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json": "9baf6024bf8eb9c922b228eec4087efa4a9946db2702f91968710bb278d883de",
+    "data/improved_skills_manifest.json": "25bf5cc158e156e925e9574da365ebbe9fa78a5f7d6f6adfb67b93d542e6ba78",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json": "494c84b67c3e9744072515f70704b36e95d0cb13cec48b0f05125dd73b086b9d",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_skill_contract_examples.py": "07e10419fa7b51ac95988b518229643d2e6232a90c9aa331147c7015eb52f8ba",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/package_skills.py": "86c9673cfcefd8b20d493160f96b49387af71bc9ec0d1edfff95bb2bf3cd6b7a",
+    "tools/validate_improved_skills.py": "97198c1e78cf8079e5fb99e1f366622d68cb93e87a035cc2ae690c3aadac351e",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3"
+  },
+  "artifacts": {
+    "controls.json": "7e790910e6928d72810011b5cd76bc8c847db83dae5021264a90739d4e07134d",
+    "replay.py": "a222763870e85d7a62b8d123af2f249261e58c1f4bc97b69344cd405b2abfc31"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_python_delivery.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_skill_contract_examples.py",
+  "platforms": {
+    "Windows": {
+      "passed": 306
+    },
+    "Linux": {
+      "passed": 306
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Windows and Linux. From the project root run python -I -B artifacts/research/2026-12-20/collection-boundary/replay.py with the locked development dependencies. The Windows comparison reproduces four successful but interrupted pytest collections and two cleanup discrepancies in the earlier script. The revised script rejects all four interruptions, preserves both completed selections and verifies the two filtered jobs. Repeated on four Python versions and three rendered previews. On Windows the checker also partitioned the selected test files into the delivery module and three other modules. All 306 source-bound IDs matched the executed cases on each platform. Collection results alone do not establish execution coverage or agent efficacy."
+}

@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Check for outside skills before issuing any prompt. Require exact fixture identities and repeat discovery after removal. This host still discovers outside user skills.",
+  "collection_base_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "388903e43fb042536dd37d6f852b976177f5539ca8353a2d710de142996c68e5",
+    "tests/test_skill_inventory.py": "f25d27ad51d2f271c0d45bf00c332da05574710778eab238dc4b45c5b6cb755c",
+    "tools/qualify_skill_inventory.py": "284454bcc4d0359561da14f904d0aa6fce6cba85bb0df76a664271a3557330ab"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 798,
+      "last_line": 855,
+      "sha256": "388903e43fb042536dd37d6f852b976177f5539ca8353a2d710de142996c68e5"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "first_line": 1,
+      "last_line": 63,
+      "sha256": "f25d27ad51d2f271c0d45bf00c332da05574710778eab238dc4b45c5b6cb755c"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "first_line": 410,
+      "last_line": 425,
+      "sha256": "f25d27ad51d2f271c0d45bf00c332da05574710778eab238dc4b45c5b6cb755c"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "first_line": 476,
+      "last_line": 522,
+      "sha256": "f25d27ad51d2f271c0d45bf00c332da05574710778eab238dc4b45c5b6cb755c"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "first_line": 599,
+      "last_line": 717,
+      "sha256": "f25d27ad51d2f271c0d45bf00c332da05574710778eab238dc4b45c5b6cb755c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "first_line": 1,
+      "last_line": 619,
+      "sha256": "284454bcc4d0359561da14f904d0aa6fce6cba85bb0df76a664271a3557330ab"
+    }
+  ],
+  "discovery": {
+    "mode": "discovery",
+    "ok": false,
+    "observed_fixture_entrypoints": 3,
+    "prompt_requests": 0,
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b"
+  },
+  "discovery_exit": 3,
+  "request_diagnostic": {
+    "mode": "requests",
+    "ok": true,
+    "initial_names": 38,
+    "updated_names": 39,
+    "outside_enabled_with_controls": 0,
+    "protected_fixture_entrypoints": 3,
+    "drift_rejected_before_launch": [
+      "relocated",
+      "added"
+    ],
+    "transient_changes_rejected": 4,
+    "global_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "matched_requests": [
+      "startup",
+      "empty",
+      "baseline",
+      "intervention",
+      "replacement",
+      "refrozen"
+    ],
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b"
+  },
+  "cli_version": "0.177.4",
+  "references": [
+    {
+      "native_url": "https://raw.githubusercontent.com/openai/codex/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/ext/skills/src/extension.rs",
+      "native_result_sha256": "2ecae112618d1617c2dd32bdd554168a262ec673e65ff4f6bee1f293451c20c6",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200,
+      "git_blob": "1ee6eeb327a59638ca03c9eb1ca7c00c6f5732ff"
+    },
+    {
+      "native_url": "https://raw.githubusercontent.com/openai/codex/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/ext/skills/src/host_service.rs",
+      "native_result_sha256": "8aa94e75c469808c971f69823b796d48f8fb1e9984dae0b03356ee41d968b458",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200,
+      "git_blob": "105e360ff0c56fce866f6453529d2fd3c1c5d0cd"
+    },
+    {
+      "native_url": "https://raw.githubusercontent.com/openai/codex/50c90d2e9294930c2a5ee77eb106498f1e2a096e/codex-rs/features/src/lib.rs",
+      "native_result_sha256": "17bdd4489b3ccbd85bca929c040ca23d00fcdff9bf87dd164ceb71cd776d9c5c",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200,
+      "git_blob": "8fbdaf366c1b4c2c1fd9c0b886b72784edf7a43e"
+    },
+    {
+      "native_url": "https://learn.chatgpt.com/docs/build-skills",
+      "native_result_sha256": "e376695785c436b18d62f34161a68c7341f1643d4b134e6955c08b5de76928a8",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "procedure": [
+    "Use a verified anonymous context with the pinned CLI. Run qualify_skill_inventory.py with --qualification pointing at that directory and --check-discovery --json. Compare three fresh listings before, during and after adding known fixtures. Preserve the outside records throughout. Repeat through dev.ps1.",
+    "Run the same command without --check-discovery to compare scripted requests. Verify that disabling all listed names leaves zero enabled outside skills while initial_discovery_empty remains false.",
+    "Run tests/test_skill_inventory.py. Vary scope, name assignment, relative file location and root separately with the same names and counts. Check empty, active and disabled listings, a missed positive control, drift, name collision and discovery failure."
+  ],
+  "limitations": "The clean case used a simulated inventory. This Windows host rejected the empty baseline on both native runs. Snapshots cannot exclude temporary changes or establish signed-in isolation. No model was evaluated."
+}

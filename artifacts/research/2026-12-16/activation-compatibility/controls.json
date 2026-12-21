@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "platform": "Windows x64",
+  "entrypoint": "eval-harness-integrity",
+  "clients": {
+    "prior": {
+      "version": "0.177.4",
+      "source_commit": "50c90d2e9294930c2a5ee77eb106498f1e2a096e",
+      "archive_sha256": "1974a4c0f4d21b92f01a957c4f98b638abf82c98232c66830743048e4dcbffb1",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "context_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "context_checks": 31,
+      "model_catalog_sha256": "46a084eb29fd60c0c70794695f30cf0a427f02622e5c5888001bd010de64d8cb"
+    },
+    "current": {
+      "version": "0.178.0",
+      "source_commit": "1009efd55b938f3e7c7e04d2ca19e4e54b2d389d",
+      "archive_sha256": "f46df8a75169eb560dc97aad9d1d70dd25a485a92327d876e22920607ea4f440",
+      "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+      "context_sha256": "088ed122aae922c5afd92cfabacbe927aa787b4826f2866c62d7fd5daf38ebeb",
+      "context_checks": 31,
+      "model_catalog_sha256": "46a084eb29fd60c0c70794695f30cf0a427f02622e5c5888001bd010de64d8cb"
+    }
+  },
+  "archives": {
+    "direct": {
+      "skills": 39,
+      "sha256": "b1a02e42b9950b725bead04ac3ba2a11aa8514cac3d7ee1db16369d8b0df7945",
+      "entry_sha256": "481b281503419b8d10f7441e900ae90b1d4736d00a6f56a2039520639c5e14e7",
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711"
+    },
+    "subset": {
+      "skills": 1,
+      "sha256": "010e3fe08d4391f76935cab96be7cbf48c7c79e288eb2d87db463d806788dd6f",
+      "entry_sha256": "481b281503419b8d10f7441e900ae90b1d4736d00a6f56a2039520639c5e14e7",
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711"
+    }
+  },
+  "ordered_checks": [
+    {
+      "client": "prior",
+      "layout": "direct",
+      "requested": 2,
+      "passed": 2,
+      "stopped": null,
+      "checks": [
+        {
+          "result": "exact",
+          "outside": 35
+        },
+        {
+          "result": "exact",
+          "outside": 35
+        }
+      ],
+      "receipt_sha256": "fd536cf87379ae0275cb650f8baa3d5e3d62e53e3311207cbbf7f4c9b9dcf8de"
+    },
+    {
+      "client": "current",
+      "layout": "direct",
+      "requested": 2,
+      "passed": 1,
+      "stopped": null,
+      "checks": [
+        {
+          "result": "mismatch",
+          "error": "Unexpected activated message count",
+          "observation": {
+            "entry_sha256": "481b281503419b8d10f7441e900ae90b1d4736d00a6f56a2039520639c5e14e7",
+            "disabled_messages": 7,
+            "enabled_messages": 7,
+            "original_prefix_preserved": true,
+            "exact_wrapper_messages": 0
+          }
+        },
+        {
+          "result": "exact",
+          "outside": 35
+        }
+      ],
+      "receipt_sha256": "571a2b0ea8fe77137d80726a6cd99679b87e16999c310de255d9f6e6f84f7078"
+    },
+    {
+      "client": "current",
+      "layout": "subset",
+      "requested": 2,
+      "passed": 2,
+      "stopped": null,
+      "checks": [
+        {
+          "result": "exact",
+          "outside": 35
+        },
+        {
+          "result": "exact",
+          "outside": 35
+        }
+      ],
+      "receipt_sha256": "cf8afd2ba1b86a545210493266106b148963541e5a09f2cabb8763b7e3f0c08b"
+    },
+    {
+      "client": "prior",
+      "layout": "subset",
+      "requested": 2,
+      "passed": 2,
+      "stopped": null,
+      "checks": [
+        {
+          "result": "exact",
+          "outside": 35
+        },
+        {
+          "result": "exact",
+          "outside": 35
+        }
+      ],
+      "receipt_sha256": "a8f2135b4393d2fb2601cbe25c482f170a1bbe42a103df1acb8d14c5731aeada"
+    }
+  ],
+  "model_inferences": 0,
+  "complete_trial_boundary_qualified": false,
+  "bootstrap": {
+    "cold": {
+      "version": "0.178.0",
+      "remaining_processes": 0,
+      "installed_files": 47,
+      "verified_public_resources": 3,
+      "process_sha256": "b471d1c906cf69748f728dc94832171669dafcd5f2504a972b706fc8d1a9dc3f"
+    },
+    "reuse": {
+      "version": "0.178.0",
+      "remaining_processes": 0,
+      "installed_files": 47,
+      "verified_public_resources": 3,
+      "process_sha256": "e4726505906a53bc2aad0ca5ae315f59eda283a7a09125e5af5ef53ca6ddb3c3"
+    }
+  },
+  "discovery": {
+    "mode": "discovery",
+    "ok": false,
+    "observed_fixture_entrypoints": 3,
+    "prompt_requests": 0,
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+    "context_sha256": "088ed122aae922c5afd92cfabacbe927aa787b4826f2866c62d7fd5daf38ebeb",
+    "controller_sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+  },
+  "host_roots_blob_by_commit": {
+    "50c90d2e9294930c2a5ee77eb106498f1e2a096e": "69bdf9bc9b63e2cf40d8ac64563f285781acb958",
+    "1009efd55b938f3e7c7e04d2ca19e4e54b2d389d": "69bdf9bc9b63e2cf40d8ac64563f285781acb958"
+  },
+  "documentation": {
+    "provider_version": "0.9.6+catalog.portable1",
+    "native_url": "https://learn.chatgpt.com/docs/build-skills",
+    "native_result_sha256": "5b9f437c5e52e74c54712c23bf7628f5ff35556e73baffeea1c13a40cfa8f5c4",
+    "status_code": 200
+  },
+  "exploratory": {
+    "direct": {
+      "ok": false,
+      "error": "Unexpected activated message count",
+      "sha256": "ac1a84a615565cad7a906156fa01a1461f464be8873b7d8c4847d71a33ab2fb4"
+    },
+    "library": {
+      "ok": true,
+      "error": null,
+      "sha256": "da14418dc52902e06a8a0acc7c10e91165c7927eaa4716ecb1445a23897b3ffb"
+    },
+    "new-old-probe": {
+      "ok": false,
+      "error": "Unexpected activated message count",
+      "sha256": "91ded5dcc2874dfb6bda382dffff39028f9344ed01c360cb578bf1dd73493778"
+    },
+    "previous-probe": {
+      "ok": true,
+      "error": null,
+      "sha256": "4b301361ad90c54a2b81feddb6eaf2d984cacbb85a415ca7e703f0f96d7a1bb1"
+    },
+    "new-current-probe": {
+      "ok": false,
+      "error": "Unexpected activated message count",
+      "sha256": "5e6f6671715861f87d1bc7c598dee149d371250bc82025014da3c94e17e33d41"
+    },
+    "prior-observed": {
+      "ok": true,
+      "error": null,
+      "sha256": "c097520bf9350aa452bef09d9c6c230528612bea63eeafb20640314c4c86fe23"
+    },
+    "current-observed": {
+      "ok": false,
+      "error": "Unexpected activated message count",
+      "sha256": "bf4e5840e9c1e9a16d9c1423427162183fef0c2ecfaf209f984167b70ca3af2b"
+    },
+    "prior-subset": {
+      "ok": true,
+      "error": null,
+      "sha256": "2e8ba63f580a05a6e8d0ebe24a91fba4b1b960b063594fe8b49037698a4eff91"
+    },
+    "current-subset": {
+      "ok": true,
+      "error": null,
+      "sha256": "747ab23a8a42ef42fd7e80497aa6c0b579ed2ca2b2d2d964eb68a8718a09a580"
+    },
+    "check-prior-direct": {
+      "ok": true,
+      "error": null,
+      "sha256": "8ce7bf6a812c42e8d0133f9f1c0ec09e77b61f187149d8c9f349f75914135cd8"
+    },
+    "check-current-direct": {
+      "ok": false,
+      "error": "Unexpected activated message count",
+      "sha256": "a8635f360468fd808cdd9299c55dec888e23a0a9d6039952d0908ce7050a6b83"
+    },
+    "check-current-subset": {
+      "ok": true,
+      "error": null,
+      "sha256": "cb522ead6fdd930e1cbec7a7978199b4d3f25232bc49a8c0a45d367fada88f8a"
+    },
+    "check-prior-subset": {
+      "ok": false,
+      "error": "Cleanup or input identity check failed",
+      "sha256": "6c23124ed69132f042829853fc98ee9a64779a10c7eb97dd4e9047682b49d545"
+    },
+    "check-current-direct-repeat": {
+      "ok": false,
+      "error": "Unexpected activated message count",
+      "sha256": "d36ea54a58a195145107d35b6eef7f5b5b582591a438a31c3c68e92e485b7c10"
+    },
+    "check-prior-direct-repeat": {
+      "ok": true,
+      "error": null,
+      "sha256": "5fa473b8d63c22c76f4462ed7cbe7ce321c9004c8d86c97a9776f8330f924c46"
+    }
+  }
+}

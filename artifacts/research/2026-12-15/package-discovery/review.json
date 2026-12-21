@@ -1,0 +1,291 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "1d6bcba2269e7b2eae63bbfe18d16d84f2aa5a06",
+  "source_sha256": {
+    "docs/installation.md": "96157dc4dcf3dd225ce398f4d015878326efc15e1226d9d224acb53ac6bb2d75",
+    "docs/native-benchmark-controller.md": "c62a843fa790d58b6fbd41567d0cd74e88521d7108ed53090908f5fb806d087d",
+    "tools/package_skills.py": "604bc1b92b71f1e255786fbc9b0052b4c62fc5fc295918426f60735f0d298f96",
+    "tests/test_package_skills.py": "b9749d0208f8ab1d158315e98b3c5b7d87c30465ac7544208075e2b1e69edee5",
+    "tools/_worker_prompt_probe.py": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518",
+    "tools/_worker_request_check.py": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083",
+    "tools/qualify_worker_discovery.py": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+    "tests/test_worker_requests.py": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c",
+    "tests/test_worker_shutdown.py": "7983e1f1e2398be9586a14f2d57a19bdfe7d95e117d17f3d8cfb86f65187b397"
+  },
+  "code_read_ranges": [
+    {
+      "path": "docs/installation.md",
+      "first_line": 129,
+      "last_line": 135,
+      "sha256": "96157dc4dcf3dd225ce398f4d015878326efc15e1226d9d224acb53ac6bb2d75"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 899,
+      "last_line": 899,
+      "sha256": "c62a843fa790d58b6fbd41567d0cd74e88521d7108ed53090908f5fb806d087d"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 901,
+      "last_line": 902,
+      "sha256": "c62a843fa790d58b6fbd41567d0cd74e88521d7108ed53090908f5fb806d087d"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 920,
+      "last_line": 924,
+      "sha256": "c62a843fa790d58b6fbd41567d0cd74e88521d7108ed53090908f5fb806d087d"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 943,
+      "last_line": 954,
+      "sha256": "c62a843fa790d58b6fbd41567d0cd74e88521d7108ed53090908f5fb806d087d"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "first_line": 959,
+      "last_line": 991,
+      "sha256": "b9749d0208f8ab1d158315e98b3c5b7d87c30465ac7544208075e2b1e69edee5"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 19,
+      "last_line": 37,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 71,
+      "last_line": 89,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 128,
+      "last_line": 128,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 141,
+      "last_line": 144,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 148,
+      "last_line": 148,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 154,
+      "last_line": 154,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 158,
+      "last_line": 158,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 170,
+      "last_line": 170,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 201,
+      "last_line": 201,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 208,
+      "last_line": 208,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 213,
+      "last_line": 213,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 215,
+      "last_line": 215,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 218,
+      "last_line": 218,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 221,
+      "last_line": 221,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 265,
+      "last_line": 265,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 277,
+      "last_line": 318,
+      "sha256": "a7d849adeb4453f9f68f865a43b5e900116504a97a8fff37b9aa4aea9d54c13c"
+    },
+    {
+      "path": "tests/test_worker_shutdown.py",
+      "first_line": 11,
+      "last_line": 11,
+      "sha256": "7983e1f1e2398be9586a14f2d57a19bdfe7d95e117d17f3d8cfb86f65187b397"
+    },
+    {
+      "path": "tests/test_worker_shutdown.py",
+      "first_line": 15,
+      "last_line": 21,
+      "sha256": "7983e1f1e2398be9586a14f2d57a19bdfe7d95e117d17f3d8cfb86f65187b397"
+    },
+    {
+      "path": "tools/_worker_prompt_probe.py",
+      "first_line": 41,
+      "last_line": 41,
+      "sha256": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518"
+    },
+    {
+      "path": "tools/_worker_prompt_probe.py",
+      "first_line": 47,
+      "last_line": 48,
+      "sha256": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518"
+    },
+    {
+      "path": "tools/_worker_prompt_probe.py",
+      "first_line": 67,
+      "last_line": 71,
+      "sha256": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518"
+    },
+    {
+      "path": "tools/_worker_prompt_probe.py",
+      "first_line": 82,
+      "last_line": 82,
+      "sha256": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518"
+    },
+    {
+      "path": "tools/_worker_prompt_probe.py",
+      "first_line": 95,
+      "last_line": 97,
+      "sha256": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518"
+    },
+    {
+      "path": "tools/_worker_prompt_probe.py",
+      "first_line": 101,
+      "last_line": 101,
+      "sha256": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "first_line": 13,
+      "last_line": 27,
+      "sha256": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "first_line": 79,
+      "last_line": 81,
+      "sha256": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "first_line": 149,
+      "last_line": 194,
+      "sha256": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "first_line": 199,
+      "last_line": 202,
+      "sha256": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "first_line": 207,
+      "last_line": 207,
+      "sha256": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "first_line": 209,
+      "last_line": 210,
+      "sha256": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "first_line": 214,
+      "last_line": 218,
+      "sha256": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "first_line": 223,
+      "last_line": 229,
+      "sha256": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1064,
+      "last_line": 1069,
+      "sha256": "604bc1b92b71f1e255786fbc9b0052b4c62fc5fc295918426f60735f0d298f96"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1165,
+      "last_line": 1165,
+      "sha256": "604bc1b92b71f1e255786fbc9b0052b4c62fc5fc295918426f60735f0d298f96"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 1629,
+      "last_line": 1630,
+      "sha256": "604bc1b92b71f1e255786fbc9b0052b4c62fc5fc295918426f60735f0d298f96"
+    },
+    {
+      "path": "tools/qualify_worker_discovery.py",
+      "first_line": 432,
+      "last_line": 438,
+      "sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb"
+    }
+  ],
+  "range_scope": "Changed lines present in this revision relative to the prior candidate.",
+  "artifacts": {
+    "controls.json": "ca1cd80dfb42d9096a39dd0fe976a49a9f5178ad90e4e8b8f6414142e9e2e28f",
+    "shutdown.json": "aac5db22405b9f89021e4cd523b1ee49cb966c77a8be7c5cd1bf2f76770451a2"
+  },
+  "model_attempts": 0,
+  "scope": "Development package integrity, discovery and request composition with a scripted offline peer. The package source identifier is a private tree, not a published revision.",
+  "sources": [
+    "https://agentskills.io/specification",
+    "https://github.com/multica-ai/andrej-karpathy-skills/commit/2c606141936f1eeef17fa3043a72095b4765b9c2"
+  ],
+  "method": "Build both layouts twice from the same 35 maintained skills. Verify extraction and offline client discovery. Repeat neutral and explicit requests on clean installations. Reconcile native traces and test altered records. Repeat active-command shutdown checks on the changed probe.",
+  "observations": [
+    "Both layouts now reject a rehashed AGENTS.md pointing to missing instructions.",
+    "Three groups of 16 distinct scripted sessions reproduced request composition across six installations. Reconciliation rejected 72 altered records.",
+    "Direct discovery listed 38 entries in 2,984 bytes and the library listed four in 600 bytes. Root instructions consumed 80 and 307 bytes respectively. Both listings included the three required tools.",
+    "All 35 exact library lookups resolved. A broad review query missed verification-loop-shell-status in the first three results.",
+    "Active-command shutdown and recovery were rechecked after the probe changed."
+  ],
+  "limits": "Listing bytes do not measure token savings or success on tasks. The six exploratory queries are development diagnostics. No model chose skills or produced solutions. Coverage excludes skills outside this selection."
+}

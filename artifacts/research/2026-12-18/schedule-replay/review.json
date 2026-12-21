@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    "tests/test_collect_testeval_submission.py": "ab80f6284c2a93c8d170251515cae83dd007ac4d6501fd05a2da4fd30549b5b0",
+    "tools/collect_testeval_submission.py": "5466ee4af64069f7b7fc7afd34370a5d6ee4ee8b860f2754a64a207bced03b5c"
+  },
+  "prior_sha256": {
+    "tests/test_collect_testeval_submission.py": "b20954fff1d52bf93086f49c7c12a71a0f3c9761fa0b8f590adc3d19a9e073ee",
+    "tools/collect_testeval_submission.py": "72bd6c454e18a8af48e32864ff5a980bb6a4ee825845d7b6330d260c4d76732c"
+  },
+  "artifacts": {},
+  "input_sha256": {
+    "tools/select_testeval_tasks.py": "70f68bb6195e4368e1de54c5b5b0091e139df28a09df4bfc37fa724639a02a42",
+    "tools/_lib_b/io_utils.py": "f8baf361b5695bd7c1458234ba4f74a307e56ee9d1fc69dc095118010e91e31c",
+    "tools/prepare_testeval_inputs.py": "76d3b2043af9122ce736fb4fb6366c2dfaaf30c0b690c84940f3a4105379729e",
+    "benchmarks/agent-effectiveness/development/testeval-pilot-v2/selection.json": "5c1d2fd6edf296ab129127d5ef42f0961bc4635a5bc8086b46d83201c3a96d16",
+    "benchmarks/agent-effectiveness/development/testeval-pilot-v2/frame.json": "31ff416dc78929b0ad65426c89cec6ae7db4a38e3a02d36b19e5af025c587f46",
+    "benchmarks/agent-effectiveness/development/testeval-pilot-v2/native-profile.json": "a97da16e3271ed87664e25cb60d153dfc680bd0fc544465a3f1b35a5b7e4ee26"
+  },
+  "scope": "The collector and warm cache reproduce the selection from the metadata frame. These checks cover schedule consistency. They do not authenticate the publisher or qualify a live model route.",
+  "tests_per_interpreter": 123,
+  "python": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.10"
+  ],
+  "test_files": [
+    "tests/test_collect_testeval_reply.py",
+    "tests/test_collect_testeval_submission.py",
+    "tests/test_grade_testeval_submission.py",
+    "tests/test_select_testeval_tasks.py",
+    "tests/test_testeval_collector_archive.py",
+    "tests/test_testeval_subject_handoff.py",
+    "tests/test_testeval_worker.py",
+    "tests/test_validate_testeval_calibration.py"
+  ],
+  "controls": {
+    "routes": [
+      "load_profile",
+      "prepare"
+    ],
+    "before": {
+      "unchanged": [
+        "accepted",
+        "accepted"
+      ],
+      "frame": [
+        "accepted",
+        "accepted"
+      ],
+      "missing_frame": [
+        "accepted",
+        "accepted"
+      ],
+      "condition_order": [
+        "accepted",
+        "accepted"
+      ],
+      "difficulty": [
+        "accepted",
+        "accepted"
+      ],
+      "admitted": [
+        "accepted",
+        "accepted"
+      ],
+      "count_type": [
+        "accepted",
+        "accepted"
+      ],
+      "repeated": [
+        "accepted",
+        "accepted"
+      ],
+      "null_digest": [
+        "accepted",
+        "accepted"
+      ]
+    },
+    "after": {
+      "unchanged": [
+        "accepted",
+        "accepted"
+      ],
+      "frame": [
+        "ValueError",
+        "ValueError"
+      ],
+      "missing_frame": [
+        "FileNotFoundError",
+        "FileNotFoundError"
+      ],
+      "condition_order": [
+        "ValueError",
+        "ValueError"
+      ],
+      "difficulty": [
+        "ValueError",
+        "ValueError"
+      ],
+      "admitted": [
+        "ValueError",
+        "ValueError"
+      ],
+      "count_type": [
+        "ValueError",
+        "ValueError"
+      ],
+      "repeated": [
+        "ValueError",
+        "ValueError"
+      ],
+      "null_digest": [
+        "ValueError",
+        "ValueError"
+      ]
+    }
+  },
+  "worker": {
+    "client": "0.179.0",
+    "scripted_submissions": 4,
+    "closed_leases": 16,
+    "replay_matched": true
+  },
+  "model_attempts": 0
+}

@@ -129,6 +129,20 @@ def normalize(path: Path, epoch: int) -> dict[str, int | str]:
     return {"sha256": digest, "members": len(members), "files": len(files), "source_date_epoch": epoch}
 
 
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``normalize_release_sdist.py``.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    parser.add_argument("--source-date-epoch", required=True, type=int)
+    return parser
+
+
 def main(argv: list[str] | None = None) -> int:
     """Parse release archive arguments and print the normalization receipt.
 
@@ -147,9 +161,7 @@ def main(argv: list[str] | None = None) -> int:
     SystemExit
         If argument parsing or archive normalization fails.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", type=Path)
-    parser.add_argument("--source-date-epoch", required=True, type=int)
+    parser = build_parser()
     args = parser.parse_args(argv)
     try:
         result = normalize(args.archive, args.source_date_epoch)

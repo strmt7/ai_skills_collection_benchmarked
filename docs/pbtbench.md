@@ -60,6 +60,19 @@ gives equal weight to all three runs of each problem and equal weight to
 each problem. It reports the maintained arm minus each reference in recall
 units. A difference of 0.05 means five percentage points.
 
+Equal recall can hide a regression. If a guide helps detect fault 2 but
+misses fault 1 previously caught by the reference, recall stays flat.
+Check `paired_fault_counts` for each reference and cohort. The example
+adds one to both `maintained_only` and `reference_only`. The remaining
+faults count toward `both` or `neither` according to which tests caught them.
+If either result is missing, every fault in that pair is `unobserved`.
+
+The five counts sum to 1,095 for each full comparison, one observation per
+fault per repeat. Problems with more faults contribute more observations.
+Use these counts to investigate tradeoffs. Keep the problem-weighted recall
+difference as the primary estimate and account for repeated observations
+when assessing uncertainty.
+
 For complete comparisons, the 95% percentile intervals use 10,000 paired
 bootstrap samples with seed 260515229. Runs stay together. The problem
 interval resamples problems. The library interval resamples entire libraries

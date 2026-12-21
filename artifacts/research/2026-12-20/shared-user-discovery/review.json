@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "2a377bd1729405d924c74acaab6eea18e54b7521",
+  "source_sha256": {
+    "tools/_trial_context.py": "cfd0a51fd2f2583c07a24909df5194b48f6bd0f6767e3899f877d245f49dafff",
+    "tools/_trial_signin.py": "d5e512dfc9b8751ec6cd9abc75b290b5e3a20560557a168caf755df29a4b703e",
+    "tools/_trial_account_readiness.py": "d198fad05fa41287cf4d49cdbd9b1d0157f6248f92620e06e3468a14abb6d623",
+    "tests/test_trial_signin.py": "df945e470b4f0dd074b509907f533012421d8ad2b087b96e447149ae7bebdcfe",
+    "tests/test_trial_account_readiness.py": "ef5c113793096feebdd86e510fe87ee5896e0cfa25819ae1f6720bd4f0371e53",
+    "tests/test_native_trial_runner.py": "7cf8b0b7c8631153b549945f8077dc8c639b1d0a065a96ba274ff4875a0f05fc",
+    "docs/native-benchmark-controller.md": "9c4d5588233bac595b88b6d00d351593a8124ef81f275f823ae2ba1fefb9ab7a",
+    "tests/test_trial_provider.py": "5985a7d918f5f800325356dd50622e0492e37869ac66259376464481da748140",
+    "tests/test_trial_execution_evidence.py": "239bde8c79eb8e59288eb97c0ae58972f13c546a4ee6e6aacf3c3b4b3e7cbdd0",
+    "tests/test_trial_catalog.py": "30a15ebd1874ad33424fc397fa3df5438487ef76af5284e783902fed1203d851",
+    "tests/test_trial_context.py": "80771e5ae8a719f47d9aa8dd1f1cba34495a31c3a2560d1fb38e686c1e85a247",
+    "tests/test_native_trial_plan.py": "96b0e9929ac74a4d00e8454efbdcc790355ed5eb35e84c8a637aeb64d63dbf0e",
+    "tests/test_native_trial_boundary.py": "7f4b58957244edf7ef702f1cbf6eb64ed48381703a662472e51994b4704847ee",
+    "tests/test_qualify_trial_context.py": "24146b88aedd8e459cfbf8b72253442e8575112dd958b4ca40b9e3ef70957e99",
+    "tests/test_frontmatter_utils.py": "6451cd38f49747b30b0fc37240f2f63d722cb5ca05f64fca28f52cecb416a2b7",
+    "tools/run_swe_skills_trial.py": "990f0a1b35ec3b4afcdcdd4082cbd5ef61c48a45c7a6e9a0772637345a30a745",
+    "tools/_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+    "tools/_trial_execution_evidence.py": "95f14bec9ab2a9ec4270d79d5145fc8c55758c062ef82409400cb24b1087291f"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_trial_signin.py tests/test_trial_provider.py tests/test_trial_account_readiness.py tests/test_trial_execution_evidence.py tests/test_trial_catalog.py tests/test_trial_context.py tests/test_native_trial_runner.py tests/test_native_trial_plan.py tests/test_native_trial_boundary.py tests/test_qualify_trial_context.py tests/test_frontmatter_utils.py",
+  "platforms": {
+    "Windows": {
+      "passed": 619
+    },
+    "Linux": {
+      "passed": 605,
+      "skipped": 14
+    }
+  },
+  "before": {
+    "profile": [],
+    "rejection": null,
+    "status_calls": 1,
+    "stage": "signin_admission",
+    "eligible": false,
+    "issues": []
+  },
+  "after": {
+    "profile": [],
+    "rejection": "shared_user_skills_not_empty",
+    "status_calls": 0,
+    "stage": "before_signin",
+    "eligible": false,
+    "issues": [
+      "shared_user_skills_not_empty"
+    ]
+  },
+  "scope": "The Windows user skills directory contained entries despite redirected HOME, USERPROFILE and CODEX_HOME. An empty disposable profile reached a simulated status check before the change. Strict readiness now rejects the host before that step. No account access or inference. Shared discovery checks are snapshots only."
+}

@@ -42,6 +42,8 @@ def test_v1_byte_handoff_round_trips_native_topology(tmp_path: Path) -> None:
     assert os.readlink(out / "file-link") == "bin/other"
     assert os.readlink(out / "dir-link") == "./bin/"
     assert (out / "file-link").read_bytes() == (source / "bin/other").read_bytes()
+    checked = topology.verify(out, json.dumps(result).encode(), default_collection_policy())
+    assert checked == {**result, "status": "topology_verified"}
 
 
 @pytest.mark.parametrize("target", ["/", "../escape", "missing", "same", "dirlink/../same", "file/"])
@@ -78,6 +80,58 @@ def test_metadata_is_bound_to_capture_and_projected_bytes(tmp_path: Path) -> Non
     assert not output.exists()
 
 
+@pytest.mark.parametrize("fault", ["bytes", "mode", "directory", "link"])
+def test_materialize_discards_output_on_silent_destination_drift(tmp_path, monkeypatch, fault):
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "run").write_bytes(b"abc")
+    (source / "run").chmod(0o755)
+    (source / "link").symlink_to("run")
+    projection, output = tmp_path / "projection", tmp_path / "native"
+    receipt = project(source, projection, default_collection_policy())
+    write = Path.write_bytes
+    expected = "topology" if fault in {"mode", "link"} else "capture"
+
+    def altered_write(path, data):
+        if fault == "directory":
+            (output / "unexpected").mkdir()
+        return write(path, b"abd" if fault == "bytes" else data)
+
+    if fault == "mode":
+        monkeypatch.setattr(Path, "chmod", lambda *args: None)
+    elif fault == "link":
+        monkeypatch.setattr(Path, "symlink_to", lambda path, target: write(path, target.encode()))
+    else:
+        monkeypatch.setattr(Path, "write_bytes", altered_write)
+    with pytest.raises(ValueError, match=f"{expected} differs"):
+        materialize(
+            projection / "tree",
+            (projection / "capture.json").read_bytes(),
+            (projection / "topology.json").read_bytes(),
+            receipt["topology_sha256"],
+            output,
+        )
+    assert not output.exists()
+    assert (source / "run").read_bytes() == (projection / "tree/run").read_bytes() == b"abc"
+
+
+def test_materialize_keeps_bound_input_digests_when_json_layout_differs(tmp_path):
+    source = tmp_path / "source"
+    source.mkdir()
+    (source / "sample").write_bytes(b"abc")
+    projection = tmp_path / "projection"
+    project(source, projection, default_collection_policy())
+    capture = (projection / "capture.json").read_bytes() + b"\n"
+    metadata = json.loads((projection / "topology.json").read_bytes())
+    metadata["capture_sha256"] = hashlib.sha256(capture).hexdigest()
+    raw = json.dumps(metadata, indent=2).encode()
+    digest = hashlib.sha256(raw).hexdigest()
+    result = materialize(projection / "tree", capture, raw, digest, tmp_path / "native")
+    assert result["capture_sha256"] == metadata["capture_sha256"]
+    assert result["topology_sha256"] == digest
+    assert (tmp_path / "native/sample").read_bytes() == b"abc"
+
+
 def test_link_counts_against_the_frozen_file_limit(tmp_path: Path) -> None:
     source = tmp_path / "source"
     source.mkdir()
@@ -105,24 +159,90 @@ def test_large_file_delta_transfers_only_the_changed_chunk(tmp_path: Path) -> No
     result = project(source, candidate, policy, max_native_file_bytes=24)
     previous = (base / "capture.json").read_bytes()
     current = (candidate / "capture.json").read_bytes()
-    topology = (candidate / "topology.json").read_bytes()
+    metadata = (candidate / "topology.json").read_bytes()
     handoff = plan_handoff(previous, current)
     writes = handoff.delta["writes"]
     assert len(writes) == 1
     assert next(iter(writes)).startswith(CHUNK_DIRECTORY + "/")
     assert handoff.submission["collection_version"] == 1
     assert max(identity["bytes"] for identity in handoff.submission["files"].values()) == 8
-    assert json.loads(topology)["large_files"]["bin/run"]["bytes"] == len(expected)
+    assert json.loads(metadata)["large_files"]["bin/run"]["bytes"] == len(expected)
     bundle = tmp_path / "delta.tar"
-    receipt = seal(handoff, candidate / "tree", bundle)
+    seal_receipt = seal(handoff, candidate / "tree", bundle)
     transport, native = tmp_path / "bytes", tmp_path / "native"
-    restore(handoff, base / "tree", bundle, receipt["archive_sha256"], transport)
-    restored = materialize(transport, current, topology, result["topology_sha256"], native)
+    restore(handoff, base / "tree", bundle, seal_receipt["archive_sha256"], transport)
+    restored = materialize(transport, current, metadata, result["topology_sha256"], native)
     assert restored["files"] == 1 and restored["executables"] == 1 and restored["symlinks"] == 1
     assert os.readlink(native / "link") == "bin/run"
     assert (native / "link").read_bytes() == expected
     assert (native / "bin/run").stat().st_mode & 0o100
     assert not (native / CHUNK_DIRECTORY).exists()
+    receipt = json.dumps(result).encode()
+    checked = topology.verify(native, receipt, policy, max_native_file_bytes=24)
+    assert checked == {**result, "status": "topology_verified"}
+    with pytest.raises(ValueError, match="topology differs"):
+        topology.verify(native, receipt, policy, max_native_file_bytes=25)
+    (native / "bin/run").write_bytes(expected[:-1] + b"!")
+    with pytest.raises(ValueError, match="capture differs"):
+        topology.verify(native, receipt, policy, max_native_file_bytes=24)
+
+
+@pytest.mark.parametrize("change", ["mode", "link_kind", "target", "empty_directory", "bytes", "policy"])
+def test_readback_rejects_drift_without_rewriting_source(tmp_path, change):
+    source = tmp_path / "source"
+    source.mkdir()
+    run = source / "run"
+    run.write_bytes(b"abc")
+    run.chmod(0o644)
+    (source / "alt").write_bytes(b"abc")
+    link = source / "link"
+    link.symlink_to("run")
+    policy = default_collection_policy()
+    receipt = json.dumps(project(source, tmp_path / "transport", policy)).encode()
+    if change == "mode":
+        run.chmod(0o755)
+    elif change == "link_kind":
+        link.unlink()
+        link.write_bytes(b"run")
+    elif change == "target":
+        link.unlink()
+        link.symlink_to("alt")
+    elif change == "empty_directory":
+        (source / "empty").mkdir()
+    elif change == "bytes":
+        run.write_bytes(b"abd")
+    else:
+        policy = {**policy, "max_files": policy["max_files"] - 1}
+    kind = "topology" if change in {"mode", "link_kind"} else "capture"
+    before = {p: p.lstat().st_ctime_ns for p in source.iterdir()}
+    with pytest.raises(ValueError, match=f"{kind} differs"):
+        topology.verify(source, receipt, policy)
+    assert before == {p: p.lstat().st_ctime_ns for p in source.iterdir()}
+
+
+def test_verify_cli_needs_only_a_receipt_and_frozen_source(tmp_path, capsys):
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / "a").write_bytes(b"abc")
+    projection = tmp_path / "projection"
+    assert topology.main(["project", "--source", str(root), "--output", str(projection)]) == 0
+    raw = capsys.readouterr().out
+    receipt = tmp_path / "receipt.json"
+    receipt.write_text(raw)
+    argv = ["verify", "--source", str(root), "--receipt", str(receipt)]
+    assert topology.main(argv) == 0
+    expected = json.loads(raw)
+    assert json.loads(capsys.readouterr().out) == {**expected, "status": "topology_verified"}
+    for bad in (
+        b"",
+        b"{}",
+        raw.replace("topology_projected", "topology_verified").encode(),
+        json.dumps({**expected, "capture_sha256": True}).encode(),
+        json.dumps({**expected, "topology_sha256": "0" * 64}).encode(),
+    ):
+        receipt.write_bytes(bad)
+        assert topology.main(argv) == 2
+        assert json.loads(capsys.readouterr().out)["status"] == "topology_unverified"
 
 
 def test_shrinking_a_large_file_removes_its_transport_parts(tmp_path: Path) -> None:

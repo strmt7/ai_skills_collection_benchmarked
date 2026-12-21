@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-16",
+  "parent": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Preserved original bytes across active and historical overlays",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "6b90d8fd9b2f3e038d2c0239b017fa5ee4e4fc14e9a893d3bd0bf555a8133157",
+    "docs/skill-improvement-method.md": "f4d6c499f290cbf6b7c3fac954535350317ea5715aab0d24f3103968ba87ca1a",
+    "included/improved/skills/mcp-builder-current/provenance/original-SKILL.md": "0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295",
+    "included/improved/skills/skill-authoring-current/provenance/original-SKILL.md": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf",
+    "tests/test_improved_skills.py": "cf73ab649f539cf33d4c499c2d7cad3eef1d823e813b40728a8247629ea20161",
+    "tests/test_package_skills.py": "25907b2c86269847d3b4869ae507f68d4b0b34e6a19a2a2889bd53bec8227162",
+    "tools/_overlay_inventory.py": "79139397b1ec1bcd684cdc2742a50055c27067a61ab863243a93494d93c01602",
+    "tools/validate_improved_skills.py": "397fdba538c1c59f0fb1fb488828761bce7f9c92b4b7675e5ac4cb7e9ef6db96"
+  },
+  "artifacts": {
+    "comparison.json": "2648234e637f3501e0ef7433534044d67642a2226e1ed8b2e2204272dbd3c992",
+    "README.md": "9b084c88b0cf20a67b672278ca7b9e9bdffaea50f8a2d4fa446dcdf06196c4b2"
+  },
+  "package_input_tree": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+  "archives": {
+    "direct": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4",
+    "library": "258c19861a0bbeb410499e46ef8c31aebd43596f5ccc8b679f9cd669f152cd98"
+  },
+  "regression_controls": [
+    "refresh",
+    "inventory",
+    "direct active",
+    "direct historical",
+    "library active",
+    "library historical"
+  ],
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false
+}

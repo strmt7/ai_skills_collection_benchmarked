@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "tested_source_tree": "6dfff456bffccc95205450b35abca96fd5a78886",
+  "source_sha256": {
+    "tests/fixtures/check_lake_recovery.py": "6b3297b48c5c84d3ea50ace825de1b9d3157614a5ea8b1da0d146029de84bae1",
+    "tests/skill_sdk_replay.py": "2a149ec54ab93725bd13483a31f0600e1ae5fa406566e392cb48cdb3658a549f",
+    "included/improved/skills/azure-datalake-append/SKILL.md": "96e3a7f147677df17d92946014d7cbd4d0431bfce30b730e8c94991772a11e33",
+    "included/improved/skills/azure-datalake-append/examples/verify_tail.py": "554d21afff10705e23526867b24677350c900c200e967c4491c6d6fe1f01af8d",
+    "data/improved_skills_manifest.json": "e22207a1e5935fe75c6948cb686140c351ccf047680587258961ec42cfe13fda",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md.json": "43449592314cafa88cad91d3938ba100154de5f0e5198592fcbe858f23b3c59e",
+    "tests/test_offline_checks.py": "ae333ba25e8e4a67a213d2158e93da417671ec2baa2adca00ce282fa80f8721d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tests/fixtures/run_offline_checks.py": "8a220309086b21408bbc84d0b0285cd6f235108b1504761a15ad7d418cbab3e7",
+    "included/improved/skills/azure-datalake-append/examples/append.py": "1a4d31bc3171b3cae7f1e420f685eae4f0fef6539b3af5742ab22103894218f8",
+    "artifacts/research/2026-12-18/storage-contracts/requirements.lock": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867",
+    "artifacts/research/2026-12-18/storage-contracts/check_storage.py": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+    "artifacts/research/2026-12-18/lake-offsets/check_append.py": "9a553adeef87d4bcf783b9ad6d46b6955730040c93b86aad3bc52c2f6dc93863",
+    "artifacts/research/2026-12-18/lake-offsets/observed.json": "1f4af2582e237525ddcfc23e1bb596639dd47f00959a33c70232cd98fb071cce",
+    ".github/workflows/offline-validation.yml": "d6f0013331ca53397309c6d13aa00386b98f65add4d3dfad5fbdcf92608a3e71"
+  },
+  "artifacts": {
+    "controls.json": "2bc56e678e5079730ded556901cefecae924ced29c9494be9bf2b9a3dec2feed",
+    "findings.md": "18bcb5691e79684c56781ae97a9fdc96948f55e4dff386ef7f2bd717d1e29a5f"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_offline_checks.py tests/test_improvement_ledger.py tests/test_improved_skills.py",
+  "platforms": {
+    "Windows": {
+      "passed": 172
+    },
+    "Linux": {
+      "passed": 172
+    }
+  },
+  "scope": "Isolated Python 3.14.11 checks on Windows and Linux including seven nested SDK checks for ambiguous Data Lake flushes. Windows Python 3.14.10 controls rejected eight altered copies and verified leased readback via Azurite Blob on loopback. Three maintained layouts checked. Writes simulated, no live Data Lake service, hosted CI or agent comparison."
+}

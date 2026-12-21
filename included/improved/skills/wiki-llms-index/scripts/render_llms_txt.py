@@ -54,8 +54,9 @@ def _line(value: Any, label: str) -> str:
     return text
 
 
-def _heading(value: Any, label: str) -> str:
-    return _line(value, label).replace("\\", "\\\\").replace("#", r"\#")
+def _literal(text: str) -> str:
+    """Preserve visible names in CommonMark headings and link labels."""
+    return "".join("\\" + char if char in r"\#[]<&*_`" else char for char in text)
 
 
 def _url(base: Path, value: Any) -> str:
@@ -125,7 +126,7 @@ def render(manifest: Path, *, full: bool = False) -> str:
         {"title", "summary", "details", "sections"},
         "manifest",
     )
-    sections = ["# " + _heading(document.get("title"), "title")]
+    sections = ["# " + _literal(_line(document.get("title"), "title"))]
     if "summary" in document:
         sections.append("> " + _line(document["summary"], "summary"))
     for value in _items(document.get("details", []), "details"):
@@ -135,7 +136,7 @@ def render(manifest: Path, *, full: bool = False) -> str:
     base = manifest.parent.resolve()
     for value in _items(document.get("sections", []), "sections"):
         section = _object(value, {"title", "links"}, "section")
-        title = _heading(section.get("title"), "section title")
+        title = _literal(_line(section.get("title"), "section title"))
         rows = []
         for item in _items(section.get("links"), "links"):
             link = _object(item, {"label", "url", "description", "source"}, "link")
@@ -151,8 +152,7 @@ def render(manifest: Path, *, full: bool = False) -> str:
                 name = html.escape(source.relative_to(base).as_posix(), quote=True)
                 rows.append(f'<doc title="{html.escape(label, quote=True)}" path="{name}">\n{_body(raw)}\n</doc>')
             else:
-                escaped = label.replace("\\", "\\\\").replace("[", r"\[").replace("]", r"\]")
-                rows.append(f"- [{escaped}](<{html.escape(url, quote=False)}>){description}")
+                rows.append(f"- [{_literal(label)}](<{html.escape(url, quote=False)}>){description}")
         if rows:
             separator = "\n\n" if full else "\n"
             sections.append("## " + title + "\n\n" + separator.join(rows))

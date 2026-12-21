@@ -26,6 +26,17 @@ if($index -lt $inputArguments.Count) { $Operation=[string]$inputArguments[$index
 if($Operation -notin @('doctor','python','library-find','cocoindex','crawl4ai','codex')) { throw 'Use doctor, python, library-find, cocoindex, crawl4ai or codex' }
 if ($commandMemorySpecified -and $Operation -ne 'python') { throw 'Command memory configuration requires the python operation' }
 if ($Operation -in @('doctor','codex','library-find') -and $credentialNames.Count -gt 0) { throw 'Credential forwarding requires a development command' }
+# The managed interpreter already starts with -B. Normalize only the leading
+# option so command-specific process limits still see the actual entrypoint.
+if ($Operation -eq 'python') {
+    while ($index -lt $inputArguments.Count -and [string]$inputArguments[$index] -ceq '-B') { $index++ }
+    if ($index -lt $inputArguments.Count) {
+        $first=[string]$inputArguments[$index]
+        if ($first.StartsWith('-') -and $first -cnotin @('-m','-c','-V','--version')) {
+            throw 'Unsupported Python option. Use -m, -c, -V, --version or a checkout script.'
+        }
+    }
+}
 $CommandArguments=@()
 if($index -lt $inputArguments.Count) { $CommandArguments=@($inputArguments[$index..($inputArguments.Count-1)] | ForEach-Object { [string]$_ }) }
 if ($Operation -eq 'codex' -and [string]::IsNullOrEmpty($CacheRoot)) { $CacheRoot=Join-Path $Root '.venv/cli' }

@@ -48,6 +48,53 @@ def test_rejects_disagreeing_exit_and_collected_cases() -> None:
         calibration.independent_pytest(raw, b"1", ["generated::test_other"])
 
 
+@pytest.mark.parametrize(
+    ("outcome", "failures", "message"),
+    [
+        ("<failure>[XPASS(strict)]</failure>", 1, "unexpected pass"),
+        ('<properties><property name="testeval.non_strict_xpass" value="1"/></properties>', 0, "unexpected pass"),
+        ('<properties><property name="testeval.non_strict_xpass" value="0"/></properties>', 0, "unexpected pass"),
+        (
+            '<properties><property name="testeval.non_strict_xpass" value="1"/></properties><failure/>',
+            1,
+            "unexpected pass",
+        ),
+        ("<failed/>", 0, "Unsupported"),
+        ("<system-out><failure/></system-out>", 0, "misplaced"),
+    ],
+)
+def test_rejects_ambiguous_calibration_outcomes(outcome: str, failures: int, message: str) -> None:
+    raw = (
+        f'<testsuite tests="1" failures="{failures}" errors="0" skipped="0">'
+        f'<testcase classname="generated" name="test_output">{outcome}</testcase></testsuite>'
+    )
+    with pytest.raises(ValueError, match=message):
+        calibration.independent_pytest(raw.encode(), str(failures).encode(), ["generated::test_output"])
+
+
+@pytest.mark.parametrize("markers", [(), ("failed",), ("passed", "passed"), ("unknown",)])
+def test_instrumented_pass_requires_one_consistent_observation(markers):
+    properties = "".join(f'<property name="testeval.call" value="{value}"/>' for value in markers)
+    report = (
+        '<testsuite tests="1" failures="0" errors="0" skipped="0">'
+        f'<testcase classname="suite" name="one"><properties>{properties}</properties></testcase></testsuite>'
+    )
+    with pytest.raises(ValueError, match="pytest call outcome"):
+        calibration.ordered_pytest_report(report.encode(), b"0", require_plugin=True)
+
+
+def test_reconciles_optional_totals_and_preserves_ordinary_failures() -> None:
+    raw = (
+        b'<testsuites tests="1"><testsuite tests="1" failures="1" errors="0" skipped="0">'
+        b'<testcase classname="generated" name="test_output"><failure message="assert False"/>'
+        b"<system-out>[XPASS(strict)] pending</system-out></testcase></testsuite></testsuites>"
+    )
+    counts = calibration.independent_pytest(raw, b"1", ["generated::test_output"])
+    assert counts["failures"] == 1
+    with pytest.raises(ValueError, match="totals"):
+        calibration.pytest_report(raw.replace(b'tests="1"', b'tests="2"', 1), b"1")
+
+
 def test_rejects_edited_or_replaced_receipt() -> None:
     manifest = json.loads((calibration.DEFAULT / "manifest.json").read_bytes())
     modified = copy.deepcopy(manifest)

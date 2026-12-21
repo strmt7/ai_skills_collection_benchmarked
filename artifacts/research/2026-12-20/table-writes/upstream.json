@@ -1,0 +1,56 @@
+{
+  "repository": "microsoft/skills",
+  "locked": "a2c05249c4a20103dd954ca702467aa328aac031",
+  "compared": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "source": {
+    "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md",
+    "source_path": ".github/plugins/azure-sdk-python/skills/azure-data-tables-py/SKILL.md",
+    "entrypoint": "changed",
+    "directory_changed": true,
+    "pinned_file_count": 2,
+    "observed_file_count": 3,
+    "changed_paths": [
+      {
+        "path": "SKILL.md",
+        "pinned": [
+          "blob",
+          "100644",
+          "dec90d1e678638546b1202a8c81f937bbeb433ca"
+        ],
+        "observed": [
+          "blob",
+          "100644",
+          "6376581bc3df6d0dabf7283665e093f148da9ca7"
+        ]
+      },
+      {
+        "path": "references/acceptance-criteria.md",
+        "pinned": [
+          "blob",
+          "100644",
+          "e3d4c19220a006f3fd5413d28920289d6149b046"
+        ],
+        "observed": null
+      },
+      {
+        "path": "references/capabilities.md",
+        "pinned": null,
+        "observed": [
+          "blob",
+          "100644",
+          "efb547ee50f33fa8166a1086cd36036b05928b42"
+        ]
+      },
+      {
+        "path": "references/non-hero-scenarios.md",
+        "pinned": null,
+        "observed": [
+          "blob",
+          "100644",
+          "00a4e48bdcdbc364ba8312a3ed094ed00dc71475"
+        ]
+      }
+    ],
+    "same_named_candidates": []
+  }
+}

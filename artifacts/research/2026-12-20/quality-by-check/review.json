@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "dac1b4ca7d0844de689a51396ca7b3cd03de6f56",
+  "source_sha256": {
+    "tools/check_benchmark_artifact.py": "83256bf827bef5eb4be26c092adc947e2133027336b53b5c8acd343e03dd3902",
+    "tests/test_benchmark_artifacts.py": "2bf0626f636fc119330a882ced5ec28a6dc037069a658b33d2f1ae8a883b485f",
+    "docs/agent-trial-protocol.md": "a9c39f46ce498bd9ba6a6e895112357df6d0543f89d4958ab0fae62ebf4cb6cf",
+    "AGENTS.md": "3a4bc834764ad56d38c6965964eb233cc36df1f6eadb239c1bfe3161faf6b436",
+    "tests/test_catalog_validator_contracts.py": "2aa6127df6bc5591fcded9eeec1705da6e89d1d6b58a063868c422e18b6d58be",
+    "tests/test_agent_tool_policy.py": "f6f5fd702c15ecaefc832da78ba902f9adab1cd4cb929af29b9b061d6874dcc8",
+    "evaluators/benchmark_run_artifact.schema.json": "525679d7888edaf312b94126141f22ab56f13a23c82c2da2b5e94c90656b1386",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_benchmark_artifacts.py tests/test_catalog_validator_contracts.py tests/test_agent_tool_policy.py",
+  "platforms": {
+    "Windows": {
+      "passed": 148
+    },
+    "Linux": {
+      "passed": 148
+    }
+  },
+  "scope": "Nine regression tests failed before the change. Savings claims require nonnegative reported quality changes for each distinct objective check as well as overall. Validation cannot authenticate measurements or establish model efficacy."
+}

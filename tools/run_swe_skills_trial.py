@@ -13,7 +13,15 @@ from pathlib import Path
 from typing import Any
 
 from _native_benchmark_runtime import DockerClient, sha256, write_json
-from _native_trial_plan import ROOT, archive_sources, execution_sources, input_assets, load_plan, subject_runtime
+from _native_trial_plan import (
+    ROOT,
+    archive_sources,
+    bounded_prompt,
+    execution_sources,
+    input_assets,
+    load_plan,
+    subject_runtime,
+)
 from _subject_toolchains import LAUNCHER_EVIDENCE
 from _trial_catalog import catalog_lease
 from _trial_collection import capture_owned
@@ -106,7 +114,7 @@ def _run_controller(
     scratch = ExitStack()
     try:
         if qualification is not None:
-            verify_binding(qualification)
+            report["discovery_before"] = verify_binding(qualification)
             if admitted["plan_sha256"] != qualification.plan_sha256:
                 raise ValueError("Native plan changed after boundary qualification")
             report["execution_boundary_qualification"] = {
@@ -199,7 +207,7 @@ def _run_controller(
                     "PYTHONDONTWRITEBYTECODE": "1",
                 },
             )
-        report.update(stage="agent", workspace=str(workspace))
+        report.update(stage="prompt", workspace=str(workspace))
         write_json(output / "attempt.json", report)
         agent_space = (
             SpaceBudget(storage_limits, (output, workspace, context.home)) if storage_limits is not None else None
@@ -218,6 +226,9 @@ def _run_controller(
             if native_tools is not None:
                 (output / LAUNCHER_EVIDENCE).write_bytes(native_tools.source)
                 prompt += native_tools.instructions
+        bounded_prompt(prompt)
+        report["stage"] = "agent"
+        write_json(output / "attempt.json", report)
         with ExitStack() as credentials:
             selected = credentials.enter_context(
                 credential_lease(
@@ -316,7 +327,7 @@ def _run_controller(
         ):
             raise ValueError("Frozen native attempt inputs changed during execution")
         if qualification is not None:
-            verify_binding(qualification)
+            report["discovery_after"] = verify_binding(qualification)
         report["stage"] = "cleanup"
         write_json(output / "attempt.json", report)
         scratch.close()

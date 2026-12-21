@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d"
+  },
+  "outcomes": {
+    "tests.test_improved_skills.test_absolute_manifest_paths_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_changed_bundled_script_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[catalog_transform]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[checkout]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[exact]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[oversize]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[wrong_blob]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[wrong_source]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_experimental_overlays_preserve_original_sources": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[license-unknown-license notice]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[license_file_sha256-0000000000000000000000000000000000000000000000000000000000000000-license notice hash]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[original_raw_sha256-0000000000000000000000000000000000000000000000000000000000000000-original provenance bytes]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[original_raw_sha256-None-original provenance bytes]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[overlay_path-../outside-escapes]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[overlay_sha256-0000000000000000000000000000000000000000000000000000000000000000-overlay hash]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[package_file_sha256-value10-package file coverage or hash mismatch]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[package_file_sha256-value11-invalid package hash record]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[package_file_sha256-value9-complete package file hashes]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[performance_status-superior-performance claims]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[source_commit-0000000000000000000000000000000000000000-source commit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[source_file_sha256-0000000000000000000000000000000000000000000000000000000000000000-original provenance]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_frozen_trials_keep_their_original_instruction_bytes[v1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_frozen_trials_keep_their_original_instruction_bytes[v2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_inventory_rejects_normalized_original_drift": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_malformed_manifest_rejected_without_crashing[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_malformed_manifest_rejected_without_crashing[manifest1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_malformed_manifest_rejected_without_crashing[manifest2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_malformed_manifest_rejected_without_crashing[manifest3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_malformed_manifest_rejected_without_crashing[manifest4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_manifest_version_requires_the_declared_integer[1.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_manifest_version_requires_the_declared_integer[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[.]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[drive:file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[null\\x00file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[relative/../file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[relative//file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[relative\\\\file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_overlay_accepts_validated_historical_source_and_checks_current_mirror": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_package_inventory_reports_committed_bytes_and_modes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_package_inventory_requires_committed_normalized_hashes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_package_inventory_requires_exact_id_and_membership[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_package_inventory_requires_exact_id_and_membership[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[allowed-tools-Read Write-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[allowed-tools-value6-allowed-tools]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[compatibility- -compatibility]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[compatibility-123-compatibility]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[compatibility-None-compatibility]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[compatibility-value10-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[compatibility-value5-compatibility]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[description-   -description]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[description-value0-description]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[description-value11-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[metadata-value7-metadata]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[name-different-name-directory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[unsupported-True-unsupported]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_cannot_adopt_normalized_original_drift": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_keeps_the_manifest_on_invalid_package_or_selection[membership-package file coverage or hash mismatch]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_keeps_the_manifest_on_invalid_package_or_selection[nonregular-package input must be a regular file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_keeps_the_manifest_on_invalid_package_or_selection[provenance-original provenance differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_keeps_the_manifest_on_invalid_package_or_selection[unknown-unknown overlay skill IDs: unknown-overlay-id]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_rejects_a_linked_overlay_root": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_serializes_writers": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_writes_only_the_declared_maintained_hashes": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

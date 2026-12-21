@@ -49,13 +49,9 @@ the catalog's declared canonical hash policy so Windows CRLF and Git LF views
 remain comparable; the original capture hashes and pre-migration ledger remain
 archived. Other source changes still invalidate the resource review.
 
-The provided AI identity rule requires `AI agent <>` for every AI-produced
-history rewrite. The original default history contains 62 commits: 50 have that
-AI identity, 12 map their author identity to the owner's real GitHub account,
-and the initial commit uses GitHub's web-flow service as committer. The literal
-human-identity rule therefore requires resolving that service committer before
-publication. The local preview gives rewritten commits the required AI
-identity. Original authorship mappings and messages must remain in the review
+This historical preview used an attribution policy that has since been retired.
+For current publication, follow the [connector policy](../AGENTS.md).
+Original authorship mappings and messages must remain in the review
 record in `artifacts/research/2026-10-07/history-publication-review.json`;
 identity normalization is not evidence that the original human-labelled
 work was produced by an AI.

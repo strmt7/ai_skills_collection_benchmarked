@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-measurement/findings.md",
+          "sha256": "e47f882de18650cdc253864d37f425343f1cd7e66114b1206a1f6197166d27b9"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Recent resolution window, individual ticket detail, customer context, rating and reopen mechanisms, draft selection, email sending and delivery outcomes.",
+          "sha256": "575666ef0eaf76056a6d9e0845a96b950644dead72346aa0de0256a4eea9da8e",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-satisfaction-followup/SKILL.md",
+          "sha256": "99d2b3e36d411b9d2579b5880651ba83bcca35430e11ff2d941d18a86b53e820"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "48f6cf801be706d02e7a604ff5ca5b3c02c4e44cf2f371ee32b7c60f6f5d6064",
+    "skill_file_sha256": "575666ef0eaf76056a6d9e0845a96b950644dead72346aa0de0256a4eea9da8e"
+  }
+}

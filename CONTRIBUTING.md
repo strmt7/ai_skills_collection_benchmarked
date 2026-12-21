@@ -33,7 +33,7 @@ their linked instructions and actual triggers.
 | Types | `mypy tools tests benchmarks/agent-effectiveness/graders` (local default: 3.11; CI passes `--python-version` for 3.11/3.12/3.13/3.14) | `.github/workflows/mypy.yml` |
 | Catalog | `python3 tools/validate_catalog.py` | `.github/workflows/offline-validation.yml` |
 | Mirror byte admission | `python3 tools/check_mirror_content_admission.py --json` | `.github/workflows/offline-validation.yml` |
-| Mandatory agent tools | `python3 tools/validate_agent_tool_policy.py --check --json` | `.github/workflows/offline-validation.yml` |
+| Agent tool integrity | `python3 tools/validate_agent_tool_policy.py --check --json` | `.github/workflows/offline-validation.yml` |
 | Static benchmarks | `python3 tools/run_static_benchmarks.py --check` | `.github/workflows/offline-validation.yml` |
 | Risk audit | `python3 tools/audit_skill_quality.py --check` | `.github/workflows/offline-validation.yml` |
 | Improvement evidence | `python3 tools/manage_improvement_ledger.py --check --json` | `.github/workflows/offline-validation.yml` |
@@ -100,7 +100,7 @@ it does not need the GitHub CLI.
   We enable `E F B SIM UP I` and ignore `E501` (handled by the formatter),
   `B008`, `SIM108`, `UP015`. Per-file ignores live in `pyproject.toml`.
 * The minimum supported runtime is **Python 3.11**; production validation uses
-  Python 3.14.10 and the matrix exercises current patches of 3.11–3.14. Keep
+  Python 3.14.11 and the matrix exercises current patches of 3.11–3.14. Keep
   annotations and APIs compatible with that support range. The formatter's
   older syntax target remains fixed while independent trials are frozen;
   do not rewrite experimental inputs during a matched comparison block.

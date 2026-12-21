@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-records/findings.md",
+          "sha256": "50d683e88a4cf1f61578e36c4661c7102763853deccb6c00d0cfa4e59c64151d"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed the recent 50 conversation sample, factuality, resolution and escalation labels. Added paired outcome bounds, missing labels and independent reference checks.",
+          "sha256": "e0e1beccfb94b491ac42783a870cfba4149220dba25d385db6b1dd8b8175d399",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-bot-evaluation/SKILL.md",
+          "sha256": "97489e63e487049a20b5f91e294a2029835d031ca34f29e6a206d5ff6b7a5f4b"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "f168ef993fe474de8aa5aade7c242784dc97a510f93a717f8d871c72c6b4da81",
+    "skill_file_sha256": "e0e1beccfb94b491ac42783a870cfba4149220dba25d385db6b1dd8b8175d399"
+  }
+}

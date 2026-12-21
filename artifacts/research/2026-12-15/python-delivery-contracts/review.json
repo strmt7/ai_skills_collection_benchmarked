@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_base_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Full source review of three pinned Python entries, two new portable experimental packages and local functional controls. No model evaluation.",
+  "entries": {
+    "strmt7-ome-zarr-c-agents-skills-python-testing-skill-md": {
+      "source_url": "https://github.com/strmt7/ome-zarr-C/blob/a9238a81742f96c89acf6d83fce6d6b882ac4d1c/.agents/skills/python-testing/SKILL.md",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "28813a1a5f2a865cb648be6e82682075bc8924492355e06e7ccdec6a4b5d40b3",
+          "git_blob": "93c984ca05680c00c4e9d583023d9e71f974b477",
+          "review": "Full entrypoint. The pinned comparator and test grouping are project-specific. It does not specify how to compare order, duplicate counts, input mutation or errors."
+        }
+      },
+      "disposition": "Research complete. Keep revision pending. No root license or skill-specific notice was found in the pinned source. Its README addresses BSD-licensed upstream code separately. Do not assign that license to this entry without evidence."
+    },
+    "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md": {
+      "source_url": "https://github.com/ZMB-UZH/omero-docker-extended/blob/b7c7cfa2a057f08eb872aadae49d89f521480114/.agents/skills/python-testing/SKILL.md",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "d87dd408f9f3a909898e8b8a039be653ac0135462605bc7ea8133df352b57e4f",
+          "git_blob": "bcc261bb5892aeef2394839760984ccda7d481b4",
+          "review": "Read every selection rule and checked local references. The upstream guide, plugin triager and test layout are not shipped together with this standalone entry. Syntax checks cannot establish executed cases."
+        },
+        "agents/openai.yaml": {
+          "sha256": "7594b4ef7a75494eb912d7371ea143963217b47067238361d66d0c046f287cbf",
+          "git_blob": "a0dc69618e54fdd07e9171057ebe219656fd9254",
+          "review": "Read all UI fields, default prompt and implicit activation setting. The default prompt presumes repository-specific test groups. Retained only as provenance."
+        }
+      },
+      "disposition": "included/improved/skills/pytest-split-coverage"
+    },
+    "zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md": {
+      "source_url": "https://github.com/ZMB-UZH/omero-docker-extended/blob/b7c7cfa2a057f08eb872aadae49d89f521480114/.agents/skills/python-patterns/SKILL.md",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "a7365901325753daf319c138cb192904e0b6f03a38f6617f62530955dce35220",
+          "git_blob": "668f004723bbe7b38e1da2ea4f1b95833a509bb4",
+          "review": "Read all helper, settings, portability and formatting rules. The named helper modules and sibling guide are external to this package. The example separates parsing and precedence from construction and startup."
+        },
+        "agents/openai.yaml": {
+          "sha256": "5e7c1057a497b396d2446ee95931e3cc4f66610a5b37923cf9044b8819984e66",
+          "git_blob": "83e764d9c8ed5581cfd0ed7b83f3d7456a0aeb69",
+          "review": "Read all UI metadata and invocation policy. The original prompt assumes project-specific configuration conventions. Retained only as provenance."
+        }
+      },
+      "disposition": "included/improved/skills/python-config-precedence"
+    }
+  },
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "b43664dbe312862416d00776056a3384d7c8a4fed0fe6cd0f58cf13c866e0446",
+    "docs/development-status.md": "3e948bd470bdc135a62128a1724344485662a464ecdf441a9cc2b7ec0ef35f8f",
+    "docs/improvement-plan.md": "d5b6a5caf13876e4bbf5fc281070912bea31feac7bd46a22069a986ced6a4789",
+    "docs/skill-limitations.md": "ae08eb5754bc295f04e9cedd3cb48b4dd783d803e219536faa35187cf01d0eae",
+    "included/improved/skills/pytest-split-coverage/LICENSE": "4b39b53a4c5d402a2268907a0e9c08cebd3b64b24f7a022ec8f08ae295b335ce",
+    "included/improved/skills/pytest-split-coverage/SKILL.md": "bcbc291ad96be0a30d6cd34b77b8aff3e4c999bea99ff98f4130365e149917b1",
+    "included/improved/skills/pytest-split-coverage/provenance/original-SKILL.md": "d87dd408f9f3a909898e8b8a039be653ac0135462605bc7ea8133df352b57e4f",
+    "included/improved/skills/pytest-split-coverage/provenance/original-openai.yaml": "7594b4ef7a75494eb912d7371ea143963217b47067238361d66d0c046f287cbf",
+    "included/improved/skills/pytest-split-coverage/scripts/partition.py": "61eb23f119cfc8ddea19ca75bcbdb82f8cd195c3a1fc892da9861700ed56202f",
+    "included/improved/skills/python-config-precedence/LICENSE": "4b39b53a4c5d402a2268907a0e9c08cebd3b64b24f7a022ec8f08ae295b335ce",
+    "included/improved/skills/python-config-precedence/SKILL.md": "4dda1d8a90b939a8701ac04f4b56a80962f64141b0e5d40c9c2561022bc605df",
+    "included/improved/skills/python-config-precedence/examples/settings.py": "ce9921dba2584c53a74d017f58f72859fd8b1623c09a5b8bc2a4a1b0b29f1b5e",
+    "included/improved/skills/python-config-precedence/provenance/original-SKILL.md": "a7365901325753daf319c138cb192904e0b6f03a38f6617f62530955dce35220",
+    "included/improved/skills/python-config-precedence/provenance/original-openai.yaml": "5e7c1057a497b396d2446ee95931e3cc4f66610a5b37923cf9044b8819984e66",
+    "tests/test_python_delivery.py": "5ddc2e246b43742fdbd78946ed5456c867750e1fa842cff72a428e48c6992d08"
+  },
+  "artifacts": {},
+  "references": [
+    {
+      "intended_url": "https://docs.python.org/3/library/unittest.html",
+      "status_code": 200,
+      "native_result_sha256": "f0933d75a39b633446357354428c516670c41200e8896198697e3c599ff3a85e",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "intended_url": "https://docs.pytest.org/en/stable/how-to/usage.html",
+      "status_code": 200,
+      "native_result_sha256": "adce2d4769fa15fb3ec3618a8d9192fedc3439043518a55fedd9047a667834fa",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "intended_url": "https://docs.python.org/3/library/configparser.html",
+      "status_code": 200,
+      "native_result_sha256": "b14801880b7b3cc417051b1b6f9cd6390339b2489fdde75fd79395ad075dd119",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "license_source": {
+    "path": "LICENSE",
+    "commit": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+    "blob": "1607c5d163ec37b474f177b1016e44d9f528d01c",
+    "scope": "The two maintained packages preserve the source project's GNU Affero General Public License v3 and both original files. No third-party guide is bundled as a dependency."
+  },
+  "observations": {
+    "all": "4 passed in 0.01s",
+    "quick": "2 passed, 2 deselected in 0.01s",
+    "remote": "2 passed, 2 deselected in 0.01s",
+    "test_sha256": "146b8bb92781dec18fce982a4206d9c56cfcb7b6c7dd52c11ae8e9ebe3d7ca09",
+    "boolean": {
+      "truthy": true,
+      "parsed": false
+    },
+    "workers": {
+      "default": 4,
+      "fallback": 1,
+      "parsed": 4
+    },
+    "parity": {
+      "set_misses": [
+        "multiplicity",
+        "order"
+      ]
+    }
+  },
+  "windows_matrix": [
+    {
+      "version": "3.11.18 9.2.0",
+      "summary": "19 passed in 6.58s",
+      "tests_sha256": "5ddc2e246b43742fdbd78946ed5456c867750e1fa842cff72a428e48c6992d08"
+    },
+    {
+      "version": "3.12.16 9.2.0",
+      "summary": "19 passed in 7.44s",
+      "tests_sha256": "5ddc2e246b43742fdbd78946ed5456c867750e1fa842cff72a428e48c6992d08"
+    },
+    {
+      "version": "3.13.18 9.2.0",
+      "summary": "19 passed in 6.12s",
+      "tests_sha256": "5ddc2e246b43742fdbd78946ed5456c867750e1fa842cff72a428e48c6992d08"
+    },
+    {
+      "version": "3.14.10 9.2.0",
+      "summary": "19 passed in 4.99s",
+      "tests_sha256": "5ddc2e246b43742fdbd78946ed5456c867750e1fa842cff72a428e48c6992d08"
+    }
+  ],
+  "delivery": {
+    "direct": {
+      "archive": {
+        "collection_commit": "d7caa49f2dc9ba8035e99fa99bfc6f96ab4b0e44",
+        "skills": 2,
+        "files": 79,
+        "sha256": "9d5a51b0c5e6cefe03a1183256aeb24c45b69a51fa26d16370637e69c6fdfe45",
+        "variant": "maintained"
+      },
+      "repeated_build": true,
+      "installed_files": 80,
+      "functional_tests": 19,
+      "removed": true,
+      "activation": {
+        "ok": true,
+        "scope": "explicit_package_activation",
+        "source_sha256": {
+          "qualify_package_activation.py": "f35410a3444f7c220a11e57e1472940ef029f936220357838bdc02b8513ce9fa",
+          "qualify_skill_inventory.py": "a8f223fcf5a1b8981cb652cce349221bcfd2148939efd5ecc4a894204538ba16",
+          "package_skills.py": "56d8897bcb610e47956864d66bc9536aa2b6d350a79ed1c6f8604a45ec57b6e6"
+        },
+        "package": {
+          "collection_commit": "d7caa49f2dc9ba8035e99fa99bfc6f96ab4b0e44",
+          "skills": 2,
+          "files": 79,
+          "sha256": "9d5a51b0c5e6cefe03a1183256aeb24c45b69a51fa26d16370637e69c6fdfe45",
+          "variant": "maintained"
+        },
+        "qualification_sha256": "772b9d337ac5d560b7cfdd13543e6da5701379cf9fb6b699bf1a46ae27b91bbf",
+        "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+        "complete_trial_boundary_qualified": false,
+        "model_inferences": 0,
+        "discovered_outside_watched_trees": 35,
+        "outside_by_scope": {
+          "user": 35,
+          "repo": 0
+        },
+        "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+        "available_entrypoints": 2,
+        "checked_entrypoints": [
+          {
+            "name": "pytest-split-coverage",
+            "sha256": "47ab442de87af88e9b07c0881fb59c913819c66bc1df5d3573984842d3f3710b",
+            "bytes": 515,
+            "positive_first": false
+          },
+          {
+            "name": "python-config-precedence",
+            "sha256": "4b354d78ed8a2e99d85cc0af031962c6c63c63c63654d3cc2655afe967bebfd1",
+            "bytes": 550,
+            "positive_first": true
+          }
+        ],
+        "distinct_sessions": 6
+      }
+    },
+    "library": {
+      "archive": {
+        "collection_commit": "d7caa49f2dc9ba8035e99fa99bfc6f96ab4b0e44",
+        "skills": 2,
+        "files": 84,
+        "sha256": "c665e545ff99698adf2a1410c42d5c9570fdc755c4a8252149a9b837f8e0a696",
+        "library": true,
+        "variant": "maintained"
+      },
+      "repeated_build": true,
+      "installed_files": 85,
+      "functional_tests": 19,
+      "removed": true,
+      "activation": {
+        "ok": true,
+        "scope": "explicit_package_activation",
+        "source_sha256": {
+          "qualify_package_activation.py": "f35410a3444f7c220a11e57e1472940ef029f936220357838bdc02b8513ce9fa",
+          "qualify_skill_inventory.py": "a8f223fcf5a1b8981cb652cce349221bcfd2148939efd5ecc4a894204538ba16",
+          "package_skills.py": "56d8897bcb610e47956864d66bc9536aa2b6d350a79ed1c6f8604a45ec57b6e6"
+        },
+        "package": {
+          "collection_commit": "d7caa49f2dc9ba8035e99fa99bfc6f96ab4b0e44",
+          "skills": 2,
+          "files": 84,
+          "sha256": "c665e545ff99698adf2a1410c42d5c9570fdc755c4a8252149a9b837f8e0a696",
+          "library": true,
+          "variant": "maintained"
+        },
+        "qualification_sha256": "772b9d337ac5d560b7cfdd13543e6da5701379cf9fb6b699bf1a46ae27b91bbf",
+        "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+        "complete_trial_boundary_qualified": false,
+        "model_inferences": 0,
+        "discovered_outside_watched_trees": 35,
+        "outside_by_scope": {
+          "user": 35,
+          "repo": 0
+        },
+        "instructions_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+        "available_entrypoints": 1,
+        "checked_entrypoints": [
+          {
+            "name": "skill-library",
+            "sha256": "8002dec1d07699ecd34778dd8d5ecd24e20d3d7839e94238d22f93459250dde2",
+            "bytes": 742,
+            "positive_first": false
+          }
+        ],
+        "distinct_sessions": 4
+      }
+    }
+  },
+  "reproduction": "python -m pytest -q -n 0 tests/test_python_delivery.py",
+  "limits": [
+    "The two ZIP identities use an unpublished input tree before the ledger and documentation update. The archive collection_commit is a Git tree identity, not a public commit.",
+    "Marker-based selection cannot prove execution or detect exclusions shared with its reference. No service or shell suite was tested.",
+    "Explicit anonymous delivery is not automatic selection or task performance. The client saw 35 outside entries. The router and two direct wrappers were checked separately."
+  ],
+  "counted_model_attempts": 0
+}

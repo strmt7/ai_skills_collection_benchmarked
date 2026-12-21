@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "6f7f17c5ebbb9dd2a1f1a8b99e84e3334f007424",
+  "source_sha256": {
+    "tools/qualify_worker_shutdown.py": "1239aba5d1345fbad1be24f063cd888174915fb2ae87090320c54034a3bfd4ac",
+    "tests/test_worker_shutdown.py": "fc5f7b60b316ae9a07ae70b55a19380ce23b57747e9d021c31c36c41713076b0",
+    "tests/test_worker_commands.py": "b029893ab28d4cf3c04bbc7d72a4d48a6d0af1b7bb9b4cc6607af9a21a7db8ae",
+    "tests/test_worker_discovery.py": "d754ebb7b3bd6f83329e53c2d1f3c89a07d3a5f6fd50eb0ce1d13bd27a28a0f9",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "artifacts/research/2026-12-18/worker-refresh/shutdown.json": "b325625cf0e7f5fae2e2a043b3c7d4a3f7dbc2f9e8f2a8a69c829009bada54ca",
+    "tools/qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+    "tools/qualify_worker_discovery.py": "5246f7e4b84a3ec19f13ff505f038023a7fcc2a6d348d57469931c7285080339",
+    "tools/_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "tools/qualify_trial_context.py": "4593fe8a5d3602f32a5f483a9eb3850466bb0cac352bb8a2e8135fce70e427e0"
+  },
+  "artifacts": {
+    "controls.json": "debb16ce8453e461c2d761c0af5635007e062d5de10c5300972134a338d1c0e5"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_worker_shutdown.py tests/test_worker_commands.py tests/test_worker_discovery.py",
+  "platforms": {
+    "Windows": {
+      "passed": 133
+    },
+    "Linux": {
+      "passed": 133
+    }
+  },
+  "scope": "Python 3.14.11 offline replay tests on isolated Windows and Linux checkouts. Synthetic leases exercise the CLI and reject altered summaries. The retained native records reproduce the archived cases only. Source changes prevent treating the old report as current qualification. No live teardown or agent efficacy claim."
+}

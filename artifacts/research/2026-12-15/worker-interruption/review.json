@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "c4c73113dea92150566d8ef228fbab6741d29cec",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "5a861661e7080c26e9d6e3bc52ef514a3beacbebb1db97ffcde6c0281a39a4ef",
+    "tools/_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+    "tools/_command_evidence.py": "5eb0c84d50976a67ecade01aee45c4c762cb4dd891b852f60d67bb7bbf996567",
+    "tools/qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+    "tests/test_worker_commands.py": "f28b0f0d4d98e3fab6848c0d36c7bc8b6faaa2b87a61fd7e68cff33fbbcaf318"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_command_worker.py",
+      "first_line": 1,
+      "last_line": 301,
+      "sha256": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be"
+    },
+    {
+      "path": "tools/_command_evidence.py",
+      "first_line": 1,
+      "last_line": 320,
+      "sha256": "5eb0c84d50976a67ecade01aee45c4c762cb4dd891b852f60d67bb7bbf996567"
+    },
+    {
+      "path": "tools/qualify_worker_commands.py",
+      "first_line": 1,
+      "last_line": 222,
+      "sha256": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd"
+    },
+    {
+      "path": "tests/test_worker_commands.py",
+      "first_line": 1,
+      "last_line": 320,
+      "sha256": "f28b0f0d4d98e3fab6848c0d36c7bc8b6faaa2b87a61fd7e68cff33fbbcaf318"
+    }
+  ],
+  "artifacts": {
+    "controls.json": "9301fb7cd780c855c075555ce52b932bc908e40905110624dc58c0031a275c6c"
+  },
+  "model_attempts": 0,
+  "scope": "Offline command timeouts, turn cancellation and post-exit observations on the isolated Linux worker with Windows controller.",
+  "sources": [
+    "https://learn.chatgpt.com/docs/app-server"
+  ],
+  "method": "The official 0.177.4 client ran fixed shell commands against a scripted peer. A direct 400 ms timeout and a separate interruption of a shell with a 25 second child each required both process IDs to disappear. The controller checks the owned job records, native byte counts and final container query.",
+  "observations": [
+    "The initial pilot still observed the shell and child one second after interruption. Both disappeared on client shutdown.",
+    "An early fixture wrote a literal dollar sign instead of the shell PID. Correcting it restored observation. A lease renewal then completed before the earlier command in the TestEval study. Matching a unique worker invocation instead of assuming journal order allowed both captures to verify.",
+    "Two fresh runs preserved command exits 0 and 17, returned 124 on timeout and recorded both process IDs at interruption and neither after shutdown. Offline replay rejected 22 changes per run.",
+    "A full scripted recheck of all four development controls on TestEval 1805 preserved each prior grade apart from capture identity. All 29 leases including incomplete runs were closed."
+  ],
+  "limits": "Prewritten commands and submissions only. A protocol acknowledgement alone cannot verify cleanup. No general cancellation guarantee, signed-in model qualification, skill efficacy or release credit."
+}

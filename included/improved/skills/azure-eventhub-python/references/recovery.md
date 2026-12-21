@@ -73,6 +73,25 @@ external deadline and orderly close for a finite run. Await shutdown and
 check for unfinished work. Never raise `StopIteration` from a coroutine
 to enforce a delivery limit.
 
+## Trace a failed batch
+
+The callback takes a shallow snapshot of the batch before the first sink
+write. Reuse of the input list during a write cannot move the checkpoint
+past an unprocessed event. The snapshot holds references to the original
+events, so keep their contents unchanged. Bound the batch size and serialize
+callbacks for each partition. A snapshot cannot order overlapping callbacks.
+
+Suppose the last stored position is 40. A batch contains 41, 42 and 43.
+Event 41 commits. Event 42 times out with an unknown outcome. Stop before
+43 and leave the checkpoint at 40. On replay, confirm the stored effect for
+41, reconcile 42 by business ID and expected effect, then process 43.
+Only now may this batch advance to 43. If the checkpoint write itself times
+out, inspect the stored position and tolerate replay of the entire batch.
+
+Do not infer a gap from sequence numbers alone. The key question is whether
+a delivered event is still unresolved. Keep that decision local to its
+partition and ownership interval. [Checkpoint guidance](https://learn.microsoft.com/en-us/azure/event-hubs/event-processor-balance-partition-load)
+
 ## Recovery drill
 
 Use a disposable stream, group and store only with authorization. Record

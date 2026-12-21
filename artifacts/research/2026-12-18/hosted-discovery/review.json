@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "d699d3d836ec7d1267dc323eb8f28fdbfe988bae",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "52bf7244a2b70fc587cf084649e9329a9202d792ad18c609fbe8298f2ea82aa4",
+    ".github/workflows/windows-baseline.yml": "66db89d9de64eab4a3ae04e4dd4ac3201980141aad5640c77fce2313309e1cfc",
+    "tests/test_windows_baseline.py": "e055dfd1490dae8fee505bc57214f988ea0a45aeabdc4d832858b6f7862f521c",
+    "tests/fixtures/baseline_console.ps1": "2aff83f9702a1e46f59e14e9217e80b3bb637319582790943579e65f19ba8946"
+  },
+  "prior_sha256": {
+    "docs/native-benchmark-controller.md": "5cde5004479cb1fe223f777435377231bc66e216516b7972ded560c21767c5ef"
+  },
+  "artifacts": {
+    "README.md": "53596ae9a094820041c473d6415c21aa31465de8f785cddb86f5045515a66c4e",
+    "controls.json": "a789202d4d3b8a59da8afd16304a80e200efc6cf0d744efef92171a767902917"
+  },
+  "sources": [
+    "https://learn.chatgpt.com/docs/config-file/config-reference"
+  ],
+  "model_attempts": 0
+}

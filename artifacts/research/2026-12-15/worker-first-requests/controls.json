@@ -1,0 +1,137 @@
+{
+  "direct": {
+    "result": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "1396d5a309d779ebcb1ffb09a0faa4d4e3e663b6302fa46d073872ad23b16a2e",
+      "controller_sha256": "bbd2b909cf9cfded410918c1f286de81a3f7eff85d8a5f2e8a80f75b8bffe41c",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "dc514d75347f830a23581f9112bc7ab3da1588e1",
+        "skills": 35,
+        "files": 345,
+        "sha256": "52d1b8aa510451e9a4f6e03b921f7b875a30a4818b995e602487994339985103",
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 38,
+        "repeat": 38,
+        "removed": 0
+      },
+      "packet_sha256": "8dbbede94bd2511ee700e1302fa8cd3e586ebededefde9b01723be38abe61f8b",
+      "responses_sha256": "9ea9011273c910c79408f619c049e43c129dbdf684049c170a2961cdc529734c",
+      "request_control": {
+        "skill": "pytest-split-coverage",
+        "entry_sha256": "47ab442de87af88e9b07c0881fb59c913819c66bc1df5d3573984842d3f3710b",
+        "native_sha256": "ee3598842aa4afadd6ec46bffc4c4cd86d1b85f26849fc20f504331b030144d9",
+        "distinct_sessions": 8,
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "max",
+        "source_sha256": {
+          "_worker_prompt_probe.py": "33934aa78c3d71b2c7b662ebbcc3b3ff4143742236c1e91aaf03245a0f1d60b8",
+          "_trial_prompt_peer.py": "7b068765042eb371f6af3950d622bbf3e8b17af26a9fb2eca72f3f2ea3ec4fa5",
+          "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+          "_worker_request_check.py": "554cc6ad60444df48fb9e8fe3c3914f5ecbe0310263a629077bc3f64bc8b842b",
+          "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+        }
+      }
+    },
+    "rejected": {
+      "session_reuse": "Native request reused a session, turn or context window",
+      "diagnostic": "Unexpected client events in scripted control",
+      "phase_loss": "Incomplete request control",
+      "wrapper": "Unplanned message difference during active",
+      "tool_change": "Unplanned message difference during installed",
+      "extra_instruction": "Unplanned message difference during removed",
+      "missing_activation": "Unplanned message difference during active",
+      "settings": "Native settings changed between conditions",
+      "marker": "Unplanned message difference during hidden",
+      "output": "Unexpected client events in scripted control"
+    }
+  },
+  "library": {
+    "result": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "1396d5a309d779ebcb1ffb09a0faa4d4e3e663b6302fa46d073872ad23b16a2e",
+      "controller_sha256": "bbd2b909cf9cfded410918c1f286de81a3f7eff85d8a5f2e8a80f75b8bffe41c",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "dc514d75347f830a23581f9112bc7ab3da1588e1",
+        "skills": 35,
+        "files": 358,
+        "sha256": "4094ca4616ce001785058a9d38bee989fee1d56bcec50150f8b5d92fc291c417",
+        "library": true,
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 4,
+        "repeat": 4,
+        "removed": 0
+      },
+      "packet_sha256": "67c5cd5bbc5dc756d8d7c2714acda65aaba07c9a49088995ed99b965350076de",
+      "responses_sha256": "4c000e77010048de86b53ed92b6b6cb2ca3edb3e8241db0304d7ea83c5123266",
+      "request_control": {
+        "skill": "skill-library",
+        "entry_sha256": "8002dec1d07699ecd34778dd8d5ecd24e20d3d7839e94238d22f93459250dde2",
+        "native_sha256": "92d02c5902892840bb80f5df1d8b3a34817ffb7ea98a5777aca667fa84aa9da4",
+        "distinct_sessions": 8,
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "max",
+        "source_sha256": {
+          "_worker_prompt_probe.py": "33934aa78c3d71b2c7b662ebbcc3b3ff4143742236c1e91aaf03245a0f1d60b8",
+          "_trial_prompt_peer.py": "7b068765042eb371f6af3950d622bbf3e8b17af26a9fb2eca72f3f2ea3ec4fa5",
+          "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+          "_worker_request_check.py": "554cc6ad60444df48fb9e8fe3c3914f5ecbe0310263a629077bc3f64bc8b842b",
+          "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+        }
+      }
+    },
+    "rejected": {
+      "session_reuse": "Native request reused a session, turn or context window",
+      "diagnostic": "Unexpected client events in scripted control",
+      "phase_loss": "Incomplete request control",
+      "wrapper": "Unplanned message difference during active",
+      "tool_change": "Unplanned message difference during installed",
+      "extra_instruction": "Unplanned message difference during removed",
+      "missing_activation": "Unplanned message difference during active",
+      "settings": "Native settings changed between conditions",
+      "marker": "Unplanned message difference during hidden",
+      "output": "Unexpected client events in scripted control"
+    }
+  },
+  "separate_lease": {
+    "package_staged": false,
+    "packet_sha256": "429d6f1f9cce828ef7411a3af0bbfea26675ebe8aa255d0657158bb8d39f919a",
+    "sources": {
+      "pilot.py": "1ba17ec17930388aaa50e387d28400e47699197b40ce88f6a573f6eb02457618",
+      "_trial_prompt_peer.py": "7b068765042eb371f6af3950d622bbf3e8b17af26a9fb2eca72f3f2ea3ec4fa5",
+      "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+      "_discovery_worker.py": "1396d5a309d779ebcb1ffb09a0faa4d4e3e663b6302fa46d073872ad23b16a2e",
+      "codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "codex-code-mode-host": "474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052"
+    },
+    "messages_match": true,
+    "settings_differences": [
+      ".client_metadata.x-codex-installation-id",
+      ".client_metadata.x-codex-turn-metadata.installation_id"
+    ],
+    "sessions": 2
+  }
+}

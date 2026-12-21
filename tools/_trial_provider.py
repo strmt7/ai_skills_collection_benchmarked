@@ -5,8 +5,9 @@ from __future__ import annotations
 import ipaddress
 import json
 import re
+import sys
 from collections.abc import Iterator, Mapping
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 from urllib.parse import urlsplit
@@ -118,7 +119,16 @@ def credential_lease(context: TrialContext, value: Any, credentials: Mapping[str
     key = provider.get("credential_env")
     selected = bind_credentials(context, provider, credentials)
     try:
-        yield selected
+        with ExitStack() as observations:
+            if selected.signin is not None and sys.platform == "win32":
+                from _windows_trial_profile import watch_profile, watch_shared_skills
+
+                observations.enter_context(watch_profile(selected.signin.home))
+                observations.enter_context(watch_shared_skills())
+                selected.signin.check_profile()
+            yield selected
+            if selected.signin is not None:
+                selected.signin.check_profile()
     finally:
         if key is not None:
             selected.controller_environment.pop(key, None)

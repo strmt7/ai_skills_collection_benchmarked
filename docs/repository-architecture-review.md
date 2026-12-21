@@ -176,6 +176,30 @@ references.
 
 ## Implementation order
 
+Run `python tools/report_development_plan.py --task P11 --blocking` to see
+which prerequisites have no remaining dependencies. This view follows the
+work order. It cannot grant permissions or verify a result. A task marked
+active may still depend on another task. The JSON fields
+`available_prerequisites` and `held_prerequisites` distinguish work that
+can proceed under the graph from explicit holds. Both exclude the selected
+task itself.
+
+### Critical path for the model comparison
+
+| Stage | Implementation boundary | Evidence required to advance |
+| --- | --- | --- |
+| P1 and P2 | Keep environment discovery in the runner. Freeze task selection and analysis separately from package development. | Replay a clean start for each condition. Record visible instructions, tools, skill inventory, model, budgets and artifact transfer. Reject unexpected skills, missing files and graders that accept a missing deliverable. |
+| P4 and P5 | Run the three conditions serially on development tasks. Keep publisher grading outside the agent workspace. | Retain matched outputs, failures, native scores and cost per task. Reproduce the failure mechanism on an independent example before changing a maintained package. Repeat the matched comparison after the change. |
+| P3 and P6 | Track research, revision and evaluation separately per source revision. Freeze the final treatment and untouched evaluation set before confirmation. | Confirm eligible packages independently. Account for every catalog entry by P11. Report paired effects against each control, uncertainty, exclusions and costs under the frozen rule. A changed treatment needs fresh confirmation data. |
+| P7 through P11 | Build and test the proposed distribution independently of the research checkout. Keep hosted results bound to the published revision. | Verify payload, notices, installation and removal on a clean host. Recheck affected behavior after structural changes. Require every open prerequisite and explicit hold to be resolved before recommending release. |
+
+Keep the evidence types separate. A package smoke test can show that a
+local example runs. A grader control can show that a missing deliverable
+changes the score. Only a matched model study can estimate the effect of
+giving an agent the package.
+
+### Delivery and integration work
+
 1. Use the qualified checkout and portable package scopes to resolve the
    remaining distribution obligations and supported-client checks. Record the
    source revision, notices, and package manifest for each proposed payload.

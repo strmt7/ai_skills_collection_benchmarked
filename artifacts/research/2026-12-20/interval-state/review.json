@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "8f33b289284fd5fb6a429d82170a15920099c4fc",
+  "source_sha256": {
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "7e714294b7256674532344e473cf3c00d4502524e39b1fde0d20848513e19f58",
+    "included/improved/skills/pydantic-partial-updates/examples/bounds.py": "6973e7b2242e7f8e7d2b877ef46d31cb6e7780fc4edbb4efbe4c9be69fdef8f2",
+    "tests/fixtures/check_interval_state.py": "446416d2a90184fe7baed9a3315c6df039fa4da68afc7b7fd5edead60d0490e5",
+    "tests/skill_sdk_replay.py": "92548e628e60ed101953a37775bbd54e25ec6460e6adc8d14d090231fd783f0d",
+    "docs/development.md": "2bf00e2d61484c5201e241a3c0f5116bcbf297658744cdccb355587aac01c92f",
+    "data/improved_skills_manifest.json": "1a413f62d849a1cd80238ec2c1b35135cd271703f28e2c8e134fd2cf178ea898",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json": "5eeb97cf18d0ccbf5ae6b3fe014512e358a8f96718c14fea40e387ac54e60d6e",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_offline_checks.py": "ae333ba25e8e4a67a213d2158e93da417671ec2baa2adca00ce282fa80f8721d",
+    "artifacts/research/2026-12-18/book-responses/requirements.lock": "ac90204d98c4cc14411f1aece81c7b6424fb311d590bc342d3cfdae39d744266",
+    "tests/fixtures/run_offline_checks.py": "8a220309086b21408bbc84d0b0285cd6f235108b1504761a15ad7d418cbab3e7",
+    "tests/fixtures/check_web_numbers.py": "b58521c70b00b96dcce84cfddd67e74fe43301dd2e8d73759536ad5592a5d162"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_offline_checks.py",
+  "platforms": {
+    "Windows": {
+      "passed": 168
+    },
+    "Linux": {
+      "passed": 168
+    }
+  },
+  "interval_readback": {
+    "pydantic": "2.14.4",
+    "results": {
+      "before": {
+        "roundtrip": false,
+        "first_index": 7,
+        "duplicate_accepted": true
+      },
+      "after": {
+        "roundtrip": true,
+        "first_index": 1,
+        "duplicate_accepted": false
+      }
+    }
+  },
+  "upstream": {
+    "repo": "microsoft/skills",
+    "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+    "path": ".github/plugins/azure-sdk-python/skills/pydantic-models-py/SKILL.md",
+    "blob_ids": {
+      "SKILL.md": "15bd46d5df97e19c42c1b91d5adc916354c23c8b",
+      "assets/template.py": "0ea4ee61b31f7b3a42dce494513ef5e959f33b7b",
+      "references/capabilities.md": "7c4614908c57a200283c7e9dba06af5ada241b98"
+    },
+    "review": "The revised template uses separate create and update models. Its capabilities guide discusses serialization and exclude_unset. The maintained example adds complete and partial readers with the same duplicate policy and a frozen scalar snapshot. The upstream pin is unchanged."
+  },
+  "scope": "Attempted to assign an index above the end and reload serialized state. Tested a duplicate key with an escaped spelling on complete input. The original complete reader was model_validate_json. The revised reader is load_json. SDK tests also cover rejected deletion, replacement of both bounds and preservation of omitted fields. No database or live model trial."
+}

@@ -1,0 +1,86 @@
+{
+  "3.11.18": {
+    "prior": {
+      "archive": "b8668217d5381af1061a1ed01ed283483de0f9ed863cbc4a47229d671a5b16b9",
+      "tests": 4,
+      "failures": 6
+    },
+    "direct": {
+      "archive": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+      "tests": 4,
+      "failures": 0
+    },
+    "library": {
+      "archive": "e845ace42ff20190cc9f062886d72210420451bcdf5924098be89b53681059b1",
+      "tests": 4,
+      "failures": 0
+    }
+  },
+  "3.12.16": {
+    "prior": {
+      "archive": "b8668217d5381af1061a1ed01ed283483de0f9ed863cbc4a47229d671a5b16b9",
+      "tests": 4,
+      "failures": 6
+    },
+    "direct": {
+      "archive": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+      "tests": 4,
+      "failures": 0
+    },
+    "library": {
+      "archive": "e845ace42ff20190cc9f062886d72210420451bcdf5924098be89b53681059b1",
+      "tests": 4,
+      "failures": 0
+    }
+  },
+  "3.13.18": {
+    "prior": {
+      "archive": "b8668217d5381af1061a1ed01ed283483de0f9ed863cbc4a47229d671a5b16b9",
+      "tests": 4,
+      "failures": 6
+    },
+    "direct": {
+      "archive": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+      "tests": 4,
+      "failures": 0
+    },
+    "library": {
+      "archive": "e845ace42ff20190cc9f062886d72210420451bcdf5924098be89b53681059b1",
+      "tests": 4,
+      "failures": 0
+    }
+  },
+  "3.14.10": {
+    "prior": {
+      "archive": "b8668217d5381af1061a1ed01ed283483de0f9ed863cbc4a47229d671a5b16b9",
+      "tests": 4,
+      "failures": 6
+    },
+    "direct": {
+      "archive": "bfb8b69bd888211ada77a2890d7159269caec73f41bcc10181675498c3827eef",
+      "tests": 4,
+      "failures": 0,
+      "eventhub": {
+        "version": "5.15.1",
+        "tests": 6
+      },
+      "servicebus": {
+        "version": "7.15.0",
+        "tests": 4
+      }
+    },
+    "library": {
+      "archive": "e845ace42ff20190cc9f062886d72210420451bcdf5924098be89b53681059b1",
+      "tests": 4,
+      "failures": 0,
+      "eventhub": {
+        "version": "5.15.1",
+        "tests": 6
+      },
+      "servicebus": {
+        "version": "7.15.0",
+        "tests": 4
+      }
+    }
+  }
+}

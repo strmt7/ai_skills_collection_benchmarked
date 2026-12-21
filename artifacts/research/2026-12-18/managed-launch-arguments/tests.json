@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_bootstrap_runtime.py": "8d9bc258606e188d8fabe0d12f8755a038ff7ee810fbb7f9e49234948fd94553",
+    "tests/test_bootstrap_archive.py": "f02343f5755d41cc731639db7a5441f72f4373faa64ea6350ee11edf8f35d317",
+    "tests/test_installed_search.py": "d19546fe54740d609536e6123dc2372a5301c72ffccdf9dabc0f38b294026fc7",
+    "tests/test_package_library.py": "6bf883d5fb3d8a7fdbdc8711e51ed286f8bdae50cbb3b0abe6464ebb67f1576a",
+    "tests/test_verify_dev_lock.py": "d17b4932e1755dc4d52a003f0ac74868d5d18831137e7ffd5ae9e0aed77d4a09"
+  },
+  "outcomes": {
+    "tests.test_bootstrap_archive.test_complete_archive_is_extracted_without_modifying_source": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_entrypoint_reports_exact_admission_and_failures_as_json": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_existing_output_is_not_adopted_or_changed": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_links_case_collisions_and_parent_collisions_are_refused[entries0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_links_case_collisions_and_parent_collisions_are_refused[entries1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_links_case_collisions_and_parent_collisions_are_refused[entries2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_member_admission_and_extraction_use_bounded_reads": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_noncanonical_source_is_rejected_before_output_is_created[other/file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_noncanonical_source_is_rejected_before_output_is_created[python/../escape]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_noncanonical_source_is_rejected_before_output_is_created[python//file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_noncanonical_source_is_rejected_before_output_is_created[python/C:escape]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_noncanonical_source_is_rejected_before_output_is_created[python/CON.txt]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_noncanonical_source_is_rejected_before_output_is_created[python/a./b]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_noncanonical_source_is_rejected_before_output_is_created[python/a\\\\b]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_outer_hash_cannot_replace_complete_member_admission[archive-digest]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_outer_hash_cannot_replace_complete_member_admission[archive-length]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_outer_hash_cannot_replace_complete_member_admission[extra]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_outer_hash_cannot_replace_complete_member_admission[member-digest]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_outer_hash_cannot_replace_complete_member_admission[member-length]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_outer_hash_cannot_replace_complete_member_admission[missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_archive.test_source_replacement_after_admission_cannot_change_the_extracted_snapshot": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_code_mode_matches_native_indentation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_code_mode_matches_native_main_namespace": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_declared_missing_shell_does_not_fall_back_to_host_tools": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_declared_shell_preserves_its_logical_installation_path": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_doctor_checks_the_complete_dependency_graph": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_doctor_refuses_incomplete_or_ambiguous_environments[alpha==1\\n-installed0-inventory differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_doctor_refuses_incomplete_or_ambiguous_environments[alpha==1\\n-installed1-inventory differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_doctor_refuses_incomplete_or_ambiguous_environments[alpha==1\\n-installed2-Duplicate installed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_doctor_refuses_incomplete_or_ambiguous_environments[alpha==1\\nalpha==2\\n-installed4-Conflicting locked]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_doctor_refuses_incomplete_or_ambiguous_environments[alpha>=1\\n-installed3-exact registry version pins]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_doctor_requires_the_owned_package_directory[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_doctor_requires_the_owned_package_directory[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_doctor_restores_import_path_after_real_graph_checks": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments0-integer from 1 to 32]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments1-integer from 1 to 32]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments10-Unsupported Python option]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments2-integer from 1 to 32]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments3-once]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments4-extracted library]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments5-requires a development command]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments6-requires the python operation]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments7-requires the python operation]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments8-requires the python operation]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_frontend_rejects_invalid_command_budgets_before_installation[arguments9-Supply a Python module]": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_launcher_process_budget": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_bootstrap_runtime.test_managed_code_mode_prioritizes_each_import_directory_once": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_module_mode_imports_the_selected_checkout": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_script_mode_does_not_execute_outside_the_selected_checkout": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_bootstrap_runtime.test_strict_package_imports_reject_ambient_modules": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_bad_arguments_refused_before_file_access[  -1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_bad_arguments_refused_before_file_access[alpha-0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_bad_arguments_refused_before_file_access[alpha-6]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_bad_arguments_refused_before_file_access[query1-3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_details_preserve_shortlist_and_pagination": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_details_show_complete_scope_without_loading_instructions_into_results[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_details_show_complete_scope_without_loading_instructions_into_results[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_duplicate_identity_is_not_silently_overwritten[entrypoint]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_duplicate_identity_is_not_silently_overwritten[id]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_exact_id_does_not_have_a_task_explanation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_exact_id_never_guesses_or_loads_other_bodies": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_overlap_does_not_hide_instruction_only_hits_or_ignore_changed_files": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_overlap_uses_distinct_normalized_terms_in_one_pass[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_overlap_uses_distinct_normalized_terms_in_one_pass[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_rank_original_words_but_never_return_body_or_rewritten_url": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_refuse_duplicate_json_and_over_budget_reads": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_rejects_an_unrelated_route_even_if_it_is_in_the_manifest[entrypoint]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_rejects_an_unrelated_route_even_if_it_is_in_the_manifest[maintained_entrypoint]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_skillret_summary_rebuilds_and_rejects_an_impossible_hit": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_ties_match_id_order_and_more_means_an_actual_remaining_hit": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[a](]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[two words]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[x--y]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[16]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[17]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[300]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[32]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[99]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_old_directory_bytes_and_new_names_are_independent": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[2.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[3.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_cli_rejects_an_unavailable_offline_cache": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_concurrent_input_change_is_rejected[lock]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_concurrent_input_change_is_rejected[project]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_stale_or_corrupted_lock_is_rejected[build]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_stale_or_corrupted_lock_is_rejected[hash]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_stale_or_corrupted_lock_is_rejected[runtime]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_unsupported_inputs_are_rejected[custom-uv]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_unsupported_inputs_are_rejected[dynamic]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_unsupported_inputs_are_rejected[inline-hash]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_valid_lock": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_verifies_using_a_selected_offline_cache": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_verify_dev_lock.test_workflow_installers_and_lock_verifier_use_the_qualified_uv_pin": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

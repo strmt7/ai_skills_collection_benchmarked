@@ -27,7 +27,9 @@ UNITS = math.lcm(1, 2, 3, 4)  # Exact integer units for the four supported fault
 SAMPLES = 10_000
 SEED = 260515229
 ProblemSet = dict[str, tuple[str, int]]
-Score = dict[tuple[str, int, str], int | None]
+Assignment = tuple[str, int, str]
+Score = dict[Assignment, int | None]
+Detections = dict[Assignment, frozenset[int] | None]
 
 
 def _digest(raw: bytes) -> str:
@@ -70,7 +72,7 @@ def _identifier(value: object) -> bool:
     return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
 
 
-def _scores(problems: ProblemSet, packet: dict[str, Any]) -> tuple[Score, dict[str, Counter[str]]]:
+def _observations(problems: ProblemSet, packet: dict[str, Any]) -> tuple[Detections, dict[str, Counter[str]]]:
     """Require one explicit observation per scheduled cell, including missing measurements."""
     if (
         not isinstance(packet, dict)
@@ -81,7 +83,7 @@ def _scores(problems: ProblemSet, packet: dict[str, Any]) -> tuple[Score, dict[s
     rows = packet["observations"]
     if packet["frame_sha256"] != FRAME_DIGEST or not isinstance(rows, list):
         raise ValueError("Invalid frame binding or observation array")
-    scores: Score = {}
+    detections: Detections = {}
     counts: dict[str, Counter[str]] = {a: Counter() for a in ARMS}
     errors = []
     scheduled = len(problems) * len(RUNS) * len(ARMS)
@@ -105,7 +107,7 @@ def _scores(problems: ProblemSet, packet: dict[str, Any]) -> tuple[Score, dict[s
             continue
         key = pid, run, arm
         receipt = row["receipt_sha256"]
-        if key in scores or not _identifier(receipt) or receipt in receipts:
+        if key in detections or not _identifier(receipt) or receipt in receipts:
             errors.append(f"Duplicate assignment, missing or reused receipt in observation {i}")
             continue
         receipts.add(receipt)
@@ -119,18 +121,35 @@ def _scores(problems: ProblemSet, packet: dict[str, Any]) -> tuple[Score, dict[s
             ):
                 errors.append(f"Invalid detected fault IDs in observation {i}")
                 continue
-            scores[key] = UNITS * len(found) // n
+            detections[key] = frozenset(found)
         elif status in INCOMPLETE and found is None:
-            scores[key] = None
+            detections[key] = None
         else:
             errors.append(f"Invalid status or missingness in observation {i}")
             continue
         counts[arm][status] += 1
-    if len(scores) != scheduled:
-        errors.append(f"Incomplete schedule. Expected {scheduled} assignments and accepted {len(scores)}")
+    if len(detections) != scheduled:
+        errors.append(f"Incomplete schedule. Expected {scheduled} assignments and accepted {len(detections)}")
     if errors:
         raise ValueError("\n".join(errors))
-    return scores, counts
+    return detections, counts
+
+
+def _paired_fault_counts(problems: ProblemSet, detections: Detections, reference: str) -> dict[str, int]:
+    """Compare fault identities within each matched run without pooling recall scores."""
+    counts = {"both": 0, "maintained_only": 0, "reference_only": 0, "neither": 0, "unobserved": 0}
+    for pid, (_, faults) in problems.items():
+        for run in RUNS:
+            left = detections[pid, run, "maintained"]
+            right = detections[pid, run, reference]
+            if left is None or right is None:
+                counts["unobserved"] += faults
+                continue
+            counts["both"] += len(left & right)
+            counts["maintained_only"] += len(left - right)
+            counts["reference_only"] += len(right - left)
+            counts["neither"] += faults - len(left | right)
+    return counts
 
 
 def _interval(groups: list[tuple[int, int]]) -> list[float]:
@@ -179,7 +198,10 @@ def _contrast(problems: ProblemSet, scores: Score, reference: str) -> dict[str, 
 
 def analyze(problems: ProblemSet, packet: dict[str, Any]) -> dict[str, Any]:
     """Compute descriptive statistics only. Caller must independently verify receipts and trial eligibility."""
-    scores, counts = _scores(problems, packet)
+    detections, counts = _observations(problems, packet)
+    scores: Score = {
+        key: None if found is None else UNITS * len(found) // problems[key[0]][1] for key, found in detections.items()
+    }
     cohorts = {
         "canonical": problems,
         "excluding_marshmallow": {p: pair for p, pair in problems.items() if pair[0] != "marshmallow"},
@@ -196,6 +218,7 @@ def analyze(problems: ProblemSet, packet: dict[str, Any]) -> dict[str, Any]:
             "problems": len(group),
             "libraries": len({lib for lib, _ in group.values()}),
             "mean_recall": means,
+            "paired_fault_counts": {arm: _paired_fault_counts(group, detections, arm) for arm in ARMS[:-1]},
             "maintained_minus": {arm: _contrast(group, scores, arm) for arm in ARMS[:-1]},
         }
     return {

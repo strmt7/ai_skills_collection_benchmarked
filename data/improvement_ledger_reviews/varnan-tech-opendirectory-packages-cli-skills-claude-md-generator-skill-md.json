@@ -93,7 +93,7 @@
         {
           "path": "included/improved/skills/claude-md-generator-current/SKILL.md",
           "scope": "Experimental maintained alternative; not a runtime-readiness repair or an agent efficacy result.",
-          "sha256": "5812997e23c0c89855fbfa1be73ceca8cdcf7f99a39a38784e138763b5d55e76"
+          "sha256": "581be8dd89ec31bf6709b6de7f8c5f93f483f54333015ac07d48b3aac6f9fcc9"
         },
         {
           "path": "included/improved/skills/claude-md-generator-current/NOTICE.md",

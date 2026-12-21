@@ -10,9 +10,6 @@ metadata:
 
 # Generate and verify the requested image
 
-Apply the collection's [mandatory agent tools](../../../../docs/agent-tools.md)
-before relevant work.
-
 Capture the exact title, intended dimensions, logos/assets, destination and any
 visual constraints. Use the user's existing choices and authorization. Inspect
 supplied assets and preserve their permitted use; ask only for missing inputs

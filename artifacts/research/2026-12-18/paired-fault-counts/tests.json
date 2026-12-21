@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_analyze_pbtbench.py": "191601e121d57b1d32eeb7a1f8e7ff8cc1753464b6a2ecda2a5763adfe26638f"
+  },
+  "outcomes": {
+    "tests.test_analyze_pbtbench.test_canonical_denominators_and_order": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_cli_separates_frame_checks_from_evidence": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_complete_schedule_without_measurements_is_not_a_score": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_equal_recall_can_hide_different_detections_on_the_same_run": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change10]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change11]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change12]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change13]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change14]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change6]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change7]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change8]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_invalid_observations_are_rejected[change9]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_missing_duplicate_and_reused_evidence_are_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_missing_pairs_cannot_award_wins_or_disappear[measurement_error]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_missing_pairs_cannot_award_wins_or_disappear[not_run]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_missing_pairs_cannot_award_wins_or_disappear[setup_error]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_missing_pairs_cannot_award_wins_or_disappear[timeout]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_missing_repeated_faults_are_counted_once_per_pair_and_per_reference": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_one_missing_reference_only_blocks_its_own_contrast": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_analyze_pbtbench.test_paired_recall_weights_problems_equally_and_keeps_repeated_runs_together": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

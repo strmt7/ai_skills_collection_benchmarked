@@ -7,6 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+from unittest.mock import Mock
 
 import grade_swe_skills_submission as controller
 import pytest
@@ -73,6 +74,109 @@ def frozen_task(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, An
             "project": {"source_path": "src/project/__init__.py"},
         },
     }
+
+
+def test_missing_native_stream_stops_before_publisher_launch(tmp_path, frozen_task, monkeypatch):
+    lease = Mock()
+    monkeypatch.setattr(controller, "ContainerLease", lease)
+    with pytest.raises(ValueError, match="complete native pytest streams"):
+        controller._score_native_run(Mock(), tmp_path, frozen_task, {}, {"stdout": b"", "stderr": b""})
+    lease.assert_not_called()
+
+
+COMMAND = "python -m pytest /workspace/tests/test_fixture.py -v --tb=short -rs"
+
+
+@pytest.fixture
+def native_execution():
+    return {
+        "exit_code": 1,
+        "timed_out": False,
+        "duration": 0.1,
+        "invocation": {
+            "args": [*COMMAND.split(), "--junitxml=/tmp/pytest.xml"],
+            "cwd": "/workspace/fixture",
+            "timeout": 30,
+        },
+    }
+
+
+@pytest.mark.parametrize("change", ["absent", "directory", "timeout", "float", "target", "quiet", "extra", "xml"])
+def test_mismatched_execution_cannot_start_scorer(tmp_path, frozen_task, native_execution, monkeypatch, change):
+    invocation = native_execution["invocation"]
+    if change == "absent":
+        del native_execution["invocation"]
+    elif change == "directory":
+        invocation["cwd"] = "/workspace/other"
+    elif change == "timeout":
+        invocation["timeout"] = 20
+    elif change == "float":
+        invocation["timeout"] = 30.0
+    elif change == "target":
+        invocation["args"][3] = "/tmp/benchmark-inputs/test_fixture.py"
+    elif change == "quiet":
+        invocation["args"][4] = "-q"
+    elif change == "extra":
+        invocation["args"].extend(["-k", "subset"])
+    else:
+        invocation["args"].pop()
+    lease = Mock()
+    monkeypatch.setattr(controller, "ContainerLease", lease)
+    with pytest.raises(ValueError, match="invocation differs"):
+        controller._score_native_run(
+            Mock(), tmp_path, frozen_task, native_execution, dict.fromkeys(("stdout", "stderr", "xml"), b"")
+        )
+    lease.assert_not_called()
+
+
+def test_frozen_interpreter_maps_to_publisher_python(frozen_task, native_execution):
+    frozen_task["python_environment"] = {}
+    with pytest.raises(ValueError, match="invocation differs"):
+        controller._publisher_command(frozen_task, native_execution)
+    native_execution["invocation"]["args"][0] = controller.DEPENDENCY_PYTHON
+    assert controller._publisher_command(frozen_task, native_execution) == COMMAND
+
+
+def test_publisher_setup_failure_releases_lease(tmp_path, frozen_task, monkeypatch, native_execution):
+    lease = Mock()
+    monkeypatch.setattr(controller, "ContainerLease", Mock(return_value=lease))
+    monkeypatch.setattr(controller, "stage_inputs", Mock(side_effect=OSError("interrupted")))
+    streams = {"stdout": b"native console", "stderr": b"", "xml": b"<testsuites/>"}
+    with pytest.raises(OSError, match="interrupted"):
+        controller._score_native_run(Mock(), tmp_path, frozen_task, native_execution, streams)
+    lease.close.assert_called_once_with()
+    assert not (tmp_path / "publisher.json").exists()
+
+
+@pytest.mark.parametrize("changed", [None, "stdout", "stderr", "xml", "command"])
+def test_publisher_and_admission_share_native_bytes(tmp_path, frozen_task, monkeypatch, changed, native_execution):
+    streams = {"stdout": b"native console", "stderr": b"", "xml": b"<testsuites/>"}
+    for suffix, data in streams.items():
+        (tmp_path / f"pytest.{suffix}.native").write_bytes(data)
+    lease = Mock()
+    monkeypatch.setattr(controller, "ContainerLease", Mock(return_value=lease))
+    stage = Mock()
+    monkeypatch.setattr(controller, "stage_inputs", stage)
+
+    def publisher(*args, **kwargs):
+        if changed in streams:
+            (tmp_path / f"pytest.{changed}.native").write_bytes(b"replacement")
+        command = COMMAND + " -q" if changed == "command" else COMMAND
+        return json.dumps({"verdict": {"score": 0.5, "details": {"test_command": command}}}).encode()
+
+    monkeypatch.setattr(controller, "_run", publisher)
+    args = (Mock(), tmp_path, frozen_task, native_execution, streams)
+    if changed:
+        message = "Publisher command" if changed == "command" else f"Retained pytest {changed}"
+        with pytest.raises(ValueError, match=message):
+            controller._score_native_run(*args)
+    else:
+        assert controller._score_native_run(*args)["verdict"]["score"] == 0.5
+    packet = stage.call_args.args[2]
+    assert packet["console"] == streams["stdout"]
+    assert packet["stderr"] == streams["stderr"]
+    assert json.loads(packet["execution.json"]) == {"exit_code": 1, "timed_out": False, "duration": 0.1}
+    lease.close.assert_called_once_with()
 
 
 def test_frozen_native_task_admits_explicit_assets_and_root_import(

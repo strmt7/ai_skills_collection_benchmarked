@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-records/findings.md",
+          "sha256": "50d683e88a4cf1f61578e36c4661c7102763853deccb6c00d0cfa4e59c64151d"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed five-point tone scale, urgency, emotional labels, churn cues and trend analysis. Added speaker separation and counterexamples for negation.",
+          "sha256": "70bef474aea34d611a3b7fd2b58ae37f60b6acbe270867ec6b23010e13c9ec73",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-message-signals/SKILL.md",
+          "sha256": "82ce9c37a2863a476894c6a6176ce23acd6fb5fea74bf301a4bc084e160c230c"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "347ba5b768938c72d9c71f8f2bde33880309bbd2604634aad70786edf1a31faf",
+    "skill_file_sha256": "70bef474aea34d611a3b7fd2b58ae37f60b6acbe270867ec6b23010e13c9ec73"
+  }
+}

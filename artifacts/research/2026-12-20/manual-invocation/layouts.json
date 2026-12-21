@@ -1,0 +1,77 @@
+{
+  "direct": {
+    "manifest_sha256": "833d7d74aef5993a4c427b5eb02063a070a8d17747d2e15d27c007053c35329f",
+    "checked": 59,
+    "manual_only": [
+      "composio-community-support-skills-bug-report-skill-md",
+      "composio-community-support-skills-escalate-skill-md",
+      "composio-community-support-skills-handoff-notes-skill-md",
+      "composio-community-support-skills-qa-response-skill-md",
+      "composio-community-support-skills-root-cause-skill-md",
+      "composio-community-support-skills-ticket-summarize-skill-md",
+      "composio-community-support-skills-ticket-triage-skill-md"
+    ],
+    "previous_exporter_tree": "de3d5ba491efcad2fecce90de05e99e7a219186f",
+    "changed_members": [
+      ".agents/skills/support-bug-report/SKILL.md",
+      ".agents/skills/support-cause-analysis/SKILL.md",
+      ".agents/skills/support-escalation/SKILL.md",
+      ".agents/skills/support-queue-triage/SKILL.md",
+      ".agents/skills/support-reply-review/SKILL.md",
+      ".agents/skills/support-shift-handoff/SKILL.md",
+      ".agents/skills/support-ticket-summary/SKILL.md",
+      "package-manifest.json"
+    ],
+    "unchanged_members": 459
+  },
+  "library": {
+    "manifest_sha256": "d20fd84bd6d5fc7e284011892ab2e56b1867b3a4bbb1becb66fd6161f392e65f",
+    "checked": 59,
+    "manual_only": [
+      "composio-community-support-skills-bug-report-skill-md",
+      "composio-community-support-skills-escalate-skill-md",
+      "composio-community-support-skills-handoff-notes-skill-md",
+      "composio-community-support-skills-qa-response-skill-md",
+      "composio-community-support-skills-root-cause-skill-md",
+      "composio-community-support-skills-ticket-summarize-skill-md",
+      "composio-community-support-skills-ticket-triage-skill-md"
+    ],
+    "previous_exporter_tree": "de3d5ba491efcad2fecce90de05e99e7a219186f",
+    "changed_members": [
+      "library/skills/support-bug-report/SKILL.md",
+      "library/skills/support-cause-analysis/SKILL.md",
+      "library/skills/support-escalation/SKILL.md",
+      "library/skills/support-queue-triage/SKILL.md",
+      "library/skills/support-reply-review/SKILL.md",
+      "library/skills/support-shift-handoff/SKILL.md",
+      "library/skills/support-ticket-summary/SKILL.md",
+      "package-manifest.json"
+    ],
+    "unchanged_members": 473
+  },
+  "inline": {
+    "manifest_sha256": "cea79324624d35368e3d39f5650d7c217cced2496bfd655f764e6172b9b008a3",
+    "checked": 59,
+    "manual_only": [
+      "composio-community-support-skills-bug-report-skill-md",
+      "composio-community-support-skills-escalate-skill-md",
+      "composio-community-support-skills-handoff-notes-skill-md",
+      "composio-community-support-skills-qa-response-skill-md",
+      "composio-community-support-skills-root-cause-skill-md",
+      "composio-community-support-skills-ticket-summarize-skill-md",
+      "composio-community-support-skills-ticket-triage-skill-md"
+    ],
+    "previous_exporter_tree": "de3d5ba491efcad2fecce90de05e99e7a219186f",
+    "changed_members": [
+      ".agents/skills/support-bug-report/SKILL.md",
+      ".agents/skills/support-cause-analysis/SKILL.md",
+      ".agents/skills/support-escalation/SKILL.md",
+      ".agents/skills/support-queue-triage/SKILL.md",
+      ".agents/skills/support-reply-review/SKILL.md",
+      ".agents/skills/support-shift-handoff/SKILL.md",
+      ".agents/skills/support-ticket-summary/SKILL.md",
+      "package-manifest.json"
+    ],
+    "unchanged_members": 459
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "support": [
+    "Review a customer support reply for accuracy before posting",
+    "Check whether this ticket response answers every customer question",
+    "Audit our help desk draft for unsupported promises",
+    "Proofread this reply to a frustrated user about a missing export",
+    "Should I approve this customer service email about an overdue fix?",
+    "Check a proposed support answer against release notes"
+  ],
+  "neighbors": [
+    "Run API regression tests for error responses",
+    "Set up a verification loop before merging code",
+    "Create a test suite for a QA dashboard",
+    "Write release notes from the change log"
+  ]
+}

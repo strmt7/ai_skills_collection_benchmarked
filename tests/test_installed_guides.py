@@ -2,13 +2,30 @@
 
 from __future__ import annotations
 
+import json
 import posixpath
 from urllib.parse import unquote, urlsplit
 
 import pytest
-from _package_citations import LOCAL_DOCS
+from _package_citations import LOCAL_DOCS, checkout_links, destinations
 from _skill_links import local_urls
-from package_skills import ROOT, RUNTIME_PATHS
+from package_skills import OVERLAY_MANIFEST, ROOT, RUNTIME_PATHS
+
+
+def test_overlay_documents_use_only_declared_files_and_existing_citations() -> None:
+    """Check each overlay independently, including repairs outside the maintained ZIP exporter."""
+    manifest = json.loads((ROOT / OVERLAY_MANIFEST).read_bytes())
+    for item in manifest["skills"]:
+        root = item["overlay_path"]
+        paths = item["package_file_sha256"]
+        available = destinations(f"{root}/{path}" for path in paths)
+        for path in paths:
+            if not path.endswith(".md") or path.startswith("provenance/"):
+                continue
+            name = f"{root}/{path}"
+            links = local_urls((ROOT / name).read_text(encoding="utf-8"))
+            for url, target, _ in checkout_links(root, name, links, available):
+                assert (ROOT / target).is_file(), f"{name}: {url}"
 
 
 @pytest.mark.parametrize("name", [path for path in RUNTIME_PATHS if path.endswith(".md")])

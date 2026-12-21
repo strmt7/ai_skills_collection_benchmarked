@@ -10,8 +10,7 @@ metadata:
 
 # Clarify when needed
 
-Use the repository's [mandatory agent-tool policy](../../../../docs/agent-tools.md)
-and controlling instructions. This is an experimental adaptation; its effect on
+This is an experimental adaptation; its effect on
 agent behavior has not been measured.
 
 Read the request, earlier user decisions, applicable project instructions and

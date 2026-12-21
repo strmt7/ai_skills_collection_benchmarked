@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    "docs/karpathy-upstream-review.md": "7a09cc4897863d783bb3db7ffd445eb03a2736b69445b5fa167a663195d78ae9",
+    "tools/prepare_karpathy_baseline.py": "b1d6486632ec9d621fd24e385d85f64f94115e304602eb31af36a2f8a0b1589b",
+    "tests/test_prepare_karpathy_baseline.py": "2bc9f4e639964b8f219780b8127cf3403bb467bdeb84bd9434a83d5be71c88a2"
+  },
+  "prior_sha256": {
+    "docs/karpathy-upstream-review.md": "fbfc47d8dfd2c42ba69bfd2dbd6d5d730f7401e9e764b4af17e8f9b51c2f7f3f"
+  },
+  "artifacts": {
+    "upstream.json": "e01d1bdcf63ce47c69ae65306f7388ea72adbdb053ba27bf4008163ebdadf362"
+  },
+  "scope": "Reference input preparation and offline identity checks only.",
+  "model_attempts": 0
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "6d17fd9405c3141bd3c7260a92bcfbaa98f3316f",
+  "source_sha256": {
+    "tools/_trial_summary.py": "5b761a2f74dcc7c1426f439af6cd7f2c04a78799736db96484d25fe720280be8",
+    "tests/test_summarize_multi_task_trials.py": "a98f891bc73de55314b6a298aa080ed68350341c91b4fb546664fd51f0d84529",
+    "docs/agent-trial-protocol.md": "ca9b6f3ffe520919388391eaea0a6debfa2e61f106c4552dca0458d90f05f38f",
+    "tests/test_summarize_agent_trials.py": "229fc52135a0ebe9632bfb4a2477a7164403ff27e143424a28a4f9b2c3154bfa",
+    "tests/test_analyze_paired_task_outcomes.py": "dd932359eb0935cbc6d7847feed6fb7ca120649cacd4454671e4102a2264b984",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "benchmarks/agent-effectiveness/development/multi-task-historical-example.json": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5",
+    "tools/summarize_multi_task_trials.py": "5ecc2f62eebd72b053f089381b0def010b7b6755078ad7564d621a290cf384d1",
+    "tools/_trial_comparisons.py": "fda308dc35b24f588be4bf458d12a407c357754b2e0ef581db7fb172087e4018"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_summarize_multi_task_trials.py tests/test_summarize_agent_trials.py tests/test_analyze_paired_task_outcomes.py",
+  "platforms": {
+    "Windows": {
+      "passed": 294
+    },
+    "Linux": {
+      "passed": 294
+    }
+  },
+  "scope": "The first Linux run skipped the optional chart. Repeated the suite with locked reporting dependencies. Compared the equal-order bounds with exhaustive binary completions of all 729 pass, fail or timeout patterns for six attempts. Tested absent orders on different tasks and unequal repetitions. Replaying one historical task gave a zero balanced difference for improved versus both default and Karpathy on both platforms. This is a descriptive replay, not an independent experiment or evidence of equivalent performance."
+}

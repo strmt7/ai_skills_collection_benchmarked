@@ -73,7 +73,7 @@
         {
           "path": "included/improved/skills/gitlab-pipeline-events/SKILL.md",
           "scope": "Experimental source routing guide for GitLab pipelines.",
-          "sha256": "712fe9a5def0f88f62e0c98a359cbe1b09fa620dc47367789d72744633a62a8c"
+          "sha256": "c5c3759e1195df8c91074aa27f8f733daa94387e3e65a5eed7f94abc59c7f083"
         },
         {
           "path": "included/improved/skills/gitlab-pipeline-events/pipeline-sources.yml",

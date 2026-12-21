@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "95790b69bbca1f530bcb4c5dda4536cd8b106580",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "6fe36aa5dd726d78a31be36b8c361b6ba1633449076dad106708df3bd2556c2c",
+    "included/improved/skills/azure-queue-processing/SKILL.md": "766f2d892aeadda37bc6bf3864bfea2de59a6808490cd7faab3eba9c7eca9f33",
+    "included/improved/skills/azure-queue-processing/examples/process.py": "8f8a9382be959cc1a0e1e4d0439620f31b1c7be26564b4f8083d1b5b2a961479"
+  },
+  "artifacts": {
+    "tests.json": "7e72cdaf9374d7d43af9809bfa63cdfa444e2bd093698a7058a29f19ebf6a7d3",
+    "check_callback.py": "649bb1ebcdcd0af5c4fbd18a98726ae8fa829231f72dc2bdb7174e0158720b7a",
+    "observed.json": "c608f5acb91d755d9d591d848fcaf5d5bfcc9131d5bf57cc934f0f4d30297788"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 140
+    },
+    "Linux": {
+      "passed": 140
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "A local QueueClient transport reproduced deletion before a coroutine ran and after a false return. The revised helper rejected both, closed the coroutine and preserved deletion after synchronous success. Replay check_callback.py with the maintained examples/process.py and the sibling storage-contracts/check_storage.py as positional arguments under the storage-contracts lock. Windows and Linux replayed this check and the original four storage controls. Direct and library layout preflights covered the revised package. No live service or agent was evaluated."
+}

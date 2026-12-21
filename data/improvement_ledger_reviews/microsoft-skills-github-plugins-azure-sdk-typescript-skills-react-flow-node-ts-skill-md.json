@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "cb87518425deea3daa06b558e75049b114da7bedd09f2bebcc259cf99bac790e",
+    "skill_file_sha256": "094fdaa49e8f74e43a61e70b017b1ea488c30a4d405e49915e1accec5ef91c19"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/typescript-state/review.json",
+          "sha256": "af191ac7ac00a190fc73aa4d8edacc0f62695f971473457c086a653cb2ef3fbb"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "094fdaa49e8f74e43a61e70b017b1ea488c30a4d405e49915e1accec5ef91c19",
+          "status": "reviewed",
+          "review_scope": "Checked the node contract, handle placement and menu integration. The sample assumes project aliases and a canvas store. Its two template paths resolve."
+        },
+        "assets/template.tsx": {
+          "sha256": "14ac42584a4e2a1596f2e0a00c8a7e41154fe6fc08bf69e3ec5e6b12ee40b1fb",
+          "status": "reviewed",
+          "review_scope": "Rendered the placeholders and compiled with typed host declarations. Node, NodeProps and the data interface triggered TS1484. The editable input lacks an accessible label and gesture exclusions."
+        },
+        "assets/types.template.ts": {
+          "sha256": "01ad6a31c74461606764349b47d080c03027eb364769ac18bd9097efd5d0fe25",
+          "status": "reviewed",
+          "review_scope": "Checked the literal type and data record. The Node import triggered TS1484 with verbatim module syntax."
+        },
+        "references/acceptance-criteria.md": {
+          "sha256": "3c4581b97c8d1b38d37bce85b1b62cf6318aae94d1819c9cedfeb5365e1815f4",
+          "status": "reviewed",
+          "review_scope": "Reviewed imports, memoization, handles, registration, updates, defaults and styling. Comparing handle IDs alone can reject connections between distinct nodes with absent IDs. Treat the checklist as guidance, not an independent evaluator."
+        }
+      }
+    },
+    "revision": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/typescript-state/review.json",
+          "sha256": "af191ac7ac00a190fc73aa4d8edacc0f62695f971473457c086a653cb2ef3fbb"
+        }
+      ]
+    }
+  }
+}

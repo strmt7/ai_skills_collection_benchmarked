@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "c0cbe6be88b94585741dcd4cf7af9b8e5b4ddfdf",
+  "source_sha256": {
+    "docs/pbtbench.md": "9f0fe9d77cdb0c8ecb915ec27afe5b9ea26d897550c5466fdb94ad271a4a1f1d",
+    "tests/test_analyze_pbtbench.py": "191601e121d57b1d32eeb7a1f8e7ff8cc1753464b6a2ecda2a5763adfe26638f",
+    "tools/analyze_pbtbench.py": "cd7b91aeda953042a5180c376e9eac79aa2acb549c779bc58a535cdc2b3122bf"
+  },
+  "artifacts": {
+    "tests.json": "4a06274f36d37551c559cf993933b838f05471557bb236e49277e8d3819bcbf6"
+  },
+  "suite": "python -B -m pytest -q -n 2 followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 27
+    },
+    "Linux": {
+      "passed": 27
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Synthetic PBT-Bench observations test paired fault identities, incomplete repeats, cohort selection and preservation of equal problem weighting. No measured model results."
+}

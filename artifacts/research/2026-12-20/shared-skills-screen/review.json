@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "0251db1c0e71694e77d05b19c394a37dcdb39e12",
+  "source_sha256": {
+    "tests/test_native_readiness_command.py": "1f2aba09f41bc539e819d970501393f35a1301bc80621db1dc44d6c0560e1dfe",
+    "tools/check_native_trial_readiness.py": "513978523bff9a177ed9f050af5ab1d17474f26fbe9166694e50b44684d8e488",
+    "tools/_trial_signin.py": "5bd32262956233eae261e98d888a95a40a40bc9d098983e12da70a461f70cfc9",
+    "docs/native-benchmark-controller.md": "c6ea43ee3f5862383e7ac83a8f753f12d736a3a3ca6a575ccd60f66ec231b8b5",
+    "tests/test_trial_signin.py": "96d6ae2126be25e9d806d15fe5f7b4d62cdeb34090bae90a0ef012a828d95f26",
+    "tests/test_trial_account_readiness.py": "ef5c113793096feebdd86e510fe87ee5896e0cfa25819ae1f6720bd4f0371e53",
+    "tests/test_native_trial_runner.py": "d9a794762b5a364f5365c14545ca24441bed765202fc0adbd59ff3a474ce99a4",
+    "tools/_trial_context.py": "cfd0a51fd2f2583c07a24909df5194b48f6bd0f6767e3899f877d245f49dafff",
+    "tools/_trial_account_readiness.py": "d198fad05fa41287cf4d49cdbd9b1d0157f6248f92620e06e3468a14abb6d623",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_native_readiness_command.py tests/test_trial_signin.py tests/test_trial_account_readiness.py tests/test_native_trial_runner.py",
+  "platforms": {
+    "Windows": {
+      "passed": 242
+    },
+    "Linux": {
+      "passed": 224,
+      "skipped": 18
+    }
+  },
+  "scope": "Preliminary shared skills check without account access. The live Windows check rejected this worker with normal and redirected home variables. Tested absent, empty, populated and invalid paths and incompatible CLI arguments. Linux skips cover Windows directory notifications. No worker admission or model trial."
+}

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import struct
+import sys
 import tomllib
 from contextlib import nullcontext
 from dataclasses import replace
@@ -15,6 +17,7 @@ import pytest
 from _trial_context import TrialContext, command
 from _trial_execution_evidence import context_record
 from _trial_provider import bind_credentials, credential_lease, validate_provider
+from _windows_trial_profile import check_notifications
 from run_agent_trial import exception_metadata
 
 
@@ -28,6 +31,8 @@ def test_native_storage_rejects_network_and_device_namespaces_before_any_io(home
 
 @pytest.fixture
 def native(tmp_path, monkeypatch):
+    (tmp_path / "user").mkdir()
+    monkeypatch.setattr(signin, "shared_user_skills", lambda: tmp_path / "user" / ".agents" / "skills")
     home, workspace, runtime, auth = (tmp_path / name for name in ("controller", "subject", "runtime", "signin"))
     for path in (home, workspace, runtime, auth):
         path.mkdir()
@@ -111,6 +116,101 @@ def test_existing_native_storage_is_explicit_and_does_not_require_a_key(native, 
     assert settings["permissions.trial.filesystem"][declaration["codex_home"]] == "deny"
     assert not any(key.endswith(("env_key", "base_url")) for key in settings)
     assert "--ignore-user-config" in invocation and "--ephemeral" in invocation
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows directory notifications")
+@pytest.mark.parametrize("existing", ["user", "agents", "skills"])
+@pytest.mark.parametrize("noise", [False, True])
+def test_temporary_shared_skill_rejects_clean_endpoints(native, existing, noise):
+    context, declaration, _ = native
+    shared = signin.shared_user_skills()
+    assert shared is not None
+    root = shared.parent.parent
+    if existing != "user":
+        shared.parent.mkdir()
+    if existing == "skills":
+        shared.mkdir()
+    with pytest.raises(signin.TrialProfileChanged), credential_lease(context, declaration, {}):
+        if noise:
+            (root / "unrelated").mkdir()
+        entry = shared / "temporary"
+        entry.mkdir(parents=True)
+        (entry / "SKILL.md").touch()
+        (entry / "SKILL.md").unlink()
+        entry.rmdir()
+        if existing != "skills":
+            shared.rmdir()
+        if existing == "user":
+            shared.parent.rmdir()
+    assert not list(signin.trial_context_issues(Path(declaration["codex_home"])))
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows directory notifications")
+@pytest.mark.parametrize("target", ["agents", "skills", "file"])
+def test_shared_name_change_restored_before_exit_is_still_observed(native, target):
+    context, declaration, _ = native
+    shared = signin.shared_user_skills()
+    assert shared is not None
+    # Windows can refuse an ancestor rename while a descendant directory is open.
+    original = shared.parent if target == "agents" else shared
+    original.mkdir(parents=True)
+    with pytest.raises(signin.TrialProfileChanged), credential_lease(context, declaration, {}):
+        if target == "file":
+            (shared / "guide.md").touch()
+            (shared / "guide.md").unlink()
+        else:
+            moved = original.with_name("temporary")
+            original.rename(moved)
+            moved.rename(original)
+    assert original.is_dir() and not list(original.iterdir())
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows directory notifications")
+def test_shared_monitor_ignores_unrelated_activity_and_preserves_interruption(native):
+    context, declaration, _ = native
+    shared = signin.shared_user_skills()
+    assert shared is not None
+    shared.mkdir(parents=True)
+    with credential_lease(context, declaration, {}):
+        (shared.parent / "other").mkdir()
+        (shared.parent.parent / "other" / "skills").mkdir(parents=True)
+    with pytest.raises(InterruptedError), credential_lease(context, declaration, {}):
+        (shared / "temporary").touch()
+        raise InterruptedError
+    (shared / "temporary").unlink()
+    shared.rmdir()
+
+
+@pytest.mark.parametrize("stage", ["before", "status", "execution"])
+def test_shared_skills_disqualify_an_empty_profile(native, monkeypatch, stage):
+    context, declaration, state = native
+    home = Path(declaration["codex_home"])
+    shared = signin.shared_user_skills()
+    assert shared is not None
+    shared.mkdir(parents=True)
+    entry = shared / "personal-guide"
+    original = signin.read_signin_status
+
+    def observe(*args):
+        result = original(*args)
+        if stage == "status":
+            entry.mkdir()
+        return result
+
+    monkeypatch.setattr(signin, "read_signin_status", observe)
+    if stage == "execution":
+        with pytest.raises(signin.TrialProfileChanged), credential_lease(context, declaration, {}):
+            entry.mkdir()
+    else:
+        if stage == "before":
+            entry.mkdir()
+        with pytest.raises(signin.SigninAdmissionError) as error:
+            bind_credentials(context, declaration, {})
+        signin.verify_failed_signin_admission(error.value.admission)
+        assert error.value.admission["reason"] == "shared_user_skills_not_empty"
+        assert entry.name not in json.dumps(exception_metadata(error.value))
+    assert not list(signin.profile_context_issues(home))
+    assert entry.is_dir() and len(state["calls"]) == int(stage != "before")
 
 
 @pytest.mark.parametrize("name", ["AGENTS.md", "AGENTS.override.md"])
@@ -259,6 +359,107 @@ def test_lease_uses_no_key_source_and_cannot_be_reused_after_exit(native, interr
         command(selected, "gpt-6.1-sol", "high", provider=declaration)
 
 
+@pytest.mark.parametrize("change", ["AGENTS.md", "AGENTS.override.md", "rules/new.rules", "skills/private/notes"])
+def test_trial_rejects_context_added_during_execution_and_restores_home(native, change):
+    context, declaration, _ = native
+    entry = Path(declaration["codex_home"]) / change
+    with (
+        pytest.raises(signin.TrialProfileChanged) as error,
+        credential_lease(context, declaration, {}) as selected,
+    ):
+        entry.parent.mkdir(parents=True, exist_ok=True)
+        entry.write_bytes(b"private-instructions-canary")
+    assert selected.controller_environment["CODEX_HOME"] == context.controller_environment["CODEX_HOME"]
+    assert entry.read_bytes() == b"private-instructions-canary"
+    assert str(entry.parent) not in str(error.value)
+    assert "private" not in json.dumps(exception_metadata(error.value))
+
+
+@pytest.mark.parametrize("replace_home", [False, True])
+@pytest.mark.parametrize("during_status", [False, True])
+def test_trial_rejects_disappearing_or_replaced_empty_profile(native, monkeypatch, replace_home, during_status):
+    context, declaration, _ = native
+    home = Path(declaration["codex_home"])
+    status = signin.read_signin_status
+
+    def move_home():
+        home.rename(home.with_name("original"))
+        if replace_home:
+            home.mkdir()
+
+    def observe(*args):
+        result = status(*args)
+        if during_status:
+            move_home()
+        return result
+
+    monkeypatch.setattr(signin, "read_signin_status", observe)
+    with pytest.raises(signin.TrialProfileChanged), credential_lease(context, declaration, {}):
+        assert not during_status
+        move_home()
+
+
+def test_notification_batch_scans_all_names_and_handles_rename():
+    def event(name, action, *, more=False):
+        raw = name.encode("utf-16-le")
+        step = (len(raw) + 15) & ~3 if more else 0
+        return (struct.pack("<III", step, action, len(raw)) + raw).ljust(step, b"\0")
+
+    unrelated = event("log", 1, more=True)
+    check_notifications(unrelated + event("sessions\\AGENTS.md", 2))
+    for action in (4, 5):
+        with pytest.raises(signin.TrialProfileChanged):
+            check_notifications(unrelated + event("AGENTS.override.MD", action))
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        b"",
+        b"short",
+        struct.pack("<III", 0, 0, 2) + b"x\0",
+        struct.pack("<III", 0, 1, 3) + b"abc",
+        struct.pack("<III", 0, 1, 8) + b"x\0",
+        struct.pack("<III", 4, 1, 2) + b"x\0",
+        struct.pack("<III", 16, 1, 2) + b"x\0\0\0",
+    ],
+)
+def test_missing_or_malformed_notification_fails_closed(raw):
+    with pytest.raises(signin.TrialProfileChanged):
+        check_notifications(raw)
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows directory notifications")
+@pytest.mark.parametrize("name", ["AGENTS.md", "Agents.override.md", "skills/example/SKILL.md", "rules/user.rules"])
+@pytest.mark.parametrize("preceding_noise", [False, True])
+def test_transient_profile_input_rejects_an_otherwise_clean_trial(native, name, preceding_noise):
+    context, declaration, _ = native
+    home = Path(declaration["codex_home"])
+    entry = home / name
+    (home / "skills").mkdir()
+    (home / "rules").mkdir()
+    with pytest.raises(signin.TrialProfileChanged), credential_lease(context, declaration, {}):
+        if preceding_noise:
+            (home / "runtime-state.json").touch()
+        entry.parent.mkdir(exist_ok=True)
+        entry.write_bytes(b"temporary")
+        entry.unlink()
+        if entry.parent.name == "example":
+            entry.parent.rmdir()
+    assert not list(signin.profile_context_issues(home))
+
+
+def test_profile_check_allows_unrelated_runtime_metadata_and_preserves_execution_error(native):
+    context, declaration, _ = native
+    home = Path(declaration["codex_home"])
+    with credential_lease(context, declaration, {}):
+        (home / "runtime-state.json").write_text("{}")
+    with pytest.raises(InterruptedError), credential_lease(context, declaration, {}) as selected:
+        (home / "AGENTS.md").touch()
+        raise InterruptedError
+    assert selected.controller_environment["CODEX_HOME"] == context.controller_environment["CODEX_HOME"]
+
+
 @pytest.mark.parametrize("kind", ["controller", "subject", "runtime", "parent", "missing"])
 def test_authentication_store_is_not_a_subject_or_runtime_grant(native, kind):
     context, declaration, state = native
@@ -316,4 +517,46 @@ def test_native_binding_cannot_be_reused_for_a_different_store_or_rpc_control(na
         rpc.command_control(selected, ["fixture"], context.home.parent / "forbidden-observations")
     with pytest.raises(ValueError, match="disjoint"):
         bind_credentials(selected, declaration, {})
+    assert len(state["calls"]) == 1
+
+
+@pytest.mark.parametrize("late", [False, True])
+@pytest.mark.parametrize("entry", ["private-guide/SKILL.md", "notes.txt", "empty-directory"])
+def test_profile_skills_cannot_enter_the_baseline(native, monkeypatch, late, entry):
+    context, declaration, state = native
+    root = Path(declaration["codex_home"]) / "skills"
+    root.mkdir()
+    target = root / entry
+
+    def populate():
+        if entry == "empty-directory":
+            target.mkdir()
+        else:
+            target.parent.mkdir(exist_ok=True)
+            target.write_bytes(b"private-skill-body")
+
+    if late:
+        original = signin.read_signin_status
+
+        def insert(*args, **kwargs):
+            result = original(*args, **kwargs)
+            populate()
+            return result
+
+        monkeypatch.setattr(signin, "read_signin_status", insert)
+    else:
+        populate()
+    with pytest.raises(signin.SigninAdmissionError, match="populated skills directory") as error:
+        bind_credentials(context, declaration, {})
+    assert len(state["calls"]) == int(late)
+    assert error.value.admission == {"admitted": False, "mode": "not_checked", "reason": "skills_directory_not_empty"}
+    signin.verify_failed_signin_admission(error.value.admission)
+    assert entry not in str(error.value)
+    assert target.is_dir() if entry == "empty-directory" else target.read_bytes() == b"private-skill-body"
+
+
+def test_empty_skills_directory_does_not_change_the_baseline(native):
+    context, declaration, state = native
+    (Path(declaration["codex_home"]) / "skills").mkdir()
+    assert bind_credentials(context, declaration, {}).signin is not None
     assert len(state["calls"]) == 1

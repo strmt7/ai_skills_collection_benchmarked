@@ -103,6 +103,75 @@ def test_archive_replay_keeps_both_complete_rosters(capsys):
         assert study["passed"] == 0
 
 
+def test_summary_separates_rebuilt_suites_from_intact_predictions(capsys):
+    assert intact.main(["--check", "--summary"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["ok"] and "attempts" not in data
+    comparison = data["comparison"]
+    assert comparison["attempts"] == {
+        "total": 32,
+        "rebuilt_pass": 30,
+        "intact_pass": 0,
+        "unfiltered_pass": 0,
+        "rebuilt_pass_intact_fail": 30,
+        "rebuilt_pass_uncompilable": 8,
+    }
+    assert comparison["distinct"] == {
+        "total": 24,
+        "rebuilt_pass": 23,
+        "intact_pass": 0,
+        "unfiltered_pass": 0,
+        "rebuilt_pass_intact_fail": 23,
+        "rebuilt_pass_uncompilable": 7,
+    }
+    assert len(comparison["repeats"]) == 8 and not comparison["conflicts"]
+    assert all(len(group) == 2 for group in comparison["repeats"])
+
+
+def test_repeat_groups_require_the_same_task_environment_and_consistent_grades():
+    schedule = [
+        dict(
+            name=name,
+            case=1,
+            task="task",
+            project="demo",
+            image="image",
+            base="base",
+            patch="patch",
+            draft_sha256="same",
+        )
+        for name in ("first", "repeat", "another", "different_patch")
+    ]
+    schedule[2]["task"] = "another"
+    schedule[3]["patch"] = "alternate"
+    rows = {
+        f"case-1/{slot['name']}": dict(
+            draft_sha256="same",
+            python="3.12",
+            pytest="8",
+            outcome="clean",
+            file_compiles=True,
+            rebuilt_pass=True,
+            unfiltered_pass=False,
+        )
+        for slot in schedule
+    }
+    comparison = intact.compare_grades(schedule, rows)
+    assert comparison["distinct"]["total"] == 3
+    assert comparison["distinct"]["intact_pass"] == 3
+    rows["case-1/repeat"]["outcome"] = "failed"
+    conflict = intact.compare_grades(list(reversed(schedule)), rows)
+    assert conflict["distinct"] is None
+    assert conflict["conflicts"] == [["case-1/first", "case-1/repeat"]]
+    assert conflict["attempts"]["rebuilt_pass_intact_fail"] == 1
+    rows["case-1/repeat"]["outcome"] = "clean"
+    rows["case-1/repeat"]["rebuilt_pass"] = False
+    assert intact.compare_grades(schedule, rows)["distinct"] is None
+    rows["case-1/repeat"]["rebuilt_pass"] = None
+    with pytest.raises(ValueError, match="grade"):
+        intact.compare_grades(schedule, rows)
+
+
 def test_changed_schedule_is_rejected_before_execution(tmp_path: Path):
     (tmp_path / "schedule.json").write_bytes(b"{}")
     with pytest.raises(ValueError, match="frozen schedule"):

@@ -1,0 +1,242 @@
+{
+  "scripted": {
+    "skill-library": {
+      "report": {
+        "ok": true,
+        "scope": "offline_package_discovery",
+        "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+        "client_version": "0.177.4",
+        "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+        "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+        "package": {
+          "collection_commit": "96e3721c0ef4a31cddb825ed688e24a5efa42eee",
+          "skills": 35,
+          "files": 358,
+          "sha256": "47e17386562dbdfd5294cd5982f45dc13d79bdd489f100a1098f9116e79fc15c",
+          "library": true,
+          "variant": "maintained"
+        },
+        "model_inferences": 0,
+        "complete_trial_boundary_qualified": false,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 4,
+          "repeat": 4,
+          "removed": 0
+        },
+        "packet_sha256": "4630abd35dfbb7bb2ee9a3571e19e39f918ee0d71dbffd2d093634a2e697996f",
+        "responses_sha256": "227aa90b217fbe4d4ec3d2563b329f8d33c979c283c2e72aae7545371eba08cb",
+        "stage_sha256": "21acc0b2e00588a1dad9b5dcc78015ff2fcf9c1d8be3c62b9773d2f61b82a7a7",
+        "container_sha256": "398220fa4fc70e703b698aaa071350a6afd65cf1ac7d0180f7f4c86d3b507943",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "memory_bytes": 1073741824,
+          "tmpfs_bytes": 536870912,
+          "pids_limit": 80,
+          "executable_workspace": true,
+          "task_workspace": false,
+          "repository_workspace": true,
+          "cpu_count": 1,
+          "repository_bytes": 134217728,
+          "repository_executable": true
+        },
+        "requests_sha256": "64baf9df51252865a229538cd7c423dc50abfacc65e45ad5fc88e876319b5791",
+        "package_free": {
+          "counts": {
+            "empty": 0
+          },
+          "packet_sha256": "97d99e1ff474218b1c7a67b411948f35043b9ea8f09b32cb0e4883a9f3d24707",
+          "responses_sha256": "fa141b3896ca71db388e53fa2b41fde8d8efc37aa9c53f423f660edafa76bee2",
+          "stage_sha256": "bd171432708debf436a6e3c2ee4d5cb87fd581f6cfb4e6a177a92bca355b0e1d",
+          "container_sha256": "1c9dbcb75e455310d6bae900d041d07ddbd0cd50af8505d89116a326ae5ec4cd",
+          "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+          "resources": {
+            "memory_bytes": 1073741824,
+            "tmpfs_bytes": 536870912,
+            "pids_limit": 80,
+            "executable_workspace": true,
+            "task_workspace": false,
+            "repository_workspace": true,
+            "cpu_count": 1,
+            "repository_bytes": 134217728,
+            "repository_executable": true
+          },
+          "requests_sha256": "c8d206bd26e0954b7fb8a2f771f9bd70d7f2571e3d35c476abf5c0daba4aea55"
+        },
+        "request_control": {
+          "skill": "skill-library",
+          "neutral_request": {
+            "listed": 4,
+            "listing_bytes": 600,
+            "document_bytes": 307,
+            "document_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+            "listing_sha256": "a1a5f901e90e15aa4399f661e402add6e796ee3563f332e4666b97a91d6bfefd"
+          },
+          "entry_sha256": "2decf1882f9d2c81ab70f6a0d0065544db5ab37c57b10e0a65e92abde1cb8d60",
+          "distinct_sessions": 16,
+          "requested_model": "gpt-6.2-sol",
+          "requested_effort": "max",
+          "source_sha256": {
+            "_worker_prompt_probe.py": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "_worker_request_check.py": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083",
+            "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+          }
+        }
+      },
+      "rejected": {
+        "visible-missing": "Incorrect skill exposure during visible",
+        "visible-path": "Incorrect skill exposure during visible",
+        "visible-extra": "Incorrect skill exposure during visible",
+        "visible-role": "Incorrect skill exposure during visible",
+        "visible-twice": "Incorrect skill exposure during visible",
+        "visible-alias": "Incorrect skill exposure during visible",
+        "visible-prompt": "Incorrect skill exposure during visible",
+        "visible-duplicate": "Incorrect skill exposure during visible",
+        "muted-missing": "Incorrect skill exposure during muted",
+        "muted-path": "Incorrect skill exposure during muted",
+        "muted-extra": "Incorrect skill exposure during muted",
+        "muted-role": "Incorrect skill exposure during muted",
+        "muted-twice": "Incorrect skill exposure during muted",
+        "muted-alias": "Incorrect skill exposure during muted",
+        "muted-prompt": "Incorrect skill exposure during muted",
+        "muted-duplicate": "Incorrect skill exposure during muted",
+        "documented-missing": "Incorrect skill exposure during documented",
+        "documented-path": "Incorrect skill exposure during documented",
+        "documented-extra": "Incorrect skill exposure during documented",
+        "documented-role": "Incorrect skill exposure during documented",
+        "documented-twice": "Incorrect skill exposure during documented",
+        "documented-alias": "Incorrect skill exposure during documented",
+        "documented-prompt": "Incorrect skill exposure during documented",
+        "documented-duplicate": "Incorrect skill exposure during documented"
+      }
+    }
+  },
+  "ordinary": {
+    "direct": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "96e3721c0ef4a31cddb825ed688e24a5efa42eee",
+        "skills": 35,
+        "files": 345,
+        "sha256": "bf75af9ad959aa08de937cbab2bdf5eeba3c643cfa98680fb266f78ebe61e29a",
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 38,
+        "repeat": 38,
+        "removed": 0
+      },
+      "packet_sha256": "1ced38ef2981e65337ea67c96d2bebc859242f15322d165350f39d5a7df5a84c",
+      "responses_sha256": "5d1a6e83b11b089ff90e854ae61ee6585bbae7ef8ddc70f193c245b4b671a475"
+    },
+    "library": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "96e3721c0ef4a31cddb825ed688e24a5efa42eee",
+        "skills": 35,
+        "files": 358,
+        "sha256": "47e17386562dbdfd5294cd5982f45dc13d79bdd489f100a1098f9116e79fc15c",
+        "library": true,
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 4,
+        "repeat": 4,
+        "removed": 0
+      },
+      "packet_sha256": "db43220b2930817b42cbbec390ade3ca16368f384729bd5c11cb875c41a51c30",
+      "responses_sha256": "417822ec8ad956bdd3fe58cdfb53fc7c98875863e61b9b67c25980ead5937f4e"
+    }
+  },
+  "details": {
+    "verified_exact": 35,
+    "different_from_preview": 30,
+    "exact_sha256": "9229d291f92704f20ffe7450e46c8efc864cad6301d2e4a58cc07082fd43ae63",
+    "queries": 44,
+    "queries_sha256": "ad753c01785f4f250d54300161eab23bd42892da19d3172f3d8e443c6eb68442",
+    "unknown_id_empty": true,
+    "installation_example": {
+      "matches": [
+        {
+          "entrypoint": "library/skills/pytest-required-cases/SKILL.md",
+          "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+          "description": "Use when repairing Python tests or verifying a regression in pytest. Exercise the real caller, isolate dependencies and check that every required case actually ran."
+        },
+        {
+          "entrypoint": "library/skills/pytest-split-coverage/SKILL.md",
+          "id": "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md",
+          "description": "Audit a pytest suite split by markers, directories or CI jobs. Find omitted and repeated cases before treating several successful runs as a complete suite."
+        }
+      ],
+      "more": true
+    }
+  },
+  "earlier_verified": [
+    {
+      "collection_commit": "1d6bcba2269e7b2eae63bbfe18d16d84f2aa5a06",
+      "skills": 35,
+      "files": 345,
+      "sha256": "07c408fcaea6e67265a982b8bf163861351fecaca95bc760880a771e6d8ccad3",
+      "variant": "maintained"
+    },
+    {
+      "collection_commit": "4a4b92255476098748283024c349262dad88446b",
+      "skills": 35,
+      "files": 345,
+      "sha256": "aa39cf2687c61c82b25dc2749355621c6c7384226123cb4a2fdc40c78a7977a3",
+      "variant": "maintained"
+    },
+    {
+      "collection_commit": "1d6bcba2269e7b2eae63bbfe18d16d84f2aa5a06",
+      "skills": 35,
+      "files": 358,
+      "sha256": "c5feeb483abbbc7fdf68f40fcf5843bbdcbb45ebaa82e3b3ea8d8a59a16d41ca",
+      "library": true,
+      "variant": "maintained"
+    },
+    {
+      "collection_commit": "4a4b92255476098748283024c349262dad88446b",
+      "skills": 35,
+      "files": 358,
+      "sha256": "732084ffa6e74a7a642bd3755423f574f204c8e4b6d2ae4d11b02dc4213fde4f",
+      "library": true,
+      "variant": "maintained"
+    }
+  ],
+  "closed_leases_sha256": [
+    "21acc0b2e00588a1dad9b5dcc78015ff2fcf9c1d8be3c62b9773d2f61b82a7a7",
+    "8a416d7c83da713a02b4c5ace4006e62b0904b8ac398c56cdd1a9344859e76e8",
+    "b7ecd9c4799db10914075c117de9c730d91d4fdf84fe81be3953a53fd36efb92",
+    "bd171432708debf436a6e3c2ee4d5cb87fd581f6cfb4e6a177a92bca355b0e1d"
+  ]
+}

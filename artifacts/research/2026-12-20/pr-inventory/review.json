@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "92c56146849d02f6da4c38904165839a49e4954b",
+  "source_sha256": {
+    "included/improved/skills/explain-pull-request/LICENSE": "646c32dac5106f5c395fa86b5e1ee063d0f3a9954689bcc56eff6202c56fb921",
+    "included/improved/skills/explain-pull-request/SKILL.md": "5fb46c1a528ec3cbc2948c010860887de53dc3191b2c642b688587a5abb2bb24",
+    "included/improved/skills/explain-pull-request/examples/pr_inventory.py": "3d05f136c28b91778a06695fc16039a1c138751a7998b2884108d7b9a931b6ee",
+    "included/improved/skills/explain-pull-request/provenance/original-SKILL.md": "a0c22a5941a24cc5584394f169d929a0d8aa751cac8e740bd659a622d353dbfb",
+    "data/improved_skills_manifest.json": "24a1550c2fdb050049810996b259fbf0f549dcc56396cb3038a8e28a8d5fa561",
+    "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-explain-this-pr-skill-md.json": "faa7f73747e6b1c257c15fe6c03e4ef837ab0e01d8d71292a823af579c70fdb1",
+    "tests/test_pr_inventory.py": "d5b63f3380b7ae309c2ecf37820be9654656a0659193831ec74f930fef7b0416",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_package_skills.py": "ec468b8c825931cf8207d383d1798498e79cba6697738287880a8847b9bbc3d4",
+    "tests/test_package_ranking.py": "d2e88c9249229da19c999a1b200bc4bd7b1639dc816ee03c709763edee2271ec",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/package_skills.py": "81db94437fb3d56f339ffc336d97df263727278b930f6058aea2cc9a44142c8f",
+    "tools/validate_improved_skills.py": "97198c1e78cf8079e5fb99e1f366622d68cb93e87a035cc2ae690c3aadac351e",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+    "tools/_installed_search.py": "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84"
+  },
+  "artifacts": {
+    "layouts.json": "f061806ae4fc7ac783d3fe4b6ba02de61acc3fd6339677773d70e73f20dd0b43"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_pr_inventory.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_package_skills.py tests/test_package_ranking.py",
+  "platforms": {
+    "Windows": {
+      "passed": 421,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 422
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Windows and Linux. The POSIX cleanup case passed on Linux. All three Windows layout previews preserved the pinned guide and ran the same offline inventory check against the same three GitHub API pages for matplotlib/matplotlib PR 32664. Reordered pages, dropped each page in turn, repeated pages, changed base or head and removed the last line of each available patch. Separately checked Git-generated text diffs with zero and three context lines. Counts do not establish content identity, review completeness or explanation quality. No comment posted or agent score assigned."
+}

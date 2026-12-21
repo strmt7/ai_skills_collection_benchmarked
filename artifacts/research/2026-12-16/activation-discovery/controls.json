@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "platform": "Windows x64",
+  "client": "0.178.0",
+  "entrypoint": "eval-harness-integrity",
+  "initial_discovery_empty": false,
+  "outside_by_scope": {
+    "user": 35,
+    "repo": 0
+  },
+  "observations": [
+    "mismatch",
+    "mismatch"
+  ],
+  "smoke": {
+    "scope": "repeated_explicit_package_activation",
+    "ok": false,
+    "requested": 2,
+    "passed": 0,
+    "stopped": null,
+    "attempts": [
+      {
+        "ok": false,
+        "error": "Unexpected activated message count",
+        "complete_trial_boundary_qualified": false,
+        "failed_pair": {
+          "position": 1,
+          "selected": 1,
+          "positive_first": false
+        },
+        "verified_inputs": {
+          "archive_sha256": "b1a02e42b9950b725bead04ac3ba2a11aa8514cac3d7ee1db16369d8b0df7945",
+          "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+          "qualification_sha256": "088ed122aae922c5afd92cfabacbe927aa787b4826f2866c62d7fd5daf38ebeb",
+          "source_sha256": {
+            "qualify_package_activation.py": "7cfd3c8c3ffad096907ac086e0dc615ae557112a24213df79dc0b1b6953d2b2c",
+            "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+            "package_skills.py": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+          }
+        },
+        "activation_observation": {
+          "entry_sha256": "481b281503419b8d10f7441e900ae90b1d4736d00a6f56a2039520639c5e14e7",
+          "disabled_messages": 7,
+          "enabled_messages": 7,
+          "original_prefix_preserved": true,
+          "exact_wrapper_messages": 0
+        }
+      },
+      {
+        "ok": false,
+        "error": "Unexpected activated message count",
+        "complete_trial_boundary_qualified": false,
+        "failed_pair": {
+          "position": 1,
+          "selected": 1,
+          "positive_first": false
+        },
+        "verified_inputs": {
+          "archive_sha256": "b1a02e42b9950b725bead04ac3ba2a11aa8514cac3d7ee1db16369d8b0df7945",
+          "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+          "qualification_sha256": "088ed122aae922c5afd92cfabacbe927aa787b4826f2866c62d7fd5daf38ebeb",
+          "source_sha256": {
+            "qualify_package_activation.py": "7cfd3c8c3ffad096907ac086e0dc615ae557112a24213df79dc0b1b6953d2b2c",
+            "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+            "package_skills.py": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+          }
+        },
+        "activation_observation": {
+          "entry_sha256": "481b281503419b8d10f7441e900ae90b1d4736d00a6f56a2039520639c5e14e7",
+          "disabled_messages": 7,
+          "enabled_messages": 7,
+          "original_prefix_preserved": true,
+          "exact_wrapper_messages": 0
+        }
+      }
+    ],
+    "complete_trial_boundary_qualified": false,
+    "model_inferences": 0
+  },
+  "followup_entrypoint": "verification-loop-shell-status",
+  "followup_archive_sha256": "4ceab1dd03ff70eca5ecb07a3b21f47fb0347dbcaa3fc0e8a5f2155e0caa0270",
+  "followup": {
+    "0.178.0": {
+      "scope": "repeated_explicit_package_activation",
+      "ok": false,
+      "requested": 2,
+      "passed": 0,
+      "stopped": null,
+      "attempts": [
+        {
+          "ok": false,
+          "error": "Unexpected activated message count",
+          "complete_trial_boundary_qualified": false,
+          "failed_pair": {
+            "position": 1,
+            "selected": 1,
+            "positive_first": false
+          },
+          "verified_inputs": {
+            "archive_sha256": "4ceab1dd03ff70eca5ecb07a3b21f47fb0347dbcaa3fc0e8a5f2155e0caa0270",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "qualification_sha256": "088ed122aae922c5afd92cfabacbe927aa787b4826f2866c62d7fd5daf38ebeb",
+            "source_sha256": {
+              "qualify_package_activation.py": "7cfd3c8c3ffad096907ac086e0dc615ae557112a24213df79dc0b1b6953d2b2c",
+              "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+              "package_skills.py": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+            }
+          },
+          "activation_observation": {
+            "entry_sha256": "21a65ca72dead39202c8835774d0cba2dc14aaa8382481f9b5661378a831e48c",
+            "disabled_messages": 7,
+            "enabled_messages": 7,
+            "original_prefix_preserved": true,
+            "exact_wrapper_messages": 0
+          }
+        },
+        {
+          "ok": false,
+          "error": "Unexpected activated message count",
+          "complete_trial_boundary_qualified": false,
+          "failed_pair": {
+            "position": 1,
+            "selected": 1,
+            "positive_first": false
+          },
+          "verified_inputs": {
+            "archive_sha256": "4ceab1dd03ff70eca5ecb07a3b21f47fb0347dbcaa3fc0e8a5f2155e0caa0270",
+            "cli_sha256": "6eec5fe53d543a96e588e4c21810824b31154770dea9dac1ad2c1d9c8a177c42",
+            "qualification_sha256": "088ed122aae922c5afd92cfabacbe927aa787b4826f2866c62d7fd5daf38ebeb",
+            "source_sha256": {
+              "qualify_package_activation.py": "7cfd3c8c3ffad096907ac086e0dc615ae557112a24213df79dc0b1b6953d2b2c",
+              "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+              "package_skills.py": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+            }
+          },
+          "activation_observation": {
+            "entry_sha256": "21a65ca72dead39202c8835774d0cba2dc14aaa8382481f9b5661378a831e48c",
+            "disabled_messages": 7,
+            "enabled_messages": 7,
+            "original_prefix_preserved": true,
+            "exact_wrapper_messages": 0
+          }
+        }
+      ],
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0
+    },
+    "0.177.4": {
+      "scope": "repeated_explicit_package_activation",
+      "ok": true,
+      "requested": 2,
+      "passed": 2,
+      "stopped": null,
+      "attempts": [
+        {
+          "ok": true,
+          "scope": "explicit_package_activation",
+          "source_sha256": {
+            "qualify_package_activation.py": "7cfd3c8c3ffad096907ac086e0dc615ae557112a24213df79dc0b1b6953d2b2c",
+            "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+            "package_skills.py": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+          },
+          "package": {
+            "collection_commit": "7f1a37d357d22ca250e2223b3fbdf7398b4f4116",
+            "skills": 38,
+            "files": 354,
+            "sha256": "4ceab1dd03ff70eca5ecb07a3b21f47fb0347dbcaa3fc0e8a5f2155e0caa0270",
+            "variant": "maintained"
+          },
+          "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+          "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+          "complete_trial_boundary_qualified": false,
+          "model_inferences": 0,
+          "discovered_outside_watched_trees": 35,
+          "outside_by_scope": {
+            "user": 35,
+            "repo": 0
+          },
+          "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+          "available_entrypoints": 38,
+          "checked_entrypoints": [
+            {
+              "name": "verification-loop-shell-status",
+              "sha256": "21a65ca72dead39202c8835774d0cba2dc14aaa8382481f9b5661378a831e48c",
+              "bytes": 576,
+              "positive_first": false
+            }
+          ],
+          "distinct_sessions": 4
+        },
+        {
+          "ok": true,
+          "scope": "explicit_package_activation",
+          "source_sha256": {
+            "qualify_package_activation.py": "7cfd3c8c3ffad096907ac086e0dc615ae557112a24213df79dc0b1b6953d2b2c",
+            "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+            "package_skills.py": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+          },
+          "package": {
+            "collection_commit": "7f1a37d357d22ca250e2223b3fbdf7398b4f4116",
+            "skills": 38,
+            "files": 354,
+            "sha256": "4ceab1dd03ff70eca5ecb07a3b21f47fb0347dbcaa3fc0e8a5f2155e0caa0270",
+            "variant": "maintained"
+          },
+          "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+          "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+          "complete_trial_boundary_qualified": false,
+          "model_inferences": 0,
+          "discovered_outside_watched_trees": 35,
+          "outside_by_scope": {
+            "user": 35,
+            "repo": 0
+          },
+          "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+          "available_entrypoints": 38,
+          "checked_entrypoints": [
+            {
+              "name": "verification-loop-shell-status",
+              "sha256": "21a65ca72dead39202c8835774d0cba2dc14aaa8382481f9b5661378a831e48c",
+              "bytes": 576,
+              "positive_first": false
+            }
+          ],
+          "distinct_sessions": 4
+        }
+      ],
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0
+    }
+  }
+}

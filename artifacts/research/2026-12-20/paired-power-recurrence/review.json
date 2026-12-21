@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "5348c977aeccb0eb0af1c81487e92707e3d92ffc",
+  "source_sha256": {
+    "tools/plan_paired_task_power.py": "6dce6f12d1db766dcad45a6fcd8fb841c4e527c4fac96b09c58a414df08becc4",
+    "tests/test_plan_paired_task_power.py": "e27c5c269e7da5674819606e18ea5b0ba96e26757d15320fe9a3f2aaa3d8f8dc",
+    "tests/test_analyze_paired_task_outcomes.py": "3982f6b43e68b6f0ffdf83fec8a0137deaa1392fc748272bd624ce1d61a8ddb3",
+    "tests/test_summarize_agent_trials.py": "229fc52135a0ebe9632bfb4a2477a7164403ff27e143424a28a4f9b2c3154bfa",
+    "tools/analyze_paired_task_outcomes.py": "280a4f29d0706bd44ad4bd3ad547214bdb6ae8807b03848f822746e71a34f4c0",
+    "tools/_paired_interval.py": "32889bc41a0fce78f1590170e36f4905626cf681e882352adb507d895ca957ae"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_plan_paired_task_power.py tests/test_analyze_paired_task_outcomes.py tests/test_summarize_agent_trials.py",
+  "platforms": {
+    "Windows": {
+      "passed": 261
+    },
+    "Linux": {
+      "passed": 260,
+      "skipped": 1
+    }
+  },
+  "prior_planner_sha256": "07ff626a78f9cc3e7295489ca812fcb3ec49d5ea06e9eb5d6909aee943b15b2c",
+  "scope": "Compared both alternatives at alpha 1/40, 1/2, 999/1000 and 1e-100 from zero through 1000 discordances. All 8008 cutoffs matched the prior implementation. The 224 rejection and favorable probability pairs matched exactly. Independent tests sum binomial counts at exact and neighboring boundaries. Linux skipped one optional reports test covered on Windows. No model efficacy or runtime speed claim."
+}

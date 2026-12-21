@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "e96c44dfcc52fbdebe70f084d0b78c0fcc46fe82",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "739b84bc75dec0175b31ebfe393bcd2a47e91c0d60e25aa08d15d5fe9db9bddd",
+    "tools/qualify_worker_shutdown.py": "b3a08f99c26c00aa335e7b17100ee5b19a89265c68038fc3a3f86fdd75ec8a29",
+    "tests/test_worker_shutdown.py": "3fbedb7e868f0fedfb4772a4b879d1b49b19a1198f64f8796a75710470a46ccf",
+    "data/improved_skills_manifest.json": "9081fea4b5faf2a0515c98b34e3c87487ca0e641217129f6e477977bf5acaf2a",
+    "included/improved/skills/verification-loop-shell-status/SKILL.md": "ee64cd2a64901d4a0f805aa6c04cc28fc32eb24e9895f6a54fcc3fdc8162eb95"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/qualify_worker_shutdown.py",
+      "first_line": 1,
+      "last_line": 469,
+      "sha256": "b3a08f99c26c00aa335e7b17100ee5b19a89265c68038fc3a3f86fdd75ec8a29"
+    },
+    {
+      "path": "tests/test_worker_shutdown.py",
+      "first_line": 1,
+      "last_line": 121,
+      "sha256": "3fbedb7e868f0fedfb4772a4b879d1b49b19a1198f64f8796a75710470a46ccf"
+    }
+  ],
+  "artifacts": {
+    "controls.json": "dae164a73ecabf64f70e982d5fd7bfc1167fad4c6d04568c749f2ead4bdba46f"
+  },
+  "model_attempts": 0,
+  "scope": "Controller loss during an active tool command on a Windows controller with an isolated Linux worker.",
+  "sources": [
+    "https://docs.docker.com/reference/cli/docker/container/exec/",
+    "https://man7.org/linux/man-pages/man5/proc_pid_stat.5.html"
+  ],
+  "method": "The official offline client received one scripted command. Once the shell and child were observed, a disposable Windows controller exited abruptly or exceeded an output budget. A separate observer matched live processes, collected native watchdog logs and checked automatic removal before closing a copy of the lease journal.",
+  "observations": [
+    "In both final runs of each condition the Windows job had zero active members while the same Linux shell and child were still present. The same worker input hashes and PID, parent and process start times were required on both sides of exit.",
+    "All four watchdogs reported heartbeat expiry before the command could finish naturally. Container identity and owner listings confirmed removal. The original started journals remained ineligible for grading. All eight leases, including pilots, were absent after the study.",
+    "Each of the four final captures rejected 20 independent evidence changes. The over-limit output case rejected an added byte at the file size check while the abrupt exit case rejected it at the job check."
+  ],
+  "limits": "The worker remained alive immediately after controller exit. The observations establish subsequent container removal, not continuous process activity until expiry. The output cap applies to controller output. No model evaluation, skill comparison, arbitrary service cleanup guarantee or release credit."
+}

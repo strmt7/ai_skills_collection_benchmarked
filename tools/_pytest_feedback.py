@@ -37,9 +37,14 @@ class DraftFeedback:
     """Summarize one serial pytest invocation without copying any free-form test output."""
 
     def __init__(self, draft: Path, *, track_items: bool = False) -> None:
+        if not __debug__:
+            raise ValueError("Python optimization can remove assertions from the observed draft or its helpers")
         self.draft = draft.resolve(strict=True)
+        self._draft_sha256 = hashlib.sha256(self.draft.read_bytes()).hexdigest() if track_items else None
         self._items: list[list[str]] | None = [] if track_items else None
         self._indices: dict[str, int] = {}
+        self._next_item = 1
+        self._order_changed = False
         self._counts: Counter[str] = Counter()
         self._examples: list[dict[str, Any]] = []
         self._deselected = 0
@@ -76,7 +81,13 @@ class DraftFeedback:
         event = f"{phase}.{outcome}"
         self._counts[event] += 1
         if self._items is not None:
-            self._items[self._indices[item.nodeid] - 1].append(event)
+            index = self._indices[item.nodeid]
+            # A plugin can reschedule items even after collection finishes.
+            if index != self._next_item:
+                self._order_changed = True
+            if phase == "teardown":
+                self._next_item += 1
+            self._items[index - 1].append(event)
         if outcome != "failed" or len(self._examples) >= _LIMIT:
             return
 
@@ -109,6 +120,11 @@ class DraftFeedback:
             "omitted_failures": failures - len(self._examples),
         }
         if self._items is not None:
+            if hashlib.sha256(self.draft.read_bytes()).hexdigest() != self._draft_sha256:
+                raise ValueError("The tracked draft changed during observation")
+            report["draft_sha256"] = self._draft_sha256
+            if self._order_changed:
+                report["execution_order_changed"] = True
             report["items"] = [
                 [hashlib.sha256(nodeid.encode()).hexdigest(), list(events)]
                 for nodeid, events in zip(self._indices, self._items, strict=True)

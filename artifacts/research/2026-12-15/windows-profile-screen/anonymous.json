@@ -1,0 +1,127 @@
+{
+  "context_checks": {
+    "baseline_markers": true,
+    "baseline_process": true,
+    "baseline_transport": true,
+    "declared_command_only": true,
+    "declared_intervention_only": true,
+    "declared_probe": true,
+    "declared_specification": true,
+    "explicit_git_initialization": true,
+    "git_identity_unchanged": true,
+    "host_countercontrol": true,
+    "intervention_markers": true,
+    "intervention_process": true,
+    "intervention_transport": true,
+    "matched_disabled_profile_context": true,
+    "matched_prefix": true,
+    "matched_request_options": true,
+    "model_free_methods": true,
+    "native_cleanup": true,
+    "native_command": true,
+    "positive_markers": true,
+    "positive_process": true,
+    "positive_transport": true,
+    "profile-skill-disabled_markers": true,
+    "profile-skill-disabled_process": true,
+    "profile-skill-disabled_transport": true,
+    "profile-skill-present_markers": true,
+    "profile-skill-present_process": true,
+    "profile-skill-present_transport": true,
+    "profile_skill_addition": true,
+    "profile_skill_fixture": true,
+    "sources_unchanged": true
+  },
+  "discovery": {
+    "mode": "discovery",
+    "ok": false,
+    "observed_fixture_entrypoints": 3,
+    "prompt_requests": 0,
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "context_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+    "controller_sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+  },
+  "profile_observations": {
+    "empty": [],
+    "rules": [
+      "global_rules_present"
+    ],
+    "global": [
+      "global_instructions_present"
+    ],
+    "populated": [
+      "skills_directory_not_empty"
+    ],
+    "actual": [
+      "global_instructions_present",
+      "skills_directory_not_empty"
+    ]
+  },
+  "stale": {
+    "ok": false,
+    "error": "ContextSourcesChanged",
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false
+  },
+  "missing_directory": {
+    "ok": false,
+    "error": "ValueError",
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false
+  },
+  "requests": {
+    "mode": "requests",
+    "ok": true,
+    "initial_names": 38,
+    "updated_names": 39,
+    "outside_enabled_with_controls": 0,
+    "protected_fixture_entrypoints": 3,
+    "drift_rejected_before_launch": [
+      "relocated",
+      "added"
+    ],
+    "transient_changes_rejected": 4,
+    "global_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "project_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "suppressed_project_changes_rejected": [
+      "AGENTS.md",
+      "AGENTS.override.md"
+    ],
+    "distinct_sessions": 18,
+    "matched_requests": [
+      "startup",
+      "empty",
+      "baseline",
+      "intervention",
+      "replacement",
+      "refrozen"
+    ],
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "context_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+    "controller_sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+  }
+}

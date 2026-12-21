@@ -1,0 +1,34 @@
+{
+  "faults_detected": {
+    "stale_receipt": [
+      "test_custom_topic_redelivery",
+      "test_namespace_redelivery"
+    ],
+    "delete_before_publish": [
+      "test_custom_topic_redelivery",
+      "test_failed_publication_does_not_delete",
+      "test_namespace_redelivery"
+    ],
+    "delete_on_error": [
+      "test_failed_publication_does_not_delete"
+    ],
+    "regenerate_id": [
+      "test_custom_topic_redelivery",
+      "test_namespace_redelivery"
+    ],
+    "namespace_lost": [
+      "test_namespace_redelivery"
+    ],
+    "swallow_rejection": [
+      "test_failed_publication_does_not_delete"
+    ]
+  },
+  "mutation_script_sha256": "98cd39e7dc654ee43620e43937f404adeb465ea19931d833100d828a5fc0d9d9",
+  "messaging_cases": [
+    "test_messaging_examples[script0-4-messaging]",
+    "test_messaging_examples[script1-3-messaging]",
+    "test_messaging_examples[script2-7-messaging]",
+    "test_messaging_examples[script3-5-messaging]",
+    "test_messaging_examples[script4-4-messaging]"
+  ]
+}

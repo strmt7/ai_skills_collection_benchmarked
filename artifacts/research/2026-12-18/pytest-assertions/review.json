@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "32fcb60be7804c525433fde80bbb1b4294bb7645",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "36ae98048907a4df50df913a1d5157777241270c26429594d4d7671d70e4e0bd",
+    "docs/skill-limitations.md": "1445369b5d8f3080c8f45ac7d3ae4f18043a06d4b974e325af6ca12a69dc2472",
+    "included/improved/skills/pytest-required-cases/SKILL.md": "4dae85020fcf0be8365652bc2866ef0773108f707f2942d8c2dc4aa4fb866935",
+    "included/improved/skills/pytest-required-cases/scripts/require_cases.py": "0b823b4924a981975acd85525336f2b58e4bf269ed21c6539f4a9e1e8eb23f1e",
+    "included/improved/skills/pytest-split-coverage/SKILL.md": "cc71074de38e589ddfaf4564e5920322b6a8fd89b420146eaac5172720a5ed0b",
+    "included/improved/skills/pytest-split-coverage/scripts/partition.py": "f5693f1f91394a3c883ca599188e93d944236803626c60e0d5bb7a12e1be9f19"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "60d530bb43967005dfbc92d2ec6103310d9a97c6ecb16b63cfaba00ac190e376",
+    "docs/skill-limitations.md": "bfb90aaaa8972064b47bb1c70f44c65e8ce95f91890598ab12c89bbbcae5a0bd",
+    "included/improved/skills/pytest-required-cases/SKILL.md": "21c8ca2b0d6a1ed55ad473bb6158d6c97417b585fc4ed59baf6791a7fce214b1"
+  },
+  "artifacts": {
+    "README.md": "a5854267e66eeec9b3227280cd07cd774937236abcc530f337e84d24c79889bb",
+    "matrix.json": "868287f20fecb10aeaa77b63d42d58415eef5e105cdbffc5a9da54fd6e02fb73",
+    "probe.py": "c42799f8e8fae76401eb2cabac76d7788a3c4536d015d9d62c2ebb100547ca84"
+  },
+  "model_attempts": 0
+}

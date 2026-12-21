@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "a40e8e660c222e1eae1c5b60c23978bb0abab692",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "b999b37c80756a3d65662328b1e722540b320b12fe90fce53e1ad617597c1127",
+    "included/improved/skills/azure-files-directory/SKILL.md": "e69e15e1354fa82ae60f9163c451dff9328837fa52da19d91f3335390d568b5b",
+    "included/improved/skills/azure-files-directory/examples/listing.py": "957a96c250566a84e99a5a04aedfc108f1db4e6df5d3f7d15fae324272538d18"
+  },
+  "artifacts": {
+    "tests.json": "7e72cdaf9374d7d43af9809bfa63cdfa444e2bd093698a7058a29f19ebf6a7d3",
+    "check_listing.py": "0a8aa699df261e2a6081803679165ecd6f701b7523ecced607404bc4428926b3",
+    "observed.json": "c06cf9cf07813183de5199b690822cc104d38ec6e283f3a8abd90600787bd7f7"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 140
+    },
+    "Linux": {
+      "passed": 140
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "The existing direct listing passed the local SDK check. Nested traversal was absent. The new walk retained the supplied snapshot and relative paths across synthetic XML pages, preserved percent-encoded literals, and reported depth and service failures. Run check_listing.py with azure-files-directory/examples/listing.py and the sibling storage-contracts/check_storage.py as positional arguments in the locked storage environment. Windows and Linux checked the nine cases and earlier storage controls. Both package layouts passed preflight. This does not test a live share or agent performance."
+}

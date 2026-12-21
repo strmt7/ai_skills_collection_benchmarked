@@ -240,7 +240,8 @@ def test_a_passing_revision_can_lose_fault_detection(tmp_path: Path):
     # pair satisfies both the identity and the remainder bounds for -7.
     def run(body: str, *, altered: bool = False) -> dict:
         operation = "lambda n, d: (int(n / d), n % d)" if altered else "divmod"
-        return _observe(tmp_path, f"divide = {operation}\n" + body, track=True)
+        (tmp_path / "arithmetic.py").write_text(f"divide = {operation}\n", encoding="utf-8")
+        return _observe(tmp_path, "from arithmetic import divide\n" + body, track=True)
 
     draft = """def test_negative():
     q, r = divide(-7, 3)
@@ -265,15 +266,88 @@ def test_exact():
         assert intact.fault_detections(reference, run(revision, altered=True)) == expected
 
 
+@pytest.mark.parametrize("hook", ["pytest_collection_modifyitems", "pytest_runtestloop"])
+def test_order_effect_cannot_count_as_fault_detection(tmp_path: Path, hook: str):
+    # Identical draft, no product change. Only the scheduling hook differs.
+    draft = """cache = []
+
+def test_empty():
+    assert not cache
+
+def test_write():
+    cache.append(1)
+"""
+    original = _observe(tmp_path, draft, track=True)
+    assert original["outcome"] == "clean"
+    (tmp_path / "conftest.py").write_text(
+        f"import pytest\n@pytest.hookimpl(tryfirst=True)\ndef {hook}(session):\n    session.items.reverse()\n",
+        encoding="utf-8",
+    )
+    reordered = _observe(tmp_path, draft, track=True)
+    assert reordered["outcome"] == "failed"
+    for pair in ((original, reordered), (reordered, original)):
+        with pytest.raises(ValueError, match="order"):
+            intact.fault_detections(*pair)
+
+
+def test_observer_rejects_draft_replaced_during_run(tmp_path: Path):
+    draft = tmp_path / "test_draft.py"
+    draft.write_bytes(b"def test_a(): assert True\n")
+    observer = _pytest_feedback.DraftFeedback(draft, track_items=True)
+    assert observer.summary(0)["draft_sha256"] == hashlib.sha256(draft.read_bytes()).hexdigest()
+    draft.write_bytes(b"def test_a(): assert False\n")
+    with pytest.raises(ValueError, match="draft changed"):
+        observer.summary(0)
+
+
+def test_same_node_id_with_a_changed_assertion_is_not_a_fault_pair(tmp_path: Path):
+    good = _observe(tmp_path, "def test_a(): assert 1 == 1\n", track=True)
+    edited = _observe(tmp_path, "def test_a(): assert 1 == 2\n", track=True)
+    with pytest.raises(ValueError, match="draft"):
+        intact.fault_detections(good, edited)
+    for invalid in (None, "", "0" * 63, True):
+        broken = dict(good, draft_sha256=invalid)
+        with pytest.raises(ValueError, match="draft"):
+            intact.fault_detections(broken, broken)
+
+
+def test_equal_fault_counts_can_hide_a_lost_detection(tmp_path: Path):
+    def run(index: int, values: tuple[int, int]) -> dict:
+        (tmp_path / "bounds.py").write_text(f"values = {values}\n", encoding="utf-8")
+        return _observe(
+            tmp_path, f"from bounds import values\ndef test_bound(): assert values[{index}] == {index}\n", track=True
+        )
+
+    before, after = (run(i, (0, 1)) for i in range(2))
+    faults = [{"lower": run(i, (1, 1)), "upper": run(i, (0, 0))} for i in range(2)]
+    changes = intact.compare_faults(before, faults[0], after, faults[1])
+    assert changes["lost_faults"] == ["lower"]
+    assert changes["gained_faults"] == ["upper"]
+    assert changes["witnesses"] == {
+        "lower": {"before": [_node("test_bound")], "after": []},
+        "upper": {"before": [], "after": [_node("test_bound")]},
+    }
+    for left, right in (({}, {}), (faults[0], {"upper": faults[1]["upper"]}), ({" ": before}, {" ": after})):
+        with pytest.raises(ValueError, match="fault"):
+            intact.compare_faults(before, left, after, right)
+
+
 def test_invalid_fault_pairs_are_unmeasured(tmp_path: Path):
-    good = _observe(tmp_path, "def test_a(): pass\n", track=True)
+    draft = "from subject import *\n"
+    subject = tmp_path / "subject.py"
+    subject.write_text("def test_a(): pass\n", encoding="utf-8")
+    good = _observe(tmp_path, draft, track=True)
     for source in (
         "def test_other(): assert False\n",
         "def test_a(missing_fixture): pass\n",
         "import pytest\ndef test_a(): pytest.skip('absent')\n",
         "def test_a(\n",
     ):
-        invalid = _observe(tmp_path, source, track=True)
+        subject.write_text(source, encoding="utf-8")
+        invalid = _observe(tmp_path, draft, track=True)
+        assert invalid["draft_sha256"] == good["draft_sha256"]
+        if "test_other" in source:
+            assert invalid["items"][0][0] == _node("test_other")
         for left, right in ((good, invalid), (invalid, good)):
             with pytest.raises(ValueError):
                 intact.fault_detections(left, right)
@@ -289,7 +363,8 @@ def test_one_corrected_fault_can_leave_a_suite_failing(tmp_path: Path):
     def run(body: str, corrected: str | None) -> dict:
         left, right = (0 if corrected == "first" else 1), (1 if corrected == "last" else 0)
         code = f"def first(x): return x[{left}]\ndef last(x): return x[{right}]\n"
-        return _observe(tmp_path, code + body, track=True)
+        (tmp_path / "endpoints.py").write_text(code, encoding="utf-8")
+        return _observe(tmp_path, "from endpoints import first, last\n" + body, track=True)
 
     for name, body in [*tests.items(), ("both", "".join(tests.values()))]:
         faulty = run(body, None)
@@ -300,3 +375,21 @@ def test_one_corrected_fault_can_leave_a_suite_failing(tmp_path: Path):
             assert intact.fault_detections(reference, faulty) == expected
             if name == "both":
                 assert reference["outcome"] == "failed"
+
+
+@pytest.mark.parametrize("flag", ["-O", "-OO"])
+def test_optimized_python_cannot_produce_feedback(tmp_path: Path, flag: str) -> None:
+    (tmp_path / "test_draft.py").write_text(
+        'from pathlib import Path\nPath("collected").touch()\ndef test_amount(): assert 5 == 4\n', encoding="utf-8"
+    )
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", flag, "-c", _DRIVER, _pytest_feedback.__file__, "True", "--assert=plain"],
+        cwd=tmp_path,
+        env={**os.environ, "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1"},
+        capture_output=True,
+        timeout=30,
+        check=False,
+    )
+    assert result.returncode != 0 and b"Python optimization" in result.stderr
+    assert not (tmp_path / "collected").exists()
+    assert not (tmp_path / "events.json").exists()

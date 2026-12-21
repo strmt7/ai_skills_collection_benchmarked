@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "cc448b86f049a08f992a4c8f17b57683391d5924",
+  "source_sha256": {
+    "tools/summarize_multi_task_trials.py": "24bc8511de286a13c7b4bc06ece4eefef26a8c4a1fa168c21611dfbaba3b8511",
+    "tests/test_summarize_multi_task_trials.py": "dee992ce5c504e5522c3dea67395f9a0268ff5ba2200f37fd66b5ac5272ac32f",
+    "docs/agent-trial-protocol.md": "e536dd0efff378bfb0d640d278ab870d50dbf817e8d50969025c4945d6685420",
+    "tests/test_summarize_agent_trials.py": "229fc52135a0ebe9632bfb4a2477a7164403ff27e143424a28a4f9b2c3154bfa",
+    "tests/test_analyze_paired_task_outcomes.py": "abc0ee75405b722a32c065df823415a38bc2fa6e360ea5e562322409d2f6adb5",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/_trial_summary.py": "14cf711d5ba6a760035c40d574ba1fb23db9a6f82af7e9afbb1797c840f1133a",
+    "tools/_trial_comparisons.py": "fda308dc35b24f588be4bf458d12a407c357754b2e0ef581db7fb172087e4018",
+    "tools/summarize_agent_trials.py": "79f576175e655616871997843047d813838e4609418f2e80fe27ea7832ad8809",
+    "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+    "benchmarks/agent-effectiveness/development/multi-task-historical-example.json": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5"
+  },
+  "artifacts": {
+    "controls.json": "9598fbda73e03ba691e361802f5914fc1049e61d6981f2a65271d594d76c9db2"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_summarize_multi_task_trials.py tests/test_summarize_agent_trials.py tests/test_analyze_paired_task_outcomes.py",
+  "platforms": {
+    "Windows": {
+      "passed": 305
+    },
+    "Linux": {
+      "passed": 305
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Windows and Linux. Checked all 729 ordered pairs of three-condition blocks with pass, fail or unscored slots. Supplemental direct enumeration checked all block multisets through size three and 40 seeded larger profiles, using 53,476 completions and 143,820 interval comparisons. Replayed the historical development plan against both implementations. The default report was byte-identical and prior subset fields matched at sizes 1 to 4. No exclusive successes or failures at sizes 1 to 3. Size 4 has insufficient attempts. This is descriptive evidence on recorded blocks, with no new model comparison or inference about future tasks."
+}

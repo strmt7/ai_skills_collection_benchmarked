@@ -1,0 +1,39 @@
+{
+  "archive_bytes": 10240,
+  "archive_sha256": "d2239fd4d44ca01614201c914574dca0485829ad846c3475e4eb2931245d795c",
+  "baseline": {
+    "capture_sha256": "2ab8a741aedc35c3d7c83407d45eafd466e02abdb0e8941e3c1425d04faf28ab",
+    "status": "topology_projected",
+    "topology_sha256": "a598ac1688d895b722c2f29c3c10c6237a70acb67b9a797d2776433507124e38"
+  },
+  "baseline_tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+  "mode_only": ".gitlab/caproni/setup.sh",
+  "policy": {
+    "excluded_directory_names": [
+      ".mypy_cache",
+      ".pytest_cache",
+      ".ruff_cache",
+      "__pycache__"
+    ],
+    "max_depth": 32,
+    "max_directories": 12200,
+    "max_file_bytes": 8388608,
+    "max_files": 66000,
+    "max_total_bytes": 504709475,
+    "max_total_path_bytes": 4194304,
+    "policy_version": 3,
+    "timeout_seconds": 300
+  },
+  "submission": {
+    "capture_sha256": "aaf136eba634b3fe4f0b13fa957d67300bdf4c340b7fc69d5450ad9edbc15d8e",
+    "status": "topology_projected",
+    "topology_sha256": "9430898dcd4b9c56faf878d82e34ccd5ab76e74157f0f7f685c5db4079f79891"
+  },
+  "submission_bytes": 503660932,
+  "submission_tree": "a598ebb9d3441b4a40690255fb4215388e90ec43",
+  "verified_git_blobs": 65787,
+  "writes": [
+    "README.md",
+    "handoff-control.txt"
+  ]
+}

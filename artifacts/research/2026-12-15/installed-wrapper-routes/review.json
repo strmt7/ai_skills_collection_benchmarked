@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_base_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Verify installed wrapper routes in direct and library ZIPs. No model or task performance is measured.",
+  "source_sha256": {
+    "docs/installation.md": "bacade2e826c46ca035b3d59dcc3ce6106a1972e899772512b5c71c6508c50da",
+    "tests/test_package_skills.py": "c2b9d968622cc1529ebe0e4fa043bae22d8270a178d7105a36e06291574c56f8",
+    "tools/package_skills.py": "56d8897bcb610e47956864d66bc9536aa2b6d350a79ed1c6f8604a45ec57b6e6"
+  },
+  "artifacts": {},
+  "reproduction": [
+    "python -m pytest -n 0 -q tests/test_package_skills.py tests/test_package_activation.py tests/test_package_library.py tests/test_installed_search.py tests/test_package_ranking.py",
+    "From the base commit export the complete original library with --library, then run verify on the resulting ZIP using the reviewed verifier."
+  ],
+  "observations": {
+    "negative_control": "Change one maintained link to another skill in the package and recompute the wrapper size and SHA-256. Before the change verify and extract accepted both layouts. Both operations now reject both altered archives.",
+    "focused_windows": {
+      "passed": 186,
+      "skipped": 1,
+      "skip_reason": "POSIX extraction destination reservation"
+    },
+    "original_library": {
+      "collection_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+      "skills": 673,
+      "files": 18487,
+      "sha256": "58cc43a4054bf7270a62ef78396504edb21e7acda1f0efa69ea9f209ca8f3b55",
+      "library": true,
+      "variant": "original",
+      "max_wrapper_bytes": 2683
+    },
+    "prior_maintained_archives": [
+      {
+        "layout": "direct",
+        "private_tree": "c98a314b9a0f76cd4f2290bb02270a63a0f2b7f1",
+        "archive_sha256": "c0dfccacfab252bb13190c6d61cafdd2e4bfa16ca6d83e48bc379a661d036908",
+        "skills": 33,
+        "verified_and_extracted": true
+      },
+      {
+        "layout": "library",
+        "private_tree": "c98a314b9a0f76cd4f2290bb02270a63a0f2b7f1",
+        "archive_sha256": "1eea28343b4b6f54070d4d2ab0435af4d87b326a111d1024e14379711f3446e9",
+        "skills": 33,
+        "verified_and_extracted": true
+      }
+    ]
+  },
+  "limits": "The prior maintained archives were built from an uncommitted candidate tree. These checks cover installation consistency. They do not prove upstream authenticity, automatic selection or actual use by a model."
+}

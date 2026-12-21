@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "d0f558591cecc8d2a93db98ccf34a81f02c4db11",
+  "source_sha256": {
+    "tools/package_skills.py": "816da56f9911b6cdbeda61cde08af1043ef7925cf6b89f6a0d9acecc8dd20015",
+    "tools/_package_citations.py": "9503d803d6ae530506798a0e04d6ba2b2cf6042485e5675d5ef30f197c686378",
+    "tools/qualify_worker_discovery.py": "f063500527253a74594865e775e3c0895324d172e14b0a958c82716a151fec95",
+    "tools/report_worker_context.py": "c57a49ffeb068f83a1dae994a65843163782500f852e1f918efb0761d3156732",
+    "tests/test_package_skills.py": "85bc6bc32331958a77912495594bd3c36e4766a1356a188d7f3f78aaa299acf0",
+    "tests/test_worker_discovery.py": "d754ebb7b3bd6f83329e53c2d1f3c89a07d3a5f6fd50eb0ce1d13bd27a28a0f9",
+    "tests/test_report_worker_context.py": "fed3fe7aa7dcd3112f52eef7c0b4915a523fa7c8050e3b891b98ee4b4d576d47",
+    "docs/installation.md": "619caba2e9fdd311218549b8e4d88c34ef0becedd4aefa8fd7ec51f99edf2578",
+    "docs/native-benchmark-controller.md": "e7d65d84b917d85d4fc13a7b3a8c3f2e926e1fb5d4f9f5ff336741e2753bf5d6",
+    "tests/test_worker_requests.py": "47bfe623a3e100d095ba69d1eeade6c34eefb2f6810dd9efa075279c4fc2468e",
+    "tools/_worker_request_check.py": "56f355becad226cd0f2ed4cd241af215d20a88d9d3c222e92ee10a29806325c4",
+    "tools/_skill_links.py": "9176b3932719ac994170cacd7d431475cbea3a052bf44bd23102880c5009bf99"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_package_skills.py tests/test_worker_discovery.py tests/test_report_worker_context.py tests/test_worker_requests.py",
+  "platforms": {
+    "Windows": {
+      "passed": 278,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 279
+    }
+  },
+  "layout_preflight": {
+    "inline": {
+      "scope": "maintained_layout",
+      "collection_tree": "d0f558591cecc8d2a93db98ccf34a81f02c4db11",
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "inline": true,
+      "skills": 52,
+      "files": 437,
+      "uncompressed_bytes": 5180894,
+      "checkout_targets": 11
+    },
+    "linked": {
+      "scope": "maintained_layout",
+      "collection_tree": "d0f558591cecc8d2a93db98ccf34a81f02c4db11",
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "skills": 52,
+      "files": 437,
+      "uncompressed_bytes": 4996809,
+      "checkout_targets": 11
+    },
+    "library": {
+      "scope": "maintained_layout",
+      "collection_tree": "d0f558591cecc8d2a93db98ccf34a81f02c4db11",
+      "layout": "library",
+      "linux_cocoindex": false,
+      "skills": 52,
+      "files": 450,
+      "uncompressed_bytes": 5059503,
+      "checkout_targets": 11
+    }
+  },
+  "mismatched_replays": {
+    "inline_as_linked": {
+      "ok": false,
+      "error": "Unplanned message difference during active"
+    },
+    "linked_as_inline": {
+      "ok": false,
+      "error": "Unplanned message difference during active"
+    }
+  },
+  "worker_sessions": 48,
+  "distinct_workers_closed": 6,
+  "linked": {
+    "ok": true,
+    "schema_version": 1,
+    "tree": "d0f558591cecc8d2a93db98ccf34a81f02c4db11",
+    "skills": 52,
+    "maintained_guide": {
+      "direct_inline_body_verified": false,
+      "path": "included/improved/skills/fastapi-router-contracts/SKILL.md",
+      "sha256": "a6b95be25a47adb8d28715501fa7e55523818ccf08af9d8d10b0b56d4919f35c",
+      "bytes": 6301,
+      "verbatim_in_activation": {
+        "direct": false,
+        "library": false
+      }
+    },
+    "environment": {
+      "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+      "resources": {
+        "memory_bytes": 1073741824,
+        "tmpfs_bytes": 536870912,
+        "pids_limit": 80,
+        "executable_workspace": true,
+        "task_workspace": false,
+        "repository_workspace": true,
+        "cpu_count": 1,
+        "repository_bytes": 134217728,
+        "repository_executable": true
+      },
+      "client_sha256": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "f063500527253a74594865e775e3c0895324d172e14b0a958c82716a151fec95"
+    },
+    "scope": "Scripted first-request message text in UTF-8 bytes. No model inference, token counts or task scores.",
+    "layouts": {
+      "direct": {
+        "manifest_sha256": "32c55c92a62d0ad6000f9307788b609da61022a5fcf35fa0b05745b5ddd8d363",
+        "requests_sha256": "fd05f86d2a0bc630c8026bd57d0e8f06a044339776cbdeb957cadef2eb949cb6",
+        "clean_requests_sha256": "188df6053110a7e32ab135dbbbf2a7466750220b09018cb6ddb797bd67b31480",
+        "listed": 55,
+        "activation_target": "fastapi-router-contracts",
+        "message_bytes": {
+          "empty": 27508,
+          "replay": 27508,
+          "neutral": 27533,
+          "hidden": 27508,
+          "exposed": 27611,
+          "installed": 27508,
+          "active": 28277,
+          "disabled": 27508,
+          "visible": 31694,
+          "documented": 31854,
+          "muted": 31621,
+          "removed": 27508,
+          "restored": 27533
+        },
+        "listing_bytes": 4161,
+        "listing_with_project_bytes": 4321,
+        "explicit_activation_bytes": 769
+      },
+      "library": {
+        "manifest_sha256": "32b0f9ccc4e809191b3a5ee1fdb0fc296301b3050f2b38df9920b62eecf8156a",
+        "requests_sha256": "e03e45f72f2ba849da5561e2e0a5d8b3551229f315c6d65a2a89ec026a1acaf0",
+        "clean_requests_sha256": "55d091f5f8c698071fe4f4979b3b6e0db35292cacde4ea788c25da6ee2bfb531",
+        "listed": 4,
+        "activation_target": "skill-library",
+        "message_bytes": {
+          "empty": 27497,
+          "replay": 27497,
+          "neutral": 27533,
+          "hidden": 27497,
+          "exposed": 27600,
+          "installed": 27497,
+          "active": 28459,
+          "disabled": 27497,
+          "visible": 28133,
+          "documented": 28520,
+          "muted": 28082,
+          "removed": 27497,
+          "restored": 27533
+        },
+        "listing_bytes": 600,
+        "listing_with_project_bytes": 987,
+        "explicit_activation_bytes": 962
+      }
+    },
+    "neutral_bytes_saved_by_library": 3561,
+    "bytes_saved_with_project_by_library": 3334
+  },
+  "inline": {
+    "ok": true,
+    "schema_version": 1,
+    "tree": "d0f558591cecc8d2a93db98ccf34a81f02c4db11",
+    "skills": 52,
+    "maintained_guide": {
+      "direct_inline_body_verified": true,
+      "path": "included/improved/skills/fastapi-router-contracts/SKILL.md",
+      "sha256": "a6b95be25a47adb8d28715501fa7e55523818ccf08af9d8d10b0b56d4919f35c",
+      "bytes": 6301,
+      "verbatim_in_activation": {
+        "direct": false,
+        "library": false
+      }
+    },
+    "environment": {
+      "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+      "resources": {
+        "memory_bytes": 1073741824,
+        "tmpfs_bytes": 536870912,
+        "pids_limit": 80,
+        "executable_workspace": true,
+        "task_workspace": false,
+        "repository_workspace": true,
+        "cpu_count": 1,
+        "repository_bytes": 134217728,
+        "repository_executable": true
+      },
+      "client_sha256": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "f063500527253a74594865e775e3c0895324d172e14b0a958c82716a151fec95"
+    },
+    "scope": "Scripted first-request message text in UTF-8 bytes. No model inference, token counts or task scores.",
+    "layouts": {
+      "direct": {
+        "manifest_sha256": "d2350ec8a2a24457831ac9e8aa2ffcacb2e4b46eadb9382609fe6ccccbec0e65",
+        "requests_sha256": "f36bb1d1f3ed3e02adfb63ed74f5c733983b33ee76153a6c5c7de85c4ce5ebc1",
+        "clean_requests_sha256": "b05b666a81b4be9cdf5b952c423984db6fed4b1804d4f70eb0e7dff4fb463b40",
+        "listed": 55,
+        "activation_target": "fastapi-router-contracts",
+        "message_bytes": {
+          "empty": 27508,
+          "replay": 27508,
+          "neutral": 27533,
+          "hidden": 27508,
+          "exposed": 27611,
+          "installed": 27508,
+          "active": 34331,
+          "disabled": 27508,
+          "visible": 31694,
+          "documented": 31854,
+          "muted": 31621,
+          "removed": 27508,
+          "restored": 27533
+        },
+        "listing_bytes": 4161,
+        "listing_with_project_bytes": 4321,
+        "explicit_activation_bytes": 6823
+      },
+      "library": {
+        "manifest_sha256": "32b0f9ccc4e809191b3a5ee1fdb0fc296301b3050f2b38df9920b62eecf8156a",
+        "requests_sha256": "e03e45f72f2ba849da5561e2e0a5d8b3551229f315c6d65a2a89ec026a1acaf0",
+        "clean_requests_sha256": "55d091f5f8c698071fe4f4979b3b6e0db35292cacde4ea788c25da6ee2bfb531",
+        "listed": 4,
+        "activation_target": "skill-library",
+        "message_bytes": {
+          "empty": 27497,
+          "replay": 27497,
+          "neutral": 27533,
+          "hidden": 27497,
+          "exposed": 27600,
+          "installed": 27497,
+          "active": 28459,
+          "disabled": 27497,
+          "visible": 28133,
+          "documented": 28520,
+          "muted": 28082,
+          "removed": 27497,
+          "restored": 27533
+        },
+        "listing_bytes": 600,
+        "listing_with_project_bytes": 987,
+        "explicit_activation_bytes": 962
+      }
+    },
+    "neutral_bytes_saved_by_library": 3561,
+    "bytes_saved_with_project_by_library": 3334
+  },
+  "guide_body_bytes": 5978,
+  "relocated_body_bytes": 6037,
+  "scope": "Each direct layout and the library ran on an independent pair of offline workers. The library comparison is shared. Only explicit FastAPI activation changed among the 16 matched direct inputs after removal of item IDs. One guide reference moved. The remaining guides were checked in rendered packages. Archive tests exercised committed fixtures. The 52-guide tree has no published commit. The previous published manifest has no original_raw_sha256 for its 39 portable guides. The current exporter refused it. No model was invoked and no task performance or token count was measured."
+}

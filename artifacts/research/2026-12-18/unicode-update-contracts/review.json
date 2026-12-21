@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "b430693b09f928584ce669a0590e913094934de6",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "d7262c70b348605010313a0959b499a2209b9c88df9ac1a831785a026592d77c",
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "40dadaaffcb99500640a030ad9c07d60cb34bf82cec88a85394aec23d8edb946",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "4942607bab3df70dad9d93667f76cfe1ee87b997ff71220cda19dbf8a0d2fbc2",
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "d9e078d7c7b7e12a7d588f3df8476c2f44439dbdc30c62a7a5acbccb1b57c0ac",
+    "included/improved/skills/pydantic-partial-updates/examples/bounds.py": "f4d0fef8df265e95b7587b6b85afc7da7ca7bee4a3bba5f589a72b52c0e87b5e"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "e7c3e3bc2fcc2592a802485aa4d4b1ba79d4c4eb5a66c23f730122aed396252c",
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "d12a75850a8a06a48911a10108a91beb5e3e673f19003b074d3b493de0671f6b",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "fbb9ac260623e50c6252d560b54c980ff6ef3166b87461b4620d70ffe32bbed3",
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "752b558f4a3eab247d3aa2c99fcfbe6a279fe7dbadbd8f955cb0980ceb20f9f9",
+    "included/improved/skills/pydantic-partial-updates/examples/bounds.py": "cd5bbc05e9ae57e9c832dcb087e97988d6438d70ace9c2a2dff7164fb974868f"
+  },
+  "artifacts": {
+    "check_unicode.py": "5a5a9e974ebe35845f92e18dcddcde455c1c7830d32d0af6da49f800518588e3"
+  },
+  "windows_x64": {
+    "3.11.18": {
+      "invalid_tokens": 5,
+      "status": "passed",
+      "valid_tokens": 5
+    },
+    "3.12.16": {
+      "invalid_tokens": 5,
+      "status": "passed",
+      "valid_tokens": 5
+    },
+    "3.13.18": {
+      "invalid_tokens": 5,
+      "status": "passed",
+      "valid_tokens": 5
+    },
+    "3.14.10": {
+      "invalid_tokens": 5,
+      "status": "passed",
+      "valid_tokens": 5
+    }
+  },
+  "environment": "Use artifacts/research/2026-12-15/partial-update-contracts/requirements.lock and its isolated setup. Run python -I -B artifacts/research/2026-12-18/unicode-update-contracts/check_unicode.py from the repository root.",
+  "before": "An unpaired surrogate in a note advanced the stored revision, then PATCH and GET returned 500. The interval label could fail JSON output.",
+  "scope": "Local FastAPI TestClient writes and reads, error responses, stored revisions and Pydantic interval serialization. No live database or model trial.",
+  "model_attempts": 0
+}

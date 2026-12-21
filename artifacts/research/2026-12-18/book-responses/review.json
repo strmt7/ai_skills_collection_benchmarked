@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "b45deb524e55a08a679257e79f5caf159816f4fc",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "bef01e2dd597749cabca3082bbe95cf9b8d6b8a7813bfcd43db504b9744abdbd",
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "e9f65ba4e25a93b84af0e7bed0ae993fd7fba37fad9fe0273ef1a50d2b3b7830",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "59799f197eaf89c769b16a47cef00949a8e3e4e237f368371d2db5aeb261395e"
+  },
+  "artifacts": {
+    "tests.json": "e8706ff95d7d31f292745ac4e4d808ed8a010423b42b95396a495a16a1b357b8",
+    "README.md": "d957d268bd12ec91f344fe8bfe867630f07260c7ad388387955391b523da3887",
+    "check_responses.py": "d8dc1923b313ef99bf2dc59ff0a2038a1a6befd7ba9b5c4b73be6c0c12ef618c",
+    "requirements.lock": "ac90204d98c4cc14411f1aece81c7b6424fb311d590bc342d3cfdae39d744266",
+    "observed.json": "a14edeffe701acbf2c3c0e5d5e4f09cd429c1394fa37d176e4c8095527591943"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 139
+    },
+    "Linux": {
+      "passed": 139
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "FastAPI 0.168.3 TestClient replay checked 17 HTTP requests against the served schema on Windows with Python 3.11.18, 3.12.16, 3.13.18 and 3.14.10 and on Linux with 3.14.10. Platform counts below refer to package and ledger tests. Both delivery layouts passed source-tree preflight. No external service or model was used."
+}

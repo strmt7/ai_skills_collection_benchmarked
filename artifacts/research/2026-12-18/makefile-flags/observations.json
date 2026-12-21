@@ -1,0 +1,152 @@
+{
+  "before": {
+    "template": "99951ed5ac7bd591ea444924c5f0c5f9dbceac3a106db37b30fae1bad1c11f05",
+    "results": [
+      [
+        "initial",
+        0,
+        4,
+        2,
+        1
+      ],
+      [
+        "unchanged",
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        "definition",
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        "invalid linker",
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        "link only",
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        "library change",
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        "initial again",
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        "compile failure",
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        "restored",
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        "stable",
+        0,
+        4,
+        0,
+        0
+      ]
+    ]
+  },
+  "after": {
+    "template": "df6193183fb21c94fab79cd44373471147c30062c6e7a48f2e64bd4d3eb7334d",
+    "results": [
+      [
+        "initial",
+        0,
+        4,
+        2,
+        1
+      ],
+      [
+        "unchanged",
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        "definition",
+        0,
+        12,
+        2,
+        1
+      ],
+      [
+        "invalid linker",
+        2,
+        null,
+        0,
+        1
+      ],
+      [
+        "link only",
+        0,
+        12,
+        0,
+        1
+      ],
+      [
+        "library change",
+        0,
+        12,
+        0,
+        1
+      ],
+      [
+        "initial again",
+        0,
+        4,
+        2,
+        1
+      ],
+      [
+        "compile failure",
+        2,
+        null,
+        2,
+        0
+      ],
+      [
+        "restored",
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        "stable",
+        0,
+        4,
+        0,
+        0
+      ]
+    ]
+  }
+}

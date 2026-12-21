@@ -4,11 +4,34 @@ The collection's pinned general coding baseline is a third-party adaptation of
 Karpathy's observations. GitHub redirects the historical repository name to
 `multica-ai/andrej-karpathy-skills`. Its current default HEAD remains
 `2c606141936f1eeef17fa3043a72095b4765b9c2`, matching the existing pin.
-The [13 November 2026 recheck](../artifacts/research/2026-11-13/publisher-build-scorer/upstream-recheck.json)
+The [18 December 2026 recheck](../artifacts/research/2026-12-18/reference-input/upstream.json)
 confirmed that same head and all three official-source heads listed below.
 The generated README badge now targets the canonical repository directly.
 The standalone skill declares MIT in frontmatter. It is not a repository
 maintained by Karpathy.
+
+## Prepare the reference input
+
+From the checkout root, restore the pinned comparison file once and verify it
+offline before a run.
+
+~~~powershell
+.\dev.ps1 python tools/prepare_karpathy_baseline.py --json
+.\dev.ps1 python tools/prepare_karpathy_baseline.py --check --json
+~~~
+
+Both commands verify the default and reference skill lists in the two historical
+development protocols. The first downloads the exact file from GitHub only
+when missing. The second needs no network. If the cached bytes differ, both
+commands stop and preserve the file for inspection.
+
+Keep the reference in controller storage at
+`.venv/research-state/karpathy-baseline.md`. Only the reference arm should
+receive these instructions. Never install them globally or copy them into the
+default workspace. Record the full effective context separately. File identity
+alone cannot prove what a model saw or how well it performed.
+
+## Primary sources
 
 The public repository metadata listing for Karpathy's own GitHub account contains
 63 repositories. That listing does not establish an absence of instruction files

@@ -36,7 +36,8 @@ def test_readiness_keeps_disposable_scratch_separate_from_evidence(tmp_path, mon
         scratch.append(workspace.parent)
         return workspace
 
-    def probe(workspace, selected, model, effort):
+    def probe(workspace, selected, model, effort, *, require_clean_profile):
+        assert not require_clean_profile
         assert workspace.exists() and selected == provider and model == "gpt-6.1-sol" and effort == "high"
         if failure:
             raise RuntimeError("metadata failure")
@@ -195,6 +196,7 @@ def process(limits, output):
 
 @pytest.fixture
 def native(tmp_path, monkeypatch, metadata):
+    monkeypatch.setattr("_trial_signin.shared_user_skills", lambda: tmp_path / "user" / ".agents" / "skills")
     home, workspace, runtime, auth = (tmp_path / name for name in ("controller", "workspace", "runtime", "auth"))
     for path in (home, workspace, runtime, auth):
         path.mkdir()
@@ -255,7 +257,19 @@ def native(tmp_path, monkeypatch, metadata):
             if state["fault"] == "early-exit" and method == "account/read":
                 break
             body["id"] = request["id"]
-            limits["stdout"].write((json.dumps(body) + "\n").encode())
+            reply = (json.dumps(body) + "\n").encode()
+            if state["fault"] == "fragmented":
+                limits["stdout"].write(b'{"method":"notice","params":{}}\r\n' + reply[:4])
+                reply = reply[4:]
+            if method == "account/read" and state["fault"] == "duplicate":
+                reply += json.dumps({"id": request["id"], "error": {"message": "private-canary"}}).encode() + b"\n"
+            if method == "initialize" and state["fault"] == "future":
+                reply += b'{"id":2,"result":{}}\n'
+            limits["stdout"].write(reply)
+        if state["fault"] == "truncated":
+            limits["stdout"].write(b'{"id":')
+        if state["fault"] == "late":
+            limits["stdout"].write(b'{"id":1,"result":{}}\n')
         size = len(limits["stdout"].snapshot()) + len(limits["stderr"].snapshot())
         result = process(limits, size)
         if state["fault"] == "cleanup":
@@ -272,11 +286,38 @@ def native(tmp_path, monkeypatch, metadata):
     return context, declaration, state
 
 
+@pytest.mark.parametrize("fault", ["duplicate", "future", "late", "truncated"])
+def test_ambiguous_native_stream_cannot_qualify_an_account(native, fault):
+    context, declaration, state = native
+    state["fault"] = fault
+    report = readiness.probe(context, declaration, "gpt-6.1-sol", "high")
+    assert report["status"] == "harness_error"
+    assert report["eligible"] is False
+    assert "private-canary" not in json.dumps(report)
+
+
+def test_fragmented_native_replies_and_notifications_are_parsed_once(native, monkeypatch):
+    context, declaration, state = native
+    state["fault"] = "fragmented"
+    decode = readiness.strict_json
+    decoded = []
+
+    def observe(text):
+        decoded.append(text)
+        return decode(text)
+
+    monkeypatch.setattr(readiness, "strict_json", observe)
+    report = readiness.probe(context, declaration, "gpt-6.1-sol", "high")
+    assert report["eligible"] is True
+    assert len(decoded) == 2 * len(report["methods"])
+
+
 def test_native_preflight_has_no_subject_turn_token_export_or_raw_metadata_artifact(native):
     context, declaration, state = native
     original = context.controller_environment.copy()
     report = readiness.probe(context, declaration, "gpt-6.1-sol", "high")
     assert report["status"] == "eligible" and report["eligible"]
+    assert report["profile_context_issues"] == []
     assert report["model_inferences"] == 0 and report["raw_account_metadata_retained"] is False
     assert "private-" not in json.dumps(report) and "account-a" not in json.dumps(report)
     assert context.controller_environment == original
@@ -319,6 +360,96 @@ def test_metadata_probe_checks_shared_signin_without_admitting_a_subject(native,
         bind_credentials(context, declaration, {})
     assert len(state["calls"]) == 2 and context.signin is None
     assert entry.read_bytes() == b"personal-instructions-canary"
+
+
+def test_readiness_retains_issues_from_both_profile_observations(native, monkeypatch, capsys):
+    context, declaration, _ = native
+    home = Path(declaration["codex_home"])
+    instructions = home / "AGENTS.md"
+    instructions.touch()
+    (home / "rules").mkdir()
+    (home / "rules/private-policy.rules").touch()
+    original = readiness.read_signin_status
+
+    def change_profile(*args):
+        instructions.unlink()
+        (home / "skills/private-tool").mkdir(parents=True)
+        return original(*args)
+
+    monkeypatch.setattr(readiness, "read_signin_status", change_profile)
+    report = readiness.probe(context, declaration, "gpt-6.1-sol", "high")
+    monkeypatch.setattr(readiness_cli, "run", lambda *_, **kwargs: report)
+    assert readiness_cli.main(["--plan", "plan", "--output", "out", "--summary"]) == 0
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["profile_context_issues"] == [
+        "global_instructions_present",
+        "global_rules_present",
+        "skills_directory_not_empty",
+    ]
+    assert summary["global_instruction_entries_present"] is True
+    assert summary["whole_model_trial_boundary_qualified"] is False
+    assert "private-" not in json.dumps(report)
+
+
+@pytest.mark.parametrize(
+    ("entry", "reason"),
+    [
+        ("AGENTS.md", "global_instructions_present"),
+        ("AGENTS.override.md", "global_instructions_present"),
+        ("rules/personal.rules", "global_rules_present"),
+        ("skills/personal/SKILL.md", "skills_directory_not_empty"),
+    ],
+)
+def test_clean_profile_mode_rejects_before_login_status(native, entry, reason):
+    context, declaration, state = native
+    path = Path(declaration["codex_home"]) / entry
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"untouched")
+    report = readiness.probe(context, declaration, "gpt-6.1-sol", "high", require_clean_profile=True)
+    assert report["status"] == "ineligible" and report["eligible"] is False
+    assert report["reasons"] == report["profile_context_issues"] == [reason]
+    assert report["stage"] == "before_signin" and report["methods"] == []
+    assert not state["calls"] and path.read_bytes() == b"untouched"
+
+
+@pytest.mark.parametrize("strict", [False, True])
+def test_shared_skill_directory_remains_visible_with_an_empty_selected_profile(native, tmp_path, strict):
+    context, declaration, state = native
+    entry = tmp_path / "user/.agents/skills/private-guide/SKILL.md"
+    entry.parent.mkdir(parents=True)
+    entry.write_bytes(b"untouched")
+    report = readiness.probe(context, declaration, "gpt-6.1-sol", "high", require_clean_profile=strict)
+    assert report["profile_context_issues"] == ["shared_user_skills_not_empty"]
+    assert report["stage"] == ("before_signin" if strict else "complete")
+    assert len(state["calls"]) == (0 if strict else 2)
+    assert report["eligible"] is not strict
+    assert entry.read_bytes() == b"untouched"
+    assert "private-guide" not in json.dumps(report)
+
+
+@pytest.mark.parametrize("stage", ["after_signin", "after_metadata", "clean"])
+def test_clean_profile_mode_rechecks_each_completed_operation(native, monkeypatch, stage):
+    context, declaration, state = native
+    path = Path(declaration["codex_home"]) / "AGENTS.md"
+    original = readiness.trial_context_issues
+    observations = iter(("before_signin", "after_signin", "after_metadata"))
+
+    def observe(home):
+        if next(observations) == stage:
+            path.touch()
+        return original(home)
+
+    monkeypatch.setattr(readiness, "trial_context_issues", observe)
+    report = readiness.probe(context, declaration, "gpt-6.1-sol", "high", require_clean_profile=True)
+    assert report["whole_model_trial_boundary_qualified"] is False and report["model_inferences"] == 0
+    assert len(state["calls"]) == (1 if stage == "after_signin" else 2)
+    if stage == "clean":
+        assert report["eligible"] and report["status"] == "eligible"
+        assert report["profile_context_issues"] == [] and report["stage"] == "complete"
+    else:
+        assert not report["eligible"] and report["status"] == "ineligible"
+        assert report["stage"] == stage and report["reasons"] == ["global_instructions_present"]
+        assert report["global_instruction_entries_present"] is True
 
 
 @pytest.mark.parametrize(

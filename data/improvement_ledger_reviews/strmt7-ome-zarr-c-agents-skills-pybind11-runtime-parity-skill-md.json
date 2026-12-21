@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+    "skill_dir_sha256": "70ee6f0fc82cb3ac193d2cdabda5bc5ac0796412e1944f0917796866c02869f3",
+    "skill_file_sha256": "3c67514f9d4048263a9c14443b872893bc294bfbd10c37d6faea198dd8184ddf"
+  },
+  "base_phases_sha256": "6ccad460be5b40f75e1b215d5eecea5aaca3839c93b6fe46d840a43680b01725",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/pytest-fresh-imports/review.json",
+          "sha256": "6b19651a7f405387136593afc9b554598be563e0954c005be22cabcd28f48b99"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "3c67514f9d4048263a9c14443b872893bc294bfbd10c37d6faea198dd8184ddf",
+          "status": "reviewed",
+          "review_scope": "Reviewed the full retirement notice, exception direction, truth values, lifetimes, iterator protocol and import restrictions. This is a migration reference only. The architecture and path policy apply to the source project."
+        },
+        "references/official-guidance.md": {
+          "sha256": "e91d39f5e7e8d14ce01a9027742c78a08294407a447b4859e91ac1681821e249",
+          "status": "reviewed",
+          "review_scope": "Reviewed all guidance and both cited upstream pages. Confirmed callback exception direction and type-dependent None behavior. The GIL, destructor and iterator advice still needs a native fixture for runtime qualification."
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "status": "not_applicable",
+      "disposition": "The source explicitly retires this architecture. Preserve its historical guidance without promoting it as a new implementation workflow.",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/pytest-fresh-imports/review.json",
+          "sha256": "6b19651a7f405387136593afc9b554598be563e0954c005be22cabcd28f48b99"
+        }
+      ]
+    }
+  }
+}

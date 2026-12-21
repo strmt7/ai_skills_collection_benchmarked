@@ -1,0 +1,37 @@
+{
+  "reference_traces": 19525,
+  "detected": [
+    [
+      "DropOnReject",
+      "AssertionError"
+    ],
+    [
+      "WrongEnd",
+      "AssertionError"
+    ],
+    [
+      "DropDuplicate",
+      "AssertionError"
+    ],
+    [
+      "BadReturn",
+      "AssertionError"
+    ],
+    [
+      "AcceptFull",
+      "Failed"
+    ],
+    [
+      "EmptySentinel",
+      "Failed"
+    ],
+    [
+      "LeakyZero",
+      "AssertionError"
+    ],
+    [
+      "AppendReturnsValue",
+      "AssertionError"
+    ]
+  ]
+}

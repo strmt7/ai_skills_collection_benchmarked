@@ -1,0 +1,273 @@
+{
+  "protocol": {
+    "tree": "7362c55d90f4c62cf28b11fd0858f177729a46ec",
+    "client": "0.177.4",
+    "kind": "offline scripted first-request controls only",
+    "selection": "Two guides from the Windows composition experiment, the library router and the newest support guide. One independent package-free and one installation worker for each. No model or task grading.",
+    "acceptance": "All scheduled captures pass the discovery and request checks, reproduce offline and leave zero owned containers. Retain all failures. Do not retry failed observations as replacements.",
+    "trials": [
+      {
+        "name": "case1",
+        "skill": "verification-loop-shell-status",
+        "layout": "direct",
+        "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4"
+      },
+      {
+        "name": "case2",
+        "skill": "skill-library",
+        "layout": "library",
+        "sha256": "258c19861a0bbeb410499e46ef8c31aebd43596f5ccc8b679f9cd669f152cd98"
+      },
+      {
+        "name": "case3",
+        "skill": "support-reply-review",
+        "layout": "direct",
+        "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4"
+      },
+      {
+        "name": "case4",
+        "skill": "eval-harness-integrity",
+        "layout": "direct",
+        "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4"
+      }
+    ]
+  },
+  "original": {
+    "client": "0.177.4",
+    "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+    "historical_transcripts": [
+      "ee3598842aa4afadd6ec46bffc4c4cd86d1b85f26849fc20f504331b030144d9",
+      "92d02c5902892840bb80f5df1d8b3a34817ffb7ea98a5777aca667fa84aa9da4"
+    ],
+    "containers": 8,
+    "installations": 8,
+    "sessions": 64,
+    "checker": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083",
+    "controls": [
+      {
+        "name": "case1",
+        "skill": "verification-loop-shell-status",
+        "distinct_sessions": 16,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 43,
+          "repeat": 43,
+          "removed": 0
+        },
+        "empty": {
+          "empty": 0
+        },
+        "package_free_sha256": "bd81d58473be026444ed8feb1ba40fd88b5fc93dfdeb347fb37ec74cb0526608",
+        "installed_sha256": "85af855dfd183ca6ccc2f4744e1a108c576a8bec53e7409dcac688d476b9d62b",
+        "observed_result_sha256": "d49aac121faed30c1b805293aa47839aa361bda41cf4254040d61246e0e400a2",
+        "changes": {
+          "developer": "accepted",
+          "environment": "accepted",
+          "tools": "accepted",
+          "settings": "accepted"
+        }
+      },
+      {
+        "name": "case2",
+        "skill": "skill-library",
+        "distinct_sessions": 16,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 4,
+          "repeat": 4,
+          "removed": 0
+        },
+        "empty": {
+          "empty": 0
+        },
+        "package_free_sha256": "fcd49a17407ccd2ca8ecf4430031d51a976339f3a931e5a24931a61d0fd54cf5",
+        "installed_sha256": "ca0fd2e747896cb0fefff38b9efcc5d749b2fb43fba09650107f8a108e5c33b4",
+        "observed_result_sha256": "0716a5f394e4611983252bf7c44f3a314f8a2977a0140cd0eb8c1531127379bf",
+        "changes": {
+          "developer": "accepted",
+          "environment": "accepted",
+          "tools": "accepted",
+          "settings": "accepted"
+        }
+      },
+      {
+        "name": "case3",
+        "skill": "support-reply-review",
+        "distinct_sessions": 16,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 43,
+          "repeat": 43,
+          "removed": 0
+        },
+        "empty": {
+          "empty": 0
+        },
+        "package_free_sha256": "de98259106f76f6b1dfa768f49a315d9e0a10d3f00f24054efe50e865af24bec",
+        "installed_sha256": "46693cee0d6da4c631ae64bb048d33743631636b576b76428eed758e002cc622",
+        "observed_result_sha256": "f3b610b352c1eaad8a15ae9db1a8a997dab4e0dba8d982b305a59d6554445a77",
+        "changes": {
+          "developer": "accepted",
+          "environment": "accepted",
+          "tools": "accepted",
+          "settings": "accepted"
+        }
+      },
+      {
+        "name": "case4",
+        "skill": "eval-harness-integrity",
+        "distinct_sessions": 16,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 43,
+          "repeat": 43,
+          "removed": 0
+        },
+        "empty": {
+          "empty": 0
+        },
+        "package_free_sha256": "60026dab7482cd256d8fbcc7c71d42cceae3968ce721885404e1cf0818792292",
+        "installed_sha256": "09a7d6e3da95f0056ebc49a79ff092712d25011b6341068d46f0d32cf6eb48af",
+        "observed_result_sha256": "53b130ca228b664fb3b996ab6e03e3250916d735bc62f13d841ced9c6954cda7",
+        "changes": {
+          "developer": "accepted",
+          "environment": "accepted",
+          "tools": "accepted",
+          "settings": "accepted"
+        }
+      }
+    ],
+    "model_attempts": 0
+  },
+  "revised": {
+    "client": "0.177.4",
+    "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+    "historical_transcripts": [
+      "ee3598842aa4afadd6ec46bffc4c4cd86d1b85f26849fc20f504331b030144d9",
+      "92d02c5902892840bb80f5df1d8b3a34817ffb7ea98a5777aca667fa84aa9da4"
+    ],
+    "containers": 8,
+    "installations": 8,
+    "sessions": 64,
+    "checker": "6c12902c6a14bd3e855af4aeb6424d90e4f06ca167c6b242ef5ad2a236fbc523",
+    "controls": [
+      {
+        "name": "case1",
+        "skill": "verification-loop-shell-status",
+        "distinct_sessions": 16,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 43,
+          "repeat": 43,
+          "removed": 0
+        },
+        "empty": {
+          "empty": 0
+        },
+        "package_free_sha256": "bd81d58473be026444ed8feb1ba40fd88b5fc93dfdeb347fb37ec74cb0526608",
+        "installed_sha256": "85af855dfd183ca6ccc2f4744e1a108c576a8bec53e7409dcac688d476b9d62b",
+        "observed_result_sha256": "d49aac121faed30c1b805293aa47839aa361bda41cf4254040d61246e0e400a2",
+        "changes": {
+          "developer": "rejected",
+          "environment": "rejected",
+          "tools": "rejected",
+          "settings": "rejected"
+        }
+      },
+      {
+        "name": "case2",
+        "skill": "skill-library",
+        "distinct_sessions": 16,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 4,
+          "repeat": 4,
+          "removed": 0
+        },
+        "empty": {
+          "empty": 0
+        },
+        "package_free_sha256": "fcd49a17407ccd2ca8ecf4430031d51a976339f3a931e5a24931a61d0fd54cf5",
+        "installed_sha256": "ca0fd2e747896cb0fefff38b9efcc5d749b2fb43fba09650107f8a108e5c33b4",
+        "observed_result_sha256": "0716a5f394e4611983252bf7c44f3a314f8a2977a0140cd0eb8c1531127379bf",
+        "changes": {
+          "developer": "rejected",
+          "environment": "rejected",
+          "tools": "rejected",
+          "settings": "rejected"
+        }
+      },
+      {
+        "name": "case3",
+        "skill": "support-reply-review",
+        "distinct_sessions": 16,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 43,
+          "repeat": 43,
+          "removed": 0
+        },
+        "empty": {
+          "empty": 0
+        },
+        "package_free_sha256": "de98259106f76f6b1dfa768f49a315d9e0a10d3f00f24054efe50e865af24bec",
+        "installed_sha256": "46693cee0d6da4c631ae64bb048d33743631636b576b76428eed758e002cc622",
+        "observed_result_sha256": "f3b610b352c1eaad8a15ae9db1a8a997dab4e0dba8d982b305a59d6554445a77",
+        "changes": {
+          "developer": "rejected",
+          "environment": "rejected",
+          "tools": "rejected",
+          "settings": "rejected"
+        }
+      },
+      {
+        "name": "case4",
+        "skill": "eval-harness-integrity",
+        "distinct_sessions": 16,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 43,
+          "repeat": 43,
+          "removed": 0
+        },
+        "empty": {
+          "empty": 0
+        },
+        "package_free_sha256": "60026dab7482cd256d8fbcc7c71d42cceae3968ce721885404e1cf0818792292",
+        "installed_sha256": "09a7d6e3da95f0056ebc49a79ff092712d25011b6341068d46f0d32cf6eb48af",
+        "observed_result_sha256": "53b130ca228b664fb3b996ab6e03e3250916d735bc62f13d841ced9c6954cda7",
+        "changes": {
+          "developer": "rejected",
+          "environment": "rejected",
+          "tools": "rejected",
+          "settings": "rejected"
+        }
+      }
+    ],
+    "model_attempts": 0
+  }
+}

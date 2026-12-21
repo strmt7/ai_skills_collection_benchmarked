@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Reconcile submitted modules with native pytest cases in sealed TestEval grading. The independent measurement leaves the original publisher metrics unchanged.",
+  "source_sha256": {
+    "docs/benchmark-execution-plan.md": "45603fc8691b1ab82b82baa45ade08113f98b68651548a8a3ea8966c32a6c8c7",
+    "tests/test_collect_testeval_submission.py": "a0d1eb5c4014f2b6b1a2d0a67e96c413a17c8acea5ac4b4bef7e14434fbb6f6b",
+    "tools/collect_testeval_submission.py": "72bd6c454e18a8af48e32864ff5a980bb6a4ee825845d7b6330d260c4d76732c",
+    "tools/grade_testeval_submission.py": "bcf7fdbd9f75d69ada723fca4cef3d23906a3fc1fe133025cc30d9774dc92e8d"
+  },
+  "artifacts": {
+    "native-reports.json": "0123220b5c9494b091b24586f9725b5e67ce7993d8fbc09b0b7c8898e378e151"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tests/test_collect_testeval_submission.py",
+      "first_line": 1,
+      "last_line": 381,
+      "sha256": "a0d1eb5c4014f2b6b1a2d0a67e96c413a17c8acea5ac4b4bef7e14434fbb6f6b"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "first_line": 1,
+      "last_line": 572,
+      "sha256": "72bd6c454e18a8af48e32864ff5a980bb6a4ee825845d7b6330d260c4d76732c"
+    },
+    {
+      "path": "tools/grade_testeval_submission.py",
+      "first_line": 1,
+      "last_line": 354,
+      "sha256": "bcf7fdbd9f75d69ada723fca4cef3d23906a3fc1fe133025cc30d9774dc92e8d"
+    }
+  ],
+  "public_task": 1805,
+  "profile_sha256": "a97da16e3271ed87664e25cb60d153dfc680bd0fc544465a3f1b35a5b7e4ee26",
+  "model_attempts": 0,
+  "native_stages_closed": 24,
+  "controls": {
+    "omitted": {
+      "prior_capture_sha256": "de0e42ea4531c9a1a867ff07f96042cf06bd0bd5b4ab899fbc5eeef644cb6a60",
+      "prior_complete": true,
+      "prior_detected": 1,
+      "revised_complete": false,
+      "revised_detected": null,
+      "reference": "pytest_snippet_mismatch",
+      "defect": "reference_inventory_unavailable"
+    },
+    "complete": {
+      "prior_capture_sha256": "06326a0b4537651cdbc7e2dcd5311d8813ae5e88afefe8d37f6604c7d9cf6527",
+      "prior_complete": true,
+      "prior_detected": 1,
+      "revised_complete": true,
+      "revised_detected": 1,
+      "reference": "passed",
+      "defect": "test_failed"
+    },
+    "mixed": {
+      "prior_capture_sha256": "8a8b4eef59597a08a93d50b13175a9fcdcef2cf0630c3a2e3f02c060b008c5a0",
+      "prior_complete": true,
+      "prior_detected": 1,
+      "revised_complete": true,
+      "revised_detected": 1,
+      "reference": "passed",
+      "defect": "test_failed"
+    },
+    "conditional": {
+      "prior_capture_sha256": "91ae34bb351b9e7cff3d00b5acf9a3081e39d853a81fe408975deb242ab2a5e6",
+      "prior_complete": false,
+      "prior_detected": 0,
+      "revised_complete": false,
+      "revised_detected": 0,
+      "reference": "passed",
+      "defect": "report_invalid"
+    }
+  },
+  "method": "Run four sealed submissions against the same reference and a program that retains leading zeros in nonzero integers. The check on 1a01 expects one distinct integer and observes two on the defect. Repeat after grading changes with identical handoffs. Recompute the original captures and compare all grade fields except capture hashes to the fresh run. The archive retains the revised native reports.",
+  "limits": "These developer controls measure module accounting. A collected case does not establish assertion quality or task compliance. No model or skill comparison was performed."
+}

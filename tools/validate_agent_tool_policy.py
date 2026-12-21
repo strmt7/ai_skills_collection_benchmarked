@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check mandatory development-tool routing without executing external providers."""
+"""Check development-tool routing without executing external providers."""
 
 from __future__ import annotations
 
@@ -7,12 +7,11 @@ import argparse
 import hashlib
 import json
 import os
+import stat
 from pathlib import Path
 from typing import Any
 
 import yaml
-from crawl4ai_capture import browser_url_matches, native_url_matches
-from search_semantic_corpus import SEARCH_LIMITS, verify_response
 
 ROOT = Path(__file__).resolve().parents[1]
 POLICY = "docs/agent-tools.md"
@@ -23,26 +22,29 @@ TOOLS = {
     "cocoindex-code-search": ".agents/skills/cocoindex-code-search/SKILL.md",
     "crawl4ai-research": ".agents/skills/crawl4ai-research/SKILL.md",
 }
-TRIGGERS = dict(zip(TOOLS, ("every_task", "broad_navigation", "web_research"), strict=True))
 GATE = "python tools/validate_agent_tool_policy.py --check --json"
 
 
 def policy_link(root: Path, parent: Path) -> str:
-    """Return the portable mandatory policy link for an agent entrypoint."""
+    """Return the portable policy link for an agent entrypoint."""
     relative = os.path.relpath(root / POLICY, parent).replace(os.sep, "/")
-    return f"[Mandatory agent tools]({relative})"
+    return f"[Agent tools]({relative})"
 
 
 def validate(root: Path) -> dict[str, Any]:
     errors: list[str] = []
 
+    def linked_path(part: Path) -> bool:
+        info = part.lstat()
+        return stat.S_ISLNK(info.st_mode) or bool(getattr(info, "st_file_attributes", 0) & 0x400)
+
     def read(name: str) -> str:
         path = root / name
         try:
+            # Check every component below the root, including the file itself.
+            depth = len(path.relative_to(root).parts)
             if not path.resolve().is_relative_to(root) or any(
-                part.is_symlink() or getattr(part.lstat(), "st_file_attributes", 0) & 0x400
-                for part in (path, *path.parents)
-                if part != root and part.is_relative_to(root)
+                linked_path(part) for part in (path, *path.parents[: depth - 1])
             ):
                 raise ValueError("external or linked policy resource")
             return path.read_text(encoding="utf-8")
@@ -53,9 +55,9 @@ def validate(root: Path) -> dict[str, Any]:
     policy = read(POLICY)
     agents = read("AGENTS.md")
     if policy_link(root, root) not in agents:
-        errors.append("AGENTS.md: mandatory agent-tool policy link missing")
-    if "Caveman, CocoIndex Code and Crawl4AI are mandatory" not in agents:
-        errors.append("AGENTS.md: mandatory three-tool directive missing")
+        errors.append("AGENTS.md: agent-tool policy link missing")
+    if "Agent tools are optional." not in agents:
+        errors.append("AGENTS.md: optional tool directive missing")
     for policy_path in (WORK_ORDER, SUBJECT_POLICY):
         if f"]({policy_path})" not in agents:
             errors.append(f"AGENTS.md: benchmark scope link missing to {policy_path}")
@@ -87,11 +89,11 @@ def validate(root: Path) -> dict[str, Any]:
                 errors.append(f"{path}: missing skill activation description")
             elif (
                 not isinstance(frontmatter.get("metadata"), dict)
-                or frontmatter["metadata"].get("mandatory") is not True
-                or frontmatter["metadata"].get("bypass_allowed") is not False
-                or frontmatter["metadata"].get("trigger") != TRIGGERS[name]
+                or frontmatter["metadata"].get("mandatory") is not False
+                or "bypass_allowed" in frontmatter["metadata"]
+                or frontmatter["metadata"].get("trigger") != "on_demand"
             ):
-                errors.append(f"{path}: mandatory activation contract changed")
+                errors.append(f"{path}: optional activation contract changed")
             if len(parts) != 3 or not parts[2].strip():
                 errors.append(f"{path}: empty skill instructions")
         except yaml.YAMLError as exc:
@@ -136,13 +138,19 @@ def validate(root: Path) -> dict[str, Any]:
                 continue
             seen.add(name)
             checked += 1
-            if policy_link(root, (root / name).parent) not in read(name):
-                errors.append(f"{name}: mandatory agent-tool policy link missing")
+            if f"{policy_link(root, (root / name).parent)} are optional." not in read(name):
+                errors.append(f"{name}: agent-tool policy link missing")
     except (ValueError, TypeError) as exc:
         errors.append(f"data/skills_catalog.json: {exc}")
     if policy_link(root, root / "included/agent-ready") not in read("included/agent-ready/README.md"):
-        errors.append("agent-ready README: mandatory agent-tool policy link missing")
-    return {"ok": not errors, "required_tools": list(TOOLS), "entrypoints_checked": checked, "errors": errors}
+        errors.append("agent-ready README: agent-tool policy link missing")
+    return {
+        "ok": not errors,
+        "required_tools": [],
+        "available_tools": list(TOOLS),
+        "entrypoints_checked": checked,
+        "errors": errors,
+    }
 
 
 def validate_execution(root: Path, path: Path) -> list[str]:
@@ -165,23 +173,30 @@ def validate_execution(root: Path, path: Path) -> list[str]:
         task = json.loads(path.read_text(encoding="utf-8"))
         if (
             type(task["schema_version"]) is not int
-            or task["schema_version"] != 1
+            or task["schema_version"] not in (1, 2)
+            or not Path(task["source_root"]).is_absolute()
             or Path(task["source_root"]).resolve() != root
         ):
             raise ValueError("execution receipt has a different schema or repository binding")
-        scope = task["task_scope"]
-        if (
-            not isinstance(scope, dict)
-            or set(scope) != {"broad_navigation", "web_research"}
-            or any(type(flag) is not bool for flag in scope.values())
-        ):
-            raise ValueError("task scope must explicitly classify both mandatory execution triggers")
-        caveman = task["caveman"]
-        if (
-            caveman["applied"] is not True
-            or caveman["skill_sha256"] != hashlib.sha256((root / TOOLS["caveman"]).read_bytes()).hexdigest()
-        ):
-            raise ValueError("Caveman application declaration is absent or bound to different instructions")
+        if task["schema_version"] == 2:
+            if set(task) - {"schema_version", "source_root", "caveman", "cocoindex_code", "crawl4ai"}:
+                raise ValueError("unknown tool or receipt field")
+            scope = {"broad_navigation": "cocoindex_code" in task, "web_research": "crawl4ai" in task}
+        else:
+            scope = task["task_scope"]
+            if (
+                not isinstance(scope, dict)
+                or set(scope) != {"broad_navigation", "web_research"}
+                or any(type(flag) is not bool for flag in scope.values())
+            ):
+                raise ValueError("task scope must explicitly classify both mandatory execution triggers")
+        if task["schema_version"] == 1 or "caveman" in task:
+            caveman = task["caveman"]
+            if (
+                caveman["applied"] is not True
+                or caveman["skill_sha256"] != hashlib.sha256((root / TOOLS["caveman"]).read_bytes()).hexdigest()
+            ):
+                raise ValueError("Caveman application declaration is absent or bound to different instructions")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return [f"execution receipt: {exc}"]
 
@@ -200,6 +215,8 @@ def validate_execution(root: Path, path: Path) -> list[str]:
 
     if scope["broad_navigation"]:
         try:
+            from search_semantic_corpus import SEARCH_LIMITS, verify_response
+
             record, search = linked("cocoindex_code")
             if not isinstance(search, dict):
                 raise ValueError("expected a native adapter search receipt")
@@ -235,6 +252,8 @@ def validate_execution(root: Path, path: Path) -> list[str]:
             errors.append(f"cocoindex_code: {exc}")
     if scope["web_research"]:
         try:
+            from crawl4ai_capture import browser_url_matches, native_url_matches
+
             record, crawl = linked("crawl4ai")
             if not isinstance(crawl, dict):
                 raise ValueError("expected one native Crawl4AI result object")
@@ -280,7 +299,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--check", action="store_true", help="Verify repository routing and all catalog entrypoints")
     parser.add_argument("--json", action="store_true", help="Emit a machine-readable envelope")
-    parser.add_argument("--execution-receipt", type=Path, help="Verify one task's mandatory tool evidence")
+    parser.add_argument("--execution-receipt", type=Path, help="Verify one task's tool evidence")
     return parser
 
 
@@ -306,12 +325,14 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     check_routing = args.check or args.execution_receipt is None
     result: dict[str, Any] = (
-        validate(root) if check_routing else {"required_tools": list(TOOLS), "entrypoints_checked": 0, "errors": []}
+        validate(root)
+        if check_routing
+        else {"required_tools": [], "available_tools": list(TOOLS), "entrypoints_checked": 0, "errors": []}
     )
     if args.execution_receipt:
         result["errors"].extend(validate_execution(root, args.execution_receipt))
     result["ok"] = not result["errors"]
-    success = "OK: mandatory agent-tool routing" if check_routing else "OK: mandatory task tool evidence"
+    success = "OK: agent-tool routing" if check_routing else "OK: task tool evidence"
     print(json.dumps(result, indent=2) if args.json else (success if result["ok"] else "\n".join(result["errors"])))
     return 0 if result["ok"] else 1
 

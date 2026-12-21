@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "202a0ccedd4e29117337f44b56fa5a06095689da",
+  "source_sha256": {
+    "docs/research-skillsbench-native.md": "d17b7cbc47baba4bc2b9106baeab2ac7c30b3b6f9530851175e6592f65c5c4eb"
+  },
+  "artifacts": {
+    "tests.json": "a2a60bea3fa8d11bb9df3e8d9f0666fb24810d71475cad4f3be6b2c7f99b97fc",
+    "observations.json": "051b09bd129e3120ef8abd11d54b4c21d166fbed471aacb10cd65f696d9f56d7",
+    "packages.sha256": "88eb1ce69b37371ba74f72294ad85f2209d7038b8dbb283f7ee611643266b6ad"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 28
+    },
+    "Linux": {
+      "passed": 28
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Two separate offline producer and verifier runs with the required system Graphviz package. Identical inventories were verified for each submission and both runs. Test totals refer to verifier regressions. No model attempts."
+}

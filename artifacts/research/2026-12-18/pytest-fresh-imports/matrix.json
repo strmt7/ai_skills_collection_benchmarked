@@ -1,0 +1,90 @@
+{
+  "3.11.18": {
+    "previous": {
+      "product-plain-changed": "passed",
+      "product-plain-valid": "passed",
+      "product-rewrite-changed": "passed",
+      "product-rewrite-valid": "passed",
+      "test-plain-changed": "passed",
+      "test-plain-valid": "passed",
+      "test-rewrite-changed": "failed assertion",
+      "test-rewrite-valid": "passed"
+    },
+    "updated": {
+      "product-plain-changed": "failed assertion",
+      "product-plain-valid": "passed",
+      "product-rewrite-changed": "failed assertion",
+      "product-rewrite-valid": "passed",
+      "test-plain-changed": "failed assertion",
+      "test-plain-valid": "passed",
+      "test-rewrite-changed": "failed assertion",
+      "test-rewrite-valid": "passed"
+    }
+  },
+  "3.12.16": {
+    "previous": {
+      "product-plain-changed": "passed",
+      "product-plain-valid": "passed",
+      "product-rewrite-changed": "passed",
+      "product-rewrite-valid": "passed",
+      "test-plain-changed": "passed",
+      "test-plain-valid": "passed",
+      "test-rewrite-changed": "failed assertion",
+      "test-rewrite-valid": "passed"
+    },
+    "updated": {
+      "product-plain-changed": "failed assertion",
+      "product-plain-valid": "passed",
+      "product-rewrite-changed": "failed assertion",
+      "product-rewrite-valid": "passed",
+      "test-plain-changed": "failed assertion",
+      "test-plain-valid": "passed",
+      "test-rewrite-changed": "failed assertion",
+      "test-rewrite-valid": "passed"
+    }
+  },
+  "3.13.18": {
+    "previous": {
+      "product-plain-changed": "passed",
+      "product-plain-valid": "passed",
+      "product-rewrite-changed": "passed",
+      "product-rewrite-valid": "passed",
+      "test-plain-changed": "passed",
+      "test-plain-valid": "passed",
+      "test-rewrite-changed": "failed assertion",
+      "test-rewrite-valid": "passed"
+    },
+    "updated": {
+      "product-plain-changed": "failed assertion",
+      "product-plain-valid": "passed",
+      "product-rewrite-changed": "failed assertion",
+      "product-rewrite-valid": "passed",
+      "test-plain-changed": "failed assertion",
+      "test-plain-valid": "passed",
+      "test-rewrite-changed": "failed assertion",
+      "test-rewrite-valid": "passed"
+    }
+  },
+  "3.14.10": {
+    "previous": {
+      "product-plain-changed": "passed",
+      "product-plain-valid": "passed",
+      "product-rewrite-changed": "passed",
+      "product-rewrite-valid": "passed",
+      "test-plain-changed": "passed",
+      "test-plain-valid": "passed",
+      "test-rewrite-changed": "failed assertion",
+      "test-rewrite-valid": "passed"
+    },
+    "updated": {
+      "product-plain-changed": "failed assertion",
+      "product-plain-valid": "passed",
+      "product-rewrite-changed": "failed assertion",
+      "product-rewrite-valid": "passed",
+      "test-plain-changed": "failed assertion",
+      "test-plain-valid": "passed",
+      "test-rewrite-changed": "failed assertion",
+      "test-rewrite-valid": "passed"
+    }
+  }
+}

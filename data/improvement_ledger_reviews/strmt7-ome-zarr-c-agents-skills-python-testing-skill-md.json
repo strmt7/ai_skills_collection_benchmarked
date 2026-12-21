@@ -1,0 +1,28 @@
+{
+  "base_phases_sha256": "250aa9d8d3df38e7ff793cca1fb28b3f87ef6a96d2305a2b23d0c096d6c40186",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-15/python-delivery-contracts/review.json",
+          "sha256": "578fd660dfcbcc73115b2675a2183c30df7f8513e5091f09932677844b72fb0b"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Full entrypoint. The pinned comparator and test grouping are project-specific. It does not specify how to compare order, duplicate counts, input mutation or errors.",
+          "sha256": "28813a1a5f2a865cb648be6e82682075bc8924492355e06e7ccdec6a4b5d40b3",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+    "skill_dir_sha256": "4b05c357124a95c44129b09d959310f888ffbf9a4bbca3d3a8cf7fba506f1cb5",
+    "skill_file_sha256": "28813a1a5f2a865cb648be6e82682075bc8924492355e06e7ccdec6a4b5d40b3"
+  }
+}

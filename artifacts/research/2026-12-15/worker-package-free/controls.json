@@ -1,0 +1,201 @@
+{
+  "direct": {
+    "result": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "533d97422601f8fe33ce2e1f9687ec785e0f1dfc432563c92361672d66e71958",
+      "controller_sha256": "3d7e044bf218b05475e90df980ed1e2eb199a0a262764a893e0d6ee3abd01c13",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "dc514d75347f830a23581f9112bc7ab3da1588e1",
+        "skills": 35,
+        "files": 345,
+        "sha256": "52d1b8aa510451e9a4f6e03b921f7b875a30a4818b995e602487994339985103",
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 38,
+        "repeat": 38,
+        "removed": 0
+      },
+      "packet_sha256": "a19e46e8019db3b6a11357b19b2ec5369596ff151d692d19a8aa0c882fb6dcd8",
+      "responses_sha256": "5c89d3a1def1e56bf750109d35657dbeba60fa36ab641ae4228f169997079950",
+      "stage_sha256": "61b6b6f9c9d1368205721f8e68d307e07755c888c4572126a6a6db976bb42ed0",
+      "container_sha256": "6dce5887c22df3aa96e339af597dadf1b329bb0bc57d87b66c07866b7fb3582f",
+      "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+      "resources": {
+        "memory_bytes": 1073741824,
+        "tmpfs_bytes": 536870912,
+        "pids_limit": 80,
+        "executable_workspace": true,
+        "task_workspace": false,
+        "repository_workspace": true,
+        "cpu_count": 1,
+        "repository_bytes": 134217728,
+        "repository_executable": true
+      },
+      "requests_sha256": "18c37999ca587bde1a213206e028c2fd935faa82432ea644f3c41597b003765f",
+      "package_free": {
+        "counts": {
+          "empty": 0
+        },
+        "packet_sha256": "df74f3a04502a777ebd2e6ae0b171b604ac2d9dd5546281a461977773ea8ecef",
+        "responses_sha256": "b47832ad21adc8babe46fcfb3bfb9fefbea76458871c2e5cd56d362f5df7ac47",
+        "stage_sha256": "e08a651bbe8bb6539ca12e86ae9e7f5f9102dfa0c36ec4160b1717a33e05eadb",
+        "container_sha256": "dc7794e24aa6b3ee984a2fc6dc4bffbf12aab5ccf1f62099ed65e8141b8acc63",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "memory_bytes": 1073741824,
+          "tmpfs_bytes": 536870912,
+          "pids_limit": 80,
+          "executable_workspace": true,
+          "task_workspace": false,
+          "repository_workspace": true,
+          "cpu_count": 1,
+          "repository_bytes": 134217728,
+          "repository_executable": true
+        },
+        "requests_sha256": "ffcfc949fa3ff441e05db0196b8c76ebc7eea63a70ee80d3f75f66268df44deb"
+      },
+      "request_control": {
+        "skill": "pytest-split-coverage",
+        "entry_sha256": "47ab442de87af88e9b07c0881fb59c913819c66bc1df5d3573984842d3f3710b",
+        "distinct_sessions": 10,
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "max",
+        "source_sha256": {
+          "_worker_prompt_probe.py": "00cbf0f8e39478bd29b4becaf5df290c9321b2e9452846dc5d479d05c0537a2c",
+          "_trial_prompt_peer.py": "7b068765042eb371f6af3950d622bbf3e8b17af26a9fb2eca72f3f2ea3ec4fa5",
+          "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+          "_worker_request_check.py": "70bcec9e308c944e66137efff96d08513f779fc6296acbbcccfb5359237894a1",
+          "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+        }
+      }
+    },
+    "rejected": {
+      "container": "Workers must have distinct containers and staged inputs",
+      "resources": "Workers must have matching images and resources",
+      "image": "Workers must have matching images and resources",
+      "cleanup": "Incomplete lease or input receipt",
+      "packet": "Workers must have distinct containers and staged inputs",
+      "extra_file": "Unexpected files in the package-free worker",
+      "helper": "Unexpected files in the package-free worker",
+      "worker": "Unexpected files in the package-free worker",
+      "no_baseline": "Request control selection differs from the capture",
+      "replay": "Native request reused a session, turn or context window",
+      "missing_phase": "Incomplete request control",
+      "diagnostic": "Unexpected client events in scripted control",
+      "same_installation": "Expected distinct installations and equivalent client settings",
+      "drift": "Expected distinct installations and equivalent client settings",
+      "instructions": "Package-free messages differ from the staged baseline"
+    }
+  },
+  "library": {
+    "result": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "533d97422601f8fe33ce2e1f9687ec785e0f1dfc432563c92361672d66e71958",
+      "controller_sha256": "3d7e044bf218b05475e90df980ed1e2eb199a0a262764a893e0d6ee3abd01c13",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "dc514d75347f830a23581f9112bc7ab3da1588e1",
+        "skills": 35,
+        "files": 358,
+        "sha256": "4094ca4616ce001785058a9d38bee989fee1d56bcec50150f8b5d92fc291c417",
+        "library": true,
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 4,
+        "repeat": 4,
+        "removed": 0
+      },
+      "packet_sha256": "f6b0edd7bd1fd313b8a9754d90bceffa816505fdfd5e63f0bc280276a3b53196",
+      "responses_sha256": "ea8d4ffd49585b2f626ddcb9fcad9f3be5b075b3c99660dd97bb5072f45653f1",
+      "stage_sha256": "a8dfba3c9a02dfedcd61ed9895bdd381e3c04d35e710847bf844231f7aea1530",
+      "container_sha256": "362053627742630c49cf5e84a1b9433c587724a9ff1745a8c2cf56650d5ffe38",
+      "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+      "resources": {
+        "memory_bytes": 1073741824,
+        "tmpfs_bytes": 536870912,
+        "pids_limit": 80,
+        "executable_workspace": true,
+        "task_workspace": false,
+        "repository_workspace": true,
+        "cpu_count": 1,
+        "repository_bytes": 134217728,
+        "repository_executable": true
+      },
+      "requests_sha256": "3694af7c1d0cd502ec4aa03f160da2f2185cc335faecca66013cb1c88bbb27f9",
+      "package_free": {
+        "counts": {
+          "empty": 0
+        },
+        "packet_sha256": "df74f3a04502a777ebd2e6ae0b171b604ac2d9dd5546281a461977773ea8ecef",
+        "responses_sha256": "51e23863998e831e5d35d258c81749b274b8214da51f124ea9c3d5fb7beaecf6",
+        "stage_sha256": "19143fd47da4331fda5fcc2d29cc137b35b3d2828fefe19fb9fedfb38085edb1",
+        "container_sha256": "46088d8e3b1f4f98e3208c04bd9a2fa3079f1825cf84f68ce213d745ec8cb521",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "memory_bytes": 1073741824,
+          "tmpfs_bytes": 536870912,
+          "pids_limit": 80,
+          "executable_workspace": true,
+          "task_workspace": false,
+          "repository_workspace": true,
+          "cpu_count": 1,
+          "repository_bytes": 134217728,
+          "repository_executable": true
+        },
+        "requests_sha256": "4663047ebeead1be97bb913efce953be6f583dba37af10cd2fbb2408cb297046"
+      },
+      "request_control": {
+        "skill": "skill-library",
+        "entry_sha256": "8002dec1d07699ecd34778dd8d5ecd24e20d3d7839e94238d22f93459250dde2",
+        "distinct_sessions": 10,
+        "requested_model": "gpt-6.2-sol",
+        "requested_effort": "max",
+        "source_sha256": {
+          "_worker_prompt_probe.py": "00cbf0f8e39478bd29b4becaf5df290c9321b2e9452846dc5d479d05c0537a2c",
+          "_trial_prompt_peer.py": "7b068765042eb371f6af3950d622bbf3e8b17af26a9fb2eca72f3f2ea3ec4fa5",
+          "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+          "_worker_request_check.py": "70bcec9e308c944e66137efff96d08513f779fc6296acbbcccfb5359237894a1",
+          "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+        }
+      }
+    },
+    "rejected": {
+      "container": "Workers must have distinct containers and staged inputs",
+      "resources": "Workers must have matching images and resources",
+      "image": "Workers must have matching images and resources",
+      "cleanup": "Incomplete lease or input receipt",
+      "packet": "Workers must have distinct containers and staged inputs",
+      "extra_file": "Unexpected files in the package-free worker",
+      "helper": "Unexpected files in the package-free worker",
+      "worker": "Unexpected files in the package-free worker",
+      "no_baseline": "Request control selection differs from the capture",
+      "replay": "Native request reused a session, turn or context window",
+      "missing_phase": "Incomplete request control",
+      "diagnostic": "Unexpected client events in scripted control",
+      "same_installation": "Expected distinct installations and equivalent client settings",
+      "drift": "Expected distinct installations and equivalent client settings",
+      "instructions": "Package-free messages differ from the staged baseline"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "0c7fe7994e1db74a7955780360cc68ace474d1e1",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "fc44022277ee9219ab5ba6b9d84f91733c6fcd94acf6394afb9c904baa09021a",
+    "docs/native-source-topology.md": "6e8b4f3e2fd208e243feaaf62a0a279231a6bb9ea204b84e3425c68535800c62",
+    "tests/test_grade_swe_skills_submission.py": "a528afc8908ead7cbccf155509ca180846949c8d998b571982b74d704f5d90b3",
+    "tests/test_verify_swe_skills_bench_pytest_result.py": "8feeaf34cd2f89cc8547c34f5950e15453712c5f348d4c2aaeb12d11e45e18ed",
+    "tests/test_transfer_benchmark_topology.py": "c15c75a56de922b6d2ce422111df2d47816e16f232df6dad92a6972396dd38a2",
+    "tests/test_transfer_benchmark_submission.py": "bb33b44f52c42fa7de108ed9d3a39fa93309e8b7390f61ff0a31371382ba5a30",
+    "tools/transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+    "tools/transfer_benchmark_topology.py": "a24bd8f5fefce11fe3d3213c0721f2ecbd44991d3745679c6840e52f6fb84236",
+    "tools/_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "tools/grade_swe_skills_submission.py": "dd73ddfedb00405433d4bdd5bf9afe998c41f3cfaa81209208f286c0f0e50245",
+    "tools/verify_swe_skills_bench_pytest_result.py": "2b3f917fd9cd7edba89555d0fd2474c124d7d8d60dbf53ad45754b7e9b558f64",
+    "artifacts/research/2026-12-20/gitlab-worker-transfer/review.json": "05acba9a65343fa1c8586c4460da95009449c9196f54580bec08996bb096c9c2",
+    "artifacts/research/2026-12-13/gitlab-offline-inputs/controls.json": "680cb05cf67275014ce68581ae19742010051b23e3e9537870578a8b5f5e896a"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_grade_swe_skills_submission.py tests/test_verify_swe_skills_bench_pytest_result.py tests/test_transfer_benchmark_topology.py tests/test_transfer_benchmark_submission.py",
+  "platforms": {
+    "Windows": {
+      "passed": 146,
+      "skipped": 32
+    },
+    "Linux": {
+      "passed": 178
+    }
+  },
+  "conditions": {
+    "pristine": {
+      "tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+      "submission": "e558cf1580ac2f860f3e4336391f9fa9f445e066ac0a0f86104f10c0b47a6d6d",
+      "passed": 0,
+      "total": 23,
+      "failed": 23,
+      "skipped": 0,
+      "score": 0.0,
+      "evidence": {
+        "inventory": "f789e5e81e4d6ab9870649805a2a26ce9b3476f3ffa2dbbfc27a0b6e6bb546b7",
+        "console": "3127cc6e19d1136e528bfe91c0e6fb1923d7f0784f13da3f3d696dc1f73b530a",
+        "junit": "2b191905d7fba8968f70132921ff9887aecf8ec95f65e20a20dff724c1576c11",
+        "publisher": "a8a774c70d13ae42f2abd75cb6ae0ebac61e3821a497dcbaa4990b95c841cc2b"
+      },
+      "packet": "e26a9ad7cf6e5123d22614b23dbd9db06713a0748b72cbbe6943c913b5fe7313",
+      "scorer_packet": "c50a4d7a2ba14df7d6db421909b0ae562bbc89197de1a79428a72721095eba13",
+      "rejected_mixed_streams": [
+        "console",
+        "junit",
+        "publisher"
+      ]
+    },
+    "reference": {
+      "tree": "13dc4c9e157a7d7f5e55235f92c5a8ada01b57aa",
+      "submission": "e44f369679306a2d83fd492d36d5c8948dc8ab2415bda1c4e793001bfdebb0c1",
+      "passed": 23,
+      "total": 23,
+      "failed": 0,
+      "skipped": 0,
+      "score": 1.0,
+      "evidence": {
+        "inventory": "f789e5e81e4d6ab9870649805a2a26ce9b3476f3ffa2dbbfc27a0b6e6bb546b7",
+        "console": "37ead037a6359aa536460486b59d03b377099b7f497e3c162eb0ef580e9ba638",
+        "junit": "4772be87d184944b39632a71d4efbeb21dbc8b49df9d497b6222aa5987ba76f9",
+        "publisher": "f2d045619a872a5158d33c315c799565b3531e2b3b72c2575373d5fe1b00c5b1"
+      },
+      "packet": "9fb64e62251ffbac67cf8fdd15fc845915ae691ddb0405153b51ac81f10903c0",
+      "scorer_packet": "77bba79e6f2b19b16322f7917142e87c43d8acc333986e56d792274c1c8d8e8f",
+      "rejected_mixed_streams": [
+        "console",
+        "junit",
+        "publisher"
+      ]
+    }
+  },
+  "resources": {
+    "memory_bytes": 8589934592,
+    "tmpfs_bytes": 5033164800,
+    "pids_limit": 96,
+    "executable_workspace": true,
+    "task_workspace": false,
+    "repository_workspace": true,
+    "cpu_count": 3,
+    "repository_bytes": 738197504,
+    "repository_executable": false
+  },
+  "lock_sha256": "cd09f53d7952498cc91f6747674218d6c49276db432087bf7a5300432395a1be",
+  "system_sha256": "407efcaa16c725e74f7952628ca38b42ef8aa96927cc0efa11ac58f11c93925c",
+  "image_id": "sha256:44c605245df138af5788a5b99e20327e0450a4670550d0fcc3474880a1f6d06e",
+  "closed_workers": 5,
+  "interrupted_before_grading": 1,
+  "scope": "Each archived transfer was independently restored, built offline and checked before and after the original GitLab verifier. A separate publisher worker mapped each run. All case outcomes agreed with the shared build. One earlier pristine attempt stopped during restoration without a grade. Its closed lease is included. These controls used condition-specific JUnit filenames under /tmp and the standalone mapper. Production invocation admission, model execution and skill effectiveness remain unqualified."
+}

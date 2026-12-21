@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-replies/findings.md",
+          "sha256": "05f36f0edca30939e988138d695109c557d4a894d855aa9523d8042228ad4fb5"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed all five example tones and comparison output. Checked how causal claims, resolution states, timing and obligations can drift between variants.",
+          "sha256": "7018977304cd70d3bf63c0bd5b2424bcc293e2c408f15ba81707b65d5f391221",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-tone-rewrite/SKILL.md",
+          "sha256": "28e942399bcd505368da044d48e1bc6774c883cc321b8d6c25a9a65413dcca42"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "02835a7c5c9d9c3aee05ae53a5694d4f02c53079f83df5c0feea27df6269b474",
+    "skill_file_sha256": "7018977304cd70d3bf63c0bd5b2424bcc293e2c408f15ba81707b65d5f391221"
+  }
+}

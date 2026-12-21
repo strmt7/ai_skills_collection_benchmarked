@@ -132,6 +132,23 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
         }
 
 
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``build_crawl4ai_wheel_linux.py``.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", required=True, type=Path, help="Exact pinned upstream source archive")
+    parser.add_argument("--stage", required=True, type=Path, help="A new stage under the checkout's .venv directory")
+    parser.add_argument("--uv", type=Path, default=Path(shutil.which("uv") or "uv"))
+    parser.add_argument("--uv-cache", type=Path)
+    parser.add_argument("--offline", action="store_true", help="Use the complete cached build dependency graph")
+    return parser
+
+
 def main(argv: list[str] | None = None) -> int:
     """Build and verify the pinned Linux crawler wheel.
 
@@ -151,12 +168,7 @@ def main(argv: list[str] | None = None) -> int:
     SystemExit
         If argparse displays help or rejects the normal command arguments.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", required=True, type=Path, help="Exact pinned upstream source archive")
-    parser.add_argument("--stage", required=True, type=Path, help="A new stage under the checkout's .venv directory")
-    parser.add_argument("--uv", type=Path, default=Path(shutil.which("uv") or "uv"))
-    parser.add_argument("--uv-cache", type=Path)
-    parser.add_argument("--offline", action="store_true", help="Use the complete cached build dependency graph")
+    parser = build_parser()
     try:
         result = build(parser.parse_args(argv))
     except (

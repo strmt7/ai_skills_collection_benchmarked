@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "68e14622f803b339063a974da5e9031aa944a43d",
+  "package_source_tree": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "4ebd13a8c7ff15ac2ca17b6ab8c5faa4322c3fdad44e6fcadaef48049eb3e839",
+    "included/improved/skills/fastapi-router-contracts/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "329f2f953da24a0f90669c24e6ed46521e1692c98c986f2aeeda84912d6362cb",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "f00e6608ff3219e54a650ad24f4c7e9b42c9b3dc331a9593041e6bd3079d4bef",
+    "included/improved/skills/fastapi-router-contracts/provenance/original-SKILL.md": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742",
+    "included/improved/skills/pydantic-partial-updates/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "32861c607129dafed371aed369d0f182cde7c376d4564e2dc81b1a05e74ab1b2",
+    "included/improved/skills/pydantic-partial-updates/examples/bounds.py": "58605da09aa2bbb6acabe9a0b3285238b78dfda073be2ad6bc22e921ddb7d7a2",
+    "included/improved/skills/pydantic-partial-updates/provenance/original-SKILL.md": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043"
+  },
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/fastapi-router-contracts/examples/books.py",
+      "first_line": 1,
+      "last_line": 113,
+      "sha256": "f00e6608ff3219e54a650ad24f4c7e9b42c9b3dc331a9593041e6bd3079d4bef"
+    },
+    {
+      "path": "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+      "first_line": 1,
+      "last_line": 49,
+      "sha256": "58605da09aa2bbb6acabe9a0b3285238b78dfda073be2ad6bc22e921ddb7d7a2"
+    },
+    {
+      "path": "artifacts/research/2026-12-15/partial-update-contracts/check_contracts.py",
+      "first_line": 1,
+      "last_line": 137,
+      "sha256": "bd05a08527f35056c1bf7332126c56b796ef46d28d9fd97f0037dc370e3378c6"
+    },
+    {
+      "path": "artifacts/research/2026-12-15/partial-update-contracts/verify.py",
+      "first_line": 1,
+      "last_line": 63,
+      "sha256": "81f3cabe5caddde18e28205f276c5d700f2b1f53efcd1e2d9521000b217b5c80"
+    },
+    {
+      "path": "artifacts/research/2026-12-15/partial-update-contracts/probes.py",
+      "first_line": 1,
+      "last_line": 118,
+      "sha256": "93eb9ef8c37ee2bc16cef0dcc2c73e8dbf37206f0946e1d3f1da685fdf6d8a36"
+    }
+  ],
+  "range_scope": "Two installed examples and three study programs.",
+  "artifacts": {
+    "check_contracts.py": "bd05a08527f35056c1bf7332126c56b796ef46d28d9fd97f0037dc370e3378c6",
+    "verify.py": "81f3cabe5caddde18e28205f276c5d700f2b1f53efcd1e2d9521000b217b5c80",
+    "probes.py": "93eb9ef8c37ee2bc16cef0dcc2c73e8dbf37206f0946e1d3f1da685fdf6d8a36",
+    "controls.json": "fafe37bb655de46f6e461f7153b26ae7c8e83f00baa7b945980f9952d3d0d24d",
+    "requirements.lock": "c1cc4184f77cabff17e5607ad47798c015a14f4d4a17e24966b35f3e0dac566d",
+    "REPRODUCE.md": "d7805be4d04a834d2484f5472daf4150b52d67404cf5a7952e9b03fc7380833b",
+    "delivery.json": "0645b68904a9186cafa4ee0803a3b909563dd488b70d2a11d9e012369164b3e5"
+  },
+  "model_attempts": 0,
+  "scope": "Pydantic partial updates and mounted FastAPI response contracts. The package source identifier is a private tree.",
+  "sources": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "intended_url": "https://fastapi.tiangolo.com/tutorial/body-updates/",
+      "native_result_sha256": "6d13ab867a9ae2a92d5dfbc291c8afe5ee747545e1f358dbc2aef8d2982c58cc",
+      "status_code": 200
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "intended_url": "https://pydantic.dev/docs/validation/latest/api/pydantic/base_model/",
+      "native_result_sha256": "01a35689f3aca0a61713be3df0e080f22603c2dfffe5ed10ae5b87b3d2191082",
+      "status_code": 200
+    }
+  ],
+  "upstream_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+  "upstream_sha256": {
+    "LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "fastapi-router-py/SKILL.md": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742",
+    "fastapi-router-py/assets/template.py": "e0bedb61bcf5174b986b92f8f57ff96ac1cdda49c1f3d6e4d198d1861571e1ed",
+    "fastapi-router-py/references/acceptance-criteria.md": "89db6427e264c828c0db3de069164c5eee69893b3241b102186957784304075f",
+    "pydantic-models-py/SKILL.md": "b8c95902cfa0c9d703ebba2f7449e3e15c68637b7b94a102804ae4ef71f703ce",
+    "pydantic-models-py/assets/template.py": "d4bc3052ee85670e5e6b63c56a1c282dc3d361021607b93b815cf2467f0b5e28",
+    "pydantic-models-py/references/acceptance-criteria.md": "b0909dd14874c08b38d5727ad1099eed4738b105083fe88e6ce6892335443af0"
+  },
+  "method": "Compared each upstream resource with the catalog after normalization. Ran framework probes, tested both extracted layouts and checked four faults in separate temporary copies. See REPRODUCE.md.",
+  "observations": [
+    "Updating a copy skipped the interval validator. Filtering out defaults lost explicit zero and null values. A required nullable field still required a key.",
+    "A synchronous route ran outside the event loop thread. The response schema followed the return annotation without an explicit response model.",
+    "Nine tests passed on each of four Windows Python versions in both layouts. The four faults triggered their expected assertions on all four versions.",
+    "The 37-entry packages reproduced exactly. Offline discovery passed in each layout. Two scripted direct request checks covered 32 sessions and rejected 48 alterations. Six temporary containers closed."
+  ],
+  "limits": "These examples use a flat mapping and a single-process shelf. Nested merge rules, database isolation and model efficacy require separate evidence."
+}

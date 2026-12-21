@@ -275,6 +275,77 @@ def test_planned_order_breakdown_preserves_task_and_unscored_counts():
     assert result["tasks"][1]["outcomes_by_planned_order"]["candidate_first"] == dict.fromkeys(summary_core.OUTCOMES, 0)
 
 
+def _order_summary(*cases):
+    reports = []
+    configs = []
+    for index, (baseline, candidate, orders) in enumerate(cases):
+        reports.append(report(str(index), baseline, candidate))
+        configs.append(
+            {
+                "conditions": DEFINITIONS,
+                "planned_order": [
+                    {"repetition": i, "conditions": ["default", "candidate"] if first else ["candidate", "default"]}
+                    for i, first in enumerate(orders, 1)
+                ],
+            }
+        )
+    return summary_core.summarize_planned_order(reports, configs, "candidate")["equal_task_and_order_weight"]
+
+
+def test_balancing_order_removes_an_apparent_gain_from_unequal_repetitions():
+    passed, failed = "task_passed", "task_failed"
+    # Whoever goes second always wins. The candidate runs second three times out of four.
+    unequal = ([failed] * 3 + [passed], [passed] * 3 + [failed], [True] * 3 + [False])
+    balanced = _order_summary(unequal)
+    assert balanced["mean_difference"] == balanced["lower"] == balanced["upper"] == summary_core.fraction(Fraction(0))
+    # Each task has equal weight regardless of how many repetitions it contributed.
+    result = _order_summary(unequal, ([failed, failed], [passed, passed], [True, False]))
+    assert result["mean_difference"] == summary_core.fraction(Fraction(1, 2))
+    assert result["tasks_missing_an_order"] == 0
+
+
+def test_absent_order_remains_unknown_even_with_an_observed_win():
+    result = _order_summary((["task_failed"], ["task_passed"], [True]))
+    assert result["tasks_missing_an_order"] == 1
+    assert result["mean_difference"] is None
+    assert result["lower"] == summary_core.fraction(Fraction(0))
+    assert result["upper"] == summary_core.fraction(Fraction(1))
+
+
+def test_opposite_orders_on_different_tasks_do_not_fill_missing_cells():
+    result = _order_summary(
+        (["task_failed"], ["task_passed"], [True]),
+        (["task_passed"], ["task_failed"], [False]),
+    )
+    assert result["tasks_missing_an_order"] == 2
+    assert result["mean_difference"] is None
+    assert result["lower"] == summary_core.fraction(Fraction(-1, 2))
+    assert result["upper"] == summary_core.fraction(Fraction(1, 2))
+
+
+@pytest.mark.parametrize(("field", "value"), [("repetition", True), ("repetition", 0), ("candidate_status", "unknown")])
+def test_invalid_order_evidence_cannot_be_treated_as_missing(field, value):
+    task = report("a", ["task_passed"], ["task_failed"])
+    task["block_comparison"]["comparisons"]["candidate"]["blocks"][0][field] = value
+    config = {"conditions": DEFINITIONS, "planned_order": [{"repetition": 1, "conditions": ["default", "candidate"]}]}
+    with pytest.raises(ValueError, match="order"):
+        summary_core.summarize_planned_order([task], [config], "candidate")
+
+
+def test_order_bounds_match_all_completions_of_unscored_attempts():
+    statuses = ("task_failed", "task_passed", "timed_out")
+    for row in itertools.product(statuses, repeat=6):
+        bounds = _order_summary((row[:3], row[3:], [False, True, True]))
+        possible = []
+        choices = [(0, 1) if s == "timed_out" else (int(s == "task_passed"),) for s in row]
+        for a, b, c, x, y, z in itertools.product(*choices):
+            possible.append(Fraction(x - a, 2) + Fraction(y + z - b - c, 4))
+        assert bounds["lower"] == summary_core.fraction(min(possible))
+        assert bounds["upper"] == summary_core.fraction(max(possible))
+        expected = possible[0] if len(possible) == 1 else None
+        assert bounds["mean_difference"] == summary_core.fraction(expected)
+
+
 def test_planned_order_is_relative_to_each_candidate_in_multi_condition_block():
     item = report("a", ["task_failed"], ["task_passed"])
     item["attempts"].append({"repetition": 1, "condition": "other", "status": "task_passed", "usage": None})
@@ -841,6 +912,371 @@ def test_boolean_and_integer_condition_parameters_are_not_equivalent():
         summary_core.aggregate([first, second], [yes, one])
 
 
+def test_minimum_omissions_matches_all_nonempty_remainders():
+    for size in range(1, 7):
+        for values in itertools.combinations_with_replacement(map(Fraction, ("-1", "-1/4", "0", "1/3", "1")), size):
+            expected = min(
+                (
+                    size - kept
+                    for kept in range(1, size + 1)
+                    for subset in itertools.combinations(values, kept)
+                    if sum(subset) <= 0
+                ),
+                default=None,
+            )
+            assert target._minimum_omissions(list(values)) == expected
+
+
+def test_omissions_keep_equal_task_weight_and_bound_unscored_outcomes():
+    passed, failed = "task_passed", "task_failed"
+    reports = [report(key, [failed] * n, [passed] * n) for n, key in enumerate("abcd", 1)]
+    reports.append(report("e", [passed], ["harness_error"]))
+    result = summary_core.aggregate(reports, [DEFINITIONS] * len(reports))
+    spaces = {"x": ["a", "b", "c"], "y": ["d"], "z": ["e"]}
+    pair = target._paired_influence(result, spaces, 2500)["default"]["candidate"]
+    assert pair["minimum_omissions"] == {
+        "margin_bps": 2500,
+        "lower": {"tasks": 3, "workspaces": 1},
+        "upper": {"tasks": 4, "workspaces": 2},
+    }
+    one = target._paired_influence(result, {"all": list("abcde")}, 6000)["default"]["candidate"]
+    assert one["minimum_omissions"]["lower"] == {"tasks": 0, "workspaces": 0}
+    assert one["minimum_omissions"]["upper"] == {"tasks": 3, "workspaces": None}
+
+
+def test_omission_margin_cli_preserves_all_existing_fields(capsys):
+    plan = (
+        Path(__file__).resolve().parents[1]
+        / "benchmarks/agent-effectiveness/development/multi-task-historical-example.json"
+    )
+    args = ["--plan", str(plan), "--cache-breakdown", "--attempt-subset-size", "2"]
+    assert target.main(args) == 0
+    old = json.loads(capsys.readouterr().out)
+    assert target.main([*args, "--omission-margin-bps", "0"]) == 0
+    current = json.loads(capsys.readouterr().out)
+    for comparisons in current["paired_influence"].values():
+        for pair in comparisons.values():
+            assert pair.pop("minimum_omissions") == {
+                "margin_bps": 0,
+                "lower": {"tasks": 0, "workspaces": 0},
+                "upper": {"tasks": 0, "workspaces": 0},
+            }
+    assert current == old
+    for invalid in ("-1", "10001"):
+        assert target.main(["--plan", str(plan), "--omission-margin-bps", invalid]) == 1
+        assert "basis points" in json.loads(capsys.readouterr().out)["error"]
+    with pytest.raises(ValueError, match="basis points"):
+        target.run_plan(plan, omission_margin_bps=True)
+
+
+def test_influence_exposes_a_workspace_that_reverses_the_task_average():
+    passed, failed = "task_passed", "task_failed"
+    reports = [
+        report("a", [failed] * 5, [passed] * 5),
+        report("b", [failed], [passed]),
+        report("c", [failed], [passed]),
+        report("d", [passed], [failed]),
+        report("e", [passed], [failed]),
+    ]
+    spaces = {"x": ["a", "b", "c"], "y": ["d"], "z": ["e"]}
+    result = summary_core.aggregate(reports, [DEFINITIONS] * len(reports))
+    diagnostic = target._paired_influence(result, spaces)["default"]["candidate"]
+    assert result["comparisons"]["candidate"]["equal_task_weight_mean_difference"] == summary_core.fraction(
+        Fraction(1, 5)
+    )
+    assert diagnostic["equal_workspace_weight"]["mean_difference"] == summary_core.fraction(Fraction(-1, 3))
+    assert diagnostic["omitting_workspace"]["x"]["mean_difference"] == summary_core.fraction(Fraction(-1))
+    for task, estimate in diagnostic["omitting_task"].items():
+        expected = summary_core.fraction(Fraction(0) if task in spaces["x"] else Fraction(1, 2))
+        assert estimate["mean_difference"] == estimate["lower"] == estimate["upper"] == expected
+    reversed_plan = summary_core.aggregate(reports[::-1], [DEFINITIONS] * len(reports))
+    assert diagnostic == target._paired_influence(reversed_plan, dict(reversed(spaces.items())))["default"]["candidate"]
+
+
+def test_influence_preserves_missing_outcomes_only_in_the_remaining_pair():
+    passed, failed, missing = "task_passed", "task_failed", "harness_error"
+    first, definitions = three_condition_report("a", [missing], [passed], [failed])
+    second, _ = three_condition_report("b", [missing, missing], [missing, failed], [passed, missing])
+    third, _ = three_condition_report("c", [missing], [failed], [passed])
+    result = summary_core.aggregate([first, second, third], [definitions] * 3)
+    pairs = target._paired_influence(result, {"x": ["a", "b"], "y": ["c"]})
+    for baseline, candidate, sign in (("karpathy", "candidate", 1), ("candidate", "karpathy", -1)):
+        diagnostic = pairs[baseline][candidate]
+        completions = [Fraction(win - 1 - loss, 2) for win, loss in itertools.product((0, 1), repeat=2)]
+        workspace_means = [sign * ((1 + diff) / 2 - 1) / 2 for diff in completions]
+        assert diagnostic["equal_workspace_weight"] == {
+            "mean_difference": None,
+            "lower": summary_core.fraction(min(workspace_means)),
+            "upper": summary_core.fraction(max(workspace_means)),
+        }
+        assert diagnostic["omitting_task"]["b"]["mean_difference"] == summary_core.fraction(Fraction(0))
+        assert diagnostic["omitting_workspace"]["x"]["mean_difference"] == summary_core.fraction(Fraction(-sign))
+        assert diagnostic["omitting_workspace"]["y"]["mean_difference"] is None
+    assert pairs["default"]["candidate"]["omitting_task"]["b"]["mean_difference"] is None
+
+
+def test_subset_bounds_match_every_small_completion_and_subset():
+    statuses = ("task_passed", "task_failed", "timed_out")
+    for n in range(1, 7):
+        for attempts in itertools.combinations_with_replacement(statuses, n):
+            counts = {s: attempts.count(s) for s in statuses}
+            for k in range(1, n + 1):
+                samples = []
+                for missing in itertools.product((False, True), repeat=counts["timed_out"]):
+                    completed = (True,) * counts["task_passed"] + (False,) * counts["task_failed"] + missing
+                    subsets = list(itertools.combinations(completed, k))
+                    samples.append(tuple(Fraction(sum(map(rule, subsets)), len(subsets)) for rule in (any, all)))
+                bounds = target._subset_bounds(counts, k)
+                for column, metric in enumerate(("any_pass", "all_pass")):
+                    values = [sample[column] for sample in samples]
+                    assert bounds[metric] == (min(values), max(values))
+
+
+def test_subset_consistency_and_retry_success_can_rank_conditions_differently():
+    passed, failed = "task_passed", "task_failed"
+    rows = [
+        report("first", [passed, passed, failed], [passed] * 3),
+        report("second", [passed, passed, failed], [failed, passed, failed]),
+    ]
+    verified = summary_core.aggregate(rows, [DEFINITIONS] * 2)
+    means = target._attempt_subsets(verified["tasks"], 2)["equal_task_bounds"]
+    for bound in ("lower", "upper"):
+        assert means["default"]["any_pass"][bound] == summary_core.fraction(Fraction(1))
+        assert means["candidate"]["any_pass"][bound] == summary_core.fraction(Fraction(5, 6))
+        assert means["default"]["all_pass"][bound] == summary_core.fraction(Fraction(1, 3))
+        assert means["candidate"]["all_pass"][bound] == summary_core.fraction(Fraction(1, 2))
+
+
+def test_subset_summary_weights_tasks_equally_and_keeps_unknowns():
+    rows = [
+        report("short", ["task_passed"] * 2, ["invalid_scope", "task_failed"]),
+        report("long", ["task_failed"] * 8, ["task_passed"] * 8),
+    ]
+    verified = summary_core.aggregate(rows, [DEFINITIONS] * 2)
+    result = target._attempt_subsets(verified["tasks"], 1)
+    assert result["insufficient_tasks"] == []
+    means = result["equal_task_bounds"]
+    half = summary_core.fraction(Fraction(1, 2))
+    for metric in ("any_pass", "all_pass"):
+        assert means["default"][metric] == {"lower": half, "upper": half}
+        assert means["candidate"][metric] == {"lower": half, "upper": summary_core.fraction(Fraction(3, 4))}
+    result = target._attempt_subsets(verified["tasks"], 3)
+    assert result["insufficient_tasks"] == ["short"]
+    assert result["equal_task_bounds"] is None
+    assert result["tasks"]["short"] is None
+    assert result["tasks"]["long"]["default"]["all_pass"]["upper"] == summary_core.fraction(Fraction(0))
+
+
+@pytest.mark.parametrize("size", ["0", "-1"])
+def test_subset_size_rejected_before_replay(size, capsys):
+    assert target.main(["--plan", "absent", "--attempt-subset-size", size]) == 1
+    assert "positive" in json.loads(capsys.readouterr().out)["error"]
+
+
+def test_cache_breakdown_weights_tasks_equally_across_statuses_and_bounds_unreported_cache():
+    first = report("a", ["task_passed"], ["harness_error"])
+    second = report("b", ["task_failed", "timed_out"], ["task_passed", "invalid_scope"])
+    for task, inputs in ((first, [(8, 6), (10, None)]), (second, [(6, 0), (2, None), (6, 2), (0, None)])):
+        for row, (total, cached) in zip(task["attempts"], inputs, strict=True):
+            row["usage"] = {"input_tokens": total, "output_tokens": 0}
+            if cached is not None:
+                row["usage"]["cached_input_tokens"] = cached
+        task["block_comparison"] = compare_blocks(task["attempts"], set(DEFINITIONS))
+    tasks = summary_core.aggregate([first, second], [DEFINITIONS] * 2)["tasks"]
+    result = target._cache_breakdown(tasks)
+    assert result["coverage"]["default"] == {"reported": 2, "missing_cache": 1, "missing_usage": 0}
+    assert result["coverage"]["candidate"] == {"reported": 1, "missing_cache": 2, "missing_usage": 0}
+    as_fraction = summary_core.fraction
+    means = result["equal_task_mean_per_attempt"]
+    assert means["default"]["cached_input_tokens"] == {
+        "lower": as_fraction(Fraction(3)),
+        "upper": as_fraction(Fraction(7, 2)),
+    }
+    assert means["candidate"]["uncached_input_tokens"] == {
+        "lower": as_fraction(Fraction(1)),
+        "upper": as_fraction(Fraction(6)),
+    }
+    delta = result["differences"]["candidate"]["default"]
+    assert delta["uncached_input_tokens"] == {
+        "lower": as_fraction(Fraction(-2)),
+        "upper": as_fraction(Fraction(7, 2)),
+    }
+    assert result["tasks"]["b"]["candidate"]["cached_input_tokens"]["lower"] == as_fraction(Fraction(1))
+
+
+def test_cache_breakdown_missing_usage_preserves_other_comparisons():
+    task, definitions = three_condition_report("a", ["task_passed"], ["task_passed"], ["task_passed"])
+    for row in task["attempts"]:
+        if row["condition"] != "default":
+            row["usage"] = {"input_tokens": 2**60 + 1, "output_tokens": 0, "cached_input_tokens": 2**60}
+    task["block_comparison"] = compare_blocks(task["attempts"], set(definitions))
+    result = target._cache_breakdown(summary_core.aggregate([task], [definitions])["tasks"])
+    assert result["coverage"]["default"]["missing_usage"] == 1
+    assert result["tasks"]["a"]["default"] is None
+    assert result["equal_task_mean_per_attempt"]["default"] is None
+    assert result["differences"]["candidate"]["default"] is None
+    assert result["differences"]["candidate"]["karpathy"]["uncached_input_tokens"]["lower"] == summary_core.fraction(
+        Fraction(0)
+    )
+    assert result["tasks"]["a"]["candidate"]["uncached_input_tokens"]["upper"] == summary_core.fraction(Fraction(1))
+
+
+def test_cache_breakdown_cli_is_additive_and_uses_verified_inputs(capsys):
+    plan = (
+        Path(__file__).resolve().parents[1]
+        / "benchmarks/agent-effectiveness/development/multi-task-historical-example.json"
+    )
+    args = ["--plan", str(plan), "--attempt-subset-size", "2"]
+    assert target.main(args) == 0
+    previous = json.loads(capsys.readouterr().out)
+    assert "cache_breakdown" not in previous
+    assert target.main([*args, "--cache-breakdown"]) == 0
+    current = json.loads(capsys.readouterr().out)
+    breakdown = current.pop("cache_breakdown")
+    assert current == previous
+    for name in previous["condition_definitions"]:
+        rows = [row for row in previous["tasks"][0]["attempts"] if row["condition"] == name]
+        uncached = sum(r["usage"]["input_tokens"] - r["usage"]["cached_input_tokens"] for r in rows)
+        expected = summary_core.fraction(Fraction(uncached, len(rows)))
+        assert breakdown["equal_task_mean_per_attempt"][name]["uncached_input_tokens"] == {
+            "lower": expected,
+            "upper": expected,
+        }
+
+
+def test_stopping_cost_matches_every_order_and_missing_outcome_through_four_attempts():
+    for size in range(1, 5):
+        for statuses in itertools.product(("task_passed", "task_failed", "timed_out"), repeat=size):
+            attempts = [
+                {"status": status, "usage": {"input_tokens": i**2, "output_tokens": size - i}}
+                for i, status in enumerate(statuses)
+            ]
+            for k in range(1, size + 1):
+                samples: dict[str, list[Fraction]] = {"attempts": [], "input_tokens": [], "output_tokens": []}
+                choices = [(False, True) if s == "timed_out" else (s == "task_passed",) for s in statuses]
+                for passes in itertools.product(*choices):
+                    totals = dict.fromkeys(samples, 0)
+                    orders = list(itertools.permutations(range(size), k))
+                    for order in orders:
+                        for i in order:
+                            totals["attempts"] += 1
+                            totals["input_tokens"] += i**2
+                            totals["output_tokens"] += size - i
+                            if passes[i]:
+                                break
+                    for metric, total in totals.items():
+                        samples[metric].append(Fraction(total, len(orders)))
+                assert target._retry_bounds(attempts, k) == {
+                    metric: (min(values), max(values)) for metric, values in samples.items()
+                }
+
+
+def test_stopping_cost_handles_partial_usage_and_unequal_task_sizes():
+    first = report("a", ["task_passed"] * 2, ["invalid_scope", "task_failed"])
+    second = report("b", ["task_failed"] * 8, ["task_passed"] * 8)
+    for row in first["attempts"] + second["attempts"]:
+        row["usage"] = {"input_tokens": 10, "output_tokens": 0}
+    first["attempts"][-1]["usage"] = None
+    for task in (first, second):
+        task["block_comparison"] = compare_blocks(task["attempts"], set(DEFINITIONS))
+    tasks = summary_core.aggregate([first, second], [DEFINITIONS] * 2)["tasks"]
+    costs = target._attempt_subsets(tasks, 2)["stop_after_pass"]
+    means = costs["equal_task_bounds"]
+    assert means["candidate"]["input_tokens"] is None
+    assert means["candidate"]["output_tokens"] is None
+    assert costs["tasks"]["a"]["candidate"]["input_tokens"] is None
+    assert costs["tasks"]["b"]["candidate"]["input_tokens"]["lower"] == summary_core.fraction(Fraction(10))
+    assert means["candidate"]["attempts"] == {
+        "lower": summary_core.fraction(Fraction(5, 4)),
+        "upper": summary_core.fraction(Fraction(3, 2)),
+    }
+    assert means["default"]["input_tokens"]["upper"] == summary_core.fraction(Fraction(15))
+    assert means["default"]["output_tokens"]["upper"] == summary_core.fraction(Fraction(0))
+    short = target._attempt_subsets(tasks, 3)["stop_after_pass"]
+    assert short["equal_task_bounds"] is None and short["tasks"]["a"] is None
+
+
+def test_joint_subsets_distinguish_equal_marginals_with_different_overlap():
+    yes, no = "task_passed", "task_failed"
+    base = [yes, no, no]
+    same, definitions = three_condition_report("same", base, base, base)
+    split, _ = three_condition_report("split", base, [no, yes, no], base)
+    split["attempts"].reverse()
+    rows = summary_core.aggregate([same, split], [definitions] * 2)["tasks"]
+    result = target._attempt_subsets(rows, 2)
+    assert result["tasks"]["same"] == result["tasks"]["split"]
+    matched = result["joint_outcomes"]
+    for bound in ("lower", "upper"):
+        assert matched["tasks"]["same"]["candidate"]["any_pass_only_success"][bound] == summary_core.fraction(
+            Fraction()
+        )
+        assert matched["tasks"]["split"]["candidate"]["any_pass_only_success"][bound] == summary_core.fraction(
+            Fraction(1, 3)
+        )
+        for field in ("any_pass_only_success", "any_pass_only_failure"):
+            assert matched["equal_task_bounds"]["candidate"][field][bound] == summary_core.fraction(Fraction(1, 6))
+
+
+def test_joint_subset_bounds_match_all_completions_of_two_triples():
+    statuses = ["task_passed", "task_failed", "invalid_scope"]
+    for cells in itertools.product(statuses, repeat=6):
+        row, _ = three_condition_report("task", cells[:2], cells[2:4], cells[4:])
+        for k in (1, 2):
+            actual = target._joint_subset_bounds(row["attempts"], k)["candidate"]
+            subsets = list(itertools.combinations(range(2), k))
+            samples: dict[str, list[Fraction]] = {metric: [] for metric in actual}
+            for completion in itertools.product(
+                *[(True, False) if s == statuses[2] else (s == statuses[0],) for s in cells]
+            ):
+                for metric, rule in (("any_pass", any), ("all_pass", all)):
+                    triples = [[rule(completion[i + j] for j in subset) for i in (0, 2, 4)] for subset in subsets]
+                    for event, pattern in (
+                        ("only_success", [False, True, False]),
+                        ("only_failure", [True, False, True]),
+                    ):
+                        samples[f"{metric}_{event}"].append(Fraction(triples.count(pattern), len(subsets)))
+            assert actual == {name: (min(values), max(values)) for name, values in samples.items()}
+
+
+def test_joint_subsets_match_single_blocks_and_keep_short_tasks_visible():
+    good, bad, unknown = "task_passed", "task_failed", "invalid_scope"
+    first, definitions = three_condition_report("a", [bad], [good], [unknown])
+    second, _ = three_condition_report("b", [good, bad], [bad, unknown], [good, bad])
+    report_data = summary_core.aggregate([first, second], [definitions] * 2)
+    rows = report_data["tasks"]
+    result = target._attempt_subsets(rows, 1)["joint_outcomes"]
+    for condition, expected in report_data["joint_outcomes"]["equal_task_weight"].items():
+        for metric in ("any_pass", "all_pass"):
+            assert result["equal_task_bounds"][condition][f"{metric}_only_success"] == expected["only_pass"]
+            assert result["equal_task_bounds"][condition][f"{metric}_only_failure"] == expected["only_failure"]
+    short = target._attempt_subsets(rows, 2)["joint_outcomes"]
+    assert short["equal_task_bounds"] is None
+    assert short["tasks"]["a"] is None and short["tasks"]["b"] is not None
+    pair = summary_core.aggregate([report("pair", [good], [bad])], [DEFINITIONS])
+    assert "joint_outcomes" not in target._attempt_subsets(pair["tasks"], 1)
+
+
+def test_subset_cli_preserves_verified_report_and_uses_actual_attempts(capsys):
+    plan = (
+        Path(__file__).resolve().parents[1]
+        / "benchmarks/agent-effectiveness/development/multi-task-historical-example.json"
+    )
+    assert target.main(["--plan", str(plan), "--attempt-subset-size", "2"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    extra = result.pop("attempt_subsets")
+    assert result == {"ok": True, **target.run_plan(plan)}
+    assert extra["k"] == 2
+    assert set(extra["equal_task_bounds"]) == {"default", "improved", "karpathy"}
+    for cost in extra["stop_after_pass"]["equal_task_bounds"].values():
+        assert cost["attempts"]["lower"] == cost["attempts"]["upper"] == summary_core.fraction(Fraction(1))
+    for metrics in extra["joint_outcomes"]["equal_task_bounds"].values():
+        assert len(metrics) == 4
+        assert all(v["lower"] == v["upper"] == summary_core.fraction(Fraction()) for v in metrics.values())
+    for metrics in extra["equal_task_bounds"].values():
+        for bounds in metrics.values():
+            assert bounds["lower"] == bounds["upper"] == summary_core.fraction(Fraction(1))
+
+
 def test_historical_example_revalidates_recorded_attempts(monkeypatch):
     root = Path(__file__).resolve().parents[1]
     plan = root / "benchmarks/agent-effectiveness/development/multi-task-historical-example.json"
@@ -854,6 +1290,12 @@ def test_historical_example_revalidates_recorded_attempts(monkeypatch):
     monkeypatch.setattr(summary_core, "compare_blocks", count_pair_projections)
     result = target.run_plan(plan)
     assert pair_projections == [6, 6]
+    for baseline in ("default", "karpathy"):
+        diagnostic = result["paired_influence"][baseline]["improved"]
+        assert diagnostic["workspace_count"] == diagnostic["task_count"] == 1
+        assert list(diagnostic["omitting_task"].values()) == [None]
+        assert list(diagnostic["omitting_workspace"].values()) == [None]
+        assert diagnostic["equal_workspace_weight"]["mean_difference"] == {"numerator": 0, "denominator": 1}
     assert result["task_count"] == 1
     assert result["tasks"][0]["attempt_status_counts"]["default"]["task_passed"] == 3
     assert result["tasks"][0]["provider_model_snapshots"]["default"]["unavailable_attempts"] == 3
@@ -871,6 +1313,10 @@ def test_historical_example_revalidates_recorded_attempts(monkeypatch):
     order = direct["planned_order_outcomes"]["pooled_outcomes_by_planned_order"]
     assert order["baseline_first"]["both_passed"] == 2
     assert order["candidate_first"]["both_passed"] == 1
+    assert direct["planned_order_outcomes"]["equal_task_and_order_weight"]["mean_difference"] == {
+        "numerator": 0,
+        "denominator": 1,
+    }
     for evidence in result["planned_order_outcomes"].values():
         assert sum(sum(counts.values()) for counts in evidence["pooled_outcomes_by_planned_order"].values()) == 3
 
@@ -935,6 +1381,11 @@ def test_two_task_plan_revalidates_each_complete_trial(matched, tmp_path, same_t
     report = target.run_plan(plan)
     assert report["task_count"] == 2
     assert len(report["declared_shared_workspaces"]) == 1
+    diagnostic = report["paired_influence"]["default"]["improved"]
+    assert diagnostic["task_count"] == 2
+    assert diagnostic["workspace_count"] == 1
+    assert diagnostic["omitting_workspace"] == {report["declared_shared_workspaces"][0]["workspace_sha256"]: None}
+    assert all(value is not None for value in diagnostic["omitting_task"].values())
     assert report["declared_shared_workspaces"][0]["task_ids"] == ["another-fixture", "independent-fixture"]
     assert len({item["sha256"] for item in report["declared_task_signatures"]}) == 2
     assert report["comparisons"]["improved"]["equal_task_weight_mean_difference"] == {"numerator": 0, "denominator": 1}

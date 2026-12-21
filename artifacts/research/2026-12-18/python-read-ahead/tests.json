@@ -1,0 +1,1086 @@
+{
+  "schema_version": 1,
+  "read_ahead": [
+    {
+      "version": "3.11.18",
+      "method": "window",
+      "cases": 48,
+      "above_limit": 0
+    },
+    {
+      "version": "3.12.16",
+      "method": "window",
+      "cases": 48,
+      "above_limit": 0
+    },
+    {
+      "version": "3.13.18",
+      "method": "window",
+      "cases": 48,
+      "above_limit": 0
+    },
+    {
+      "version": "3.14.10",
+      "method": "window",
+      "cases": 48,
+      "above_limit": 0
+    },
+    {
+      "version": "3.14.10",
+      "method": "map",
+      "cases": 48,
+      "above_limit": 28
+    }
+  ],
+  "modules": {
+    "tests/test_skill_contract_examples.py": "d41fa4ac1958626a67dc7f788d6e7cd21c9b77dedfd5b24024d01d87c96217d5",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "fd91cc5bf5e3c9563e914e566eff4b879cbd1ef07227c078e784b9fe886ccdbc",
+    "tests/test_package_search.py": "bfbe51253631cbc37e1aa874dafc459a7a61bc07e4502ae686d9a3b77e59ee53",
+    "tests/test_package_ranking.py": "c3b5ad1adca16501efe813bd81ab12f79be5bffd2881b5a4a780a2810f49bbd3",
+    "tests/test_package_library.py": "6bf883d5fb3d8a7fdbdc8711e51ed286f8bdae50cbb3b0abe6464ebb67f1576a",
+    "tests/test_installed_search.py": "d19546fe54740d609536e6123dc2372a5301c72ffccdf9dabc0f38b294026fc7"
+  },
+  "outcomes": {
+    "tests.test_improved_skills.test_absolute_manifest_paths_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_changed_bundled_script_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[catalog_transform]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[checkout]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[exact]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[oversize]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[wrong_blob]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_compare_original_is_read_only_and_distinguishes_checkout_drift[wrong_source]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_experimental_overlays_preserve_original_sources": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[license-unknown-license notice]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[license_file_sha256-0000000000000000000000000000000000000000000000000000000000000000-license notice hash]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[original_raw_sha256-0000000000000000000000000000000000000000000000000000000000000000-original provenance bytes]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[original_raw_sha256-None-original provenance bytes]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[overlay_path-../outside-escapes]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[overlay_sha256-0000000000000000000000000000000000000000000000000000000000000000-overlay hash]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[package_file_sha256-value10-package file coverage or hash mismatch]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[package_file_sha256-value11-invalid package hash record]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[package_file_sha256-value9-complete package file hashes]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[performance_status-superior-performance claims]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[source_commit-0000000000000000000000000000000000000000-source commit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_fabricated_or_stale_overlay_evidence_is_rejected[source_file_sha256-0000000000000000000000000000000000000000000000000000000000000000-original provenance]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_frozen_trials_keep_their_original_instruction_bytes[v1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_frozen_trials_keep_their_original_instruction_bytes[v2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_inventory_rejects_normalized_original_drift": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_malformed_manifest_rejected_without_crashing[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_malformed_manifest_rejected_without_crashing[manifest1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_malformed_manifest_rejected_without_crashing[manifest2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_malformed_manifest_rejected_without_crashing[manifest3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_malformed_manifest_rejected_without_crashing[manifest4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_manifest_version_requires_the_declared_integer[1.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_manifest_version_requires_the_declared_integer[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[.]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[drive:file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[null\\x00file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[relative/../file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[relative//file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_noncanonical_relative_manifest_paths_rejected[relative\\\\file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_overlay_accepts_validated_historical_source_and_checks_current_mirror": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_package_inventory_reports_committed_bytes_and_modes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_package_inventory_requires_committed_normalized_hashes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_package_inventory_requires_exact_id_and_membership[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_package_inventory_requires_exact_id_and_membership[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[allowed-tools-Read Write-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[allowed-tools-value6-allowed-tools]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[compatibility- -compatibility]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[compatibility-123-compatibility]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[compatibility-None-compatibility]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[compatibility-value10-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[compatibility-value5-compatibility]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[description-   -description]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[description-value0-description]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[description-value11-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[metadata-value7-metadata]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[name-different-name-directory]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_and_packaging_agree_on_maintained_metadata[unsupported-True-unsupported]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_cannot_adopt_normalized_original_drift": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_keeps_the_manifest_on_invalid_package_or_selection[membership-package file coverage or hash mismatch]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_keeps_the_manifest_on_invalid_package_or_selection[nonregular-package input must be a regular file]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_keeps_the_manifest_on_invalid_package_or_selection[provenance-original provenance differs]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_keeps_the_manifest_on_invalid_package_or_selection[unknown-unknown overlay skill IDs: unknown-overlay-id]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_rejects_a_linked_overlay_root": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_serializes_writers": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improved_skills.test_refresh_writes_only_the_declared_maintained_hashes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_apply_reviews_requires_object_even_when_no_overlays": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_canonical_revalidation_binds_package_to_catalog_source[add]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_canonical_revalidation_binds_package_to_catalog_source[remove]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_canonical_revalidation_binds_package_to_catalog_source[replace]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_category_inventory_preserves_existing_work_and_tracks_each_file": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_category_inventory_refuses_finished_or_unknown_category_without_modification": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_changed_inputs_invalidate_reviews_without_losing_previous_work": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_completed_research_requires_inventory_of_the_entire_package": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_direct_open_reviews_rejects_invalid_page_contract[research-4-0-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_direct_open_reviews_rejects_invalid_page_contract[research-None--1-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_direct_open_reviews_rejects_invalid_page_contract[research-None-0-0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_direct_open_reviews_rejects_invalid_page_contract[research-None-0-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_direct_open_reviews_rejects_invalid_page_contract[research-None-True-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_direct_open_reviews_rejects_invalid_page_contract[unknown-None-0-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_duplicate_catalog_ids_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_explicit_canonical_resource_hashes_survive_git_line_endings": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_explicit_empty_gate_arguments_never_select_synchronization[flags0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_explicit_empty_gate_arguments_never_select_synchronization[flags1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_finished_status_requires_existing_unchanged_evidence": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_gate_cli_checks_exact_boundary_without_catalog_or_review_writes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_gate_options_reject_wrong_modes_without_writes[flags0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_gate_options_reject_wrong_modes_without_writes[flags1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_gate_options_reject_wrong_modes_without_writes[flags2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_gate_options_reject_wrong_modes_without_writes[flags3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_gate_rejects_ambiguous_or_non_utc_timestamps[2026-10-02T12:47:13]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_gate_rejects_ambiguous_or_non_utc_timestamps[2026-10-02T14:47:13+02:00]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_invalid_phase_status_does_not_crash_or_overwrite_ledger": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_inventory_cli_rejects_changed_mirror_without_writes[SKILL.md-catalog source signature]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_inventory_cli_rejects_changed_mirror_without_writes[helper.py-catalog source signature]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_inventory_cli_rejects_changed_mirror_without_writes[nested/SKILL.md-catalog package boundary]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_inventory_cli_writes_only_after_validation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_inventory_covers_each_skill_without_claiming_research": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_list_open_rejects_misused_filters_before_any_write[flags0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_list_open_rejects_misused_filters_before_any_write[flags1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_list_open_rejects_misused_filters_before_any_write[flags2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_list_open_rejects_misused_filters_before_any_write[flags3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_list_open_rejects_misused_filters_before_any_write[flags4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_list_open_uses_effective_reviews_without_writing": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_gate_fails_closed[bad0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_gate_fails_closed[bad1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_gate_fails_closed[bad2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_gate_fails_closed[bad3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_gate_fails_closed[bad4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_ledger_returns_validation_errors[bad0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_ledger_returns_validation_errors[bad1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_ledger_returns_validation_errors[bad2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_ledger_returns_validation_errors[bad3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_ledger_returns_validation_errors[bad4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_resource_status_is_reported[record0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_resource_status_is_reported[record1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_malformed_resource_status_is_reported[record2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_open_reviews_filters_phase_category_and_pages_in_progress_first": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_removed_and_restored_skills_preserve_review_state": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_resource_inventory_is_pending_and_covers_helpers": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_resource_paths_are_canonical_and_contained[../outside]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_resource_paths_are_canonical_and_contained[./SKILL.md]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_resource_paths_are_canonical_and_contained[C:/absolute]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_resource_paths_are_canonical_and_contained[]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_resource_paths_are_canonical_and_contained[helper\\\\file.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_resource_review_detects_changed_helpers": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_review_file_activates_complete_research_and_validates_evidence": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_review_file_rejects_a_conflicting_baseline_or_unknown_source": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_review_inventory_updates_one_record_and_serializes_writers": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_review_record_is_independent_of_mutated_inputs": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_reviewed_resource_requires_scope_and_complete_review_rejects_pending": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_selected_skill_inventory_cli_refuses_unknown_without_writing": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_selected_skill_inventory_is_scoped_and_idempotent": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_shared_evidence_is_read_once_and_each_reference_is_checked": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_source_synchronization_keeps_the_review_in_history[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_source_synchronization_keeps_the_review_in_history[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_synchronize_rejects_overlapping_active_and_retired_ids": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_time_gate_opens_only_at_exact_restriction_boundary": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_unknown_resource_hash_policy_fails_closed": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_validate_requires_exact_integer_ledger_version[1.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_validate_requires_exact_integer_ledger_version[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_improvement_ledger.test_validate_requires_exact_integer_ledger_version[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_bad_arguments_refused_before_file_access[  -1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_bad_arguments_refused_before_file_access[alpha-0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_bad_arguments_refused_before_file_access[alpha-6]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_bad_arguments_refused_before_file_access[query1-3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_details_preserve_shortlist_and_pagination": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_details_show_complete_scope_without_loading_instructions_into_results[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_details_show_complete_scope_without_loading_instructions_into_results[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_duplicate_identity_is_not_silently_overwritten[entrypoint]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_duplicate_identity_is_not_silently_overwritten[id]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_exact_id_does_not_have_a_task_explanation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_exact_id_never_guesses_or_loads_other_bodies": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_overlap_does_not_hide_instruction_only_hits_or_ignore_changed_files": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_overlap_uses_distinct_normalized_terms_in_one_pass[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_overlap_uses_distinct_normalized_terms_in_one_pass[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_rank_original_words_but_never_return_body_or_rewritten_url": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_refuse_duplicate_json_and_over_budget_reads": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_rejects_an_unrelated_route_even_if_it_is_in_the_manifest[entrypoint]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_rejects_an_unrelated_route_even_if_it_is_in_the_manifest[maintained_entrypoint]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_skillret_summary_rebuilds_and_rejects_an_impossible_hit": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_installed_search.test_ties_match_id_order_and_more_means_an_actual_remaining_hit": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[a](]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[two words]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_name_rows_require_canonical_aliases[x--y]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[16]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[17]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[300]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[32]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_navigation_reaches_every_wrapper_once_without_losing_names[99]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_old_directory_bytes_and_new_names_are_independent": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[2.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[3.0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_library.test_unsupported_routing_is_rejected[True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_body_pair_comparison_rejects_bad_evidence[changed_design]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_body_pair_comparison_rejects_bad_evidence[changed_metric]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_body_pair_comparison_rejects_bad_evidence[duplicate]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_body_pair_comparison_rejects_bad_evidence[impossible]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_body_pair_counts_each_document_once_and_never_joins_filtered_neighbors": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_duplicates_are_invalid_and_empty_indexes_are_searchable": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_each_field_is_length_normalized_and_rare_terms_score_higher": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_focused_task_search_filters_before_pagination": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_heading_pairs_and_repetition_have_deterministic_order": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_instruction_pairs_prefer_the_requested_order_without_crossing_fields": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_library_accepts_complete_search_builds_only": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_matches_instruction_vocabulary_and_respects_language_suffixes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_missing_skill_and_dropped_hits_are_separate_outcomes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_one_request_and_reusable_index_match_for_empty_unicode_and_repeated_pairs": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_overlap_and_ranking_agree_with_an_independent_word_inventory": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_partial_library_masks_require_one_boolean_per_unique_prediction[order0-flags0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_partial_library_masks_require_one_boolean_per_unique_prediction[order1-flags1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_partial_library_masks_require_one_boolean_per_unique_prediction[order2-flags2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_partial_library_replay_refuses_inconsistent_evidence[duplicate]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_partial_library_replay_refuses_inconsistent_evidence[mask]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_partial_library_replay_refuses_inconsistent_evidence[metric]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_partial_library_replay_refuses_inconsistent_evidence[omitted]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_partial_library_replay_refuses_inconsistent_evidence[position]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_partial_library_replay_refuses_inconsistent_evidence[swapped]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_query_filter_retains_only_requested_postings_and_full_lengths": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_recompute_body_pair_comparisons_and_decision": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_retrieval_comparison_refuses_invalid_evidence[contrast]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_retrieval_comparison_refuses_invalid_evidence[impossible]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_retrieval_comparison_refuses_invalid_evidence[outcome]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_retrieval_comparison_refuses_invalid_evidence[repeated]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_retrieval_comparisons_reconstruct_paired_metrics": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_single_request_keeps_normalization_adjacency_and_frequency": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_ranking.test_single_request_validates_even_unmatched_documents": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_search.test_discovery_matches_words_across_fields_and_filters_before_pagination": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_search.test_discovery_rejects_ambiguous_or_unbounded_pages[options0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_search.test_discovery_rejects_ambiguous_or_unbounded_pages[options1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_search.test_discovery_rejects_ambiguous_or_unbounded_pages[options2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_search.test_discovery_rejects_ambiguous_or_unbounded_pages[options3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_search.test_discovery_rejects_ambiguous_or_unbounded_pages[options4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_package_search.test_lookup_prioritizes_ids_then_aliases_without_losing_collisions": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_early_exit_keeps_the_producer_alive_until_started_calls_finish": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_failures_are_propagated": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_invalid_window[0-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_invalid_window[1-1.5]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_invalid_window[2-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_invalid_window[True-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets0-options0-0-2 passed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets1-options1-1-setup=skipped]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets10-options10-2-distinct]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets2-options2-1-call=xfail-marked]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets3-options3-1-call=xfail-marked]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets4-options4-1-test_value[left]: no reports]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets5-options5-1-no reports]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets6-options6-1-teardown=failed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets7-options7-1-call=failed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets8-options8-4-no reports]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases[targets9-options9-4---runxfail]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases_run_current_source_with_a_timestamp_collision[plain-orders]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases_run_current_source_with_a_timestamp_collision[plain-test_orders]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases_run_current_source_with_a_timestamp_collision[rewrite-orders]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_cases_run_current_source_with_a_timestamp_collision[rewrite-test_orders]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_checks_keep_helper_assertions[flags0-plain-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_checks_keep_helper_assertions[flags1-rewrite-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_checks_keep_helper_assertions[flags2-plain-2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_checks_keep_helper_assertions[flags3-rewrite-2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_required_checks_keep_helper_assertions[flags4-rewrite-2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_saved_failure_releases_unconsumed_results[source]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_saved_failure_releases_unconsumed_results[worker]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_saved_source_failure_does_not_keep_the_worker_owner": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_exit_and_empty_input": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_is_lazy_bounded_and_preserves_input_order_and_duplicates": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_limits_source_advances_before_each_delivery[1-1-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_limits_source_advances_before_each_delivery[1-1-2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_limits_source_advances_before_each_delivery[1-2-4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_limits_source_advances_before_each_delivery[17-1-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_limits_source_advances_before_each_delivery[17-1-2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_limits_source_advances_before_each_delivery[17-2-4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_limits_source_advances_before_each_delivery[5-1-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_limits_source_advances_before_each_delivery[5-1-2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_limits_source_advances_before_each_delivery[5-2-4]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skill_contract_examples.test_window_releases_completed_input_while_the_consumer_pauses": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

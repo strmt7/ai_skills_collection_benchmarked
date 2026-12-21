@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-handoff/findings.md",
+          "sha256": "931452034fa267ad0932448b1d0cc169589db7705a9c68bf40d547235f28a272"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "All three intake paths, cohort analysis, five whys, impact, recommendations and workarounds.",
+          "sha256": "34ff5fc2d11922d0a24715e2e70d2b9f08a9babe5b7447328c55a35f5c418be7",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-cause-analysis/SKILL.md",
+          "sha256": "366ad5f0b2f1e90f235c444c81f0e0b9b4c584e727e7d9dae52c84d4ab388d93"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "5013f51fbae825eac93a61133ea10a3a77e37853bab6daae25c3407ced793f4f",
+    "skill_file_sha256": "34ff5fc2d11922d0a24715e2e70d2b9f08a9babe5b7447328c55a35f5c418be7"
+  }
+}

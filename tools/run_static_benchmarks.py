@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -54,22 +55,27 @@ QUALITY_DOC = ROOT / "docs" / "skill-quality-findings.md"
 # --------------------------------------------------------------------------- #
 
 
-def _iter_artifacts() -> list[dict[str, Any]]:
+def _read_artifacts(registry: check_benchmark_artifact.BenchmarkRegistry) -> tuple[list[dict[str, Any]], Counter[str]]:
     root = ROOT / "artifacts" / "benchmark-runs"
-    if not root.exists():
-        return []
     records: list[dict[str, Any]] = []
+    tracks: Counter[str] = Counter()
+    errors: list[str] = []
+    if root.exists() and not root.is_dir():
+        raise InvalidRegistry("artifacts/benchmark-runs must be a directory")
     for artifact_path in sorted(root.rglob("artifact.json")):
-        validation = check_benchmark_artifact.validate_artifact(artifact_path)
+        artifact, validation, track = check_benchmark_artifact.inspect_artifact(artifact_path, registry)
+        relative = artifact_path.relative_to(ROOT).as_posix()
         if validation["verdict"] != "artifact_complete":
+            errors.extend(f"{relative}: {error}" for error in validation["errors"])
             continue
-        try:
-            artifact = load_json(artifact_path)
-        except Exception:  # pragma: no cover - validator would have caught this
-            continue
+        if artifact["artifact_kind"] == "independent_benchmark":
+            if not isinstance(track, str) or not track:
+                errors.append(f"{relative}: missing dataset track")
+                continue
+            tracks[track] += 1
         records.append(
             {
-                "artifact_path": artifact_path.relative_to(ROOT).as_posix(),
+                "artifact_path": relative,
                 "artifact_kind": artifact["artifact_kind"],
                 "skill_id": artifact["skill_id"],
                 "scenario_id": artifact["scenario_id"],
@@ -84,7 +90,9 @@ def _iter_artifacts() -> list[dict[str, Any]]:
                 "validation": validation,
             }
         )
-    return records
+    if errors:
+        raise InvalidRegistry("\n".join(errors))
+    return records, tracks
 
 
 # --------------------------------------------------------------------------- #
@@ -322,10 +330,13 @@ class InvalidRegistry(ValueError):
 
 
 def run(*, verbose: bool = False) -> dict[str, Any]:
-    catalog = load_json(ROOT / "data" / "skills_catalog.json")
-    scenario_items = load_json(ROOT / "data" / "benchmark_scenarios.json")
-    assignments = load_json(ROOT / "data" / "benchmark_assignments.json")
-    tracks = load_json(ROOT / "data" / "benchmark_tracks.json")
+    try:
+        catalog = check_benchmark_artifact.load_json(ROOT / "data" / "skills_catalog.json")
+        scenario_items = check_benchmark_artifact.load_json(ROOT / "data" / "benchmark_scenarios.json")
+        assignments = check_benchmark_artifact.load_json(ROOT / "data" / "benchmark_assignments.json")
+        tracks = check_benchmark_artifact.load_json(ROOT / "data" / "benchmark_tracks.json")
+    except (OSError, ValueError, RecursionError) as exc:
+        raise InvalidRegistry(str(exc)) from exc
     report = validate_catalog.Report()
     catalog_by_id, scenarios = validate_catalog.validate_benchmark_registry(
         report, catalog, tracks, scenario_items, assignments
@@ -334,7 +345,9 @@ def run(*, verbose: bool = False) -> dict[str, Any]:
         raise InvalidRegistry("\n".join(report.errors))
     if verbose:
         log_progress(f"[static-benchmarks] catalog size: {len(catalog)}")
-    artifacts = _iter_artifacts()
+    artifacts, artifacts_by_track = _read_artifacts(
+        check_benchmark_artifact.BenchmarkRegistry(catalog_by_id, scenarios)
+    )
     runtime_artifacts = [row for row in artifacts if row["artifact_kind"] == "independent_benchmark"]
     provenance_artifacts = [row for row in artifacts if row["artifact_kind"] == "provenance_check"]
     if verbose:
@@ -346,11 +359,8 @@ def run(*, verbose: bool = False) -> dict[str, Any]:
     runtime_failed = sum(1 for a in runtime_artifacts if a.get("benchmark_verdict") == "failed")
 
     artifacts_by_skill: dict[str, list[dict[str, Any]]] = {}
-    artifacts_by_track: dict[str, int] = {}
     for artifact in runtime_artifacts:
         artifacts_by_skill.setdefault(artifact["skill_id"], []).append(artifact)
-        track_id = scenarios[artifact["scenario_id"]]["dataset_track_id"]
-        artifacts_by_track[track_id] = artifacts_by_track.get(track_id, 0) + 1
 
     iterator = progress_iter(catalog, label="static-checks") if verbose else catalog
     skill_results = [_check_entry(entry, scenarios, artifacts_by_skill) for entry in iterator]

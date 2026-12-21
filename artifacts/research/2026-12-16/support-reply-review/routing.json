@@ -1,0 +1,356 @@
+{
+  "archives": [
+    "1689d2a2c5dd386a432daf921ecf2dd68f61753dc80bc018011d258ad25afbed",
+    "6d5800224961966492f793780d7ed21dc20fab71a8ca714fd40048171ee63d36"
+  ],
+  "exact_matches": 40,
+  "groups": {
+    "neighbors": {
+      "after": {
+        "first": 0,
+        "suggested": 4,
+        "top3": 0,
+        "total": 4
+      },
+      "before": {
+        "first": 0,
+        "suggested": 4,
+        "top3": 0,
+        "total": 4
+      },
+      "new_guide_suggested": 1,
+      "rows": [
+        {
+          "after": [
+            "paired-api-regression",
+            "tdd-workflow-current",
+            "api-design-current"
+          ],
+          "before": [
+            "paired-api-regression",
+            "tdd-workflow-current",
+            "api-design-current"
+          ],
+          "query": "Run API regression tests for error responses",
+          "targets": []
+        },
+        {
+          "after": [
+            "verification-loop-shell-status",
+            "pydantic-partial-updates",
+            "mcp-builder-current"
+          ],
+          "before": [
+            "verification-loop-shell-status",
+            "pydantic-partial-updates",
+            "mcp-builder-current"
+          ],
+          "query": "Set up a verification loop before merging code",
+          "targets": []
+        },
+        {
+          "after": [
+            "pytest-split-coverage",
+            "skill-authoring-current",
+            "azure-cosmos-container"
+          ],
+          "before": [
+            "pytest-split-coverage",
+            "skill-authoring-current",
+            "azure-cosmos-container"
+          ],
+          "query": "Create a test suite for a QA dashboard",
+          "targets": []
+        },
+        {
+          "after": [
+            "nextjs-turbopack-cache",
+            "loki-storage-config-current",
+            "support-reply-review"
+          ],
+          "before": [
+            "nextjs-turbopack-cache",
+            "loki-storage-config-current",
+            "mutation-testing-current"
+          ],
+          "query": "Write release notes from the change log",
+          "targets": []
+        }
+      ]
+    },
+    "prior": {
+      "after": {
+        "first": 41,
+        "suggested": 61,
+        "top3": 48,
+        "total": 64
+      },
+      "before": {
+        "first": 41,
+        "suggested": 61,
+        "top3": 48,
+        "total": 64
+      },
+      "new_guide_suggested": 4,
+      "rows": [
+        {
+          "after": [
+            "eval-harness-integrity",
+            "support-reply-review",
+            "wiki-llms-index"
+          ],
+          "before": [
+            "eval-harness-integrity",
+            "wiki-llms-index",
+            "workflow-call-inputs"
+          ],
+          "query": "An automated evaluator gives full credit to an empty answer. How can we validate the scoring rule?",
+          "targets": [
+            "eval-harness-integrity"
+          ]
+        },
+        {
+          "after": [
+            "repository-conventions-current",
+            "search-first-current",
+            "tdd-workflow-current"
+          ],
+          "before": [
+            "repository-conventions-current",
+            "tdd-workflow-current",
+            "search-first-current"
+          ],
+          "query": "Before adding a new module, identify the naming, layout and test conventions in this repository.",
+          "targets": [
+            "repository-conventions-current"
+          ]
+        },
+        {
+          "after": [
+            "verification-loop-shell-status",
+            "makefile-generator-cpp",
+            "python-ordered-work"
+          ],
+          "before": [
+            "verification-loop-shell-status",
+            "python-ordered-work",
+            "e2e-testing-current"
+          ],
+          "query": "A shell script reports success when an earlier build step exited with code 7. Make its exit status reliable.",
+          "targets": [
+            "verification-loop-shell-status"
+          ]
+        },
+        {
+          "after": [
+            "makefile-generator-cpp",
+            "context-budget-current",
+            "cover-image-workflow-current"
+          ],
+          "before": [
+            "makefile-generator-cpp",
+            "context-budget-current",
+            "verification-loop-shell-status"
+          ],
+          "query": "Write a Makefile for a C++ library so changing a header rebuilds affected objects.",
+          "targets": [
+            "makefile-generator-cpp"
+          ]
+        },
+        {
+          "after": [
+            "wiki-changelog-evidence",
+            "support-reply-review",
+            "wiki-llms-index"
+          ],
+          "before": [
+            "wiki-changelog-evidence",
+            "wiki-llms-index",
+            "context-budget-current"
+          ],
+          "query": "Summarize the changes between two releases with links back to the commits that support each entry.",
+          "targets": [
+            "wiki-changelog-evidence"
+          ]
+        },
+        {
+          "after": [
+            "support-reply-review",
+            "gpu-workload-evaluation",
+            "python-ordered-work"
+          ],
+          "before": [
+            "gpu-workload-evaluation",
+            "python-ordered-work",
+            "property-testing-current"
+          ],
+          "query": "The change request says to make this faster but gives no workload or latency goal. What should I ask before implementation?",
+          "targets": [
+            "clarify-when-needed"
+          ]
+        },
+        {
+          "after": [
+            "mutation-testing-current",
+            "tdd-workflow-current",
+            "pytest-required-cases"
+          ],
+          "before": [
+            "mutation-testing-current",
+            "pytest-required-cases",
+            "tdd-workflow-current"
+          ],
+          "query": "Check whether my tests would notice if I swapped a comparison operator in the production code.",
+          "targets": [
+            "mutation-testing-current"
+          ]
+        },
+        {
+          "after": [
+            "mcp-builder-current",
+            "python-ordered-work",
+            "context-budget-current"
+          ],
+          "before": [
+            "mcp-builder-current",
+            "context-budget-current",
+            "python-ordered-work"
+          ],
+          "query": "Measure how much of this assistant's context window is taken by tool schemas and the available skill list.",
+          "targets": [
+            "context-budget-current"
+          ]
+        },
+        {
+          "after": [
+            "search-first-current",
+            "support-reply-review",
+            "verification-loop-shell-status"
+          ],
+          "before": [
+            "search-first-current",
+            "verification-loop-shell-status",
+            "bun-runtime-current"
+          ],
+          "query": "A helper seems missing in this checkout but appears in the proposed commit. Check what exists before implementing another one.",
+          "targets": [
+            "search-first-current"
+          ]
+        }
+      ]
+    },
+    "support": {
+      "after": {
+        "first": 4,
+        "suggested": 6,
+        "top3": 6,
+        "total": 6
+      },
+      "before": {
+        "first": 0,
+        "suggested": 6,
+        "top3": 0,
+        "total": 6
+      },
+      "new_guide_suggested": 6,
+      "rows": [
+        {
+          "after": [
+            "support-reply-review",
+            "skill-authoring-current",
+            "coding-standards-current"
+          ],
+          "before": [
+            "skill-authoring-current",
+            "coding-standards-current",
+            "verification-loop-shell-status"
+          ],
+          "query": "Review a customer support reply for accuracy before posting",
+          "targets": [
+            "support-reply-review"
+          ]
+        },
+        {
+          "after": [
+            "support-reply-review",
+            "pytest-required-cases",
+            "context-budget-current"
+          ],
+          "before": [
+            "pytest-required-cases",
+            "context-budget-current",
+            "property-testing-current"
+          ],
+          "query": "Check whether this ticket response answers every customer question",
+          "targets": [
+            "support-reply-review"
+          ]
+        },
+        {
+          "after": [
+            "pytest-split-coverage",
+            "wiki-changelog-evidence",
+            "support-reply-review"
+          ],
+          "before": [
+            "wiki-changelog-evidence",
+            "pytest-split-coverage",
+            "cover-image-workflow-current"
+          ],
+          "query": "Audit our help desk draft for unsupported promises",
+          "targets": [
+            "support-reply-review"
+          ]
+        },
+        {
+          "after": [
+            "clarify-when-needed",
+            "support-reply-review",
+            "wiki-llms-index"
+          ],
+          "before": [
+            "clarify-when-needed",
+            "wiki-llms-index",
+            "skill-authoring-current"
+          ],
+          "query": "Proofread this reply to a frustrated user about a missing export",
+          "targets": [
+            "support-reply-review"
+          ]
+        },
+        {
+          "after": [
+            "support-reply-review",
+            "clarify-when-needed",
+            "tdd-workflow-current"
+          ],
+          "before": [
+            "clarify-when-needed",
+            "tdd-workflow-current",
+            "azure-servicebus-python"
+          ],
+          "query": "Should I approve this customer service email about an overdue fix?",
+          "targets": [
+            "support-reply-review"
+          ]
+        },
+        {
+          "after": [
+            "support-reply-review",
+            "nextjs-turbopack-cache",
+            "clarify-when-needed"
+          ],
+          "before": [
+            "nextjs-turbopack-cache",
+            "clarify-when-needed",
+            "bun-runtime-current"
+          ],
+          "query": "Check a proposed support answer against release notes",
+          "targets": [
+            "support-reply-review"
+          ]
+        }
+      ]
+    }
+  }
+}

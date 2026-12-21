@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "821cedf13a6c23ec6884990a83c07aa995507de1",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "7c9e59dd7413c84f49505819405837910b51ca8dbdd3411e654d4e57c3dbb15b",
+    "included/improved/skills/makefile-generator-cpp/SKILL.md": "b2c072d11dddb4cefb9da6573c8f19870b5623fa9efe4388cd49192fe9e0b769",
+    "included/improved/skills/makefile-generator-cpp/references/build-reliability.md": "cd5fc0ab8304bae4f937d8023b7ad4a8b4b3bab5e1b29062874ea2f68a5fb7eb",
+    "included/improved/skills/makefile-generator-cpp/templates/cpp.mk": "b5a0c973da8cfc1233887b3d2b4b68e4df02c4f8f5f66fbf1ba823f7414361f9",
+    "included/improved/skills/makefile-generator-cpp/test_generator.py": "46328fe55da3b872c705e929ee96e81de9cfaa994a977eb083ea89b5c83e4b13"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "ae140b6ccd256deae8a67663dfc056ec68ecf33dd7eacb6324dc76cfcfcc2720",
+    "included/improved/skills/makefile-generator-cpp/SKILL.md": "fc79a3c5abe716ae0368baebaa99f2d05aa79df249b4bc904d85b366f82ffec3",
+    "included/improved/skills/makefile-generator-cpp/references/build-reliability.md": "68b7342543559d3280ff3766d38d4c88a3ebfad238ee8677d05aeae77e3831f9",
+    "included/improved/skills/makefile-generator-cpp/templates/cpp.mk": "df6193183fb21c94fab79cd44373471147c30062c6e7a48f2e64bd4d3eb7334d",
+    "included/improved/skills/makefile-generator-cpp/test_generator.py": "81db047d18e9e4643995719ebf4a4f0450c547e8b88dba43b0965be16018edd5"
+  },
+  "artifacts": {
+    "README.md": "f96512a4d5eda64cff2189ecc5fa0205dda7e6f8d2995a2bf6060c2bb9a72271",
+    "results.json": "615d2cf63222fdd250da342939faf72a2859a45a0fc905581b0478a2f75b31a8"
+  },
+  "model_attempts": 0
+}

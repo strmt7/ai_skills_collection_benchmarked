@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "3766918ec278fc2db99704ad03dd42bf0280b0f3",
+  "source_sha256": {
+    "tools/_trial_summary.py": "14cf711d5ba6a760035c40d574ba1fb23db9a6f82af7e9afbb1797c840f1133a",
+    "tools/render_multi_task_chart.py": "049f1951bcfbb21803e89eda1e236abffb51df8a7d3919b049e55a93681b05b0",
+    "tests/test_joint_outcomes.py": "2677a70b1f4da741b61661c7327f7aced627b3db3a61eefcd4a81b45d797d567",
+    "tests/test_joint_chart.py": "9ceaaddb148c93794da42b8a60cdd5e666ced672d9b9a4f4e44323e25b7c021b",
+    "docs/agent-trial-protocol.md": "f650bc3ada1fceed938965d402eafc5605259d375d4194c23780b33da0d94c1a",
+    "tests/test_summarize_multi_task_trials.py": "a98f891bc73de55314b6a298aa080ed68350341c91b4fb546664fd51f0d84529",
+    "tests/test_summarize_agent_trials.py": "229fc52135a0ebe9632bfb4a2477a7164403ff27e143424a28a4f9b2c3154bfa",
+    "tests/test_analyze_paired_task_outcomes.py": "dd932359eb0935cbc6d7847feed6fb7ca120649cacd4454671e4102a2264b984",
+    "tests/test_render_multi_task_chart.py": "db56f59608e5e6f97bd37bbde515fbb7302100866440672f56c559ae20b16661",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "benchmarks/agent-effectiveness/development/multi-task-historical-example.json": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5",
+    "tools/summarize_multi_task_trials.py": "5ecc2f62eebd72b053f089381b0def010b7b6755078ad7564d621a290cf384d1",
+    "tools/_trial_comparisons.py": "fda308dc35b24f588be4bf458d12a407c357754b2e0ef581db7fb172087e4018"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_joint_outcomes.py tests/test_joint_chart.py tests/test_summarize_multi_task_trials.py tests/test_summarize_agent_trials.py tests/test_analyze_paired_task_outcomes.py tests/test_render_multi_task_chart.py",
+  "platforms": {
+    "Windows": {
+      "passed": 373
+    },
+    "Linux": {
+      "passed": 373
+    }
+  },
+  "joint_svg_sha256": "7745855be9edffac99d085fdc05d37a4180af6db2df999724db9405dc264705b",
+  "scope": "Each platform passed three additional subtests. Checked all 729 pass, fail or timeout patterns for two repetitions against exhaustive binary assignments. Verified a case where unequal repetition counts and complementary controls produce positive average pairwise differences without a single strict task lead. Windows and Linux reproduced the same historical report and identical SVG bytes. All three conditions tied on the sole historical task. This diagnostic uses a hindsight comparison and does not establish a model advantage."
+}

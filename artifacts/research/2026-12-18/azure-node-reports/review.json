@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "67983a06d7089a61655a7240efb636d6546ddd571fd922c9799dba1db7596231",
+    "tests/test_azure_pipeline_examples.py": "4d1a742c6bde72495578a94c2916c7a45280a2a9e8e9ec4029b261d00a4ed580",
+    "included/improved/skills/azure-pipelines-generator/docs/best-practices.md": "9565062efcbf9118d615a733c7d683af9433e64730fbccead43667ebeb2a4f00",
+    "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md": "7ff430d68d99956e39a343de18229ce96fe374ca9bef7737f120afb0d117f48e",
+    "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md": "4460752db5a44d890eb3396677032ef159f1a0f63712a6aaa1b51e2b56d5f8ce",
+    "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md": "e4becf99a383fb00e20c97765d716042ce66ff5bcfcb49faeefc6bc54a3e59b4",
+    "included/improved/skills/azure-pipelines-generator/examples/basic-ci.yml": "2cfcaafa3da71cc968763c9933cf49ab4a8f325a7f1654dc18d1983f10e988ab",
+    "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml": "2e1681f6343eeb1ce0285f6e3ef4839fb542dcd094133151b254fc93b84b2667",
+    "included/improved/skills/azure-pipelines-generator/examples/template-usage.yml": "4fa8b1bdd6afd2a2a72469914ae29387d2d6e7460670c77fd3b4d91db5605f52",
+    "included/improved/skills/azure-pipelines-generator/examples/templates/build-template.yml": "086c4054151384cc308fd74daeb1f457781c24606aa778a0c5250873759a47be",
+    "included/improved/skills/azure-pipelines-generator/examples/templates/node-tests.yml": "1dcbf855ecc16acdfd25de3991df9da206fd5c8ef149c20ed626ed3746cd6de2",
+    "included/improved/skills/azure-pipelines-generator/NOTICE.md": "c04cfc26221a821abb2317c398ae2f67eff774cbc5c953a4dd55495ee4433ab4",
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "62677f5b784b858b72efe356041a43426ff07f8a74cf3f153f28dfca713c3f95",
+    "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json": "596f881843c4890c4208def09fa09a5bca04f8eddef74cf652293560cf781afa"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "044623dbf9b5104bf69ceed3423fdd9cd5e27abb066bac29de2f74922d7e7f8a",
+    "tests/test_azure_pipeline_examples.py": "838e82a5a5684ea76a3dde53560a8b5a618e4e82bab1393352c77d69bbd65943",
+    "included/improved/skills/azure-pipelines-generator/docs/best-practices.md": "e1862e2c4afcecd90397db361a60abe973dc0e34ece02a24cee052b27ea53215",
+    "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md": "86fd8e6c3635692daa22cec797a9fa35159b78e858f00d79045d825bb54c75b6",
+    "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md": "1b5425e1b259dc28d29116edc0942789218fb7e63943719989b610157ec612d1",
+    "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md": "15e8863dbc1ea53b464a3ae79234854de49e46c5feb0c3741f7b27450b47647f",
+    "included/improved/skills/azure-pipelines-generator/examples/basic-ci.yml": "1475c23454c1386ed0019d119233bc20b04ae32d7827bae53a7ef06801e52215",
+    "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml": "dd32c5bd8b6401d722be0444c364fbe90a5ae085fa8552395d7d5fb09fd73980",
+    "included/improved/skills/azure-pipelines-generator/examples/template-usage.yml": "5ab0123fc75b76de9912d368d7f9b0e02ca10bde38d00d2bfeeb3d4ac34269a8",
+    "included/improved/skills/azure-pipelines-generator/examples/templates/build-template.yml": "2c38e7a4835e4bd1e0f9a9dadc8498a0351407484348fa6734c0379e60860cc8",
+    "included/improved/skills/azure-pipelines-generator/NOTICE.md": "e0811553c6b53c352d3113481b2e5beebe25c9bc62bfef62aac282b0b15f892f",
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "e2255dff50aefe548926ca4d066b0cbd9c796db41fbc9f6bd861dd772abcbe38",
+    "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json": "f890cdc4c3c1b2b241ad43950e4f963b87c3fb64adeffa2f3df3d63de13addfc"
+  },
+  "artifacts": {
+    "README.md": "d04aa1a8411af8c7bcfbf1a27fee488ee724d9cd9710c189cbca78522a5cec37",
+    "results.json": "b912835560e3c620a83013fdea44d79531bd3253c335504d251027e73bb71d40",
+    "prior-results.json": "256494ceea91faa5bbdaf412591fbaf9a2e79c99ea9150e45200d4f3fc70d07c",
+    "controls.json": "eec2671ae279c371dc56bc896616e95d85a37ac798294e784a6c8e783ac27e64"
+  },
+  "sources": [
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/use-node-v1?view=azure-pipelines",
+      "native_result_sha256": "807ce5a1225752ee97734debe95796200c6e29348d307a1614c1e9558ecfda9f",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "native_url": "https://jestjs.io/docs/cli",
+      "native_result_sha256": "def56c1211b55dc70377c8438be10e2f99440e7233f10a19c36d04de5a34745f",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-code-coverage-results-v2?view=azure-pipelines",
+      "native_result_sha256": "7535a0d68c36018b43374d976b5a3dc7349bbf022f7fd7ad94e716300f1be800",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-test-results-v2?view=azure-pipelines&tabs=trx%2Ctrxattachments%2Cyaml",
+      "native_result_sha256": "59648d7180c68927acf005d87caa593d74e8e0f5898f835b8efb0640f8fd0937",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

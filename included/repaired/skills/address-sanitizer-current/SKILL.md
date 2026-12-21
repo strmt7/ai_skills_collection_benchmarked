@@ -8,7 +8,6 @@ metadata:
 
 # AddressSanitizer testing
 
-Follow the collection's [mandatory agent tools](../../../../docs/agent-tools.md).
 Use ASan in a test build. Its runtime is not a production hardening mechanism.
 Identify the actual compiler, target architecture, runtime and code under test;
 support and available checks differ between implementations.

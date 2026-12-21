@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "ab967d89987f5282a7f58411316ba85d12be2baa",
+  "source_sha256": {
+    "tools/check_benchmark_artifact.py": "ca5ed67e5618e938bccbf33bad2e71b89a780dc72168152adc0201de90daef9f",
+    "tests/test_benchmark_artifacts.py": "d3d2f681cd83df608c1b5dd78b0f7c58c5721ee4a6d6a269f7c36eba6a269ead",
+    "docs/agent-trial-protocol.md": "8dcb13fa6f373a1f88d336e6c2260178594a91e54986079919616bbd62bd2f65",
+    "tests/test_catalog_validator_contracts.py": "2aa6127df6bc5591fcded9eeec1705da6e89d1d6b58a063868c422e18b6d58be",
+    "evaluators/benchmark_run_artifact.schema.json": "525679d7888edaf312b94126141f22ab56f13a23c82c2da2b5e94c90656b1386",
+    ".github/workflows/mypy.yml": "590d83be81e014aa2d5ea34c87c4a7e673aeea7d6ef4e06180e24c60c495cbf3",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_benchmark_artifacts.py tests/test_catalog_validator_contracts.py",
+  "platforms": {
+    "Windows": {
+      "passed": 97
+    },
+    "Linux": {
+      "passed": 97
+    }
+  },
+  "type_checks": {
+    "3.14.10-linux": true,
+    "3.14.10-win32": true,
+    "3.13.18-linux": true,
+    "3.13.18-win32": true,
+    "3.12.16-linux": true,
+    "3.12.16-win32": true,
+    "3.11.18-linux": true,
+    "3.11.18-win32": true
+  },
+  "scope": "Replayed the workflow type matrix on Linux against both platform targets. Exercised paired token counts, reported quality changes, underflow and independent evidence requirements with and without delayed recall. The 34 deterministic readiness records and 10 provenance records made no token savings claims. Passing structural checks cannot prove measured quality or model efficacy."
+}

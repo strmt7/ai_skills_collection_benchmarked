@@ -433,3 +433,18 @@ def test_commit_addressed_trees_still_require_the_exact_reconstructed_root(git_h
     old_commit["tree"]["sha"] = new_commit["tree"]["sha"]
     with pytest.raises(ValueError, match="does not match its identity"):
         comparison.compare(*inputs)
+
+
+def test_split_repository_requires_one_matching_commit(git_history):
+    lock, old_commit, old_tree, new_commit, new_tree = git_history
+    source = lock["sources"][0]
+    other = {**source, "commit_sha": new_commit["sha"], "skills": []}
+    lock["sources"].insert(0, other)
+    args: tuple = (lock, "example/skills", old_commit, old_tree, new_commit, new_tree, {})
+    assert comparison.compare(*args)["skill_count"] == 3
+    lock["sources"].append(source.copy())
+    with pytest.raises(ValueError, match="exactly one"):
+        comparison.compare(*args)
+    lock["sources"] = [other]
+    with pytest.raises(ValueError, match="Old commit"):
+        comparison.compare(*args)

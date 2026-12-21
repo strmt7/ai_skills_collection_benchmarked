@@ -5,10 +5,12 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import tarfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
+from xml.etree.ElementTree import ParseError
 
 from _native_benchmark_runtime import ProcessIdentity, sha256, write_json
 from _native_trial_plan import ROOT, execution_sources, input_assets, load_plan
@@ -19,9 +21,13 @@ from _trial_provider import validate_provider
 from _trial_transcript import parse_events, strict_json
 from _windows_appcontainer import checked_path
 from _windows_trial_process import verify_active_process_limit_observation, verify_write_io_budget
-from grade_swe_skills_submission import asset, source_hashes
+from grade_swe_skills_submission import _publisher_command, asset, expected_imports, source_hashes
+from qualify_skill_inventory import qualify as check_inventory
 from qualify_trial_context import EVIDENCE_NAMES as CONTEXT_EVIDENCE_NAMES
+from qualify_trial_context import SOURCES as CONTEXT_SOURCES
 from qualify_trial_context import check as check_context
+from transfer_benchmark_submission import Handoff, _archive_digest, _encoded, _member, plan_handoff
+from verify_swe_skills_bench_pytest_result import verify_result
 
 PROFILE = "windows-native-packaging-anonymous-v1"
 TASK = "swe-skills-bench/batch1/python-packaging"
@@ -163,9 +169,16 @@ def remember(path: Path, inventory: dict[str, str]) -> None:
 
 
 def admission_source_digest() -> str:
-    main = Path(__file__)
-    sources = (main, main.with_name("_scripted_tool_control.py"))
-    return sha256(b"\n".join(sha256(raw(path)).encode("ascii") for path in sources))
+    """Bind the admission checks and the code that validates their context evidence."""
+    root = Path(__file__).resolve().parents[1]
+    names = (
+        "tools/qualify_native_trial_boundary.py",
+        "tools/qualify_skill_inventory.py",
+        "tools/_scripted_tool_control.py",
+        *CONTEXT_SOURCES,
+    )
+    identities = {name: sha256(raw(root / name)) for name in names}
+    return sha256(json.dumps(identities, sort_keys=True, separators=(",", ":")).encode("ascii"))
 
 
 def tool_output(directory: Path, inventory: dict[str, str], posts: int) -> set[str]:
@@ -244,11 +257,128 @@ def local_catalog_control(attempt: Path, catalog: LocalCatalog, inventory: dict[
     )
 
 
+def verify_archive(path: Path, plan: Handoff, digest: str) -> None:
+    """Check the seal and every payload against the two independent captures without extracting files."""
+    with path.open("rb") as stream:
+        require(_archive_digest(stream, plan.max_archive_bytes) == digest, "Archived delta digest differs")
+        try:
+            with tarfile.open(fileobj=stream, mode="r:") as archive:
+                manifest = _encoded(plan.delta)
+                require(_member(archive, "manifest.json", len(manifest)) == manifest, "Archived delta manifest differs")
+                for name, identity in sorted(plan.delta["writes"].items()):
+                    data = _member(archive, "payload/" + name, identity["bytes"])
+                    require(sha256(data) == identity["sha256"], "Archived delta payload differs")
+                require(archive.next() is None, "Archived delta has extra members")
+        except tarfile.TarError as error:
+            raise ValueError("Malformed archived delta") from error
+
+
+def replay_grade(
+    directory: Path,
+    task: dict[str, Any],
+    baseline: bytes,
+    submitted: bytes,
+    graded: dict[str, Any],
+    inventory: dict[str, str],
+) -> None:
+    """Reconcile the archived native evidence before accepting a control summary."""
+
+    def evidence(name: str) -> bytes:
+        path = owned(directory / name)
+        data = raw(path)
+        inventory[str(path)] = sha256(data)
+        return data
+
+    def record(name: str) -> dict[str, Any]:
+        value = strict_json(evidence(name).decode("utf-8"))
+        require(isinstance(value, dict), "Expected a native grading record")
+        return value
+
+    require(
+        graded["stage"] == "complete"
+        and graded["task_sha256"] == sha256((json.dumps(task, sort_keys=True) + "\n").encode())
+        and graded["baseline_manifest_sha256"] == task["baseline_manifest_sha256"] == sha256(baseline)
+        and graded["submission_manifest_sha256"] == sha256(submitted),
+        "Grader task or capture differs from the control",
+    )
+    plan = plan_handoff(baseline, submitted)
+    archive = owned(directory / "delta.tar")
+    verify_archive(archive, plan, graded["archive_sha256"])
+    inventory[str(archive)] = graded["archive_sha256"]
+    seal = {**plan.delta, "archive_sha256": graded["archive_sha256"]}
+    rebuilt = evidence("reconstruction.native.json")
+    counts = {key: plan.submission[key] for key in ("file_count", "directory_count", "total_bytes")}
+    for observed, expected in (
+        (record("handoff.json"), {**seal, "status": "handoff_sealed"}),
+        (strict_json(rebuilt), {**seal, **counts, "status": "grader_tree_rebuilt"}),
+    ):
+        require(
+            json.dumps(observed, sort_keys=True) == json.dumps(expected, sort_keys=True),
+            "Reconstruction receipt or handoff differs from the captures",
+        )
+    native = record("execution.json")
+    command = _publisher_command(task, native)
+    mapped = record("publisher.json")
+    require(
+        all(type(row["uid"]) is int and row["uid"] > 0 for row in (native, mapped))
+        and native["python_safe_path"] is task["python_safe_path"]
+        and native["imports"] == expected_imports(task, plan.submission)
+        and mapped["versions"] == task["scorer"]["versions"],
+        "Archived grader runtime differs from the frozen task",
+    )
+    if "python_environment" in task:
+        prepared = record("dependencies.native.json")
+        versions = {row["project"]: row["version"] for row in task["python_environment"]["wheels"]}
+        require(
+            prepared["python_version"] == task["python_environment"]["python_version"]
+            and prepared["versions"] == versions
+            and prepared["base_interpreter_unchanged"] is True
+            and prepared["inventory"] == record("dependencies-after.native.json"),
+            "Archived Python dependencies changed",
+        )
+    if "go_environment" in task:
+        require(
+            record("go-setup.native.json")["proxy"] == record("go-proxy-after.native.json"),
+            "Archived Go proxy changed",
+        )
+    verdict = mapped["verdict"]
+    publisher = evidence("publisher-result.json")
+    require(
+        publisher == (json.dumps(verdict, sort_keys=True) + "\n").encode()
+        and verdict["details"]["test_command"] == command,
+        "Archived publisher verdict or command differs",
+    )
+    profile = asset(task["inventory"])
+    bound = {}
+    if strict_json(profile)["schema_version"] == 2:
+        bound = {"submission_manifest": submitted, "handoff_result": rebuilt}
+    try:
+        replay = verify_result(
+            inventory=profile,
+            console=evidence("pytest.stdout.native"),
+            junit=evidence("pytest.xml.native"),
+            publisher=publisher,
+            exit_code=native["exit_code"],
+            timed_out=native["timed_out"],
+            **bound,
+        )
+    except ParseError as error:
+        raise ValueError("Malformed archived pytest XML") from error
+    require(
+        json.dumps(replay, sort_keys=True) == json.dumps(record("admission.json"), sort_keys=True)
+        and graded["score"] == replay["score"]
+        and graded["status"] == ("task_passed" if replay["score"] >= task["min_pass_rate"] else "task_failed")
+        and graded["native_counts"] == {key: replay[key] for key in ("passed", "failed", "skipped", "errors", "total")},
+        "Stored grade differs from replayed evidence",
+    )
+
+
 def control(
     name: str,
     directory: Path,
     positive: dict[str, Any],
     inventory: dict[str, str],
+    task: dict[str, Any],
     local: LocalCatalog | None = None,
     calibration: Calibration = CALIBRATIONS[PROFILE],
 ) -> dict[str, Any]:
@@ -407,7 +537,14 @@ def control(
             and graded["model_requests"] == 0,
             "Native grader profile differs",
         )
-        remember(attempt / "grading/result.json", inventory)
+        require(
+            result["grading_result_sha256"] == result["evidence_sha256"]["grading/result.json"],
+            "Control grading digest differs",
+        )
+        baseline_path = owned(Path(plan["baseline_collection"]) / "result.json")
+        baseline = raw(baseline_path)
+        inventory[str(baseline_path)] = sha256(baseline)
+        replay_grade(attempt / "grading", task, baseline, raw(attempt / "collection/result.json"), graded, inventory)
         if name != "unchanged":
             (command,) = successful_commands(transcript, expected_count=1)
             output = tool_output(directory, inventory, transport["posts"]).intersection(
@@ -621,7 +758,10 @@ def verify(specification: dict[str, Any]) -> dict[str, Any]:
     local = admitted["runtime"].get("local_catalog")
     if local is not None:
         remember(Path(local.location), inventory)
-    results = [control(name, paths[name], positive, inventory, local, calibration) for name in calibration.cases]
+    results = [
+        control(name, paths[name], positive, inventory, admitted["task"], local, calibration)
+        for name in calibration.cases
+    ]
     require(execution_sources() == sources, "Boundary sources changed during qualification")
     require(admission_source_digest() == admission_sources, "Boundary admission sources changed during qualification")
     return {
@@ -688,13 +828,67 @@ class QualifiedNativeTrial:
     receipt_path: Path
     input_sha256: tuple[tuple[str, str], ...]
     admission_source_sha256: str
+    archive_sizes: tuple[tuple[str, int], ...] = ()
 
 
-def verify_binding(qualification: QualifiedNativeTrial) -> None:
+class SkillDiscoveryMismatch(ValueError):
+    """Distinguish a failed live baseline in a trial's message-free error record."""
+
+
+def _live_inventory(context: Path, expected_digest: str) -> dict[str, Any]:
+    """Recheck host discovery without sending a prompt or retaining personal skill names."""
+    report = check_inventory(context, discovery_only=True)
+    require(report.get("context_sha256") == expected_digest, "Discovery used a different context")
+    require(report.get("mode") == "discovery", "Expected prompt-free discovery")
+    expected = {
+        "observed_fixture_entrypoints": 3,
+        "discovered_outside_watched_trees": 0,
+        "outside_enabled_before_controls": 0,
+        "prompt_requests": 0,
+        "model_inferences": 0,
+    }
+    if not (
+        report.get("ok") is True
+        and report.get("initial_discovery_empty") is True
+        and all(type(report.get(key)) is int and report[key] == value for key, value in expected.items())
+    ):
+        raise SkillDiscoveryMismatch(
+            "Native skill discovery must start empty, observe three fixtures and return to empty. "
+            "Use a clean worker and run qualify_skill_inventory.py --qualification CONTEXT --check-discovery."
+        )
+    return {key: report[key] for key in ("context_sha256", "initial_discovery_empty", *expected)}
+
+
+def verify_binding(qualification: QualifiedNativeTrial) -> dict[str, Any]:
+    """Verify frozen evidence and independently observe the live inventory at each boundary."""
     require(admission_source_digest() == qualification.admission_source_sha256, "Boundary admission source changed")
-    require(sha256(raw(qualification.receipt_path)) == qualification.receipt_sha256, "Boundary receipt changed")
+    receipt = raw(qualification.receipt_path)
+    require(sha256(receipt) == qualification.receipt_sha256, "Boundary receipt changed")
+    specification = raw(qualification.receipt_path.with_name("specification.json"))
+    require(sha256(specification) == strict_json(receipt)["specification_sha256"], "Boundary specification changed")
+    context = owned(strict_json(specification)["context_directory"])
+    context_key = str(owned(context / "qualification.json"))
+    inputs = dict(qualification.input_sha256)
+    require(context_key in inputs, "Discovery context missing from boundary evidence")
+    require(sha256(raw(context / "qualification.json")) == inputs[context_key], "Discovery context changed")
+    observation = _live_inventory(context, inputs[context_key])
+    require(admission_source_digest() == qualification.admission_source_sha256, "Admission changed during discovery")
+    require(raw(qualification.receipt_path) == receipt, "Boundary receipt changed during discovery")
+    require(
+        raw(qualification.receipt_path.with_name("specification.json")) == specification,
+        "Boundary specification changed during discovery",
+    )
+    sizes = dict(qualification.archive_sizes)
     for path, expected in qualification.input_sha256:
-        require(sha256(raw(owned(path))) == expected, "Boundary evidence changed: " + path)
+        source = owned(path)
+        if path in sizes:
+            require(source.stat().st_size == sizes[path], "Boundary evidence changed: " + path)
+            with source.open("rb") as stream:
+                actual = _archive_digest(stream, sizes[path])
+        else:
+            actual = sha256(raw(source))
+        require(actual == expected, "Boundary evidence changed: " + path)
+    return observation
 
 
 def admit(plan_path: Path, qualification: Path) -> QualifiedNativeTrial:
@@ -723,6 +917,7 @@ def admit(plan_path: Path, qualification: Path) -> QualifiedNativeTrial:
         receipt,
         tuple(sorted(validation["input_sha256"].items())),
         validation["admission_source_sha256"],
+        tuple((p, owned(p).stat().st_size) for p in validation["input_sha256"] if Path(p).name == "delta.tar"),
     )
 
 

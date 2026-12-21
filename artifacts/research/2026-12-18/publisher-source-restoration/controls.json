@@ -1,0 +1,115 @@
+{
+  "selection_sha256": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+  "tasks": [
+    {
+      "task_id": "swe-skills-bench/batch1/vector-index-tuning",
+      "repository": "facebookresearch/faiss",
+      "source_commit": "0759009bd7ddf290170c930c70a722badd05aa7d",
+      "source_tree": "23c96d48736fbd05bafd88f14ba56027032c2c27",
+      "source_modes": {
+        "100644": 912,
+        "100755": 24,
+        "040000": 64
+      },
+      "tracked_leaves": 936,
+      "source_bytes": 7792247,
+      "blocked_paths": [],
+      "source_root_verified": true,
+      "policy": {
+        "max_files": 16384,
+        "max_directories": 16384,
+        "max_depth": 32,
+        "max_file_bytes": 8388608,
+        "max_total_bytes": 536870912,
+        "max_total_path_bytes": 4194304,
+        "timeout_seconds": 300,
+        "excluded_directory_names": [
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "__pycache__"
+        ]
+      },
+      "max_native_file_bytes": 33554432,
+      "status": "round_trip_verified",
+      "capture_sha256": "2301e100b1efebd1900d672758b2ff0f1b5f96fec87461e41e93542ae9a4e69e",
+      "topology_sha256": "7ac713281e78bf75946c50c52bfdda936c51753e3c8f7de39c78d695674fb057",
+      "archive_sha256": "ccb9b8195abcf695135d63d31b5d2034819976fecfcdd6c2ec9b5dd9282e08e0",
+      "parts": 936
+    },
+    {
+      "task_id": "swe-skills-bench/batch4/nx-workspace-patterns",
+      "repository": "nrwl/nx",
+      "source_commit": "b3cb4d826144ceadce28dda7f614fd357bc61fd0",
+      "source_tree": "e002b21d07f038965e68cec45cffd0e165e2dd40",
+      "source_modes": {
+        "100644": 10544,
+        "100755": 23,
+        "040000": 2812
+      },
+      "tracked_leaves": 10567,
+      "source_bytes": 475331687,
+      "blocked_paths": [
+        "AGENTS.md"
+      ],
+      "source_root_verified": true,
+      "policy": {
+        "max_files": 16384,
+        "max_directories": 16384,
+        "max_depth": 32,
+        "max_file_bytes": 8388608,
+        "max_total_bytes": 536870912,
+        "max_total_path_bytes": 4194304,
+        "timeout_seconds": 300,
+        "excluded_directory_names": [
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "__pycache__"
+        ]
+      },
+      "max_native_file_bytes": 33554432,
+      "status": "workspace_refused",
+      "instruction_blob": "cef939b1c9d9958c52a2e04763df57ea913af0c9",
+      "reason": "trial workspace paths must not introduce agent context or profiles"
+    },
+    {
+      "task_id": "swe-skills-bench/batch10/prometheus-configuration",
+      "repository": "prometheus/prometheus",
+      "source_commit": "df61021436e3aa53917a76ae8a4599d2c7fe6097",
+      "source_tree": "f69e16e28bfbbcf86331c9b8ab92cade8cd86c22",
+      "source_modes": {
+        "100644": 1564,
+        "100755": 25,
+        "040000": 266
+      },
+      "tracked_leaves": 1589,
+      "source_bytes": 27921087,
+      "blocked_paths": [
+        "AGENTS.md"
+      ],
+      "source_root_verified": true,
+      "policy": {
+        "max_files": 16384,
+        "max_directories": 16384,
+        "max_depth": 32,
+        "max_file_bytes": 8388608,
+        "max_total_bytes": 536870912,
+        "max_total_path_bytes": 4194304,
+        "timeout_seconds": 300,
+        "excluded_directory_names": [
+          ".mypy_cache",
+          ".pytest_cache",
+          ".ruff_cache",
+          "__pycache__"
+        ]
+      },
+      "max_native_file_bytes": 33554432,
+      "status": "workspace_refused",
+      "instruction_blob": "bdc352b8f09cd3080c0a7364511f72c3968d0beb",
+      "reason": "trial workspace paths must not introduce agent context or profiles"
+    }
+  ],
+  "source_executed": false,
+  "model_attempts": 0
+}

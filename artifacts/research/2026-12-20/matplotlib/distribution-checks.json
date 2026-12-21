@@ -1,0 +1,15 @@
+{
+  "size": [
+    960,
+    720
+  ],
+  "comparison": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "groups": [
+      "varying",
+      "fixed",
+      "single"
+    ]
+  }
+}

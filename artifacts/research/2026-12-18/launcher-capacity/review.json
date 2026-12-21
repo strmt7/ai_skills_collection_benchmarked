@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "d48d5cd8782a4af62901f4fe4bf9ab4d0104db42",
+  "source_sha256": {
+    "toolchains/bootstrap/bootstrap.ps1": "9216ac3785de5a913f546a2c29d3cb9445de0341dde0d8c186d03fcee56f2951",
+    "tests/test_bootstrap_runtime.py": "49ed29ad1bebf1daade5a4a89bae35a2925850b0dc6ed6f6a9688a54c0abfa0f",
+    "toolchains/bootstrap/README.md": "d4340d51dae6db9489c8d45bd89afaf6bd811dfa4d4fdaadeb2b9d3aba2471ae",
+    "docs/native-benchmark-controller.md": "c65fe9ce9bdb1ebbc88804205b2b95908e3afb7801ba837922e4f2af3268c882"
+  },
+  "prior_sha256": {
+    "toolchains/bootstrap/bootstrap.ps1": "88f6af09d634ffcc7f102fc8d6eccb4bfe5ad424ee89250e50d72cee6a819865",
+    "tests/test_bootstrap_runtime.py": "ad5fa576753ec12e37fde5d65e73fa2114f39a6833cfd8b6e8a2e0615728bdd3",
+    "toolchains/bootstrap/README.md": "98d401c0d3ec7f3cd224fb31b0425d748b41c0f903d54e75a50a73ba5181e14d",
+    "docs/native-benchmark-controller.md": "52bf7244a2b70fc587cf084649e9329a9202d792ad18c609fbe8298f2ea82aa4"
+  },
+  "artifacts": {
+    "README.md": "11936188881484e0213815f549bd85eb330c152e8b3c3a4581e5292eccee0b2e",
+    "controls.json": "dfbd9ded9cf07a09b1872939e6c8fc49f6097ad6c8a0d22fde8a3b41d95cddb3"
+  },
+  "sources": [
+    "https://learn.microsoft.com/en-us/windows/win32/procthread/nested-jobs"
+  ],
+  "model_attempts": 0
+}

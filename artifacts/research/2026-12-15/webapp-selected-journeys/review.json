@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Selected Playwright Test journeys on an owned HTTP service, Windows x64",
+  "source_sha256": {
+    "benchmarks/dependency-regressions/preview_selection_fixture.py": "96712325f2ae0beddb9649ea03d9b65f1a78df56e34af530fdf2134766bfe4df",
+    "tools/_windows_owned_python.py": "acf5b4e2d94758065cef125e5d6386ff741fe75e80bde2e66e0e67ac5e4a2651",
+    "included/improved/skills/webapp-testing-current/assets/preview-health.spec.cjs": "992c0c548fd3e3ae8075d57580c0735d41ef8cf7fdcfa393d7d78c268f2e3a8d",
+    "included/improved/skills/webapp-testing-current/assets/preview-test.cjs": "de022b31dbdb2c7593b6f8d1df2c75779a179f8e45f56145b5b6f704949378be",
+    "included/improved/skills/webapp-testing-current/SKILL.md": "9dff7fef627b27e52badc2c921266b84e01d16fbf3d9403639e11f352e519ca1",
+    "included/improved/skills/webapp-testing-current/references/playwright-managed-server.md": "842ab4e3902a5231e85e84b27b4424c4a4b2655ac23387efd7dcf63bed805c83",
+    "included/improved/skills/webapp-testing-current/references/controls.md": "235db558e53682b98c285e2a1bfd31f2149931384f518aff4a7d558e9b7083c4",
+    "data/improved_skills_manifest.json": "4a16a955fd118757d26f7b8aaa2b06055595778ce700c07c3af7c95e6072526b",
+    "included/improved/skills/webapp-testing-current/NOTICE.md": "b870b0987946e4ffb55a823067746ef6691a508b42776a9f5a0559bd465a2814"
+  },
+  "upstream": {
+    "repository": "anthropics/skills",
+    "path": "skills/webapp-testing",
+    "snapshots": [
+      {
+        "commit": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
+        "tree": "74cb751576f9e9af2aedff47e67861ef26db2dc4",
+        "license": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+      },
+      {
+        "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+        "tree": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
+        "license": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9"
+      }
+    ],
+    "difference": "Only LICENSE.txt changed among six files. The appendix now names Anthropic, PBC. The pinned source remains unchanged."
+  },
+  "documentation": [
+    {
+      "intended_url": "https://playwright.dev/docs/test-fixtures",
+      "status_code": 200,
+      "native_result_sha256": "b30e2d1dae82881c86974d94b6fd3882fa6b47d03cbbc475581fa61c7e49d4d8",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "intended_url": "https://playwright.dev/docs/running-tests",
+      "status_code": 200,
+      "native_result_sha256": "fd7b658784664ed4c85b686be7e2e03819862355a804edae84dc54b6d385a11f",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "intended_url": "https://playwright.dev/docs/api/class-apirequestcontext",
+      "status_code": 200,
+      "native_result_sha256": "1ce61ca923deac1eecc1da2650c7a7d2a72bea50d4a902a1e4a72b85b5d61192",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "node": {
+    "version": "v24.22.3",
+    "sha256": "86fc4785327db5f5c7558dc6156c543b433c313e813a222e088086222ab4afa6"
+  },
+  "python": "3.14.10",
+  "npm_admission": {
+    "packages": [
+      {
+        "name": "@playwright/test",
+        "version": "1.66.0",
+        "archive": "playwright-test.package.tgz",
+        "sha256": "9bfe244027a8a9dcc0cbdce8d990b7e67794845bf412900dd908146b991fc456",
+        "integrity": "sha512-P+EWb/ZNUIcVi5ohPAEZaNk1udV7Q+aW+AuQ4P2QKKOrU90AGjBL4TV0zZKNTON7KkEX6i7OQJisgwIqfozbAw==",
+        "url": "https://registry.npmjs.org/@playwright/test/-/test-1.66.0.tgz"
+      },
+      {
+        "name": "playwright",
+        "version": "1.66.0",
+        "archive": "playwright.package.tgz",
+        "sha256": "b32ea4c01fcedb2ed06dbb1c220834880fd7429f5f34070430fd44f0d1ea4569",
+        "integrity": "sha512-GG19jftmeefQi14e+ovv4xQP+ZSZubqV7ZMcszvP27vE9Ke2SX/RlwmToHvq+IWCTZnidHuEWgdG3j8tqgwTfg==",
+        "url": "https://registry.npmjs.org/playwright/-/playwright-1.66.0.tgz"
+      },
+      {
+        "name": "playwright-core",
+        "version": "1.66.0",
+        "archive": "playwright-core.package.tgz",
+        "sha256": "48c71e982a7bfa578df2dd534f26aab915d19e85ea7aa931ea550da25ef30890",
+        "integrity": "sha512-VjAtmvoI0E5oNYeas7l4sVNybr2Q0fW67YLQGdXQgYvG4YV2DivtSDRaKnVuJuRYhqE6lBs/Mbq7B0FELupSjA==",
+        "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz"
+      }
+    ]
+  },
+  "design": "The same cart setup writes and reads once per test. Both variants leave the sibling health spec discoverable but unselected. Only the test import changes. File selection ran forward and title selection ran in reverse order.",
+  "criteria": "Require a probe before setup, a successful journey on the expected server, no probe cookie on the write, and a fixture failure before any write on an invalid target. Missing identity and inconsistent origins must stop locally. Replacement must block the second setup.",
+  "interpretation": "The prior selected journey passed every time without checking identity. The guarded journey met the contract on both selectors. A contract mismatch is distinct from a failed test. Neither selector run is an independent effectiveness sample.",
+  "limits": "A supplied server, local API requests and one worker. No browser, managed-server lifecycle, absolute navigation, global hooks or agent behavior evaluated.",
+  "comparative_model_attempts": 0,
+  "model_efficacy_established": false,
+  "artifacts": {
+    "observations.json": "bb04800ee0d2dd7858406abeabdc4fb67e5ce871ef4fc10cce386c07db636e7c"
+  }
+}

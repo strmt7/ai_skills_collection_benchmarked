@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "eb20fb0dcb0b1dadaa3db2737188f0755bbc4770",
+    "skill_dir_sha256": "f7ce9892cb16408ca4d67b1688c42f9636e28a0fbf2f39059a9ea2fb7de33ed1",
+    "skill_file_sha256": "100faa8c78a29b9746e017b0f18c20830428ad6f8662457ddb794f1c72e8fd2e"
+  },
+  "base_phases_sha256": "d05d905d58e45123390931edfab1707da4362f3c3b4509bd2a832a4493d045c9",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-10-28/scientific-upstream-relocation-delta.json",
+          "scope": "Verified raw Git resource delta under an explicit candidate path mapping; identity, content, licensing, runtime and agent effectiveness remain unverified.",
+          "sha256": "18d2206f73571787a992e4b3c95fd41027dbce423fa8880029d73e7889551aab"
+        },
+        {
+          "path": "artifacts/research/2026-12-20/matplotlib/README.md",
+          "sha256": "125fed5f053b0d212edf5a2fdf5306204380988261eeeb812bf643881caafc88",
+          "scope": "User guidance and scope of the Matplotlib compatibility checks. Other APIs, GUI backends and agent efficacy remain unverified."
+        },
+        {
+          "path": "artifacts/research/2026-12-20/matplotlib/probe.py",
+          "sha256": "f1ee3a7c3e8cee6a43670453da9b21d3bd9cf8f9e33a90f285d74a43cf714b3b",
+          "scope": "Headless rendering, style reload and independent chart controls."
+        },
+        {
+          "path": "artifacts/research/2026-12-20/matplotlib/scipy.txt",
+          "sha256": "24780509031c3695ac276ee5705020a9f8f6de2af9022667bdd8910abd644bf7",
+          "scope": "Optional pinned CPython 3.14 wheels for this replay."
+        },
+        {
+          "path": "artifacts/research/2026-12-20/matplotlib/outcomes.json",
+          "sha256": "c7b2f42b27e9856cdcf45d69c9106721495e3e01925f9035d043801236f00487",
+          "scope": "Matching Windows and Linux outcomes for both dependency sets."
+        },
+        {
+          "path": "artifacts/research/2026-12-20/matplotlib/distributions.py",
+          "sha256": "88b6a3617bf403427d4b776593f6b94063ef5aed259160acea717c388036f31f",
+          "scope": "Standalone comparison of grouped measurements with optional fitted densities."
+        },
+        {
+          "path": "artifacts/research/2026-12-20/matplotlib/dark.mplstyle",
+          "sha256": "93ecb2bfa6bec6042e84ddcdd76e7af448f9f5a44c07121b2e79e60cff262f13",
+          "scope": "Dark background and contrasting marks for the comparison example."
+        },
+        {
+          "path": "artifacts/research/2026-12-20/matplotlib/verify_distributions.py",
+          "sha256": "75e66e8ca9cb37292eb0b8d4f7b584a49433b71f9016c437ff56fdd8483aac3e",
+          "scope": "Independent density checks, style reload, cleanup and invalid-input checks."
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "100faa8c78a29b9746e017b0f18c20830428ad6f8662457ddb794f1c72e8fd2e",
+          "status": "reviewed",
+          "review_scope": "Checked the plotting trigger, default script commands and box-plot example against the installed 3.11.2 interface."
+        },
+        "references/api_reference.md": {
+          "sha256": "988c2afffa9488bce338720f7b16719ea9bee95fbe3d2d0128139eafc99a65a2",
+          "status": "reviewed",
+          "review_scope": "Compared the boxplot parameter list to the rejected labels keyword and the working tick_labels call. Checked figure export."
+        },
+        "references/common_issues.md": {
+          "sha256": "16fecf7bb99b830053cece408af4673feabd3f3e2696377c85909ffe14774868",
+          "status": "reviewed",
+          "review_scope": "Checked Agg selection before pyplot import, save before close and explicit figure cleanup."
+        },
+        "references/plot_types.md": {
+          "sha256": "24501746fc5a6ae26a354cc14d9fed393e8efb96de64fe4bb9bf7a6fc4fb9f3e",
+          "status": "reviewed",
+          "review_scope": "Compared both box-plot snippets with horizontal orientation, tick labels and independent median checks."
+        },
+        "references/styling_guide.md": {
+          "sha256": "1b39f691ac6fc33e4584893c05d0126a954dead08b8850473e5b9a912eeff37a",
+          "status": "reviewed",
+          "review_scope": "Checked the distinction between Python color strings and file parsing, scoped rcParams and restored axes color."
+        },
+        "scripts/plot_template.py": {
+          "sha256": "670e4879a39ef9a06a0221b80a68fddea4ade9311245652283ce2045103d752b",
+          "status": "reviewed",
+          "review_scope": "Ran all ten modes with and without SciPy, checked nonblank PNGs and isolated the separate histogram and box failures."
+        },
+        "scripts/style_configurator.py": {
+          "sha256": "cb3dacaffed417ddca5d5e9afa530ab2d9fb0f9ef761146efb07dbeb835f9500",
+          "status": "reviewed",
+          "review_scope": "Generated and reloaded all five presets. Checked previews and compared every parsed setting to the in-memory preset."
+        }
+      },
+      "status": "in_progress"
+    }
+  }
+}

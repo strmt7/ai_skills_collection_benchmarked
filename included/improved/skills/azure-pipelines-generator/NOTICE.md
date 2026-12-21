@@ -19,3 +19,15 @@ The pinned collection reference bytes are retained alongside the updates.
 [YAML schema](provenance/original-yaml-schema.md) · [Templates guide](provenance/original-templates-guide.md) · [Best practices](provenance/original-best-practices.md)
 
 The collection documents platform-specific artifact tasks and real task inputs. [Task reference provenance](provenance/original-tasks-reference.md)
+
+The collection revised the Python pipeline to test a built wheel and pass it
+to a project deployment script. The [original Python example](https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/azure-pipelines-generator/examples/python-cicd.yml)
+remains unchanged upstream at the pinned revision.
+
+The collection updated the Node CI examples and task references. The basic,
+multi-stage and reusable builds share explicit Jest reporting steps.
+The original examples remain in the pinned source mirror.
+
+The collection corrected deployment lifecycle hooks and canary increments,
+aligned the Web App task with the published directory and added a shared
+Linux health check. Failure notifications describe reporting only.

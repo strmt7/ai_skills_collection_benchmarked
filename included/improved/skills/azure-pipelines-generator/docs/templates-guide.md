@@ -1,58 +1,27 @@
-# Azure Pipelines Templates Guide
+# Azure Pipelines templates
 
-This guide covers how to create and use templates in Azure Pipelines for reusable and maintainable pipeline configurations.
+Start with the [working layout](../examples/template-usage.yml) and keep the
+[templates directory](../examples/templates/build-template.yml) beside it.
+Use the smallest reusable unit that preserves the build and deployment order.
 
-## How to Use This Guide
+| Repeated work | Where to include it | What the caller controls |
+| --- | --- | --- |
+| Commands on one agent | steps | Working directory, runtime and reports |
+| Work on its own agent | jobs | Job ID, image and dependencies |
+| Release gate or group of jobs | stages | Stage ID, environment and promotion rules |
+| Shared values | variables | Names and scope |
+| Whole pipeline structure | extends | The parameters the base pipeline exposes |
 
-Use this deterministic sequence:
-
-1. Choose template type (`step`, `job`, `stage`, or `variables`) based on repetition level.
-2. Start from the corresponding example in this file.
-3. Keep parameters explicit, typed, and minimally scoped.
-4. Add runtime `condition` logic at stage/job level for branch or environment gating.
-5. Validate the final root pipeline and template files.
-
-Fallback behavior:
-
-- If template complexity adds more risk than value, inline the logic in the root pipeline and note the reason.
-- If shared template repositories are not available, use local `templates/` files and keep paths explicit.
-- If template expression behavior is uncertain, use simpler runtime conditions and document assumptions.
-
-## What Are Templates?
-
-Templates allow you to define reusable content, logic, and parameters in YAML pipelines. They promote DRY (Don't Repeat Yourself) principles and make pipelines more maintainable.
-
-## Template Types
+## Choose the template level
 
 ### 1. Step Templates
 
-Reusable sets of steps.
-
-**template: templates/build-steps.yml**
-```yaml
-steps:
-- task: NodeTool@0
-  displayName: 'Install Node.js'
-  inputs:
-    versionSpec: '20.x'
-
-- script: npm ci
-  displayName: 'Install dependencies'
-
-- script: npm run build
-  displayName: 'Build application'
-
-- script: npm test
-  displayName: 'Run tests'
-```
-
-**Usage:**
-```yaml
-jobs:
-- job: Build
-  steps:
-  - template: templates/build-steps.yml
-```
+The [build template](../examples/templates/build-template.yml) expects an npm
+lockfile, a build that produces dist and a Jest project configured for the
+[test steps](../examples/templates/node-tests.yml). A project with different
+commands should supply its own steps. Keep the report paths consistent with
+the working directory. Publishing the webapp artifact requires a successful
+build and any enabled tests.
 
 ### 2. Job Templates
 
@@ -78,7 +47,6 @@ jobs:
   steps:
   - task: UseNode@1
     inputs:
-      versionSource: spec
       version: ${{ parameters.nodeVersion }}
   - script: npm ci
   - script: npm test
@@ -101,59 +69,90 @@ jobs:
 
 ### 3. Stage Templates
 
-Pass a stage identifier independently of the environment name. An empty
-dependency list uses normal stage ordering in this template.
+Use the [deployment template](../examples/templates/deploy-template.yml) when
+the environment name is a valid stage suffix. Its stageCondition parameter
+adds a runtime predicate. The template owns the success check. Omitting
+dependsOn or passing an empty list keeps normal stage ordering here because
+the template omits the key. An explicit dependsOn: [] on a raw stage instead
+removes its dependencies.
 
-**templates/deploy-stage.yml**
+If environment names contain spaces or punctuation, use a separate stage ID.
+Save the following as templates/deploy-stage.yml beside check-health.yml.
+Configure approvals on the Azure DevOps environments. A reminder printed by
+a job cannot enforce an approval.
+
 ```yaml
 parameters:
 - name: stageName
   type: string
-  default: Deploy
 - name: environment
   type: string
-
 - name: dependsOn
   type: object
-  default: []
+- name: appName
+  type: string
+- name: serviceConnection
+  type: string
+- name: branch
+  type: string
+  default: refs/heads/main
 
 stages:
 - stage: ${{ parameters.stageName }}
-  displayName: 'Deploy to ${{ parameters.environment }}'
-  ${{ if gt(length(parameters.dependsOn), 0) }}:
-    dependsOn: ${{ parameters.dependsOn }}
+  dependsOn: ${{ parameters.dependsOn }}
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], '${{ parameters.branch }}'))
   jobs:
   - deployment: Deploy
-    displayName: 'Deploy Application'
+    pool:
+      vmImage: ubuntu-24.04
     environment: ${{ parameters.environment }}
     strategy:
       runOnce:
         deploy:
           steps:
-          - script: echo "Deploying to ${{ parameters.environment }}"
-            displayName: 'Deploy'
+          - download: current
+            artifact: webapp
+          - task: AzureWebApp@1
+            inputs:
+              azureSubscription: ${{ parameters.serviceConnection }}
+              appType: webAppLinux
+              appName: ${{ parameters.appName }}
+              package: '$(Pipeline.Workspace)/webapp'
+        postRouteTraffic:
+          steps:
+          - template: check-health.yml
+            parameters:
+              url: 'https://${{ parameters.appName }}.azurewebsites.net/health'
 ```
 
-**Usage:**
+In the root file, supply an authorized service connection and two distinct
+Linux Web Apps. Each must serve the unpacked webapp directory and respond
+directly with HTTP 2xx at /health. Both stages below run only on main.
+
 ```yaml
+trigger: [main]
+pool:
+  vmImage: ubuntu-24.04
 stages:
 - stage: Build
   jobs:
   - job: Package
     steps:
-    - script: echo "Run the project build"
-
+    - template: templates/build-template.yml
 - template: templates/deploy-stage.yml
   parameters:
     stageName: Deploy_staging
-    environment: 'staging'
-
+    environment: 'Web staging'
+    dependsOn: [Build]
+    serviceConnection: REPLACE_WITH_SERVICE_CONNECTION
+    appName: REPLACE_WITH_STAGING_APP
 - template: templates/deploy-stage.yml
   parameters:
     stageName: Deploy_production
-    environment: 'production'
-    dependsOn:
-    - Deploy_staging
+    environment: 'Web production'
+    dependsOn: [Deploy_staging]
+    serviceConnection: REPLACE_WITH_SERVICE_CONNECTION
+    appName: REPLACE_WITH_PRODUCTION_APP
 ```
 
 ### 4. Variable Templates
@@ -163,7 +162,7 @@ Reusable variable definitions.
 **templates/variables-common.yml**
 ```yaml
 variables:
-  nodeVersion: '20'
+  nodeVersion: '26.x'
   buildConfiguration: 'Release'
   artifactName: 'drop'
 ```
@@ -176,247 +175,80 @@ variables:
   value: 'customValue'
 ```
 
-## Template Parameters
+## Parameters and expansion
 
-### Parameter Types
+[Template expressions](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions?view=azure-devops)
+expand early. Use a typed boolean for a switch, a string with allowed values
+for a fixed choice and an object for a mapping or list. Require a deployment
+target explicitly. A default is appropriate only when the caller can safely
+omit the value.
+
+Use if to insert a step or mapping key. Use each to generate entries from a
+sequence or mapping. For example, save this job template alongside test-job.yml
+from section 2. Each key supplies a stable job ID.
 
 ```yaml
 parameters:
-# String
-- name: environmentName
-  type: string
-  default: 'dev'
-
-# Number
-- name: timeout
-  type: number
-  default: 30
-
-# Boolean
-- name: runTests
-  type: boolean
-  default: true
-
-# Object (list)
-- name: environments
+- name: runtimes
   type: object
   default:
-  - dev
-  - staging
-  - prod
+    TestNode24: '24.x'
+    TestNode26: '26.x'
+jobs:
+- ${{ each runtime in parameters.runtimes }}:
+  - template: test-job.yml
+    parameters:
+      jobName: ${{ runtime.key }}
+      nodeVersion: ${{ runtime.value }}
+```
 
-# Object (dictionary)
-- name: settings
-  type: object
-  default:
-    debug: true
-    verbose: false
+Use a runtime [condition](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions?view=azure-devops)
+for results from earlier stages. A custom condition replaces the default.
+Combine the branch predicate with succeeded() to prevent promotion after
+failure or cancellation. Keep dependencies aligned when a compile-time
+switch removes a stage entirely.
 
-# Step list
-- name: buildSteps
+## Includes and extends
+
+[Include a template](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates?view=azure-devops)
+at its matching level. Relative paths start at the including file. A leading
+slash starts at the repository root. For example, the root pipeline uses
+templates/deploy-stage.yml while that template uses check-health.yml.
+
+Use extends when a shared base should define the whole pipeline. This
+example gives callers one optional list of steps after the required tests.
+Save it as templates/base.yml.
+
+```yaml
+parameters:
+- name: afterTests
   type: stepList
   default: []
-
-# Job list
-- name: testJobs
-  type: jobList
-  default: []
-
-# Stage list
-- name: deployStages
-  type: stageList
-  default: []
-```
-
-### Parameter Validation
-
-```yaml
-parameters:
-- name: environment
-  type: string
-  values:  # Restrict to specific values
-  - dev
-  - staging
-  - production
-
-- name: version
-  type: string
-  default: '1.0.0'
-```
-
-### Using Parameters
-
-```yaml
-# String interpolation
+pool:
+  vmImage: ubuntu-24.04
 steps:
-- script: echo "Deploying to ${{ parameters.environment }}"
-  displayName: 'Deploy to ${{ parameters.environment }}'
-
-# Conditional logic
-- ${{ if eq(parameters.runTests, true) }}:
-  - script: npm test
-    displayName: 'Run tests'
-
-# Object iteration
-- ${{ each env in parameters.environments }}:
-  - script: echo "Deploying to ${{ env }}"
-    displayName: 'Deploy to ${{ env }}'
+- template: build-template.yml
+  parameters:
+    publishArtifacts: false
+- ${{ parameters.afterTests }}
 ```
 
-## Template Expressions
+The root pipeline can then inspect the build output.
 
-### Conditional Insertion
-
-```yaml
-parameters:
-- name: runTests
-  type: boolean
-  default: true
-
-steps:
-- script: npm run build
-  displayName: 'Build'
-
-- ${{ if eq(parameters.runTests, true) }}:
-  - script: npm test
-    displayName: 'Run tests'
-
-- ${{ if ne(parameters.runTests, true) }}:
-  - script: echo "Skipping tests"
-    displayName: 'Skip tests'
-```
-
-### Iteration
-
-```yaml
-parameters:
-- name: nodeVersions
-  type: object
-  default:
-  - '18'
-  - '20'
-  - '22'
-
-strategy:
-  matrix:
-    ${{ each version in parameters.nodeVersions }}:
-      Node_${{ version }}:
-        nodeVersion: ${{ version }}
-```
-
-### Each with Key-Value Pairs
-
-```yaml
-parameters:
-- name: environments
-  type: object
-  default:
-    dev:
-      url: https://dev.example.com
-    staging:
-      url: https://staging.example.com
-    prod:
-      url: https://prod.example.com
-
-stages:
-- ${{ each env in parameters.environments }}:
-  - stage: Deploy_${{ env.key }}
-    jobs:
-    - job: Deploy
-      variables:
-        targetUrl: ${{ env.value.url }}
-      steps:
-      - script: echo "Deploying to ${{ env.value.url }}"
-```
-
-## Extends Template
-
-The `extends` keyword allows you to extend an entire pipeline template.
-
-**templates/secure-pipeline.yml**
-```yaml
-parameters:
-- name: buildSteps
-  type: stepList
-  default: []
-
-stages:
-- stage: Build
-  jobs:
-  - job: SecurityScan
-    steps:
-    - script: echo "Running security scan"
-
-  - job: Build
-    steps:
-    - script: echo "Pre-build checks"
-
-    - ${{ each step in parameters.buildSteps }}:
-      - ${{ step }}
-
-    - script: echo "Post-build checks"
-```
-
-**azure-pipelines.yml**
 ```yaml
 extends:
-  template: templates/secure-pipeline.yml
+  template: templates/base.yml
   parameters:
-    buildSteps:
-    - script: npm ci
-      displayName: 'Install dependencies'
-
-    - script: npm run build
-      displayName: 'Build application'
+    afterTests:
+    - bash: test -d dist
 ```
 
-## Template Inclusion
+For a shared repository, declare an alias under resources.repositories,
+configure the provider connection and reference the file as path@alias.
+Pin a reviewed revision for reproducible expansion. Verify that scripts
+called by the template are present on the agent.
 
-### Local Templates
-
-```yaml
-# Relative path from current file
-- template: templates/build-steps.yml
-
-# Relative path with parameters
-- template: ../shared/deploy.yml
-  parameters:
-    environment: production
-```
-
-### Templates from Other Repositories
-
-```yaml
-resources:
-  repositories:
-  - repository: templates
-    type: github
-    name: myorg/pipeline-templates
-    ref: refs/heads/main
-
-stages:
-- template: build-stage.yml@templates
-  parameters:
-    projectName: myapp
-```
-
-### Templates from Different Branches
-
-```yaml
-resources:
-  repositories:
-  - repository: templates
-    type: git
-    name: MyProject/Templates
-    ref: refs/heads/v2
-
-jobs:
-- template: ci-job.yml@templates
-```
-
-## Advanced Template Patterns
-
-### Matrix Build Template
+## Matrix Build Template
 
 Name matrix entries with letters, digits, and underscores. Start each name
 with a letter and keep it within 100 characters. Retain the agent image and Node
@@ -443,7 +275,6 @@ jobs:
   steps:
   - task: UseNode@1
     inputs:
-      versionSource: spec
       version: $(nodeVersion)
   - script: npm ci
   - script: npm test
@@ -451,253 +282,7 @@ jobs:
 
 [Matrix schema](provider-sources.md#matrix-names)
 
-### Conditional Stage Template
-
-**templates/optional-deploy.yml**
-```yaml
-parameters:
-- name: shouldDeploy
-  type: boolean
-  default: false
-
-- name: stageName
-  type: string
-  default: Deploy
-- name: environment
-  type: string
-
-stages:
-- ${{ if eq(parameters.shouldDeploy, true) }}:
-  - stage: ${{ parameters.stageName }}
-    jobs:
-    - deployment: Deploy
-      environment: ${{ parameters.environment }}
-      strategy:
-        runOnce:
-          deploy:
-            steps:
-            - script: echo "Deploying"
-```
-
-### Nested Templates
-
-**templates/full-pipeline.yml**
-```yaml
-parameters:
-- name: runTests
-  type: boolean
-  default: true
-
-stages:
-- stage: Build
-  jobs:
-  - template: build-job.yml  # Nested template
-
-- ${{ if eq(parameters.runTests, true) }}:
-  - template: test-stage.yml  # Nested template
-
-- template: deploy-stage.yml  # Nested template
-  parameters:
-    environment: production
-```
-
-## Template Best Practices
-
-### 1. Parameter Documentation
-
-```yaml
-# templates/deploy.yml
-# Deploys application to specified environment
-# Parameters:
-#   environment: Target environment (dev, staging, prod)
-#   version: Application version to deploy
-#   approvalReminder: Show informational reminder to configure environment approvals/checks
-
-parameters:
-- name: environment
-  type: string
-  displayName: 'Target Environment'
-
-- name: version
-  type: string
-  default: '$(Build.BuildId)'
-  displayName: 'Application Version'
-
-- name: approvalReminder
-  type: boolean
-  default: true
-  displayName: 'Show Approval Reminder'
-```
-
-Environment approvals/checks are enforced in Azure DevOps Environment settings, not by a YAML boolean parameter.
-
-### 2. Default Values
-
-Always provide sensible defaults for parameters.
-
-```yaml
-parameters:
-- name: buildConfiguration
-  type: string
-  default: 'Release'
-
-- name: runTests
-  type: boolean
-  default: true
-```
-
-### 3. Template Validation
-
-Use parameter restrictions to validate inputs.
-
-```yaml
-parameters:
-- name: environment
-  type: string
-  values:
-  - dev
-  - staging
-  - production
-```
-
-### 4. Template Organization
-
-```
-templates/
-├── stages/
-│   ├── build-stage.yml
-│   ├── test-stage.yml
-│   └── deploy-stage.yml
-├── jobs/
-│   ├── build-job.yml
-│   └── test-job.yml
-├── steps/
-│   ├── npm-build.yml
-│   └── docker-build.yml
-└── variables/
-    ├── common.yml
-    └── production.yml
-```
-
-### 5. Versioning Templates
-
-Use tags or branches to version your template repository.
-
-```yaml
-resources:
-  repositories:
-  - repository: templates
-    type: github
-    name: myorg/pipeline-templates
-    ref: refs/tags/v2.1.0  # Specific version tag
-```
-
-## Common Template Patterns
-
-### Build and Test Template
-
-**templates/build-and-test.yml**
-```yaml
-parameters:
-- name: projectPath
-  type: string
-  default: '.'
-
-- name: nodeVersion
-  type: string
-  default: '20'
-
-steps:
-- task: NodeTool@0
-  inputs:
-    versionSpec: ${{ parameters.nodeVersion }}
-
-- task: Cache@2
-  inputs:
-    key: 'npm | "$(Agent.OS)" | ${{ parameters.projectPath }}/package-lock.json'
-    path: $(Pipeline.Workspace)/.npm
-
-- script: npm ci --cache $(Pipeline.Workspace)/.npm
-  workingDirectory: ${{ parameters.projectPath }}
-  displayName: 'Install dependencies'
-
-- script: npm run build
-  workingDirectory: ${{ parameters.projectPath }}
-  displayName: 'Build'
-
-- script: npm test
-  workingDirectory: ${{ parameters.projectPath }}
-  displayName: 'Test'
-```
-
-### Docker Build Template
-
-**templates/docker-build.yml**
-```yaml
-parameters:
-- name: dockerfilePath
-  type: string
-  default: 'Dockerfile'
-
-- name: imageName
-  type: string
-
-- name: imageTag
-  type: string
-  default: '$(Build.BuildId)'
-
-steps:
-- task: Docker@2
-  displayName: 'Build Docker image'
-  inputs:
-    command: 'build'
-    repository: ${{ parameters.imageName }}
-    dockerfile: ${{ parameters.dockerfilePath }}
-    tags: |
-      ${{ parameters.imageTag }}
-      $(Build.SourceVersion)
-
-- task: Docker@2
-  displayName: 'Push Docker image'
-  inputs:
-    command: 'push'
-    repository: ${{ parameters.imageName }}
-    tags: |
-      ${{ parameters.imageTag }}
-      $(Build.SourceVersion)
-```
-
-### Deployment Approval Template
-
-**templates/deploy-with-approval.yml**
-```yaml
-parameters:
-- name: environment
-  type: string
-
-- name: serviceConnection
-  type: string
-
-stages:
-- stage: Deploy_${{ parameters.environment }}
-  jobs:
-  - deployment: Deploy
-    environment: ${{ parameters.environment }}  # Approval configured in environment
-    strategy:
-      runOnce:
-        deploy:
-          steps:
-          - task: AzureWebApp@1
-            inputs:
-              azureSubscription: ${{ parameters.serviceConnection }}
-              appName: 'myapp-${{ parameters.environment }}'
-```
-
-## Debugging Templates
-
-### View Expanded Template
-
-Use the Azure DevOps UI to view the fully expanded YAML after template processing.
+## Debugging
 
 ### Template Syntax Validation
 
@@ -720,16 +305,9 @@ steps:
 
 [Step template schema](provider-sources.md#step-templates)
 
-## Done Criteria
+## Before using a template
 
-Match each template to its calling level. Document typed inputs and defaults,
-verify a representative expansion, and pin cross-repository template refs when
-reproducibility requires it. Record any assumptions that affect expansion.
-
-## Further Reading
-
-- [Templates - Azure Pipelines](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates)
-- [Template types & usage](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/templates)
-- [Template expressions](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-expressions)
-- [Template parameters](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/template-parameters)
-- [Extends template](https://learn.microsoft.com/en-us/azure/devops/pipelines/security/templates)
+Inspect the expanded YAML in Azure DevOps. Check required inputs, duplicate
+IDs, relative paths and artifact names. Exercise the permitted branch, a
+different branch, a failed staging check and a canceled run against disposable
+targets. Only the successful permitted run should reach production.

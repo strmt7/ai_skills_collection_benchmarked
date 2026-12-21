@@ -54,10 +54,13 @@ def page(entries: Iterable[dict[str, Any]], query: str, *, maintained: bool, lim
             rank = 2
         elif terms <= names:
             rank = 3
-        elif terms <= names | _words(item["description"]) | _words(item["category"]) | _words(item["source_repo"]):
-            rank = 4
         else:
-            continue
+            metadata = [item["description"], item["category"], item["source_repo"]]
+            if maintained:
+                metadata.append(overlay["description"])
+            if not terms <= names | _words(" ".join(metadata)):
+                continue
+            rank = 4
         hits.append((rank, item["id"], item))
     hits.sort(key=lambda hit: (hit[0], hit[1]))
     return window([item for _, _, item in hits], limit, offset)

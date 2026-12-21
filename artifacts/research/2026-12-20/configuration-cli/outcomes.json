@@ -1,0 +1,63 @@
+{
+  "layouts": {
+    "direct": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "9d941f36886519d43d852c1ff642570cb5abd745",
+      "files": 442,
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "manifest_sha256": "c92a1437ce7bb6e5cc56358f39fb82ec377a43dc7fa699513edc3594a31d80ae",
+      "preview_uncompressed_bytes": 5021082,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5021084
+    },
+    "inline": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "9d941f36886519d43d852c1ff642570cb5abd745",
+      "files": 442,
+      "inline": true,
+      "layout": "direct",
+      "linux_cocoindex": false,
+      "manifest_sha256": "fad4e6edc045e6dc406c410a9b3519efd972c4a0dce5ee5d6d55982d3d85da85",
+      "preview_uncompressed_bytes": 5211186,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5211188
+    },
+    "library": {
+      "checkout_only_ids": [
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+        "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+      ],
+      "checkout_targets": 11,
+      "collection_tree": "9d941f36886519d43d852c1ff642570cb5abd745",
+      "files": 460,
+      "layout": "library",
+      "linux_cocoindex": true,
+      "manifest_sha256": "df3935188307093540a2cb170fc3f19c725b67b2020f986600872a2904ac2c3d",
+      "preview_uncompressed_bytes": 5148779,
+      "scope": "maintained_layout",
+      "skills": 53,
+      "uncompressed_bytes": 5148781
+    }
+  },
+  "configuration": {
+    "enabled": {
+      "valid": 171,
+      "rejected": 21
+    },
+    "retries": {
+      "valid": 469,
+      "rejected": 156
+    }
+  }
+}

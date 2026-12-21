@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "9d941f36886519d43d852c1ff642570cb5abd745",
+  "source_sha256": {
+    "included/improved/skills/python-config-precedence/SKILL.md": "1a315bffc824d800145a13dcc6e194ee543cd3f29e6e30fb75e6c973ad904898",
+    "included/improved/skills/python-config-precedence/examples/settings.py": "c55f62584d7f1057cf861fa180fc455b47610fc84f7721d054464c7135354ffc",
+    "data/improved_skills_manifest.json": "73e1ad510442c211cf2f4a76de9047660a24098ae969717fefe1c59ac98d533a",
+    "tests/test_python_delivery.py": "606f07cb843341a28340929694fe67fe35a1c950099d2dd7fd748ae9f012998b",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json": "5006bfc0415d6aa19b1ed48da1318dc3176f74ae39b0ac69d849ac36f726d990",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json": "5ce6f4342638c84a62fa31797feac12331431d7a3da5f79c1f48b6bf9532daaf",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tools/package_skills.py": "036786dbb994510d38361fd085720a4220058e2440a75c55b8471f667671087c",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {
+    "outcomes.json": "c8e3f2d099e2bf73ffa80f49186a328894b17324c4c61fe009bb4ba20bb7e3f9",
+    "controls.py": "921a72c44fe05c4123ebbf7f7e2e037dc7515de92a9d2b6275fe1f94380ceb68"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_python_delivery.py tests/test_improved_skills.py tests/test_improvement_ledger.py",
+  "platforms": {
+    "Windows": {
+      "passed": 208
+    },
+    "Linux": {
+      "passed": 208
+    }
+  },
+  "scope": "On Windows and Linux, the command ran in fresh interpreters with controlled arguments, environment and INI files. For an independent check of each field, run python -I -B artifacts/research/2026-12-20/configuration-cli/controls.py from the repository root. The specified value sets produced 192 boolean and 625 retry combinations, covering absent, valid and invalid sources. The probe checks fields separately. Process tests also combine fields and confirm invalid arguments fail. Three package previews for 53 portable skills agreed across hosts. No model evaluation."
+}

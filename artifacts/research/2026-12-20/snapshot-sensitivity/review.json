@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "7074dd0b81acfba850db2562da8681a1923fb05f",
+  "source_sha256": {
+    "tools/analyze_paired_task_outcomes.py": "10a673723c2d7a8fd4afd4fa155c3e3f6397f15fb0a48433487edfb4f4119432",
+    "tests/test_analyze_paired_task_outcomes.py": "abc0ee75405b722a32c065df823415a38bc2fa6e360ea5e562322409d2f6adb5",
+    "docs/agent-trial-protocol.md": "57cbeaa2af7ddcd4f878294e879dcd9498dd3625aafc448d1a692a12e28136a4",
+    "tests/test_plan_paired_task_power.py": "ecb2a00ad5c76f395000a4d90b252104302a07e240200ffa7796dd98e0e18a76",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "tools/_paired_interval.py": "32889bc41a0fce78f1590170e36f4905626cf681e882352adb507d895ca957ae",
+    "tools/plan_paired_task_power.py": "3fd171827a333557b793dcbdb49769f5c4486837f48b8b4cd69aecccb3109c15",
+    "tools/_trial_summary.py": "14cf711d5ba6a760035c40d574ba1fb23db9a6f82af7e9afbb1797c840f1133a"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_plan_paired_task_power.py tests/test_analyze_paired_task_outcomes.py",
+  "platforms": {
+    "Windows": {
+      "passed": 219
+    },
+    "Linux": {
+      "passed": 219
+    }
+  },
+  "scope": "The paired analyzer tests enumerate all 64 three-task binary rosters and all 16 replacements for two uncertain pairs per roster. They cover missing snapshots, drift across tasks, a control-specific loss of the observed advantage, and full versus compact CLI reports. Supplemental comparison with analyzer SHA-256 ea9292551cb278912494864be5830f696634b67127100128fedf411f54146fa6 retained prior decisions across 4096 synthetic two-task reports on each platform. No model inferences or efficacy claims.",
+  "artifacts": {
+    "comparison.json": "dbae2cb411cdb43560f00f3cf4033550390f7084c83436666c3acc8730751fd2"
+  }
+}

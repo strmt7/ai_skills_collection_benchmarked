@@ -1,0 +1,55 @@
+{
+  "cli_version": "0.179.0",
+  "preflight": {
+    "mode": "discovery",
+    "ok": false,
+    "observed_fixture_entrypoints": 3,
+    "prompt_requests": 0,
+    "empty_discovery_required": true,
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+    "context_sha256": "81efb89f7456bcf2232304333e261d80cee3d045ee2fc7e5e82efdc6bc263d8c",
+    "controller_sha256": "d66465142d54721e848b30216a74a3a982ec510e9503e4737b9a196f265f94e9"
+  },
+  "anonymous_controls": {
+    "reports": {
+      "original": {
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "enabled": 35
+      },
+      "fixtures": {
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "owned": 3,
+        "enabled": 38
+      },
+      "disabled": {
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "owned": 3,
+        "enabled": 0
+      }
+    },
+    "reset": true,
+    "cleanup": true,
+    "model_inferences": 0
+  },
+  "prior_tree": "e0c1c27314c9b6bcfff8d4fcba71967045061152",
+  "prior_failure": "Both platforms rejected the synthetic server's empty initialization. The fixture now supplies the pinned client identity and disposable profile.",
+  "procedure": "Use the Windows anonymous context qualification and --check-discovery. Separately reload a fresh inventory, install three disposable fixtures, disable listed names for one listing, then verify exact restoration before and after removing fixtures. Disabled entries remain discoverable. No personal metadata is included."
+}

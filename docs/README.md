@@ -10,9 +10,10 @@ establish that a skill improves your agent.
 | Browse by category | [Catalog](catalog/index.md) |
 | Start with a compact agent entrypoint | [Agent-ready skills](../included/agent-ready/README.md) |
 | Inspect original source and provenance | [Source mirrors](../included/skills/README.md) |
+| Plot distributions and verify saved styles | [Matplotlib compatibility](../artifacts/research/2026-12-20/matplotlib/README.md) |
 | Compare test-generation instructions | [Test generation and file checks](testgeneval.md) |
 | Check package structure and recorded runs | [Catalog checks](benchmark-results.md) and [measurement guide](coverage.md) |
-| Check requirements for your agent | [Mandatory agent tools](agent-tools.md) |
+| Choose optional tools | [Agent tools](agent-tools.md) |
 | Assess release readiness | [Release readiness](improvement-plan.md) |
 
 For API and backend work, see the

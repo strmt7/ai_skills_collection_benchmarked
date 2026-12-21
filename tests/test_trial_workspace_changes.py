@@ -118,3 +118,56 @@ def test_diagnostic_time_budget_omits_later_diffs_explicitly(monkeypatch):
         lambda name: pytest.fail("budgeted bytes must not be read"),
     )
     assert patch == b"" and record["omitted_paths"] == ["a"]
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        ({}, {"src/AGENTS.md": b"added"}),
+        ({"src/AGENTS.md": b"old"}, {"src/AGENTS.md": b"new"}),
+        ({"src/agents.OVERRIDE.md": b"old"}, {}),
+        ({"src/AGENTS.md": b"same"}, {"src/agents.md": b"same"}),
+    ],
+)
+def test_project_instructions_remain_fixed_inside_writable_scope(before, after, tmp_path, monkeypatch):
+    import json
+
+    import grade_swe_skills_submission as controller
+
+    initial = {"src/code.py": b"old", **before}
+    final = {"src/code.py": b"new", **after}
+    submitted = namespace(final, ["src"])
+    changes, _, violations = workspace_changes(declaration(initial, ["src/"]), submitted)
+    assert {item["path"] for item in changes} == set(initial) | set(final)
+    assert violations == sorted(f"project instruction changed: {name}" for name in set(before) | set(after))
+
+    # Feed the same captures through the native grading path without invoking Docker.
+    baseline = tmp_path / "baseline"
+    subject = tmp_path / "subject"
+    snapshots = {
+        baseline: json.dumps(namespace(initial, ["src"])).encode(),
+        subject: json.dumps(submitted).encode(),
+    }
+    task = {
+        "id": "instruction-control",
+        "import_origins": {},
+        "collection_policy": default_collection_policy(),
+        "baseline_manifest_sha256": hashlib.sha256(snapshots[baseline]).hexdigest(),
+    }
+    monkeypatch.setattr(controller, "ROOT", tmp_path)
+    monkeypatch.setattr(controller, "validate_task", lambda value: value)
+    monkeypatch.setattr(controller, "completed_capture", lambda path, policy: (snapshots[path], path))
+    monkeypatch.setattr(controller, "seal", lambda *args: pytest.fail("unexpected submission handoff"))
+    output = tmp_path / ".venv" / "grade"
+    output.parent.mkdir()
+    report = controller.grade(task, tmp_path / "runtime", baseline, subject, output)
+    assert report["status"] == "harness_error" and report["score"] is None
+    assert report["stage"] == "validate" and "project instruction changed" in report["error"]
+    assert not (output / "delta.tar").exists()
+
+
+def test_preserved_instructions_do_not_block_ordinary_changes():
+    inputs = {"src/AGENTS.md": b"unchanged", "src/AGENTS.md.example": b"old"}
+    final = namespace({**inputs, "src/AGENTS.md.example": b"new"}, ["src"])
+    _, changed, violations = workspace_changes(declaration(inputs, ["src/"]), final)
+    assert changed == ["src/AGENTS.md.example"] and not violations

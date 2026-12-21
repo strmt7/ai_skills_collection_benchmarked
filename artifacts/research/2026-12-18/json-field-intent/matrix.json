@@ -1,0 +1,430 @@
+{
+  "3.11.18": {
+    "before": {
+      "create": [
+        201,
+        false
+      ],
+      "documented": false,
+      "escaped": [
+        200,
+        false
+      ],
+      "identical": [
+        200,
+        false
+      ],
+      "infinity": [
+        500,
+        true
+      ],
+      "interval": 1,
+      "invalid_first": [
+        200,
+        false
+      ],
+      "literal": [
+        200,
+        false
+      ],
+      "malformed": [
+        422,
+        true
+      ],
+      "nan": [
+        500,
+        true
+      ],
+      "negative_infinity": [
+        500,
+        true
+      ],
+      "overflow": [
+        500,
+        true
+      ],
+      "repeated": [
+        200,
+        false
+      ],
+      "valid": [
+        200,
+        false
+      ]
+    },
+    "after": {
+      "create": [
+        400,
+        true
+      ],
+      "documented": true,
+      "escaped": [
+        400,
+        true
+      ],
+      "identical": [
+        400,
+        true
+      ],
+      "infinity": [
+        400,
+        true
+      ],
+      "interval": "rejected",
+      "invalid_first": [
+        400,
+        true
+      ],
+      "literal": [
+        200,
+        false
+      ],
+      "malformed": [
+        422,
+        true
+      ],
+      "nan": [
+        400,
+        true
+      ],
+      "negative_infinity": [
+        400,
+        true
+      ],
+      "overflow": [
+        400,
+        true
+      ],
+      "repeated": [
+        400,
+        true
+      ],
+      "valid": [
+        200,
+        false
+      ]
+    },
+    "legacy": "cp3.11.18 passed clean, rejected 4 faults and passed clean again"
+  },
+  "3.12.16": {
+    "before": {
+      "create": [
+        201,
+        false
+      ],
+      "documented": false,
+      "escaped": [
+        200,
+        false
+      ],
+      "identical": [
+        200,
+        false
+      ],
+      "infinity": [
+        500,
+        true
+      ],
+      "interval": 1,
+      "invalid_first": [
+        200,
+        false
+      ],
+      "literal": [
+        200,
+        false
+      ],
+      "malformed": [
+        422,
+        true
+      ],
+      "nan": [
+        500,
+        true
+      ],
+      "negative_infinity": [
+        500,
+        true
+      ],
+      "overflow": [
+        500,
+        true
+      ],
+      "repeated": [
+        200,
+        false
+      ],
+      "valid": [
+        200,
+        false
+      ]
+    },
+    "after": {
+      "create": [
+        400,
+        true
+      ],
+      "documented": true,
+      "escaped": [
+        400,
+        true
+      ],
+      "identical": [
+        400,
+        true
+      ],
+      "infinity": [
+        400,
+        true
+      ],
+      "interval": "rejected",
+      "invalid_first": [
+        400,
+        true
+      ],
+      "literal": [
+        200,
+        false
+      ],
+      "malformed": [
+        422,
+        true
+      ],
+      "nan": [
+        400,
+        true
+      ],
+      "negative_infinity": [
+        400,
+        true
+      ],
+      "overflow": [
+        400,
+        true
+      ],
+      "repeated": [
+        400,
+        true
+      ],
+      "valid": [
+        200,
+        false
+      ]
+    },
+    "legacy": "cp3.12.16 passed clean, rejected 4 faults and passed clean again"
+  },
+  "3.13.18": {
+    "before": {
+      "create": [
+        201,
+        false
+      ],
+      "documented": false,
+      "escaped": [
+        200,
+        false
+      ],
+      "identical": [
+        200,
+        false
+      ],
+      "infinity": [
+        500,
+        true
+      ],
+      "interval": 1,
+      "invalid_first": [
+        200,
+        false
+      ],
+      "literal": [
+        200,
+        false
+      ],
+      "malformed": [
+        422,
+        true
+      ],
+      "nan": [
+        500,
+        true
+      ],
+      "negative_infinity": [
+        500,
+        true
+      ],
+      "overflow": [
+        500,
+        true
+      ],
+      "repeated": [
+        200,
+        false
+      ],
+      "valid": [
+        200,
+        false
+      ]
+    },
+    "after": {
+      "create": [
+        400,
+        true
+      ],
+      "documented": true,
+      "escaped": [
+        400,
+        true
+      ],
+      "identical": [
+        400,
+        true
+      ],
+      "infinity": [
+        400,
+        true
+      ],
+      "interval": "rejected",
+      "invalid_first": [
+        400,
+        true
+      ],
+      "literal": [
+        200,
+        false
+      ],
+      "malformed": [
+        422,
+        true
+      ],
+      "nan": [
+        400,
+        true
+      ],
+      "negative_infinity": [
+        400,
+        true
+      ],
+      "overflow": [
+        400,
+        true
+      ],
+      "repeated": [
+        400,
+        true
+      ],
+      "valid": [
+        200,
+        false
+      ]
+    },
+    "legacy": "cp3.13.18 passed clean, rejected 4 faults and passed clean again"
+  },
+  "3.14.10": {
+    "before": {
+      "create": [
+        201,
+        false
+      ],
+      "documented": false,
+      "escaped": [
+        200,
+        false
+      ],
+      "identical": [
+        200,
+        false
+      ],
+      "infinity": [
+        500,
+        true
+      ],
+      "interval": 1,
+      "invalid_first": [
+        200,
+        false
+      ],
+      "literal": [
+        200,
+        false
+      ],
+      "malformed": [
+        422,
+        true
+      ],
+      "nan": [
+        500,
+        true
+      ],
+      "negative_infinity": [
+        500,
+        true
+      ],
+      "overflow": [
+        500,
+        true
+      ],
+      "repeated": [
+        200,
+        false
+      ],
+      "valid": [
+        200,
+        false
+      ]
+    },
+    "after": {
+      "create": [
+        400,
+        true
+      ],
+      "documented": true,
+      "escaped": [
+        400,
+        true
+      ],
+      "identical": [
+        400,
+        true
+      ],
+      "infinity": [
+        400,
+        true
+      ],
+      "interval": "rejected",
+      "invalid_first": [
+        400,
+        true
+      ],
+      "literal": [
+        200,
+        false
+      ],
+      "malformed": [
+        422,
+        true
+      ],
+      "nan": [
+        400,
+        true
+      ],
+      "negative_infinity": [
+        400,
+        true
+      ],
+      "overflow": [
+        400,
+        true
+      ],
+      "repeated": [
+        400,
+        true
+      ],
+      "valid": [
+        200,
+        false
+      ]
+    },
+    "legacy": "cp3.14.10 passed clean, rejected 4 faults and passed clean again"
+  }
+}

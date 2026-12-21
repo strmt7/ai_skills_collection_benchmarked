@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "ce7d87e52cf68a685f9e5c619718ea739afaf295",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "1e3df2131cd69ee8d1a7282b22a18f180de9672e9db79ee9685db159963b374c",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md.json": "c24dfa5b5f53e073d580b8ac5718b203a278a8c173f1953dd750c2a1aace2245",
+    "artifacts/research/2026-12-20/table-writes/observed.json": "b7335799ead85c6f362916021371503905453e91cb1cc0d13abc7e5db42f72c8",
+    "artifacts/research/2026-12-20/table-writes/replay.py": "c257c19be85707c140f9667af4c09559720b6f525a93ecc3e63cb70d8dcf782a",
+    "artifacts/research/2026-12-20/table-writes/requirements.lock": "5d0b656174316d47522345eb28ce86d53b741deadec894540c32ab351a8126a6",
+    "artifacts/research/2026-12-20/table-writes/upstream.json": "dd830a02a59f1ee6aae5ecb0c5caa1d2f9a3dd7de28f2072b2341d9469e6a343",
+    "included/improved/skills/azure-table-writes/examples/quantity.py": "3837ff5b6c487a1b25c82e5fd6f3f9606450e4d5fe20a6214241c65b2da270b2",
+    "included/improved/skills/azure-table-writes/LICENSE": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+    "included/improved/skills/azure-table-writes/provenance/original-SKILL.md": "d8e8b33a922c08b40ba7ff09578f9f23655f2f9cbddd4d4a85ffb1ed5ff8d8f3",
+    "included/improved/skills/azure-table-writes/SKILL.md": "094bce2f6777359604077b8e3e9ce5170f9d8999738bdbb09bff2d92dd7c3c4f",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tools/validate_improved_skills.py": "97198c1e78cf8079e5fb99e1f366622d68cb93e87a035cc2ae690c3aadac351e",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {
+    "observed.json": "b7335799ead85c6f362916021371503905453e91cb1cc0d13abc7e5db42f72c8",
+    "replay.py": "c257c19be85707c140f9667af4c09559720b6f525a93ecc3e63cb70d8dcf782a",
+    "requirements.lock": "5d0b656174316d47522345eb28ce86d53b741deadec894540c32ab351a8126a6",
+    "upstream.json": "dd830a02a59f1ee6aae5ecb0c5caa1d2f9a3dd7de28f2072b2341d9469e6a343"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_improved_skills.py tests/test_improvement_ledger.py",
+  "platforms": {
+    "Windows": {
+      "passed": 140
+    },
+    "Linux": {
+      "passed": 140
+    }
+  },
+  "scope": "Replay from the repository root with the adjacent requirements.lock installed in an isolated environment and python -I -B artifacts/research/2026-12-20/table-writes/replay.py. SDK 12.7.0 issued PATCH for the default upsert described as replacement in both revisions. The partial replacement from the acceptance criteria sent PUT with wildcard If-Match and no product. The example preserved the caller version and sent only keys and quantity. Four requests agreed across Windows and Linux. Five invalid ETags were rejected. No Azure service or model was used."
+}

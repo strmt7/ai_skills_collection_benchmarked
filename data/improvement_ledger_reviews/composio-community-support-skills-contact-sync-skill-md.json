@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-records/findings.md",
+          "sha256": "50d683e88a4cf1f61578e36c4661c7102763853deccb6c00d0cfa4e59c64151d"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed directional lookups, reverse counts, suggested creation and mismatch handling. Added independent rosters and incomplete-lookup states.",
+          "sha256": "d649300970bcff5a9c2991457ef80b243a1cf8d2bcf77a9f37790c06f512d5ce",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-contact-reconciliation/SKILL.md",
+          "sha256": "f34d3701e3bada9e5d2a26f15997afd5cd8f1033dd2443c67215a106380704b9"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "efe924364e9ca5c638232691790ec035bf77c958203fba6c9dd8cd5e3d9dfb05",
+    "skill_file_sha256": "d649300970bcff5a9c2991457ef80b243a1cf8d2bcf77a9f37790c06f512d5ce"
+  }
+}

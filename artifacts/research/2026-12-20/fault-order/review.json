@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "16442c744dcc4365690e10fa452b0b674673094b",
+  "source_sha256": {
+    "tools/_pytest_feedback.py": "b622363a707793e3548648493834cfc1da135f412e1cfb9ea6ee666b3ff40e29",
+    "tools/validate_intact_test_runs.py": "22daa0353573aa478fa8dafc04f7eefaeb0549afe3777bc0662e7a8f2fd707fd",
+    "tests/test_pytest_feedback.py": "6f04bc84f63b1e01edda0de415dfa047a9fed2b608a4e5ea6475f17fca6cd8d8",
+    "docs/testgeneval.md": "a2c6d40eb459c92100364482d60150eda9f9cd3378cdc50b9307bb6580b32a7d",
+    "tests/test_intact_test_runs.py": "9ec1baba707473b017dccff06a13a61548d37282a46ef6ad82d18f70454336ab",
+    "tests/test_testgeneval_guidance.py": "b43ae56441c23ba6f586f32d9694527996cbe9bc7a0fbf9af30dcead4689e7b7",
+    "tests/test_readme_badges.py": "97a1e95e3f8bb775076250ae2160e4a2e9c5d6e504ac92df426dcce175538398",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "artifacts/research/2026-12-15/testgeneval-intact-files/native.zip": "b4bdb3b5161303a40c9630f23d6bca680ab20963b1b16fc1a89a354d716a86e4",
+    "artifacts/research/2026-12-15/testgeneval-intact-files/schedule.json": "925f22d4d8a9277e67f8617c6b2cb117e9506b5b950a43c353f7628050b82b62",
+    "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/native-evidence.zip": "bf0a1fa86b17dc0dba343a187243af2b2db3d9b121ca2309278bbd1f8f1f7bcd",
+    "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/observations.json": "73b7e5dab9a59444f7657ad4f9a6ab2df85b5d311fe8f1d7171fa27144f8eafe",
+    "artifacts/research/2026-12-14/testgeneval-contract-guidance/native-evidence.zip": "d8bdd37212e0744a3937b12269eaeef8b4218a21af081d2be7ece93fc82f62b6",
+    "artifacts/research/2026-12-14/testgeneval-contract-guidance/observations.json": "a360beac55db4103099a4e0dbb614763399988f6d120628faad5f7b8424ddd2e"
+  },
+  "artifacts": {
+    "outcomes.json": "52cae3b31dfb8788adcff1bd5cea4c8ae22c1c202b36de134da343fbe7f335a8",
+    "probe.py": "fffb76e3c0c8872be4ea62afbe70c59aa22c89bf8300410ac521245e28f974e8"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_intact_test_runs.py tests/test_testgeneval_guidance.py tests/test_pytest_feedback.py tests/test_readme_badges.py",
+  "platforms": {
+    "Windows": {
+      "passed": 95
+    },
+    "Linux": {
+      "passed": 95
+    }
+  },
+  "scope": "Run python -I -B artifacts/research/2026-12-20/fault-order/probe.py from the repository root with locked development dependencies. The same three tests run under all six serial schedules on a reference and an arithmetic mutation. Across 72 pairings, six matched controls show no detection and six matched mutations identify only the arithmetic witness. All 60 mismatched schedules are unmeasured, including nine unchanged-product pairs where cache state alone turns a clean run into a failure. The selected tests also exercise rescheduling after collection. These controls qualify the grader only. No model inference."
+}

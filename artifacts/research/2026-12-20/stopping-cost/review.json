@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "2358f5056da2eae92359990f1c091df0dad8bba4",
+  "source_sha256": {
+    "tools/summarize_multi_task_trials.py": "8d5b5e1f7af29eb3322342764d44d61fb097af682ba79382ab10d9f24bf73507",
+    "tests/test_summarize_multi_task_trials.py": "c9f6f60b587658ce013cc744ffd79054ca1ed360ec718b872645313eed41a37a",
+    "docs/agent-trial-protocol.md": "ce293ae09e8019e30accd73a5d94eba7e719e0595e54a38c6a0200176e226166",
+    "tests/test_summarize_agent_trials.py": "229fc52135a0ebe9632bfb4a2477a7164403ff27e143424a28a4f9b2c3154bfa",
+    "tests/test_analyze_paired_task_outcomes.py": "abc0ee75405b722a32c065df823415a38bc2fa6e360ea5e562322409d2f6adb5",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/_trial_summary.py": "14cf711d5ba6a760035c40d574ba1fb23db9a6f82af7e9afbb1797c840f1133a",
+    "tools/_trial_comparisons.py": "fda308dc35b24f588be4bf458d12a407c357754b2e0ef581db7fb172087e4018",
+    "tools/summarize_agent_trials.py": "79f576175e655616871997843047d813838e4609418f2e80fe27ea7832ad8809",
+    "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+    "benchmarks/agent-effectiveness/development/multi-task-historical-example.json": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5"
+  },
+  "artifacts": {
+    "controls.json": "dff4f5ddab7d92773d0b45d89db16551fa5219b9756b4775f7bf54f2e9570b19"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_summarize_multi_task_trials.py tests/test_summarize_agent_trials.py tests/test_analyze_paired_task_outcomes.py",
+  "platforms": {
+    "Windows": {
+      "passed": 307
+    },
+    "Linux": {
+      "passed": 307
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Windows and Linux. Directly enumerated 350,212 ordered samples from every status profile through five slots, including every completion of unknown outcomes, token counts beyond floating point precision and missing usage at each position. The previous default report is byte-identical and prior retry fields match for K from 1 to 4. The single historical development task requested gpt-6.1-sol high. Provider snapshots were unavailable. All three conditions passed all three attempts. Mean input includes cached tokens. The historical draft bundle differs from the current collection. No new model run, pricing, quality improvement or forecast."
+}

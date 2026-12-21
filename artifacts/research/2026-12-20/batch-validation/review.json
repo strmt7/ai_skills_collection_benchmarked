@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "29f0d2a7cbdcb088b59bc8f72ca2f5692935a763",
+  "source_sha256": {
+    "tools/check_benchmark_artifact.py": "3b281907d8ced86cb26bd7aa9d168490a0eaab161235f13b77fffb7a8686517a",
+    "tests/test_benchmark_artifacts.py": "3bfaebf148151eae0b7995991fcf24e1d918a81d882000ba436f0d5e6b39d008",
+    "docs/agent-trial-protocol.md": "f9d9cb7095daeb45a7d2063ba2bbca89169df3536344bff124b736c0227e9999",
+    "tools/run_static_benchmarks.py": "ba8293ecbd7c618206c334da536520ff364b8952f106296b64c4b6e48e05049b",
+    "tests/test_catalog_validator_contracts.py": "2aa6127df6bc5591fcded9eeec1705da6e89d1d6b58a063868c422e18b6d58be",
+    "tests/test_agent_tool_policy.py": "f6f5fd702c15ecaefc832da78ba902f9adab1cd4cb929af29b9b061d6874dcc8",
+    "tests/test_create_independent_runtime_batch.py": "79b5dd0384f2ef177efad92b217a82c362f316016864922f78095eb794d4f281",
+    "tests/test_source_history.py": "0530dae3aae8f88027116d4ac71dae1644222dc2ca8394140a333e3487a5cbf9",
+    "tools/validate_catalog.py": "d65adf983f2db072813ba0ddf62851f1021363635ef54280f233fd52b7b2b6c1",
+    "data/benchmark_tracks.json": "80250820122d30df7df9a97852bfad97c81818d5c94b63a149c5975188a5937d",
+    "data/benchmark_assignments.json": "001c563a42fdf4c7dc6a6ab59ee165546ba6c90c9b188ba3babd8661366bde0c",
+    "evaluators/benchmark_run_artifact.schema.json": "525679d7888edaf312b94126141f22ab56f13a23c82c2da2b5e94c90656b1386",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "data/benchmark_scenarios.json": "65189485147d0c24e66d2aad3f3dba948624650dc6b041bb8421aed7b6ecb5d3",
+    "data/skills_catalog.json": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+    "tools/_source_history.py": "a555da2c343bbcaf72d3cefc15de85c81a4d0f0b17ee2bae3a924b59f1c1cac5",
+    "tests/helpers.py": "2bc3d4f81e8efc622215f3fb16228a167a4c6c9101167cead1708e559eaa25a1"
+  },
+  "artifacts": {
+    "outcomes.json": "126b16964d802fa4f516ac5849422054e2f61384f3ffae5b9b4f0be7589e547c",
+    "probe.py": "5201bf4deebb4d226836b6d66889dd2b10c7d92547ced31560c53108e266d311"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_benchmark_artifacts.py tests/test_catalog_validator_contracts.py tests/test_agent_tool_policy.py tests/test_create_independent_runtime_batch.py tests/test_source_history.py",
+  "platforms": {
+    "Windows": {
+      "passed": 225
+    },
+    "Linux": {
+      "passed": 225
+    }
+  },
+  "scope": "The previous Windows batch validator loaded the catalog and scenario file once per record. Each host now loads each file once per batch while decoding all 44 records independently. Run python -I -B artifacts/research/2026-12-20/batch-validation/probe.py from the repository root with locked development dependencies. The counts measure loader calls, not physical storage activity, time or model performance. Regression tests cover empty validation batches, incomplete records before scoring, evidence rechecks and historical scenario isolation. Static benchmark tables remained current."
+}

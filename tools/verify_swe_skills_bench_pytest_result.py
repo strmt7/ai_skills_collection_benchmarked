@@ -17,9 +17,10 @@ from _trial_collection_manifest import validate_manifest
 from _trial_collection_policy import collection_policy, excluded_directory
 from _trial_protocol import relative_path
 from _trial_transcript import strict_json
+from transfer_benchmark_submission import MAX_MANIFEST_BYTES
 
 MAX_REPORT_BYTES = 512 * 1024
-PROGRESS = re.compile(r"(.+?) (PASSED|FAILED|SKIPPED)[ \t]+\[[ \t]*\d+%\]")
+PROGRESS = re.compile(r"(.+?) ([A-Z]+)(?: \((.*)\))?[ \t]+\[[ \t]*([0-9]+)%\]")
 TERMINAL = re.compile(r"=+ (.+?) in \d+(?:\.\d+)?s(?: \([0-9:]+\))? =+")
 
 
@@ -35,8 +36,8 @@ class Inventory:
     collection_policy: dict[str, Any] | None
 
 
-def _text(raw: bytes) -> str:
-    if not 0 < len(raw) <= MAX_REPORT_BYTES:
+def _text(raw: bytes, limit: int = MAX_REPORT_BYTES) -> str:
+    if not 0 < len(raw) <= limit:
         raise ValueError("Native evidence is empty or exceeds its size bound")
     return raw.decode("utf-8")
 
@@ -127,22 +128,38 @@ def _console(raw: bytes, inventory: Inventory) -> dict[str, str]:
         raise ValueError("Pytest runtime profile differs from the frozen inventory")
 
     outcomes = {}
+    collected = False
     for line in lines:
+        if line.startswith("collecting ... collected"):
+            collection = re.fullmatch(r"collecting \.\.\. collected (\d+) items?", line)
+            if collection is None:
+                raise ValueError("Console has a malformed collection report")
+            if collected or collection[1] != str(len(inventory.cases)):
+                raise ValueError("Console did not report the full frozen case inventory")
+            collected = True
+            continue
         match = PROGRESS.fullmatch(line)
         if match is None:
+            if re.match(r"[^:]+\.py::.+ (?:PASSED|FAILED|SKIPPED|ERROR|XFAIL|XPASS)\b", line):
+                raise ValueError("Console has a malformed progress row")
             continue
+        if not collected or match[2] not in {"PASSED", "FAILED", "SKIPPED"}:
+            raise ValueError("Console has an unexpected progress outcome")
         identity = inventory.cases.get(match[1])
         if identity is None or identity in outcomes:
             raise ValueError("Console has an unexpected or repeated case")
+        if match[3] is not None:
+            rule = inventory.candidate_skips.get(identity)
+            if match[2] != "SKIPPED" or rule is None or match[3] != rule["message"]:
+                raise ValueError("Console reason differs from declared candidate evidence")
         outcomes[identity] = match[2].lower()
-    collected = [
-        match[1] for line in lines if (match := re.fullmatch(r"collecting \.\.\. collected (\d+) items?", line))
-    ]
-    if outcomes.keys() != set(inventory.cases.values()) or collected != [str(len(outcomes))]:
+        if match[4] != str(100 * len(outcomes) // len(inventory.cases)):
+            raise ValueError("Console progress differs from completed case count")
+    if outcomes.keys() != set(inventory.cases.values()):
         raise ValueError("Console did not report the full frozen case inventory")
 
     final = TERMINAL.fullmatch(lines[-1])
-    if final is None:
+    if final is None or any(TERMINAL.fullmatch(line) for line in lines[:-1]):
         raise ValueError("Console did not produce a terminal pytest summary")
     counts = {}
     for entry in final[1].split(", "):
@@ -178,6 +195,8 @@ def _junit(raw: bytes) -> tuple[dict[str, str], dict[str, str]]:
         tags = [child.tag for child in node]
         if (
             set(tags) - {"failure", "skipped", "system-out", "system-err"}
+            or any(len(child) for child in node)
+            or len(tags) != len(set(tags))
             or sum(tags.count(tag) for tag in ("failure", "skipped")) > 1
         ):
             raise ValueError("JUnit testcase did not have an ordinary pass or failure")
@@ -208,8 +227,9 @@ def _submission(profile: Inventory, manifest: bytes | None, handoff: bytes | Non
         return None
     if manifest is None or handoff is None:
         raise ValueError("This profile requires the complete capture and reconstruction receipt")
-    record = validate_manifest(strict_json(_text(manifest)), profile.collection_policy)
-    receipt = strict_json(_text(handoff))
+    # Reconstruction receipts can include a write identity for every captured file.
+    record = validate_manifest(strict_json(_text(manifest, MAX_MANIFEST_BYTES)), profile.collection_policy)
+    receipt = strict_json(_text(handoff, MAX_MANIFEST_BYTES))
     expected = {
         "status": "grader_tree_rebuilt",
         "submission_manifest_sha256": hashlib.sha256(manifest).hexdigest(),
@@ -232,6 +252,7 @@ def verify_result(
     timed_out: bool = False,
     submission_manifest: bytes | None = None,
     handoff_result: bytes | None = None,
+    expected_evidence: bytes | None = None,
 ) -> dict[str, Any]:
     """Admit a publisher score from a complete, ordinary pytest run.
 
@@ -254,6 +275,9 @@ def verify_result(
     handoff_result : bytes or None
         Exact reconstruction receipt for that manifest. Supply both inputs
         for a schema-version-two inventory, including when no tests skip.
+    expected_evidence : bytes or None
+        JSON encoding of the complete sha256 map retained independently
+        from the original admission. Required to check identity across runs.
 
     Returns
     -------
@@ -314,30 +338,38 @@ def verify_result(
         or details["min_pass_rate"] != profile.min_pass_rate
     ):
         raise ValueError("Publisher test counts or threshold differ from the frozen evidence")
+    # UnitTestRunner reports the exact score and a separate three-decimal display rate.
+    if "actual_pass_rate" in details:
+        rate = details["actual_pass_rate"]
+        if not _rate(rate) or rate != round(score, 3):
+            raise ValueError("Publisher display rate differs from the native test outcomes")
+    digests = {
+        key: hashlib.sha256(raw).hexdigest()
+        for key, raw in (
+            ("inventory", inventory),
+            ("console", console),
+            ("junit", junit),
+            ("publisher", publisher),
+            ("submission_manifest", submission_manifest),
+            ("handoff_result", handoff_result),
+        )
+        if raw is not None
+    }
+    if expected_evidence is not None and strict_json(_text(expected_evidence)) != digests:
+        raise ValueError("Evidence differs from the retained admission")
     return {
         "status": "native_pytest_result_verified",
         "score": score,
         **expected_counts,
         "case_status": cases,
         "candidate_skip_evidence": {identity: profile.candidate_skips[identity] for identity in skips},
-        "sha256": {
-            key: hashlib.sha256(raw).hexdigest()
-            for key, raw in (
-                ("inventory", inventory),
-                ("console", console),
-                ("junit", junit),
-                ("publisher", publisher),
-                ("submission_manifest", submission_manifest),
-                ("handoff_result", handoff_result),
-            )
-            if raw is not None
-        },
+        "sha256": digests,
     }
 
 
-def _read(path: Path) -> bytes:
+def _read(path: Path, limit: int = MAX_REPORT_BYTES) -> bytes:
     with path.open("rb") as stream:
-        return stream.read(MAX_REPORT_BYTES + 1)
+        return stream.read(limit + 1)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -357,6 +389,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--timed-out", action="store_true")
     parser.add_argument("--submission-manifest", type=Path)
     parser.add_argument("--handoff-result", type=Path)
+    parser.add_argument(
+        "--expected-evidence", type=Path, help="Compare all inputs with the original admission's saved sha256 map"
+    )
     return parser
 
 
@@ -387,8 +422,11 @@ def main(argv: list[str] | None = None) -> int:
             publisher=_read(args.publisher_result),
             exit_code=args.exit_code,
             timed_out=args.timed_out,
-            submission_manifest=_read(args.submission_manifest) if args.submission_manifest else None,
-            handoff_result=_read(args.handoff_result) if args.handoff_result else None,
+            submission_manifest=_read(args.submission_manifest, MAX_MANIFEST_BYTES)
+            if args.submission_manifest
+            else None,
+            handoff_result=_read(args.handoff_result, MAX_MANIFEST_BYTES) if args.handoff_result else None,
+            expected_evidence=_read(args.expected_evidence) if args.expected_evidence is not None else None,
         )
     except (ET.ParseError, OSError, ValueError) as exc:
         print(

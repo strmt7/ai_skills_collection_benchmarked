@@ -16,8 +16,10 @@ preserves its original findings. Development uses one worker on `main`.
 
 ### Product, evidence and architecture
 
-Inventory counts refreshed on **15 December 2026** from published
-[`e30ad872`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e30ad8726ebfa0479acfc3eef6927b39a094286c).
+For current counts, run `python tools/manage_improvement_ledger.py --check --json`
+and check that `errors` is empty. Each row of `phase_totals` covers the same
+skills. Adding rows would count a skill more than once. Keep inapplicable
+revisions separate from completed work.
 
 The useful product is a searchable collection of task-focused skill packages,
 with source provenance, explicit maintained overlays and evidence about their
@@ -29,7 +31,7 @@ and evaluates artifacts. These functions must remain distinguishable to users.
 | --- | --- | --- |
 | Catalog | 673 skills, 15 categories, 30 contributing repositories, 80 selected entries | Complete source, resource, currentness and supported-scope dispositions for every entry |
 | Locked sources | 31 lock records. The two affaan-m repository names resolve to GitHub repository 1136590548. | Review all upstream changes; inclusion does not certify quality or safety |
-| Maintained candidates | 41 records and 263 declared files in the maintained-overlay manifest | Whole-skill readiness and independent model benefit; an overlay record is not a measured improvement |
+| Maintained candidates | The [manifest](../data/improved_skills_manifest.json) lists each package and its file digests | Check each package independently and measure its effect on task outcomes |
 | Packaging repairs | 34 repair-manifest records plus two separate native-testing experiments | Keep packaging repair, functional correctness and model efficacy separate |
 | Scenario definitions | 718 templates across 19 dataset tracks | Independent executable tasks, original evaluators and actual runs |
 | Benchmark discovery | 18 registry methods at declared-source-probe stage | Qualified adapters and suite executions; historical smoke results are not suite scores |
@@ -41,7 +43,7 @@ and evaluates artifacts. These functions must remain distinguishable to users.
 
 The [improvement ledger](../data/improvement_ledger.json) tracks the active
 source revision of every skill. `python tools/manage_improvement_ledger.py --check --json`
-reports the current stage counts by category. A source refresh can reopen a review
+also breaks down each stage by category. A source refresh can reopen a review
 while preserving its earlier evidence. Completed research requires an inventory
 and a scoped review for every package resource.
 
@@ -75,6 +77,15 @@ Do not infer permission to relicense upstream material.
 Use the [checkpoint table](development-history.md#published-development-checkpoints)
 for exact local results and the [integration evidence](development-history.md#integration-evidence)
 for hosted acceptance. The dated results below describe their named commits.
+
+On 20 December 2026, GitHub `main` was still at
+[513d6f62](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/513d6f6223924c2e05d534a9f62de498f3203b26).
+Seven of ten push workflows passed. In
+[Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49516907131),
+17 jobs passed, one was skipped and the stable-actions job flagged the
+CodeQL pins. CodeQL and Secret scan also failed. Keep the security hold
+and recheck the published candidate separately. Local results cannot
+establish hosted acceptance.
 
 The launcher stream repair, app-local LLVM deployment, and setup-go pin passed
 20 local gates at [b20d0e1c](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b20d0e1c6a1195a1784ca21290fbf141bec078c1).
@@ -140,12 +151,40 @@ and the complete effective required-check policy still require verification;
 a prior administrative read was denied to the integration. Never extrapolate
 that endpoint limitation to all API access or attribute it to the owner.
 
-On 15 December 2026, the community baseline's main branch still matched
+On 20 December 2026, the community baseline's main branch still matched
 2c606141936f1eeef17fa3043a72095b4765b9c2 in
 [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills),
 formerly forrestchang/andrej-karpathy-skills. This is a community Karpathy-inspired
 repository, not a repository owned by Karpathy. That observation does not verify
 all 30 contributing upstreams or prove baseline quality.
+
+### Source review order
+
+The [20 December inventory](../artifacts/research/2026-12-20/upstream-inventory/review.json)
+compares the recorded branches and tags with upstream Git objects. Of 673
+catalog entries, 70 had matching revision pins and 4 retained the verified
+historical tag. Two EvoLinkAI repositories returned public HTTP 404 responses.
+Keep those entries unresolved. The 73 entries under the security hold were
+outside this comparison. For 11 single-entry branch locks, latest-release
+discovery remains open. A branch comparison alone cannot settle that question.
+
+Prioritize the 524 entries on different revisions as follows.
+
+1. **Check maintained dependencies first.** Microsoft accounts for 140 of
+   the 198 entrypoints changed at their recorded paths. Start with packages
+   used by the pilot. Review changed resources and licenses before importing
+   instructions. Another 30 entries kept the same text but changed elsewhere
+   in the package directory.
+2. **Resolve paths before comparing revisions.** Of 214 missing paths, 43
+   had a unique identical entrypoint elsewhere. Of those, 42 also matched
+   the entire directory. Verify identity before adopting a move. For the
+   remaining 171, start with the
+   [scientific package comparison](../artifacts/research/2026-10-28/scientific-upstream-relocation-delta.json).
+   It covers 134 original paths, including five missing after prefix relocation.
+3. **Check shared dependencies before reusing evidence.** The other 82
+   directories matched at the same path. A directory match does not establish
+   that repository-level tools or external services still behave identically.
+   Keep the mirror and source lock unchanged until review and regeneration.
 
 ### Principal problems and avoidable costs
 
@@ -202,9 +241,27 @@ all 30 contributing upstreams or prove baseline quality.
 
 ## Execution order and state transitions
 
+### First end-to-end decision
+
+Run `python tools/report_development_plan.py --task P11 --blocking --json`
+to inspect open dependencies. An active task can still have blocked steps.
+Use these boundaries to decide which work to run next.
+
+| Boundary | Demonstrate before advancing | Failure action |
+| --- | --- | --- |
+| Host to runner (P1) | On a clean worker record the effective instructions and skill inventory for each condition. Only the assigned intervention may differ. | If host skills appear, discard the preflight and correct worker isolation before invoking a model. |
+| Task to grader (P2) | Replay the frozen publisher build and tests on original and reference states. Record the expected difference and identical resource limits for all arms. | Keep failed setup distinct from solution failure. Retain the selected task and reason in the admission report. |
+| Runner to analysis (P4) | Complete one matched development triplet with publisher grades, task and environment digests, elapsed time and token usage. | Investigate missing evidence before scaling. Keep pilot outcomes out of confirmation. |
+| Analysis to package (P5–P6) | Reproduce an observed failure on an independent development example. Change the maintained layer, rerun controls and freeze the candidate before confirmation. | If either held-out comparison misses the prespecified effect or cost criterion, withhold the improvement claim. |
+
+The pilot proves that the measurement path works. A release recommendation
+also requires the full P11 review on the same candidate.
+
+### Dependency order
+
 One development controller runs dependency-ready work. Benchmark subjects are
 serial isolated test conditions under the approved exception, never delegated
-developers or reviewers. Normal development retains all mandatory tools. OpenAI
+developers or reviewers. Development tools are optional. OpenAI
 runs use the official app/harness with existing sign-in only; no OpenAI API key,
 credential copying or direct OpenAI request is permitted.
 
@@ -706,7 +763,7 @@ scope-correct public claims. Changed candidates require new untouched evaluation
    and exact-revision hosted acceptance. Preserve LLVM loader and setup-go
    observations. Do not equate one green rerun with an explained repair.
 2. **P7.2: inventory all dependency graphs.** Cover root runtime/test/lint/reports,
-   build backend, bootstrap Python/Git/Node/CLI, mandatory providers/models/browser,
+   build backend, bootstrap Python/Git/Node/CLI, selected providers/models/browser,
    maintained overlays and each native workflow. Record direct/transitive packages,
    source URLs, licenses, hashes, platform constraints and qualification owners.
    Latest means newest qualified compatible stable graph, with an observation date;
@@ -803,7 +860,7 @@ residual dispositions and effective failing gates. None is established by this p
 2. Run the full applicable local nonheld gates from [CONTRIBUTING](../CONTRIBUTING.md),
    including lint/format, both mypy platforms, full bounded tests, compile,
    catalog, static/risk freshness, mirror admission, ledger/overlay/lock checks,
-   mandatory-tool execution receipt and native qualification-index validation.
+   applicable execution evidence and native qualification-index validation.
    Preserve security-held gates as held, never claimed passes. Freeze all inputs
    through completion and re-run affected checks after relevant changes.
 3. Prepare an explicit private index from the verified parent and stage only

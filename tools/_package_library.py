@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections import defaultdict
+from enum import Enum
 from pathlib import PurePosixPath
 from typing import Any
 
@@ -40,23 +42,63 @@ ROUTING_VERSION = 3
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "4be12f3b423b27758446079efef92a31429ac587d7875eb68eab4ef9653fcbd2",
+        "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84",
     ),
     "tools/_package_ranking.py": (
         "library/find/_package_ranking.py",
-        "599601e1f3ec30ef0cf9ea3518abd0dbeda3dc80d3db551a8bc86e4bc0db79bb",
+        "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
     ),
 }
 
-# The original version 3 program must remain verifiable as a complete pair.
+# Preserve complete version 3 builds. The single-request launcher works
+# with both the original single-request ranker and its phrase-aware successor.
+_PAGED_SEARCH = {
+    "library/find/__main__.py": "068b1e189e0c58f828e8cf9b2aaa1d6552930e51594dcae0a52eaa9f521199b2",
+    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+}
+_FOCUSED_SEARCH = {
+    "library/find/__main__.py": "0c932e6facc51e80557adb409cb0f7afe62c976de39586b084bbb343b6b96308",
+    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+}
+
+_OVERLAP_SEARCH = {
+    "library/find/__main__.py": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d",
+    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+}
+
+_DETAILS_SEARCH = {
+    "library/find/__main__.py": "597a7308575f3b5808bb7fd0cca2f5ba39b452952a44bbcf196957c11ce3db05",
+    "library/find/_package_ranking.py": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8",
+}
+
+_PREVIEW_SEARCH = {
+    "library/find/__main__.py": "4be12f3b423b27758446079efef92a31429ac587d7875eb68eab4ef9653fcbd2",
+    "library/find/_package_ranking.py": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8",
+}
+
+_SINGLE_REQUEST_SEARCH = {
+    "library/find/__main__.py": "4be12f3b423b27758446079efef92a31429ac587d7875eb68eab4ef9653fcbd2",
+    "library/find/_package_ranking.py": "599601e1f3ec30ef0cf9ea3518abd0dbeda3dc80d3db551a8bc86e4bc0db79bb",
+}
+
 _ORIGINAL_SEARCH = {
     "library/find/__main__.py": "9ac1bbdc94cc72e9e81e6aaa060d9f8521a98533d05661d6cc0c5054fd41f5de",
     "library/find/_package_ranking.py": "09f64ab49c75dca359352c4a1e8ca2ec1acea422641257de3839292f4d0102c1",
 }
 
 
-def verify_search_program(files: dict[str, Any]) -> None:
-    """Require one known build. The new launcher needs the new ranker."""
+class SearchVersion(Enum):
+    """Select the help and router that match the verified program pair."""
+
+    PREVIEW = "preview"
+    DETAILS = "details"
+    OVERLAP = "overlap"
+    FOCUSED = "focused"
+    PAGED = "paged"
+
+
+def verify_search_program(files: dict[str, Any]) -> SearchVersion:
+    """Require a known pair before advertising its supported search options."""
     current = dict(SEARCH_FILES.values())
     observed = {}
     for path in current:
@@ -64,8 +106,17 @@ def verify_search_program(files: dict[str, Any]) -> None:
         if not isinstance(record, dict) or not isinstance(record.get("git_blob"), str):
             raise ValueError(f"Package library search program differs: {path}")
         observed[path] = record.get("sha256")
-    if observed not in (current, _ORIGINAL_SEARCH):
-        raise ValueError("Package library search program differs from known builds")
+    if observed in (current, _PAGED_SEARCH):
+        return SearchVersion.PAGED
+    if observed == _FOCUSED_SEARCH:
+        return SearchVersion.FOCUSED
+    if observed == _OVERLAP_SEARCH:
+        return SearchVersion.OVERLAP
+    if observed == _DETAILS_SEARCH:
+        return SearchVersion.DETAILS
+    if observed in (_PREVIEW_SEARCH, _SINGLE_REQUEST_SEARCH, _ORIGINAL_SEARCH):
+        return SearchVersion.PREVIEW
+    raise ValueError("Package library search program differs from known builds")
 
 
 LOOKUP_HELP = """## Search by task or catalog ID
@@ -87,6 +138,20 @@ list for unknown IDs. Check each suggestion against your task before use.
 Without a shell, search descriptions in `library/pages/` or browse the index.
 """
 
+DETAILS_HELP = """
+Add `--details` to see catalog IDs and full descriptions instead of previews.
+Check the requested action, object and constraints. If none fits, continue
+without a skill.
+"""
+
+OVERLAP_HELP = """
+Add `--explain` to a task search to see where its distinct normalized
+words occur. Each word counts once. `scope` covers the name and description,
+`instructions_only` covers additional words found in the instruction file,
+and `missing` counts the rest. The counts do not measure relevance. Check
+the requested behavior even when every word appears.
+"""
+
 NAME_LIST_BYTES = 2048
 _V2_INSTRUCTIONS = """---
 name: skill-library
@@ -106,7 +171,7 @@ wrapper and linked instructions, resolve paths from each file and verify.
 """
 
 
-INSTRUCTIONS = """---
+_PREVIEW_INSTRUCTIONS = """---
 name: skill-library
 description: Find an installed skill by name, ID or task. Use to select focused guidance.
 ---
@@ -125,13 +190,193 @@ If none fits, say so and continue under workspace rules.
 """
 
 
+_DETAILS_INSTRUCTIONS = """---
+name: skill-library
+description: Find an installed skill by name, ID or task. Use to select focused guidance.
+---
+
+Apply the [mandatory tools](../../../docs/agent-tools.md).
+
+For a known name, open `../../../library/skills/<name>/SKILL.md`. Otherwise
+run `python -I -B library/find --task "short task"` from the installation
+root. Use `--id` for an exact catalog ID. See [setup](../../../README.md)
+or browse the [index](../../../library/index.md) without a shell.
+
+Search can return suggestions even when no skill fits. Compare the requested
+action, object and constraints with the description. Use `--details` for
+full descriptions and IDs when previews are ambiguous. Check
+[limitations](../../../docs/benchmark-results.md) by ID. Follow only a
+relevant wrapper and its linked instructions, then verify the result.
+If nothing fits, continue under workspace rules without a skill.
+"""
+
+_OVERLAP_INSTRUCTIONS = (
+    _DETAILS_INSTRUCTIONS
+    + """
+For an unexpected task match, add `--explain`. Check where words overlap
+before opening a skill. A match only in the instructions can still be useful.
+"""
+)
+
+
+PREVIOUS_FOCUSED_HELP = """
+Use `--focused` with `--task` to trim weak suggestions. At least one word
+must match the name or description. More than half of the distinct normalized
+task words must occur across the name, description and instructions combined.
+This can miss paraphrases. Omit the flag for broader discovery.
+"""
+
+PREVIOUS_FOCUSED_INSTRUCTIONS = (
+    _OVERLAP_INSTRUCTIONS
+    + """
+If many results look unrelated, try `--focused` with `--task`. It can miss
+paraphrases. An empty list means no lexical candidate met the filter.
+"""
+)
+
+
+FOCUSED_HELP = """
+Start with unfiltered `--task` results. For a second view, add `--focused`.
+At least one word must match the name or description. More than half of
+the distinct normalized task words must occur across the name, description
+and instructions combined. Even a nonempty filtered list can omit the
+right guide. Check the original list or browse the index before ruling it out.
+"""
+
+EXPANDED_INSTRUCTIONS = (
+    _OVERLAP_INSTRUCTIONS
+    + """
+Start with unfiltered `--task` results. Use `--focused` only as a second
+view. Even a nonempty filtered list can omit the right guide. Keep the
+original shortlist and check the index before concluding no guide fits.
+"""
+)
+
+
+FOCUSED_INSTRUCTIONS = """---
+name: skill-library
+description: Find an installed skill by name, ID or task. Use to select focused guidance.
+---
+
+Apply [mandatory tools](../../../docs/agent-tools.md).
+Open `../../../library/skills/<name>/SKILL.md` by name or browse the
+[index](../../../library/index.md). From the [install root](../../../README.md):
+
+`python -I -B library/find --task "short task"` or replace `--task` with `--id` for a catalog ID.
+
+Start with unfiltered results. Add `--details` for full descriptions and IDs,
+`--explain` for word overlap. Try `--focused` second. A nonempty filtered list can omit
+the right guide. Recheck the original list and index.
+
+Match action, object and constraints. Check [limits](../../../docs/benchmark-results.md)
+by ID. Follow a relevant wrapper and its linked guide, then verify. If none fits,
+continue under workspace rules.
+"""
+
+
+PAGING_HELP = """
+When `more` is true, repeat the same task and options with `--offset` set
+to the number of matches already seen. For the second default page, use
+`--offset 3`. Restart at zero if the query, filter or library changes.
+"""
+
+PREVIOUS_PAGED_INSTRUCTIONS = """---
+name: skill-library
+description: Find an installed skill by name, ID or task.
+---
+
+Apply [mandatory tools](../../../docs/agent-tools.md).
+Open `../../../library/skills/<name>/SKILL.md`, browse the [index](../../../library/index.md)
+or run from the [install root](../../../README.md):
+
+`python -I -B library/find --task "short task"` or use `--id` for a catalog ID.
+
+Start with unfiltered results. If `more` is true, skip matches seen (`--offset 3` after three).
+Use `--details` for descriptions and IDs, `--explain` for word overlap.
+Try `--focused` second. A nonempty filtered list can omit the right guide.
+Recheck the original list and index.
+
+Match action, object and constraints. Check [limits](../../../docs/benchmark-results.md)
+by ID. Follow a relevant wrapper and linked guide, then verify. If none fits,
+continue under workspace rules.
+"""
+
+
+INSTRUCTIONS = """---
+name: skill-library
+description: Find installed skills by name, ID or task.
+---
+
+[Agent tools](../../../docs/agent-tools.md) are optional.
+Open `../../../library/skills/<name>/SKILL.md`, browse the [index](../../../library/index.md)
+or run from [root](../../../README.md):
+
+`python -I -B library/find --task "task"` or `--id ID`.
+
+Start with unfiltered results. For `more`, offset by matches seen (`--offset 3`).
+`--details` shows IDs and descriptions; `--explain` shows overlap.
+Try `--focused` second. A nonempty filtered list can omit the right guide.
+Recheck the index.
+
+Match task and constraints. Check [limits](../../../docs/benchmark-results.md) by ID.
+If the wrapper sets `disable-model-invocation: true`, use it only if the user
+explicitly requests that skill. Follow the guide and verify. If none fits,
+follow workspace rules.
+"""
+
+
+class LegacyRouter(Enum):
+    """Earlier router instructions paired with their original search programs."""
+
+    FIRST = PREVIOUS_FOCUSED_INSTRUCTIONS
+    EXPANDED = EXPANDED_INSTRUCTIONS
+    PAGED = PREVIOUS_PAGED_INSTRUCTIONS
+    PRE_CHOICE = INSTRUCTIONS.replace(
+        "[Agent tools](../../../docs/agent-tools.md) are optional.",
+        "Apply [mandatory tools](../../../docs/agent-tools.md).",
+    )
+
+
+def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
+    """Rebuild the help shipped with each verified launcher."""
+    details = LOOKUP_HELP + DETAILS_HELP
+    overlap = details + OVERLAP_HELP
+    return {
+        SearchVersion.PREVIEW: LOOKUP_HELP,
+        SearchVersion.DETAILS: details,
+        SearchVersion.OVERLAP: overlap,
+        SearchVersion.FOCUSED: overlap + (PREVIOUS_FOCUSED_HELP if legacy is LegacyRouter.FIRST else FOCUSED_HELP),
+        SearchVersion.PAGED: overlap + FOCUSED_HELP + PAGING_HELP,
+    }[search]
+
+
+def legacy_router(files: dict[str, Any], search: SearchVersion) -> LegacyRouter | None:
+    """Select only a known historical text. Verification still compares the generated bytes."""
+    router = files.get(ROUTER)
+    if isinstance(router, dict):
+        variants = {
+            SearchVersion.FOCUSED: (LegacyRouter.FIRST, LegacyRouter.EXPANDED),
+            SearchVersion.PAGED: (LegacyRouter.PAGED, LegacyRouter.PRE_CHOICE),
+        }
+        for variant in variants.get(search, ()):
+            if router.get("sha256") == hashlib.sha256(variant.value.encode()).hexdigest():
+                return variant
+    return None
+
+
 def summary(text: str) -> str:
     """Keep the directory preview on one line inside a Markdown code span."""
     value = " ".join("".join(c if c.isprintable() and c != "`" else " " for c in text).split())
     return value if len(value) <= 144 else value[:143].rstrip() + "…"
 
 
-def directory(skills: list[dict[str, Any]], *, version: int = ROUTING_VERSION) -> dict[str, bytes]:
+def directory(
+    skills: list[dict[str, Any]],
+    *,
+    version: int = ROUTING_VERSION,
+    search: SearchVersion = SearchVersion.PAGED,
+    legacy: LegacyRouter | None = None,
+) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
     if type(version) is not int or version not in (1, 2, ROUTING_VERSION):
         raise ValueError("Unsupported library routing version")
@@ -172,7 +417,16 @@ def directory(skills: list[dict[str, Any]], *, version: int = ROUTING_VERSION) -
             index.append("")
         files["library/index.md"] = "\n".join(index).encode()
     else:
-        files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else INSTRUCTIONS).encode()
+        instructions = {
+            SearchVersion.PREVIEW: _PREVIEW_INSTRUCTIONS,
+            SearchVersion.DETAILS: _DETAILS_INSTRUCTIONS,
+            SearchVersion.OVERLAP: _OVERLAP_INSTRUCTIONS,
+            SearchVersion.FOCUSED: legacy.value if legacy is not None else FOCUSED_INSTRUCTIONS,
+            SearchVersion.PAGED: legacy.value
+            if legacy in (LegacyRouter.PAGED, LegacyRouter.PRE_CHOICE)
+            else INSTRUCTIONS,
+        }[search]
+        files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else instructions).encode()
         files.update(_name_index(pages))
     return files
 

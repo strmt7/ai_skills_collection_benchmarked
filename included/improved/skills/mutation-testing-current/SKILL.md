@@ -1,6 +1,6 @@
 ---
 name: mutation-testing-current
-description: Configure or review mutation testing for an existing test suite. Use when asked to scope a mutation campaign, check test assertions against changed behavior, investigate surviving mutants, or report a mutation score.
+description: Use mutation testing to find faults that existing tests miss. Change one operator or expression at a time, investigate surviving mutants, strengthen assertions and interpret the mutation score.
 license: CC-BY-SA-4.0
 compatibility: StrykerJS 10.1.1 is qualified for a scoped Node.js command-runner campaign on Windows x64. Check the release and platform for other providers and runners.
 metadata:
@@ -35,6 +35,14 @@ metadata:
    confirm the tool and runner stopped. Preserve the result before purging
    its database or expanding scope.
 
+If a failure depends on which tests ran first, replay the selected cases
+on unchanged code with the same order, seed and worker settings. A failure
+that follows the order on unchanged code cannot establish detection. Preserve
+the original tool result and mark the comparison inconclusive. When a tool
+selects a subset, compare that subset against itself on both versions.
+For a surviving in-place mutation, check that the expected value and the
+result do not share the very object the mutation changes.
+
 Report the tool's score and its documented denominator alongside raw counts.
 Distinguish detected, survived, equivalent where justified, timed out,
 invalid, skipped, and unexecuted outcomes. Compare results only when the
@@ -42,5 +50,16 @@ source, operator set, filters, and denominator are comparable. If a targeted
 phase precedes a broader suite, preserve the first phase and predeclare how
 the second will handle skipped, timed-out, and other unresolved changes.
 
-Summarize the behavior the tests now distinguish, the observed limitations,
-and the smallest useful next check.
+## Work through a survivor
+
+Suppose a two-byte field accepts integer values from 0 through 65535.
+Replacing `value <= 65535` with `value < 65535` changes the result only at
+65535. A suite that exercises the branch with 65534 can still pass. Drive
+65535 through the public interface and verify the accepted result. If the
+mutant still passes, check that the runner loaded the changed code and
+that the assertion observed the result. By contrast, `value < 65536` is
+equivalent on this integer domain when the arithmetic can represent both
+constants. Do not extend the domain just to kill it.
+
+Summarize what the tests now distinguish, any limitations and the next
+useful check.

@@ -1,0 +1,75 @@
+{
+  "faults_detected": {
+    "missing_lease": [
+      "test_changed_during_read",
+      "test_committed",
+      "test_same_size_wrong_tail"
+    ],
+    "unconditional": [
+      "test_changed_during_read",
+      "test_committed",
+      "test_same_size_wrong_tail"
+    ],
+    "wrong_offset": [
+      "test_changed_during_read",
+      "test_committed",
+      "test_same_size_wrong_tail"
+    ],
+    "missing_byte_count": [
+      "test_short_read_even_with_matching_digest"
+    ],
+    "missing_digest": [
+      "test_same_size_wrong_tail"
+    ],
+    "accept_missing_version": [
+      "test_missing_version"
+    ],
+    "accept_invalid_interval": [
+      "test_checkpoint_validation_before_io"
+    ],
+    "duplicate_flush": [
+      "test_committed"
+    ]
+  },
+  "mutation_script_sha256": "6e0e03f09ab20a8c16a8f90b654ad38c759c97446b5adfcdca51dc781445647b",
+  "azurite_version": "3.38.0",
+  "observations": {
+    "changed_version": 412,
+    "mismatch_rejected": true,
+    "ranges": [
+      "bytes=5-8",
+      "bytes=9-12"
+    ],
+    "same_length": true,
+    "verified_end": 14,
+    "wrong_content": true
+  },
+  "supplemental_files": {
+    "emulator.py": "e07ff2e7c6096fe75f27db1d0fdaf553c834e2c85c66a9755fcd23a07210fe9a",
+    "package-lock.json": "81ad6a41e8acfe78cc7ed9b6294dcb5b865b295100b16461e195931f8e77a2e8",
+    "package.json": "3bd66d56b984d70890568318b92da104ace04c56f88c69ff488af274f6287ab5"
+  },
+  "layouts": {
+    "direct": {
+      "portable": 94,
+      "manifest_sha256": "472f67540a4fcbe62872241feb87595d12db86d71ab3a6d0d0fbca4eb59fb35c",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md"
+      ]
+    },
+    "library": {
+      "portable": 94,
+      "manifest_sha256": "94ac53083564d04192302b247a457af99def4e705c33511bcae9962902f13ee7",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md"
+      ]
+    },
+    "inline": {
+      "portable": 94,
+      "manifest_sha256": "f22aee7b61afb787be55413c1b040bbeca536f38f2da0b535f788d28cd289bfa",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md"
+      ]
+    }
+  }
+}

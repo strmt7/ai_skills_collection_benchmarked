@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "24ad7434e9f76c464d7547bef392b86fdd8b4898",
+  "source_sha256": {
+    "tools/summarize_multi_task_trials.py": "51f970ee6059007d48a6468638fb573f4d8358a85d38f91067f5d0b051103f5c",
+    "tests/test_summarize_multi_task_trials.py": "e3a644d37abcac36f21bf40dcab82c2567e810839a4dbf87b62922abb030b7a4",
+    "docs/agent-trial-protocol.md": "b562f077beba29c422b0b4f9f4740dea4df241f4ea6832b7af23a18a7bba5fb2",
+    "tests/test_summarize_agent_trials.py": "229fc52135a0ebe9632bfb4a2477a7164403ff27e143424a28a4f9b2c3154bfa",
+    "tests/test_analyze_paired_task_outcomes.py": "abc0ee75405b722a32c065df823415a38bc2fa6e360ea5e562322409d2f6adb5",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/_trial_summary.py": "14cf711d5ba6a760035c40d574ba1fb23db9a6f82af7e9afbb1797c840f1133a",
+    "tools/_trial_comparisons.py": "fda308dc35b24f588be4bf458d12a407c357754b2e0ef581db7fb172087e4018",
+    "tools/summarize_agent_trials.py": "79f576175e655616871997843047d813838e4609418f2e80fe27ea7832ad8809",
+    "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+    "benchmarks/agent-effectiveness/development/multi-task-historical-example.json": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5"
+  },
+  "artifacts": {
+    "controls.json": "920c7826abd602d0a6f2228c7eb17ee2f6b0ee84bb3ca5c13fc783063681297e"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_summarize_multi_task_trials.py tests/test_summarize_agent_trials.py tests/test_analyze_paired_task_outcomes.py",
+  "platforms": {
+    "Windows": {
+      "passed": 310
+    },
+    "Linux": {
+      "passed": 310
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Windows and Linux. Directly enumerated 13,824 cache allocations for 1,728 profiles across unequal task sizes. Replayed one historical development task with three attempts per condition, requested gpt-6.1-sol high and no observed model snapshots. The prior default and K=1 through K=4 reports matched byte for byte without the option. All nine attempts passed. The draft bundle recorded higher total input than default and lower uncached input. These data do not establish the cost, speed or effectiveness of the current collection."
+}

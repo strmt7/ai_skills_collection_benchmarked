@@ -1,0 +1,65 @@
+{
+  "previous_tree": "232440b129ef2bbbc8d6d545f3f614a10464f351",
+  "prior_example_sha256": "c55f62584d7f1057cf861fa180fc455b47610fc84f7721d054464c7135354ffc",
+  "before": {
+    "precedence": 324,
+    "rejected": 8,
+    "echoed": 8
+  },
+  "after": {
+    "precedence": 324,
+    "rejected": 8,
+    "echoed": 0
+  },
+  "windows_previews": {
+    "direct": {
+      "manifest_sha256": "5be16a26945d1f5088e6744ef06919969569cf8dfbf83396ea1109a144a2afdd",
+      "example": "included/improved/skills/python-config-precedence/examples/settings.py",
+      "results": {
+        "precedence": 324,
+        "rejected": 8,
+        "echoed": 0
+      }
+    },
+    "inline": {
+      "manifest_sha256": "f75407bbdfdcd03a5e0df6d66612a45918ae111f7d370e051a565248602450ae",
+      "example": "included/improved/skills/python-config-precedence/examples/settings.py",
+      "results": {
+        "precedence": 324,
+        "rejected": 8,
+        "echoed": 0
+      }
+    },
+    "library": {
+      "manifest_sha256": "8aade533bb0d6fb0543cbc7b74d3150a6fe6edf9db7732b5731dafa1554c1b4c",
+      "example": "included/improved/skills/python-config-precedence/examples/settings.py",
+      "results": {
+        "precedence": 324,
+        "rejected": 8,
+        "echoed": 0
+      }
+    }
+  },
+  "windows_runtimes": {
+    "3.11.18": {
+      "precedence": 324,
+      "rejected": 8,
+      "echoed": 0
+    },
+    "3.12.16": {
+      "precedence": 324,
+      "rejected": 8,
+      "echoed": 0
+    },
+    "3.13.18": {
+      "precedence": 324,
+      "rejected": 8,
+      "echoed": 0
+    },
+    "3.14.11": {
+      "precedence": 324,
+      "rejected": 8,
+      "echoed": 0
+    }
+  }
+}

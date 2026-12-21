@@ -25,10 +25,15 @@
           "path": "artifacts/research/2026-12-04/wiki-changelog-evidence/controls.json",
           "scope": "Qualify a compact changelog skill with bounded local Git evidence, exact commit links and retained source attribution.",
           "sha256": "21ec62413a7527c6d6b5e0aad5fc5fecac65e52ee8f0b1f6e67303e7088403c0"
+        },
+        {
+          "path": "artifacts/research/2026-12-17/wiki-output/matrix.json",
+          "sha256": "4324e6ed99f248678cf1f4ea599a612c4a430b057cda6a75b0e48da3147fbd25",
+          "scope": "Bounded merge history, range partitioning and exact commit links."
         }
       ],
       "open_work": [
-        "Verify independent changelog behavior on an untouched evaluation before marking the revision complete."
+        "Verify the accuracy and completeness of a drafted changelog on an untouched independent task."
       ],
       "status": "in_progress"
     }

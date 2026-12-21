@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "1513818241f4f8f12d3d1a5a8cfaac293001fee1",
+  "source_sha256": {
+    "tests/test_grade_swe_skills_submission.py": "a18ed8fd9033e565d831e41070f260f116fbe6fbc5f8ab8d0f16a163832e7a80",
+    "tools/grade_swe_skills_submission.py": "9f1531cff34e6aad1635b998c280cc4a2bc5683ba81132e457cafaf84d7fc27d",
+    "tests/test_verify_swe_skills_bench_pytest_result.py": "8feeaf34cd2f89cc8547c34f5950e15453712c5f348d4c2aaeb12d11e45e18ed",
+    "tools/verify_swe_skills_bench_pytest_result.py": "2b3f917fd9cd7edba89555d0fd2474c124d7d8d60dbf53ad45754b7e9b558f64",
+    "artifacts/research/2026-12-13/gitlab-offline-inputs/controls.json": "680cb05cf67275014ce68581ae19742010051b23e3e9537870578a8b5f5e896a",
+    "tests/test_native_image_archive.py": "ebb26918989a52b33438deed213cdfcb002d8d924391dc739b25e81041d06142",
+    "tests/test_swe_skills_bench_aggregate.py": "5cafbb6b006c18927416be0b3c576877b6d8e2b70961421b802d5dcd53afbbdd",
+    "tests/test_trial_workspace_changes.py": "0e65ae506b06046e64e1fb10846b983d8cbef13fef43220aeb47cd9eac447c56"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_grade_swe_skills_submission.py tests/test_verify_swe_skills_bench_pytest_result.py tests/test_native_image_archive.py tests/test_swe_skills_bench_aggregate.py tests/test_trial_workspace_changes.py",
+  "passed_per_platform": {
+    "tests.test_grade_swe_skills_submission": 51,
+    "tests.test_verify_swe_skills_bench_pytest_result": 54,
+    "tests.test_native_image_archive": 30,
+    "tests.test_swe_skills_bench_aggregate": 28,
+    "tests.test_trial_workspace_changes": 17
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "gitlab": {
+    "source_tree": "d951fab7e4661162a0bdfa56da30659579a4d5aa",
+    "verifier_sha256": "2417be0176bdc40b399c089101d855f2fb3745a6da5546a0ed2190d0a376ef5a",
+    "inventory_sha256": "a8ed4dbc843109b3412cdd3595c56f2ae63d75db06829940d8692f4a3c3b41d2",
+    "config_sha256": "f658aca6273493e179b592e650341bc2cf76b1c48002633e592ab68c6cef212b",
+    "image": "sha256:44c605245df138af5788a5b99e20327e0450a4670550d0fcc3474880a1f6d06e",
+    "score_image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "mapper_sha256": "4eb50a5da8e47ba6d5cb1fa6b41de11011c5623be834ae9aabd6672d293d8d2c",
+    "source_packet_sha256": "808e690e0d9ec27f4aea07b7b0a8e59630eae6a311273a22f5a637cb68d41ebf",
+    "controls": {
+      "quiet": {
+        "pristine": {
+          "stream_sha256": {
+            "xml": "128b33cdb6ba4ceace6fa1ae47f3dd499ad4d8ad45e196951f3c7882f336e168",
+            "stdout": "b739735fb9059731344dd0984406406f4dcb5103cd7b6be7a9d54f6be6690d0d",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "mapper_output_sha256": "461a91190b9b41dc7d9459cc35800e70dd19cf09e096748c54739c9e827d8376",
+          "exit_code": 1,
+          "junit_counts": {
+            "failed": 23
+          },
+          "publisher_status": "error",
+          "publisher_total": null,
+          "reconciliation": "Pytest runtime profile differs from the frozen inventory"
+        },
+        "reference": {
+          "stream_sha256": {
+            "xml": "a5338135f316d89bda0b631784bc9f037eeb94e4f69ffd5f791f5e60859366ae",
+            "stdout": "e476f826ef5d06aee91f6396e5158acd264b22fbbc6b3a2644492e74d2b00414",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "mapper_output_sha256": "9a19dbe5f3fdc711d2cd24f4dc3c1ec74159baf721452b64b0f86dfbc017b704",
+          "exit_code": 0,
+          "junit_counts": {
+            "passed": 23
+          },
+          "publisher_status": "passed",
+          "publisher_total": 1,
+          "reconciliation": "Pytest runtime profile differs from the frozen inventory"
+        }
+      },
+      "verbose": {
+        "pristine": {
+          "stream_sha256": {
+            "xml": "ad81fba168c0bcfb870c968cde4730e6fbaf6f484fda70e6e951c5908b423143",
+            "stdout": "b693604213ca96925644e5fea0cb8883194054a9285830656323791161c10f0f",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "mapper_output_sha256": "a68edd4b3e153a81026d5d768baf35984533dd26101db66c2ae7be3a099c75c5",
+          "exit_code": 1,
+          "junit_counts": {
+            "failed": 23
+          },
+          "publisher_status": "failed",
+          "publisher_total": 23,
+          "reconciliation": "native_pytest_result_verified"
+        },
+        "reference": {
+          "stream_sha256": {
+            "xml": "c9f2cfdc55a96b191f26b33f67883b2f05ea31d33aee2b6f356785e34d0f6095",
+            "stdout": "1e861484378bd6fa2f5de493861c1dab4e460d40391b56d7fb8ce986c3f4b933",
+            "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "mapper_output_sha256": "296191e2518a9fbb365adb4e455a67aa09e4737e719d0225085efcb6ca218c67",
+          "exit_code": 0,
+          "junit_counts": {
+            "passed": 23
+          },
+          "publisher_status": "passed",
+          "publisher_total": 23,
+          "reconciliation": "native_pytest_result_verified"
+        }
+      }
+    }
+  },
+  "scope": "Replayed the original publisher mapper against two archived quiet runs and two new verbose runs. The new controls shared a disposable offline Ruby build. The independent case inventory was frozen from earlier JUnit and failing console records. Diagnostic only. The verifier ran from /tmp/benchmark-inputs with a 230-second controller timeout. The mapper used the original /workspace/tests command profile with 600 seconds and elapsed time from JUnit. The controls did not use an isolated model submission, separate condition workspaces or a production trial. No model inferences or comparative scores."
+}

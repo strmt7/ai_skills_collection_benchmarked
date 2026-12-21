@@ -1,10 +1,11 @@
 # Connect, inspect and recover
 
 These examples use Python 3.11+ syntax. The offline exercises used Python
-3.14.10 and azure-servicebus 7.15.0. Use the project's isolated environment
-and dependency lock. For a new environment, install the SDK with
-`python -m pip install azure-servicebus`. If using async Azure Identity,
-add `azure-identity aiohttp` and run `python -m pip check`.
+3.14.10, azure-servicebus 7.15.0 and aiohttp 3.14.5. Use the project's
+isolated environment and dependency lock. In a new environment, run
+`python -m pip install azure-servicebus aiohttp`. The async administration
+client needs the HTTP transport even for the offline import. Add
+`azure-identity` if using Azure Identity. Run `python -m pip check`.
 
 ## Connect a handler
 
@@ -72,8 +73,27 @@ iterable of byte sections. Collect those sections under a byte limit. Handle
 VALUE and SEQUENCE bodies according to the agreed schema. Passing a generator
 as a new `ServiceBusMessage` body can raise `TypeError`.
 
+Decode the operation ID and item to text once, according to the agreed
+wire format. Preserve leading zeros and case. A decoder returning bytes
+violates the local sink contract. Stop before writing or settling and fix
+the decoder. Do not silently stringify bytes or classify an implementation
+error as a bad delivery.
+
+When upgrading an existing exercise database, inspect the storage classes
+of the keys and items. A new input check cannot repair earlier mixed rows.
+Reconcile the affected operation IDs and totals before resuming.
+[Settlement and duplicate handling](https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement)
+
+Use an ordinary text path on persistent storage. The drill rejects SQLite
+URIs, temporary databases and binary filenames. Reopen the file after the
+first delivery and verify that replay returns `DUPLICATE` without changing
+the total.
+
 For the local drill, `record_scan` inserts the operation ID and updates
-the total in one transaction. A failed update rolls both back. Cancelling
+the total in one transaction. If a trigger silently ignores the write,
+the affected row count is zero. Raising inside the transaction rolls back
+the marker and leaves the delivery unsettled. Reconcile any previously
+acknowledged scans against the totals before resuming consumption. Cancelling
 an await does not stop a running worker thread. Treat its outcome as unknown
 until reconciled. The example database cannot make an external API call
 atomic. For a remote effect, use an idempotency key at the destination or

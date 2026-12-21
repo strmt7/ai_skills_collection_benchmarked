@@ -329,3 +329,33 @@ def test_bun_qualification_bytes_survive_git_checkout(autocrlf: str) -> None:
             timeout=20,
         )
         assert file.read_bytes() == output.stdout, path
+
+
+@pytest.mark.parametrize(
+    "case", ["valid", "changed", "duplicate", "ambiguous", "invalid", "empty", "wrong_hash", "traversal"]
+)
+def test_explicit_source_records_preserve_binding(qualified_history: Path, case: str) -> None:
+    root = qualified_history
+    path = root / "current/review.json"
+    review = json.loads(path.read_bytes())
+    original = review.pop("source_sha256")
+    rows = [{"path": name, "sha256": value} for name, value in original.items()]
+    if case == "changed":
+        (root / "module.py").write_bytes(b"edited")
+    elif case == "duplicate":
+        rows *= 2
+    elif case == "ambiguous":
+        review["source_sha256"] = original
+    elif case == "invalid":
+        rows[0]["extra"] = "unexpected"
+    elif case == "empty":
+        rows.clear()
+    elif case == "wrong_hash":
+        rows[0]["sha256"] = "bad"
+    elif case == "traversal":
+        rows.append({"path": "../other", "sha256": "0" * 64})
+    write(path, {**review, "source_records": rows})
+    index = json.loads((root / INDEX).read_bytes())
+    index["components"][0]["review"]["sha256"] = digest(path)
+    write(root / INDEX, index)
+    assert validate(root)["ok"] is (case == "valid")

@@ -1,0 +1,61 @@
+{
+  "direct": {
+    "ok": true,
+    "scope": "offline_package_discovery",
+    "worker_sha256": "34727a1b9fb903165048b4c9fef9b9389c7e3df4a6e5ef8a3468c7619019850c",
+    "controller_sha256": "5ab7438a37970fb451348d040a1b7a60d6e966d1dd5008ad559f551c2fbd77b1",
+    "client_version": "0.177.4",
+    "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+    "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+    "package": {
+      "collection_commit": "dc514d75347f830a23581f9112bc7ab3da1588e1",
+      "skills": 35,
+      "files": 345,
+      "sha256": "52d1b8aa510451e9a4f6e03b921f7b875a30a4818b995e602487994339985103",
+      "variant": "maintained"
+    },
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "counts": {
+      "empty": 0,
+      "outside": 1,
+      "fixtures": 3,
+      "reset": 0,
+      "installed": 38,
+      "repeat": 38,
+      "removed": 0
+    },
+    "packet_sha256": "115c23bfdfa251a8986930bafee16582f05df4ff4cc8c1d546c6d1513126b18a",
+    "responses_sha256": "f7f77cd493cd6934c6c0ea952889230e82d4929b5fe052f3d07de690d77cd18e"
+  },
+  "library": {
+    "ok": true,
+    "scope": "offline_package_discovery",
+    "worker_sha256": "34727a1b9fb903165048b4c9fef9b9389c7e3df4a6e5ef8a3468c7619019850c",
+    "controller_sha256": "5ab7438a37970fb451348d040a1b7a60d6e966d1dd5008ad559f551c2fbd77b1",
+    "client_version": "0.177.4",
+    "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+    "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+    "package": {
+      "collection_commit": "dc514d75347f830a23581f9112bc7ab3da1588e1",
+      "skills": 35,
+      "files": 358,
+      "sha256": "4094ca4616ce001785058a9d38bee989fee1d56bcec50150f8b5d92fc291c417",
+      "library": true,
+      "variant": "maintained"
+    },
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "counts": {
+      "empty": 0,
+      "outside": 1,
+      "fixtures": 3,
+      "reset": 0,
+      "installed": 4,
+      "repeat": 4,
+      "removed": 0
+    },
+    "packet_sha256": "aed41ecb6c6f4ef551e631ce76bbc4e2b5f88273da222d6cd11573ffa832b211",
+    "responses_sha256": "76091bbed65bbedac7c372b3fc1dcdf4ee2c330cf1fc13b104770b25f063bae8"
+  }
+}

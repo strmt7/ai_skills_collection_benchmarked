@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "019c47d770068ce92661d8ac0d732d1d7d534170a1fe59b8797ffe0559b0fefe",
+    "skill_file_sha256": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-15/partial-update-contracts/review.json",
+          "sha256": "507cbffd065d55f3f12515d9366b9ab283a8f5e7ac6d88915b108c6a5ac0d863",
+          "scope": "Three pinned resources and their source digests, isolated framework probes, contract checks and package discovery. No independent model score."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/json-field-intent/review.json",
+          "sha256": "8c8b22246219db87e444f672afd0505ab334cb3357210071273669bebf9c758c",
+          "scope": "Raw JSON object names, explicit resets and failed updates in the local interval and books examples."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/unicode-update-contracts/review.json",
+          "sha256": "f20b7cd1352fa906611c3e57335f4d4df2ed063efc557cce403a1dbd2be77d29",
+          "scope": "Strict UTF-8 output for decoded strings and readback after invalid create and update requests."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/interval-roundtrip/README.md",
+          "sha256": "d6e1580ac65d7bb5aec5be9da0f6a8769d45e121b6510f312c4adae0f01231b7"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043",
+          "status": "reviewed",
+          "review_scope": "Compared create, update, stored and response fields. The class Config pattern warns on the tested release. A nullable update field can clear a required value unless the complete result is validated.",
+          "captured_raw_sha256": "00a146d9b90dcb519811fd59f5c8660cf25d3ebed86a56f9c2b19d87397fe746"
+        },
+        "assets/template.py": {
+          "sha256": "d4bc3052ee85670e5e6b63c56a1c282dc3d361021607b93b815cf2467f0b5e28",
+          "status": "reviewed",
+          "review_scope": "Checked name constraints across create and update models, workspace aliases and the stored discriminator. The update permits a null name. The string discriminator default does not constrain explicit values.",
+          "captured_raw_sha256": "1ddad8038826ac129492ef1fbe704cdffe3bc71af15174d5460594d43385921e"
+        },
+        "references/acceptance-criteria.md": {
+          "sha256": "e9149af5a92875c73c140b37a43a81c1a38c10d2b1b21ab796664d5161b6037f",
+          "status": "reviewed",
+          "review_scope": "Examined required fields, aliases, validators and persistence names. Field constraints alone preserve requiredness. Required nullable fields are valid. A leading underscore Field declaration fails on the tested release.",
+          "captured_raw_sha256": "2b434a38242273cb090d822f32d44c4d75032866c4be7e2eb967a457fa4b6d48"
+        }
+      }
+    },
+    "revision": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+          "sha256": "07f2ffb46223fec10724649a6446d690d89b953af214b07159f200d9ca611bfc"
+        },
+        {
+          "path": "included/improved/skills/pydantic-partial-updates/LICENSE",
+          "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+        },
+        {
+          "path": "included/improved/skills/pydantic-partial-updates/provenance/original-SKILL.md",
+          "sha256": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043"
+        },
+        {
+          "path": "included/improved/skills/pydantic-partial-updates/SKILL.md",
+          "sha256": "c9bcce33add5e82b9f831f79313e0c6c927a1e10768a556de052dfe21f0b9291"
+        },
+        {
+          "path": "artifacts/research/2026-12-17/partial-update-formats/review.json",
+          "sha256": "362d1549a2db32e6f2a08f9fce0e0f35fbb6e19f58c3e967c9b6ef7ade41aa89"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/json-field-intent/review.json",
+          "sha256": "8c8b22246219db87e444f672afd0505ab334cb3357210071273669bebf9c758c"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/unicode-update-contracts/review.json",
+          "sha256": "f20b7cd1352fa906611c3e57335f4d4df2ed063efc557cce403a1dbd2be77d29"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/interval-roundtrip/check_interval.py",
+          "sha256": "c1ca173b1e1923759b659bce646e0d7cb0af1e6e1e98fbc81a8d5526c0db8cf4"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/book-responses/requirements.lock",
+          "sha256": "ac90204d98c4cc14411f1aece81c7b6424fb311d590bc342d3cfdae39d744266"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/interval-roundtrip/observed.json",
+          "sha256": "c002a0362c149ff532fef4e4c4d03c85291370391befcc4f80583e3e62ac8481"
+        },
+        {
+          "path": "tests/fixtures/check_interval_state.py",
+          "sha256": "cf87fa7ceaa1d8d30b191c913cf9459a198f9dcf6b7d1585b3a9a85dff1e3169"
+        }
+      ],
+      "disposition": "Maintained complete and partial interval readers with duplicate detection, frozen scalar snapshots and validated replacement. Sparse records preserve the distinction between an omitted static default and an explicit reset. Scope excludes database concurrency and model efficacy."
+    }
+  }
+}

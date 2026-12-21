@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "tested_source_tree": "0cf295ec003e641a17532c1df4cf8f053587d9f9",
+  "source_sha256": {
+    "tests/fixtures/check_table_writes.py": "8101ba7e94247d3a1bf7a8018f8a3ae3456ba03ef5ff7cadc7ed7f6058ad9a18",
+    "tests/skill_sdk_replay.py": "dee485c4ba0a475b264af895adeac4ebd193f624fa1c721a4967692db643f194",
+    "included/improved/skills/azure-table-writes/SKILL.md": "fe2cfc30956760eba01f19801682ad3c0db6cf7a1d695d379ebfc35425154301",
+    "included/improved/skills/azure-table-writes/examples/quantity.py": "83b94d36af1a68af02af1be97015f2c3d3f0d709df9ab120f4f39210c74c3f54",
+    "data/improved_skills_manifest.json": "65bdb910009bb4f9cac5b4953f43175047b7f31898903ce6683545ceac822356",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md.json": "80bc9f4bdce64ccdea44aa20b33549c3ed4ec3bc4ca3424785d827470e9f8f35",
+    "tests/test_offline_checks.py": "ae333ba25e8e4a67a213d2158e93da417671ec2baa2adca00ce282fa80f8721d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tests/fixtures/run_offline_checks.py": "8a220309086b21408bbc84d0b0285cd6f235108b1504761a15ad7d418cbab3e7",
+    "artifacts/research/2026-12-20/table-writes/requirements.lock": "5d0b656174316d47522345eb28ce86d53b741deadec894540c32ab351a8126a6",
+    "artifacts/research/2026-12-20/table-writes/replay.py": "c257c19be85707c140f9667af4c09559720b6f525a93ecc3e63cb70d8dcf782a",
+    "artifacts/research/2026-12-20/table-writes/observed.json": "b7335799ead85c6f362916021371503905453e91cb1cc0d13abc7e5db42f72c8",
+    "tests/fixtures/messaging.lock": "d81761b7c43baa51a829547beda429c24d2b5ea24ca653dd1de18e2d85ceb17a",
+    ".github/workflows/offline-validation.yml": "d6f0013331ca53397309c6d13aa00386b98f65add4d3dfad5fbdcf92608a3e71"
+  },
+  "artifacts": {
+    "controls.json": "91d4d3ba37a56454da57be8dae55f0e49970dbdedf7c8864f595f572f26d606b",
+    "findings.md": "181b06b3ef4f30c95e226e83e2ca5f13ac5c03301696eb0c3d8cd365fd0d4929"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_offline_checks.py tests/test_improvement_ledger.py tests/test_improved_skills.py",
+  "platforms": {
+    "Windows": {
+      "passed": 171
+    },
+    "Linux": {
+      "passed": 171
+    }
+  },
+  "scope": "Isolated Python 3.14.11 checks on Windows and Linux including five nested offline Azure Tables checks. Separate Windows Python 3.14.10 controls exercised Azurite on loopback and verified the maintained package in three layouts. No hosted CI, live Azure or agent comparison."
+}

@@ -1,0 +1,25 @@
+{
+  "hosted_run": false,
+  "model_attempts": 0,
+  "local": {
+    "client_version": "0.179.0",
+    "context_sha256": "ee4b8634a73ec9b7b909a47b2ba5dfa063d654d1aa192dfd35f85d24e742eae1",
+    "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+    "controller_sha256": "23c87961431a96b1191d18d10547acb2ef51a9e1e0649cdb744530e5fac2c25c",
+    "outside_entries": 35,
+    "fixture_entries": 3,
+    "workflow_step_exit": 1
+  },
+  "synthetic_step_exit": {
+    "empty": 0,
+    "outside": 1,
+    "mismatch": 1,
+    "drift": 1,
+    "stale": 1,
+    "zero": 1,
+    "inference": 1,
+    "invalid": 1,
+    "contradiction": 1,
+    "exit": 1
+  }
+}

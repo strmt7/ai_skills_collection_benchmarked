@@ -1,0 +1,69 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-15/python-delivery-contracts/review.json",
+          "sha256": "578fd660dfcbcc73115b2675a2183c30df7f8513e5091f09932677844b72fb0b"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Read every selection rule and checked local references. The upstream guide, plugin triager and test layout are not shipped together with this standalone entry. Syntax checks cannot establish executed cases.",
+          "sha256": "d87dd408f9f3a909898e8b8a039be653ac0135462605bc7ea8133df352b57e4f",
+          "status": "reviewed"
+        },
+        "agents/openai.yaml": {
+          "review_scope": "Read all UI fields, default prompt and implicit activation setting. The default prompt presumes repository-specific test groups. Retained only as provenance.",
+          "sha256": "7594b4ef7a75494eb912d7371ea143963217b47067238361d66d0c046f287cbf",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-15/python-delivery-contracts/review.json",
+          "sha256": "578fd660dfcbcc73115b2675a2183c30df7f8513e5091f09932677844b72fb0b"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/pytest-fresh-imports/review.json",
+          "sha256": "6b19651a7f405387136593afc9b554598be563e0954c005be22cabcd28f48b99"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/pytest-reference/review.json",
+          "sha256": "2c1ecf7760042559584991ee93c2fd077dfc034b6ce1e3d30776ff93b07faf08"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/pytest-assertions/review.json",
+          "sha256": "2d4e8d47fa7f9b090af195f4fad51d53edc96da4c6a53c6c5725f9785751ba71"
+        },
+        {
+          "path": "included/improved/skills/pytest-split-coverage/SKILL.md",
+          "sha256": "374abe0f5f55e4936ab8f768aea56f31c028ffaae451a63066fb2ee6e855e1a3",
+          "scope": "Pytest collection snapshots, case identity, reference reuse and source changes during import and selection. No model evaluation."
+        },
+        {
+          "path": "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+          "sha256": "4d727db5ab72707a9643a2aa1bd6ffb6484e6a679f742f74d127dee157d039ac",
+          "scope": "Pytest collection snapshots, case identity, reference reuse and source changes during import and selection. No model evaluation."
+        },
+        {
+          "path": "tests/test_python_delivery.py",
+          "sha256": "24e0179eed9a282df00912b95128e336b93d72ee4cd3410fcaa531a28ec9053a",
+          "scope": "Pytest collection snapshots, case identity, reference reuse and source changes during import and selection. No model evaluation."
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b7c7cfa2a057f08eb872aadae49d89f521480114",
+    "skill_dir_sha256": "a6966979125d1d65b2fae47da22ff60300f28259c46cdb53cd081a9e3ccb4e16",
+    "skill_file_sha256": "d87dd408f9f3a909898e8b8a039be653ac0135462605bc7ea8133df352b57e4f"
+  }
+}

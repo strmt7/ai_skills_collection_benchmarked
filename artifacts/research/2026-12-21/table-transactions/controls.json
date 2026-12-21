@@ -1,0 +1,87 @@
+{
+  "azurite_version": "3.38.0",
+  "observations": {
+    "async": {
+      "create": true,
+      "deleted": true,
+      "explicit_int64": 1099511627776,
+      "parameter_query": true
+    },
+    "committed": [
+      {
+        "PartitionKey": "O'Brien",
+        "RowKey": "0",
+        "product": "Widget",
+        "quantity": 10
+      },
+      {
+        "PartitionKey": "O'Brien",
+        "RowKey": "1",
+        "product": "Widget",
+        "quantity": 11
+      },
+      {
+        "PartitionKey": "O'Brien",
+        "RowKey": "2",
+        "product": "Changed",
+        "quantity": 12
+      }
+    ],
+    "failed_index": 2,
+    "post_conflict": [
+      0,
+      1,
+      2
+    ],
+    "single": {
+      "merged": {
+        "PartitionKey": "sales",
+        "RowKey": "order-001",
+        "product": "Widget",
+        "quantity": 5
+      },
+      "missing_404": "ResourceNotFoundError",
+      "other_field_412": "ResourceModifiedError",
+      "replaced": {
+        "PartitionKey": "sales",
+        "RowKey": "order-001",
+        "quantity": 5
+      },
+      "stale_412": "ResourceModifiedError",
+      "winner": {
+        "PartitionKey": "sales",
+        "RowKey": "order-001",
+        "product": "Widget",
+        "quantity": 3
+      }
+    }
+  },
+  "supplemental_files": {
+    "emulator.py": "77d989b65c8898767aa922d2ee9aa64175fb2be2235baa3a3ac8891d52d3ffac",
+    "package-lock.json": "81ad6a41e8acfe78cc7ed9b6294dcb5b865b295100b16461e195931f8e77a2e8",
+    "package.json": "3bd66d56b984d70890568318b92da104ace04c56f88c69ff488af274f6287ab5"
+  },
+  "layouts": {
+    "direct": {
+      "portable": 94,
+      "manifest_sha256": "0dd61972e98ae5bec4da6e5330bc7e139db75402d634b229d7089032f95d6632",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md"
+      ]
+    },
+    "library": {
+      "portable": 94,
+      "manifest_sha256": "55fc908f7d7aacd797b77732e34354f1805791d271661445588ad10429020ccc",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md"
+      ]
+    },
+    "inline": {
+      "portable": 94,
+      "manifest_sha256": "a8ca71f724ddc8dd5f409b0191b79c771dd139227382d2cc0fd023b5a8b2f575",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md"
+      ]
+    }
+  }
+}

@@ -4,4 +4,4 @@ This directory contains `673` compact skill entrypoints, grouped by category and
 
 Use these files when an agent needs a concise starting point. Use the source mirrors when full upstream detail is required.
 
-Every agent working in this repository must apply [Mandatory agent tools](../../docs/agent-tools.md): Caveman, CocoIndex Code and Crawl4AI, within their required task scopes.
+[Agent tools](../../docs/agent-tools.md) are optional.

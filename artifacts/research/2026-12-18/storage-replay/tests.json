@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/storage_replay.py": "c4885fc0aa9b3efae1415aca517f5d4d719f1db63e65e491493f08f239e7d45d",
+    "tests/test_agent_tool_policy.py": "f6f5fd702c15ecaefc832da78ba902f9adab1cd4cb929af29b9b061d6874dcc8",
+    "tests/test_coverage_bundle.py": "f1d085819b29756e17bcc085899c1a4a89fe978af91164f9ac8c4e28a6175186"
+  },
+  "outcomes": {
+    "tests.storage_replay.test_sdk_contracts": [
+      "passed",
+      "passed"
+    ],
+    "tests.storage_replay.test_storage_examples": [
+      "passed",
+      "passed"
+    ],
+    "tests.storage_replay.test_storage_regression[blob-completion/check_download.py-azure-blob-download/examples/download.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.storage_replay.test_storage_regression[files-listing/check_listing.py-azure-files-directory/examples/listing.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.storage_replay.test_storage_regression[lake-offsets/check_append.py-azure-datalake-append/examples/append.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.storage_replay.test_storage_regression[queue-completion/check_callback.py-azure-queue-processing/examples/process.py]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_all_catalog_entrypoints_receive_mandatory_policy": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_benchmark_policy_rejects_invalid_execution_mode[benchmark_subject_mode-parallel_trials-invalid benchmark_subject_mode]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_benchmark_policy_rejects_invalid_execution_mode[controller_mode-parallel_development-invalid controller_mode]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_benchmark_policy_rejects_invalid_execution_mode[schema_version-True-unsupported work order schema]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_benchmark_subject_policy_link_is_required": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_both_altered_evidence_digests_are_reported": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_changed_indexed_source_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_ci_cannot_disable_or_ignore_mandatory_gate[        continue-on-error: true\\n]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_ci_cannot_disable_or_ignore_mandatory_gate[        if: false\\n]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_ci_cannot_drop_mandatory_gate": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_ci_comment_cannot_impersonate_executed_gate": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_every_missing_entrypoint_is_reported": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_exact_scope_does_not_invent_tool_executions": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_gate_main_is_read_only_and_machine_readable": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_generator_preserves_mandatory_policy": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_linked_browser_observations_bound_to_the_native_result[None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_linked_browser_observations_bound_to_the_native_result[browser-redirect]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_linked_browser_observations_bound_to_the_native_result[digest-mismatch]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_linked_evidence_contract_accepts_matching_source_and_native_result": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_missing_mandatory_skill_is_rejected[caveman]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_missing_mandatory_skill_is_rejected[cocoindex-code-search]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_missing_mandatory_skill_is_rejected[crawl4ai-research]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_optional_activation_cannot_replace_requirement[caveman]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_optional_activation_cannot_replace_requirement[cocoindex-code-search]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_optional_activation_cannot_replace_requirement[crawl4ai-research]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_redirected_crawl_cannot_admit_a_different_document": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_required_tool_cannot_enable_bypass[caveman]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_required_tool_cannot_enable_bypass[cocoindex-code-search]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_required_tool_cannot_enable_bypass[crawl4ai-research]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_source_index_for_another_repository_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_successful_crawl_for_wrong_url_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_task_evidence_can_be_checked_before_catalog_generation": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_task_receipt_uses_bounded_native_request_limit[0-invalid query result limit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_task_receipt_uses_bounded_native_request_limit[21-invalid query result limit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_task_receipt_uses_bounded_native_request_limit[5-exceeded the limit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_task_receipt_uses_bounded_native_request_limit[6-None]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_task_receipt_uses_bounded_native_request_limit[True-invalid query result limit]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_triggered_evidence_cannot_be_omitted": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_unusable_native_crawl_cannot_be_admitted[200-]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_unusable_native_crawl_cannot_be_admitted[202-x]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_unusable_native_crawl_cannot_be_admitted[403-text2]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_agent_tool_policy.test_wrong_repository_execution_receipt_is_rejected": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_benign_xml_comment_containing_dtd_text_is_not_a_declaration": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_bundle_requires_the_declared_lane_set[lanes0]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_bundle_requires_the_declared_lane_set[lanes1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_bundle_requires_the_exact_producer_receipt[duplicate_key]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_bundle_requires_the_exact_producer_receipt[lane]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_bundle_requires_the_exact_producer_receipt[receipt_missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_bundle_requires_the_exact_producer_receipt[revision]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_bundle_requires_the_exact_producer_receipt[same_layout_source]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_bundle_requires_the_exact_producer_receipt[xml]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_collector_rejects_raw_source_bytes_hidden_by_git_filters": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_collector_replays_prior_commit_directly_from_git[sha1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_collector_replays_prior_commit_directly_from_git[sha256]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_collector_reuses_verified_commit_source_bytes": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_coverage_is_sealed_only_for_the_original_successful_run[source_change]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_coverage_is_sealed_only_for_the_original_successful_run[success]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_coverage_is_sealed_only_for_the_original_successful_run[test_failure]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_coverage_is_sealed_only_for_the_original_successful_run[untracked_measurement]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_coverage_parser_lock_matches_installed_test_dependency": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_coverage_upload_keeps_oidc_out_of_test_jobs_and_requires_the_full_matrix": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_dtds_and_entities_are_rejected_before_upload[<!DOCTYPE coverage SYSTEM \"file:///not-a-real-file\">]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_dtds_and_entities_are_rejected_before_upload[<!DOCTYPE coverage [<!ENTITY % a SYSTEM \"file:///not-a-real-file\">%a;]>]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_dtds_and_entities_are_rejected_before_upload[<!DOCTYPE coverage [<!ENTITY a \"x\">]>]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_dtds_and_entities_are_rejected_before_upload[<!DOCTYPE coverage>]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_failed_receipt_replacement_preserves_existing_bundle": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_invalid_coverage_reports_are_rejected_without_hiding_valid_report[doctype]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_invalid_coverage_reports_are_rejected_without_hiding_valid_report[empty]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_invalid_coverage_reports_are_rejected_without_hiding_valid_report[line]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_invalid_coverage_reports_are_rejected_without_hiding_valid_report[missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_invalid_coverage_reports_are_rejected_without_hiding_valid_report[negative-hits]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_invalid_coverage_reports_are_rejected_without_hiding_valid_report[outside]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_invalid_coverage_reports_are_rejected_without_hiding_valid_report[traversal]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_invalid_coverage_reports_are_rejected_without_hiding_valid_report[utf16]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_line_rate_allows_coverage_py_rounding_without_accepting_contradictions[0.3333-True]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_line_rate_allows_coverage_py_rounding_without_accepting_contradictions[0.3334-False]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_matrix_report_count_is_required": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_producer_and_consumer_cli_with_real_git_and_coverage": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_producer_rejects_raw_source_bytes_hidden_by_git_filters": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_producer_stops_before_pytest_when_tracked_source_changed": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_receipt_check_detects_source_change_and_emits_only_valid_report_paths": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_paths_cannot_inject_upload_list_or_github_outputs[bad,report/coverage.xml]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_paths_cannot_inject_upload_list_or_github_outputs[bad\\nreport/coverage.xml]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_paths_cannot_inject_upload_list_or_github_outputs[bad\\rreport/coverage.xml]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_rejects_contradictory_metrics_or_repeated_observations[alias]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_rejects_contradictory_metrics_or_repeated_observations[covered]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_rejects_contradictory_metrics_or_repeated_observations[duplicate-line]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_rejects_contradictory_metrics_or_repeated_observations[duplicate-source]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_rejects_contradictory_metrics_or_repeated_observations[missing-lines]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_rejects_contradictory_metrics_or_repeated_observations[nonfinite]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_rejects_contradictory_metrics_or_repeated_observations[rate]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_report_rejects_contradictory_metrics_or_repeated_observations[total]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_reports_are_bound_to_actual_tool_sources": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_reports_must_cover_the_same_source_set": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_unsafe_report_path_does_not_publish_upload_outputs": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_coverage_bundle.test_zero_covered_lines_is_valid_when_the_report_says_so": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

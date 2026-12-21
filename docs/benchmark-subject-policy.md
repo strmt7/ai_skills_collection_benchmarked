@@ -10,10 +10,9 @@ collaboration agents or parallel model trials.
 For a valid no-skills baseline, subjects must not discover this collection's
 AGENTS.md, host skills, memory or development context. Freeze identical task
 inputs, model settings, ordinary agent tools, budgets and environment across
-conditions; vary only the declared intervention. The controller continues to
-use all three mandatory tools and retain their receipts. Intentional
-instruction/tool ablations are allowed only inside declared subject conditions;
-this grants no general bypass.
+conditions; vary only the declared intervention. The controller may choose its own
+tools independently. Freeze subject tool access before the experiment.
+Maintain the single-session development rule.
 
 Runner/grader integration and execution/collection isolation qualification are
 permitted for these trials. Preserve the launch refusal until the actual

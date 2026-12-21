@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
-from _native_shells import discover
+from _native_shells import Shells, discover
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "included/skills/by-category/devops-cloud-operations/latest-release-devops/bash-script-generator"
@@ -48,22 +49,27 @@ def test_repair_preserves_source_and_binds_the_observation() -> None:
     assert errexit["agent_efficacy_scored"] is False
 
 
-def installed_bash() -> Path:
+def installed_shells() -> Shells:
     runtime = discover()
     if runtime is None:
         pytest.skip("Qualified native Bash is unavailable")
-    return runtime.bash
+    return runtime
+
+
+def shell_environment(runtime: Shells) -> dict[str, str]:
+    path = os.pathsep.join(filter(None, (str(runtime.utilities), os.environ.get("PATH"))))
+    return {**os.environ, "PATH": path}
 
 
 def test_component_control_against_installed_shells() -> None:
-    bash = installed_bash()
-    runtime = discover()
-    dash_path = runtime.dash if runtime is not None else None
+    runtime = installed_shells()
+    dash_path = runtime.dash
     if not dash_path or not Path(dash_path).is_file():
         pytest.skip("dash is unavailable")
     dash = Path(dash_path)
     process = subprocess.run(
-        [sys.executable, str(EVIDENCE / "control.py"), "--bash", str(bash), "--dash", str(dash)],
+        [sys.executable, str(EVIDENCE / "control.py"), "--bash", str(runtime.bash), "--dash", str(dash)],
+        env=shell_environment(runtime),
         capture_output=True,
         text=True,
         encoding="utf-8",
@@ -80,9 +86,10 @@ def test_component_control_against_installed_shells() -> None:
 
 
 def test_errexit_and_pipeline_controls_against_installed_bash() -> None:
-    bash = installed_bash()
+    runtime = installed_shells()
     process = subprocess.run(
-        [sys.executable, str(EVIDENCE / "errexit-control.py"), "--bash", str(bash)],
+        [sys.executable, str(EVIDENCE / "errexit-control.py"), "--bash", str(runtime.bash)],
+        env=shell_environment(runtime),
         capture_output=True,
         text=True,
         encoding="utf-8",

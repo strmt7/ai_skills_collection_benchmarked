@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "cadd53e24c23bd3b1b1030fde64c0b7c8261cfd0",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "9f532e33d86d0371d601ed93909854232f128694d657fe4018430ca7ac2b5bfa",
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "d12a75850a8a06a48911a10108a91beb5e3e673f19003b074d3b493de0671f6b",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "fbb9ac260623e50c6252d560b54c980ff6ef3166b87461b4620d70ffe32bbed3",
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "752b558f4a3eab247d3aa2c99fcfbe6a279fe7dbadbd8f955cb0980ceb20f9f9",
+    "included/improved/skills/pydantic-partial-updates/examples/bounds.py": "cd5bbc05e9ae57e9c832dcb087e97988d6438d70ace9c2a2dff7164fb974868f"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "e9d544012ed2219c31cddadd4f194151d6e2640f0a10dc17dca21aa5ac76b3c2",
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "6833d65dbedf8addc9e8a5a3ff3b53b84278ac1b97235e7987aa736d4a2331d3",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "702a8d6fd28287d0b2fcdbb268efe2630c48f1167737a9e8b78644c4f3877373",
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "1b0ccb04bffc395b0e4df4f89e72fa5303957a2ab223ee81f55a1f8c023d2e49",
+    "included/improved/skills/pydantic-partial-updates/examples/bounds.py": "58605da09aa2bbb6acabe9a0b3285238b78dfda073be2ad6bc22e921ddb7d7a2"
+  },
+  "artifacts": {
+    "README.md": "65e98f4d3a798086e2e96544b7549b097b962c14abcfb4c8154d51c921c5cf57",
+    "matrix.json": "de35945f5cac1661667a01540a03a63d12ac995619bc0a48c978271be5a90b30",
+    "check_json.py": "da4ddbc668fc4019a3a3085aa621e9f7f56b568e77de8821098b48d9d8eb135c"
+  },
+  "sources": [
+    {
+      "native_url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "native_result_sha256": "92ad32ae502134e9403ed93c87dc360f97a559a23f3e5dde381c3d365c9aa887",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

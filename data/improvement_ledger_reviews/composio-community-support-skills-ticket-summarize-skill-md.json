@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-handoff/findings.md",
+          "sha256": "931452034fa267ad0932448b1d0cc169589db7705a9c68bf40d547235f28a272"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Ticket and pasted thread intake, chronology, recency compression, assignments, action items and private notes.",
+          "sha256": "b877c8607ff8bab5a1b166e5b42a68c5ea42464b019fa112cb092abed8db3e2c",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-ticket-summary/SKILL.md",
+          "sha256": "c758a7eab11d46fb4d78b17496456c0f36a0001873186b803e797bd1f2edbe51"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "5487d079265dbd25f86ba65b191a26727e52403134203812c808f69622c76ec0",
+    "skill_file_sha256": "b877c8607ff8bab5a1b166e5b42a68c5ea42464b019fa112cb092abed8db3e2c"
+  }
+}

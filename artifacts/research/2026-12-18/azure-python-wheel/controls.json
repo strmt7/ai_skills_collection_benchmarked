@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "scope": "Local Linux component controls for the Azure Python wheel example.",
+  "inputs": {
+    "data/improved_skills_manifest.json": "044623dbf9b5104bf69ceed3423fdd9cd5e27abb066bac29de2f74922d7e7f8a",
+    "tests/test_azure_pipeline_examples.py": "838e82a5a5684ea76a3dde53560a8b5a618e4e82bab1393352c77d69bbd65943",
+    "included/improved/skills/azure-pipelines-generator/NOTICE.md": "e0811553c6b53c352d3113481b2e5beebe25c9bc62bfef62aac282b0b15f892f",
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "e2255dff50aefe548926ca4d066b0cbd9c796db41fbc9f6bd861dd772abcbe38",
+    "included/improved/skills/azure-pipelines-generator/examples/python-cicd.yml": "c1f8b7db4bbb2213877c8b0edf729d639f0a9252aa857e24b805fdd709df0541"
+  },
+  "artifacts": {
+    "README.md": "0d12f799ad91c933110ac2dbb3946cca478f7b5ff76876dcc594d2e5102bed25",
+    "results.json": "6aecb8e88ba381ce2479de6c35d65973c09da232e84ec99f3ac69e85371df972",
+    "packages.json": "086f06e748793a44c0f3696ad5cc6ba481528d86a52d6212d40bde4203dd523c"
+  },
+  "sources": [
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-code-coverage-results-v2?view=azure-pipelines",
+      "native_result_sha256": "7535a0d68c36018b43374d976b5a3dc7349bbf022f7fd7ad94e716300f1be800",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-test-results-v2?view=azure-pipelines&tabs=trx%2Ctrxattachments%2Cyaml",
+      "native_result_sha256": "59648d7180c68927acf005d87caa593d74e8e0f5898f835b8efb0640f8fd0937",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

@@ -1,12 +1,13 @@
 import hashlib
 import json
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
 import pytest
 from _trial_collection_policy import default_collection_policy
 from report_publisher_cohort import ROOT, report
-from verify_swe_skills_bench_aggregate import main, verify
+from verify_swe_skills_bench_aggregate import NativeStage, assemble, main, verify
 from verify_swe_skills_bench_build_result import verify_result as verify_build
 from verify_swe_skills_bench_pytest_result import verify_result as verify_pytest
 
@@ -191,3 +192,193 @@ def test_replays_retained_native_stage_and_aggregate_evidence(tmp_path: Path) ->
     result = verify(tmp_path, sample["scope"], task_id, expected_digest)
     assert result["summary"] == json.loads(files["publisher-aggregate.json"])
     assert result["summary"]["overall_score"] == 0.833
+
+
+@pytest.fixture
+def native() -> tuple[dict[str, Any], str, dict[str, Any]]:
+    retained = json.loads(
+        (ROOT / "artifacts/research/2026-12-01/publisher-aggregate/native-controls.json").read_bytes()
+    )
+    sample = retained["replay"]
+    scope = sample["scope"]
+    task_id = scope["tasks"][0]["task_id"]
+    files = {path: text.encode() for path, text in sample["files"].items()}
+    rebuilt = hashlib.sha256(files["reconstruction.json"]).hexdigest()
+    stages = []
+    for position, outputs in enumerate(
+        (("stdout.native", "stderr.native"), ("console.native", "pytest.xml.native")), 1
+    ):
+        prefix = f"stage-{position}/"
+        evidence = {key: files[prefix + key] for key in ("inventory.json", *outputs)}
+        if position == 1:
+            evidence["execution.json"] = files[prefix + "execution.json"]
+        else:
+            evidence["execution.json"] = json.dumps(
+                {"exit_code": sample["pytest_exit_code"], "timed_out": False}
+            ).encode()
+        stages.append(
+            NativeStage(
+                task_id,
+                rebuilt,
+                hashlib.sha256(evidence["inventory.json"]).hexdigest(),
+                files[prefix + "publisher.json"],
+                evidence,
+            )
+        )
+    return (
+        scope,
+        task_id,
+        dict(
+            submission=files["submission.json"],
+            reconstruction=files["reconstruction.json"],
+            stages=stages,
+            summary=files["publisher-aggregate.json"],
+        ),
+    )
+
+
+def test_native_aggregate_replays_exact_bytes_and_does_not_replace_evidence(
+    tmp_path: Path,
+    native: tuple[dict[str, Any], str, dict[str, Any]],
+) -> None:
+    scope, task, data = native
+    output = tmp_path / "original"
+    sealed = assemble(output, scope, task, **data)
+    assert sealed["native_stages_replayed"] is True
+    assert sealed["summary"] == json.loads(data["summary"])
+    assert sealed["summary"]["overall_score"] == 0.833
+    assert assemble(tmp_path / "repeat", scope, task, **data) == sealed
+    with pytest.raises(FileExistsError):
+        assemble(output, scope, task, **data)
+    assert verify(output, scope, task, sealed["receipt_sha256"], require_native=True) == sealed
+    for position, stage in enumerate(data["stages"], 1):
+        for name, raw in stage.files.items():
+            path = output / f"stage-{position}" / name
+            assert path.read_bytes() == raw
+            path.write_bytes(raw + b"changed")
+            with pytest.raises(ValueError, match="Evidence bytes differ"):
+                verify(output, scope, task, sealed["receipt_sha256"])
+            path.write_bytes(raw)
+
+
+@pytest.mark.parametrize(
+    ("change", "error"),
+    [
+        ("order", "declared evaluator order"),
+        ("absent", "every declared stage"),
+        ("inventory", "frozen digest"),
+        ("tree", "different task or reconstruction"),
+        ("task", "different task or reconstruction"),
+        ("build", "stdout digest differs"),
+        ("timeout", "ordinary test verdict"),
+        ("exit", "exit code disagrees"),
+        ("missing", "exit code and timeout"),
+        ("junit", "Malformed native pytest XML"),
+        ("aggregate", "complete ordered native verdicts"),
+    ],
+)
+def test_native_assembly_rejects_bad_inputs_before_publication(
+    tmp_path: Path, native: tuple[dict[str, Any], str, dict[str, Any]], change: str, error: str
+) -> None:
+    scope, task, data = native
+    stages = data["stages"]
+    build, tests = stages
+    updates = dict(tests.files)
+    if change == "order":
+        stages.reverse()
+    elif change == "absent":
+        stages.pop()
+    elif change == "inventory":
+        stages[1] = replace(tests, inventory_sha256="0" * 64)
+    elif change == "tree":
+        stages[0] = replace(build, reconstruction_sha256="0" * 64)
+    elif change == "task":
+        stages[1] = replace(tests, task_id="other")
+    elif change == "build":
+        stages[0] = replace(build, files={**build.files, "stdout.native": b"inconsistent"})
+    elif change == "timeout":
+        updates["execution.json"] = b'{"exit_code":1,"timed_out":true}'
+    elif change == "exit":
+        updates["execution.json"] = b'{"exit_code":0,"timed_out":false}'
+    elif change == "missing":
+        updates["execution.json"] = b'{"exit_code":1}'
+    elif change == "junit":
+        updates["pytest.xml.native"] = b"<testsuites>"
+    else:
+        data["summary"] = b"{}"
+    if updates != tests.files:
+        stages[1] = replace(tests, files=updates)
+    with pytest.raises(ValueError, match=error):
+        assemble(tmp_path / "sealed", scope, task, **data)
+    assert not list(tmp_path.iterdir())
+
+
+def test_native_aggregate_requires_replay_when_requested(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    _, receipt, _ = control(tmp_path)
+    digest = write_record(tmp_path / "receipt.json", receipt)
+    args = ["--evidence", str(tmp_path), "--task", TASK, "--receipt-sha256", digest]
+    assert main(args) == 0
+    assert json.loads(capsys.readouterr().out)["native_stages_replayed"] is False
+    assert main([*args, "--require-native"]) == 1
+    assert "version 2" in json.loads(capsys.readouterr().out)["error"]
+
+
+@pytest.mark.parametrize("build_timeout", [False, True])
+def test_native_aggregate_keeps_unit_only_and_failed_build_scores(
+    tmp_path: Path, native: tuple[dict[str, Any], str, dict[str, Any]], build_timeout: bool
+) -> None:
+    scope, task, data = native
+    summary = json.loads(data["summary"])
+    stages = data["stages"]
+    if build_timeout:
+        build = stages[0]
+        execution = json.loads(build.files["execution.json"])
+        timeout = execution["timeout_seconds"]
+        execution.update(exit_code=-1, duration_seconds=timeout, timed_out=True)
+        files = {**build.files, "execution.json": json.dumps(execution).encode()}
+        verdict = summary["details"][0]
+        verdict.update(
+            status="failed",
+            score=0.0,
+            message="Timed out",
+            details={"command": verdict["details"]["command"], "timeout": timeout, "output": ""},
+        )
+        stages[0] = replace(build, publisher=json.dumps(verdict).encode(), files=files)
+        summary.update(overall_status="failed", overall_score=0.333, passed=1, failed=1)
+        summary["level_scores"]["L1"] = {"average_score": 0.0, "pass_rate": 0.0}
+    else:
+        scope["tasks"][0]["ordered_evaluators"].pop(0)
+        stages.pop(0)
+        summary["details"].pop(0)
+        del summary["level_scores"]["L1"]
+        summary.update(overall_score=0.667, total_evaluations=1, passed=1)
+    data["summary"] = json.dumps(summary).encode()
+    sealed = assemble(tmp_path / "aggregate", scope, task, **data)
+    assert sealed["summary"] == summary
+    assert sealed["native_stages_replayed"] is True
+
+
+def test_native_aggregate_rechecks_rehashed_exit_against_tests(
+    tmp_path: Path, native: tuple[dict[str, Any], str, dict[str, Any]]
+) -> None:
+    scope, task, data = native
+    output = tmp_path / "verified"
+    assemble(output, scope, task, **data)
+    path = output / "receipt.json"
+    receipt = json.loads(path.read_bytes())
+    hashes = receipt["stages"][1]["native_sha256"]
+    hashes["execution.json"] = write_record(output / "stage-2/execution.json", {"exit_code": 0, "timed_out": False})
+    with pytest.raises(ValueError, match="exit code disagrees"):
+        verify(output, scope, task, write_record(path, receipt))
+    del hashes["execution.json"]
+    with pytest.raises(ValueError, match="unexpected native stage inputs"):
+        verify(output, scope, task, write_record(path, receipt))
+
+
+def test_native_stage_snapshots_controller_buffers(native: tuple[dict[str, Any], str, dict[str, Any]]) -> None:
+    _, _, data = native
+    build = data["stages"][0]
+    buffers = dict(build.files)
+    capture = replace(build, files=buffers)
+    buffers.clear()
+    assert capture.files == build.files

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "f5aeed11c413755d98ad653a315ccee843bf501a",
+  "source_sha256": {
+    "tools/report_worker_context.py": "7a6efbc8dbc77ef0a51615a168e8af92a7bc6b1b926006fb479a3be3537d214c",
+    "tests/test_report_worker_context.py": "16f8e8476a03aa984be394f0ec9e209e33316c898953223c9b642a2c8117c7a5",
+    "docs/native-benchmark-controller.md": "7cbf54250155aac05826c1f2a01d394290ec89c0b1fdb60e64f198f3aa06969e",
+    "tests/test_worker_requests.py": "47bfe623a3e100d095ba69d1eeade6c34eefb2f6810dd9efa075279c4fc2468e",
+    "tests/test_worker_discovery.py": "d754ebb7b3bd6f83329e53c2d1f3c89a07d3a5f6fd50eb0ce1d13bd27a28a0f9",
+    "tools/qualify_worker_discovery.py": "f063500527253a74594865e775e3c0895324d172e14b0a958c82716a151fec95",
+    "tools/_worker_request_check.py": "56f355becad226cd0f2ed4cd241af215d20a88d9d3c222e92ee10a29806325c4"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_report_worker_context.py tests/test_worker_requests.py tests/test_worker_discovery.py",
+  "platforms": {
+    "Windows": {
+      "passed": 113
+    },
+    "Linux": {
+      "passed": 113
+    }
+  },
+  "replayed_tree": "d0f558591cecc8d2a93db98ccf34a81f02c4db11",
+  "replay_sha256": "d03967be3086deb5240189b4613f7fc3c0fd2a5f12f1f7f15fdddb9802e2561a",
+  "selection_size": 52,
+  "worker_sessions": 48,
+  "distinct_workers": 6,
+  "activation_delta_bytes": 6054,
+  "neutral_listing_savings_bytes": 3561,
+  "with_project_savings_bytes": 3334,
+  "scope": "Replayed the three existing scripted captures together. All layout measurements matched the separate reports. Compared linked and inline FastAPI requests after removing item IDs. Only the explicit activation message changed. No new sessions or inference. These are UTF-8 bytes before subsequent file reads."
+}

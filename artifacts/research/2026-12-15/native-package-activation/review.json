@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_base_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Check exact wrapper delivery for direct and library packages against a disabled request. No model inference.",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "6449472743e1845efaa08b328b6322b7792a28c102d2f88e0467292991f61668",
+    "tests/test_package_activation.py": "548912d05c3c124084f4b4428df8ed09c6e3572b346f164f64a41ff9ea47fc89",
+    "tools/_trial_context.py": "1985a4da7786b2e57d49902a73750f5316cb7a51b8bbf195598472e9c3638ad9",
+    "tools/_trial_prompt_peer.py": "7b068765042eb371f6af3950d622bbf3e8b17af26a9fb2eca72f3f2ea3ec4fa5",
+    "tools/_trial_rpc.py": "8c5865c823b30d60caa80d0c0021de63fa4dc41ab4f2e25074746400b75e3ce9",
+    "tools/package_skills.py": "7ac1390700116b4fc4b534d2edcdff64252c34c51a212abfd74f4fecddfc3ca8",
+    "tools/qualify_package_activation.py": "a3a2494c218f98ddb397f0c5a9585cb56f86a77627ad94e4f8829c00a5f97357",
+    "tools/qualify_skill_inventory.py": "5b1e95be3a333222b13a4d06d254da70dde00f5dc8ef9fb9db5dfd48419f57a7",
+    "tools/qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "first_line": 797,
+      "last_line": 825,
+      "sha256": "6449472743e1845efaa08b328b6322b7792a28c102d2f88e0467292991f61668"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "first_line": 1,
+      "last_line": 206,
+      "sha256": "a3a2494c218f98ddb397f0c5a9585cb56f86a77627ad94e4f8829c00a5f97357"
+    },
+    {
+      "path": "tests/test_package_activation.py",
+      "first_line": 1,
+      "last_line": 207,
+      "sha256": "548912d05c3c124084f4b4428df8ed09c6e3572b346f164f64a41ff9ea47fc89"
+    }
+  ],
+  "reproduction": "python -m pytest -q -n 0 tests/test_package_activation.py",
+  "client": "Codex CLI 0.177.4 on Windows x64",
+  "package_ids": [
+    "affaan-m-everything-claude-code-agents-skills-api-design-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-bun-runtime-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+    "anthropics-skills-skills-mcp-builder-skill-md",
+    "anthropics-skills-skills-skill-creator-skill-md",
+    "anthropics-skills-skills-webapp-testing-skill-md",
+    "k-dense-ai-scientific-agent-skills-scientific-skills-optimize-for-gpu-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-cosmos-py-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md",
+    "microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md",
+    "microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md",
+    "trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md",
+    "trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md",
+    "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+    "trailofbits-skills-plugins-trailmark-skills-genotoxic-skill-md",
+    "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md"
+  ],
+  "activation_controls": {
+    "library": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "a3a2494c218f98ddb397f0c5a9585cb56f86a77627ad94e4f8829c00a5f97357",
+        "qualify_skill_inventory.py": "5b1e95be3a333222b13a4d06d254da70dde00f5dc8ef9fb9db5dfd48419f57a7",
+        "package_skills.py": "7ac1390700116b4fc4b534d2edcdff64252c34c51a212abfd74f4fecddfc3ca8"
+      },
+      "package": {
+        "collection_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+        "skills": 33,
+        "files": 345,
+        "sha256": "31006febd26d8e09262100cefb62f05ae3bf11e85b44980e7d5b35670c4b7a7e",
+        "library": true,
+        "variant": "maintained"
+      },
+      "qualification_sha256": "772b9d337ac5d560b7cfdd13543e6da5701379cf9fb6b699bf1a46ae27b91bbf",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "available_entrypoints": 1,
+      "checked_entrypoints": [
+        {
+          "name": "skill-library",
+          "sha256": "8002dec1d07699ecd34778dd8d5ecd24e20d3d7839e94238d22f93459250dde2",
+          "bytes": 742,
+          "positive_first": false
+        }
+      ],
+      "distinct_sessions": 4
+    },
+    "selected": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "a3a2494c218f98ddb397f0c5a9585cb56f86a77627ad94e4f8829c00a5f97357",
+        "qualify_skill_inventory.py": "5b1e95be3a333222b13a4d06d254da70dde00f5dc8ef9fb9db5dfd48419f57a7",
+        "package_skills.py": "7ac1390700116b4fc4b534d2edcdff64252c34c51a212abfd74f4fecddfc3ca8"
+      },
+      "package": {
+        "collection_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+        "skills": 33,
+        "files": 332,
+        "sha256": "9cd9f778f2bcbaea24ed2e4343873fe95c7c23a3b0029c059a1da7e616acfd2f",
+        "variant": "maintained"
+      },
+      "qualification_sha256": "772b9d337ac5d560b7cfdd13543e6da5701379cf9fb6b699bf1a46ae27b91bbf",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "available_entrypoints": 33,
+      "checked_entrypoints": [
+        {
+          "name": "pytest-required-cases",
+          "sha256": "31ce31e3b581a5a59c6f92ffe643b7beeb21a006e73cf2b960fcae7740687957",
+          "bytes": 536,
+          "positive_first": false
+        }
+      ],
+      "distinct_sessions": 4
+    }
+  },
+  "limitations": [
+    "The scripted endpoint measures explicit delivery of the installed wrapper only. It cannot show that a model read the linked skill or solved a task.",
+    "The host had outside skills. The controller used invocation-specific disable rules. A passing pair does not qualify clean discovery or permit model trials.",
+    "The library check covers its router. The selected direct check covers only the named entrypoint."
+  ]
+}

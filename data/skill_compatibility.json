@@ -1,0 +1,8 @@
+{
+  "k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md": {
+    "skill_dir_sha256": "f7ce9892cb16408ca4d67b1688c42f9636e28a0fbf2f39059a9ea2fb7de33ed1",
+    "note": "Matplotlib 3.11.2 rejects labels in boxplot. Use tick_labels. The histogram example needs SciPy. Reload saved dark styles to check for five missing colors.",
+    "evidence": "artifacts/research/2026-12-20/matplotlib/outcomes.json",
+    "sha256": "f7719ce30e663830e688d341f85fe7f5c822b46697a63c8e15f9ad056b179e57"
+  }
+}

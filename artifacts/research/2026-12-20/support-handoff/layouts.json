@@ -1,0 +1,145 @@
+{
+  "direct": {
+    "manifest_sha256": "dc04d8488e6934a16f36567b4377cd1789cced70704e7ebce4d2feecd471b684",
+    "wrapper_sha256": {
+      "composio-community-support-skills-bug-report-skill-md": "5c7fcba6c804078e8348fb84449e4314ab8b911a9c272f462e12cc0a24d90cf8",
+      "composio-community-support-skills-escalate-skill-md": "86bfb3b6920980dbcb9c41b4db518957568e638898a3dfdec67288c2bf4bb465",
+      "composio-community-support-skills-handoff-notes-skill-md": "a53cf9389462215c07af6262a3fcf592f54e41b77b7c40791f6c66c6fa1526b0",
+      "composio-community-support-skills-root-cause-skill-md": "8379ea48e30d8bd0d26d96fde83317bb551e288b002bca011f44f596c23fc29e",
+      "composio-community-support-skills-ticket-summarize-skill-md": "4cf394dd670066f8e0ec2a64eea19c9200706c4347cf2d3107d5aa965b73c80a",
+      "composio-community-support-skills-ticket-triage-skill-md": "12149c9a5257402279e389416c365dcf1bd343e0bdd137500589d616616a87ac"
+    }
+  },
+  "inline": {
+    "manifest_sha256": "5629eb65d3ee3f9d6dc8bc1a5878b6148cfad21f2a09cea5299ad19b9a0c647d",
+    "wrapper_sha256": {
+      "composio-community-support-skills-bug-report-skill-md": "056291f224858799003ab45a580afe63b1a9fa8e074b135adc0990cfc3e7be36",
+      "composio-community-support-skills-escalate-skill-md": "3e7d8bac9313192f5b38ab195c3a22c101507d1d20ee35d80baf08e8e2ed93cf",
+      "composio-community-support-skills-handoff-notes-skill-md": "fdaaa4474b2b18822095a1567cac5c3e38562f2851a34e3aa49dbee98b25d4d5",
+      "composio-community-support-skills-root-cause-skill-md": "a60909be796ec58fa87549fefea71e66f88e1587ee4f0a65cc9e1d5fb87cc8e1",
+      "composio-community-support-skills-ticket-summarize-skill-md": "6b3ea8a98d7736befc29b93739093b69762d277050c0ebef5a29f46300733093",
+      "composio-community-support-skills-ticket-triage-skill-md": "9c4ba7a89be96063befbdb477b79512240dc1e71b15f28437971d03b908ffe93"
+    }
+  },
+  "library": {
+    "manifest_sha256": "9e2dafff479cfa932087c4c8731190a6100da0c51e8483e3698b13f457391717",
+    "wrapper_sha256": {
+      "composio-community-support-skills-bug-report-skill-md": "5c7fcba6c804078e8348fb84449e4314ab8b911a9c272f462e12cc0a24d90cf8",
+      "composio-community-support-skills-escalate-skill-md": "86bfb3b6920980dbcb9c41b4db518957568e638898a3dfdec67288c2bf4bb465",
+      "composio-community-support-skills-handoff-notes-skill-md": "a53cf9389462215c07af6262a3fcf592f54e41b77b7c40791f6c66c6fa1526b0",
+      "composio-community-support-skills-root-cause-skill-md": "8379ea48e30d8bd0d26d96fde83317bb551e288b002bca011f44f596c23fc29e",
+      "composio-community-support-skills-ticket-summarize-skill-md": "4cf394dd670066f8e0ec2a64eea19c9200706c4347cf2d3107d5aa965b73c80a",
+      "composio-community-support-skills-ticket-triage-skill-md": "12149c9a5257402279e389416c365dcf1bd343e0bdd137500589d616616a87ac"
+    }
+  },
+  "development_examples": [
+    {
+      "task": "Prepare a bug report from this customer ticket for engineering",
+      "intended": "composio-community-support-skills-bug-report-skill-md",
+      "library": [
+        "composio-community-support-skills-bug-report-skill-md",
+        "composio-community-support-skills-escalate-skill-md",
+        "composio-community-support-skills-handoff-notes-skill-md",
+        "composio-community-support-skills-ticket-triage-skill-md",
+        "composio-community-support-skills-ticket-summarize-skill-md"
+      ],
+      "maintained": [
+        "composio-community-support-skills-bug-report-skill-md",
+        "composio-community-support-skills-escalate-skill-md",
+        "composio-community-support-skills-handoff-notes-skill-md",
+        "composio-community-support-skills-qa-response-skill-md",
+        "composio-community-support-skills-ticket-summarize-skill-md"
+      ]
+    },
+    {
+      "task": "Escalate a stalled support case to the on call engineer",
+      "intended": "composio-community-support-skills-escalate-skill-md",
+      "library": [
+        "composio-community-support-skills-escalate-skill-md",
+        "composio-community-support-skills-ticket-triage-skill-md",
+        "composio-community-support-skills-root-cause-skill-md",
+        "composio-community-support-skills-handoff-notes-skill-md",
+        "composio-community-support-skills-ticket-summarize-skill-md"
+      ],
+      "maintained": [
+        "composio-community-support-skills-escalate-skill-md",
+        "composio-community-support-skills-ticket-triage-skill-md",
+        "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+        "composio-community-support-skills-qa-response-skill-md",
+        "composio-community-support-skills-root-cause-skill-md"
+      ]
+    },
+    {
+      "task": "Write a support handoff for the next shift",
+      "intended": "composio-community-support-skills-handoff-notes-skill-md",
+      "library": [
+        "composio-community-support-skills-handoff-notes-skill-md",
+        "composio-community-support-skills-ticket-summarize-skill-md",
+        "composio-community-support-skills-escalate-skill-md",
+        "composio-community-support-skills-bug-report-skill-md",
+        "composio-community-support-skills-ticket-triage-skill-md"
+      ],
+      "maintained": [
+        "composio-community-support-skills-handoff-notes-skill-md",
+        "composio-community-support-skills-ticket-summarize-skill-md",
+        "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+        "composio-community-support-skills-escalate-skill-md",
+        "composio-community-support-skills-bug-report-skill-md"
+      ]
+    },
+    {
+      "task": "Investigate the root cause of a recurring customer incident",
+      "intended": "composio-community-support-skills-root-cause-skill-md",
+      "library": [
+        "composio-community-support-skills-root-cause-skill-md",
+        "composio-community-support-skills-ticket-triage-skill-md",
+        "composio-community-support-skills-ticket-summarize-skill-md",
+        "composio-community-support-skills-escalate-skill-md",
+        "composio-community-support-skills-handoff-notes-skill-md"
+      ],
+      "maintained": [
+        "composio-community-support-skills-root-cause-skill-md",
+        "composio-community-support-skills-ticket-triage-skill-md",
+        "composio-community-support-skills-qa-response-skill-md",
+        "trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md",
+        "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md"
+      ]
+    },
+    {
+      "task": "Summarize the ticket history for a new support agent",
+      "intended": "composio-community-support-skills-ticket-summarize-skill-md",
+      "library": [
+        "composio-community-support-skills-ticket-summarize-skill-md",
+        "composio-community-support-skills-escalate-skill-md",
+        "composio-community-support-skills-bug-report-skill-md",
+        "composio-community-support-skills-root-cause-skill-md",
+        "composio-community-support-skills-handoff-notes-skill-md"
+      ],
+      "maintained": [
+        "composio-community-support-skills-ticket-summarize-skill-md",
+        "composio-community-support-skills-escalate-skill-md",
+        "microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md",
+        "composio-community-support-skills-bug-report-skill-md",
+        "composio-community-support-skills-handoff-notes-skill-md"
+      ]
+    },
+    {
+      "task": "Triage the support queue by impact and urgency",
+      "intended": "composio-community-support-skills-ticket-triage-skill-md",
+      "library": [
+        "composio-community-support-skills-ticket-triage-skill-md",
+        "composio-community-support-skills-bug-report-skill-md",
+        "composio-community-support-skills-handoff-notes-skill-md",
+        "composio-community-support-skills-ticket-summarize-skill-md",
+        "composio-community-support-skills-root-cause-skill-md"
+      ],
+      "maintained": [
+        "composio-community-support-skills-ticket-triage-skill-md",
+        "composio-community-support-skills-bug-report-skill-md",
+        "composio-community-support-skills-qa-response-skill-md",
+        "composio-community-support-skills-handoff-notes-skill-md",
+        "trailofbits-skills-plugins-trailmark-skills-genotoxic-skill-md"
+      ]
+    }
+  ]
+}

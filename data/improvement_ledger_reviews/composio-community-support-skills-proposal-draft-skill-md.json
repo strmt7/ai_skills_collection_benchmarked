@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-records/findings.md",
+          "sha256": "50d683e88a4cf1f61578e36c4661c7102763853deccb6c00d0cfa4e59c64151d"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed deal context, scope, timeline, pricing, platform creation and the difference between draft and send. Added approval and total reconciliation.",
+          "sha256": "890d525f088c774ea6a6de42070ac8e24fdef40b52b19151e37a4edc9db6c5d0",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-proposal-review/SKILL.md",
+          "sha256": "78eae7f1700f600fcb7f7fb2e3ecfbdf09e87864c48699807b52eebb949a9523"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "813fef47ac8ec180c1554998f37ef63466d5956e36e78f3e06a20baf089c7cc3",
+    "skill_file_sha256": "890d525f088c774ea6a6de42070ac8e24fdef40b52b19151e37a4edc9db6c5d0"
+  }
+}

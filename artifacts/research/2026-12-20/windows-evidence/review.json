@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "0f355a14ff961d82fa423a1350f58db38a14ebba",
+  "source_sha256": {
+    "tests/test_windows_baseline.py": "ca55435810fdad18f87b9d71533fa050a0136af5a373baab6c8337cab41b3919",
+    ".github/workflows/windows-baseline.yml": "836c05be97fadf182d1d8cc4db0877078585c1ff053bf0dbe0789e067cad0e04",
+    "tests/fixtures/baseline_console.ps1": "4fd290f792a9a2653833472449d780de0d2233b27fe2cd7c6a36a82a2bef356f",
+    "tools/qualify_skill_inventory.py": "b706bb80727cd067f6717e7b1d2c8b46ded6902d62743d6fedba21f1c56e120d",
+    "tools/qualify_trial_context.py": "f9f1daf41ff79347b82a65d992ea3cdb59d3e51e1fc93d55f9589d59aa917546",
+    "toolchains/bootstrap/codex.json": "e60badfeee31ea964a06a346d040e55e4d349cfa596aab4536838a5755af10e0"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -q tests/test_windows_baseline.py",
+  "platform": "Windows x64",
+  "tests_passed": 3,
+  "previous_workflow_sha256": "24d7ab66fe200b5ac3a091e5b5af5e8d550f3aced82757b32499aed831a7d0fa",
+  "fixture_outcomes": {
+    "case-count": {
+      "previous_exit": 0,
+      "current_exit": 1,
+      "current_summary_written": false
+    },
+    "duplicate-count": {
+      "previous_exit": 0,
+      "current_exit": 1,
+      "current_summary_written": false
+    },
+    "duplicate-in-array": {
+      "previous_exit": 0,
+      "current_exit": 1,
+      "current_summary_written": false
+    },
+    "duplicate-scope": {
+      "previous_exit": 0,
+      "current_exit": 1,
+      "current_summary_written": false
+    },
+    "empty": {
+      "previous_exit": 0,
+      "current_exit": 0,
+      "current_summary_written": true
+    },
+    "escaped-count": {
+      "previous_exit": 0,
+      "current_exit": 1,
+      "current_summary_written": false
+    },
+    "trailing-comma": {
+      "previous_exit": 0,
+      "current_exit": 1,
+      "current_summary_written": false
+    },
+    "wire-comment": {
+      "previous_exit": 0,
+      "current_exit": 1,
+      "current_summary_written": false
+    }
+  },
+  "local_anonymous_control": {
+    "cli_version": "0.179.0",
+    "context_checks_passed": 31,
+    "outside_enabled": 35,
+    "initial_discovery_empty": false,
+    "model_inferences": 0
+  },
+  "scope": "The same console fixture exercised both workflow revisions. The empty fixture represents a valid report. Each malformed report must fail without writing a summary. Local anonymous discovery used the repository tool cache and stopped at outside skills. No hosted job, clean baseline or model comparison is certified."
+}

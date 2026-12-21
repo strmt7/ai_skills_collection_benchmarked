@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "c70601199f7e5f0c3cb2c33c7e425c1ae346ab97",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "5980e68ea28da52a1d2e57496e6dc990816f2eda7483dd24ac6313fcd5bbe793",
+    "included/improved/skills/azure-blob-download/SKILL.md": "3e955b554e91a52ef7f0e3e91dfcce5ac92d31b165953a56f529f850de7d523e",
+    "included/improved/skills/azure-blob-download/examples/download.py": "746d3ad4db2c12560dd5fd8d0d7a439ab435645a7989a8f15d59e4afc563bcff"
+  },
+  "artifacts": {
+    "tests.json": "7e72cdaf9374d7d43af9809bfa63cdfa444e2bd093698a7058a29f19ebf6a7d3",
+    "check_download.py": "bb85f34a4514005a1a9a4e4f31fa341567e2f11e54c2bbc9b84617eff4c9eca4",
+    "observed.json": "f96ecf54ce91a24dbfdfdb03651aa1017ea3d9d23444908b82ed159317409708"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 140
+    },
+    "Linux": {
+      "passed": 140
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "The pinned Blob downloader reported nine bytes for destinations accepting two or zero. Both seekable and nonseekable stream controls now reject those incomplete writes. A raised interruption propagated and a three-range transfer matched the binary source. Run check_download.py with azure-blob-download/examples/download.py and the sibling storage-contracts/check_storage.py as positional arguments in the locked storage environment. Windows and Linux checked both paths, the existing storage examples and queue callback controls. Both package layouts passed preflight. This does not test remote service behavior, durable publication or model performance."
+}

@@ -1,0 +1,29 @@
+{
+  "compiler": "GCC 13.3.0",
+  "build": "GNU Make 4.3",
+  "control": [
+    {
+      "query": 0,
+      "after": 7,
+      "settled": 0
+    },
+    {
+      "obj_name": 2
+    }
+  ],
+  "candidate": [
+    {
+      "query": 1,
+      "after": 19,
+      "settled": 0
+    },
+    {
+      "obj_name": 0
+    }
+  ],
+  "tests": 14,
+  "failures": {
+    "control": 2,
+    "candidate": 0
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-triage/findings.md",
+          "sha256": "c002df6d08253a975c7cc1ba60c541e0be8eb6855900a621f1e483bf4f1a39e0"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed priority defaults, timestamp retrieval, 75 percent warning rule and health score. Added separate obligations, exact time boundaries and explicit missing evidence.",
+          "sha256": "9616caa101795f1d130d495269dbe6421dfa48824f6bf529e2397de32fe2d2c7",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-sla-review/SKILL.md",
+          "sha256": "e3b57b0608828cbffd83dca2fcaa5cb091b0470891ad09261655f66f16a9833e"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "415be0e035893566a2cc4020764ce7a575fb7cf7367060a7927d9eb30188aa49",
+    "skill_file_sha256": "9616caa101795f1d130d495269dbe6421dfa48824f6bf529e2397de32fe2d2c7"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-measurement/findings.md",
+          "sha256": "e47f882de18650cdc253864d37f425343f1cd7e66114b1206a1f6197166d27b9"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Seven-day retrieval, selected ticket details, Monday-to-Sunday reporting, week comparisons, performance, highlights, recommendations and Slack posting.",
+          "sha256": "ea1aa0fe2abe4fda18b1c0e540e804cbb31f1fb3af6f205b27f695b3e6a8b47a",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-weekly-report/SKILL.md",
+          "sha256": "7c7f4c32b8428bfe15597cc396d50ea811aea6ebc723b66494f355e83b8d4107"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "42aecdc32886184373615b80d344eb9d42c57ce783180448f8990df1de793b6d",
+    "skill_file_sha256": "ea1aa0fe2abe4fda18b1c0e540e804cbb31f1fb3af6f205b27f695b3e6a8b47a"
+  }
+}

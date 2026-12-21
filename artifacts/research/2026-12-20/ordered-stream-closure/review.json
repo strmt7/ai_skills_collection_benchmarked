@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "da2333433680e26df92b1ffbf58e335269951c74",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "0ae4508826a32ac653a8aa7e5c75792812a885a7c67d72c23cc0957587db7a1e",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json": "41c135007403dbe9254bfe8012589a9f29381373ce6798ca941a92db2f575714",
+    "included/improved/skills/python-ordered-work/scripts/ordered_window.py": "c457908cc30652232c69cc2bf464ffdf4b6a44a4477ecf9aeb3572f2db7eecfe",
+    "included/improved/skills/python-ordered-work/SKILL.md": "e3ae525baed64a242d282e0dddca390b471dcca03234dfa0d2344f40996f77d2",
+    "tests/test_skill_contract_examples.py": "787445d5bee3f10eb4cf9a734b3dfe3e04cce94bf49afcd8944b3301a13d8c4b",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json": "418c39f12d87454a705c8f39003325779a1bc050120e442ee8a04d631944f426"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_skill_contract_examples.py tests/test_improved_skills.py tests/test_improvement_ledger.py",
+  "linux_passed": {
+    "tests.test_skill_contract_examples": 57,
+    "tests.test_improved_skills": 63,
+    "tests.test_improvement_ledger": 77
+  },
+  "windows_contract_tests_passed": {
+    "3.11.18": 57,
+    "3.12.16": 57,
+    "3.13.18": 57,
+    "3.14.10": 57,
+    "3.14.11": 57
+  },
+  "previous_script_sha256": "75664eda3f0901a639ea54aa05e6741be4a2624aeac2658717179452c6451850",
+  "observations": {
+    "before": {
+      "source": {
+        "repeats": 20,
+        "cancelled_before_release": false,
+        "ran": [
+          0,
+          1,
+          2
+        ]
+      },
+      "worker": {
+        "repeats": 20,
+        "cancelled_before_release": false,
+        "ran": [
+          0,
+          1,
+          2
+        ]
+      },
+      "close": {
+        "repeats": 20,
+        "cancelled_before_release": false,
+        "ran": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "after": {
+      "source": {
+        "repeats": 20,
+        "cancelled_before_release": true,
+        "ran": [
+          0,
+          1
+        ]
+      },
+      "worker": {
+        "repeats": 20,
+        "cancelled_before_release": true,
+        "ran": [
+          0,
+          1
+        ]
+      },
+      "close": {
+        "repeats": 20,
+        "cancelled_before_release": true,
+        "ran": [
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "scope": "One worker entered a blocked call before submission of the final item. The observer checked cancellation before releasing the running call, while the consumer remained inside the context. A source error, a worker error and explicit generator closure each reproduced the old behavior. This control does not measure model performance or guarantee cancellation of running work."
+}

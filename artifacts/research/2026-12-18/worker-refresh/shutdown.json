@@ -1,0 +1,207 @@
+{
+  "scope": "offline_controller_loss",
+  "ok": true,
+  "model_inferences": 0,
+  "complete_trial_boundary_qualified": false,
+  "client_version": "0.179.0",
+  "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+  "cases": {
+    "exit": {
+      "inputs": {
+        "_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+        "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+        "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+        "_worker_prompt_probe.py": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518",
+        "bwrap": "91a245ea678a7ae642f383a22576c3c476d0d6d3e2321a553f3ed8d4d487ed74",
+        "codex": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+        "codex-code-mode-host": "f7d8d2508f4c757b712ba736579b95d3249b602245136760cd95770cd21d9fec",
+        "worker.py": "315ac0b52adecf773faa9166afcb9b820afe599e2679abf3fd2e9f9b8ead6743"
+      },
+      "job": {
+        "windows_job": true,
+        "assigned_before_resume": true,
+        "kill_on_close": true,
+        "job_active_processes_after_cleanup": 0,
+        "service_created_processes_tracked": false,
+        "termination_reason": null,
+        "exit_code": 73,
+        "output_bytes": 0,
+        "output_limit_bytes": 4096,
+        "wall_time_limit_seconds": 100.0,
+        "job_memory_limit_bytes": 1073741824,
+        "job_peak_memory_used_bytes": 152137728,
+        "active_process_limit": 32,
+        "explicit_environment": true
+      },
+      "observed_before": {
+        "processes": [
+          {
+            "pid": 117,
+            "parent": 45,
+            "start_ticks": 24830649,
+            "state": "S",
+            "args": [
+              "/bin/bash",
+              "-c",
+              "sleep 60 & echo $$ $! > active.pid; wait"
+            ]
+          },
+          {
+            "pid": 118,
+            "parent": 117,
+            "start_ticks": 24830650,
+            "state": "S",
+            "args": [
+              "sleep",
+              "60"
+            ]
+          }
+        ],
+        "executable": "/tmp/benchmark-inputs/codex"
+      },
+      "observed_after": {
+        "processes": [
+          {
+            "pid": 117,
+            "parent": 45,
+            "start_ticks": 24830649,
+            "state": "S",
+            "args": [
+              "/bin/bash",
+              "-c",
+              "sleep 60 & echo $$ $! > active.pid; wait"
+            ]
+          },
+          {
+            "pid": 118,
+            "parent": 117,
+            "start_ticks": 24830650,
+            "state": "S",
+            "args": [
+              "sleep",
+              "60"
+            ]
+          }
+        ],
+        "executable": "/tmp/benchmark-inputs/codex"
+      },
+      "expiry": {
+        "reason": "heartbeat_expired",
+        "elapsed_seconds": 18.44159013501485,
+        "heartbeat_age_seconds": 16.095831010024995
+      },
+      "lease_sha256": "f8b1cbd662391a302565d0346f4ab1efe039d056f2b63a960315286705f70edf",
+      "container_sha256": "f381bd3fd120bf618201c7b34013f2c22bb0e3e9778ee0efa3a5d1e6badf5511",
+      "runtime_sha256": "9ae23959d157f273a2f807d4bf4a967fa858c0a0b495805076cfefd7c1e6196c",
+      "monitor_sha256": "9bf10bfb7f6b659177633e0752bb702dc76afab9e7a42c6359131dc3edf3c79b",
+      "submission_admitted": false,
+      "grade": null
+    },
+    "output_limit": {
+      "inputs": {
+        "_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+        "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+        "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+        "_worker_prompt_probe.py": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518",
+        "bwrap": "91a245ea678a7ae642f383a22576c3c476d0d6d3e2321a553f3ed8d4d487ed74",
+        "codex": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+        "codex-code-mode-host": "f7d8d2508f4c757b712ba736579b95d3249b602245136760cd95770cd21d9fec",
+        "worker.py": "315ac0b52adecf773faa9166afcb9b820afe599e2679abf3fd2e9f9b8ead6743"
+      },
+      "job": {
+        "windows_job": true,
+        "assigned_before_resume": true,
+        "kill_on_close": true,
+        "job_active_processes_after_cleanup": 0,
+        "service_created_processes_tracked": false,
+        "termination_reason": "output_limit",
+        "exit_code": 124,
+        "output_bytes": 4097,
+        "output_limit_bytes": 4096,
+        "wall_time_limit_seconds": 100.0,
+        "job_memory_limit_bytes": 1073741824,
+        "job_peak_memory_used_bytes": 211460096,
+        "active_process_limit": 32,
+        "explicit_environment": true
+      },
+      "observed_before": {
+        "processes": [
+          {
+            "pid": 119,
+            "parent": 46,
+            "start_ticks": 24832644,
+            "state": "S",
+            "args": [
+              "/bin/bash",
+              "-c",
+              "sleep 60 & echo $$ $! > active.pid; wait"
+            ]
+          },
+          {
+            "pid": 120,
+            "parent": 119,
+            "start_ticks": 24832644,
+            "state": "S",
+            "args": [
+              "sleep",
+              "60"
+            ]
+          }
+        ],
+        "executable": "/tmp/benchmark-inputs/codex"
+      },
+      "observed_after": {
+        "processes": [
+          {
+            "pid": 119,
+            "parent": 46,
+            "start_ticks": 24832644,
+            "state": "S",
+            "args": [
+              "/bin/bash",
+              "-c",
+              "sleep 60 & echo $$ $! > active.pid; wait"
+            ]
+          },
+          {
+            "pid": 120,
+            "parent": 119,
+            "start_ticks": 24832644,
+            "state": "S",
+            "args": [
+              "sleep",
+              "60"
+            ]
+          }
+        ],
+        "executable": "/tmp/benchmark-inputs/codex"
+      },
+      "expiry": {
+        "reason": "heartbeat_expired",
+        "elapsed_seconds": 18.440574361011386,
+        "heartbeat_age_seconds": 16.080200614000205
+      },
+      "lease_sha256": "23330b7a831e0fbede7aa1abcb738652a9e275decaea30ee4f6d791dd5a178c5",
+      "container_sha256": "c804e6228847e1c370c3c608cbf1215571c85a2e8a3ca77644669061ea0fed01",
+      "runtime_sha256": "9ae23959d157f273a2f807d4bf4a967fa858c0a0b495805076cfefd7c1e6196c",
+      "monitor_sha256": "0c62dee8115d4582381aa01d74aec28afc6ffa4c9b1df342e1f373e750ff15c3",
+      "submission_admitted": false,
+      "grade": null
+    }
+  },
+  "source_sha256": {
+    "qualify_worker_shutdown.py": "b3a08f99c26c00aa335e7b17100ee5b19a89265c68038fc3a3f86fdd75ec8a29",
+    "qualify_worker_commands.py": "5745c203349ccc34d073b041f81ed1e09724beb88a613d0d60d7c2d216842ccd",
+    "qualify_worker_discovery.py": "b7a370102663786822cafebc99700e3a734480c76dc900bf7f27615e5c648173",
+    "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+    "_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+    "_command_worker.py": "d88cd542d5d570bce4d786cc559a18b358d509d72adb626d5150ac771b0541be",
+    "_discovery_worker.py": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+    "_worker_prompt_probe.py": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518",
+    "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+    "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1"
+  }
+}

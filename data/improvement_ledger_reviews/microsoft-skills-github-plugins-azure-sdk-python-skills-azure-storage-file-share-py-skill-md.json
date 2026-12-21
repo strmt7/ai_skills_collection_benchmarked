@@ -1,0 +1,106 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/check_storage.py",
+          "sha256": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/observed.json",
+          "sha256": "5e8fcd94d77d9b785df96ebc6feab6401ecfc0a879c1456bfdb0a2bf3274c75f"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/README.md",
+          "sha256": "735908846b88a3564614fe3cc5e71df921e88ae84ad0e16092f9f6febc2cc1c7"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/requirements.lock",
+          "sha256": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/upstream.json",
+          "sha256": "70f2f079f1d28a77b609009417ae2b1c4dfafc4642b51fa51603fc2205de2f85"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/files-resume/findings.md",
+          "sha256": "244916e5002e56c71482b8f82743776f51720147dd3a9e9a27c5ceb01b9564b7"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reviewed service and directory ownership, direct-child listing and snapshot selection. Verified request options, nested paths, empty intermediate pages, SDK marker handling and partial failures with local XML responses. Checked SQLite checkpoint recovery across processes.",
+          "sha256": "2ca3c9aca8f5593363e2fc4e1332674fe70e21d9d497a51cb51f0df92d761168",
+          "status": "reviewed"
+        },
+        "references/acceptance-criteria.md": {
+          "review_scope": "Checked constructor requirements and directory entry handling. Tested recursive snapshot traversal and continuation after an interrupted page beyond the original single directory loop. No hosted file share was used.",
+          "sha256": "d5d4fa972d5bec96912ed5b21b06b8c66bd73c1dfaf393c5b614b0ce8f479e82",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/azure-files-directory/LICENSE",
+          "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+        },
+        {
+          "path": "included/improved/skills/azure-files-directory/examples/listing.py",
+          "sha256": "957a96c250566a84e99a5a04aedfc108f1db4e6df5d3f7d15fae324272538d18"
+        },
+        {
+          "path": "included/improved/skills/azure-files-directory/provenance/original-SKILL.md",
+          "sha256": "2ca3c9aca8f5593363e2fc4e1332674fe70e21d9d497a51cb51f0df92d761168"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-examples/check_examples.py",
+          "sha256": "8d31939b7a3d9b31c7d626d2dbc545e9bb05b9986cc33bada225cc036e5d1255"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-examples/observed.json",
+          "sha256": "75e99b469d708cc60b7c9d32a5d83c0623d1c682a3e669d9bf0301dee5bfd005"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-examples/README.md",
+          "sha256": "3b050618148fc237df52d0b97d26c3d81d86b269ea7eacd81893dacc162355b7"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/requirements.lock",
+          "sha256": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/files-listing/check_listing.py",
+          "sha256": "0a8aa699df261e2a6081803679165ecd6f701b7523ecced607404bc4428926b3"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/files-listing/observed.json",
+          "sha256": "c06cf9cf07813183de5199b690822cc104d38ec6e283f3a8abd90600787bd7f7"
+        },
+        {
+          "path": "included/improved/skills/azure-files-directory/SKILL.md",
+          "sha256": "54522deb1de74b0f859fde6042c763dca7f9dda92435f8a4bd95f67cbab3d13b"
+        },
+        {
+          "path": "included/improved/skills/azure-files-directory/examples/inventory.py",
+          "sha256": "c82527a579c8f090d107ff8b94dfefe724d90cc03137dede3f52a52e6bbcec11"
+        },
+        {
+          "path": "tests/fixtures/check_files_resume.py",
+          "sha256": "e774f87e8441e634474f3b81646cd053a33a7d8b65f5718ee104ea64d8e9a55f"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "8aefcd452cc75145b578835568fc7f476e70b6cbe614030ee1dcd1dbe96dde78",
+    "skill_file_sha256": "2ca3c9aca8f5593363e2fc4e1332674fe70e21d9d497a51cb51f0df92d761168"
+  }
+}

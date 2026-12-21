@@ -1,0 +1,70 @@
+{
+  "3.11.18": {
+    "previous_failed_assertions": 13,
+    "direct": {
+      "archive": "32b40575c1cb48546b2b14c834b2196155bfde82f8fb181c151e157e3d570688",
+      "format_checks": 6,
+      "prior_clean_checks": 9,
+      "prior_faults_rejected": 4,
+      "clean_replay": true
+    },
+    "library": {
+      "archive": "340a3dddc24fea3f762a8e7d686674d864ff7cdd40519d1ddb2c607ccd6cc572",
+      "format_checks": 6,
+      "prior_clean_checks": 9,
+      "prior_faults_rejected": 4,
+      "clean_replay": true
+    }
+  },
+  "3.12.16": {
+    "previous_failed_assertions": 13,
+    "direct": {
+      "archive": "32b40575c1cb48546b2b14c834b2196155bfde82f8fb181c151e157e3d570688",
+      "format_checks": 6,
+      "prior_clean_checks": 9,
+      "prior_faults_rejected": 4,
+      "clean_replay": true
+    },
+    "library": {
+      "archive": "340a3dddc24fea3f762a8e7d686674d864ff7cdd40519d1ddb2c607ccd6cc572",
+      "format_checks": 6,
+      "prior_clean_checks": 9,
+      "prior_faults_rejected": 4,
+      "clean_replay": true
+    }
+  },
+  "3.13.18": {
+    "previous_failed_assertions": 13,
+    "direct": {
+      "archive": "32b40575c1cb48546b2b14c834b2196155bfde82f8fb181c151e157e3d570688",
+      "format_checks": 6,
+      "prior_clean_checks": 9,
+      "prior_faults_rejected": 4,
+      "clean_replay": true
+    },
+    "library": {
+      "archive": "340a3dddc24fea3f762a8e7d686674d864ff7cdd40519d1ddb2c607ccd6cc572",
+      "format_checks": 6,
+      "prior_clean_checks": 9,
+      "prior_faults_rejected": 4,
+      "clean_replay": true
+    }
+  },
+  "3.14.10": {
+    "previous_failed_assertions": 13,
+    "direct": {
+      "archive": "32b40575c1cb48546b2b14c834b2196155bfde82f8fb181c151e157e3d570688",
+      "format_checks": 6,
+      "prior_clean_checks": 9,
+      "prior_faults_rejected": 4,
+      "clean_replay": true
+    },
+    "library": {
+      "archive": "340a3dddc24fea3f762a8e7d686674d864ff7cdd40519d1ddb2c607ccd6cc572",
+      "format_checks": 6,
+      "prior_clean_checks": 9,
+      "prior_faults_rejected": 4,
+      "clean_replay": true
+    }
+  }
+}

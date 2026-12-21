@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "bf1cf1a87e3b7e8c4b93629641e235f5cf8e8e9f",
+  "source_sha256": {
+    "artifacts/research/2026-12-18/overlay-source-comparison/comparison.json": "21bfc2e873f6bab7235b4966ba62dab900f1a201bcd999aefed78bfa321c13ca",
+    "docs/skill-improvement-method.md": "40119464cf740aac68803edf9e4473226df9e1ed6d9fa98c129349efd2105a67",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tools/validate_improved_skills.py": "97198c1e78cf8079e5fb99e1f366622d68cb93e87a035cc2ae690c3aadac351e"
+  },
+  "artifacts": {
+    "tests.json": "4f680205f7cc5c94e38d501b20dac908a807a9c7e847c19af0c485bfb5d6c994"
+  },
+  "suite": "python -B -m pytest -q -n 2 followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 63
+    },
+    "Linux": {
+      "passed": 63
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Read-only provenance checks and three source comparisons. The GitHub connector supplied pinned source bytes and blob IDs for each input. A catalog transformation match does not imply raw upstream identity."
+}

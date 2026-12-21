@@ -1,5 +1,7 @@
 """A workflow assignment must retain the right category, source and evaluation contract."""
 
+import json
+
 import pytest
 import run_static_benchmarks as static
 import validate_catalog as catalog
@@ -101,10 +103,15 @@ def test_changed_grading_fields_report_once_per_template(registry):
 
 
 @pytest.mark.parametrize("args", [[], ["--check"]])
-def test_bad_input_stops_both_static_modes_before_artifact_collection(registry, args, monkeypatch, capsys):
+def test_bad_input_stops_both_static_modes_before_artifact_collection(registry, args, tmp_path, monkeypatch, capsys):
     registry["benchmark_scenarios"][0]["input_selector"] = {}
-    monkeypatch.setattr(static, "load_json", lambda path: registry[path.stem])
-    monkeypatch.setattr(static, "_iter_artifacts", lambda: pytest.fail("read artifacts with invalid assignments"))
+    data = tmp_path / "data"
+    data.mkdir()
+    for name, records in registry.items():
+        (data / f"{name}.json").write_text(json.dumps(records), encoding="utf-8")
+    monkeypatch.setattr(static, "ROOT", tmp_path)
+    monkeypatch.setattr(static, "_read_artifacts", lambda _: pytest.fail("read artifacts with invalid assignments"))
+    monkeypatch.setattr(static, "_check_all", lambda _: pytest.fail("checked outputs against an invalid registry"))
     monkeypatch.setattr(static, "_write_all", lambda _: pytest.fail("published invalid registry"))
     assert static.main(args) == 1
     captured = capsys.readouterr()

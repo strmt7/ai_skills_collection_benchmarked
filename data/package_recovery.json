@@ -1,0 +1,363 @@
+{
+  "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md": {
+    "catalog_sha256": "e4e4f7968dfd00359897414f4718959459d7e1c2e5a011caf43b455852b33675",
+    "final_newlines": 1,
+    "source": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/makefile-generator/SKILL.md",
+    "spaces": [
+      [
+        443,
+        3,
+        0
+      ],
+      [
+        444,
+        3,
+        0
+      ],
+      [
+        445,
+        3,
+        0
+      ],
+      [
+        462,
+        3,
+        0
+      ],
+      [
+        463,
+        3,
+        0
+      ]
+    ],
+    "upstream_bytes": 22063,
+    "upstream_git_blob": "07ca260903d20aedb6a2293ae3eb677d13cafcab",
+    "upstream_sha256": "1dd5902d5d3d696dc3bfacc361ba2a0a85404e3fa06a756b8d364468c6a48f2c"
+  },
+  "anthropics-skills-skills-webapp-testing-skill-md": {
+    "catalog_sha256": "4f50750c77f8c7972da336df8ac892943745a3fdbd739c55a8627949839cd340",
+    "final_newlines": 0,
+    "source": "https://github.com/anthropics/skills/blob/2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c/skills/webapp-testing/SKILL.md",
+    "spaces": [
+      [
+        85,
+        0,
+        1
+      ]
+    ],
+    "upstream_bytes": 3913,
+    "upstream_git_blob": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+    "upstream_sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2"
+  },
+  "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md": {
+    "catalog_sha256": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372",
+    "final_newlines": 1,
+    "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-eventhub-py/SKILL.md",
+    "spaces": [
+      [
+        83,
+        0,
+        4
+      ],
+      [
+        92,
+        0,
+        4
+      ],
+      [
+        172,
+        0,
+        4
+      ],
+      [
+        186,
+        0,
+        4
+      ],
+      [
+        222,
+        0,
+        4
+      ]
+    ],
+    "upstream_bytes": 7003,
+    "upstream_git_blob": "a20cd3183b19a42fd2662c1cae44a5fa6f8fe573",
+    "upstream_sha256": "292ffc3b9e87a4b36da0b4ab030b5527eb5282685c1599f0591bb31179e1feb1"
+  },
+  "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md": {
+    "catalog_sha256": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368",
+    "final_newlines": 1,
+    "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-servicebus-py/SKILL.md",
+    "spaces": [
+      [
+        65,
+        0,
+        4
+      ],
+      [
+        71,
+        0,
+        8
+      ],
+      [
+        76,
+        0,
+        12
+      ],
+      [
+        80,
+        0,
+        12
+      ],
+      [
+        100,
+        0,
+        4
+      ],
+      [
+        106,
+        0,
+        8
+      ],
+      [
+        113,
+        0,
+        12
+      ],
+      [
+        142,
+        0,
+        4
+      ],
+      [
+        248,
+        0,
+        4
+      ]
+    ],
+    "upstream_bytes": 8125,
+    "upstream_git_blob": "0c155950b106dad9df8c93eedc056c6140080211",
+    "upstream_sha256": "08f4dc52ac30a59c4fbcf59769dbac02b5a1a9418db86a828d90bceceff79c2c"
+  },
+  "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md": {
+    "catalog_sha256": "ade536e73840a70da84a1a8b3d72366c1cc7c68acdaa45f22d5b079da2d576bc",
+    "final_newlines": 1,
+    "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-storage-blob-py/SKILL.md",
+    "spaces": [
+      [
+        199,
+        0,
+        4
+      ],
+      [
+        202,
+        0,
+        8
+      ],
+      [
+        210,
+        0,
+        8
+      ]
+    ],
+    "upstream_bytes": 5974,
+    "upstream_git_blob": "e4f1f23f453d972f44db241d8ebcdcce64fcdf67",
+    "upstream_sha256": "232d3ffc9e18181aca29491818d6d909328405890bb47272ef0ced27c5f4ba1f"
+  },
+  "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md": {
+    "catalog_sha256": "d3c46479fc0676c578667cd5233f0e7edac8c4ee072d2270d408baa410dc3661",
+    "final_newlines": 1,
+    "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-storage-file-datalake-py/SKILL.md",
+    "spaces": [
+      [
+        190,
+        0,
+        4
+      ],
+      [
+        197,
+        0,
+        8
+      ],
+      [
+        199,
+        0,
+        8
+      ]
+    ],
+    "upstream_bytes": 5537,
+    "upstream_git_blob": "b0becb21ff59d2ea28f51ca7ea87599a863b4a9f",
+    "upstream_sha256": "cc34133cb191610831fe6fa65798657191baf07d119b354fa78b9aaf8ca05b18"
+  },
+  "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md": {
+    "catalog_sha256": "2ca3c9aca8f5593363e2fc4e1332674fe70e21d9d497a51cb51f0df92d761168",
+    "final_newlines": 1,
+    "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-storage-file-share-py/SKILL.md",
+    "spaces": [
+      [
+        215,
+        0,
+        4
+      ],
+      [
+        218,
+        0,
+        4
+      ],
+      [
+        220,
+        0,
+        4
+      ]
+    ],
+    "upstream_bytes": 5060,
+    "upstream_git_blob": "0857ab53fb029085693b5202a991f19d295cb5bc",
+    "upstream_sha256": "e5a4e28de36f7af1402b3892de0f697498e3ed54d65ba39f6cd526171914221c"
+  },
+  "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md": {
+    "catalog_sha256": "0a112cd53b476e107bcf7266ba26c84c648e4ea96bcb8f70c85356a7c3b47439",
+    "final_newlines": 1,
+    "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-storage-queue-py/SKILL.md",
+    "spaces": [
+      [
+        94,
+        0,
+        4
+      ],
+      [
+        96,
+        0,
+        4
+      ],
+      [
+        122,
+        0,
+        4
+      ],
+      [
+        173,
+        0,
+        4
+      ],
+      [
+        181,
+        0,
+        8
+      ]
+    ],
+    "upstream_bytes": 5182,
+    "upstream_git_blob": "c44d7d169d0853a701d5adb102cefc444ef43532",
+    "upstream_sha256": "f267db840b0ebd936129504bb6108549588eb68fa8bab77620a7a7f610dc66f5"
+  },
+  "microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md": {
+    "catalog_sha256": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043",
+    "final_newlines": 1,
+    "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/pydantic-models-py/SKILL.md",
+    "spaces": [
+      [
+        36,
+        0,
+        4
+      ]
+    ],
+    "upstream_bytes": 1778,
+    "upstream_git_blob": "56de5e4008552b3db86354a352a2105e26f59394",
+    "upstream_sha256": "b8c95902cfa0c9d703ebba2f7449e3e15c68637b7b94a102804ae4ef71f703ce"
+  },
+  "microsoft-skills-github-plugins-azure-sdk-typescript-skills-react-flow-node-ts-skill-md": {
+    "catalog_sha256": "094fdaa49e8f74e43a61e70b017b1ea488c30a4d405e49915e1accec5ef91c19",
+    "final_newlines": 1,
+    "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-typescript/skills/react-flow-node-ts/SKILL.md",
+    "spaces": [
+      [
+        38,
+        0,
+        2
+      ]
+    ],
+    "upstream_bytes": 2011,
+    "upstream_git_blob": "ab4e1a6a5a4c1bf03f4d9b49dee6285e9ce0457d",
+    "upstream_sha256": "f0a4f37df3e8e7ed9645e947c08470fd78483f18b9587ae8cd20720022110781"
+  },
+  "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md": {
+    "catalog_sha256": "e8cd955e7a413f3c14632d166a9544a9c5de99cf6f690c692ac901ebbf336794",
+    "final_newlines": 1,
+    "source": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/property-based-testing/skills/property-based-testing/SKILL.md",
+    "spaces": [],
+    "upstream_bytes": 6084,
+    "upstream_git_blob": "d95a564d52a0fdb0108c92e4e78cf098eaa3c238",
+    "upstream_sha256": "f482f34ce65ec8801f4ee64c645418c0be9876d19ba8f856a28e0548cd949ebd"
+  },
+  "trailofbits-skills-plugins-testing-handbook-skills-skills-atheris-skill-md": {
+    "catalog_sha256": "cdb6df0b5cf6e14f1f0f8435a4dc9a8c6c40dd40bb62ca8ef85b9eea497d0d64",
+    "final_newlines": 1,
+    "source": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/testing-handbook-skills/skills/atheris/SKILL.md",
+    "spaces": [],
+    "upstream_bytes": 14423,
+    "upstream_git_blob": "b3908994075e63b4d688d4102d4a9d7f4d6aed74",
+    "upstream_sha256": "54ffc20eacc05ef263085a5d17a49c93a8e6eb3499ad2f9ccbdcf86dae7baffe"
+  },
+  "trailofbits-skills-plugins-testing-handbook-skills-skills-coverage-analysis-skill-md": {
+    "catalog_sha256": "89a1575e063e97befafab9fdc9544335cccc9b3e193e846e0d11235aaa864880",
+    "final_newlines": 1,
+    "source": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/testing-handbook-skills/skills/coverage-analysis/SKILL.md",
+    "spaces": [],
+    "upstream_bytes": 20696,
+    "upstream_git_blob": "997f67ea7a1561423b598e42d3152b82f91a3fce",
+    "upstream_sha256": "9c98ce71f20970424a26ee28095f942d406b7c68135319e30eb47baac420ea00"
+  },
+  "trailofbits-skills-plugins-testing-handbook-skills-skills-libfuzzer-skill-md": {
+    "catalog_sha256": "a3f695f7a81a406ac60609d4262a7e2afe4355a665c79545d0d3b745dd875cde",
+    "final_newlines": 1,
+    "source": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/testing-handbook-skills/skills/libfuzzer/SKILL.md",
+    "spaces": [],
+    "upstream_bytes": 23925,
+    "upstream_git_blob": "98a459ba9ef9963f582b3a7ac596034aa17886f6",
+    "upstream_sha256": "dc67b83f276991f6f7d3050119389af5a2bec70a1e8ceaa56ee875ddc0d233b4"
+  },
+  "trailofbits-skills-plugins-testing-handbook-skills-skills-ruzzy-skill-md": {
+    "catalog_sha256": "d33a591fa430fc85c647f566733146e86df2ef2126e989621fe950b91672375c",
+    "final_newlines": 1,
+    "source": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/testing-handbook-skills/skills/ruzzy/SKILL.md",
+    "spaces": [],
+    "upstream_bytes": 11936,
+    "upstream_git_blob": "2dc50dc37633f7be2140256b9e95bd43b759cf7e",
+    "upstream_sha256": "603cde0d4592b4d4b81de645c05c7429969923dff290b4be2dd0b8614e2a6876"
+  },
+  "trailofbits-skills-plugins-testing-handbook-skills-skills-wycheproof-skill-md": {
+    "catalog_sha256": "596cf661913180d2e87574fec99c13de3d4c827823cfea4d4131a858cd0b9340",
+    "final_newlines": 1,
+    "source": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/testing-handbook-skills/skills/wycheproof/SKILL.md",
+    "spaces": [],
+    "upstream_bytes": 20367,
+    "upstream_git_blob": "387a718f861de531b3cc3a3bc366ebe3ec325049",
+    "upstream_sha256": "f545b71bd68a8575c750af2cbe667703e9a40ae122bf298bbbe330e17b2d1271"
+  },
+  "trailofbits-skills-plugins-trailmark-skills-genotoxic-skill-md": {
+    "catalog_sha256": "ae4431f2721039851eebda99fadbbfaa58d887769ed06657ea9232d3c248723a",
+    "final_newlines": 1,
+    "source": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/trailmark/skills/genotoxic/SKILL.md",
+    "spaces": [],
+    "upstream_bytes": 12774,
+    "upstream_git_blob": "7bd1d82e2eec125f8d10ede8ec6bc0ed3bbbd335",
+    "upstream_sha256": "6f6b735155dfd5982436254e1b7a06865306547a3fb68fbc38c8f56d519fe7b7"
+  },
+  "trailofbits-skills-plugins-trailmark-skills-vector-forge-skill-md": {
+    "catalog_sha256": "60322be94575420953aef32b45269a14643463a42ff64ec4e9f2893c7b02f872",
+    "final_newlines": 1,
+    "source": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/trailmark/skills/vector-forge/SKILL.md",
+    "spaces": [],
+    "upstream_bytes": 19199,
+    "upstream_git_blob": "96ccd847adbb067872cb11d05528b759e0d08df2",
+    "upstream_sha256": "e10842ca76aed8eaf3990f34e2d99934ea5bc756a062568993558e804b42695c"
+  },
+  "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md": {
+    "catalog_sha256": "748d1dff560f05c2c0867c13d87e85fdd2cdbb6041970ac6df5db918f8f6024b",
+    "final_newlines": 2,
+    "source": "https://github.com/Varnan-Tech/opendirectory/blob/bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4/packages/cli/skills/blog-cover-image-cli/SKILL.md",
+    "spaces": [],
+    "upstream_bytes": 119,
+    "upstream_git_blob": "1b938f1244fbe318da99db0191175b561ce35319",
+    "upstream_sha256": "274abcc019c6795b5681ba030dba331bc1a98285be55da33844e48f3220510c6"
+  }
+}

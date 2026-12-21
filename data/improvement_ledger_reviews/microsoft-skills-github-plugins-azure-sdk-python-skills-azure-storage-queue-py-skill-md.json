@@ -1,0 +1,102 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/check_storage.py",
+          "sha256": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/observed.json",
+          "sha256": "5e8fcd94d77d9b785df96ebc6feab6401ecfc0a879c1456bfdb0a2bf3274c75f"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/README.md",
+          "sha256": "735908846b88a3564614fe3cc5e71df921e88ae84ad0e16092f9f6febc2cc1c7"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/requirements.lock",
+          "sha256": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/upstream.json",
+          "sha256": "70f2f079f1d28a77b609009417ae2b1c4dfafc4642b51fa51603fc2205de2f85"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Reproduced receipt reuse across consecutive updates.",
+          "sha256": "0a112cd53b476e107bcf7266ba26c84c648e4ea96bcb8f70c85356a7c3b47439",
+          "status": "reviewed"
+        },
+        "references/acceptance-criteria.md": {
+          "review_scope": "Checked the visibility extension and deletion examples against returned receipt behavior.",
+          "sha256": "e91b505e76368cb2c369791081e11f3e43bef53a4452f9deea083de580884287",
+          "status": "reviewed"
+        }
+      },
+      "status": "in_progress"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/azure-queue-processing/LICENSE",
+          "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+        },
+        {
+          "path": "included/improved/skills/azure-queue-processing/SKILL.md",
+          "sha256": "a3a09faa2582aaffed8990a578e38299873b837760a5070d0fca8d0a4e9b100b"
+        },
+        {
+          "path": "included/improved/skills/azure-queue-processing/examples/process.py",
+          "sha256": "82471d9a77a4a506c68253ecd31989c06da595f14884aea5254993a884af2942"
+        },
+        {
+          "path": "included/improved/skills/azure-queue-processing/provenance/original-SKILL.md",
+          "sha256": "0a112cd53b476e107bcf7266ba26c84c648e4ea96bcb8f70c85356a7c3b47439"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-examples/check_examples.py",
+          "sha256": "8d31939b7a3d9b31c7d626d2dbc545e9bb05b9986cc33bada225cc036e5d1255"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-examples/observed.json",
+          "sha256": "75e99b469d708cc60b7c9d32a5d83c0623d1c682a3e669d9bf0301dee5bfd005"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-examples/README.md",
+          "sha256": "3b050618148fc237df52d0b97d26c3d81d86b269ea7eacd81893dacc162355b7"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/storage-contracts/requirements.lock",
+          "sha256": "ba8eb4e00280850b724df2dbc30def493181755ed864523e8036f830d7150867"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/queue-completion/check_callback.py",
+          "sha256": "649bb1ebcdcd0af5c4fbd18a98726ae8fa829231f72dc2bdb7174e0158720b7a"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/queue-completion/observed.json",
+          "sha256": "c608f5acb91d755d9d591d848fcaf5d5bfcc9131d5bf57cc934f0f4d30297788"
+        },
+        {
+          "path": "artifacts/research/2026-12-20/queue-receipts/check_receipt.py",
+          "sha256": "e4c84d1c652732c3f600c1adda1a027e245be2ada9ecb99c26f04cd0e9a819a6"
+        },
+        {
+          "path": "artifacts/research/2026-12-20/queue-receipts/observed.json",
+          "sha256": "4ad2fb31c4e95481ecc91ee51b52bf6d9ea85fe02f58fe3e3b0565c2e6f804f6"
+        }
+      ],
+      "status": "in_progress"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "95e7812df55322201bfae0745fc08b177f44bc59f367f3d064efe6bf07912aaf",
+    "skill_file_sha256": "0a112cd53b476e107bcf7266ba26c84c648e4ea96bcb8f70c85356a7c3b47439"
+  }
+}

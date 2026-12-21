@@ -24,6 +24,7 @@
         "pyproject.toml",
         "requirements-dev-lock.txt",
         "requirements-reports-lock.txt",
+        "tests/qualify_windows_bootstrap.ps1",
         "tests/test_ci_transport.py",
         "toolchains/bootstrap/bootstrap.ps1",
         "toolchains/bootstrap/codex.json",
@@ -47,8 +48,10 @@
         "tools/_trial_context.py",
         "tools/_trial_execution_evidence.py",
         "tools/_trial_protocol.py",
+        "tools/_trial_provider.py",
         "tools/_trial_signin.py",
         "tools/_trial_transcript.py",
+        "tools/_trial_workspace_changes.py",
         "tools/_windows_appcontainer.py",
         "tools/_windows_directory_reader.py",
         "tools/_windows_storage_budget.py",
@@ -84,8 +87,10 @@
         "tools/_trial_context.py",
         "tools/_trial_execution_evidence.py",
         "tools/_trial_protocol.py",
+        "tools/_trial_provider.py",
         "tools/_trial_signin.py",
         "tools/_trial_transcript.py",
+        "tools/_trial_workspace_changes.py",
         "tools/_windows_appcontainer.py",
         "tools/_windows_directory_reader.py",
         "tools/_windows_storage_budget.py",
@@ -130,6 +135,7 @@
         "sha256": "15d0e9a8c2d3e2d9b40a9f6da74f65eba42744801527a71277a720d2234deb8c"
       },
       "superseded_sources": [
+        ".agents/skills/cocoindex-code-search/SKILL.md",
         "docs/installation.md",
         "tests/test_cocoindex_provider.py",
         "tests/test_semantic_search.py",
@@ -321,6 +327,7 @@
         ".github/workflows/release.yml",
         "AGENTS.md",
         "CONTRIBUTING.md",
+        "docs/benchmark-subject-policy.md",
         "docs/coverage.md",
         "docs/development.md",
         "docs/improvement-plan.md",
@@ -524,7 +531,11 @@
         "sha256": "aea4fb728aa36f2b2027aff6a44ad7b3a208662be5b3fb7b7238c112e280572f"
       },
       "superseded_sources": [
-        "docs/installation.md"
+        "docs/installation.md",
+        "included/improved/skills/webapp-testing-current/NOTICE.md",
+        "included/improved/skills/webapp-testing-current/SKILL.md",
+        "included/improved/skills/webapp-testing-current/references/controls.md",
+        "included/improved/skills/webapp-testing-current/references/playwright-managed-server.md"
       ]
     },
     {
@@ -535,9 +546,12 @@
       "superseded_sources": [
         "docs/improvement-plan.md",
         "docs/native-benchmark-controller.md",
+        "tests/test_trial_account_readiness.py",
         "tests/test_trial_signin.py",
         "toolchains/bootstrap/codex.json",
+        "tools/_trial_account_readiness.py",
         "tools/_trial_context.py",
+        "tools/_trial_provider.py",
         "tools/_trial_signin.py",
         "tools/_windows_trial_process.py",
         "tools/check_native_trial_readiness.py"
@@ -609,6 +623,7 @@
       },
       "superseded_sources": [
         "docs/recognized-skill-benchmarks.md",
+        "tests/test_validate_testeval_calibration.py",
         "tools/validate_testeval_calibration.py"
       ]
     },
@@ -619,7 +634,9 @@
       },
       "superseded_sources": [
         "docs/benchmark-execution-plan.md",
+        "included/improved/skills/e2e-testing-current/SKILL.md",
         "included/improved/skills/eval-harness-integrity/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/SKILL.md",
         "tests/test_deterministic_writes.py",
         "tests/test_select_testeval_tasks.py",
         "tools/_lib_b/io_utils.py",
@@ -634,6 +651,9 @@
       "superseded_sources": [
         "docs/benchmark-execution-plan.md",
         "docs/recognized-skill-benchmarks.md",
+        "included/improved/skills/eval-harness-integrity/SKILL.md",
+        "tests/test_grade_testeval_submission.py",
+        "tests/test_validate_testeval_calibration.py",
         "tools/grade_testeval_submission.py",
         "tools/validate_testeval_calibration.py"
       ]
@@ -644,7 +664,8 @@
         "sha256": "e7b67568fc37a1fdee93b30d01084a7745d26874b9162c2a09a8aaef826dba8f"
       },
       "superseded_sources": [
-        "benchmarks/component-controls/backend/result.json"
+        "benchmarks/component-controls/backend/result.json",
+        "included/improved/skills/api-design-current/SKILL.md"
       ]
     },
     {
@@ -769,7 +790,8 @@
         "sha256": "f726bcd98f7ce5b2b9facd6c6be67e83401fb72caf8ae821ed98726b7104aff9"
       },
       "superseded_sources": [
-        "docs/installation.md"
+        "docs/installation.md",
+        "included/improved/skills/bun-runtime-current/SKILL.md"
       ]
     },
     {
@@ -806,6 +828,7 @@
         "docs/agent-tools.md",
         "docs/catalog/by-category/omero-django-docker-lab-infrastructure.md",
         "docs/installation.md",
+        "tests/test_agent_ready_portability.py",
         "tests/test_catalog_data.py",
         "tools/build_catalog.py",
         "tools/validate_catalog.py"
@@ -931,8 +954,10 @@
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_context.py",
         "tests/test_trial_setup_accounting.py",
+        "tests/test_trial_signin.py",
         "tools/_trial_context.py",
         "tools/_trial_execution_evidence.py",
+        "tools/_trial_signin.py",
         "tools/qualify_trial_context.py",
         "tools/run_agent_trial.py",
         "tools/run_swe_skills_trial.py",
@@ -945,6 +970,7 @@
         "sha256": "e26eb87d47566433751fa781c58aed59f452786547899dcb806fda7843ba4a21"
       },
       "superseded_sources": [
+        ".github/workflows/appcontainer-controls.yml",
         "tools/_trial_context.py",
         "tools/_windows_trial_process.py",
         "tools/qualify_trial_profile_cleanup.py"
@@ -957,7 +983,8 @@
       },
       "superseded_sources": [
         "tests/test_trial_context.py",
-        "tools/_trial_context.py"
+        "tools/_trial_context.py",
+        "tools/qualify_trial_profile_cleanup.py"
       ]
     },
     {
@@ -1138,6 +1165,7 @@
       },
       "superseded_sources": [
         ".github/workflows/release.yml",
+        "tests/test_workflow_versions.py",
         "tools/audit_workflow_versions.py"
       ]
     },
@@ -1209,6 +1237,8 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "docs/publisher-aggregate.md",
+        "tests/test_swe_skills_bench_aggregate.py",
         "tools/_catalog_publication.py",
         "tools/_trial_collection_manifest.py",
         "tools/_trial_collection_policy.py",
@@ -1263,9 +1293,12 @@
       },
       "superseded_sources": [
         ".github/workflows/azure-eventhub-ts-checkpoint.yml",
+        ".github/workflows/azure-pipelines-node-control.yml",
         ".github/workflows/docs-js-inventory.yml",
+        ".github/workflows/image-cli-controls.yml",
         ".github/workflows/npm-cache-install.yml",
         ".github/workflows/offline-validation.yml",
+        ".github/workflows/slides-navigation.yml",
         ".github/workflows/yarn-cache-install.yml",
         "docs/development-status.md"
       ]
@@ -1488,6 +1521,7 @@
         "docs/development-status.md",
         "docs/repository-architecture-review.md",
         "included/improved/skills/makefile-generator-cpp/generate.py",
+        "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
         "included/improved/skills/makefile-generator-cpp/test_generator.py",
         "tests/test_improved_skills.py",
         "tools/build_catalog.py",
@@ -1502,7 +1536,10 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "docs/development-status.md",
+        "included/improved/skills/azure-cosmos-container/NOTICE.md",
         "included/improved/skills/azure-cosmos-container/SKILL.md",
+        "included/improved/skills/azure-cosmos-container/references/partitioning.md",
+        "included/improved/skills/azure-cosmos-container/references/query-patterns.md",
         "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py",
         "tests/test_azure_cosmos_overlay.py"
       ]
@@ -1625,7 +1662,8 @@
         "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "included/improved/skills/claude-md-generator-current/SKILL.md"
       ]
     },
     {
@@ -1761,7 +1799,9 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "tools/_bootstrap_archive.py"
+        "tests/test_native_trial_plan.py",
+        "tools/_bootstrap_archive.py",
+        "tools/_native_trial_plan.py"
       ]
     },
     {
@@ -1775,6 +1815,7 @@
         "tests/test_benchmark_artifacts.py",
         "tests/test_catalog_reference_validation.py",
         "tools/build_catalog.py",
+        "tools/create_independent_runtime_batch.py",
         "tools/create_repaired_skill_overlays.py",
         "tools/create_source_proof_batch.py",
         "tools/run_static_benchmarks.py",
@@ -1813,7 +1854,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "included/improved/skills/show-hn-readiness/SKILL.md"
       ]
     },
     {
@@ -1835,10 +1877,14 @@
         "sha256": "0028d35d4f4f6e21376aa4a7ffb43afb777579feabae23f83f97a4f49c16f752"
       },
       "superseded_sources": [
+        "CONTRIBUTING.md",
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/documentation-guide.md",
-        "tools/_trial_collection_policy.py"
+        "docs/native-source-topology.md",
+        "tests/test_transfer_benchmark_topology.py",
+        "tools/_trial_collection_policy.py",
+        "tools/transfer_benchmark_topology.py"
       ]
     },
     {
@@ -1892,6 +1938,7 @@
         "sha256": "3a1fdc325c8bcc60380b2dd9f38ad4c1aa3855e01bfb95bb4ffaba136e32cd54"
       },
       "superseded_sources": [
+        ".github/workflows/appcontainer-controls.yml",
         "tests/test_appcontainer_modern_grader.py",
         "tools/_lib_b/source_lock.py",
         "tools/check_benchmark_artifact.py",
@@ -1951,8 +1998,10 @@
         "sha256": "28408156b88282c91af905dadc9ce0a945965aa225549375545e9a36ab48ace6"
       },
       "superseded_sources": [
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "included/improved/skills/gitlab-pipeline-events/SKILL.md"
       ]
     },
     {
@@ -1993,6 +2042,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_native_qualification_index.py",
         "tests/test_report_publisher_cohort.py",
+        "tools/_overlay_inventory.py",
         "tools/manage_improvement_ledger.py",
         "tools/report_publisher_cohort.py",
         "tools/validate_catalog.py",
@@ -2027,6 +2077,7 @@
         "docs/agent-tools.md",
         "docs/development-history.md",
         "docs/development-status.md",
+        "tests/test_agent_tool_policy.py",
         "tests/test_crawl4ai_launcher.py",
         "tests/test_verify_swe_skills_bench_pytest_result.py",
         "tools/crawl4ai_capture.py",
@@ -2067,9 +2118,12 @@
         "tests/test_deterministic_writes.py",
         "tests/test_render_multi_task_chart.py",
         "tests/test_render_token_chart.py",
+        "tests/test_summarize_multi_task_trials.py",
         "tools/_lib_b/io_utils.py",
+        "tools/_trial_summary.py",
         "tools/render_multi_task_chart.py",
-        "tools/render_token_chart.py"
+        "tools/render_token_chart.py",
+        "tools/summarize_multi_task_trials.py"
       ]
     },
     {
@@ -2085,10 +2139,12 @@
         "docs/installation.md",
         "docs/repository-architecture-review.md",
         "tests/test_benchmark_artifacts.py",
+        "tests/test_native_qualification_index.py",
         "tools/archive_catalog_source.py",
         "tools/build_catalog.py",
         "tools/report_local_markdown_link_failures.py",
         "tools/run_static_benchmarks.py",
+        "tools/validate_agent_tool_policy.py",
         "tools/validate_native_qualification_index.py",
         "tools/validate_source_lock.py",
         "tools/verify_dependency_lock.py",
@@ -2106,6 +2162,7 @@
         "docs/development-status.md",
         "docs/installation.md",
         "tests/test_package_skills.py",
+        "tools/normalize_release_sdist.py",
         "tools/package_skills.py"
       ]
     },
@@ -2151,7 +2208,10 @@
         "sha256": "7a337d39efdf2b025e54dffe3c24b8615fae3be3344065b731ceb71857fd5e31"
       },
       "superseded_sources": [
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/azure-cosmos-container/SKILL.md",
+        "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py",
+        "tests/test_azure_cosmos_overlay.py"
       ]
     },
     {
@@ -2191,7 +2251,9 @@
         "sha256": "04ed9407416fbe623496364d042ead9b56740b925c99c4cfd1d8fb26a90e622a"
       },
       "superseded_sources": [
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/makefile-generator-cpp/SKILL.md",
+        "included/improved/skills/makefile-generator-cpp/test_generator.py"
       ]
     },
     {
@@ -2218,6 +2280,9 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "included/improved/skills/azure-pipelines-generator/SKILL.md",
+        "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml",
+        "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml",
         "tests/test_azure_pipeline_examples.py"
       ]
     },
@@ -2231,7 +2296,8 @@
         "docs/development-implementation-guide.md",
         "docs/development-status.md",
         "tests/test_code_review_coverage.py",
-        "tools/report_code_review_coverage.py"
+        "tools/report_code_review_coverage.py",
+        "tools/validate_native_qualification_index.py"
       ]
     },
     {
@@ -2253,7 +2319,13 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+        "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+        "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+        "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+        "tests/test_azure_pipeline_examples.py"
       ]
     },
     {
@@ -2336,6 +2408,8 @@
         "sha256": "9110a8a49620106ac8080c87448729e23a244167bab9a18a4c94b7ddaba47aae"
       },
       "superseded_sources": [
+        "docs/research-skillsbench-native.md",
+        "tests/test_verify_skillsbench_pytest_reports.py",
         "tools/verify_skillsbench_pytest_reports.py"
       ]
     },
@@ -2361,6 +2435,7 @@
       "superseded_sources": [
         "docs/development.md",
         "docs/repository-architecture-review.md",
+        "tests/test_dependency_lock.py",
         "tools/verify_dev_lock.py"
       ]
     },
@@ -2375,7 +2450,9 @@
         "docs/documentation-guide.md",
         "tests/test_code_review_coverage.py",
         "tools/audit_skill_quality.py",
-        "tools/report_code_review_coverage.py"
+        "tools/check_benchmark_artifact.py",
+        "tools/report_code_review_coverage.py",
+        "tools/verify_skillsbench_pytest_reports.py"
       ]
     },
     {
@@ -2407,8 +2484,10 @@
         "sha256": "05013c0e8b446dc06f5876dae6529df118b74acdad9fce9e94fed0560c7d6c5d"
       },
       "superseded_sources": [
+        "docs/agent-trial-protocol.md",
         "docs/development-history.md",
         "docs/development-status.md",
+        "tests/test_summarize_agent_trials.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py",
         "tools/summarize_agent_trials.py"
@@ -2444,6 +2523,7 @@
         "sha256": "2fc098ceeda6a2851e89c6594e5fc3e7b212b2b783a068b00b3f1ca9415d91ec"
       },
       "superseded_sources": [
+        "docs/benchmark-execution-plan.md",
         "docs/development-history.md",
         "docs/development-status.md"
       ]
@@ -2466,6 +2546,7 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/documentation-guide.md",
+        "tests/test_benchmark_artifacts.py",
         "tools/report_local_markdown_link_failures.py"
       ]
     },
@@ -2501,7 +2582,10 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/recognized-skill-benchmarks.md"
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_collect_testeval_submission.py",
+        "tools/collect_testeval_reply.py",
+        "tools/collect_testeval_submission.py"
       ]
     },
     {
@@ -2512,7 +2596,8 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/repository-architecture-review.md"
       ]
     },
     {
@@ -2549,8 +2634,12 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md.json",
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "included/improved/skills/wiki-llms-index/SKILL.md",
+        "included/improved/skills/wiki-llms-index/references/manifest.md",
+        "included/improved/skills/wiki-llms-index/scripts/render_llms_txt.py"
       ]
     },
     {
@@ -2573,6 +2662,7 @@
         "sha256": "5183eba0c3e730d05f5a96c7502c388071d30a7f2e7c7cfa162a10c09d7f8145"
       },
       "superseded_sources": [
+        "docs/agent-tools.md",
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_setup_cocoindex_linux.py",
@@ -2598,7 +2688,8 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/recognized-skill-benchmarks.md"
+        "docs/recognized-skill-benchmarks.md",
+        "tools/grade_testeval_submission.py"
       ]
     },
     {
@@ -2622,7 +2713,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/development.md"
       ]
     },
     {
@@ -2656,6 +2748,7 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
+        "tests/test_native_readiness_command.py",
         "tools/check_native_trial_readiness.py"
       ]
     },
@@ -2666,8 +2759,11 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md.json",
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "included/improved/skills/wiki-changelog-evidence/SKILL.md",
+        "included/improved/skills/wiki-changelog-evidence/references/collection.md"
       ]
     },
     {
@@ -2690,7 +2786,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/verify_cocoindex_linux.py"
       ]
     },
     {
@@ -2723,7 +2820,11 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/verify_swe_skills_bench_aggregate.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
       ]
     },
     {
@@ -2757,7 +2858,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/report_workflow_contracts.py"
       ]
     },
     {
@@ -2786,7 +2888,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/validate_testeval_calibration.py"
       ]
     },
     {
@@ -2807,7 +2910,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/_overlay_inventory.py"
       ]
     },
     {
@@ -2849,7 +2953,8 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "tests/test_compare_upstream_trees.py",
-        "tools/compare_upstream_trees.py"
+        "tools/compare_upstream_trees.py",
+        "tools/inspect_upstream_sources.py"
       ]
     },
     {
@@ -2859,7 +2964,9 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_plan_paired_task_power.py",
+        "tools/plan_paired_task_power.py"
       ]
     },
     {
@@ -2869,7 +2976,10 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/skill-improvement-method.md",
+        "tests/test_improvement_ledger.py",
+        "tools/manage_improvement_ledger.py"
       ]
     },
     {
@@ -2922,7 +3032,10 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
+        "tools/build_crawl4ai_wheel_linux.py",
         "tools/crawl4ai_tool.py",
+        "tools/normalize_release_sdist.py",
+        "tools/setup_cocoindex_linux.py",
         "tools/setup_crawl4ai_linux.py"
       ]
     },
@@ -2936,7 +3049,10 @@
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "tests/test_code_review_coverage.py",
-        "tools/report_code_review_coverage.py"
+        "tests/test_development_plan_report.py",
+        "tools/build_crawl4ai_wheel_linux.py",
+        "tools/report_code_review_coverage.py",
+        "tools/report_development_plan.py"
       ]
     },
     {
@@ -2946,7 +3062,9 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tools/analyze_paired_task_outcomes.py"
       ]
     },
     {
@@ -2966,7 +3084,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/render_multi_task_chart.py"
       ]
     },
     {
@@ -2986,7 +3105,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -3030,7 +3150,8 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
-        "docs/research-black-publisher-runtime.md"
+        "docs/research-black-publisher-runtime.md",
+        "tests/test_grade_swe_skills_submission.py"
       ]
     },
     {
@@ -3065,7 +3186,8 @@
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
         "tests/test_native_benchmark_runtime.py",
-        "tools/_native_benchmark_runtime.py"
+        "tools/_native_benchmark_runtime.py",
+        "tools/grade_swe_skills_submission.py"
       ]
     },
     {
@@ -3097,6 +3219,7 @@
         "docs/native-benchmark-controller.md",
         "tests/test_qualify_trial_context.py",
         "toolchains/bootstrap/README.md",
+        "toolchains/bootstrap/codex.json",
         "tools/_trial_prompt_peer.py",
         "tools/qualify_trial_context.py"
       ]
@@ -3126,6 +3249,8 @@
         "tests/test_bootstrap_runtime.py",
         "tests/test_subject_dependencies.py",
         "toolchains/bootstrap/README.md",
+        "toolchains/bootstrap/bootstrap.ps1",
+        "toolchains/bootstrap/manifest.json",
         "tools/prepare_subject_dependencies.py"
       ]
     },
@@ -3248,7 +3373,8 @@
         "tools/_trial_protocol.py",
         "tools/_trial_transcript.py",
         "tools/qualify_native_trial_boundary.py",
-        "tools/run_swe_skills_trial.py"
+        "tools/run_swe_skills_trial.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
       ]
     },
     {
@@ -3257,9 +3383,11 @@
         "sha256": "096ad7953d0ee906a9b63e916df55d4cf116dbdcd156c88711f1c8fea9137148"
       },
       "superseded_sources": [
+        ".github/workflows/appcontainer-controls.yml",
         "tests/test_trial_context.py",
         "tools/_trial_context.py",
-        "tools/_windows_trial_process.py"
+        "tools/_windows_trial_process.py",
+        "tools/qualify_trial_profile_cleanup.py"
       ]
     },
     {
@@ -3270,7 +3398,9 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
+        "tools/qualify_native_trial_boundary.py",
         "tools/run_agent_trial.py",
         "tools/run_swe_skills_trial.py"
       ]
@@ -3284,7 +3414,8 @@
         "tools/_trial_collection_policy.py",
         "tools/_trial_context.py",
         "tools/_trial_protocol.py",
-        "tools/_trial_transcript.py"
+        "tools/_trial_transcript.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
       ]
     },
     {
@@ -3295,9 +3426,12 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
         "tools/_trial_context.py",
+        "tools/check_native_trial_readiness.py",
         "tools/qualify_trial_context.py",
+        "tools/run_agent_trial.py",
         "tools/run_swe_skills_trial.py"
       ]
     },
@@ -3307,10 +3441,12 @@
         "sha256": "d56cf0867adc8edc3d583bad179b245680f02e3e379f33d18fa76efbe0aa3584"
       },
       "superseded_sources": [
+        ".agents/skills/crawl4ai-research/SKILL.md",
         "docs/benchmark-expansion.md",
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
-        "toolchains/crawl4ai/README.md"
+        "toolchains/crawl4ai/README.md",
+        "tools/setup_crawl4ai_linux.py"
       ]
     },
     {
@@ -3320,14 +3456,20 @@
       },
       "superseded_sources": [
         "AGENTS.md",
+        "docs/agent-tools.md",
+        "docs/benchmark-subject-policy.md",
         "docs/development-handoff.md",
+        "docs/development-implementation-guide.md",
         "docs/installation.md",
         "docs/native-benchmark-controller.md",
         "pyproject.toml",
         "requirements-dev-lock.txt",
         "requirements-lock.txt",
         "tests/test_code_review_coverage.py",
-        "tools/report_code_review_coverage.py"
+        "tools/_trial_context.py",
+        "tools/report_code_review_coverage.py",
+        "tools/report_development_plan.py",
+        "tools/run_swe_skills_trial.py"
       ]
     },
     {
@@ -3336,7 +3478,16 @@
         "sha256": "c09b0e43a6e1de6eaa14d0d931f156c58f74ab08de2393b781d7b7b84a3b60b4"
       },
       "superseded_sources": [
-        ".github/workflows/cocoindex-provider.yml"
+        ".github/workflows/cocoindex-provider.yml",
+        ".github/workflows/design-search.yml",
+        ".github/workflows/docs-python-inventory.yml",
+        ".github/workflows/makefile-c.yml",
+        ".github/workflows/mcp-python-sdk.yml",
+        ".github/workflows/mypy.yml",
+        ".github/workflows/npm-cache-install.yml",
+        ".github/workflows/offline-validation.yml",
+        ".github/workflows/pnpm-cache-install.yml",
+        ".github/workflows/ruff.yml"
       ]
     },
     {
@@ -3348,6 +3499,7 @@
         "docs/development-handoff.md",
         "docs/native-benchmark-controller.md",
         "tests/test_qualify_trial_context.py",
+        "tools/_trial_context.py",
         "tools/qualify_trial_context.py"
       ]
     },
@@ -3357,6 +3509,7 @@
         "sha256": "ab06cbcf72da89e832785164a6751b1463dd3f4d35483143b76f66a287b6eda0"
       },
       "superseded_sources": [
+        "tests/test_improved_skills.py",
         "tests/test_package_skills.py"
       ]
     },
@@ -3389,6 +3542,7 @@
         "sha256": "dbf86214c3268c51bcaa7c7378091dc2ee7e2666cab60d4e7ff37e8559ea4cba"
       },
       "superseded_sources": [
+        ".github/workflows/release.yml",
         "requirements-lock.txt"
       ]
     },
@@ -3413,6 +3567,7 @@
         "docs/installation.md",
         "tests/test_package_skills.py",
         "tests/test_skill_links.py",
+        "tools/_package_citations.py",
         "tools/package_skills.py",
         "tools/qualify_markdown_links.py"
       ]
@@ -3443,7 +3598,8 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
-        "included/improved/skills/property-testing-current/SKILL.md"
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/references/controls.md"
       ]
     },
     {
@@ -3506,6 +3662,7 @@
         "AGENTS.md",
         "README.md",
         "docs/installation.md",
+        "tests/test_package_search.py",
         "tests/test_package_skills.py",
         "tools/_package_search.py",
         "tools/package_skills.py"
@@ -3523,6 +3680,7 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_package_ranking.py",
+        "tools/_package_search.py",
         "tools/package_skills.py"
       ]
     },
@@ -3534,6 +3692,7 @@
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
         "tests/test_skill_inventory.py",
+        "tools/_trial_rpc.py",
         "tools/qualify_skill_inventory.py"
       ]
     },
@@ -3543,7 +3702,10 @@
         "sha256": "4ca05ad37713c748886d798bd2a0b5f1ebc4b3b5ac26798802ed4e9727fa17aa"
       },
       "superseded_sources": [
-        "docs/skill-limitations.md"
+        "docs/skill-limitations.md",
+        "docs/upstream-tree-comparison.md",
+        "tests/test_compare_upstream_trees.py",
+        "tools/compare_upstream_trees.py"
       ]
     },
     {
@@ -3552,7 +3714,8 @@
         "sha256": "9cc26082c1dc39c4bcb768567cab07f272df6f93bb5808f9ca491a265e7c7793"
       },
       "superseded_sources": [
-        "tests/test_qualify_trial_context.py"
+        "tests/test_qualify_trial_context.py",
+        "tools/_trial_prompt_peer.py"
       ]
     },
     {
@@ -3572,6 +3735,8 @@
         "sha256": "13e464a57ebbb09f7f5bc022995a9e876abac36d3e19a8f06ea91fd3aa30531c"
       },
       "superseded_sources": [
+        "tests/test_benchmark_registry.py",
+        "tools/run_static_benchmarks.py",
         "tools/validate_catalog.py"
       ]
     },
@@ -3582,13 +3747,17 @@
       },
       "superseded_sources": [
         "README.md",
+        "docs/README.md",
+        "docs/agent-tool-reference.md",
+        "docs/development-handoff.md",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/testgeneval.md",
         "tests/test_pytest_feedback.py",
         "tests/test_tools_cli_contract.py",
         "toolchains/crawl4ai/README.md",
-        "tools/_pytest_feedback.py"
+        "tools/_pytest_feedback.py",
+        "tools/validate_testgeneval_guidance.py"
       ]
     },
     {
@@ -3598,7 +3767,11 @@
       },
       "superseded_sources": [
         "README.md",
+        "dev.ps1",
         "docs/installation.md",
+        "tests/test_bootstrap_runtime.py",
+        "tests/test_installed_search.py",
+        "tests/test_package_skills.py",
         "tools/_installed_search.py",
         "tools/_package_library.py",
         "tools/package_skills.py"
@@ -3611,10 +3784,12 @@
       },
       "superseded_sources": [
         "AGENTS.md",
+        "README.md",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/testgeneval.md",
         "tests/test_intact_test_runs.py",
+        "tests/test_tools_cli_contract.py",
         "tools/validate_intact_test_runs.py"
       ]
     },
@@ -3650,7 +3825,9 @@
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/testgeneval.md",
+        "tests/test_intact_test_runs.py",
         "tests/test_pytest_feedback.py",
+        "tools/_pytest_feedback.py",
         "tools/validate_intact_test_runs.py"
       ]
     },
@@ -3660,7 +3837,14 @@
         "sha256": "fcbfc94f74105cb320e1cc576750aabc79d1605d1e5e4634c2d3174582bb9ffe"
       },
       "superseded_sources": [
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "docs/skill-limitations.md",
+        "included/improved/skills/paired-api-regression/SKILL.md",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
+        "tests/test_skill_contract_examples.py"
       ]
     },
     {
@@ -3669,10 +3853,13 @@
         "sha256": "4a2b73a958cd20b298e43d2e5fdee03205962c16c20ab555423a5614a2d00929"
       },
       "superseded_sources": [
+        "AGENTS.md",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/testgeneval.md",
         "tests/test_pytest_feedback.py",
+        "tools/build_catalog.py",
+        "tools/validate_catalog.py",
         "tools/validate_intact_test_runs.py"
       ]
     },
@@ -3685,8 +3872,12 @@
         "data/improved_skills_manifest.json",
         "docs/development-status.md",
         "docs/improvement-plan.md",
+        "docs/testgeneval.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "tests/test_pytest_feedback.py",
         "tests/test_trial_transcript.py",
-        "tools/_trial_transcript.py"
+        "tools/_trial_transcript.py",
+        "tools/validate_intact_test_runs.py"
       ]
     },
     {
@@ -3696,7 +3887,10 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "docs/pbtbench.md",
+        "tests/test_analyze_pbtbench.py",
+        "tools/analyze_pbtbench.py"
       ]
     },
     {
@@ -3707,7 +3901,13 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "docs/development-status.md",
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "included/improved/skills/azure-eventhub-python/SKILL.md",
+        "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
+        "included/improved/skills/azure-eventhub-python/examples/consume.py",
+        "included/improved/skills/azure-eventhub-python/examples/send.py",
+        "included/improved/skills/azure-eventhub-python/references/recovery.md",
+        "tests/test_eventhub_delivery.py"
       ]
     },
     {
@@ -3717,8 +3917,10 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_qualify_trial_context.py",
         "tests/test_skill_inventory.py",
-        "tools/qualify_skill_inventory.py"
+        "tools/qualify_skill_inventory.py",
+        "tools/qualify_trial_context.py"
       ]
     },
     {
@@ -3738,7 +3940,14 @@
         "sha256": "1a7fdecdc1238ea674128fa7502c96c737a0dc39d70343022a17fe82a882883d"
       },
       "superseded_sources": [
-        "docs/improvement-plan.md"
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "included/improved/skills/azure-servicebus-python/SKILL.md",
+        "included/improved/skills/azure-servicebus-python/examples/check_offline.py",
+        "included/improved/skills/azure-servicebus-python/examples/delivery.py",
+        "included/improved/skills/azure-servicebus-python/references/recovery.md",
+        "tests/test_servicebus_delivery.py"
       ]
     },
     {
@@ -3748,6 +3957,2854 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/native-paths-and-skill-activation/review.json",
+        "sha256": "e7b44e50e5fb75b55e744c72ad7e5fc6ba8bf87bb8ccb5517648ece9db270b58"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tests/test_trial_protocol.py",
+        "tools/_trial_collection_policy.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/native-empty-discovery/review.json",
+        "sha256": "2946f29e863333ef70b63ac0a18af17221d91edf234b3c36b27bf655f3265ab2"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/pytest-assertion-execution/review.json",
+        "sha256": "58d1179afd24295132b8b99a33c79f34a1ac835878d5e8e2f95cad7630badc57"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/testgeneval.md",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "tests/test_pytest_feedback.py",
+        "tests/test_skill_contract_examples.py",
+        "tools/_pytest_feedback.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/single-request-ranking/review.json",
+        "sha256": "05410bbaa96b0a820f95452426277686e2723ed83beb703bb62ee7303e768222"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_ranking.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py",
+        "tools/_package_ranking.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/independent-request-identities/review.json",
+        "sha256": "d45e203a4c6d9569c098650a9b94c2a802f4d6f69638df0aacb0b49096277f32"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_qualify_trial_context.py",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_skill_inventory.py",
+        "tools/qualify_trial_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/ordered-input-lifetime/review.json",
+        "sha256": "b10ee72b94108a6d3fbc9eebc402edb74c461f68467d04ea1862f7659d8b8e1c"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
+        "tests/test_skill_contract_examples.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-26/test-only-assertions/review.json",
+        "sha256": "8e5f8d659a08899ca5e51feca44e9013bef3faf13871f85ab8b127df93a89543"
+      },
+      "superseded_sources": [
+        "included/improved/skills/tdd-workflow-current/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/webapp-selected-journeys/review.json",
+        "sha256": "a9850e736e0c58ebd32d28b315bd8e54794bba90dd17ef95fa019cb028aabc91"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/webapp-testing-current/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/body-pair-ranking/review.json",
+        "sha256": "d304078701a065230b73b288c0a7e674367678e48d40922f383bcaed63e31643"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_ranking.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py",
+        "tools/_package_ranking.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/native-package-activation/review.json",
+        "sha256": "9b73767de5d863d86184c689151af9427d76e438ce2644b6885c8ddc1261a39f"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
+        "tools/_trial_context.py",
+        "tools/_trial_prompt_peer.py",
+        "tools/_trial_rpc.py",
+        "tools/package_skills.py",
+        "tools/qualify_package_activation.py",
+        "tools/qualify_skill_inventory.py",
+        "tools/qualify_trial_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/swe-pbt-cohort/review.json",
+        "sha256": "5d0d12f4dc749cc0cf6cde7976786b882a9958868ce7efc32707c7735c85f1da"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
+        "sha256": "0a8867b881abef7f94c99c8ff57b22e3d6b897450268380acc3d78e0c0231339"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/workspace-instruction-controls/review.json",
+        "sha256": "9995a472287ad29223685d6ad0294f951d6de75fd8357582837b297e0b880801"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_package_activation.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/worker-discovery/review.json",
+        "sha256": "02cbb78d69390713cc5df87ba7d170e006057b08bf995e518e97e093c3673afe"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_worker_discovery.py",
+        "tools/_discovery_worker.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/worker-first-requests/review.json",
+        "sha256": "09206e78ec6fd375d082dd17e02bb7f312157bc04f309869b78f8fdb6d057f2e"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_worker_discovery.py",
+        "tests/test_worker_requests.py",
+        "tools/_discovery_worker.py",
+        "tools/_worker_prompt_probe.py",
+        "tools/_worker_request_check.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/worker-package-free/review.json",
+        "sha256": "91f0a7b7f08add67506029b0f5d91f08f5214986270840d7531513910a456b7b"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_worker_discovery.py",
+        "tests/test_worker_requests.py",
+        "tools/_discovery_worker.py",
+        "tools/_worker_prompt_probe.py",
+        "tools/_worker_request_check.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/python-delivery-contracts/review.json",
+        "sha256": "578fd660dfcbcc73115b2675a2183c30df7f8513e5091f09932677844b72fb0b"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/skill-limitations.md",
+        "included/improved/skills/pytest-split-coverage/SKILL.md",
+        "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+        "included/improved/skills/python-config-precedence/SKILL.md",
+        "included/improved/skills/python-config-precedence/examples/settings.py",
+        "tests/test_python_delivery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/worker-commands/review.json",
+        "sha256": "cf07440c7e566d6c0e26a12b48de812044e84e2c34b9f5b30db33155462ece9b"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_worker_commands.py",
+        "tests/test_worker_discovery.py",
+        "tests/test_worker_requests.py",
+        "tools/_command_evidence.py",
+        "tools/_command_worker.py",
+        "tools/_worker_prompt_probe.py",
+        "tools/_worker_request_check.py",
+        "tools/qualify_worker_commands.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/testeval-worker/review.json",
+        "sha256": "24823c5b9895dab5329c2eb8ed618845dc2573a5c6fc0a64e3a912a93aba1e2e"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/native-benchmark-controller.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "tests/test_testeval_worker.py",
+        "tools/_command_evidence.py",
+        "tools/_command_worker.py",
+        "tools/qualify_testeval_worker.py",
+        "tools/qualify_worker_commands.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/worker-interruption/review.json",
+        "sha256": "6c807943758d0b4e9ec7cb1b08cd960d40824ce57bc4b390dfee01f6113febf4"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_worker_commands.py",
+        "tools/_command_evidence.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/installed-wrapper-routes/review.json",
+        "sha256": "bc59c6b2d3527fb427f4a07ac359060bfbcaf525fac56e33979857841226eb20"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/worker-shutdown/review.json",
+        "sha256": "0ae38e360f25654adc66152de2a11bb3bd83fc07b9cb13bda27bcb7239197edc"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/native-benchmark-controller.md",
+        "included/improved/skills/verification-loop-shell-status/SKILL.md",
+        "tests/test_worker_shutdown.py",
+        "tools/qualify_worker_shutdown.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/package-discovery/review.json",
+        "sha256": "a86e651e206c49cce77b656695c369660689977616e20b8db7928401b8fc0d75"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_skills.py",
+        "tests/test_worker_requests.py",
+        "tests/test_worker_shutdown.py",
+        "tools/_worker_request_check.py",
+        "tools/package_skills.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/testing-decisions/review.json",
+        "sha256": "d9c3b2604cd294afd9d9f230c0be5337f9684b974e9d5e8272aff924ce9c8af4"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/installation.md",
+        "included/improved/skills/mutation-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/partial-libraries/review.json",
+        "sha256": "f04a81c98d74e69a743272ca32104ba1df35bac6b683f7808a4eefa420c18bb1"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/windows-profile-screen/review.json",
+        "sha256": "b5ec20d5c17bbe935ab036114872ab23002a13cab1b2768d733a5ebb0d431b19"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_package_activation.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/search-overlap/review.json",
+        "sha256": "ce55e2f45cb21e161ced22f059183b75b7c2bbc522d2417f281ae5f73dffad19"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/partial-update-contracts/review.json",
+        "sha256": "507cbffd065d55f3f12515d9366b9ab283a8f5e7ac6d88915b108c6a5ac0d863"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-16/activation-baseline/review.json",
+        "sha256": "40d5eda0cdc5919b4601fb6867f8f33c8b6e03f3810715b03067df0e92d582bb"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
+        "tools/qualify_package_activation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/testeval-snippet-inventory/review.json",
+        "sha256": "5378dc55b2b25bf468c6737ce2a699851c16b01f59e05eb51baec1a675014586"
+      },
+      "superseded_sources": [
+        "docs/benchmark-execution-plan.md",
+        "tests/test_collect_testeval_submission.py",
+        "tools/collect_testeval_submission.py",
+        "tools/grade_testeval_submission.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-16/activation-compatibility/review.json",
+        "sha256": "43ff702698a1a17eda11770698c157194e0e0afdb6f7432012fa7238f57c28f7"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
+        "tools/qualify_package_activation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-16/portable-guidance/review.json",
+        "sha256": "4b8973bab2547a49aea3c68ae1f99a1a98e5b88882e32af207e9d558c09a21d7"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/context-budget-current/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-16/skill-creator-contract/review.json",
+        "sha256": "d7e11aaa8b3e2f7fb9c7a6d1995860110201cbcfa48bcea610eeb9fd0cee3d63"
+      },
+      "superseded_sources": [
+        "docs/skill-improvement-method.md",
+        "tests/test_improved_skills.py",
+        "tools/_overlay_inventory.py",
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-16/support-reply-review/review.json",
+        "sha256": "69331b0973f92effbb1e191de167814b7045c9b5212b6070dd5a019d846a07f3"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/support-reply-review/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-16/original-bytes/review.json",
+        "sha256": "522c734f886d51748afc2c551c5544b460f2af8f36b59b894ec99b0c4e183b47"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/skill-improvement-method.md",
+        "tests/test_improved_skills.py",
+        "tests/test_package_skills.py",
+        "tools/_overlay_inventory.py",
+        "tools/validate_improved_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-17/partial-update-formats/review.json",
+        "sha256": "362d1549a2db32e6f2a08f9fce0e0f35fbb6e19f58c3e967c9b6ef7ade41aa89"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-17/wiki-output/review.json",
+        "sha256": "b83c02793306eec8fea7a2bbd24d9aadbb8818ec73f5cb1adf2fba64790c65a2"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-14/linux-socket-cleanup/review.json",
+        "sha256": "a398d8a8039dffee820a238d47c857a2f1344d03b6cba509a2c1636e314142cf"
+      },
+      "superseded_sources": [
+        "tools/cocoindex_linux_search.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/publisher-cohort-record-contract/review.json",
+        "sha256": "8a22d22b4a92fb28ac5d594e038e92fdab27ef4cd7136a4c673aa757b72c1693"
+      },
+      "superseded_sources": [
+        "tests/test_report_publisher_cohort.py",
+        "tools/report_publisher_cohort.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-16/activation-discovery/review.json",
+        "sha256": "b328e2bc1abfe5183b11746b284830d1126db12e03460cce7c82b845c377e089"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
+        "tools/qualify_package_activation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-17/focused-search/review.json",
+        "sha256": "fb4cf7859c08c8ee5017b2424aba7b709c89d8d74c07a5a22f06d36b469ec23d"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/activation-order/review.json",
+        "sha256": "1c20434c2d13c890403c0df5da45547184b1d951be5897851f83d263e26e21aa"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_package_activation.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/mention-form/review.json",
+        "sha256": "eb1b528c14ef38330295861c5976118a9dabd79ad392176aaee79c4f4222e680"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
+        "tools/qualify_package_activation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/paired-installations/review.json",
+        "sha256": "94d6249f22a60293fe8facc36895e7ae7a2f27e058c4ecf687c30625988c6cc0"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
+        "tools/qualify_package_activation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/installed-runtime-guides/review.json",
+        "sha256": "5da52bb1fb7895f823658a26a2fe031d4320645bf89d240b9eb8e2c912b4b309"
+      },
+      "superseded_sources": [
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+        "tests/test_installed_guides.py",
+        "toolchains/bootstrap/README.md",
+        "toolchains/crawl4ai/README.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/skill-process-limits/review.json",
+        "sha256": "63d05a0ed3a0dc9c7901b6ecee6a279e75408befc221c7a87b3632744e8eafc4"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tools/qualify_package_activation.py",
+        "tools/qualify_skill_inventory.py",
+        "tools/qualify_trial_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/codex-0179-runtime/review.json",
+        "sha256": "7cfbe352412624aeb187f8ab089708a534ffcf43c68f31ad67392bc3d547c100"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/native-benchmark-controller.md",
+        "toolchains/bootstrap/README.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/profile-independence/review.json",
+        "sha256": "1e0b07955de8b2b7fca86e469022e26b67058de8a26c05965639abad7dac950c"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_trial_signin.py",
+        "tools/_trial_signin.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/hosted-discovery/review.json",
+        "sha256": "1fc44467a96318117d8ea1b641306a301a0df2fbee2357ec96974a189b33eec7"
+      },
+      "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_windows_baseline.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/package-rebuild/review.json",
+        "sha256": "3a65c4120b9528108ed8b3e8dcb05f84242415775f56e7cf8595a2063bbbb434"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-17/messaging-replay/review.json",
+        "sha256": "fab5f50d5f33011b4bd5a85a36873ab3ab9a5920b9273003eaadae29330d1bf6"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/azure-eventhub-python/SKILL.md",
+        "included/improved/skills/azure-eventhub-python/examples/check_offline.py",
+        "included/improved/skills/azure-eventhub-python/references/recovery.md",
+        "included/improved/skills/azure-servicebus-python/SKILL.md",
+        "included/improved/skills/azure-servicebus-python/examples/check_offline.py",
+        "included/improved/skills/azure-servicebus-python/examples/delivery.py",
+        "included/improved/skills/azure-servicebus-python/references/recovery.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/pytest-fresh-imports/review.json",
+        "sha256": "6b19651a7f405387136593afc9b554598be563e0954c005be22cabcd28f48b99"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "included/improved/skills/pytest-split-coverage/SKILL.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "tests/test_skill_contract_examples.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/pytest-reference/review.json",
+        "sha256": "2c1ecf7760042559584991ee93c2fd077dfc034b6ce1e3d30776ff93b07faf08"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/skill-limitations.md",
+        "included/improved/skills/pytest-split-coverage/SKILL.md",
+        "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+        "tests/test_python_delivery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/overlay-preflight/review.json",
+        "sha256": "de9cf30e4a4257e194cd26ba51219d1653e44413f4efe869a8fa989e2361b1e4"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-16/worker-baseline/review.json",
+        "sha256": "5c639c3a6dd046f0c669b08dbdd8048e938cdf745de5d590a28fc1262a546c0e"
+      },
+      "superseded_sources": [
+        "tests/test_worker_requests.py",
+        "tools/_worker_request_check.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/launcher-capacity/review.json",
+        "sha256": "dce724edce2e5b281285390e9b9fdd5519f87e78bc51abcbb77656b5a2eefdfc"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_bootstrap_runtime.py",
+        "toolchains/bootstrap/README.md",
+        "toolchains/bootstrap/bootstrap.ps1"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/makefile-membership/review.json",
+        "sha256": "7356d972773054e2c760feea2c432246e528447f888fe019596e6e12904c0e76"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/skill-limitations.md",
+        "included/improved/skills/makefile-generator-cpp/SKILL.md",
+        "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
+        "included/improved/skills/makefile-generator-cpp/test_generator.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/upstream-pin-selection/review.json",
+        "sha256": "3de3fff003471282b3cafdcaf777c6b82f61bd7e401d423fd5493012861fbd50"
+      },
+      "superseded_sources": []
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/publisher-declaration-replay/review.json",
+        "sha256": "8284ad1ab77872edc0b0e996df696bca7650c3e1ba4b0e1155cb1eb52027792b"
+      },
+      "superseded_sources": [
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_report_publisher_cohort.py",
+        "tools/report_publisher_cohort.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/publisher-source-restoration/review.json",
+        "sha256": "be70b3aa7574c16affadd0afd36481f1078428e756d998fcb3a56a2961714719"
+      },
+      "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/development-status.md",
+        "docs/native-source-topology.md",
+        "tests/test_windows_baseline.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/json-field-intent/review.json",
+        "sha256": "8c8b22246219db87e444f672afd0505ab334cb3357210071273669bebf9c758c"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/go-request-drafts/review.json",
+        "sha256": "ef7e37f1435da0ab6713c68865078b0f499d70666478b6d8e19b9082697ccc4e"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/api-design-current/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/installed-skill-layouts/review.json",
+        "sha256": "cfab611c635a39df151762dd4b2a45c247b181f9f75046294887b0833e7d5a19"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_skills.py",
+        "tests/test_skill_inventory.py",
+        "tools/package_skills.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/testeval-order/review.json",
+        "sha256": "884210d1db29f1fe5f205f134c036fb7b8e8e227c1b865d4cdc02f813753da50"
+      },
+      "superseded_sources": [
+        "docs/benchmark-execution-plan.md",
+        "tests/test_collect_testeval_submission.py",
+        "tests/test_grade_testeval_submission.py",
+        "tools/grade_testeval_submission.py",
+        "tools/validate_testeval_calibration.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/test-isolation/review.json",
+        "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/worker-refresh/review.json",
+        "sha256": "cd44e6352c29f8e1a4af9738abffbd68e5381352c3866b969fc024b0474d18c0"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_worker_shutdown.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/schedule-replay/review.json",
+        "sha256": "8a66bc77c56b96d11963ea080a81fc3c8c03bb3de720554556179e8ae574bd1c"
+      },
+      "superseded_sources": [
+        "tests/test_collect_testeval_submission.py",
+        "tools/collect_testeval_submission.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/assignment-audit/review.json",
+        "sha256": "999726fb096a07cf036f53445911e3e714df1f75184435520b578ca5b0e3cdf8"
+      },
+      "superseded_sources": [
+        "docs/recognized-skill-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/ordered-results/review.json",
+        "sha256": "ecadc7da7c1a33b69577058677d4515760954d03d0497005e132d646f88686e7"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
+        "tests/test_skill_contract_examples.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/tree-lookup/review.json",
+        "sha256": "5fee5956a24d7afe14637fc3252a1169395a386b101266aac0a7cae541ed291c"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/discovery-evidence/review.json",
+        "sha256": "c99f8afda5d2560c223dc12c965210d267f210ff5e49defb4e34045e59778317"
+      },
+      "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_windows_baseline.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/cpp-retry/review.json",
+        "sha256": "295b2ec8fd9fcdb867d33bc6d52aaa7b7973d9da4ab26ce59237a7a7363977b6"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/makefile-generator-cpp/SKILL.md",
+        "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
+        "included/improved/skills/makefile-generator-cpp/test_generator.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/workflow-pairs/review.json",
+        "sha256": "f129cc9cee782210320f8073a247524bf7ce58f605e3332521d15d88b3693a1e"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/workflow-call-inputs/SKILL.md",
+        "tests/test_workflow_call_input_controls.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/azure-python-wheel/review.json",
+        "sha256": "3fe4d35cab008f06bdbd5b3a9ccdc3a70740ea10bc1ee6776d15a4ebf4441f4c"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "included/improved/skills/azure-pipelines-generator/SKILL.md",
+        "tests/test_azure_pipeline_examples.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/azure-node-reports/review.json",
+        "sha256": "21bb28e422ee48ea35f4a4994dcd8229901b0a851335e839ca05139ee417e1ed"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "included/improved/skills/azure-pipelines-generator/SKILL.md",
+        "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+        "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+        "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+        "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
+        "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml",
+        "included/improved/skills/azure-pipelines-generator/examples/template-usage.yml",
+        "tests/test_azure_pipeline_examples.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/skillret-test/review.json",
+        "sha256": "4d8b6d19a43704dde94e00b85e21a863893e411be76b5ed04bd97d1cb28cc3d7"
+      },
+      "superseded_sources": [
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_skillret_test.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/distinct-instructions/review.json",
+        "sha256": "84ffcab95359523cd811d0b2cd07a1db718bb6fb6b859c47c8a80ee4689972d9"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/reference-input/review.json",
+        "sha256": "ee62e5f45d3a1af9c752b65e8301a9c928c3a0fb17d181ac2cf610adb45c7a18"
+      },
+      "superseded_sources": []
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-16/testeval-outcomes/review.json",
+        "sha256": "c4c416ec3579aa254ef5b6f44bd8e494682be3160ac03083f62abfff636889c5"
+      },
+      "superseded_sources": [
+        "docs/benchmark-execution-plan.md",
+        "tests/test_grade_testeval_submission.py",
+        "tests/test_validate_testeval_calibration.py",
+        "tools/grade_testeval_submission.py",
+        "tools/validate_testeval_calibration.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/worker-client/review.json",
+        "sha256": "7666d8ada9c5a77e1d4b14409541b9af23352a2cbd82e076d9458cc612d57f2d"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_worker_requests.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/makefile-flags/review.json",
+        "sha256": "10c984eb20e125d7ad5fd6514af1d51b125672e6829eb5122fb98e1d01b1fbb9"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/skill-limitations.md",
+        "included/improved/skills/makefile-generator-cpp/NOTICE.md",
+        "included/improved/skills/makefile-generator-cpp/SKILL.md",
+        "included/improved/skills/makefile-generator-cpp/references/build-reliability.md",
+        "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
+        "included/improved/skills/makefile-generator-cpp/test_generator.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/package-and-trial-controls/review.json",
+        "sha256": "77016e41b44a4c986282e70a561f03b47ab86581bc92431cc2a5d65ab8420c0a"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/installation.md",
+        "docs/native-benchmark-controller.md",
+        "docs/native-source-topology.md",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-split-coverage/SKILL.md",
+        "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+        "tests/test_native_trial_boundary.py",
+        "tests/test_package_skills.py",
+        "tests/test_python_delivery.py",
+        "tests/test_trial_account_readiness.py",
+        "tests/test_worker_discovery.py",
+        "tools/_package_citations.py",
+        "tools/_package_library.py",
+        "tools/_trial_account_readiness.py",
+        "tools/check_native_trial_readiness.py",
+        "tools/grade_swe_skills_submission.py",
+        "tools/package_skills.py",
+        "tools/qualify_native_trial_boundary.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/clean-profile-readiness/review.json",
+        "sha256": "ce226640d814a722fb1db066afc911f218ba5e0ec686fe8ec68be6aa1d3c9757"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_readiness_command.py",
+        "tests/test_trial_account_readiness.py",
+        "tools/_trial_account_readiness.py",
+        "tools/check_native_trial_readiness.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-15/paired-task-influence/review.json",
+        "sha256": "841bfc7345b996b3eb4c5abfbf088158343a38b094a07fa34a9f5a147b11825d"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_multi_task_trials.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/paired-gain-planning/review.json",
+        "sha256": "d6f2aacb985a541a197d6d09fce92ddbe574dd848a8a013e15f57ac5cbcdb62a"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_plan_paired_task_power.py",
+        "tools/plan_paired_task_power.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/unicode-update-contracts/review.json",
+        "sha256": "f20b7cd1352fa906611c3e57335f4d4df2ed063efc557cce403a1dbd2be77d29"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/typescript-state/review.json",
+        "sha256": "af191ac7ac00a190fc73aa4d8edacc0f62695f971473457c086a653cb2ef3fbb"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/overlay-source-comparison/review.json",
+        "sha256": "3dfdb9d59109b563228b10e9dafe0881a29bcfe952272ab7626c2c75390e8866"
+      },
+      "superseded_sources": []
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/ordered-account-replies/review.json",
+        "sha256": "58d72d87ed9ed13862b08ff8a7c11362518177fead98e1862fc63a97090571f4"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_trial_account_readiness.py",
+        "tools/_trial_account_readiness.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/paired-fault-counts/review.json",
+        "sha256": "303f9e358c54bcd9d2e59620ed7dd05374a3bfe6054139452e9263926f529980"
+      },
+      "superseded_sources": []
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/property-detection-witnesses/review.json",
+        "sha256": "853c15a77354b00970c6ad50dffdadf6ae9cd76db6579ce98edbb04447c62ff2"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/references/controls.md",
+        "tests/test_property_oracle_optimization.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/worker-description-binding/review.json",
+        "sha256": "1fc542aae384b2c5d0fe2506ffde558ba67cf2e8a1979e247bc01bd1fb757a92"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_worker_discovery.py",
+        "tests/test_worker_requests.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/skillret-identity-replay/review.json",
+        "sha256": "e962231ac61b9075f40e6a2130e8b9df20f56ab86e8d7b5f2db6b567628f136f"
+      },
+      "superseded_sources": [
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_skillret_test.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/ordered-iterator-ownership/review.json",
+        "sha256": "4200b73d9dfee404f9299030298dee41cf6c6c1f5b1186fbcae60c69bd73ac66"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
+        "tests/test_skill_contract_examples.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/managed-launch-arguments/review.json",
+        "sha256": "90243523b7ac887638d78d0041f8f0fe13b9a9854d89bc9dca2f51001a1e17bc"
+      },
+      "superseded_sources": [
+        "docs/development.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/worker-message-context/review.json",
+        "sha256": "7189222f4b6af90ab6a176d47f80878efd6958b3f79f7c3b0d726323c33274a7"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_report_worker_context.py",
+        "tools/report_worker_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/python-read-ahead/review.json",
+        "sha256": "bd2619750b6de1c81404e8801d64b494d805b96d7484d2f15a1c150f76058991"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "tests/test_skill_contract_examples.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/trial-inventory-observations/review.json",
+        "sha256": "4592e69ef716de6f497aefed558d579f1db37436997e2ac8f9e787a0d28c3c83"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_boundary.py",
+        "tests/test_native_trial_runner.py",
+        "tools/qualify_native_trial_boundary.py",
+        "tools/run_swe_skills_trial.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/native-prompt-budget/review.json",
+        "sha256": "8a694188fb22945ff76acf45c5dbef5c729a6a870cde8108e603ba47cd450483"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/layout-cost/review.json",
+        "sha256": "7594a53e1d5343ad97420270b469d302b1443e827fa2421c2c57f94ae0fe8dfa"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_report_worker_context.py",
+        "tools/report_worker_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/cosmos-inspection/review.json",
+        "sha256": "5f1e656543295ef6026d18ed49f3fe38ba31d8a8660dcce34fa870abd2238cc3"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "included/improved/skills/azure-cosmos-container/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/cosmos-references/review.json",
+        "sha256": "47ea35c3952dbc86a969c88f64bcaa4fb302592f17a4c5c29a0ff109117974ea"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/discovery-counts/review.json",
+        "sha256": "e290587b745bec54c9742aef410e7f3a64faad7123a958ef3e494c323b7bb56d"
+      },
+      "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_windows_baseline.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/book-responses/review.json",
+        "sha256": "cf864d31c94f41a5280c91a778df4de081f58eb5f96b59b17bf1f29594f2bdc6"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/interval-roundtrip/review.json",
+        "sha256": "313bf4d0d62b9031eace83a09b2c85ef44cfb5c43c7f819718e0a52e569aa27c"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/storage-contracts/review.json",
+        "sha256": "053b5dfc769fe79151454712c61f1d8a7b13f4839334fab09e5686c27115c753"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/storage-examples/review.json",
+        "sha256": "05a7090c19d1db94023efe3a47ba991452a32653b92889ba28cd75a445ba51d5"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "included/improved/skills/azure-blob-download/SKILL.md",
+        "included/improved/skills/azure-blob-download/examples/download.py",
+        "included/improved/skills/azure-datalake-append/SKILL.md",
+        "included/improved/skills/azure-datalake-append/examples/append.py",
+        "included/improved/skills/azure-files-directory/SKILL.md",
+        "included/improved/skills/azure-files-directory/examples/listing.py",
+        "included/improved/skills/azure-queue-processing/SKILL.md",
+        "included/improved/skills/azure-queue-processing/examples/process.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/phase-totals/review.json",
+        "sha256": "87b47d5dc344663f7540504f48c87b6feb366fa145b7577d0a3c2f9f4866ff40"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/lookup-cost/review.json",
+        "sha256": "f729b1959d330c61b492210ed53f71b4c8b2d8c31bf87be111e4f5a14f59c876"
+      },
+      "superseded_sources": [
+        "docs/installation.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/compact-router/review.json",
+        "sha256": "43b6a71826d0f0ee159abc6bcbbbc01ff93c51b20f8e704ae176e61dedbdae99"
+      },
+      "superseded_sources": [
+        "tests/test_package_skills.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/ctrf-outcomes/review.json",
+        "sha256": "fdfac6050cbed15903145f492fab22077b8f9cf8a5b14b441713f1d0706a1aa2"
+      },
+      "superseded_sources": [
+        "docs/research-skillsbench-native.md",
+        "tests/test_verify_skillsbench_pytest_reports.py",
+        "tools/verify_skillsbench_pytest_reports.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/publisher-outputs/review.json",
+        "sha256": "d26f3d47e5d03e1e6788d0bf1eeaf6ddcf946727350a25d6be2f1a955855bf62"
+      },
+      "superseded_sources": [
+        "docs/research-skillsbench-native.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/graphviz-replay/review.json",
+        "sha256": "63726939cf786d1e994d7771ae6ac60bcc201fadd75c5297a01669fa93956231"
+      },
+      "superseded_sources": []
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/baseline-diagnostics/review.json",
+        "sha256": "103497f41598277971612f159139a928b48b34625f93aa8eddec3558790e674b"
+      },
+      "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_windows_baseline.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/queue-completion/review.json",
+        "sha256": "fff094f2b800ded4e6b9f0034e29206dcd8171d1b89df65263328fa27a26872d"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/azure-queue-processing/SKILL.md",
+        "included/improved/skills/azure-queue-processing/examples/process.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/blob-completion/review.json",
+        "sha256": "8a25f79cc281616aaf2a660ddaf7096ef1324d3be3738ff35a16be69270ec73f"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/azure-blob-download/SKILL.md",
+        "included/improved/skills/azure-blob-download/examples/download.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/lake-offsets/review.json",
+        "sha256": "a639d26adcbb2be0f054b985cde6ddfa6d9e0baeda7d5b9c3fef4554392b9ba7"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/azure-datalake-append/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/files-listing/review.json",
+        "sha256": "9dd7abdb28c89f6caee4a416e1367c396e94b2d75224fd24a6f8b61027a071d8"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/azure-files-directory/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-17/joint-chart/review.json",
+        "sha256": "4ff7ccc38bc5f2e81f9b6cd772d6ec8d3a932c857480a34f60d90b6a66869152"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "tests/test_joint_chart.py",
+        "tools/render_multi_task_chart.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/storage-replay/review.json",
+        "sha256": "00d64e52fc71339b518f9b9af6eb723b607bb65a34b62e0e9b0a97b73a9604aa"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "docs/development.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-17/cli-parsers/review.json",
+        "sha256": "08f5fa7ac1cc40e298754d40cdebf2bffb6b5d5e16ab75165522967fa7e0a117"
+      },
+      "superseded_sources": [
+        "tools/check_benchmark_artifact.py",
+        "tools/report_development_plan.py",
+        "tools/report_publisher_cohort.py",
+        "tools/transfer_benchmark_topology.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/paired-and-runtime-contracts/review.json",
+        "sha256": "c136ac7597f41dcc6ec063144b34fe23c1444a0ad35a754eeb57e1e912cf711e"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        ".github/workflows/windows-baseline.yml",
+        "AGENTS.md",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "docs/agent-trial-protocol.md",
+        "docs/development.md",
+        "docs/native-benchmark-controller.md",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "included/improved/skills/pytest-split-coverage/SKILL.md",
+        "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+        "included/improved/skills/python-config-precedence/SKILL.md",
+        "included/improved/skills/python-config-precedence/examples/settings.py",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/fixtures/messaging.in",
+        "tests/fixtures/messaging.lock",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_plan_paired_task_power.py",
+        "tests/test_python_delivery.py",
+        "tests/test_skill_contract_examples.py",
+        "tests/test_skill_inventory.py",
+        "tests/test_windows_baseline.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/plan_paired_task_power.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/native-readback/review.json",
+        "sha256": "e636a381af0fe18ff87881f84551e0a853b5ab0d65d593030285495d3864f557"
+      },
+      "superseded_sources": [
+        "docs/native-source-topology.md",
+        "tests/test_transfer_benchmark_topology.py",
+        "tools/transfer_benchmark_topology.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/ordered-stream-closure/review.json",
+        "sha256": "12377010ec30f6a4152afb1f036637df6e87069f0d7d41213258242e1f8516be"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
+        "tests/test_skill_contract_examples.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/web-numeric-contracts/review.json",
+        "sha256": "7a1d1302ca919644019ac4a23532188f1618f9376f0a81a5c1762d810340ac83"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+        "docs/development.md",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/sdk-replay-json/review.json",
+        "sha256": "655a53605959cc610ca6d0a069c036c190ce1d00a77287d300c071adc945975e"
+      },
+      "superseded_sources": [
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/queue-receipts/review.json",
+        "sha256": "60c872354f7af51386abee1af0cf386b00fe3816ecb3062a9c3829d32a006745"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/verified-materialization/review.json",
+        "sha256": "addf12ac1c04c8c405981faee81102dfb19b1e738961ca1bbb5d8860b3978ad3"
+      },
+      "superseded_sources": [
+        "docs/native-source-topology.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/pytest-verdict/review.json",
+        "sha256": "d6ea5bf954e41328fcba4cbf1eb92369986764d3aacb2a25284c5bab4da23384"
+      },
+      "superseded_sources": [
+        "tests/test_grade_swe_skills_submission.py",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/gitlab-verbose/review.json",
+        "sha256": "3e63648376dda3df8da73092bc2d79dbd816df47c5584b59d112ae841e4ec8c0"
+      },
+      "superseded_sources": [
+        "tests/test_grade_swe_skills_submission.py",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/grade_swe_skills_submission.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/pytest-invocation/review.json",
+        "sha256": "6bb3bb007b3c2fe8a28ab8a372aa19c5bfc637d0e2d8508990d4b9fde33d3e6b"
+      },
+      "superseded_sources": [
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/grade_swe_skills_submission.py",
+        "tools/qualify_native_trial_boundary.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/retained-grade/review.json",
+        "sha256": "1d76bb03e6dd378291655cb945e5c050690d6f5fb1bc9a5fca8ec556ea2ec403"
+      },
+      "superseded_sources": [
+        "tests/test_native_trial_boundary.py",
+        "tests/test_native_trial_runner.py",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/qualify_native_trial_boundary.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/discovery-default/review.json",
+        "sha256": "4f5327909d18bd1669bf5e673ad229f064f35741ee4efc9556395c6af26fff3d"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
+        "tests/test_skill_inventory.py",
+        "tools/_trial_rpc.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/activation-content/review.json",
+        "sha256": "5abccbeef74fb4c41505700460d99db3a8bb5ca03cd5603a5b9bea1d83d92dd4"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_report_worker_context.py",
+        "tests/test_skill_inventory.py",
+        "tests/test_worker_discovery.py",
+        "tests/test_worker_requests.py",
+        "tools/package_skills.py",
+        "tools/qualify_worker_discovery.py",
+        "tools/report_worker_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-18/package-recovery/review.json",
+        "sha256": "f82456d31d8d6450d1ac64f4c3fb8be11f3fda19f9afbe56311c19e97ef0aa35"
+      },
+      "superseded_sources": [
+        "data/package_recovery.json",
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/_package_recovery.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/inline-delivery/review.json",
+        "sha256": "0d49f5737f1be201d1de0f5f9d104d15bb4c474dabb9d7534071a1d49f3216a6"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_skills.py",
+        "tests/test_report_worker_context.py",
+        "tests/test_worker_discovery.py",
+        "tests/test_worker_requests.py",
+        "tools/package_skills.py",
+        "tools/qualify_worker_discovery.py",
+        "tools/report_worker_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/gitlab-delta/review.json",
+        "sha256": "1f87b6653868ae3acd7a4fdafb1e62f2888733560cc9d0aa70965029f542ad28"
+      },
+      "superseded_sources": [
+        "docs/native-source-topology.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/context-comparison/review.json",
+        "sha256": "819b8f39d6caf1a71f5e73263dc1198a95346dce006f0412e2b21f0bade39d41"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_worker_discovery.py",
+        "tests/test_worker_requests.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/gitlab-worker-transfer/review.json",
+        "sha256": "05acba9a65343fa1c8586c4460da95009449c9196f54580bec08996bb096c9c2"
+      },
+      "superseded_sources": [
+        "docs/native-source-topology.md",
+        "tools/_trial_provider.py",
+        "tools/_trial_signin.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/gitlab-fresh-grading/review.json",
+        "sha256": "d3e191c5fabec8067ba8849a4f86074c898821a89dc5032255e5d4e4f5b6b87a"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/gitlab-manifest-replay/review.json",
+        "sha256": "3a2a59080c3a52eb00056c5f2cd74a09ec1b784af817166d1c3fc051a2868b87"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/gitlab-aggregate-replay/review.json",
+        "sha256": "71ec6678b3ad24b80a010d6ae838d5729f17c3836713bfae3cea5e81ad531cc7"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_verify_swe_skills_bench_pytest_result.py",
+        "tools/report_publisher_cohort.py",
+        "tools/verify_swe_skills_bench_pytest_result.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/profile-postflight/review.json",
+        "sha256": "4c428807f17d37ce8ab7b9e21ca5f1ec4a762e6c715742e38a772367a4f6443a"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
+        "tests/test_trial_account_readiness.py",
+        "tests/test_trial_signin.py",
+        "tools/_trial_provider.py",
+        "tools/_trial_signin.py",
+        "tools/run_agent_trial.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/profile-notifications/review.json",
+        "sha256": "1f95340a8311e6e80b810a67047ade489fa55d0d270cd688d4631eede5c86bff"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
+        "tests/test_trial_account_readiness.py",
+        "tests/test_trial_signin.py",
+        "tools/_trial_provider.py",
+        "tools/_trial_signin.py",
+        "tools/_windows_trial_profile.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/paired-power-recurrence/review.json",
+        "sha256": "bfc0e322f86794e1c391e6faf267d5df83436ad779e3ec8b501f36b31e28dc70"
+      },
+      "superseded_sources": [
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_plan_paired_task_power.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/plan_paired_task_power.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/combined-planning-criteria/review.json",
+        "sha256": "719c808cd495696c915eca7375be6554fbb54ab3917fa961a21a9237b1d478c1"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_plan_paired_task_power.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/plan_paired_task_power.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/blob-publication/review.json",
+        "sha256": "75605f90f343faef85a578d6fc74a13c71b3cc6870bf546cf6773796be47899d"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md.json",
+        "included/improved/skills/azure-blob-download/SKILL.md",
+        "included/improved/skills/azure-blob-download/examples/download.py",
+        "tests/fixtures/check_blob_publication.py",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/source-recovery/review.json",
+        "sha256": "40b1121baad111c91b6074980c8b6a3b3043ca0481f4d25980ef78278f63a9b8"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/python-ini-encoding/review.json",
+        "sha256": "1e71b413d135507221d0ccfbebfd9415fbe321a4e975eec6289e3c292386dfd4"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+        "included/improved/skills/python-config-precedence/SKILL.md",
+        "included/improved/skills/python-config-precedence/examples/settings.py",
+        "tests/test_python_delivery.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/book-write-formats/review.json",
+        "sha256": "5313ac603a8f17fa93fd88004737dddbc1832ad280fce89c17ab8d7eacba4698"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
+        "docs/development.md",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py",
+        "tests/fixtures/check_book_media.py",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/combined-analysis-criteria/review.json",
+        "sha256": "fef0836e1b6822c67d54e97709df7c3f0fbc548c874b9ac7d100530ba2bbe604"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_plan_paired_task_power.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/plan_paired_task_power.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/shared-user-discovery/review.json",
+        "sha256": "686e1738b021747e8ce500738b1dfde54ab8a0ee9f2a2d0f69308c5be3f37290"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
+        "tests/test_trial_signin.py",
+        "tools/_trial_signin.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/token-claim-validation/review.json",
+        "sha256": "ca18d23d0e36e0ae5a622101c402708a81fa215726531466bcd72415c9f25ead"
+      },
+      "superseded_sources": [
+        ".github/workflows/mypy.yml",
+        "docs/agent-trial-protocol.md",
+        "tests/test_benchmark_artifacts.py",
+        "tools/check_benchmark_artifact.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/interval-state/review.json",
+        "sha256": "300c320648b3cdad85ca27aa89c2ceff0db27962e41ab59e9ecf6905800cca3a"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+        "docs/development.md",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+        "tests/fixtures/check_interval_state.py",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/context-result-reuse/review.json",
+        "sha256": "95e7a5b4d456013259271ee69eaa9ac2edc7b6d0a21160e2054190057a27430d"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md.json",
+        "included/improved/skills/context-budget-current/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/shared-skill-notifications/review.json",
+        "sha256": "fd54dfaee39840d886b99e105128ca00f1c0b3929627ca68c49f092786f9ae57"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md",
+        "tools/_trial_signin.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/pytest-exact-labels/review.json",
+        "sha256": "ba48ac036ab61cc4050e9eccadca1566be2a7f9e604a053f8f5207623f7eb0fc"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "tests/test_skill_contract_examples.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/table-writes/review.json",
+        "sha256": "c22a3794d907a001c7ed0ccf4261b0c26529be603cd05fcac36d3eff0bc835eb"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md.json",
+        "included/improved/skills/azure-table-writes/SKILL.md",
+        "included/improved/skills/azure-table-writes/examples/quantity.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-17/joint-outcomes/review.json",
+        "sha256": "3b3a5124e304da9df102d16f45178c61857732de06a00d25819fb6f8b818b28e"
+      },
+      "superseded_sources": [
+        "tests/test_joint_outcomes.py",
+        "tools/_trial_summary.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/quality-by-check/review.json",
+        "sha256": "9ce76a0fa522978feb72e717fc1e33cc85c21bd312f17af68871206312c820af"
+      },
+      "superseded_sources": [
+        "AGENTS.md",
+        "docs/agent-trial-protocol.md",
+        "tests/test_agent_tool_policy.py",
+        "tests/test_benchmark_artifacts.py",
+        "tools/check_benchmark_artifact.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/portable-layout-check/review.json",
+        "sha256": "9c0887688b8f67680983ae9297deee4d3401b975b340fcf2e2dee495079cb988"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "data/improved_skills_manifest.json",
+        "docs/installation.md",
+        "tests/test_agent_tool_policy.py",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/publisher-order/review.json",
+        "sha256": "1ac7473b9590e96b49c70b6bbb88c07913e49d1a0a18d86418b37f4f5f0e3746"
+      },
+      "superseded_sources": [
+        "docs/recognized-skill-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/maintained-search/review.json",
+        "sha256": "61191cabdc2b797e4d37cdee3454118339855da33daa1dd00815d268053d9d4b"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/shortlist-completeness/review.json",
+        "sha256": "dc5ea300bae39cdc4ffb861816860d12e0536a96bd408fe66c1b0fe2a49fe16e"
+      },
+      "superseded_sources": [
+        "docs/recognized-skill-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/planned-order-bounds/review.json",
+        "sha256": "1b301f394c412fbdb851c736572f42d2f7817c85b2fd929a6e1d3927c34ba5be"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/_trial_summary.py",
+        "tools/summarize_multi_task_trials.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/table-emulator/review.json",
+        "sha256": "0ea68274f595b018814c25f74d0d380a0804111200a4b7833b1ca9bbad40e648"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md.json",
+        "included/improved/skills/azure-table-writes/SKILL.md",
+        "included/improved/skills/azure-table-writes/examples/quantity.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/installed-pages/review.json",
+        "sha256": "1834170a32dfd5f3e2c69ef9d43db28cdc06343f079f105da2ade8188a04925d"
+      },
+      "superseded_sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "docs/installation.md",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/layout-digests/review.json",
+        "sha256": "a04fdf54c6b83122a23a6401c66b8f76bca7deb99d4530ba247b34a631435b96"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/installation.md",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tests/test_worker_discovery.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/queue-properties/review.json",
+        "sha256": "422a40ba3627ac6a8b13a6b581b914dbbe2b0d92f72ce5d0628e903e5cbf0736"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/test_package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/pytest-serial/review.json",
+        "sha256": "aa2b799128ff34846a4f0662bbd8d18996a673cb2f8f3c87cffb84edee7ded10"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "tests/test_skill_contract_examples.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/task-pass-rates/review.json",
+        "sha256": "00aa85aeef846faa24fd70e6fc424cf2fa3681a66624ab2a421a626cc3c80a04"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_multi_task_trials.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/quality-contract/review.json",
+        "sha256": "a959a1d8ab0b1a8179110c5f64eabb4015a623dae651389e60e5524361a72266"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_agent_tool_policy.py",
+        "tests/test_benchmark_artifacts.py",
+        "tools/check_benchmark_artifact.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/output-evidence/review.json",
+        "sha256": "cf129eaceb2d3d865f141b59d727611af6fb1708311d46e465ce5ca7584aea40"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_agent_tool_policy.py",
+        "tests/test_benchmark_artifacts.py",
+        "tools/check_benchmark_artifact.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/pytest-partitions/review.json",
+        "sha256": "0292360c895a05713699af8965317b1c83e0234df8d94539c5960aa9aa18edb4"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+        "included/improved/skills/pytest-split-coverage/SKILL.md",
+        "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+        "tests/test_python_delivery.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/configuration-cli/review.json",
+        "sha256": "b9ded140bf0cfb0ac776089436b66d73c90ee6b0c062c2b25527df53a6a75d31"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+        "included/improved/skills/python-config-precedence/SKILL.md",
+        "included/improved/skills/python-config-precedence/examples/settings.py",
+        "tests/test_python_delivery.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/ordered-queue/review.json",
+        "sha256": "d894f1d8b1090645ac949f74f6dca8a37b7d27df6b43387a67fda1ec238321be"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "tests/test_skill_contract_examples.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/intact-comparison/review.json",
+        "sha256": "c66cab5f87b4354fdd99f46bcc74a2d518eb3bd0f38f0b709d6eaa8490610928"
+      },
+      "superseded_sources": [
+        "README.md",
+        "docs/testgeneval.md",
+        "tests/test_pytest_feedback.py",
+        "tools/validate_intact_test_runs.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/fault-order/review.json",
+        "sha256": "20c1668fdfda7ba6e30e9eaad0c0377445677edd05e580321c7235c667b7951b"
+      },
+      "superseded_sources": [
+        "docs/testgeneval.md",
+        "tests/test_pytest_feedback.py",
+        "tools/_pytest_feedback.py",
+        "tools/validate_intact_test_runs.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/whole-file/review.json",
+        "sha256": "979b79fb7c0b2133edae475abf384daa7934add35fef4de1febaa979b5ce0875"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "tests/test_skill_contract_examples.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/layout-ci/review.json",
+        "sha256": "63be02a58b0c16c0ed035360682b0510e2a37bacef6483b958bf487af25cc797"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "tests/test_agent_tool_policy.py",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/matplotlib/review.json",
+        "sha256": "8b17c03609123fc961667c1b17e20d95a8b0b7b3bbb3067e86239a9523136c1b"
+      },
+      "superseded_sources": [
+        "artifacts/research/2026-12-20/matplotlib/README.md",
+        "artifacts/research/2026-12-20/matplotlib/outcomes.json",
+        "artifacts/research/2026-12-20/matplotlib/probe.py",
+        "data/improvement_ledger_reviews/k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md.json",
+        "docs/README.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/batch-validation/review.json",
+        "sha256": "8e99465616df888c06fc1954c2825a8c530b7b1bd5f1a15c0ac4df2956abdeeb"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_agent_tool_policy.py",
+        "tools/validate_catalog.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/shared-candidate/review.json",
+        "sha256": "a9b0edca1458377820d3e388eea7f7730558056905329f6a87b0300edc23d510"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tools/analyze_paired_task_outcomes.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/assertion-witness/review.json",
+        "sha256": "6e9280f1a87bfea3ed96a9f2344ac7e39e79ea6aa15ef9752cd54b764878c80a"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "tests/test_skill_contract_examples.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/book-wire-encoding/review.json",
+        "sha256": "62f05f550dfa132a072732dc4405ad4cdc3c63a0f91f3a1111f133a1f06891b2"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py",
+        "tests/test_skill_contract_examples.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/release-assets/review.json",
+        "sha256": "2ff1de28f70bfc26e050538bcfba451d6e594bc251e678f52a0fab16e75b0fa6"
+      },
+      "superseded_sources": [
+        ".github/workflows/release.yml"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/interval-presence/review.json",
+        "sha256": "8b74b979815db3b91707bc9fafa99ac1fa3866fae6963d38ea714df0465e2b6b"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py",
+        "tests/test_skill_contract_examples.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/snapshot-sensitivity/review.json",
+        "sha256": "1b5bbcbd335b99e2b9edb81980980e8eae5c8f2aee974196c2db82cdef6fd6c8"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/config-diagnostics/review.json",
+        "sha256": "3a698000669f7ce7160586661bcb1a73576c3be04bcfad18515e8fe68d22130b"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+        "tests/test_python_delivery.py",
+        "tests/test_skill_contract_examples.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/collection-boundary/review.json",
+        "sha256": "41b2b48cd0a81519b539c95c7861ab1448310e3578959f626157b4deae30a169"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/test_skill_contract_examples.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/compatibility-notes/review.json",
+        "sha256": "724eb9b77a6a20ba72060f9a5bf356a5a68e1962a1f09a8e8aa9f234e69f5cd3"
+      },
+      "superseded_sources": [
+        "artifacts/research/2026-12-20/matplotlib/outcomes.json",
+        "docs/installation.md",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_package_library.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/required-case-identity/review.json",
+        "sha256": "5e2c8a06d35078f9c2ef9450db7b2fc0b4df67ecbf1a082acae13b8a113daa8c"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/package_skills.py",
+        "tools/summarize_multi_task_trials.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/retrieval-depth/review.json",
+        "sha256": "1905b086085adb86d9bf70b1a3336601db55f69493efe0e0127717b8d1c1ba33"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/manual-invocation/review.json",
+        "sha256": "0b37aebdd9781c4e95a6d31669b5b8d61372f14f12f6bd4df4ab009d8118df81"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/support-handoff/review.json",
+        "sha256": "79d6b1671464564e7e866be2401d5f11e7659724daf2a85cb63c3cf01f57e13f"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-bug-report-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-escalate-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-handoff-notes-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-root-cause-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-ticket-summarize-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-ticket-triage-skill-md.json",
+        "included/improved/skills/support-bug-report/SKILL.md",
+        "included/improved/skills/support-cause-analysis/SKILL.md",
+        "included/improved/skills/support-escalation/SKILL.md",
+        "included/improved/skills/support-queue-triage/SKILL.md",
+        "included/improved/skills/support-shift-handoff/SKILL.md",
+        "included/improved/skills/support-ticket-summary/SKILL.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/support-measurement/review.json",
+        "sha256": "231a2b0b73699b20e0e1050417083f3575954b5d790f1adccd5bc30e78b0e64b"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-csat-followup-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-feedback-digest-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-nps-collect-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-support-metrics-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-weekly-digest-skill-md.json",
+        "included/improved/skills/support-feedback-digest/SKILL.md",
+        "included/improved/skills/support-queue-metrics/SKILL.md",
+        "included/improved/skills/support-satisfaction-followup/SKILL.md",
+        "included/improved/skills/support-survey-analysis/SKILL.md",
+        "included/improved/skills/support-weekly-report/SKILL.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/attempt-subsets/review.json",
+        "sha256": "1b566abcdbef3f4ff6edfa78b2d3f14b651053134123b6fa1075b5298ec5f815"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_multi_task_trials.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/matched-retries/review.json",
+        "sha256": "f055510faeb7d40f47faefb169b5f86b8dc2e31ec311cfea3ee6921bdb239e6b"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_multi_task_trials.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/stopping-cost/review.json",
+        "sha256": "41451b7ed72af8853d4a02193307ece202d5cb98fbed9f8719f56aee5c3c5056"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_multi_task_trials.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/pr-inventory/review.json",
+        "sha256": "8a516c285e8b36d5cd150254c5158dd1fbc9191156e652aeb3db7d1ceecf8cc8"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-explain-this-pr-skill-md.json",
+        "included/improved/skills/explain-pull-request/SKILL.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/paired-usage/review.json",
+        "sha256": "4ce2ae201174adeef38a46a9e2fcbc167259d7bbef4bc00dab091a29f1a1fa07"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/test_package_skills.py",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/package_skills.py",
+        "tools/summarize_multi_task_trials.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/support-replies/review.json",
+        "sha256": "9b573cd426874fccf8bf5d3cd9c19a438b164d754e6b41a6bec3382ea514198d"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-angry-customer-playbook-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-draft-reply-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-knowledge-search-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-macro-builder-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-response-templates-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-tone-rewriter-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-translate-ticket-skill-md.json",
+        "included/improved/skills/support-case-macros/SKILL.md",
+        "included/improved/skills/support-deescalation/SKILL.md",
+        "included/improved/skills/support-knowledge-lookup/SKILL.md",
+        "included/improved/skills/support-response-templates/SKILL.md",
+        "included/improved/skills/support-thread-reply/SKILL.md",
+        "included/improved/skills/support-ticket-translation/SKILL.md",
+        "included/improved/skills/support-tone-rewrite/SKILL.md",
+        "tests/test_package_skills.py",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/support-triage/review.json",
+        "sha256": "14c3ae1c2b967933217c7e077390d3a287c2586f8b6f299a7f29e0134013f5bf"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-auto-tag-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-freshdesk-triage-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-inbox-zero-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-intercom-resolve-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-merge-tickets-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-sla-monitor-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-vip-alert-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-zendesk-triage-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-zoho-desk-triage-skill-md.json",
+        "included/improved/skills/freshdesk-queue-review/SKILL.md",
+        "included/improved/skills/intercom-conversation-review/SKILL.md",
+        "included/improved/skills/support-account-priority/SKILL.md",
+        "included/improved/skills/support-duplicate-review/SKILL.md",
+        "included/improved/skills/support-inbox-actions/SKILL.md",
+        "included/improved/skills/support-sla-review/SKILL.md",
+        "included/improved/skills/support-tag-review/SKILL.md",
+        "included/improved/skills/zendesk-queue-review/SKILL.md",
+        "included/improved/skills/zoho-department-triage/SKILL.md",
+        "tests/test_package_skills.py",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/support-records/review.json",
+        "sha256": "e26db6ea4b3f9cee6971f0ba6b783049651363ffda0c91a079648fc048a4cae3"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-call-summary-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-chatbot-review-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-contact-sync-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-customer-360-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-customer-winback-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-email-verify-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-lead-enrich-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-outreach-campaign-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-proposal-draft-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-refund-processor-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-sentiment-check-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-whatsapp-support-skill-md.json",
+        "included/improved/skills/support-account-brief/SKILL.md",
+        "included/improved/skills/support-address-review/SKILL.md",
+        "included/improved/skills/support-bot-evaluation/SKILL.md",
+        "included/improved/skills/support-business-profile/SKILL.md",
+        "included/improved/skills/support-call-notes/SKILL.md",
+        "included/improved/skills/support-contact-reconciliation/SKILL.md",
+        "included/improved/skills/support-message-signals/SKILL.md",
+        "included/improved/skills/support-outreach-plan/SKILL.md",
+        "included/improved/skills/support-proposal-review/SKILL.md",
+        "included/improved/skills/support-refund-review/SKILL.md",
+        "included/improved/skills/support-retention-review/SKILL.md",
+        "included/improved/skills/support-whatsapp-queue/SKILL.md",
+        "tests/test_package_skills.py",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/cpp-link-inputs/review.json",
+        "sha256": "456a347a694f40c1c6000f06191dedbcc65c00aa0cde5a5310d8d4e688087500"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/makefile-generator-cpp/NOTICE.md",
+        "included/improved/skills/makefile-generator-cpp/SKILL.md",
+        "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
+        "included/improved/skills/makefile-generator-cpp/test_generator.py",
+        "tests/test_package_skills.py",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/cache-breakdown/review.json",
+        "sha256": "0f78e41634d4f9a18b257388739f6b0f711f3b57dcfa80faef26a4e3258bfd24"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_multi_task_trials.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/cpp-link-staging/review.json",
+        "sha256": "8d258ddb84aa025c0ed9e6a514096c95b85bcbbd7b1fb574ce426fd99d7fcbf4"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "included/improved/skills/makefile-generator-cpp/SKILL.md",
+        "tests/test_package_skills.py",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/eventgrid-publishing/review.json",
+        "sha256": "c8092adbb071f71766cb62601619e4eee66a0cdd62afa5b9b0eee92bd4082c49"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
+        "included/improved/skills/azure-eventgrid-python/SKILL.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/queue-publication/review.json",
+        "sha256": "43c4176267b40c0b51cf366938df738b823d69c33dc0516f6c6b4627deb5d1ec"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/command-exchange/review.json",
+        "sha256": "e369f4d5a77f962e0268c1d7ee85d397bff83b057549b0992732e303d6dc083e"
+      },
+      "superseded_sources": [
+        "tests/test_worker_commands.py",
+        "tools/_command_evidence.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/discovery-lease/review.json",
+        "sha256": "cc260a967d8900d2f492002e7762f1caab25b8ce6e34cd40318d632829cd5e4f"
+      },
+      "superseded_sources": [
+        "tests/test_worker_commands.py",
+        "tests/test_worker_discovery.py",
+        "tests/test_worker_requests.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/table-transactions/review.json",
+        "sha256": "58cf845eeaccebfd83359484d5ea12f9e3e370015eec0266ed6bdf5db3fb28b4"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/blob-version/review.json",
+        "sha256": "a357582d001640cf7f4dfa7a178733eb451b2abe1ecd4a7a0d53e62ac9ea45ea"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/lake-recovery/review.json",
+        "sha256": "2b7bf74e24d47be3a21f37bb6e5dddde715f63104be00a2cb74c2ebd540d025c"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-25/backend-durable-jobs/review.json",
+        "sha256": "5fca06354c9c58641dd8b18314e83d6b3917787c8e1afbc4b8a87c0fa7ececfb"
+      },
+      "superseded_sources": [
+        "benchmarks/component-controls/backend/result.json",
+        "included/improved/skills/backend-patterns-current/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/upstream-inventory/review.json",
+        "sha256": "476c9ed3f8b9927a5da2b665c9ece3b091c46427b4933e6f6fd47489a0df97e5"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/python-31411/review.json",
+        "sha256": "48e2954c1a28316831b1a5330e2e644498fa2eb863cc6bb76275f843f10af2b5"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "CONTRIBUTING.md",
+        "tests/test_workflow_call_input_controls.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/original-invocation/review.json",
+        "sha256": "ea9897dc239276f155dfcc6d4d097cf20c42c588ac17d89ef21cf77f491838c9"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/installation.md",
+        "included/agent-ready/by-category/coding-refactoring-repository-automation/security-reference/git-cleanup/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/angry-customer-playbook/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/auto-tag/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/bug-report/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/call-summary/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/chatbot-review/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/contact-sync/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/csat-followup/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/customer-360/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/draft-reply/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/email-verify/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/escalate/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/feedback-digest/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/freshdesk-triage/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/handoff-notes/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/inbox-zero/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/intercom-resolve/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/knowledge-search/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/lead-enrich/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/macro-builder/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/merge-tickets/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/nps-collect/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/outreach-campaign/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/proposal-draft/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/response-templates/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/root-cause/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/sentiment-check/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/support-metrics/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/ticket-summarize/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/ticket-triage/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/tone-rewriter/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/translate-ticket/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/vip-alert/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/weekly-digest/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/whatsapp-support/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/zendesk-triage/SKILL.md",
+        "included/agent-ready/by-category/communication-productivity-support/support-reference/zoho-desk-triage/SKILL.md",
+        "included/agent-ready/by-category/devops-cloud-operations/support-reference/refund-processor/SKILL.md",
+        "included/agent-ready/by-category/game-mobile-visual-qa/security-reference/firebase-apk-scanner/SKILL.md",
+        "included/agent-ready/by-category/security-compliance-risk/support-reference/customer-winback/SKILL.md",
+        "included/agent-ready/by-category/security-compliance-risk/support-reference/sla-monitor/SKILL.md",
+        "included/agent-ready/by-category/testing-qa-benchmarking/support-reference/qa-response/SKILL.md",
+        "tests/test_agent_ready_portability.py",
+        "tests/test_package_skills.py",
+        "tools/_package_library.py",
+        "tools/build_catalog.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/omission-sensitivity/review.json",
+        "sha256": "049248259cd8652f895e080fefec0301fe5618ae39de01e75b1b5338a34b2733"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/files-resume/review.json",
+        "sha256": "17a5c73c5221aa48da325c1746e8ada98b652019da07d5b5b42fe79b7ed2c31b"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
+        "included/improved/skills/azure-files-directory/SKILL.md",
+        "included/improved/skills/azure-files-directory/examples/inventory.py",
+        "tests/fixtures/check_files_resume.py",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/shared-skills-screen/review.json",
+        "sha256": "82c4a1f4a0b6acd4d066b1252b0b2df73b3c24745c046afbfc1545727af3e4f8"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/inventory-stream/review.json",
+        "sha256": "784532caae2064680e2a14506b482828d58dcc63f92ff01290d1177a4d12db1f"
+      },
+      "superseded_sources": [
+        "tests/test_skill_inventory.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/optional-agent-tools/review.json",
+        "sha256": "f386b15fafb42aee4cc60c2ccb755f57709e149282716564785e1a58c0b23c2d"
+      },
+      "superseded_sources": [
+        "AGENTS.md",
+        "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-04/repository-conventions-delivery/review.json",
+        "sha256": "be559d94bc1abab49309e3d7975b41d7e4a26562d689a93c1dd71eac45942d5f"
+      },
+      "superseded_sources": [
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/matplotlib/distribution-review.json",
+        "sha256": "4c1cdf223c866ba0ae291d8dc21ee2cb42daa02aaf2c293678d3892c74571e0d"
+      },
+      "superseded_sources": [
+        "data/improvement_ledger_reviews/k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md.json"
       ]
     }
   ]

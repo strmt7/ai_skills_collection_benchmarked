@@ -25,10 +25,15 @@
           "path": "artifacts/research/2026-12-04/llms-txt-documentation-index/controls.json",
           "scope": "Qualify an offline llms.txt formatter and a smaller portable documentation navigation entrypoint.",
           "sha256": "f632611a20ba34d4ff151cd8ca3f19c453c9c6a2d1b7457dbba526f160579197"
+        },
+        {
+          "path": "artifacts/research/2026-12-17/wiki-output/matrix.json",
+          "sha256": "4324e6ed99f248678cf1f4ea599a612c4a430b057cda6a75b0e48da3147fbd25",
+          "scope": "Literal titles, link labels, relative route resolution and expanded Markdown."
         }
       ],
       "open_work": [
-        "Qualify publication consumers against each deployment base and complete independent model evaluation."
+        "Verify links on each published deployment and complete independent model evaluation."
       ],
       "status": "in_progress"
     }

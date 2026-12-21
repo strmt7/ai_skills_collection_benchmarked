@@ -1,0 +1,445 @@
+{
+  "before_diagnostics": {
+    "initial-direct-activation": {
+      "ok": false,
+      "error": "Activation did not add exactly the installed entrypoint",
+      "complete_trial_boundary_qualified": false
+    },
+    "initial-library-activation": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "f35410a3444f7c220a11e57e1472940ef029f936220357838bdc02b8513ce9fa",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+      },
+      "package": {
+        "collection_commit": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+        "skills": 37,
+        "files": 368,
+        "sha256": "d57a94a3015fa2c97ffff0625150211270617eff3cadb8e836f98ca2d1172356",
+        "library": true,
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+      "available_entrypoints": 1,
+      "checked_entrypoints": [
+        {
+          "name": "skill-library",
+          "sha256": "2decf1882f9d2c81ab70f6a0d0065544db5ab37c57b10e0a65e92abde1cb8d60",
+          "bytes": 887,
+          "positive_first": false
+        }
+      ],
+      "distinct_sessions": 4
+    },
+    "workflow-call-inputs-single": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "f35410a3444f7c220a11e57e1472940ef029f936220357838bdc02b8513ce9fa",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+      },
+      "package": {
+        "collection_commit": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+        "skills": 37,
+        "files": 355,
+        "sha256": "6e86ab63bd81db3be72619ae7ca4b71c339a99e9071383fcc5493f6caf83b844",
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+      "available_entrypoints": 37,
+      "checked_entrypoints": [
+        {
+          "name": "workflow-call-inputs",
+          "sha256": "f5a5a6fee75fda3c715dfe0ad97c324b88fe65934fc0948ff2cde8325df72606",
+          "bytes": 535,
+          "positive_first": false
+        }
+      ],
+      "distinct_sessions": 4
+    },
+    "wiki-llms-index-single": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "f35410a3444f7c220a11e57e1472940ef029f936220357838bdc02b8513ce9fa",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+      },
+      "package": {
+        "collection_commit": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+        "skills": 37,
+        "files": 355,
+        "sha256": "6e86ab63bd81db3be72619ae7ca4b71c339a99e9071383fcc5493f6caf83b844",
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+      "available_entrypoints": 37,
+      "checked_entrypoints": [
+        {
+          "name": "wiki-llms-index",
+          "sha256": "bb26c99f74672dbe4894a0ab336db5d951d99ed56cd4c8aaeb1a321448019c43",
+          "bytes": 468,
+          "positive_first": false
+        }
+      ],
+      "distinct_sessions": 4
+    },
+    "wiki-changelog-evidence-single": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "f35410a3444f7c220a11e57e1472940ef029f936220357838bdc02b8513ce9fa",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+      },
+      "package": {
+        "collection_commit": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+        "skills": 37,
+        "files": 355,
+        "sha256": "6e86ab63bd81db3be72619ae7ca4b71c339a99e9071383fcc5493f6caf83b844",
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+      "available_entrypoints": 37,
+      "checked_entrypoints": [
+        {
+          "name": "wiki-changelog-evidence",
+          "sha256": "6679e6f34086ef738c23174e5b1cbafe5999af9ca75368adffeef3fb46b84b94",
+          "bytes": 461,
+          "positive_first": false
+        }
+      ],
+      "distinct_sessions": 4
+    }
+  },
+  "after_diagnostics": {
+    "direct": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "3e34e241a029a5b5d2df5a3e81be8934af0daeb05883982c6aab3ed9b5c53902",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+      },
+      "package": {
+        "collection_commit": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+        "skills": 37,
+        "files": 355,
+        "sha256": "6e86ab63bd81db3be72619ae7ca4b71c339a99e9071383fcc5493f6caf83b844",
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+      "available_entrypoints": 37,
+      "checked_entrypoints": [
+        {
+          "name": "api-design-current",
+          "sha256": "ab7ddf190430f1c74309de1c8dc13644dd1f7407e047113c7dec128b6030eb24",
+          "bytes": 571,
+          "positive_first": false
+        },
+        {
+          "name": "azure-cosmos-container",
+          "sha256": "24d434566a3c113050be0474c57eb8c3cd9b6dd1c7b54f54651e4aa649718326",
+          "bytes": 595,
+          "positive_first": true
+        },
+        {
+          "name": "azure-eventhub-python",
+          "sha256": "36536dddbb5d4e0afa02734a38920b090b84ec52efe57576e9fa458acd01deee",
+          "bytes": 645,
+          "positive_first": false
+        },
+        {
+          "name": "azure-pipelines-generator",
+          "sha256": "ea383647fbe438eb46e4777e1a996edb1a9920410915560e6f54c0ed840bb75f",
+          "bytes": 564,
+          "positive_first": true
+        },
+        {
+          "name": "azure-servicebus-python",
+          "sha256": "b07f1e16cdf40f30dc85262f4e9e942cb88c79114926beaae4d204ec221d9fad",
+          "bytes": 644,
+          "positive_first": false
+        },
+        {
+          "name": "backend-patterns-current",
+          "sha256": "ef7ef82bca342dfe4da3364fd303a27b4b8c86932335647a0ecc593a4f9aba2d",
+          "bytes": 620,
+          "positive_first": true
+        },
+        {
+          "name": "bun-runtime-current",
+          "sha256": "3e4ac55b15c6f9d78b28677fb399ca62e32996bc1d08f8b1721e1cc488be9339",
+          "bytes": 484,
+          "positive_first": false
+        },
+        {
+          "name": "clarify-when-needed",
+          "sha256": "bb83e1d111599b08ab678cb99da8e48ee2bd965f299e350df592a4d714d97422",
+          "bytes": 564,
+          "positive_first": true
+        },
+        {
+          "name": "coding-standards-current",
+          "sha256": "c0b55d3d87c86d2d4301ce8f411eddc356319982176c0dd472b6351b28fc2751",
+          "bytes": 610,
+          "positive_first": false
+        },
+        {
+          "name": "cover-image-workflow-current",
+          "sha256": "a09e48804b237189eb6ba45fdc05b0dc0583c3a285b1d1bc2031e1cb3ef9f860",
+          "bytes": 583,
+          "positive_first": true
+        },
+        {
+          "name": "e2e-testing-current",
+          "sha256": "95afc41992016c345b83598772babc50518cefe1eb1a8689350c334a3d1c3b8d",
+          "bytes": 563,
+          "positive_first": false
+        },
+        {
+          "name": "eval-harness-integrity",
+          "sha256": "481b281503419b8d10f7441e900ae90b1d4736d00a6f56a2039520639c5e14e7",
+          "bytes": 523,
+          "positive_first": true
+        },
+        {
+          "name": "fastapi-router-contracts",
+          "sha256": "bcea66b841cec6c6768ddb67345af07924bd44439a970d51b9c09e5977dc14c2",
+          "bytes": 633,
+          "positive_first": false
+        },
+        {
+          "name": "frontend-patterns-current",
+          "sha256": "2f6164836f369aec7ac27798170abb2d1067500c11eb0da443751fadace620d0",
+          "bytes": 596,
+          "positive_first": true
+        },
+        {
+          "name": "genotoxic-current",
+          "sha256": "d47850d9c7a60a18723132131a9e5644b881f8411ea145aa9d5b757de70398d3",
+          "bytes": 499,
+          "positive_first": false
+        },
+        {
+          "name": "gpu-workload-evaluation",
+          "sha256": "3a841d35b4150bd5f901c52b0658c4f78ce1e70f600a962c2a072e05827742bb",
+          "bytes": 681,
+          "positive_first": true
+        },
+        {
+          "name": "loki-storage-config-current",
+          "sha256": "58026b7cb3ac1d80ad8620b46dff883b8909c36ec32ef201d83886e2694c41ac",
+          "bytes": 706,
+          "positive_first": false
+        },
+        {
+          "name": "makefile-generator-cpp",
+          "sha256": "a0951d84f0718ea9c263cb53f83658b04c8f588a0215bed3360da07e18fa066b",
+          "bytes": 641,
+          "positive_first": true
+        },
+        {
+          "name": "mcp-builder-current",
+          "sha256": "942af094428eef2cff7d2cbed45ca0aa18afb899cd5e64d2afc3e904ca13f085",
+          "bytes": 741,
+          "positive_first": false
+        },
+        {
+          "name": "mutation-testing-current",
+          "sha256": "a9c6007467558e5561ea2f98c1f9d57eb4e2538baf77fadd1dc070e0ad61afb3",
+          "bytes": 742,
+          "positive_first": true
+        },
+        {
+          "name": "nextjs-turbopack-cache",
+          "sha256": "1ce527ae8f13dc636025e2a1f64fd8d7c52a40818b7f8f68b5b188edb9c5bc18",
+          "bytes": 475,
+          "positive_first": false
+        },
+        {
+          "name": "paired-api-regression",
+          "sha256": "1729ce4594266ccdc59c63917007527a35f21967303411e9a9ad652a3d047a5f",
+          "bytes": 548,
+          "positive_first": true
+        },
+        {
+          "name": "property-testing-current",
+          "sha256": "4a9e540276ae91c654a6a653ddd162a9b367d0284acdae1ae2f156f52d2ee03c",
+          "bytes": 623,
+          "positive_first": false
+        },
+        {
+          "name": "pydantic-partial-updates",
+          "sha256": "95ca939ca1822cce06c7be34bbd21844fe56e470bdf25a84b95a12f0a5c376c2",
+          "bytes": 642,
+          "positive_first": true
+        },
+        {
+          "name": "pytest-required-cases",
+          "sha256": "31ce31e3b581a5a59c6f92ffe643b7beeb21a006e73cf2b960fcae7740687957",
+          "bytes": 536,
+          "positive_first": false
+        },
+        {
+          "name": "pytest-split-coverage",
+          "sha256": "47ab442de87af88e9b07c0881fb59c913819c66bc1df5d3573984842d3f3710b",
+          "bytes": 515,
+          "positive_first": true
+        },
+        {
+          "name": "python-config-precedence",
+          "sha256": "4b354d78ed8a2e99d85cc0af031962c6c63c63c63654d3cc2655afe967bebfd1",
+          "bytes": 550,
+          "positive_first": false
+        },
+        {
+          "name": "python-ordered-work",
+          "sha256": "3eecf9a7c2e9e5252106c8403d241037856ec8eca9fd5a029ac24b81b52d5aeb",
+          "bytes": 548,
+          "positive_first": true
+        },
+        {
+          "name": "repository-conventions-current",
+          "sha256": "192f1827f6171a94a73cea03b03f09376ab80a2f7369f1fe799ea440ff9a1aa4",
+          "bytes": 611,
+          "positive_first": false
+        },
+        {
+          "name": "skill-authoring-current",
+          "sha256": "e89f2488c84ebc08382b4530da513a664a7165b71db57c76c12160ce0613b68c",
+          "bytes": 591,
+          "positive_first": true
+        },
+        {
+          "name": "strategic-compact-resume",
+          "sha256": "a88d93ff4e9a43f554442dc8fb4f6166a119350bf0575dd782fa7faff494f3f9",
+          "bytes": 510,
+          "positive_first": false
+        },
+        {
+          "name": "tdd-workflow-current",
+          "sha256": "a1d808e45f19fbded634661570b6e408c426a1fb4be2f564f55e559a7b90bc3a",
+          "bytes": 544,
+          "positive_first": true
+        },
+        {
+          "name": "verification-loop-shell-status",
+          "sha256": "21a65ca72dead39202c8835774d0cba2dc14aaa8382481f9b5661378a831e48c",
+          "bytes": 576,
+          "positive_first": false
+        },
+        {
+          "name": "webapp-testing-current",
+          "sha256": "3385005314aadf6aaf72edfa816b2d405e375fcb0fba826ff6f3fd40631c4ad5",
+          "bytes": 520,
+          "positive_first": true
+        },
+        {
+          "name": "wiki-changelog-evidence",
+          "sha256": "6679e6f34086ef738c23174e5b1cbafe5999af9ca75368adffeef3fb46b84b94",
+          "bytes": 461,
+          "positive_first": false
+        },
+        {
+          "name": "wiki-llms-index",
+          "sha256": "bb26c99f74672dbe4894a0ab336db5d951d99ed56cd4c8aaeb1a321448019c43",
+          "bytes": 468,
+          "positive_first": true
+        },
+        {
+          "name": "workflow-call-inputs",
+          "sha256": "f5a5a6fee75fda3c715dfe0ad97c324b88fe65934fc0948ff2cde8325df72606",
+          "bytes": 535,
+          "positive_first": false
+        }
+      ],
+      "distinct_sessions": 76
+    },
+    "library": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "3e34e241a029a5b5d2df5a3e81be8934af0daeb05883982c6aab3ed9b5c53902",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "5e467ff8836d001e2e07555c23f61bad758279681b34fe1edacb9f1717981efa"
+      },
+      "package": {
+        "collection_commit": "c5333d9d48acfe654cae2043e0eaae7d531e3938",
+        "skills": 37,
+        "files": 368,
+        "sha256": "d57a94a3015fa2c97ffff0625150211270617eff3cadb8e836f98ca2d1172356",
+        "library": true,
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+      "available_entrypoints": 1,
+      "checked_entrypoints": [
+        {
+          "name": "skill-library",
+          "sha256": "2decf1882f9d2c81ab70f6a0d0065544db5ab37c57b10e0a65e92abde1cb8d60",
+          "bytes": 887,
+          "positive_first": false
+        }
+      ],
+      "distinct_sessions": 4
+    }
+  }
+}

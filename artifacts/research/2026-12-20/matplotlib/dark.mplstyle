@@ -1,0 +1,17 @@
+figure.facecolor: "#1e1e1e"
+figure.edgecolor: "#1e1e1e"
+axes.facecolor: "#1e1e1e"
+legend.facecolor: "#1e1e1e"
+savefig.facecolor: "#1e1e1e"
+axes.edgecolor: white
+axes.labelcolor: white
+xtick.color: white
+ytick.color: white
+text.color: white
+lines.color: white
+patch.edgecolor: white
+boxplot.boxprops.color: white
+boxplot.whiskerprops.color: white
+boxplot.capprops.color: white
+boxplot.flierprops.markeredgecolor: white
+boxplot.medianprops.color: orange

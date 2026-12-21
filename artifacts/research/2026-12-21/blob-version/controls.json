@@ -1,0 +1,74 @@
+{
+  "faults_detected": {
+    "reuse": [
+      "test_existing_bytes_or_nonzero_position_rejected_before_fetch"
+    ],
+    "offset": [
+      "test_existing_bytes_or_nonzero_position_rejected_before_fetch",
+      "test_existing_bytes_or_nonzero_position_rejected_before_fetch",
+      "test_existing_bytes_or_nonzero_position_rejected_before_fetch"
+    ],
+    "wildcard": [
+      "test_invalid_etag_rejected_before_fetch"
+    ],
+    "unconditional": [
+      "test_etag_on_every_range"
+    ],
+    "wrong_version": [
+      "test_etag_on_every_range"
+    ],
+    "swallowed_error": [
+      "test_interrupted_readinto_on_an_empty_destination"
+    ]
+  },
+  "mutation_script_sha256": "fb1ef183313b27fc6d9d5ace1251ce5de6e65748a5ca979acd564b0d8a0e8ac7",
+  "azurite_version": "3.38.0",
+  "prior_stale_tail": true,
+  "prior_tree": "ba230a8b18aab8b21d1abc4d7267aa6bfaf975e8",
+  "observations": {
+    "async": {
+      "deleted": true,
+      "metadata": true,
+      "prefixes": [
+        "a/",
+        "folder/"
+      ],
+      "range": true,
+      "readinto": true
+    },
+    "empty": true,
+    "mid_transfer": 412,
+    "original_preserved": true,
+    "stale_etag": 412,
+    "stale_tail": false,
+    "successful_replacement": true
+  },
+  "supplemental_files": {
+    "emulator.py": "15a362b4a36040e6c06be1f91704f7b29d3e37c483688c60e798f44b04d36078",
+    "package-lock.json": "81ad6a41e8acfe78cc7ed9b6294dcb5b865b295100b16461e195931f8e77a2e8",
+    "package.json": "3bd66d56b984d70890568318b92da104ace04c56f88c69ff488af274f6287ab5"
+  },
+  "layouts": {
+    "direct": {
+      "portable": 94,
+      "manifest_sha256": "43a874735a243dcc7e307001dc55c6f60a61310b311034afa372f148ca80c5e5",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md"
+      ]
+    },
+    "library": {
+      "portable": 94,
+      "manifest_sha256": "6250077259305070db91efd82b021acafa571801d984482f3ebd9ba98a083d89",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md"
+      ]
+    },
+    "inline": {
+      "portable": 94,
+      "manifest_sha256": "f36211023492c94ace5436cf8b1ae49cf71525b17712ec5a07145ebfbed3d80e",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md"
+      ]
+    }
+  }
+}

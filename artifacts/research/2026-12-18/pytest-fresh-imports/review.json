@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "4624cbd9f320538e24744c29b78723187ea67099",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "11c0ffc4f3135507049bbd29ab40594c63270a52cfd2b733ec1f63db7814e003",
+    "included/improved/skills/pytest-required-cases/scripts/require_cases.py": "0b823b4924a981975acd85525336f2b58e4bf269ed21c6539f4a9e1e8eb23f1e",
+    "included/improved/skills/pytest-required-cases/SKILL.md": "f8dcce4b84b505b8adc93055a74f9a4a9704e50029676a878d42ae5deed22337",
+    "included/improved/skills/pytest-split-coverage/SKILL.md": "13128635667c33c1fba969edb7cf8a60b158af39fcf6b84bfcf615368a2342f1",
+    "included/improved/skills/tdd-workflow-current/SKILL.md": "8061eef4ea64d3a86db072b1baf881185d1018cc11236fd5894aa22800105f34",
+    "included/improved/skills/verification-loop-shell-status/SKILL.md": "9d474f9577a9038f88a2466ece193b51bf1ee151ce92ea41a1b35972a6e012df",
+    "tests/test_skill_contract_examples.py": "a380995cddfac8b1193f34653db04cdfb4b23e3fc9e3b316750472d240470a44"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "9ff890b5d3f179cd45dc500d35f05a6ebab74715a11f3e3e902389d00be33eda",
+    "included/improved/skills/pytest-required-cases/scripts/require_cases.py": "6e8b342d3fd4055bc35a8f4ca82f5908766f40dd7a5fe838f0b1eaf1729053dc",
+    "included/improved/skills/pytest-required-cases/SKILL.md": "53daa7f5f1da388b78e81291cecbfb102dfab1c979ce1445f439cb586b1b7743",
+    "included/improved/skills/pytest-split-coverage/SKILL.md": "bcbc291ad96be0a30d6cd34b77b8aff3e4c999bea99ff98f4130365e149917b1",
+    "included/improved/skills/tdd-workflow-current/SKILL.md": "fa5008034e0b0b29b55b821c287f69d9de6da69864e962ca12cde7ee645dface",
+    "included/improved/skills/verification-loop-shell-status/SKILL.md": "33daeefc80a2f5b119390c8b844fb7c2326f282ef8f51ace84227489190d0cda",
+    "tests/test_skill_contract_examples.py": "04707e6b891f89897a71e45e1caa4c16f2e5041647abecaa2407f4139e4c370e"
+  },
+  "artifacts": {
+    "README.md": "8cec3ccd19b254a2e5313c9116b193cd02369179458061ba9accde62f8607b00",
+    "matrix.json": "818b4ec697929236208a7968a2307b52a4d7ee95ef3a249a34b6a98ed13b234d",
+    "probe.py": "33a0810fde7d682ee93af6308c5b7825f72958b0e7665c5316076eebd59ee1ce"
+  },
+  "sources": [
+    {
+      "native_url": "https://docs.pytest.org/en/stable/how-to/usage.html",
+      "native_result_sha256": "d245bbd82e0c8c393dc396c381ee7c432fec338b023db5a0564b5fd76ee40a11",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "native_url": "https://pybind11.readthedocs.io/en/stable/advanced/exceptions.html",
+      "native_result_sha256": "1b504fb8e0002f10e94d8c77dd211dbf8f2811bd8add9ae6910e1da3abb19afc",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "native_url": "https://pybind11.readthedocs.io/en/stable/advanced/functions.html",
+      "native_result_sha256": "3d6088a0a1aea5a32e1537138fee90d8e5890d738a4577ed491ffc6423a77883",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "research": {
+    "strmt7-ome-zarr-c-agents-skills-immutable-parity-proof-skill-md": {
+      "SKILL.md": {
+        "sha256": "e6b006fa3476731529ad0cab8fb98475112df82a1d04a46f0a5b53ea90c86c03",
+        "status": "reviewed",
+        "review_scope": "Reviewed the complete entrypoint. Retain the frozen reference and side effect checks. The snapshot verifier and native scan are project-local. Add independent processes, input isolation and proof of which backend executed."
+      }
+    },
+    "strmt7-ome-zarr-c-agents-skills-pybind11-runtime-parity-skill-md": {
+      "SKILL.md": {
+        "sha256": "3c67514f9d4048263a9c14443b872893bc294bfbd10c37d6faea198dd8184ddf",
+        "status": "reviewed",
+        "review_scope": "Reviewed the full retirement notice, exception direction, truth values, lifetimes, iterator protocol and import restrictions. This is a migration reference only. The architecture and path policy apply to the source project."
+      },
+      "references/official-guidance.md": {
+        "sha256": "e91d39f5e7e8d14ce01a9027742c78a08294407a447b4859e91ac1681821e249",
+        "status": "reviewed",
+        "review_scope": "Reviewed all guidance and both cited upstream pages. Confirmed callback exception direction and type-dependent None behavior. The GIL, destructor and iterator advice still needs a native fixture for runtime qualification."
+      }
+    }
+  },
+  "model_attempts": 0
+}

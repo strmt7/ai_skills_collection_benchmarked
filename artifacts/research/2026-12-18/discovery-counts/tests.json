@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_windows_baseline.py": "3148dae23910cdfd0c4ce1e5a384473e5a1c0bbb64f83a4b6582911637ba7b37"
+  },
+  "outcomes": {
+    "tests.test_windows_baseline.test_baseline_runs_only_on_main_with_read_only_checkout": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_windows_baseline.test_discovery_step_rejects_bad_evidence_without_printing_private_data": [
+      "passed",
+      "skipped"
+    ],
+    "tests.test_windows_baseline.test_push_filters_cover_every_qualified_context_source": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

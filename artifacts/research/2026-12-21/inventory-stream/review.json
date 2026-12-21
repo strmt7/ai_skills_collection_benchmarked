@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "tested_source_tree": "bd63a6840a4f2ff63af76218a716207ddc2af321",
+  "source_sha256": {
+    "tools/_trial_rpc.py": "a52538fca995141dee42370707a22afcefa226ed73d8fa2c2876066bc890c7ff",
+    "tests/test_skill_inventory.py": "e9e6fcc5b50bee07ca0effe72337d06041ee1ab8c355d920dce16676921c7731",
+    "tests/test_trial_rpc.py": "75a91a1fc477f84d68519426a5b33def6fbd3ada7cb9b02b2dbbf257fc49e28c",
+    "tests/test_trial_context.py": "80771e5ae8a719f47d9aa8dd1f1cba34495a31c3a2560d1fb38e686c1e85a247",
+    "tests/test_trial_signin.py": "96d6ae2126be25e9d806d15fe5f7b4d62cdeb34090bae90a0ef012a828d95f26",
+    "tests/test_native_trial_boundary.py": "7f4b58957244edf7ef702f1cbf6eb64ed48381703a662472e51994b4704847ee",
+    "tests/test_native_trial_runner.py": "d9a794762b5a364f5365c14545ca24441bed765202fc0adbd59ff3a474ce99a4",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "toolchains/bootstrap/codex.json": "e60badfeee31ea964a06a346d040e55e4d349cfa596aab4536838a5755af10e0",
+    "tools/qualify_skill_inventory.py": "d66465142d54721e848b30216a74a3a982ec510e9503e4737b9a196f265f94e9",
+    "tools/_lib_b/__init__.py": "b4919932818ddea16dd8695b282e3c8e0708bb0c89f5ab4d41adacf3e83878f9",
+    "tools/_lib_b/io_utils.py": "f8baf361b5695bd7c1458234ba4f74a307e56ee9d1fc69dc095118010e91e31c",
+    "tools/_trial_catalog.py": "36906f720b06cda62c2bf5966ef94889f636ed020ecc0ed24612d38d5c50ac02",
+    "tools/_trial_collection_policy.py": "73150c139d5b46117b2bc0531947e342db17ddcc58c260b6e142ec07701fc0c6",
+    "tools/_trial_context.py": "cfd0a51fd2f2583c07a24909df5194b48f6bd0f6767e3899f877d245f49dafff",
+    "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+    "tools/_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+    "tools/_trial_protocol.py": "dd65ef1ab2ca50003504647ba14f9fb7b6fcbffcd2f8c4777dba940cc2c5e885",
+    "tools/_trial_provider.py": "6d3d0cf5c5fdc22c49ec01e538b14a9f26080b564ba351c9d67858347ceb9c21",
+    "tools/_trial_signin.py": "5bd32262956233eae261e98d888a95a40a40bc9d098983e12da70a461f70cfc9",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+    "tools/_windows_appcontainer.py": "57e23120b6da5ab1391f68c054382164236cbe31846482a3aaa17856d069a3fd",
+    "tools/_windows_directory_reader.py": "b6037f8801f2f1b2f5f7939f4a90eb155c6f5f416107ad87698f1164047e8169",
+    "tools/_windows_owned_python.py": "acf5b4e2d94758065cef125e5d6386ff741fe75e80bde2e66e0e67ac5e4a2651",
+    "tools/_windows_storage_budget.py": "3ab9e8b4e864a463280aa936e6cb1464db9a7d56710b4cec9f6dc0c8d931451a",
+    "tools/_windows_submission_reader.py": "27cd274f560c34c1101ccb1a5d0d2f1a7b4806a587ec90799475cb689bda42ba",
+    "tools/_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+    "tools/_windows_trial_profile.py": "25fe05155936edcaf9293ae0c8097dae32bdc57466578af15513763ce1e6b12b",
+    "tools/qualify_trial_context.py": "4593fe8a5d3602f32a5f483a9eb3850466bb0cac352bb8a2e8135fce70e427e0"
+  },
+  "artifacts": {
+    "controls.json": "6bb9cb60835b9a71d5c620bc126341694ccac6e8bed9b70529e6c072c8de2396"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_skill_inventory.py tests/test_trial_rpc.py tests/test_trial_context.py tests/test_trial_signin.py tests/test_native_trial_boundary.py tests/test_native_trial_runner.py",
+  "platforms": {
+    "Windows": {
+      "passed": 424
+    },
+    "Linux": {
+      "passed": 380,
+      "skipped": 44
+    }
+  },
+  "scope": "Isolated Python 3.14.11 checks. The 44 Windows-only tests skipped on Linux passed on Windows. The separate Windows Python 3.14.10 anonymous preflight detected 35 outside user skills and correctly refused an empty baseline. No signed-in trial, inference or comparison."
+}

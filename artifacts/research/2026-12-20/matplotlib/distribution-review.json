@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "f7a8484dc81f07590db8c44763a4ed601a44a2f6",
+  "source_sha256": {
+    "data/improvement_ledger_reviews/k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md.json": "8efb6256e37fed7ae6c5ce485562a9b0b3db39e709ad9b2d15e924e7a20d9cd2",
+    "artifacts/research/2026-12-20/matplotlib/README.md": "125fed5f053b0d212edf5a2fdf5306204380988261eeeb812bf643881caafc88",
+    "artifacts/research/2026-12-20/matplotlib/distributions.py": "88b6a3617bf403427d4b776593f6b94063ef5aed259160acea717c388036f31f",
+    "artifacts/research/2026-12-20/matplotlib/dark.mplstyle": "93ecb2bfa6bec6042e84ddcdd76e7af448f9f5a44c07121b2e79e60cff262f13",
+    "artifacts/research/2026-12-20/matplotlib/verify_distributions.py": "75e66e8ca9cb37292eb0b8d4f7b584a49433b71f9016c437ff56fdd8483aac3e",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_testgeneval_guidance.py": "b43ae56441c23ba6f586f32d9694527996cbe9bc7a0fbf9af30dcead4689e7b7",
+    "tests/test_catalog_validator_contracts.py": "2aa6127df6bc5591fcded9eeec1705da6e89d1d6b58a063868c422e18b6d58be",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/manage_improvement_ledger.py": "de80f5da4c483764e1508715896001bebea63f099043edd0cb3a2e9d864f68c3"
+  },
+  "artifacts": {
+    "distribution-checks.json": "cd469a56c5e3769f36a9bff0b177a99ce9ce0f238b4cf8fe10f1b046829fc128"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_improvement_ledger.py tests/test_testgeneval_guidance.py tests/test_catalog_validator_contracts.py",
+  "platforms": {
+    "Windows": {
+      "passed": 116
+    },
+    "Linux": {
+      "passed": 116
+    }
+  },
+  "scope": "Run python -I -B artifacts/research/2026-12-20/matplotlib/verify_distributions.py with the locked development and report dependencies. Both hosts checked per-bin probability mass, density against statistics.NormalDist, constant and singleton samples, unequal scales, invalid input, style reload, PNG output and cleanup after draw failure. Also ran the guide snippet under Agg, checking medians, labels, output dimensions and figure cleanup. No visual or model performance claim."
+}

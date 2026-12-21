@@ -143,6 +143,41 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(list(self.root.glob(".makefile-*")), [])
 
     @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_failed_configuration_cannot_replace_the_last_dependency_graph(self) -> None:
+        src = self.root / "src"
+        header = src / "price.h"
+        header.write_text("#define PRICE 7\n", encoding="utf-8")
+        (src / "main.cpp").write_text(
+            '#ifdef BROKEN\n#error failed variant\n#else\n#include "price.h"\n#endif\nint main(){return PRICE;}\n',
+            encoding="utf-8",
+        )
+        self.assertEqual(self.generate().returncode, 0)
+        self.assertEqual(self.make().returncode, 0)
+        self.assertEqual(self.executable().returncode, 7)
+        dependencies = self.root / "build/.obj/src/main.cpp.d"
+        before = dependencies.read_bytes()
+        self.assertIn(b"price.h", before)
+        failed = self.make("CPPFLAGS=-DBROKEN")
+        self.assertFalse(dependencies.with_suffix(".d.tmp").exists())
+        self.assertEqual(dependencies.read_bytes(), before)
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("failed variant", failed.stderr)
+        header.write_text("#define PRICE 19\n", encoding="utf-8")
+        self.assertEqual(self.make("-q").returncode, 1)
+        self.assertEqual(self.make().returncode, 0)
+        self.assertEqual(self.executable().returncode, 19)
+        self.assertEqual(self.make("-q").returncode, 0)
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_executable_name_cannot_collide_with_object_directory(self) -> None:
+        (self.root / "src/main.cpp").write_text("int main(){return 11;}\n", encoding="utf-8")
+        self.assertEqual(self.generate("--name", "obj").returncode, 0)
+        build = self.make()
+        self.assertEqual(build.returncode, 0, build.stderr)
+        self.assertEqual(self.run_command([str(self.root / "build/obj")]).returncode, 11)
+        self.assertEqual(self.make("-q").returncode, 0)
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
     def test_runtime_flags_reach_compilation_and_linking(self) -> None:
         source = (
             "#include <iostream>\n#include <omp.h>\nint main(){long long sum=0;\n"
@@ -209,6 +244,172 @@ class GeneratorTests(unittest.TestCase):
         self.assertNotEqual(invalid.returncode, 0)
         self.assertIn("cpp-control-invalid", invalid.stderr)
         self.assertNotEqual(self.make("test").returncode, 0)
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_removed_source_and_backdated_replacement_change_the_program(self) -> None:
+        main = self.root / "src/main.cpp"
+        main.write_text("int value; int main() { return value; }\n", encoding="utf-8")
+        extra = self.root / "src/set.cc"
+        extra.write_text("extern int value; int x = (value = 7);\n", encoding="utf-8")
+        self.assertEqual(self.generate().returncode, 0)
+        self.assertEqual(self.make().returncode, 0)
+        self.assertEqual(self.executable().returncode, 7)
+        unchanged = self.root / "build/.obj/src/main.cpp.o"
+        before = unchanged.stat().st_mtime_ns
+
+        extra.unlink()
+        self.assertEqual(self.make("-q").returncode, 1)
+        failed = self.make("LDFLAGS=-Wl,--cpp-control-invalid")
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertEqual(self.make("-q").returncode, 1)
+        self.assertEqual(self.make().returncode, 0)
+        self.assertEqual(self.executable().returncode, 0)
+
+        extra.write_text("extern int value; int x = (value = 11);\n", encoding="utf-8")
+        os.utime(extra, (100, 100))
+        self.assertEqual(self.make().returncode, 0)
+        self.assertEqual(self.executable().returncode, 11)
+        self.assertEqual(unchanged.stat().st_mtime_ns, before)
+        self.assertEqual(self.make("-q").returncode, 0)
+
+        main.unlink()
+        extra.unlink()
+        self.assertNotEqual(self.make().returncode, 0)
+        self.assertEqual(self.make("clean").returncode, 0)
+        self.assertFalse((self.root / "build").exists())
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_partial_flag_change_does_not_mark_other_objects_current(self) -> None:
+        src = self.root / "src"
+        (src / "main.cpp").write_text("int other(); int main(){return other()+VALUE;}\n", encoding="utf-8")
+        (src / "other.cc").write_text("int other(){return VALUE;}\n", encoding="utf-8")
+        self.assertEqual(self.generate().returncode, 0)
+        first = "CPPFLAGS=-DVALUE=2"
+        second = """CPPFLAGS=-DVALUE=6 -DTEXT='"a b"'"""
+        self.assertEqual(self.make(first).returncode, 0)
+        self.assertEqual(self.executable().returncode, 4)
+        self.assertEqual(self.make("-q", second).returncode, 1)
+        self.assertEqual(self.make("-n", second).returncode, 0)
+        self.assertEqual(self.make("-q", first).returncode, 0)
+
+        partial = self.make(second, "build/.obj/src/main.cpp.o")
+        self.assertEqual(partial.returncode, 0, partial.stderr)
+        self.assertEqual(self.make("-q", second).returncode, 1)
+        completed = self.make(second)
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(self.executable().returncode, 12)
+        self.assertEqual(self.make("-q", second).returncode, 0)
+        self.assertEqual(self.make(first).returncode, 0)
+        self.assertEqual(self.executable().returncode, 4)
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_failed_link_never_publishes_partial_or_stale_output(self) -> None:
+        main = self.root / "src/main.cpp"
+        main.write_text("int main(){return 7;}\n", encoding="utf-8")
+        self.assertEqual(self.generate().returncode, 0)
+        # A compiler driver that can fail after opening its output or return
+        # success without producing anything. Compilation always uses real GCC.
+        (self.root / "driver.sh").write_text(
+            "compiler=$1\nshift\n"
+            "for arg do\n"
+            '    if [ "$arg" = "-c" ]; then exec "$compiler" "$@"; fi\n'
+            "    output=$arg\n"
+            "done\n"
+            'case "$LINK_MODE" in\n'
+            '    partial) printf incomplete > "$output"; exit 42 ;;\n'
+            "    empty) exit 0 ;;\n"
+            '    invalid) printf incomplete > "$output" ;;\n'
+            '    *) exec "$compiler" "$@" ;;\n'
+            "esac\n",
+            encoding="utf-8",
+        )
+        driver = f'CXX=sh driver.sh "{CXX}"'
+        self.environment["LINK_MODE"] = "normal"
+        built = self.make(driver)
+        self.assertEqual(built.returncode, 0, built.stderr)
+        binary = self.root / "build/demo"
+        original = binary.read_bytes()
+        self.assertEqual(self.executable().returncode, 7)
+        main.write_text("int main(){return 11;}\n", encoding="utf-8")
+        self.environment["LINK_MODE"] = "partial"
+        failed = self.make(driver)
+        self.assertNotEqual(failed.returncode, 0)
+        self.assertIn("42", failed.stderr)
+        self.assertTrue(binary.is_file())
+        self.assertEqual(binary.read_bytes(), original)
+        self.assertEqual(self.make("-q", driver).returncode, 1)
+        self.assertFalse((self.root / "build/demo.cmd").exists())
+        staged = self.root / "build/.obj/.link-demo"
+        self.assertFalse(staged.exists())
+
+        # Simulate debris left by a hard interruption before the next link.
+        for mode in ("empty", "invalid"):
+            staged.write_bytes(b"unfinished")
+            staged.chmod(0o755)
+            self.environment["LINK_MODE"] = mode
+            result = self.make(driver)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Linker did not produce an executable", result.stderr)
+            self.assertEqual(binary.read_bytes(), original)
+            self.assertFalse(staged.exists())
+        self.environment["LINK_MODE"] = "normal"
+        self.assertEqual(self.make(driver).returncode, 0)
+        self.assertEqual(self.executable().returncode, 11)
+        self.assertEqual(self.make("-q", driver).returncode, 0)
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_local_link_inputs_relink_without_recompilation(self) -> None:
+        (self.root / "src/main.cpp").write_text("int value(); int main(){return value();}\n", encoding="utf-8")
+        self.assertEqual(self.generate().returncode, 0)
+        archiver = self.run_command([str(CXX), "-print-prog-name=ar"])
+        self.assertEqual(archiver.returncode, 0, archiver.stderr)
+        main_object = self.root / "build/.obj/src/main.cpp.o"
+        for library in ("value.a", "value.o"):
+            with self.subTest(library=library):
+                args = [f"LDLIBS={library} -lm"]
+                before = None
+                for code in (7, 11):
+                    (self.root / "value.cpp").write_text(f"int value(){{return {code};}}\n", encoding="utf-8")
+                    compiled = self.run_command([str(CXX), "-c", "value.cpp", "-o", "value.o"])
+                    self.assertEqual(compiled.returncode, 0, compiled.stderr)
+                    if library.endswith(".a"):
+                        archived = self.run_command([archiver.stdout.strip(), "rcs", library, "value.o"])
+                        self.assertEqual(archived.returncode, 0, archived.stderr)
+                    self.assertEqual(self.make("-q", *args).returncode, 1)
+                    linked = self.make(*args)
+                    self.assertEqual(linked.returncode, 0, linked.stderr)
+                    self.assertEqual(self.executable().returncode, code)
+                    self.assertEqual(self.make("-q", *args).returncode, 0)
+                    if before is None:
+                        before = main_object.stat().st_mtime_ns
+                    else:
+                        self.assertEqual(main_object.stat().st_mtime_ns, before)
+                (self.root / library).unlink()
+                self.assertNotEqual(self.make(*args).returncode, 0)
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_link_only_flags_and_failed_rebuilds(self) -> None:
+        (self.root / "src/main.cpp").write_text("int main(){return 0;}\n", encoding="utf-8")
+        self.assertEqual(self.generate().returncode, 0)
+        self.assertEqual(self.make().returncode, 0)
+        obj = self.root / "build/.obj/src/main.cpp.o"
+        before = obj.stat().st_mtime_ns
+        invalid = "LDFLAGS=-Wl,--cpp-control-invalid"
+        self.assertNotEqual(self.make(invalid).returncode, 0)
+        self.assertEqual(self.make("-q", invalid).returncode, 1)
+        for args in (["LDFLAGS=-s"], ["LDFLAGS=-s", "LDLIBS=-lm"], []):
+            self.assertEqual(self.make("-q", *args).returncode, 1)
+            linked = self.make(*args)
+            self.assertEqual(linked.returncode, 0, linked.stderr)
+            self.assertEqual(self.make("-q", *args).returncode, 0)
+            self.assertEqual(obj.stat().st_mtime_ns, before)
+        obj.with_suffix(".d").unlink()
+        self.assertEqual(self.make("-q").returncode, 1)
+        self.assertEqual(self.make().returncode, 0)
+        self.assertTrue(obj.with_suffix(".d").is_file())
+        self.assertNotEqual(self.make("CXXFLAGS=-fflag-that-does-not-exist").returncode, 0)
+        self.assertEqual(self.make().returncode, 0)
+        self.assertEqual(self.executable().returncode, 0)
 
 
 if __name__ == "__main__":

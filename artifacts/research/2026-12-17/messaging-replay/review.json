@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-17",
+  "prior_candidate_tree": "1b5dcab5a8cd5230f67de8f53a5cde917b6e6360",
+  "package_source_tree": "99f4e0b06925d7952ce7b527a05fd4da67ae5cfd",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "9ff890b5d3f179cd45dc500d35f05a6ebab74715a11f3e3e902389d00be33eda",
+    "included/improved/skills/azure-eventhub-python/SKILL.md": "1ffad8cabbade89d4d7f878cbf3b655342253bcf182b98ae341ec32bb3eb90fc",
+    "included/improved/skills/azure-eventhub-python/examples/check_offline.py": "e55d7588603f4f7ca3532fb2e40244a2493e544761d9763bcddd083cf3bfca8a",
+    "included/improved/skills/azure-eventhub-python/examples/send.py": "d85e55d8e7d74d9531d451d9ffeaf524c17342a10ea20aa6052c84c02afa244d",
+    "included/improved/skills/azure-eventhub-python/references/recovery.md": "0f9a3a1b66a4a12bf99e82ec64c2b674bfffb4a726d83e7fce591e4ab31f09d4",
+    "included/improved/skills/azure-servicebus-python/SKILL.md": "1c060897ec0c24b7ff299360e7955f98cb520fbdfd211aa275145ff7c0c56897",
+    "included/improved/skills/azure-servicebus-python/examples/check_offline.py": "3d29646eec86809cd5111946e7022d4121f63266135f6ce4eb2a7fbdd780ac4b",
+    "included/improved/skills/azure-servicebus-python/examples/delivery.py": "2ae78e64fed7e3e38100883df54547d7bfdc4ae7a5c2042799867b61f57fd09e",
+    "included/improved/skills/azure-servicebus-python/references/recovery.md": "189420323b1fa1069bf48ba9fb49aba0c7ca93c2910f0609547da7e2d7e38441"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "da0a81bb04cbb2866d4c405b5e4d60018c1a20142d367ffb991f4a40520cbd59",
+    "included/improved/skills/azure-eventhub-python/SKILL.md": "817e635af2a19e00d6e32ca0ffc0f9455e31f28ced32d24dcc72ce383199b615",
+    "included/improved/skills/azure-eventhub-python/examples/check_offline.py": "1f0594cb670dc9793ab0ef254b0ef8305cc5f00562ecbba3ad01922a26657fe7",
+    "included/improved/skills/azure-eventhub-python/examples/send.py": "156d558a3bce0de294b3380698d7490e2cf047d86a0591caee5af6b02e68873b",
+    "included/improved/skills/azure-eventhub-python/references/recovery.md": "99696ca5d303f436f1433bcdb1ac6874839196f8ea2ef846d1c4f6f107400c24",
+    "included/improved/skills/azure-servicebus-python/SKILL.md": "7237f438def3af67e1a9f13a7b0ac18f345462b22eb35ad2cdee32b155bd7d55",
+    "included/improved/skills/azure-servicebus-python/examples/check_offline.py": "959b6bf145d6db6caea8df4b47c6f073633c060752c6b98ba4f41bf83c348ec1",
+    "included/improved/skills/azure-servicebus-python/examples/delivery.py": "1a6d6734545e6fafcbc3874275c8924f3e99471301bb1f9f80bacbcd3dbc0f4c",
+    "included/improved/skills/azure-servicebus-python/references/recovery.md": "a6889612f1a33291e791853c6a1dfb09f75b7169de2b0ebde7aa2544ad0efc9c"
+  },
+  "artifacts": {
+    "README.md": "187d9f34e70f13efdd33fb91690b00cf05d91cb5b929222050c30b88fbe689d6",
+    "matrix.json": "87dc25fbf57ff60c63d3089b9b7b2021926e7a04beb6024e03dc9c848cba53b7",
+    "check_delivery.py": "0114c8585076bb5cb030c360f6a15fc6c9a0e9e51e2f6a872b47999664e20e5c"
+  },
+  "control_inputs": {
+    "tests/test_eventhub_delivery.py": "4f2d20a675e161dc10a6f67a7d0afe90576469c287a12c39b7aa0b311b137a4c",
+    "tests/test_servicebus_delivery.py": "644f657a70c6278299f695f453452563e0ad8208de4f76af9033d3ce95dd4321"
+  },
+  "sources": [
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/event-hubs/event-processor-balance-partition-load",
+      "native_result_sha256": "e71d25d796964f0c5ba7dd3c2e1d40d5ba60ddecb0f8bcc1368c18cd5fbd08fb",
+      "provider_version": "0.9.6+catalog.portable1"
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement",
+      "native_result_sha256": "4fa35bd4b84f8ea49005bd4e4b91a3b8d84b5f56ed27dbaa0bc80812b84b5f09",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

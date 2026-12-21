@@ -57,8 +57,10 @@ matched the collected bytes before and after grading.
 | Authors' reference solution | 35/35 | 6/6 | 1.0 |
 | Empty graph | 6/35 | 0/6 | 0.0 |
 
-The pinned CTRF plugin groups parameterized cases by test function and keeps
-each group's last outcome. Keep its grouped reward and the full pytest case
+The pinned CTRF plugin groups parameterized cases by test function. A group
+passes only if all cases pass. The first skip or failure determines the group
+outcome, with setup errors counted as failures. A later pass cannot erase
+an earlier failure. Keep the grouped reward and the full pytest case
 counts. The verifier checks the graph outputs and does not call the requested
 `parse_script` function. These limits apply to any interpretation of this
 task's reward. The exposed task and oracle are excluded from untouched
@@ -72,22 +74,43 @@ the frozen 35-case inventory. BenchFlow 0.10.1 installed from 141 locked Linux
 wheels and validated the tagged package. The verifier replay used its
 publisher Python 3.12.8 image in network-disabled leases and seven pinned
 Python wheels. The producer and grader used separate leases. The task's
-system Graphviz package was outside this replay's environment. [SkillsBench
+system Graphviz package was missing from the first six controls. A separate
+[offline replay with Graphviz](../artifacts/research/2026-12-18/graphviz-replay/observations.json)
+used the same base image, task and wheels. [SkillsBench
 v1.1](https://github.com/benchflow-ai/skillsbench/releases/tag/v1.1) ·
 [BenchFlow 0.10.1](https://pypi.org/project/benchflow/0.10.1/)
 
 | Control | Individual pytest outcomes | Grouped CTRF outcomes | Official reward |
 | --- | --- | --- | ---: |
-| Publisher oracle | 35 passed | 6 passed | 1.0 |
+| Reference output as written, with system Graphviz | 35 passed | 6 passed | 1.0 |
+| Reference output as written, without system Graphviz | 30 passed, 1 failed, 4 skipped | 4 passed, 1 failed, 1 skipped | 0.667 |
+| JSON alone | 30 passed, 1 failed, 4 skipped | 4 passed, 1 failed, 1 skipped | 0.667 |
+| DOT source copied to the expected filename, alone | 4 passed, 31 errors | 1 passed, 5 failed | 0.167 |
+| JSON plus that renamed DOT source | 35 passed | 6 passed | 1.0 |
 | Empty submission | 31 errors, 4 skipped | 5 failed, 1 skipped | 0.0 |
 | Grader dependencies unavailable | Pytest did not run | Report missing | Unscored |
 
-The dependency failure wrote `0` and the verifier exited zero. Only the
-empty submission produced a corresponding scored test report. The oracle
-produced `dialogue.json` and `dialogue.dot`, and earned full reward with no
-`solution.py` in its captured submission. The original task asks for that
-file, so its native reward is insufficient evidence of parser implementation.
-Treat the task as an evaluator control. [Tagged replay evidence](../artifacts/research/2026-11-25/skillsbench-v1-1-grading/review.json)
+The [November capture](../artifacts/research/2026-11-25/skillsbench-v1-1-grading/review.json)
+reported full reward with `dialogue.dot`. The [December replay](../artifacts/research/2026-12-18/publisher-outputs/observations.json)
+could not reproduce that filename directly. The original producer exited
+successfully after reporting that `dot` was missing. It left `dialogue.json`
+and an extensionless `dialogue`. Copying the latter byte for byte to
+`dialogue.dot` reproduced full reward. That intervention is a diagnostic
+control. The earlier capture does not establish how its file was created.
+
+None of these submissions included the requested `solution.py`. Even full
+reward cannot establish parser implementation. The unavailable grader also
+exited successfully and wrote `0`, but produced no CTRF report. Keep this
+task for evaluator checks only.
+
+In two independent offline runs with the required system executable installed,
+the unmodified producer wrote identical `dialogue.dot` and `dialogue.json`
+files. Both outputs reached the verifier under
+their original names with matching lengths and SHA-256 digests. The JSON
+was identical to the earlier control. The rendered DOT differed from the
+renamed source even though both received full reward. This resolves the
+environment discrepancy for the new replay. It does not reconstruct the
+November transfer or qualify an end-to-end BenchFlow model run.
 
 ## Verify captured reports
 
@@ -108,7 +131,9 @@ The checker emits the official grouped reward, the individual pytest counts
 and the raw report hashes. It preserves skips and errors in the native counts.
 The pinned CTRF reporter counts individual pytest errors as failures at the
 grouped level and can report a skipped group. The checker reconciles these
-outcomes with the frozen case inventory, short summary and terminal totals.
+outcomes with the frozen case inventory, progress percentages, short summary
+and terminal totals. [Reporter controls](../artifacts/research/2026-12-18/ctrf-outcomes/README.md)
+cover all ordered pairs and triples of pass, failure, skip and setup error.
 Missing, unsupported or contradictory reports return `unscored` and exit
 code 2. The three files must come from the same attempt. Keep the task,
 submission and environment receipts with them to establish that association.

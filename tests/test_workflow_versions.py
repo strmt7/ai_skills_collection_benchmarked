@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import ast
+import subprocess
+import sys
 from pathlib import Path
 
 import audit_workflow_versions as audit
@@ -22,6 +24,40 @@ def test_release_publishing_requires_manual_dispatch():
     path = Path(__file__).resolve().parents[1] / ".github/workflows/release.yml"
     workflow = yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
     assert set(workflow["on"]) == {"workflow_dispatch"}
+
+
+@pytest.mark.parametrize("fault", ["none", "missing", "empty", "duplicate", "directory"])
+def test_release_assets_are_complete_before_upload(tmp_path, monkeypatch, fault):
+    workflow = Path(__file__).resolve().parents[1] / ".github/workflows/release.yml"
+    steps = yaml.safe_load(workflow.read_text(encoding="utf-8"))["jobs"]["release"]["steps"]
+    validate, upload = steps[-2:]
+    assert upload["uses"].startswith("softprops/action-gh-release@")
+    assert upload["with"]["fail_on_unmatched_files"] is True
+    assert validate["shell"] == "python"
+    monkeypatch.chdir(tmp_path)
+    Path("dist").mkdir()
+    files = ("dist/example-1.tar.gz", "dist/example-1-py3-none-any.whl", "requirements-lock.txt", "coverage.xml")
+    for name in files:
+        Path(name).write_bytes(b"fixture")
+    patterns = upload["with"]["files"].splitlines()
+    assert sorted(p.as_posix() for pattern in patterns for p in Path().glob(pattern)) == sorted(files)
+    if fault == "missing":
+        Path(files[0]).unlink()
+    elif fault == "empty":
+        Path(files[-1]).write_bytes(b"")
+    elif fault == "duplicate":
+        Path("dist/example-2-py3-none-any.whl").write_bytes(b"another build")
+    elif fault == "directory":
+        Path(files[2]).unlink()
+        Path(files[2]).mkdir()
+    run = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", validate["run"]], capture_output=True, text=True, timeout=15, check=False
+    )
+    if fault == "none":
+        assert run.returncode == 0, run.stderr
+    else:
+        assert run.returncode == 1
+        assert "Expected one nonempty file" in run.stderr
 
 
 def test_dependency_maintenance_cannot_create_version_update_prs():

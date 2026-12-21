@@ -1,9 +1,11 @@
 """Run with python -B check_offline.py in an environment with azure-eventhub."""
 
+import asyncio
 import unittest
-from unittest.mock import Mock, call
+from unittest.mock import AsyncMock, Mock, call
 
 from azure.eventhub import EventData, EventDataBatch
+from consume import on_event_batch
 from send import send_bodies
 
 
@@ -35,6 +37,15 @@ class BatchingTests(unittest.TestCase):
                 self.assertEqual([len(batch) for batch in batches], [2, 1])
                 self.assertEqual(batches[0].size_in_bytes, self.limit)
 
+    def test_route_types_before_consumption(self) -> None:
+        for route in ({"partition_id": 0}, {"partition_key": False}, {"partition_key": b"tenant"}):
+            with self.subTest(route=route):
+                bodies = iter(["pending"])
+                with self.assertRaises(TypeError):
+                    send_bodies(self.producer, bodies, **route)
+                self.assertEqual(next(bodies), "pending")
+                self.assertFalse(self.producer.mock_calls)
+
     def test_empty_input(self) -> None:
         send_bodies(self.producer, [])
         self.assertEqual(self.producer.mock_calls, [])
@@ -55,6 +66,26 @@ class BatchingTests(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             send_bodies(self.producer, ["a", "b", "c"])
         self.assertEqual(self.producer.send_batch.call_count, 2)
+
+
+class CheckpointTests(unittest.IsolatedAsyncioTestCase):
+    async def test_list_reuse_during_first_write(self) -> None:
+        original = [EventData(body) for body in ("41", "42", "43")]
+        batch = original.copy()
+        context = AsyncMock()
+        written = []
+
+        async def commit(_context: object, event: EventData) -> bool:
+            written.append(event.body_as_str())
+            if len(written) == 1:
+                asyncio.get_running_loop().call_soon(batch.clear)
+                await asyncio.sleep(0)
+            return True
+
+        await on_event_batch(context, batch, commit=commit)
+        self.assertEqual(batch, [])
+        self.assertEqual(written, ["41", "42", "43"])
+        context.update_checkpoint.assert_awaited_once_with(original[-1])
 
 
 if __name__ == "__main__":

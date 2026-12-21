@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "c3af8ce9c2e5a0512099ac5fd25f356120a79c55",
+  "source_sha256": {
+    "tools/plan_paired_task_power.py": "3d79f97e81f9a2c3769c822b2fad0d926d0b76d680ac90cf3084152f6650481e",
+    "tests/test_plan_paired_task_power.py": "3973f973438b5f8d4ff723bf10e811426b5c7c5efcc5be0afbd68cc404c9d472",
+    "docs/agent-trial-protocol.md": "740015a1ed1e91e6facb9c3287f15c477a0d745a05823e5d54951b2c8177eb31",
+    "tests/test_analyze_paired_task_outcomes.py": "3982f6b43e68b6f0ffdf83fec8a0137deaa1392fc748272bd624ce1d61a8ddb3",
+    "tests/test_summarize_agent_trials.py": "229fc52135a0ebe9632bfb4a2477a7164403ff27e143424a28a4f9b2c3154bfa",
+    "tools/analyze_paired_task_outcomes.py": "280a4f29d0706bd44ad4bd3ad547214bdb6ae8807b03848f822746e71a34f4c0",
+    "tools/_paired_interval.py": "32889bc41a0fce78f1590170e36f4905626cf681e882352adb507d895ca957ae"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_plan_paired_task_power.py tests/test_analyze_paired_task_outcomes.py tests/test_summarize_agent_trials.py",
+  "platforms": {
+    "Windows": {
+      "passed": 263
+    },
+    "Linux": {
+      "passed": 262,
+      "skipped": 1
+    }
+  },
+  "scope": "Compared the combined rule with direct analyzer decisions across 511704 outcome and threshold combinations. Covered both directions, 1, 9, 20 and 35 tasks, every positive net-win threshold, three family error rates and three population margins. The 20-task tests also sum outcome probabilities independently for two controls. Linux skipped one optional reports test covered on Windows. Prospective planning only."
+}

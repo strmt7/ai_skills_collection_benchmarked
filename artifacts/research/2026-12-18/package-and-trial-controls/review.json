@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "48a14192d4474c5b8b1bd6c6a4cb58aa1090215f",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "e7c3e3bc2fcc2592a802485aa4d4b1ba79d4c4eb5a66c23f730122aed396252c",
+    "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json": "3608d1c5dc4909cf0de0877c1e01f4557c5c1f25fe1ddee1a8d93125f1841b26",
+    "docs/benchmark-execution-plan.md": "1b66219620dd00f317d5332c281d2dcc95ebf73f0418954cca89f07172f815fb",
+    "docs/installation.md": "de4244b6a8dfc1c157b770b8ae5503d3c25ded8459f6c5909172cfe2cb9d6157",
+    "docs/native-benchmark-controller.md": "ca0e614e0b48e4208c60976c42e41fe1ec372ba22c314d9667fd6317b277b455",
+    "docs/native-source-topology.md": "f94356dc43d24c114e0b142146aa401c31be714573839f7860bfa3b23dec914d",
+    "docs/skill-limitations.md": "1445369b5d8f3080c8f45ac7d3ae4f18043a06d4b974e325af6ca12a69dc2472",
+    "included/improved/skills/azure-pipelines-generator/NOTICE.md": "179a373a0bca92d959bb251f075df2f16791096d5a506bf09d835eef92e31b56",
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "196bfab3dba8df041b11ee0d3c58d160088a6847cec311ff584600820e845bc6",
+    "included/improved/skills/azure-pipelines-generator/docs/best-practices.md": "551acd167ccf0487075c837777d5d99a27942d77960fed1cb8948b125ac6bd25",
+    "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md": "df6da2b25b6e8cdce2fdf3905ce2873959c525f8c1f9b3066b14c1fb1a61259a",
+    "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md": "3f8db7b1582cc81620c97674768aafedd552e9a341e07c08cb026047830e996b",
+    "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md": "1db7dc046043534dc6117f7e538065fa7b96e7abf19cf85c35a8748fa841168f",
+    "included/improved/skills/azure-pipelines-generator/examples/dotnet-cicd.yml": "56ec44757485b1753a50769a2ceae23e048e71fb1c65e40c40791a59aa7374ae",
+    "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml": "552e62a201279922ab4fc7f99cb3ea0547c38c0dd67db7ca20211283fa1c2e0e",
+    "included/improved/skills/azure-pipelines-generator/examples/kubernetes-deploy.yml": "7670f724087b276959947f7e4d3d34dd43e83691007959b1939dc952356d5964",
+    "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml": "78d88469116b2384ba2148526eaf327cc04b88e00b6db08f95aed2aa42ff43f4",
+    "included/improved/skills/azure-pipelines-generator/examples/template-usage.yml": "6fc8a70001ae8c60b1f5c58e8bcab6e11e91fff8233681c143dba39d68d3b64c",
+    "included/improved/skills/azure-pipelines-generator/examples/templates/check-health.yml": "5e04baac8f54bb64eae263ad01c3e43fb0218b41991ab5df185cf0688fe37464",
+    "included/improved/skills/azure-pipelines-generator/examples/templates/deploy-template.yml": "7f45e040095988f4eaf9ff265fe4c664b1a98399e903726b62a5d875f3d05d1d",
+    "included/improved/skills/pytest-required-cases/SKILL.md": "4dae85020fcf0be8365652bc2866ef0773108f707f2942d8c2dc4aa4fb866935",
+    "included/improved/skills/pytest-split-coverage/SKILL.md": "cc71074de38e589ddfaf4564e5920322b6a8fd89b420146eaac5172720a5ed0b",
+    "included/improved/skills/pytest-split-coverage/scripts/partition.py": "f5693f1f91394a3c883ca599188e93d944236803626c60e0d5bb7a12e1be9f19",
+    "tests/test_azure_pipeline_examples.py": "1a276aa9d18b9e02612d0931362f8d03b51833e575bb9e53fd10ea322ed1aab6",
+    "tests/test_collect_testeval_submission.py": "f63e29029fe8e7c0bac9b281341f807140b387108d13c6ec886b131e4de0ee65",
+    "tests/test_grade_testeval_submission.py": "04a4b5b83dd82a23b3a952b165d7498cf986aab76f523abb7949f1c5c50d34a8",
+    "tests/test_installed_guides.py": "0c52b9ad3efd27fdcee42d81657a1e327f413f3655f52563a8d9fc524e2acb62",
+    "tests/test_native_trial_boundary.py": "b11de0545d32ce4c54fadfdbb27157881d0ed4bdac23acec265865f1902d89c0",
+    "tests/test_package_skills.py": "b6c4af0d2c1bef4a6d33b30bf0f6e8b8ae49cc0f87409c545f12d54ab7694812",
+    "tests/test_python_delivery.py": "28bd462e511867a76b2c48adabc196f10482c9731f00e1c6044b52f1b1278b17",
+    "tests/test_testeval_worker.py": "2d05424937e088ac80f21cd16a5e6002a48dbb9a6dc0b1d4f694c2f93e49af92",
+    "tests/test_trial_account_readiness.py": "f36a40740aa5f77b8fa8ca33694724fb60cbdf6ab9a3f5cb9a49d029e443f3f0",
+    "tests/test_trial_workspace_changes.py": "0e65ae506b06046e64e1fb10846b983d8cbef13fef43220aeb47cd9eac447c56",
+    "tests/test_validate_testeval_calibration.py": "f97fdb25b584c0df886e746cfb86d4d0d0b132b706130863c8f0f03fa3c54c88",
+    "tests/test_worker_discovery.py": "7b064a37f2a6a11aedab8a4ca9f2bde15b06887a68b3a5940f55273a92059dab",
+    "tools/_package_citations.py": "1e8faffc580ab89a85b30087c5cdcb3ec4f8fed512010ca6e7e34b31929e8765",
+    "tools/_package_library.py": "12a01096e38014f7e508847f8e89b3e0e7efe66f9d1859e409690b336016587e",
+    "tools/_trial_account_readiness.py": "8346f371f4cf7e25b3e085dc17f934d9d6fa31dc631fa6efb7de9d81b4a10a9e",
+    "tools/_trial_workspace_changes.py": "94e276e754c8d282c75c9cf64d46176011c51100ce23db0826ae382e39151ec6",
+    "tools/check_native_trial_readiness.py": "00d900ae5ddaeb0187e949daf24c7d54600ee8b31e77d8131b57d8b1a5d56511",
+    "tools/collect_testeval_submission.py": "60c5d0e58cd0c07278f2448f7430b417207969e83cd854f78db266dac80f1f95",
+    "tools/grade_swe_skills_submission.py": "8232d03cd5f304eb2f826fa92d506d2c0f701c20b35e028fcd5c94ce545b4c2f",
+    "tools/grade_testeval_submission.py": "d1ce9b34ee16dadb5554720b56419e47c9b87c00d5a830a5cdae6257417db396",
+    "tools/package_skills.py": "e768471f50ff624874223a899ec8d9afeff2a0cc2ee49749b195a98226fb78fc",
+    "tools/qualify_native_trial_boundary.py": "82bc552476c3b7eaa459047fbdd461ec4e2ae5b4a058989ae3928848967a4a60",
+    "tools/qualify_testeval_worker.py": "d55b7ebd4863e64d589acdca924f1ec515d49c8f3065e72345e65297d8429fd5",
+    "tools/qualify_worker_discovery.py": "159cc8d1d67bf506e577d8e2b78d7b5492dd2674b455181315c8809bad406ce4",
+    "tools/validate_testeval_calibration.py": "7d435f9c815bdd30866edeaa2da4ab401c75d3a04b1701f82a3ad8f1e21144a5"
+  },
+  "artifacts": {
+    "tests.json": "bdba3037147d9868c3333203f5f1f8fc90423f46d64ac5d264fbdaaf2be70804"
+  },
+  "suite": "python -B -m pytest -q -n 2 followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "skipped": 15,
+      "passed": 1083
+    },
+    "Linux": {
+      "passed": 1098
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Local regression results for package delivery, discovery, trial controls, grading and the Azure examples. Documentation and manifests are recorded as inputs. No claim of exhaustive line review, hosted execution, benchmark scores or model improvement."
+}

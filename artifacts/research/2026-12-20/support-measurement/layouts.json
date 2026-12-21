@@ -1,0 +1,59 @@
+{
+  "layouts": {
+    "direct": {
+      "portable": 64,
+      "manifest_sha256": "18eb2b58bfe16e087da2c10711369c9f573ce158d77bd466f072a54d57dbc8db",
+      "checked": [
+        "composio-community-support-skills-csat-followup-skill-md",
+        "composio-community-support-skills-feedback-digest-skill-md",
+        "composio-community-support-skills-nps-collect-skill-md",
+        "composio-community-support-skills-support-metrics-skill-md",
+        "composio-community-support-skills-weekly-digest-skill-md"
+      ],
+      "replay": {
+        "seed": 456,
+        "windows": 256,
+        "tickets": 13103,
+        "pooled_nps": -80,
+        "csat_percent": 50
+      }
+    },
+    "library": {
+      "portable": 64,
+      "manifest_sha256": "02c8a47303d5c987d49157bd862057381fb322aca970c5cb01a8381ef5fb62bd",
+      "checked": [
+        "composio-community-support-skills-csat-followup-skill-md",
+        "composio-community-support-skills-feedback-digest-skill-md",
+        "composio-community-support-skills-nps-collect-skill-md",
+        "composio-community-support-skills-support-metrics-skill-md",
+        "composio-community-support-skills-weekly-digest-skill-md"
+      ],
+      "replay": {
+        "seed": 456,
+        "windows": 256,
+        "tickets": 13103,
+        "pooled_nps": -80,
+        "csat_percent": 50
+      }
+    },
+    "inline": {
+      "portable": 64,
+      "manifest_sha256": "4bc546586a102df63dcb84a01c771aa2589ff86ef15cde4725d7e2d15ef4b429",
+      "checked": [
+        "composio-community-support-skills-csat-followup-skill-md",
+        "composio-community-support-skills-feedback-digest-skill-md",
+        "composio-community-support-skills-nps-collect-skill-md",
+        "composio-community-support-skills-support-metrics-skill-md",
+        "composio-community-support-skills-weekly-digest-skill-md"
+      ],
+      "replay": {
+        "seed": 456,
+        "windows": 256,
+        "tickets": 13103,
+        "pooled_nps": -80,
+        "csat_percent": 50
+      }
+    }
+  },
+  "replay_sha256": "4d789745f21e3007da249d1c47cb59793d60b6b10a4f40873241dde43439f7e8"
+}

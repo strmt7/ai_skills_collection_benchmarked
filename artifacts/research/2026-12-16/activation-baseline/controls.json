@@ -1,0 +1,253 @@
+{
+  "initial": {
+    "mode": "discovery",
+    "ok": false,
+    "observed_fixture_entrypoints": 3,
+    "prompt_requests": 0,
+    "initial_discovery_empty": false,
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false,
+    "discovered_outside_watched_trees": 35,
+    "outside_by_scope": {
+      "user": 35,
+      "repo": 0
+    },
+    "outside_enabled_before_controls": 35,
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "context_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+    "controller_sha256": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c"
+  },
+  "discovery": {
+    "context_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+    "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+    "probe_sha256": "43d375d86032353fc8d98c728dee08d23be93138b7b084a49e9e0637c922d303",
+    "comparisons": [
+      {
+        "phase": "initial",
+        "skip": true,
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "owned": 0,
+        "enabled": 35,
+        "outside_enabled": 35
+      },
+      {
+        "phase": "initial",
+        "skip": false,
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "owned": 0,
+        "enabled": 35,
+        "outside_enabled": 35
+      },
+      {
+        "phase": "fixtures",
+        "skip": false,
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "owned": 3,
+        "enabled": 38,
+        "outside_enabled": 35
+      },
+      {
+        "phase": "fixtures",
+        "skip": true,
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "owned": 3,
+        "enabled": 38,
+        "outside_enabled": 35
+      },
+      {
+        "phase": "disabled",
+        "skip": true,
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "owned": 3,
+        "enabled": 0,
+        "outside_enabled": 0
+      },
+      {
+        "phase": "disabled",
+        "skip": false,
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "owned": 3,
+        "enabled": 0,
+        "outside_enabled": 0
+      },
+      {
+        "phase": "restored",
+        "skip": false,
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "owned": 0,
+        "enabled": 35,
+        "outside_enabled": 35
+      },
+      {
+        "phase": "restored",
+        "skip": true,
+        "outside": {
+          "user": 35,
+          "repo": 0
+        },
+        "owned": 0,
+        "enabled": 35,
+        "outside_enabled": 35
+      }
+    ],
+    "model_inferences": 0,
+    "complete_trial_boundary_qualified": false
+  },
+  "packages": {
+    "win32-x64": {
+      "version": "0.177.4-win32-x64",
+      "integrity": "sha512-DYswDG//5F6E1/a5g16ymZV5lx5/zdhiY0tIMGqj2mYOD2/LO3/ymubqjP/HFdMfYv3Lx30mYrz8Fx/YscL+dg==",
+      "executable": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b"
+    },
+    "linux-x64": {
+      "version": "0.177.4-linux-x64",
+      "integrity": "sha512-DRvCCqRt4krDATyxcEYVHHniCshGkSlDOAyZXp0APe1y9F3ZFlDnNKZSnGVtQVUPhjR/h5t4GeT8jCp/kUnfFw==",
+      "executable": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f"
+    }
+  },
+  "prior": {
+    "library": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "3e34e241a029a5b5d2df5a3e81be8934af0daeb05883982c6aab3ed9b5c53902",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+      },
+      "package": {
+        "collection_commit": "cef2a9f544099c76f776760a1610ae0eceb3ce3c",
+        "skills": 37,
+        "files": 368,
+        "sha256": "51a976c35ceb39552232a6869e932d55d0b472e3f16b2c09f71058567e2a7e0a",
+        "library": true,
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+      "available_entrypoints": 1,
+      "distinct_sessions": 4,
+      "raw_sha256": "61ef7af3e8c113410475017b551e38d66843b52506b7b50601001e4acd7f4281"
+    },
+    "direct": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "3e34e241a029a5b5d2df5a3e81be8934af0daeb05883982c6aab3ed9b5c53902",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+      },
+      "package": {
+        "collection_commit": "cef2a9f544099c76f776760a1610ae0eceb3ce3c",
+        "skills": 37,
+        "files": 355,
+        "sha256": "62c2cd6e63f5d302624e4ecec218905aa6e2ebfa35c2e6be4b6682a8b55050ce",
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+      "available_entrypoints": 37,
+      "distinct_sessions": 76,
+      "raw_sha256": "9997deaf57ecc11ab1ca038fe1c86968b0cd622ca6e0ea7c257684535ee57e40"
+    }
+  },
+  "current": {
+    "library": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "28339534925b7f1ba64cd83c9fad7edecb58d94f40329c3fee86bc4b739b3b4b",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+      },
+      "package": {
+        "collection_commit": "cef2a9f544099c76f776760a1610ae0eceb3ce3c",
+        "skills": 37,
+        "files": 368,
+        "sha256": "51a976c35ceb39552232a6869e932d55d0b472e3f16b2c09f71058567e2a7e0a",
+        "library": true,
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+      "available_entrypoints": 1,
+      "distinct_sessions": 4,
+      "raw_sha256": "9c70fbb1b8e2c01c15c6ca9dcc0ecc36c6861a4ef1a4b70080bcc160138c9fdb"
+    },
+    "direct": {
+      "ok": true,
+      "scope": "explicit_package_activation",
+      "source_sha256": {
+        "qualify_package_activation.py": "28339534925b7f1ba64cd83c9fad7edecb58d94f40329c3fee86bc4b739b3b4b",
+        "qualify_skill_inventory.py": "99be6e6e513ed8e7464e8d6a5ee6bcfa94609d823921bf72aa6865b0fe7d8f5c",
+        "package_skills.py": "d27ac07c86f09c104293ccb683d54f77aa083f5571a6f31bb1abf76d7f50a7eb"
+      },
+      "package": {
+        "collection_commit": "cef2a9f544099c76f776760a1610ae0eceb3ce3c",
+        "skills": 37,
+        "files": 355,
+        "sha256": "62c2cd6e63f5d302624e4ecec218905aa6e2ebfa35c2e6be4b6682a8b55050ce",
+        "variant": "maintained"
+      },
+      "qualification_sha256": "3af0b95275faff9d5ed0999413a655171306ca21bb119d0d954e145324e8354f",
+      "cli_sha256": "a7e945068d6eee4c2f6ffbaf0e7532fb1f2fbee787f87c967c0303d81a19b03b",
+      "complete_trial_boundary_qualified": false,
+      "model_inferences": 0,
+      "discovered_outside_watched_trees": 35,
+      "outside_by_scope": {
+        "user": 35,
+        "repo": 0
+      },
+      "instructions_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+      "available_entrypoints": 37,
+      "distinct_sessions": 76,
+      "raw_sha256": "6c3e19f4e4d1a767c4e1406adddfb3812193bd289ab5266adbac01313e5311f7"
+    }
+  },
+  "admission": false,
+  "model_attempts": 0
+}

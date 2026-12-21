@@ -15,27 +15,11 @@ import _native_shells as shells
 import pytest
 
 
-@pytest.mark.skipif(os.name != "nt", reason="Native Windows frontend argument contract")
-@pytest.mark.parametrize(
-    "arguments,message",
-    [
-        (["--command-memory-gib", "0", "python", "--version"], "integer from 1 to 32"),
-        (["--command-memory-gib", "33", "python", "--version"], "integer from 1 to 32"),
-        (["--command-memory-gib", "1.5", "python", "--version"], "integer from 1 to 32"),
-        (["--command-memory-gib", "1", "--command-memory-gib", "2", "python", "--version"], "once"),
-        (["library-find", "--task", "query"], "extracted library"),
-        (["--credential-env", "EXAMPLE", "library-find"], "requires a development command"),
-        (["--command-memory-gib", "18", "doctor"], "requires the python operation"),
-        (["--command-memory-gib", "18", "codex"], "requires the python operation"),
-        (["--command-memory-gib", "18", "crawl4ai", "check"], "requires the python operation"),
-    ],
-)
-def test_frontend_rejects_invalid_command_budgets_before_installation(tmp_path, arguments, message):
+def _run_frontend(tmp_path, arguments):
     from _windows_trial_process import run_owned
 
     root = Path(__file__).resolve().parents[1]
     shell = Path(os.environ["SYSTEMROOT"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-    cache = tmp_path / "must-not-be-created"
     stdout, stderr = tmp_path / "stdout.native", tmp_path / "stderr.native"
     with stdout.open("wb") as out, stderr.open("wb") as err, open(os.devnull, "rb") as stdin:
         result = run_owned(
@@ -45,9 +29,6 @@ def test_frontend_rejects_invalid_command_budgets_before_installation(tmp_path, 
                 "-NoProfile",
                 "-NonInteractive",
                 "-File",
-                str(root / "dev.ps1"),
-                "--cache-root",
-                str(cache),
                 *arguments,
             ],
             cwd=root,
@@ -61,10 +42,73 @@ def test_frontend_rejects_invalid_command_budgets_before_installation(tmp_path, 
             process_limit=8,
             write_io_limit=8 * 1024**2,
         )
-    assert result["exit_code"] != 0 and result["termination_reason"] is None
+    assert result["termination_reason"] is None
     assert result["job_active_processes_after_cleanup"] == 0
+    return result["exit_code"], stderr.read_text(encoding="utf-8")
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows bootstrap job limits")
+def test_launcher_process_budget(tmp_path):
+    # Load only the policy function. Running the installer would require a network and a writable cache.
+    script = tmp_path / "limits.ps1"
+    script.write_text(
+        r"""param([string]$Root)
+$ErrorActionPreference='Stop'
+$tokens=$null
+$errors=$null
+$path = Join-Path $Root 'toolchains/bootstrap/bootstrap.ps1'
+$tree = [Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$errors)
+if ($errors.Count) { throw $errors[0] }
+$definition = $tree.Find({
+    param($node)
+    $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Get-CommandProcessLimit'
+}, $false)
+. ([scriptblock]::Create($definition.Extent.Text))
+$entry='tools/qualify_package_activation.py'
+$inventory='tools/qualify_skill_inventory.py'
+foreach($case in @(
+    @{argv=@($entry);limit=124},
+    @{argv=@('.\tools\qualify_package_activation.py','--name','x');limit=124},
+    @{argv=@((Join-Path $Root $inventory));limit=124},
+    @{argv=@($inventory,'--check-discovery');limit=64},
+    @{argv=@('tests/qualify_package_activation.py');limit=64},
+    @{argv=@('-c',$entry);limit=64},
+    @{argv=@('-m',$inventory);limit=64},
+    @{argv=@('tools/run_agent_trial.py',$entry);limit=64}
+)) {
+    if ((Get-CommandProcessLimit $Root $case.argv) -ne $case.limit) {throw "Unexpected limit for $($case.argv)"}
+}
+""",
+        encoding="utf-8",
+    )
+    code, error = _run_frontend(tmp_path, [str(script), str(Path(__file__).resolve().parents[1])])
+    assert code == 0, error
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Native Windows frontend argument contract")
+@pytest.mark.parametrize(
+    "arguments,message",
+    [
+        (["--command-memory-gib", "0", "python", "--version"], "integer from 1 to 32"),
+        (["--command-memory-gib", "33", "python", "--version"], "integer from 1 to 32"),
+        (["--command-memory-gib", "1.5", "python", "--version"], "integer from 1 to 32"),
+        (["--command-memory-gib", "1", "--command-memory-gib", "2", "python", "--version"], "once"),
+        (["library-find", "--task", "query"], "extracted library"),
+        (["--credential-env", "EXAMPLE", "library-find"], "requires a development command"),
+        (["--command-memory-gib", "18", "doctor"], "requires the python operation"),
+        (["--command-memory-gib", "18", "codex"], "requires the python operation"),
+        (["--command-memory-gib", "18", "crawl4ai", "check"], "requires the python operation"),
+        (["python", "-B"], "Supply a Python module"),
+        (["python", "-B", "-b", "-m", "pytest"], "Unsupported Python option"),
+    ],
+)
+def test_frontend_rejects_invalid_command_budgets_before_installation(tmp_path, arguments, message):
+    cache = tmp_path / "must-not-be-created"
+    launcher = Path(__file__).resolve().parents[1] / "dev.ps1"
+    code, error = _run_frontend(tmp_path, [str(launcher), "--cache-root", str(cache), *arguments])
+    assert code != 0
     assert not cache.exists()
-    assert message in stderr.read_text(encoding="utf-8")
+    assert message in error
 
 
 def distribution(name: str, version: str, requires: list[str] | None = None) -> SimpleNamespace:

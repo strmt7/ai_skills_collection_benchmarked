@@ -140,8 +140,8 @@ provider. Building wheels executes reviewed upstream/build-tool code.
 
 ## Research policy and limits
 
-Browser research still requires the [mandatory tool policy](../../docs/agent-tools.md),
-an isolated admitted runtime and actual native crawl receipts. The 20 CI controls
+When choosing [Crawl4AI](../../docs/agent-tools.md), use an isolated admitted
+runtime and retain the actual native crawl receipts. The 20 CI controls
 exercise package contracts. Separate Windows tests exercised eight native
 headless-browser controls and nine NLTK controls, and captured three official
 pages. Local Linux qualification covers fresh offline setup, browser download,

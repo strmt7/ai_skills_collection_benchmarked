@@ -1,0 +1,202 @@
+{
+  "startup_requests": 2,
+  "native_cases": 8,
+  "machine_output": {
+    "database": "demo",
+    "container": "orders",
+    "partition_key": [
+      "/tenant",
+      "/day"
+    ],
+    "partition_kind": "MultiHash",
+    "default_ttl": 90,
+    "indexing_policy": {
+      "indexingMode": "consistent",
+      "automatic": true,
+      "includedPaths": [
+        {
+          "path": "/*"
+        }
+      ],
+      "excludedPaths": [
+        {
+          "path": "/large/*"
+        },
+        {
+          "path": "/_etag/?"
+        }
+      ],
+      "compositeIndexes": [
+        [
+          {
+            "path": "/tenant",
+            "order": "ascending"
+          },
+          {
+            "path": "/day",
+            "order": "ascending"
+          }
+        ]
+      ]
+    },
+    "self_link": "dbs/demo/colls/orders/",
+    "resource_id": "local-orders"
+  },
+  "http_receipts": [
+    {
+      "method": "GET",
+      "path": "",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "POST",
+      "path": "/dbs",
+      "body": {
+        "id": "demo"
+      },
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo/colls/orders",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "POST",
+      "path": "/dbs/demo/colls",
+      "body": {
+        "id": "orders",
+        "partitionKey": {
+          "paths": [
+            "/tenant",
+            "/day"
+          ],
+          "kind": "MultiHash",
+          "version": 2
+        },
+        "indexingPolicy": {
+          "indexingMode": "consistent",
+          "automatic": true,
+          "includedPaths": [
+            {
+              "path": "/*"
+            }
+          ],
+          "excludedPaths": [
+            {
+              "path": "/large/*"
+            },
+            {
+              "path": "/_etag/?"
+            }
+          ],
+          "compositeIndexes": [
+            [
+              {
+                "path": "/tenant",
+                "order": "ascending"
+              },
+              {
+                "path": "/day",
+                "order": "ascending"
+              }
+            ]
+          ]
+        },
+        "defaultTtl": 90
+      },
+      "offer_throughput": "400"
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo/colls/orders",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo/colls/orders",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo/colls/orders",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo/colls/orders",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo/colls/events",
+      "body": null,
+      "offer_throughput": null
+    },
+    {
+      "method": "POST",
+      "path": "/dbs/demo/colls",
+      "body": {
+        "id": "events",
+        "partitionKey": {
+          "paths": [
+            "/event"
+          ],
+          "kind": "Hash",
+          "version": 2
+        },
+        "defaultTtl": -1
+      },
+      "offer_throughput": null
+    },
+    {
+      "method": "GET",
+      "path": "/dbs/demo/colls/missing",
+      "body": null,
+      "offer_throughput": null
+    }
+  ],
+  "transport_closed": true
+}

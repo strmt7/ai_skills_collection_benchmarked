@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-measurement/findings.md",
+          "sha256": "e47f882de18650cdc253864d37f425343f1cd7e66114b1206a1f6197166d27b9"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Multi-source intake, theme assignment, sentiment, survey scores, frequency and trends, excerpts, severity, feature requests and actions.",
+          "sha256": "ecbffb793b8821edf5bf0ebd0d8835c3674dd74723aa1f4022dec53e5776eee7",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-feedback-digest/SKILL.md",
+          "sha256": "cd762a98e6e276dfaa0ebac9c32a25392df2d1509f56ecc53a2951f6a32dbcdf"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "9912750bf1fa4e94e496b591d6edb5e2852cfa77a7ecc88697ae1476b5e0ce03",
+    "skill_file_sha256": "ecbffb793b8821edf5bf0ebd0d8835c3674dd74723aa1f4022dec53e5776eee7"
+  }
+}

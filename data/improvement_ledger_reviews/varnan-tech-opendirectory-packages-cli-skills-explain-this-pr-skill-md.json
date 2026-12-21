@@ -74,6 +74,19 @@
         }
       },
       "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/explain-pull-request/SKILL.md",
+          "sha256": "f0cc7ddad37a5b62cf6f9ec5e52ba4bdb01715ee471816d7346e5b24e46d4c87"
+        },
+        {
+          "path": "included/improved/skills/explain-pull-request/examples/pr_inventory.py",
+          "sha256": "3d05f136c28b91778a06695fc16039a1c138751a7998b2884108d7b9a931b6ee"
+        }
+      ],
+      "status": "complete"
     }
   },
   "schema_version": 1,

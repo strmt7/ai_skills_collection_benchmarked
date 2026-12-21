@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "source_sha256": {
+    "docs/recognized-skill-benchmarks.md": "5003a8406f6f7c8223c020c323dd9674f46a8b5f94901bbab453d6b4beed80b4",
+    "tests/test_audit_testeval_assignments.py": "39289074c1e500aeb3b680d750a2ca40b5b1e931ab5bc6118b9de38b5dfaccf9",
+    "tools/audit_testeval_assignments.py": "3c3b90dba257d6dd86d990e17f1d04a3b4666b0aa55b9f25a0f2927a3066b227",
+    "tools/collect_testeval_reply.py": "8b9ee03128339658a7e4387e807140d00815b0639a9c8ed2e7308ad4d6b9f113"
+  },
+  "prior_sha256": {
+    "docs/recognized-skill-benchmarks.md": "9b2230ba84caf14b054d45ba5e2019c0eee08427967efc1d2668cab109908531",
+    "tools/collect_testeval_reply.py": "7683c5902ee80c0ea5f33be7a7ae2f827aec2e29e1248c59114fecdb0b6fa6ae"
+  },
+  "artifacts": {},
+  "input_sha256": {
+    "tools/select_testeval_tasks.py": "70f68bb6195e4368e1de54c5b5b0091e139df28a09df4bfc37fa724639a02a42",
+    "tools/collect_testeval_submission.py": "5466ee4af64069f7b7fc7afd34370a5d6ee4ee8b860f2754a64a207bced03b5c",
+    "tools/_testeval_subject.py": "14def19786a90c3ee84e5608d08b618ef10e365393cb34f09c9df69e56959a09",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+    "benchmarks/agent-effectiveness/development/testeval-pilot-v2/selection.json": "5c1d2fd6edf296ab129127d5ef42f0961bc4635a5bc8086b46d83201c3a96d16",
+    "benchmarks/agent-effectiveness/development/testeval-pilot-v2/frame.json": "31ff416dc78929b0ad65426c89cec6ae7db4a38e3a02d36b19e5af025c587f46",
+    "benchmarks/agent-effectiveness/development/testeval-pilot-v2/native-profile.json": "a97da16e3271ed87664e25cb60d153dfc680bd0fc544465a3f1b35a5b7e4ee26"
+  },
+  "scope": "Controller-side comparison of declared final-message assignments and native turn records. No independent proof of installed context or chronological order. No launch, grade or model admission.",
+  "tests_per_interpreter": 144,
+  "python": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.10"
+  ],
+  "test_files": [
+    "tests/test_audit_testeval_assignments.py",
+    "tests/test_collect_testeval_reply.py",
+    "tests/test_collect_testeval_submission.py",
+    "tests/test_grade_testeval_submission.py",
+    "tests/test_select_testeval_tasks.py",
+    "tests/test_testeval_collector_archive.py",
+    "tests/test_testeval_subject_handoff.py",
+    "tests/test_testeval_worker.py",
+    "tests/test_validate_testeval_calibration.py"
+  ],
+  "controls": {
+    "cases": {
+      "identical_responses_from_distinct_threads": {
+        "exit_code": 0,
+        "ledger_sha256": "09021ae1277cf02d074b2a2f23c4b76a8deb9a5b732d42115c7282e3111062f8",
+        "observation": {
+          "verified": 36
+        }
+      },
+      "last_block_reordered": {
+        "exit_code": 1,
+        "ledger_sha256": "4735def6463a2671aed4948f7e79015fe052972b90ebf096f001812ba02df03a",
+        "observation": "Assignment differs at position 34"
+      },
+      "reused_first_thread_in_last_block": {
+        "exit_code": 1,
+        "ledger_sha256": "1d287b9630b9e070387aaaba93114f11725751832bfe3090138dd0ef672e366c",
+        "observation": "Missing or reused native thread at position 36"
+      }
+    },
+    "design_sha256": "118a6bfb256aac7756940403cbf3e0425a688ed887998e00ef312498673d0995",
+    "model_attempts": 0,
+    "scope": "Synthetic assignment controls only"
+  },
+  "model_attempts": 0
+}

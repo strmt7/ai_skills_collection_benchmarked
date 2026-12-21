@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "bb5d662c016e8c9d925c37a1016afdfd25b4910b",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "58757b8d6d59741ff37bd25fd2b63eb50cbde704685d71092244f9060280e044",
+    "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json": "b699df01096e405611408702bcc4431818b0bfc068afaf0de06a31fd5cb1c5bd",
+    "included/improved/skills/python-ordered-work/SKILL.md": "4ab2b50cea835699dc2cfc1e845316459cf8a89e082fdc4826d40ecf6324afa2",
+    "tests/test_skill_contract_examples.py": "d41fa4ac1958626a67dc7f788d6e7cd21c9b77dedfd5b24024d01d87c96217d5"
+  },
+  "artifacts": {
+    "tests.json": "a1ffe16e2965f8709e15998132544875c4bcc7c090fc39d0688049d4cb88d4a1",
+    "probe.py": "67b18ceed48a9021658f51be8f75cc685e996078f09541768711ac748eb805a8"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 259
+    },
+    "Linux": {
+      "passed": 259
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Run probe.py from the repository root with unoptimized CPython. Count successful pulls minus delivered results at each yield of the input generator. On Windows the explicit window respected its limit across all 192 cases. In CPython 3.14.10 ThreadPoolExecutor.map read one extra item in all 28 cases with more inputs than the buffer. This is a runtime observation, not an API guarantee or a model evaluation."
+}

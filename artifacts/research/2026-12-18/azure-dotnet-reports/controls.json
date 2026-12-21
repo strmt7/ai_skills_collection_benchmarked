@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "prior_tree": "ee98c3065afc97adc528cfaf47d8c686a98eee7a",
+  "sources": [
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-test-results-v2?view=azure-pipelines",
+      "native_result_sha256": "03e737d3efffcdc4319300425536bf44efd79ed0af1a6f5c107ec570a2c7ac3f",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/publish-code-coverage-results-v2?view=azure-pipelines",
+      "native_result_sha256": "166066593939b880488c4e2dae098f5806d54c452c5c9fb3df42968a0966aacb",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/dotnet-core-cli-v2?view=azure-pipelines",
+      "native_result_sha256": "e49eea9ffbb2a2f9bc7ed498dd10e29c80f8144ab4997b3de70e491eb28a2d4c",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "files": {
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "196bfab3dba8df041b11ee0d3c58d160088a6847cec311ff584600820e845bc6",
+    "included/improved/skills/azure-pipelines-generator/docs/best-practices.md": "551acd167ccf0487075c837777d5d99a27942d77960fed1cb8948b125ac6bd25",
+    "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md": "df6da2b25b6e8cdce2fdf3905ce2873959c525f8c1f9b3066b14c1fb1a61259a",
+    "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md": "1db7dc046043534dc6117f7e538065fa7b96e7abf19cf85c35a8748fa841168f",
+    "included/improved/skills/azure-pipelines-generator/examples/dotnet-cicd.yml": "56ec44757485b1753a50769a2ceae23e048e71fb1c65e40c40791a59aa7374ae",
+    "data/improved_skills_manifest.json": "e7c3e3bc2fcc2592a802485aa4d4b1ba79d4c4eb5a66c23f730122aed396252c",
+    "tests/test_azure_pipeline_examples.py": "1a276aa9d18b9e02612d0931362f8d03b51833e575bb9e53fd10ea322ed1aab6"
+  },
+  "yaml_blocks_parsed": {
+    "best-practices.md": 18,
+    "tasks-reference.md": 31,
+    "templates-guide.md": 11,
+    "yaml-schema.md": 27
+  },
+  "fixture": {
+    "sdk": "11.0.101",
+    "platform": "Windows x64",
+    "framework": "net11.0",
+    "packages": {
+      "coverlet.collector": "6.0.4",
+      "Microsoft.NET.Test.Sdk": "17.14.1",
+      "xunit": "2.9.3",
+      "xunit.runner.visualstudio": "3.1.5"
+    }
+  },
+  "outcomes": {
+    "failure": {
+      "test_exit": 1,
+      "total": 1,
+      "failed": 1,
+      "passed": 0,
+      "coverage_matches": 1
+    },
+    "empty": {
+      "test_exit": 1,
+      "total": 0,
+      "failed": 0,
+      "passed": 0,
+      "coverage_matches": 1
+    },
+    "passing": {
+      "test_exit": 0,
+      "total": 1,
+      "failed": 0,
+      "passed": 1,
+      "coverage_matches": 1,
+      "published_app_only": true
+    }
+  },
+  "scope": "Local SDK build, VSTest and publish arguments on a temporary one-project web app and one-project test suite. Assertions check twice four against seven and eight. Empty case has no tests. The publisher glob matches one coverage file even when TRX attachments include another copy. YAML parsing is not hosted validation. No Azure service execution or model attempts."
+}

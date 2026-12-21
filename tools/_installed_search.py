@@ -11,7 +11,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
-from _package_ranking import Document, rank_task
+from _package_ranking import Document, rank_task, rank_with_overlap
 
 MAX_MANIFEST = 32 * 1024**2
 MAX_INSTRUCTIONS = 64 * 1024**2
@@ -99,8 +99,46 @@ def _documents(root: Path, manifest: dict[str, Any], rows: dict[str, dict[str, s
         yield Document(key, row["search_name"], row["search_description"], raw.decode("utf-8"))
 
 
-def search(root: Path, query: str, *, exact: bool, limit: int) -> dict[str, Any]:
+def _focused(counts: dict[str, int]) -> bool:
+    """Require a name or description hit and a strict majority of distinct task words."""
+    scope = counts["scope"]
+    return scope > 0 and scope + counts["instructions_only"] > counts["missing"]
+
+
+def compatibility_footer(note: object) -> bytes:
+    """Keep the original compatibility note short and separate from ranking text."""
+    if not isinstance(note, str) or not 1 <= len(note) <= 240 or not note.isprintable() or note.strip() != note:
+        raise ValueError("Invalid compatibility note")
+    return f"\n**Compatibility** {note}\n".encode()
+
+
+def check_compatibility(raw: bytes, row: dict[str, Any], *, original: bool) -> None:
+    """Bind the displayed note to the verified original wrapper."""
+    if "compatibility" in row:
+        if not original or not raw.endswith(compatibility_footer(row["compatibility"])):
+            raise ValueError("Wrapper and compatibility note differ")
+    elif original and b"\n**Compatibility** " in raw:
+        raise ValueError("Missing compatibility note")
+
+
+def search(
+    root: Path,
+    query: str,
+    *,
+    exact: bool,
+    limit: int,
+    offset: int | None = None,
+    details: bool = False,
+    explain: bool = False,
+    focused: bool = False,
+) -> dict[str, Any]:
     """Return a short list of entrypoints. An unknown ID never falls back to ranking."""
+    if offset is not None and (exact or offset < 0):
+        raise ValueError("--offset requires --task and a nonnegative count")
+    if exact and focused:
+        raise ValueError("--focused requires --task")
+    if exact and explain:
+        raise ValueError("--explain requires --task")
     if not query.strip() or len(query) > 4096 or not 1 <= limit <= 5:
         raise ValueError("Supply 1–4096 characters and a limit from 1 to 5")
     manifest = json.loads(_read(root, "package-manifest.json", MAX_MANIFEST), object_pairs_hook=_unique)
@@ -114,16 +152,31 @@ def search(root: Path, query: str, *, exact: bool, limit: int) -> dict[str, Any]
     ):
         raise ValueError("Expected a version 3 library directory")
     rows = entries(manifest)
+    start = offset or 0
+    end = start + limit
+    overlap: dict[str, dict[str, int]] = {}
     if exact:
         keys = [query] if query in rows else []
+    elif explain or focused:
+        # Filter before pagination so an incidental hit cannot displace an eligible match.
+        keys, overlap = rank_with_overlap(_documents(root, manifest, rows), query, limit=len(rows) if focused else end)
+        if focused:
+            keys = [key for key in keys if _focused(overlap[key])]
     else:
         keys = rank_task(_documents(root, manifest, rows), query)
-    for key in keys[:limit]:
-        _checked(root, manifest, rows[key]["entrypoint"], MAX_INSTRUCTIONS)
-    return {
-        "matches": [{"entrypoint": rows[key]["entrypoint"], "preview": rows[key]["preview"]} for key in keys[:limit]],
-        "more": len(keys) > limit,
-    }
+    matches = []
+    for key in keys[start:end]:
+        row = rows[key]
+        wrapper = _checked(root, manifest, row["entrypoint"], MAX_INSTRUCTIONS)
+        check_compatibility(wrapper, row, original=manifest["variant"] == "original")
+        scope = {"id": key, "description": row["search_description"]} if details else {"preview": row["preview"]}
+        match: dict[str, Any] = {"entrypoint": row["entrypoint"], **scope}
+        if "compatibility" in row:
+            match["compatibility"] = row["compatibility"]
+        if explain:
+            match["overlap"] = overlap[key]
+        matches.append(match)
+    return {"matches": matches, "more": len(keys) > end}
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -133,6 +186,20 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--task", help="Short task description to rank against installed instructions")
     mode.add_argument("--id", help="Exact catalog ID")
     parser.add_argument("--limit", type=int, default=3, help="Return 1 to 5 matches (default 3)")
+    parser.add_argument("--offset", type=int, help="Skip this many matching --task results after filtering")
+    parser.add_argument(
+        "--details", action="store_true", help="Show catalog IDs and full descriptions instead of previews"
+    )
+    parser.add_argument(
+        "--explain",
+        action="store_true",
+        help="Count distinct task words in the name or description, only in instructions, and missing",
+    )
+    parser.add_argument(
+        "--focused",
+        action="store_true",
+        help="Require a name or description match and more than half of distinct task words anywhere in the skill",
+    )
     return parser
 
 
@@ -142,7 +209,14 @@ def main(argv: list[str] | None = None) -> int:
     exact = args.id is not None
     try:
         result = search(
-            Path(__file__).resolve().parents[2], args.id if exact else args.task, exact=exact, limit=args.limit
+            Path(__file__).resolve().parents[2],
+            args.id if exact else args.task,
+            exact=exact,
+            limit=args.limit,
+            offset=args.offset,
+            details=args.details,
+            explain=args.explain,
+            focused=args.focused,
         )
     except (OSError, ValueError, TypeError, KeyError, RecursionError) as error:
         print(json.dumps({"error": str(error)}), file=sys.stderr)

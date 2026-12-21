@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "scope": "Reject optimized Python before pytest collection in the maintained skill and development feedback observer. Imported helpers lost failing assertions in the earlier runs.",
+  "collection_base_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "source_sha256": {
+    "included/improved/skills/pytest-required-cases/SKILL.md": "53daa7f5f1da388b78e81291cecbfb102dfab1c979ce1445f439cb586b1b7743",
+    "included/improved/skills/pytest-required-cases/scripts/require_cases.py": "6e8b342d3fd4055bc35a8f4ca82f5908766f40dd7a5fe838f0b1eaf1729053dc",
+    "tools/_pytest_feedback.py": "e0b8f7ca8f5f011ad44244a4f51dbbc381fd3596b1f0c1714a09ed4b10dd43fc",
+    "tests/test_skill_contract_examples.py": "75fb089bd898d4deec2a22b919bd870892d66b3f1664f1a255197f61eb98893e",
+    "tests/test_pytest_feedback.py": "404eddb4984c3d01f1f334af534796ae8825adea537d6e8c5c8a95d6dcfd6b41",
+    "docs/testgeneval.md": "5d87155b14edcf4d3563103155a56bf78774a03b6f6801ab2395bb745c04407e",
+    "data/improved_skills_manifest.json": "53b8d8ba4afd0b2bd2e6d6e29d307c168ec73e46e7d07d10105b0bfb98279ae2"
+  },
+  "artifacts": {},
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/pytest-required-cases/SKILL.md",
+      "first_line": 1,
+      "last_line": 82,
+      "sha256": "53daa7f5f1da388b78e81291cecbfb102dfab1c979ce1445f439cb586b1b7743"
+    },
+    {
+      "path": "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+      "first_line": 1,
+      "last_line": 58,
+      "sha256": "6e8b342d3fd4055bc35a8f4ca82f5908766f40dd7a5fe838f0b1eaf1729053dc"
+    },
+    {
+      "path": "tools/_pytest_feedback.py",
+      "first_line": 1,
+      "last_line": 118,
+      "sha256": "e0b8f7ca8f5f011ad44244a4f51dbbc381fd3596b1f0c1714a09ed4b10dd43fc"
+    },
+    {
+      "path": "tests/test_skill_contract_examples.py",
+      "first_line": 1,
+      "last_line": 187,
+      "sha256": "75fb089bd898d4deec2a22b919bd870892d66b3f1664f1a255197f61eb98893e"
+    },
+    {
+      "path": "tests/test_pytest_feedback.py",
+      "first_line": 1,
+      "last_line": 48,
+      "sha256": "404eddb4984c3d01f1f334af534796ae8825adea537d6e8c5c8a95d6dcfd6b41"
+    },
+    {
+      "path": "tests/test_pytest_feedback.py",
+      "first_line": 305,
+      "last_line": 320,
+      "sha256": "404eddb4984c3d01f1f334af534796ae8825adea537d6e8c5c8a95d6dcfd6b41"
+    },
+    {
+      "path": "docs/testgeneval.md",
+      "first_line": 120,
+      "last_line": 136,
+      "sha256": "5d87155b14edcf4d3563103155a56bf78774a03b6f6801ab2395bb745c04407e"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "first_line": 864,
+      "last_line": 881,
+      "sha256": "53b8d8ba4afd0b2bd2e6d6e29d307c168ec73e46e7d07d10105b0bfb98279ae2"
+    }
+  ],
+  "references": [
+    {
+      "native_url": "https://docs.python.org/3.14/reference/simple_stmts.html",
+      "native_result_sha256": "d55c7c4bbd7c01bfd10a6abdbf5d62aee0dee6de68a6657a09ac1e8fd17d2e06",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://docs.pytest.org/en/stable/how-to/assert.html",
+      "native_result_sha256": "231572aa71baa27bedd3831649d424f6949eb2ad4099d2d655b9c2c1e44d4c85",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "python": "3.14.10",
+  "pytest": "9.2.0",
+  "results": [
+    {
+      "mode": "normal",
+      "test": "valid",
+      "assertion_mode": "plain",
+      "previous_exit": 0,
+      "previous_collected": true,
+      "current_collected": true,
+      "assertion_exit": 0,
+      "observer_exit": 0
+    },
+    {
+      "mode": "normal",
+      "test": "direct",
+      "assertion_mode": "plain",
+      "previous_exit": 1,
+      "previous_collected": true,
+      "current_collected": true,
+      "assertion_exit": 1,
+      "observer_exit": 1
+    },
+    {
+      "mode": "normal",
+      "test": "helper",
+      "assertion_mode": "rewrite",
+      "previous_exit": 1,
+      "previous_collected": true,
+      "current_collected": true,
+      "assertion_exit": 1,
+      "observer_exit": 1
+    },
+    {
+      "mode": "-O",
+      "test": "direct",
+      "assertion_mode": "rewrite",
+      "previous_exit": 1,
+      "previous_collected": true,
+      "current_collected": false,
+      "assertion_exit": 2,
+      "observer_exit": 1
+    },
+    {
+      "mode": "-O",
+      "test": "direct",
+      "assertion_mode": "plain",
+      "previous_exit": 0,
+      "previous_collected": true,
+      "current_collected": false,
+      "assertion_exit": 2,
+      "observer_exit": 1
+    },
+    {
+      "mode": "-O",
+      "test": "helper",
+      "assertion_mode": "rewrite",
+      "previous_exit": 0,
+      "previous_collected": true,
+      "current_collected": false,
+      "assertion_exit": 2,
+      "observer_exit": 1
+    },
+    {
+      "mode": "-OO",
+      "test": "helper",
+      "assertion_mode": "rewrite",
+      "previous_exit": 0,
+      "previous_collected": true,
+      "current_collected": false,
+      "assertion_exit": 2,
+      "observer_exit": 1
+    }
+  ],
+  "procedure": [
+    "Use a fresh isolated Python process and an empty pytest.ini in a disposable project for each row. Disable plugin autoload and the pytest cache.",
+    "Write a supporting module checks.py with a function that asserts the supplied value equals 4. In test_product.py record collection at module import. Exercise a direct assertion comparing 5 with 4, a helper call passing 5 and a valid control passing 4.",
+    "Run each case separately using the required-cases script and a fresh DraftFeedback observer tracking items. Pass the listed interpreter flag and pytest assertion mode. Compare process status, collection sentinel and phase events. Repeat at the parent and candidate revisions.",
+    "Run tests/test_skill_contract_examples.py and tests/test_pytest_feedback.py. Verify that optimized runs never touch the collection sentinel or produce feedback. Preserve the historical observer and results in registered evaluations."
+  ],
+  "limitations": "A rejected interpreter supplies no test result. Unoptimized execution cannot prove assertion quality. No new model evaluation or skill efficacy claim."
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-17",
+  "prior_candidate_tree": "5c00e3009bac20bc4aafde4bd28db7cb4c28f362",
+  "source_sha256": {
+    "tests/test_joint_chart.py": "ee5724e24767c81149a6f35917730a1572ce4fb2cf832584ed6454feb8334bc0",
+    "tools/render_multi_task_chart.py": "a42687b71fb0627128419e22d3fd0c456d9b86d07e7e33daa29d9453ff595c58",
+    ".github/workflows/offline-validation.yml": "289d48c263da80623cd2de4437c627229c542a7895cdb013fd31efac842a3589"
+  },
+  "artifacts": {
+    "README.md": "ba86a422c323edaab0eb81608cb844860208b68df02baa9da56195a54044c827"
+  },
+  "model_attempts": 0
+}

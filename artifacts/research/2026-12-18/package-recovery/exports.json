@@ -1,0 +1,176 @@
+[
+  {
+    "layout": "direct",
+    "id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 367,
+    "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4",
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/makefile-generator/SKILL.md",
+      "catalog_sha256": "e4e4f7968dfd00359897414f4718959459d7e1c2e5a011caf43b455852b33675",
+      "upstream_sha256": "1dd5902d5d3d696dc3bfacc361ba2a0a85404e3fa06a756b8d364468c6a48f2c"
+    }
+  },
+  {
+    "layout": "direct",
+    "id": "anthropics-skills-skills-webapp-testing-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 367,
+    "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4",
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/anthropics/skills/blob/2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c/skills/webapp-testing/SKILL.md",
+      "catalog_sha256": "4f50750c77f8c7972da336df8ac892943745a3fdbd739c55a8627949839cd340",
+      "upstream_sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2"
+    }
+  },
+  {
+    "layout": "direct",
+    "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 367,
+    "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4",
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-eventhub-py/SKILL.md",
+      "catalog_sha256": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372",
+      "upstream_sha256": "292ffc3b9e87a4b36da0b4ab030b5527eb5282685c1599f0591bb31179e1feb1"
+    }
+  },
+  {
+    "layout": "direct",
+    "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 367,
+    "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4",
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-servicebus-py/SKILL.md",
+      "catalog_sha256": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368",
+      "upstream_sha256": "08f4dc52ac30a59c4fbcf59769dbac02b5a1a9418db86a828d90bceceff79c2c"
+    }
+  },
+  {
+    "layout": "direct",
+    "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 367,
+    "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4",
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/pydantic-models-py/SKILL.md",
+      "catalog_sha256": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043",
+      "upstream_sha256": "b8c95902cfa0c9d703ebba2f7449e3e15c68637b7b94a102804ae4ef71f703ce"
+    }
+  },
+  {
+    "layout": "direct",
+    "id": "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 367,
+    "sha256": "4e2102ebebf739115ffbf2cecd9bd021c38d637185e0c1096203ed50bbc301d4",
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/Varnan-Tech/opendirectory/blob/bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4/packages/cli/skills/blog-cover-image-cli/SKILL.md",
+      "catalog_sha256": "748d1dff560f05c2c0867c13d87e85fdd2cdbb6041970ac6df5db918f8f6024b",
+      "upstream_sha256": "274abcc019c6795b5681ba030dba331bc1a98285be55da33844e48f3220510c6"
+    }
+  },
+  {
+    "layout": "library",
+    "id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 380,
+    "sha256": "258c19861a0bbeb410499e46ef8c31aebd43596f5ccc8b679f9cd669f152cd98",
+    "library": true,
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/makefile-generator/SKILL.md",
+      "catalog_sha256": "e4e4f7968dfd00359897414f4718959459d7e1c2e5a011caf43b455852b33675",
+      "upstream_sha256": "1dd5902d5d3d696dc3bfacc361ba2a0a85404e3fa06a756b8d364468c6a48f2c"
+    }
+  },
+  {
+    "layout": "library",
+    "id": "anthropics-skills-skills-webapp-testing-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 380,
+    "sha256": "258c19861a0bbeb410499e46ef8c31aebd43596f5ccc8b679f9cd669f152cd98",
+    "library": true,
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/anthropics/skills/blob/2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c/skills/webapp-testing/SKILL.md",
+      "catalog_sha256": "4f50750c77f8c7972da336df8ac892943745a3fdbd739c55a8627949839cd340",
+      "upstream_sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2"
+    }
+  },
+  {
+    "layout": "library",
+    "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 380,
+    "sha256": "258c19861a0bbeb410499e46ef8c31aebd43596f5ccc8b679f9cd669f152cd98",
+    "library": true,
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-eventhub-py/SKILL.md",
+      "catalog_sha256": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372",
+      "upstream_sha256": "292ffc3b9e87a4b36da0b4ab030b5527eb5282685c1599f0591bb31179e1feb1"
+    }
+  },
+  {
+    "layout": "library",
+    "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 380,
+    "sha256": "258c19861a0bbeb410499e46ef8c31aebd43596f5ccc8b679f9cd669f152cd98",
+    "library": true,
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-servicebus-py/SKILL.md",
+      "catalog_sha256": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368",
+      "upstream_sha256": "08f4dc52ac30a59c4fbcf59769dbac02b5a1a9418db86a828d90bceceff79c2c"
+    }
+  },
+  {
+    "layout": "library",
+    "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 380,
+    "sha256": "258c19861a0bbeb410499e46ef8c31aebd43596f5ccc8b679f9cd669f152cd98",
+    "library": true,
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/pydantic-models-py/SKILL.md",
+      "catalog_sha256": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043",
+      "upstream_sha256": "b8c95902cfa0c9d703ebba2f7449e3e15c68637b7b94a102804ae4ef71f703ce"
+    }
+  },
+  {
+    "layout": "library",
+    "id": "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md",
+    "collection_commit": "5edaaec02792ed9345f4bf63791eaac3e34d8c10",
+    "skills": 40,
+    "files": 380,
+    "sha256": "258c19861a0bbeb410499e46ef8c31aebd43596f5ccc8b679f9cd669f152cd98",
+    "library": true,
+    "variant": "maintained",
+    "recovery": {
+      "source": "https://github.com/Varnan-Tech/opendirectory/blob/bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4/packages/cli/skills/blog-cover-image-cli/SKILL.md",
+      "catalog_sha256": "748d1dff560f05c2c0867c13d87e85fdd2cdbb6041970ac6df5db918f8f6024b",
+      "upstream_sha256": "274abcc019c6795b5681ba030dba331bc1a98285be55da33844e48f3220510c6"
+    }
+  }
+]

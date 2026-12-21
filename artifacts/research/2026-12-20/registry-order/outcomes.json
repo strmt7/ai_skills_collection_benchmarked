@@ -1,0 +1,8 @@
+{
+  "valid_generate": "artifacts/benchmark-runs must be a directory",
+  "valid_check": "artifacts/benchmark-runs must be a directory",
+  "invalid_generate": "input_selector",
+  "invalid_check": "input_selector",
+  "missing_generate": "benchmark_scenarios.json",
+  "missing_check": "benchmark_scenarios.json"
+}

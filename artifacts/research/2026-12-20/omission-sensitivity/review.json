@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "25f4c0dd29c903fce1d296f4048e60a0dab3e208",
+  "source_sha256": {
+    "tools/summarize_multi_task_trials.py": "72b49507d35f0b24c8e715d65e4e644ea3159252cbb68ac21015ae158c2f8a39",
+    "tests/test_summarize_multi_task_trials.py": "f4dbaec3c957a1f4f033e03c21d2e9d8ebb18f742713c82912044344413c3944",
+    "docs/agent-trial-protocol.md": "7c4db7b8bb45e3b0f58f8718e22f5b68b3bb1a30f19157c50df00d3393708635",
+    "tests/test_summarize_agent_trials.py": "229fc52135a0ebe9632bfb4a2477a7164403ff27e143424a28a4f9b2c3154bfa",
+    "tests/test_analyze_paired_task_outcomes.py": "abc0ee75405b722a32c065df823415a38bc2fa6e360ea5e562322409d2f6adb5",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/_trial_summary.py": "14cf711d5ba6a760035c40d574ba1fb23db9a6f82af7e9afbb1797c840f1133a",
+    "tools/_trial_comparisons.py": "fda308dc35b24f588be4bf458d12a407c357754b2e0ef581db7fb172087e4018",
+    "tools/summarize_agent_trials.py": "79f576175e655616871997843047d813838e4609418f2e80fe27ea7832ad8809",
+    "tools/_trial_declarations.py": "157185245b98be55d3f101c63cb39b293abf8cbc47c3673efe843d3c4dab883c",
+    "benchmarks/agent-effectiveness/development/multi-task-historical-example.json": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5"
+  },
+  "artifacts": {
+    "controls.json": "5b8fffb7961ecad6248301d80423296582fd67196d805afac2eac7cce81ab0a1"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_summarize_multi_task_trials.py tests/test_summarize_agent_trials.py tests/test_analyze_paired_task_outcomes.py",
+  "platforms": {
+    "Windows": {
+      "passed": 313
+    },
+    "Linux": {
+      "passed": 313
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Windows and Linux. Enumerated all nonempty retained sets in 12,500 profiles for 50,000 endpoint checks. Ten historical report configurations were byte-identical with the option omitted. All nine historical attempts on one task passed, so no pair had a positive lead at a zero margin. No new model run or evidence of current skill effectiveness."
+}

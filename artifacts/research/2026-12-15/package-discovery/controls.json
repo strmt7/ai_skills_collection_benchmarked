@@ -1,0 +1,722 @@
+{
+  "scripted": {
+    "tdd-workflow-current": {
+      "report": {
+        "ok": true,
+        "scope": "offline_package_discovery",
+        "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+        "client_version": "0.177.4",
+        "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+        "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+        "package": {
+          "collection_commit": "1d6bcba2269e7b2eae63bbfe18d16d84f2aa5a06",
+          "skills": 35,
+          "files": 345,
+          "sha256": "07c408fcaea6e67265a982b8bf163861351fecaca95bc760880a771e6d8ccad3",
+          "variant": "maintained"
+        },
+        "model_inferences": 0,
+        "complete_trial_boundary_qualified": false,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 38,
+          "repeat": 38,
+          "removed": 0
+        },
+        "packet_sha256": "fa5369fc788a3efb449af175ed9c0228dcbedbfd5e969752665dd0991af22903",
+        "responses_sha256": "b727f90211ca6ecad5f1d97784f89abc0ffd847f3e997da33aae89b0463b9957",
+        "stage_sha256": "17b7fa9cb1553701d0d2b1d823923111e7cd8c6020671ebb8af1affcedef13b4",
+        "container_sha256": "497e764ec2803e770080b763acff74df3e311313293c05594f2fa18b0accdd98",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "memory_bytes": 1073741824,
+          "tmpfs_bytes": 536870912,
+          "pids_limit": 80,
+          "executable_workspace": true,
+          "task_workspace": false,
+          "repository_workspace": true,
+          "cpu_count": 1,
+          "repository_bytes": 134217728,
+          "repository_executable": true
+        },
+        "requests_sha256": "8680ca49acb3bf88b149fadc08572ca7f455aa68f90ae9e54b9b7326bf3b3eeb",
+        "package_free": {
+          "counts": {
+            "empty": 0
+          },
+          "packet_sha256": "97d99e1ff474218b1c7a67b411948f35043b9ea8f09b32cb0e4883a9f3d24707",
+          "responses_sha256": "5f659d7954480bca9244477eb88edcb492b0e63b6ce4adb37f50118bb9c0960f",
+          "stage_sha256": "eaa6d6017fcb43505c7b962cc4d87153d133a41e7c70a192c4e098ed57fb9743",
+          "container_sha256": "4a8e1a24c5d8e31af01721ea4f1d2ba94af5f84f2cb5855ea7493e42dad6b8e7",
+          "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+          "resources": {
+            "memory_bytes": 1073741824,
+            "tmpfs_bytes": 536870912,
+            "pids_limit": 80,
+            "executable_workspace": true,
+            "task_workspace": false,
+            "repository_workspace": true,
+            "cpu_count": 1,
+            "repository_bytes": 134217728,
+            "repository_executable": true
+          },
+          "requests_sha256": "d2770c4ee7e599e1dbb88dff72183b1561993edd11f76e3e9cbbc93c1af2b6b4"
+        },
+        "request_control": {
+          "skill": "tdd-workflow-current",
+          "neutral_request": {
+            "listed": 38,
+            "listing_bytes": 2984,
+            "document_bytes": 80,
+            "document_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "listing_sha256": "69abc958787430437124d10eda15ce3b4fe7bfe5284dc5e6d2ecfd85d2bc5650"
+          },
+          "entry_sha256": "3c30b88347680ed8d4183bd92d6bd400340f2b1a567e5f029f5e47d7735d66a5",
+          "distinct_sessions": 16,
+          "requested_model": "gpt-6.2-sol",
+          "requested_effort": "max",
+          "source_sha256": {
+            "_worker_prompt_probe.py": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "_worker_request_check.py": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083",
+            "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+          }
+        }
+      },
+      "rejected": {
+        "visible-missing": "Incorrect skill exposure during visible",
+        "visible-path": "Incorrect skill exposure during visible",
+        "visible-extra": "Incorrect skill exposure during visible",
+        "visible-role": "Incorrect skill exposure during visible",
+        "visible-twice": "Incorrect skill exposure during visible",
+        "visible-alias": "Incorrect skill exposure during visible",
+        "visible-prompt": "Incorrect skill exposure during visible",
+        "visible-duplicate": "Incorrect skill exposure during visible",
+        "muted-missing": "Incorrect skill exposure during muted",
+        "muted-path": "Incorrect skill exposure during muted",
+        "muted-extra": "Incorrect skill exposure during muted",
+        "muted-role": "Incorrect skill exposure during muted",
+        "muted-twice": "Incorrect skill exposure during muted",
+        "muted-alias": "Incorrect skill exposure during muted",
+        "muted-prompt": "Incorrect skill exposure during muted",
+        "muted-duplicate": "Incorrect skill exposure during muted",
+        "documented-missing": "Incorrect skill exposure during documented",
+        "documented-path": "Incorrect skill exposure during documented",
+        "documented-extra": "Incorrect skill exposure during documented",
+        "documented-role": "Incorrect skill exposure during documented",
+        "documented-twice": "Incorrect skill exposure during documented",
+        "documented-alias": "Incorrect skill exposure during documented",
+        "documented-prompt": "Incorrect skill exposure during documented",
+        "documented-duplicate": "Incorrect skill exposure during documented"
+      }
+    },
+    "skill-library": {
+      "report": {
+        "ok": true,
+        "scope": "offline_package_discovery",
+        "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+        "client_version": "0.177.4",
+        "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+        "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+        "package": {
+          "collection_commit": "1d6bcba2269e7b2eae63bbfe18d16d84f2aa5a06",
+          "skills": 35,
+          "files": 358,
+          "sha256": "c5feeb483abbbc7fdf68f40fcf5843bbdcbb45ebaa82e3b3ea8d8a59a16d41ca",
+          "library": true,
+          "variant": "maintained"
+        },
+        "model_inferences": 0,
+        "complete_trial_boundary_qualified": false,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 4,
+          "repeat": 4,
+          "removed": 0
+        },
+        "packet_sha256": "75ef57456f5df05b798508aa065726e2e29121f859815a69f80780befe6f6e6a",
+        "responses_sha256": "b949488acb67e18c19254e5a87fa2cb517c7759ed8406fbc96c4504a607b3477",
+        "stage_sha256": "771b6c9f19dd5aa84da5d5b5c73f1914630e193f9b9e0a0dfe2dfd2f76d5f48c",
+        "container_sha256": "c5ddf4f83695047ee7e3d9d37384976043d4160440dc87b883917d0ab93f1516",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "memory_bytes": 1073741824,
+          "tmpfs_bytes": 536870912,
+          "pids_limit": 80,
+          "executable_workspace": true,
+          "task_workspace": false,
+          "repository_workspace": true,
+          "cpu_count": 1,
+          "repository_bytes": 134217728,
+          "repository_executable": true
+        },
+        "requests_sha256": "9eba9a4587d82258e7c6e842875f84757872e5fec778644ee7794f38ff311022",
+        "package_free": {
+          "counts": {
+            "empty": 0
+          },
+          "packet_sha256": "97d99e1ff474218b1c7a67b411948f35043b9ea8f09b32cb0e4883a9f3d24707",
+          "responses_sha256": "2bb43ba698ecaad887239326e136a9a17de073c81f361e9062a03b53a02f32a9",
+          "stage_sha256": "ec99528c4de9398dcab4b831bbed6eecb541ebebe576292a393a846b6dbdbb76",
+          "container_sha256": "f163c0b29def69eb599b3234e5b56da3cea673f32775155d80b95f95c72eed07",
+          "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+          "resources": {
+            "memory_bytes": 1073741824,
+            "tmpfs_bytes": 536870912,
+            "pids_limit": 80,
+            "executable_workspace": true,
+            "task_workspace": false,
+            "repository_workspace": true,
+            "cpu_count": 1,
+            "repository_bytes": 134217728,
+            "repository_executable": true
+          },
+          "requests_sha256": "24ee7eb389f760203af6ba5e85fb30d9f3be8affac50c4e338142082dbd635da"
+        },
+        "request_control": {
+          "skill": "skill-library",
+          "neutral_request": {
+            "listed": 4,
+            "listing_bytes": 600,
+            "document_bytes": 307,
+            "document_sha256": "7c2383f698fe07dd5e7f744da49aad027b46751849a92e0bd9bab9c974cc2071",
+            "listing_sha256": "a1a5f901e90e15aa4399f661e402add6e796ee3563f332e4666b97a91d6bfefd"
+          },
+          "entry_sha256": "8002dec1d07699ecd34778dd8d5ecd24e20d3d7839e94238d22f93459250dde2",
+          "distinct_sessions": 16,
+          "requested_model": "gpt-6.2-sol",
+          "requested_effort": "max",
+          "source_sha256": {
+            "_worker_prompt_probe.py": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "_worker_request_check.py": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083",
+            "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+          }
+        }
+      },
+      "rejected": {
+        "visible-missing": "Incorrect skill exposure during visible",
+        "visible-path": "Incorrect skill exposure during visible",
+        "visible-extra": "Incorrect skill exposure during visible",
+        "visible-role": "Incorrect skill exposure during visible",
+        "visible-twice": "Incorrect skill exposure during visible",
+        "visible-alias": "Incorrect skill exposure during visible",
+        "visible-prompt": "Incorrect skill exposure during visible",
+        "visible-duplicate": "Incorrect skill exposure during visible",
+        "muted-missing": "Incorrect skill exposure during muted",
+        "muted-path": "Incorrect skill exposure during muted",
+        "muted-extra": "Incorrect skill exposure during muted",
+        "muted-role": "Incorrect skill exposure during muted",
+        "muted-twice": "Incorrect skill exposure during muted",
+        "muted-alias": "Incorrect skill exposure during muted",
+        "muted-prompt": "Incorrect skill exposure during muted",
+        "muted-duplicate": "Incorrect skill exposure during muted",
+        "documented-missing": "Incorrect skill exposure during documented",
+        "documented-path": "Incorrect skill exposure during documented",
+        "documented-extra": "Incorrect skill exposure during documented",
+        "documented-role": "Incorrect skill exposure during documented",
+        "documented-twice": "Incorrect skill exposure during documented",
+        "documented-alias": "Incorrect skill exposure during documented",
+        "documented-prompt": "Incorrect skill exposure during documented",
+        "documented-duplicate": "Incorrect skill exposure during documented"
+      }
+    },
+    "verification-loop-shell-status": {
+      "report": {
+        "ok": true,
+        "scope": "offline_package_discovery",
+        "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+        "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+        "client_version": "0.177.4",
+        "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+        "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+        "package": {
+          "collection_commit": "1d6bcba2269e7b2eae63bbfe18d16d84f2aa5a06",
+          "skills": 35,
+          "files": 345,
+          "sha256": "07c408fcaea6e67265a982b8bf163861351fecaca95bc760880a771e6d8ccad3",
+          "variant": "maintained"
+        },
+        "model_inferences": 0,
+        "complete_trial_boundary_qualified": false,
+        "counts": {
+          "empty": 0,
+          "outside": 1,
+          "fixtures": 3,
+          "reset": 0,
+          "installed": 38,
+          "repeat": 38,
+          "removed": 0
+        },
+        "packet_sha256": "fa5369fc788a3efb449af175ed9c0228dcbedbfd5e969752665dd0991af22903",
+        "responses_sha256": "debc501693177f3d1c407ab824061f4bc360643bf232ee20653db3696e28ce31",
+        "stage_sha256": "eb9f981b25bc38975a31365f2cc9cf9c95689ba0e562e193c91d25d202a702bf",
+        "container_sha256": "46bb7d1c93a401d4d8f4df1c47d02f953886724142cc27331bded77b94236b5b",
+        "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+        "resources": {
+          "memory_bytes": 1073741824,
+          "tmpfs_bytes": 536870912,
+          "pids_limit": 80,
+          "executable_workspace": true,
+          "task_workspace": false,
+          "repository_workspace": true,
+          "cpu_count": 1,
+          "repository_bytes": 134217728,
+          "repository_executable": true
+        },
+        "requests_sha256": "d7e77b280a3d6773df6a01f226dfd4dfaf079c5bbe8fc2d56a65bf68c9b69793",
+        "package_free": {
+          "counts": {
+            "empty": 0
+          },
+          "packet_sha256": "97d99e1ff474218b1c7a67b411948f35043b9ea8f09b32cb0e4883a9f3d24707",
+          "responses_sha256": "13cade1ac6c11393cc14b8a695b54e688445a2c72f7d8cba166c5bb81cac1f79",
+          "stage_sha256": "1a4082caa03dfe4b04738b9f108ba45fc71ad16a28816645d397ab101d4875f4",
+          "container_sha256": "a8ea2e17a406aa1e3f23516d561705543760bedbdfcf4e8ccfee6d62de07f3e4",
+          "image_id": "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173",
+          "resources": {
+            "memory_bytes": 1073741824,
+            "tmpfs_bytes": 536870912,
+            "pids_limit": 80,
+            "executable_workspace": true,
+            "task_workspace": false,
+            "repository_workspace": true,
+            "cpu_count": 1,
+            "repository_bytes": 134217728,
+            "repository_executable": true
+          },
+          "requests_sha256": "05ae12b6b5530a61c899c924b0569d90ca6eea1cae04904a7414e29bee892c6d"
+        },
+        "request_control": {
+          "skill": "verification-loop-shell-status",
+          "neutral_request": {
+            "listed": 38,
+            "listing_bytes": 2984,
+            "document_bytes": 80,
+            "document_sha256": "61da6fcea79f7deb34bc8a5a8666884476aeb24835d3b331b8d72db941564711",
+            "listing_sha256": "69abc958787430437124d10eda15ce3b4fe7bfe5284dc5e6d2ecfd85d2bc5650"
+          },
+          "entry_sha256": "b33f0b9a7d63e9dcd66bb1b13b07092cc790a2e73b6804003bfb98c4f785a510",
+          "distinct_sessions": 16,
+          "requested_model": "gpt-6.2-sol",
+          "requested_effort": "max",
+          "source_sha256": {
+            "_worker_prompt_probe.py": "a28a0097d5d32f8549e2021e8f7f36732428a5ab884ca339ab1769388dd54518",
+            "_trial_prompt_peer.py": "20a3d2a5d6b3ad0c9f7fed959d54ed3ee8fcda2f87604ebc93011f346ff46b26",
+            "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+            "_worker_request_check.py": "ca1a0ce99f6a87c67f87cfae8ac9ed1e798e4feee15d2ddb3194f6b25271a083",
+            "qualify_trial_context.py": "fdf537b825fb051926130a618f17ccc58328af2deaf06376e4efaa62c02e551d"
+          }
+        }
+      },
+      "rejected": {
+        "visible-missing": "Incorrect skill exposure during visible",
+        "visible-path": "Incorrect skill exposure during visible",
+        "visible-extra": "Incorrect skill exposure during visible",
+        "visible-role": "Incorrect skill exposure during visible",
+        "visible-twice": "Incorrect skill exposure during visible",
+        "visible-alias": "Incorrect skill exposure during visible",
+        "visible-prompt": "Incorrect skill exposure during visible",
+        "visible-duplicate": "Incorrect skill exposure during visible",
+        "muted-missing": "Incorrect skill exposure during muted",
+        "muted-path": "Incorrect skill exposure during muted",
+        "muted-extra": "Incorrect skill exposure during muted",
+        "muted-role": "Incorrect skill exposure during muted",
+        "muted-twice": "Incorrect skill exposure during muted",
+        "muted-alias": "Incorrect skill exposure during muted",
+        "muted-prompt": "Incorrect skill exposure during muted",
+        "muted-duplicate": "Incorrect skill exposure during muted",
+        "documented-missing": "Incorrect skill exposure during documented",
+        "documented-path": "Incorrect skill exposure during documented",
+        "documented-extra": "Incorrect skill exposure during documented",
+        "documented-role": "Incorrect skill exposure during documented",
+        "documented-twice": "Incorrect skill exposure during documented",
+        "documented-alias": "Incorrect skill exposure during documented",
+        "documented-prompt": "Incorrect skill exposure during documented",
+        "documented-duplicate": "Incorrect skill exposure during documented"
+      }
+    }
+  },
+  "ordinary": {
+    "direct": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "1d6bcba2269e7b2eae63bbfe18d16d84f2aa5a06",
+        "skills": 35,
+        "files": 345,
+        "sha256": "07c408fcaea6e67265a982b8bf163861351fecaca95bc760880a771e6d8ccad3",
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 38,
+        "repeat": 38,
+        "removed": 0
+      },
+      "packet_sha256": "07dbab569c517fd835e829d6dee6106e91e642c648a3e724a3d3b9fd1c2f7124",
+      "responses_sha256": "c18b0b0665f1492bc5ac5f5f6086d152f2daafe50b38d585910eaa211f09dc13"
+    },
+    "library": {
+      "ok": true,
+      "scope": "offline_package_discovery",
+      "worker_sha256": "878ebc4872c41e682d4281c3fe8e3899dac6d711c7e1eb2c548eaade5d1eb305",
+      "controller_sha256": "ff2e8493a1f974727eca7efc5681543c65b3ccc1966caa371a75d28fd56eedcb",
+      "client_version": "0.177.4",
+      "client_sha256": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+      "image_reference": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+      "package": {
+        "collection_commit": "1d6bcba2269e7b2eae63bbfe18d16d84f2aa5a06",
+        "skills": 35,
+        "files": 358,
+        "sha256": "c5feeb483abbbc7fdf68f40fcf5843bbdcbb45ebaa82e3b3ea8d8a59a16d41ca",
+        "library": true,
+        "variant": "maintained"
+      },
+      "model_inferences": 0,
+      "complete_trial_boundary_qualified": false,
+      "counts": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 4,
+        "repeat": 4,
+        "removed": 0
+      },
+      "packet_sha256": "6e097eb0ce2cece43a2ebec9722a4b757d2d1d4770edd55f1ce1df6fbd05ff51",
+      "responses_sha256": "41527c83f43b1d3040e1fd7993deb1e951a92cde53543c2725819d06fbd982ba"
+    }
+  },
+  "lookup": {
+    "exact": [
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-api-design-skill-md",
+        "installed_entrypoint": "library/skills/api-design-current/SKILL.md",
+        "source_sha256": "7111eb70b3523d0b96183625525bf737ab8a0f335ae8a101fed05148b07d4a6f"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md",
+        "installed_entrypoint": "library/skills/backend-patterns-current/SKILL.md",
+        "source_sha256": "a22a76de8fc146ca48ae38f6630e2f0ad1c671dc8faa82f43e3df79cbb5622bb"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-bun-runtime-skill-md",
+        "installed_entrypoint": "library/skills/bun-runtime-current/SKILL.md",
+        "source_sha256": "2dc1bfc261f7e20c05517c0864a7fbcb12199236695c2624eec0a7d2e382ce4e"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md",
+        "installed_entrypoint": "library/skills/coding-standards-current/SKILL.md",
+        "source_sha256": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md",
+        "installed_entrypoint": "library/skills/e2e-testing-current/SKILL.md",
+        "source_sha256": "83c0d831be800f6556451921501627ca87d036fac840bcfc0de1799ff812261f"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md",
+        "installed_entrypoint": "library/skills/eval-harness-integrity/SKILL.md",
+        "source_sha256": "6a1c2d5a3e5845ad20b08752e92aefb33cc70bf1d75c370606ce70fe486e743b"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md",
+        "installed_entrypoint": "library/skills/repository-conventions-current/SKILL.md",
+        "source_sha256": "4a7fea347cdcf45db596d16f5ce654b25bdb6c88abde1b1609557e0aa091f570"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+        "installed_entrypoint": "library/skills/frontend-patterns-current/SKILL.md",
+        "source_sha256": "9b3e16c2c2ebdba28103f870468161602946979e13fe87494a69bb6a2b877d34"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md",
+        "installed_entrypoint": "library/skills/nextjs-turbopack-cache/SKILL.md",
+        "source_sha256": "8fe7794f0fabd86d376b4d32e0151142859fc533ecb673fbff9ad49b3d700f6a"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+        "installed_entrypoint": "library/skills/strategic-compact-resume/SKILL.md",
+        "source_sha256": "ef7a5e209e1a3730b80a4437dfbba736ad39513e9c8ba9731728eeef2c74c8fa"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+        "installed_entrypoint": "library/skills/tdd-workflow-current/SKILL.md",
+        "source_sha256": "9e315f99bb6243599d41dee86d444fc3f708c8c59e1972e67c38bd9e7b592642"
+      },
+      {
+        "id": "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+        "installed_entrypoint": "library/skills/verification-loop-shell-status/SKILL.md",
+        "source_sha256": "ee64cd2a64901d4a0f805aa6c04cc28fc32eb24e9895f6a54fcc3fdc8162eb95"
+      },
+      {
+        "id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md",
+        "installed_entrypoint": "library/skills/azure-pipelines-generator/SKILL.md",
+        "source_sha256": "c48cea73893eb0929547e7fe7729fc8d2b4cbf2db8e56632383871c47ebca53e"
+      },
+      {
+        "id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md",
+        "installed_entrypoint": "library/skills/workflow-call-inputs/SKILL.md",
+        "source_sha256": "b78c8c1fc96395fc1f8ef72701b63eb445f58cf6834f89f7483a14357b5272df"
+      },
+      {
+        "id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md",
+        "installed_entrypoint": "library/skills/loki-storage-config-current/SKILL.md",
+        "source_sha256": "1e9b5614136daedbfd8f8a014892901dd5892f4ee1d9a297f071999ffb288075"
+      },
+      {
+        "id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+        "installed_entrypoint": "library/skills/makefile-generator-cpp/SKILL.md",
+        "source_sha256": "904b13f0aa8b36153304bb941ce4ca6d69662b8b1b9ec76d2d08f91dfb66fd91"
+      },
+      {
+        "id": "anthropics-skills-skills-mcp-builder-skill-md",
+        "installed_entrypoint": "library/skills/mcp-builder-current/SKILL.md",
+        "source_sha256": "2b8ee820a87827ed7b835853d0fd77abd0fa0780c5d5b23ab1ebcf93fb0d6575"
+      },
+      {
+        "id": "anthropics-skills-skills-skill-creator-skill-md",
+        "installed_entrypoint": "library/skills/skill-authoring-current/SKILL.md",
+        "source_sha256": "48c6cbe7a5e316b5f874722665ee3a600cea81bd5a67eb8f44f70211a8817ccf"
+      },
+      {
+        "id": "anthropics-skills-skills-webapp-testing-skill-md",
+        "installed_entrypoint": "library/skills/webapp-testing-current/SKILL.md",
+        "source_sha256": "9dff7fef627b27e52badc2c921266b84e01d16fbf3d9403639e11f352e519ca1"
+      },
+      {
+        "id": "k-dense-ai-scientific-agent-skills-scientific-skills-optimize-for-gpu-skill-md",
+        "installed_entrypoint": "library/skills/gpu-workload-evaluation/SKILL.md",
+        "source_sha256": "7dfc61f39b3790448a90b522b70292d6f82ea4fe318dad7b9392c9767dfe21d1"
+      },
+      {
+        "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-cosmos-py-skill-md",
+        "installed_entrypoint": "library/skills/azure-cosmos-container/SKILL.md",
+        "source_sha256": "620661c929f83505235c5365b6fef632ed5387396b98bbce13c41b746b6b2729"
+      },
+      {
+        "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md",
+        "installed_entrypoint": "library/skills/azure-eventhub-python/SKILL.md",
+        "source_sha256": "817e635af2a19e00d6e32ca0ffc0f9455e31f28ced32d24dcc72ce383199b615"
+      },
+      {
+        "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md",
+        "installed_entrypoint": "library/skills/azure-servicebus-python/SKILL.md",
+        "source_sha256": "7237f438def3af67e1a9f13a7b0ac18f345462b22eb35ad2cdee32b155bd7d55"
+      },
+      {
+        "id": "microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md",
+        "installed_entrypoint": "library/skills/wiki-changelog-evidence/SKILL.md",
+        "source_sha256": "f5e56852c87683afa3b62873c4546a5f134c74e31b290d638dfd21473c1806f7"
+      },
+      {
+        "id": "microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md",
+        "installed_entrypoint": "library/skills/wiki-llms-index/SKILL.md",
+        "source_sha256": "4e91da4e38fa5e53a81a15c520db7e1f07a2eff35aa244c6e579fe4bf2780c74"
+      },
+      {
+        "id": "trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md",
+        "installed_entrypoint": "library/skills/clarify-when-needed/SKILL.md",
+        "source_sha256": "349544f6014b9cc8abd3219ec7918870d988cb88158fbe73557715b50f752183"
+      },
+      {
+        "id": "trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md",
+        "installed_entrypoint": "library/skills/mutation-testing-current/SKILL.md",
+        "source_sha256": "dba71e1dc97993abe78334b1c0f33c52a0361eea3acc37344c45997329e2fc2e"
+      },
+      {
+        "id": "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+        "installed_entrypoint": "library/skills/property-testing-current/SKILL.md",
+        "source_sha256": "15b320324cc816150ad7e346a803eafee984dc673aae0c6076973bdae5c2a60e"
+      },
+      {
+        "id": "trailofbits-skills-plugins-trailmark-skills-genotoxic-skill-md",
+        "installed_entrypoint": "library/skills/genotoxic-current/SKILL.md",
+        "source_sha256": "5e268c9ef410e10d26025495de6d73689f57076e2768bd12afdc715c15d635dc"
+      },
+      {
+        "id": "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md",
+        "installed_entrypoint": "library/skills/cover-image-workflow-current/SKILL.md",
+        "source_sha256": "50fcedc7b941c4d77ab441c0058778830c03665d4585920b6ce517bbe04859a5"
+      },
+      {
+        "id": "zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md",
+        "installed_entrypoint": "library/skills/python-config-precedence/SKILL.md",
+        "source_sha256": "4dda1d8a90b939a8701ac04f4b56a80962f64141b0e5d40c9c2561022bc605df"
+      },
+      {
+        "id": "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md",
+        "installed_entrypoint": "library/skills/pytest-split-coverage/SKILL.md",
+        "source_sha256": "bcbc291ad96be0a30d6cd34b77b8aff3e4c999bea99ff98f4130365e149917b1"
+      },
+      {
+        "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+        "installed_entrypoint": "library/skills/paired-api-regression/SKILL.md",
+        "source_sha256": "7429c6ae4ef15fdcf740dd60efd142b0ea2d8fe8c936a89dc6b30d820493e713"
+      },
+      {
+        "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+        "installed_entrypoint": "library/skills/python-ordered-work/SKILL.md",
+        "source_sha256": "94b3b4534f2f0153f8b549b4ff01521419ce432471f360ff1de3e15161f9680f"
+      },
+      {
+        "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+        "installed_entrypoint": "library/skills/pytest-required-cases/SKILL.md",
+        "source_sha256": "53daa7f5f1da388b78e81291cecbfb102dfab1c979ce1445f439cb586b1b7743"
+      }
+    ],
+    "diagnostics": [
+      {
+        "request": "Review the project changes and explain what checks are needed before merging. Do not edit.",
+        "matches": [
+          {
+            "entrypoint": "library/skills/clarify-when-needed/SKILL.md",
+            "preview": "Resolve consequential missing requirements during an agent task without repeatedly asking about choices that existing evidence or user authoriz…"
+          },
+          {
+            "entrypoint": "library/skills/coding-standards-current/SKILL.md",
+            "preview": "Review or implement TypeScript and JavaScript changes using the project's actual types, ownership boundaries and failure contracts. Use for cro…"
+          },
+          {
+            "entrypoint": "library/skills/frontend-patterns-current/SKILL.md",
+            "preview": "Implement or review React UI behavior, asynchronous requests, effect cleanup, accessibility and measured rendering changes. Use when a frontend…"
+          }
+        ],
+        "more": true
+      },
+      {
+        "request": "A build looks green even when a command piped to a log filter fails. Verify the status returned by CI.",
+        "matches": [
+          {
+            "entrypoint": "library/skills/verification-loop-shell-status/SKILL.md",
+            "preview": "Verify a substantial change with the project's declared commands. Preserve actual failure status, source identity, test scope and evidence that…"
+          },
+          {
+            "entrypoint": "library/skills/e2e-testing-current/SKILL.md",
+            "preview": "Build or repair Playwright end-to-end tests, page objects, readiness checks and CI diagnostics. Use for browser journeys and flaky test investi…"
+          },
+          {
+            "entrypoint": "library/skills/pytest-required-cases/SKILL.md",
+            "preview": "Use when repairing Python tests or verifying a regression in pytest. Exercise the real caller, isolate dependencies and check that every requir…"
+          }
+        ],
+        "more": true
+      },
+      {
+        "request": "The job runner still writes reports after cancellation. Check that the process is gone and the partial report cannot publish.",
+        "matches": [
+          {
+            "entrypoint": "library/skills/property-testing-current/SKILL.md",
+            "preview": "Design, review or debug property-based tests. Use for generated inputs, shrinking counterexamples, stateful models, oracle design, or checking…"
+          },
+          {
+            "entrypoint": "library/skills/webapp-testing-current/SKILL.md",
+            "preview": "Verify a specific local web application with smoke tests, browser actions, screenshots or console diagnosis. Use the project's test runner and…"
+          },
+          {
+            "entrypoint": "library/skills/e2e-testing-current/SKILL.md",
+            "preview": "Build or repair Playwright end-to-end tests, page objects, readiness checks and CI diagnostics. Use for browser journeys and flaky test investi…"
+          }
+        ],
+        "more": true
+      },
+      {
+        "request": "Add unit tests for an in-memory queue that must return duplicate items in the same order they were added.",
+        "matches": [
+          {
+            "entrypoint": "library/skills/backend-patterns-current/SKILL.md",
+            "preview": "Review or implement backend boundaries for authentication, validation, failure classification, replay-safe retries, caching, queues and logging…"
+          },
+          {
+            "entrypoint": "library/skills/paired-api-regression/SKILL.md",
+            "preview": "Use when testing a feature with multiple routes, backends, flags or modes. Exercise each path against an independent public contract and catch…"
+          },
+          {
+            "entrypoint": "library/skills/azure-servicebus-python/SKILL.md",
+            "preview": "Build or debug Python Azure Service Bus queue and subscription consumers with azure-servicebus. Use for duplicate effects, lock loss, message s…"
+          }
+        ],
+        "more": true
+      },
+      {
+        "request": "Find whether any pytest test case ran twice or never ran after we split the suite across parallel machines.",
+        "matches": [
+          {
+            "entrypoint": "library/skills/pytest-split-coverage/SKILL.md",
+            "preview": "Audit a pytest suite split by markers, directories or CI jobs. Find omitted and repeated cases before treating several successful runs as a com…"
+          },
+          {
+            "entrypoint": "library/skills/pytest-required-cases/SKILL.md",
+            "preview": "Use when repairing Python tests or verifying a regression in pytest. Exercise the real caller, isolate dependencies and check that every requir…"
+          },
+          {
+            "entrypoint": "library/skills/property-testing-current/SKILL.md",
+            "preview": "Design, review or debug property-based tests. Use for generated inputs, shrinking counterexamples, stateful models, oracle design, or checking…"
+          }
+        ],
+        "more": true
+      },
+      {
+        "request": "Read a Python configuration value from a file and an environment variable, preserving explicit zero values.",
+        "matches": [
+          {
+            "entrypoint": "library/skills/python-config-precedence/SKILL.md",
+            "preview": "Implement or debug Python settings that combine environment variables, INI files and defaults. Preserve explicit false and zero, diagnose inval…"
+          },
+          {
+            "entrypoint": "library/skills/loki-storage-config-current/SKILL.md",
+            "preview": "Generate or revise a Grafana Loki storage configuration with an explicit log retention period. Use for validating that a Loki configuration pre…"
+          },
+          {
+            "entrypoint": "library/skills/makefile-generator-cpp/SKILL.md",
+            "preview": "Author or repair GNU Make builds for C++ executables, preserving compiler/linker flags, header dependencies and real project test contracts. Us…"
+          }
+        ],
+        "more": true
+      }
+    ]
+  },
+  "closed_leases_sha256": [
+    "0a8705f38e4fd95d52bce29c6f7dcd2f8584bdb35c2bd854d4f186c888677b28",
+    "17b7fa9cb1553701d0d2b1d823923111e7cd8c6020671ebb8af1affcedef13b4",
+    "1a4082caa03dfe4b04738b9f108ba45fc71ad16a28816645d397ab101d4875f4",
+    "31bfecd4875522d4b011ad19935b5f793ec32d0e429fd3881c208f4ae6059668",
+    "31fc04db0d12bb144e632b297ac07b8afa5d2d745c2b88615f30bfbb6ddee956",
+    "569c655fa47d39207876ad9b54945319036cfcfe36036a0d88d39e56b5907755",
+    "771b6c9f19dd5aa84da5d5b5c73f1914630e193f9b9e0a0dfe2dfd2f76d5f48c",
+    "d0048ca20d4c617032aa456857940d8b326d4f23e3ae629eaa972ea0813882ce",
+    "eaa6d6017fcb43505c7b962cc4d87153d133a41e7c70a192c4e098ed57fb9743",
+    "eb9f981b25bc38975a31365f2cc9cf9c95689ba0e562e193c91d25d202a702bf",
+    "ec99528c4de9398dcab4b831bbed6eecb541ebebe576292a393a846b6dbdbb76",
+    "fab5dc8844161cad034194afab4d87b66568a89bbc339aefb3b61c7adc949bf6"
+  ],
+  "rehashed_project_link_before": [
+    "direct accepted missing route",
+    "library accepted missing route"
+  ],
+  "rehashed_project_link_after": [
+    "direct Package project instructions differ from the selected layout",
+    "library Package project instructions differ from the selected layout"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "cc186d6edc67f508777fd1eb0e23f96b615c80a9b38fe7e1f6c946e37e87cce1",
+    "skill_file_sha256": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-15/partial-update-contracts/review.json",
+          "sha256": "507cbffd065d55f3f12515d9366b9ab283a8f5e7ac6d88915b108c6a5ac0d863",
+          "scope": "Three pinned resources and their source digests, isolated framework probes, contract checks and package discovery. No independent model score."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/json-field-intent/review.json",
+          "sha256": "8c8b22246219db87e444f672afd0505ab334cb3357210071273669bebf9c758c",
+          "scope": "Raw JSON object names, explicit resets and failed updates in the local interval and books examples."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/unicode-update-contracts/review.json",
+          "sha256": "f20b7cd1352fa906611c3e57335f4d4df2ed063efc557cce403a1dbd2be77d29",
+          "scope": "Strict UTF-8 output for decoded strings and readback after invalid create and update requests."
+        },
+        {
+          "path": "artifacts/research/2026-12-18/book-responses/README.md",
+          "sha256": "d957d268bd12ec91f344fe8bfe867630f07260c7ad388387955391b523da3887"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742",
+          "status": "reviewed",
+          "review_scope": "Traced router mounting, request dependencies, create and update responses and project-specific imports. Status choices and service boundaries depend on the target API.",
+          "captured_raw_sha256": "a849b888f7adc2f57a2d7a5155cb53bbdedfb97e96fb7bceef7c9b973d5ccfa9"
+        },
+        "assets/template.py": {
+          "sha256": "e0bedb61bcf5174b986b92f8f57ff96ac1cdda49c1f3d6e4d198d1861571e1ed",
+          "status": "reviewed",
+          "review_scope": "Reviewed pagination limits, prefix composition and read-before-write routes. A successful preliminary read does not prove that the delete succeeded. The write outcome needs a separate check.",
+          "captured_raw_sha256": "818d7b1067a3dcc5626870c10f17c42b66c8ebbf1f40e53addf9249ad5752700"
+        },
+        "references/acceptance-criteria.md": {
+          "sha256": "c1b7aa66d216ae69f67e6cabbecf295dd51503d504f8bbe163891973c36f76ba",
+          "status": "reviewed",
+          "review_scope": "Compared sync handler restrictions and explicit response-model recommendations with mounted requests and generated OpenAPI. Tested a synchronous route and inferred response. A body-bearing PATCH and an empty 204 require different contracts.",
+          "captured_raw_sha256": "c0e6dc7eeeeafe02e1265d009c252e83d2ffdee6539e203c300986a169354cb8"
+        }
+      }
+    },
+    "revision": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "included/improved/skills/fastapi-router-contracts/examples/books.py",
+          "sha256": "b812b9668437ac24114a7f1d66484590014a8397b3366142a25622bd407d4b6d"
+        },
+        {
+          "path": "included/improved/skills/fastapi-router-contracts/LICENSE",
+          "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+        },
+        {
+          "path": "included/improved/skills/fastapi-router-contracts/provenance/original-SKILL.md",
+          "sha256": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742"
+        },
+        {
+          "path": "included/improved/skills/fastapi-router-contracts/SKILL.md",
+          "sha256": "39cb02576120937c7dca976c3082971177b20c7847e177540555b8d9e2710214"
+        },
+        {
+          "path": "artifacts/research/2026-12-17/partial-update-formats/review.json",
+          "sha256": "362d1549a2db32e6f2a08f9fce0e0f35fbb6e19f58c3e967c9b6ef7ade41aa89"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/json-field-intent/review.json",
+          "sha256": "8c8b22246219db87e444f672afd0505ab334cb3357210071273669bebf9c758c"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/unicode-update-contracts/review.json",
+          "sha256": "f20b7cd1352fa906611c3e57335f4d4df2ed063efc557cce403a1dbd2be77d29"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/book-responses/check_responses.py",
+          "sha256": "d8dc1923b313ef99bf2dc59ff0a2038a1a6befd7ba9b5c4b73be6c0c12ef618c"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/book-responses/requirements.lock",
+          "sha256": "ac90204d98c4cc14411f1aece81c7b6424fb311d590bc342d3cfdae39d744266"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/book-responses/observed.json",
+          "sha256": "a14edeffe701acbf2c3c0e5d5e4f09cd429c1394fa37d176e4c8095527591943"
+        },
+        {
+          "path": "tests/fixtures/check_book_media.py",
+          "sha256": "cb1d4d7538f596198ff8aee54904713802b5a437755098e540192b3beb53caf5"
+        }
+      ],
+      "disposition": "Maintained UTF-8 application/json create and partial update contracts. Replayed accepted and rejected media types and byte encodings through the mounted app and checked persisted state. Scope excludes database concurrency and model efficacy."
+    }
+  }
+}

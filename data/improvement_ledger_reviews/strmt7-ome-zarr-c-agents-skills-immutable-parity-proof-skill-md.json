@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+    "skill_dir_sha256": "7945280c4d8903241878f75f6d738d6833a5edfbef44fab33f88b0134a968599",
+    "skill_file_sha256": "e6b006fa3476731529ad0cab8fb98475112df82a1d04a46f0a5b53ea90c86c03"
+  },
+  "base_phases_sha256": "6f81cf074d5a6a387119fde11df03bf4fdae56bb63715235a8fd95dd4955c84c",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/pytest-fresh-imports/review.json",
+          "sha256": "6b19651a7f405387136593afc9b554598be563e0954c005be22cabcd28f48b99"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "e6b006fa3476731529ad0cab8fb98475112df82a1d04a46f0a5b53ea90c86c03",
+          "status": "reviewed",
+          "review_scope": "Reviewed the complete entrypoint. Retain the frozen reference and side effect checks. The snapshot verifier and native scan are project-local. Add independent processes, input isolation and proof of which backend executed."
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "status": "not_applicable",
+      "disposition": "The portable verification guide now separates reference processes, input mutation and backend identity. Keep the original snapshot scripts in their project context.",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-18/pytest-fresh-imports/review.json",
+          "sha256": "6b19651a7f405387136593afc9b554598be563e0954c005be22cabcd28f48b99"
+        }
+      ]
+    }
+  }
+}

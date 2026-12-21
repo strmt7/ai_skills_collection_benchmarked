@@ -94,6 +94,21 @@ def summarize_paired_outcomes(rows: list[dict[str, Any]], condition: str) -> dic
     }
 
 
+def _order_bounds(blocks: list[dict[str, Any]]) -> tuple[Fraction, Fraction]:
+    """Bound candidate minus baseline pass rate in one task and relative order."""
+    if not blocks:
+        return Fraction(-1), Fraction(1)
+    baseline = Counter(block["baseline_status"] for block in blocks)
+    candidate = Counter(block["candidate_status"] for block in blocks)
+    if not (baseline.keys() | candidate.keys()) <= STATUSES:
+        raise ValueError("Unrecognized attempt status in planned order")
+    # A missing side can pass or fail. Retain the known side of every partial pair.
+    size = len(blocks)
+    lower = Fraction(candidate["task_passed"] + baseline["task_failed"], size) - 1
+    upper = 1 - Fraction(baseline["task_passed"] + candidate["task_failed"], size)
+    return lower, upper
+
+
 def summarize_planned_order(
     reports: list[dict[str, Any]], configs: list[dict[str, Any]], condition: str
 ) -> dict[str, Any]:
@@ -111,44 +126,55 @@ def summarize_planned_order(
     Returns
     -------
     dict
-        Pooled and task-level outcome counts for each planned order.
+        Outcome counts and bounds giving equal weight to each task and relative order.
     """
     if not reports or len(reports) != len(configs):
         raise ValueError("A protocol is required for every task")
     groups = ("baseline_first", "candidate_first")
     totals: dict[str, Counter[str]] = {group: Counter() for group in groups}
+    lower_sum = upper_sum = Fraction()
+    missing_order = 0
     tasks = []
     for report, config in zip(reports, configs, strict=True):
         blocks = report["block_comparison"]["comparisons"][condition]["blocks"]
-        outcomes = {block["repetition"]: block["outcome"] for block in blocks}
+        by_repetition = {block["repetition"]: block for block in blocks}
         schedule = config["planned_order"]
         conditions = set(config["conditions"])
         if (
-            len(outcomes) != len(blocks)
+            len(by_repetition) != len(blocks)
+            or not blocks
+            or any(type(rep) is not int or rep < 1 for rep in by_repetition)
             or not isinstance(schedule, list)
             or len(schedule) != len(blocks)
             or "default" not in conditions
             or condition not in conditions
         ):
             raise ValueError("Planned order does not match paired blocks")
-        counts: dict[str, Counter[str]] = {group: Counter() for group in groups}
+        grouped: dict[str, list[dict[str, Any]]] = {group: [] for group in groups}
         seen: set[int] = set()
         for block in schedule:
             repetition, order = block["repetition"], block["conditions"]
             if (
                 type(repetition) is not int
                 or repetition in seen
-                or repetition not in outcomes
+                or repetition not in by_repetition
                 or not isinstance(order, list)
                 or len(order) != len(conditions)
                 or set(order) != conditions
-                or outcomes[repetition] not in OUTCOMES
+                or by_repetition[repetition]["outcome"] not in OUTCOMES
             ):
                 raise ValueError("Planned order does not match paired blocks")
             seen.add(repetition)
             group = "baseline_first" if order.index("default") < order.index(condition) else "candidate_first"
-            counts[group][outcomes[repetition]] += 1
-            totals[group][outcomes[repetition]] += 1
+            grouped[group].append(by_repetition[repetition])
+        missing_order += int(any(not rows for rows in grouped.values()))
+        counts = {}
+        for group, rows in grouped.items():
+            counts[group] = Counter(row["outcome"] for row in rows)
+            totals[group].update(counts[group])
+            lower, upper = _order_bounds(rows)
+            lower_sum += lower
+            upper_sum += upper
         tasks.append(
             {
                 "task_id": report["task_id"],
@@ -157,8 +183,15 @@ def summarize_planned_order(
                 },
             }
         )
+    weight = len(tasks) * len(groups)
     return {
         "planned_tasks": len(tasks),
+        "equal_task_and_order_weight": {
+            "tasks_missing_an_order": missing_order,
+            "lower": fraction(lower_sum / weight),
+            "upper": fraction(upper_sum / weight),
+            "mean_difference": fraction(lower_sum / weight if lower_sum == upper_sum else None),
+        },
         "pooled_outcomes_by_planned_order": {
             group: {outcome: totals[group][outcome] for outcome in OUTCOMES} for group in groups
         },
@@ -645,6 +678,89 @@ def summarize_non_default_pairs(
     return pairs
 
 
+def _task_pass_rates(rows: list[dict[str, Any]], order: list[str]) -> dict[str, Any]:
+    """Compare each condition with the better of the other two on each task."""
+    gaps: dict[str, list[tuple[Fraction, Fraction]]] = {name: [] for name in order}
+    for row in rows:
+        counts = row["attempt_status_counts"]
+        planned = sum(counts[order[0]].values())
+        low = {name: counts[name]["task_passed"] for name in order}
+        high = {name: planned - counts[name]["task_failed"] for name in order}
+        for name in order:
+            lower = low[name] - max(high[other] for other in order if other != name)
+            upper = high[name] - max(low[other] for other in order if other != name)
+            gaps[name].append((Fraction(lower, planned), Fraction(upper, planned)))
+
+    result = {}
+    for name, intervals in gaps.items():
+        # All intermediate integer pass counts are attainable, including a tie
+        # whenever the difference interval contains zero.
+        result[name] = {
+            "strictly_best": {
+                "lower": sum(lo > 0 for lo, _ in intervals),
+                "upper": sum(hi > 0 for _, hi in intervals),
+            },
+            "tied_for_best": {
+                "lower": sum(lo == hi == 0 for lo, hi in intervals),
+                "upper": sum(lo <= 0 <= hi for lo, hi in intervals),
+            },
+            "below_best": {
+                "lower": sum(hi < 0 for _, hi in intervals),
+                "upper": sum(lo < 0 for lo, _ in intervals),
+            },
+            "mean_gap_to_best_other": {
+                "lower": fraction(sum((lo for lo, _ in intervals), Fraction()) / len(rows)),
+                "upper": fraction(sum((hi for _, hi in intervals), Fraction()) / len(rows)),
+            },
+        }
+    return result
+
+
+def _joint_outcomes(reports: list[dict[str, Any]], conditions: set[str]) -> dict[str, Any]:
+    """Cross-tabulate verified triples, preserving shared repetitions and partial outcomes."""
+    order = ["default", *sorted(conditions - {"default"})]
+    pooled: Counter[str] = Counter()
+    weights: dict[str, Fraction] = {}
+    for report in reports:
+        blocks: dict[int, dict[str, str]] = {}
+        for attempt in report["attempts"]:
+            status = attempt["status"]
+            result = {"task_passed": "P", "task_failed": "F"}.get(status, "?")
+            blocks.setdefault(attempt["repetition"], {})[attempt["condition"]] = result
+        counts = Counter("".join(block[name] for name in order) for block in blocks.values())
+        pooled.update(counts)
+        for pattern, count in counts.items():
+            weights[pattern] = weights.get(pattern, Fraction()) + Fraction(count, len(blocks) * len(reports))
+
+    def bounds(target: str) -> dict[str, Any]:
+        # A partial triple contributes only to the upper bound of a compatible cell.
+        possible = sum(
+            (
+                weight
+                for pattern, weight in weights.items()
+                if all(actual in ("?", required) for actual, required in zip(pattern, target, strict=True))
+            ),
+            Fraction(),
+        )
+        return {"lower": fraction(weights.get(target, Fraction())), "upper": fraction(possible)}
+
+    return {
+        "condition_order": order,
+        "legend": {"P": "task_passed", "F": "task_failed", "?": "unscored"},
+        "planned_blocks": pooled.total(),
+        "unscored_blocks": sum(count for pattern, count in pooled.items() if "?" in pattern),
+        "pooled_block_counts": dict(sorted(pooled.items())),
+        "task_pass_rates": _task_pass_rates(reports, order),
+        "equal_task_weight": {
+            name: {
+                "only_pass": bounds("".join("P" if other == name else "F" for other in order)),
+                "only_failure": bounds("".join("F" if other == name else "P" for other in order)),
+            }
+            for name in order
+        },
+    }
+
+
 def aggregate(
     reports: list[dict[str, Any]], definitions: list[dict[str, Any]], *, protocols: list[dict[str, Any]] | None = None
 ) -> dict[str, Any]:
@@ -765,6 +881,7 @@ def aggregate(
         "model_requested": model,
         "reasoning_effort_requested": effort,
         "condition_definitions": definitions[0],
+        **({"joint_outcomes": _joint_outcomes(rows, conditions)} if len(conditions) == 3 else {}),
         "tasks": rows,
         "comparisons": comparisons,
         "non_default_comparisons": summarize_non_default_pairs(reports, rows, protocols=protocols),

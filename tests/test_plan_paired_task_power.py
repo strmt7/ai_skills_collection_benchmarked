@@ -9,8 +9,9 @@ from decimal import Decimal
 from fractions import Fraction
 
 import pytest
-from analyze_paired_task_outcomes import exact_p_value
-from plan_paired_task_power import binomial_probability, critical_tail, main, power
+from _paired_interval import INTERVAL_GRID, binomial_upper
+from analyze_paired_task_outcomes import exact_p_value, paired_difference_interval
+from plan_paired_task_power import _margin_limits, _margin_probability, binomial_probability, critical_tail, main, power
 
 
 def enumerate_task_pairs(
@@ -83,6 +84,20 @@ def test_power_rejection_regions_match_the_paired_analyzer(alternative: str, alp
         for wins in range(n + 1):
             rejected = wins >= n - cutoff or (alternative == "two-sided" and wins <= cutoff)
             assert rejected == (exact_p_value(wins, n - wins, alternative) <= alpha)
+
+
+@pytest.mark.parametrize("alternative", ["greater", "two-sided"])
+@pytest.mark.parametrize("n,losses", [(8, 0), (19, 7), (1000, 459), (1000, 499)])
+def test_tail_includes_exact_boundary_but_excludes_its_predecessor(alternative, n, losses):
+    outcomes = sum(math.comb(n, k) for k in range(losses + 1))
+    multiplier = 2 if alternative == "two-sided" else 1
+    boundary = Fraction(multiplier * outcomes, 2**n)
+    assert critical_tail(n, boundary, alternative) == losses
+    assert critical_tail(n, boundary - Fraction(1, 2 ** (n + 1)), alternative) == losses - 1
+
+
+def test_one_sided_tail_can_track_the_last_excluded_outcome():
+    assert critical_tail(1000, 1 - Fraction(1, 2**1000), "greater") == 999
 
 
 def test_directional_cli_matches_its_analysis_choice(capsys: pytest.CaptureFixture[str]) -> None:
@@ -199,6 +214,287 @@ def test_direct_zero_and_degenerate_distributions_remain_valid():
     assert binomial_probability(0, 0, 0.5) == 1
     assert binomial_probability(4, 0, 0.0) == 1
     assert binomial_probability(4, 4, 1.0) == 1
+
+
+@pytest.mark.parametrize("alternative", ["greater", "two-sided"])
+@pytest.mark.parametrize("gain", ["0", "0.5", "0.500000000000000000000000000001", "1"])
+def test_favorable_outcomes_match_independent_sequences(capsys, alternative, gain):
+    args = ["--tasks", "8", "--candidate-only", "0.4", "--baseline-only", "0.1", "--alpha", "0.25"]
+    assert main([*args, "--alternative", alternative, "--minimum-observed-gain", gain]) == 0
+    result = json.loads(capsys.readouterr().out)
+    favorable = 0
+    for sequence in itertools.product((-1, 0, 1), repeat=8):
+        wins, losses = sequence.count(1), sequence.count(-1)
+        if wins <= losses or Fraction(wins - losses, 8) < Fraction(gain):
+            continue
+        n = wins + losses
+        tail = Fraction(sum(math.comb(n, k) for k in range(wins, n + 1)), 2**n)
+        if tail * (2 if alternative == "two-sided" else 1) <= Fraction(1, 4):
+            favorable += 4**wins * 5 ** sequence.count(0)
+    assert result["favorable_probability"] == pytest.approx(favorable / 10**8, abs=1e-14)
+    assert result["power"] == power(8, Decimal("0.4"), Decimal("0.1"), Fraction(1, 4), alternative)
+
+
+def test_high_two_sided_power_can_be_entirely_a_regression(capsys):
+    args = ["--tasks", "12", "--candidate-only", "0", "--baseline-only", "1"]
+    assert main(args) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["power"] == 1 and result["favorable_probability"] == 0
+    assert "both_favorable_bounds" not in result
+
+
+def test_shared_passes_can_determine_both_decisions(capsys):
+    args = "--tasks 7 --comparisons 2 --candidate-only .5 --baseline-only .1 --second-baseline .5 .4"
+    assert main((args + " --candidate-pass-rate .5").split()) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["both_favorable_bounds"] == {"lower": 0, "upper": pytest.approx(1 / 128)}
+    # Both decisions require exactly seven candidate passes, each of which defeats both controls.
+    shared = result["shared_candidate"]
+    assert shared["assumed_pass_rate"] == "0.5"
+    assert shared["both_favorable_bounds"] == pytest.approx({"lower": 1 / 128, "upper": 1 / 128})
+
+
+@pytest.mark.parametrize("rate", ["0", "1"])
+def test_deterministic_candidate_preserves_original_bounds(rate, capsys):
+    args = f"--tasks 12 --comparisons 2 --candidate-only {rate} --baseline-only 0 --second-baseline 0 0"
+    assert main((args + f" --candidate-pass-rate {rate}").split()) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["shared_candidate"]["both_favorable_bounds"] == result["both_favorable_bounds"]
+
+
+@pytest.mark.parametrize("extra", ["", "--second-baseline .6 .1", "--second-baseline .1 .6"])
+def test_candidate_rate_must_fit_both_controls(extra, capsys):
+    args = "--tasks 7 --comparisons 2 --candidate-only .2 --baseline-only .1 --candidate-pass-rate .5"
+    with pytest.raises(SystemExit):
+        main((args + " " + extra).split())
+    assert "--candidate-pass-rate" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("direction", ["two-sided", "greater"])
+def test_shared_bounds_against_exact_four_state_task_counts(direction, capsys):
+    # First control always disagrees with the candidate. Given the candidate
+    # pass count its decision is fixed, so the two conditional bounds coincide.
+    args = (
+        "--tasks 20 --comparisons 2 --alpha .4 --candidate-only .75 --baseline-only .25 "
+        "--second-baseline .5 .125 --candidate-pass-rate .75 --minimum-observed-gain .5 "
+        f"--minimum-population-gain .1 --alternative {direction}"
+    )
+    assert main(args.split()) == 0
+    report = json.loads(capsys.readouterr().out)
+    decisions = {}
+    for wins in range(21):
+        for losses in range(21 - wins):
+            lower, _ = paired_difference_interval(wins, losses, 20, Fraction(2, 5), 2)
+            reject = wins - losses >= 10 and exact_p_value(wins, losses, direction) <= Fraction(1, 5)
+            margin = lower > Fraction(1, 10)
+            decisions[wins, losses] = (reject, margin, reject and margin)
+
+    totals = [0, 0, 0]
+    for passed in range(21):
+        failed = 20 - passed
+        first = decisions[passed, failed]
+        for wins in range(passed + 1):
+            for losses in range(failed + 1):
+                # Weights out of eight for pass/win, pass/tie, fail/loss, fail/tie are 4, 2, 1, 1.
+                ways = math.comb(20, passed) * math.comb(passed, wins) * math.comb(failed, losses)
+                for i, decision in enumerate(decisions[wins, losses]):
+                    if first[i] and decision:
+                        totals[i] += ways * 4**wins * 2 ** (passed - wins)
+    keys = ("both_favorable_bounds", "both_margin_probability_bounds", "both_favorable_and_margin_bounds")
+    for key, count in zip(keys, totals, strict=True):
+        probability = count / 8**20
+        assert report["shared_candidate"][key] == pytest.approx({"lower": probability, "upper": probability}, abs=1e-14)
+        assert report[key]["lower"] <= probability <= report[key]["upper"]
+
+
+def test_joint_bounds_allow_shared_tasks_and_distinct_baselines(capsys):
+    args = ["--tasks", "7", "--comparisons", "2", "--candidate-only", "0.95", "--baseline-only", "0"]
+    assert main([*args, "--second-baseline", "0.97", "0.02"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    # At seven tasks with alpha 0.025 only seven wins qualify.
+    first, second = 0.95**7, 0.97**7
+    assert result["favorable_probability"] == pytest.approx(first)
+    assert result["second_baseline"]["favorable_probability"] == pytest.approx(second)
+    assert result["both_favorable_bounds"] == pytest.approx({"lower": first + second - 1, "upper": first})
+
+
+def test_joint_bounds_apply_the_same_gain_and_direction_to_each_comparison(capsys):
+    args = [
+        "--tasks",
+        "10",
+        "--comparisons",
+        "2",
+        "--candidate-only",
+        "0.5",
+        "--baseline-only",
+        "0.1",
+        "--second-baseline",
+        "0.6",
+        "0.2",
+        "--alternative",
+        "greater",
+        "--minimum-observed-gain",
+        "0.91",
+    ]
+    assert main(args) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["minimum_net_wins"] == 10
+    assert result["favorable_probability"] == pytest.approx(0.5**10)
+    second = result["second_baseline"]
+    assert second["favorable_probability"] == pytest.approx(0.6**10)
+    assert second["power"] == power(10, Decimal("0.6"), Decimal("0.2"), Fraction(1, 40), "greater")
+    assert result["both_favorable_bounds"] == pytest.approx({"lower": 0.0, "upper": 0.5**10})
+
+
+def test_comparison_count_alone_does_not_invent_another_baseline(capsys):
+    assert main(["--tasks", "12", "--comparisons", "2", "--candidate-only", "0.2", "--baseline-only", "0.1"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert "second_baseline" not in result and "both_favorable_bounds" not in result
+    assert 0 < result["favorable_probability"] < result["power"]
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        ["--minimum-observed-gain", "1.01"],
+        ["--second-baseline", "0.2", "0.1"],
+        ["--comparisons", "2", "--second-baseline", "0.3", "0.8"],
+        ["--comparisons", "2", "--second-baseline", "0.1", "0.8"],
+    ],
+)
+def test_reject_inconsistent_joint_scenarios(extra):
+    with pytest.raises(SystemExit) as exc:
+        main(["--tasks", "8", "--candidate-only", "0.3", "--baseline-only", "0.2", *extra])
+    assert exc.value.code == 2
+
+
+def test_population_margin_matches_exact_outcome_counts():
+    n, alpha, margin = 10, Fraction(1, 5), Fraction(1, 10)
+    limits = _margin_limits(n, alpha / 2, margin)
+    expected = Fraction()
+    for wins in range(n + 1):
+        for losses in range(n - wins + 1):
+            lower, _ = paired_difference_interval(wins, losses, n, alpha, 2)
+            assert (losses <= limits[wins]) == (lower > margin)
+            if lower > margin:
+                orders = math.comb(n, wins) * math.comb(n - wins, losses)
+                expected += Fraction(orders * 2**wins, 4**n)
+    assert 0 < expected < 1
+    assert _margin_probability(limits, Fraction(1, 2), Fraction(1, 4)) == pytest.approx(float(expected))
+
+
+def test_margin_uses_strict_exact_boundary_and_accounts_for_ties():
+    alpha = Fraction(1, 20)
+    boundary, _ = paired_difference_interval(20, 0, 20, alpha, 1)
+    assert boundary > 0
+    for shift in (-1, 0, 1):
+        limits = _margin_limits(20, alpha, boundary + Fraction(shift, 10**60))
+        assert _margin_probability(limits, Fraction(1), Fraction(0)) == int(shift < 0)
+        assert _margin_probability(limits, Fraction(0), Fraction(0)) == 0
+        assert _margin_probability(limits, Fraction(0), Fraction(1)) == 0
+
+
+def test_inaccurate_endpoint_proposals_cannot_change_exact_bounds():
+    for tail in (Fraction(1, 40), Fraction(1, 10**101)):
+        for k in (0, 1, 7, 13, 14):
+            exact = binomial_upper(k, 14, tail)
+            point = int(exact * INTERVAL_GRID)
+            for hint in (0, 1, point - 1, point, point + 1, INTERVAL_GRID):
+                assert binomial_upper(k, 14, tail, proposal=hint) == exact
+
+
+def test_two_margin_probabilities_match_independent_multinomial_reference(capsys):
+    # SciPy beta.isf on the same outward grid, summed over all 861 win/loss pairs with multinomial.pmf.
+    args = [
+        "--tasks",
+        "40",
+        "--comparisons",
+        "2",
+        "--candidate-only",
+        ".2",
+        "--baseline-only",
+        ".1",
+        "--second-baseline",
+        ".3",
+        ".2",
+    ]
+    assert main(args) == 0
+    previous = json.loads(capsys.readouterr().out)
+    assert "both_margin_probability_bounds" not in previous
+    assert main([*args, "--minimum-population-gain", "0.05"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report.pop("minimum_population_gain") == "0.05"
+    first = report.pop("lower_bound_exceeds_margin_probability")
+    second = report["second_baseline"].pop("lower_bound_exceeds_margin_probability")
+    assert first == pytest.approx(0.0009007150124868481, abs=1e-14)
+    assert second == pytest.approx(0.0021807830695245753, abs=1e-14)
+    assert report.pop("both_margin_probability_bounds") == {"lower": 0.0, "upper": min(first, second)}
+    assert report.pop("favorable_and_margin_probability") == first
+    assert report["second_baseline"].pop("favorable_and_margin_probability") == second
+    assert report.pop("both_favorable_and_margin_bounds") == {"lower": 0.0, "upper": min(first, second)}
+    assert report == previous
+
+
+@pytest.mark.parametrize("direction", ["greater", "two-sided"])
+def test_combined_criteria_use_same_outcomes_for_each_control(capsys, direction):
+    n, alpha = 20, Fraction(2, 5)
+    args = [
+        "--tasks",
+        "20",
+        "--comparisons",
+        "2",
+        "--alpha",
+        ".4",
+        "--alternative",
+        direction,
+        "--candidate-only",
+        ".5",
+        "--baseline-only",
+        ".25",
+        "--second-baseline",
+        ".75",
+        ".125",
+        "--minimum-observed-gain",
+        ".50",
+        "--minimum-population-gain",
+        ".1",
+    ]
+    assert main(args) == 0
+    report = json.loads(capsys.readouterr().out)
+    expected = []
+    for row, weights in [(report, (2, 1, 1)), (report["second_baseline"], (6, 1, 1))]:
+        total = 0
+        for wins in range(n + 1):
+            for losses in range(n - wins + 1):
+                lower, _ = paired_difference_interval(wins, losses, n, alpha, 2)
+                if (
+                    wins - losses >= 10
+                    and exact_p_value(wins, losses, direction) <= alpha / 2
+                    and lower > Fraction(1, 10)
+                ):
+                    orders = math.comb(n, wins) * math.comb(n - wins, losses)
+                    total += orders * weights[0] ** wins * weights[1] ** losses * weights[2] ** (n - wins - losses)
+        expected.append(total / sum(weights) ** n)
+        assert row["favorable_and_margin_probability"] == pytest.approx(expected[-1], abs=1e-14)
+        # 9 wins and no losses clear only the margin. 15 wins and 5 losses clear only the observed rule.
+        assert 0 < expected[-1] < min(row["lower_bound_exceeds_margin_probability"], row["favorable_probability"])
+    assert report["both_favorable_and_margin_bounds"] == pytest.approx(
+        {"lower": max(0, sum(expected) - 1), "upper": min(expected)}, abs=1e-14
+    )
+
+
+def test_margin_probability_without_ties_matches_binomial_sum():
+    limits = _margin_limits(40, Fraction(1, 40), Fraction(1, 20))
+    # All tasks discordant makes wins alone binomial. No ties are possible.
+    expected = sum(math.comb(40, k) for k in range(41) if 40 - k <= limits[k]) / 2**40
+    assert _margin_probability(limits, Fraction(1, 2), Fraction(1, 2)) == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("bad", ["0", "1", "nan", "-.01", "1e-101"])
+def test_invalid_population_margin_is_refused(bad):
+    with pytest.raises(SystemExit) as exc:
+        main(["--tasks", "20", "--candidate-only", ".4", "--baseline-only", ".2", "--minimum-population-gain", bad])
+    assert exc.value.code == 2
 
 
 def test_power_reuses_one_log_probability_per_distribution(monkeypatch):

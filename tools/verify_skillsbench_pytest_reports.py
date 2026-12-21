@@ -17,7 +17,9 @@ from _trial_transcript import strict_json
 PROFILE = "skillsbench-pytest-ctrf-0.3.6"
 MAX_REPORT_BYTES = 512 * 1024
 MAX_NODE_ID_CHARS = 4096
-PROGRESS = re.compile(r"^\.\./verifier/(\S[^:]*::.+?) (PASSED|FAILED|ERROR|SKIPPED)(?: \((.*)\))?[ \t]+\[[ \t]*\d+%\]$")
+PROGRESS = re.compile(
+    r"^\.\./verifier/(\S[^:]*::.+?) (PASSED|FAILED|ERROR|SKIPPED)(?: \((.*)\))?[ \t]+\[[ \t]*([0-9]+)%\]$"
+)
 SHORT = re.compile(r"^(PASSED|FAILED|ERROR) \.\./verifier/(.+)$")
 SKIP_SHORT = re.compile(r"^SKIPPED \[([1-9]\d*)\] (?:\.\.)?/verifier/([A-Za-z0-9_./-]+\.py):[1-9]\d*: .+$")
 TERMINAL = re.compile(r"=+ (.+?) in \d+(?:\.\d+)?s(?: \([0-9:]+\))? =+")
@@ -32,9 +34,7 @@ def _text(raw: bytes) -> str:
 
 def _pytest_cases(raw: bytes, pytest_version: str) -> dict[str, str]:
     lines = _text(raw).splitlines()
-    collected = [
-        match[1] for line in lines if (match := re.fullmatch(r"collecting \.\.\. collected (\d+) items?", line))
-    ]
+    collected = None
     root = [line for line in lines if line.startswith("rootdir: ")]
     platforms = [line for line in lines if line.startswith("platform ")]
     plugins = [line for line in lines if line.startswith("plugins: ")]
@@ -48,11 +48,22 @@ def _pytest_cases(raw: bytes, pytest_version: str) -> dict[str, str]:
         raise ValueError("Pytest output differs from the declared verifier profile")
 
     progress: dict[str, str] = {}
+    percentages = []
     for line in lines:
+        if line.startswith("collecting ... collected"):
+            collection = re.fullmatch(r"collecting \.\.\. collected (\d+) items?", line)
+            if collection is None or collected is not None:
+                raise ValueError("Pytest output has a malformed or repeated collection report")
+            collected = collection[1]
+            continue
         match = PROGRESS.fullmatch(line)
         if match is None:
+            if re.match(r"\.\./verifier/[^:]+\.py::", line):
+                raise ValueError("Pytest output has a malformed progress row")
             continue
-        node, status, reason = match.groups()
+        if collected is None:
+            raise ValueError("Pytest output has progress before collection")
+        node, status, reason, percent = match.groups()
         if (
             (reason is not None and status != "SKIPPED")
             or len(node) > MAX_NODE_ID_CHARS
@@ -62,12 +73,15 @@ def _pytest_cases(raw: bytes, pytest_version: str) -> dict[str, str]:
         ):
             raise ValueError("Pytest output has an invalid or duplicate case ID")
         progress[node] = status.lower()
-    if not progress or collected != [str(len(progress))]:
+        percentages.append(percent)
+    if not progress or collected != str(len(progress)):
         raise ValueError("Pytest case inventory is incomplete")
+    if any(value != str(index * 100 // len(progress)) for index, value in enumerate(percentages, 1)):
+        raise ValueError("Pytest progress percentage disagrees with case order")
 
     summaries = [index for index, line in enumerate(lines) if re.fullmatch(r"=+ short test summary info =+", line)]
     terminal = TERMINAL.fullmatch(lines[-1]) if lines else None
-    if len(summaries) != 1 or terminal is None:
+    if len(summaries) != 1 or terminal is None or any(TERMINAL.fullmatch(line) for line in lines[:-1]):
         raise ValueError("Pytest output has no complete terminal summary")
     summary = {}
     skipped: Counter[str] = Counter()
@@ -78,6 +92,8 @@ def _pytest_cases(raw: bytes, pytest_version: str) -> dict[str, str]:
             continue
         match = SHORT.fullmatch(line)
         if match is None:
+            if line.startswith(("PASSED ", "FAILED ", "ERROR ", "SKIPPED ")):
+                raise ValueError("Pytest short summary has a malformed outcome")
             continue
         status, detail = match.groups()
         # A failure may append its diagnostic after " - ". The parameter ID
@@ -147,6 +163,17 @@ def _ctrf_cases(raw: bytes, pytest_version: str) -> dict[str, str]:
     return outcomes
 
 
+def _grouped_outcomes(cases: dict[str, str]) -> dict[str, str]:
+    """Reproduce pytest-json-ctrf 0.3.6 Report.process_retries and TestObject.status."""
+    grouped: dict[str, str] = {}
+    for node, status in cases.items():
+        name = node.partition("[")[0]
+        # A skip or failure locks the group, even when a later parameter passes.
+        if grouped.get(name, "passed") == "passed":
+            grouped[name] = "failed" if status == "error" else status
+    return grouped
+
+
 def verify_reports(
     *,
     ctrf: bytes,
@@ -189,13 +216,9 @@ def verify_reports(
     inventory = hashlib.sha256("\n".join(pytest_cases).encode("utf-8")).hexdigest()
     if inventory != expected_node_ids_sha256:
         raise ValueError("Pytest case inventory differs from the frozen digest")
-    # The publisher's pinned CTRF plugin reports pytest error outcomes as failures.
-    grouped = {
-        node.split("[", 1)[0]: "failed" if status == "error" else status for node, status in pytest_cases.items()
-    }
     ctrf_cases = _ctrf_cases(ctrf, pytest_version)
-    if grouped != ctrf_cases:
-        raise ValueError("CTRF does not match the pinned reporter's last outcome per test function")
+    if _grouped_outcomes(pytest_cases) != ctrf_cases:
+        raise ValueError("CTRF does not match the pinned reporter's grouped outcomes")
 
     value = _text(reward).strip()
     if re.fullmatch(r"(?:0|1)(?:\.\d{1,3})?", value) is None:

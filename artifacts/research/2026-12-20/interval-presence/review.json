@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "2d170d0cbfa38c332646412f1076f1b2d495c879",
+  "source_sha256": {
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "c9bcce33add5e82b9f831f79313e0c6c927a1e10768a556de052dfe21f0b9291",
+    "included/improved/skills/pydantic-partial-updates/examples/bounds.py": "07f2ffb46223fec10724649a6446d690d89b953af214b07159f200d9ca611bfc",
+    "tests/fixtures/check_interval_state.py": "cf87fa7ceaa1d8d30b191c913cf9459a198f9dcf6b7d1585b3a9a85dff1e3169",
+    "tests/skill_sdk_replay.py": "d32231dc7b96d88d1ba7fcaf4d5144b6b5867e4ffb7d43fd5902059c792b9e6d",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json": "c5ac52aa956927b8d1a740e88d4fe91f56ad34416068a0028d01fee34a4243d5",
+    "data/improved_skills_manifest.json": "2433c5b8d64315db3aa62a5c67b55700d6d32e5b4b8373eb6b4eb6e5a3000d9d",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_offline_checks.py": "ae333ba25e8e4a67a213d2158e93da417671ec2baa2adca00ce282fa80f8721d",
+    "tests/test_skill_contract_examples.py": "07e10419fa7b51ac95988b518229643d2e6232a90c9aa331147c7015eb52f8ba",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "artifacts/research/2026-12-18/book-responses/requirements.lock": "ac90204d98c4cc14411f1aece81c7b6424fb311d590bc342d3cfdae39d744266",
+    "tests/fixtures/run_offline_checks.py": "8a220309086b21408bbc84d0b0285cd6f235108b1504761a15ad7d418cbab3e7",
+    "tools/package_skills.py": "86c9673cfcefd8b20d493160f96b49387af71bc9ec0d1edfff95bb2bf3cd6b7a"
+  },
+  "artifacts": {
+    "layouts.json": "832bbb84275242bb8790081764ce017c43e9780a7c932c423752f2e82c312147",
+    "replay.py": "40a7a3dcf5437ffefbad3e302125f483a5d3cb169ca330c08129f7f80ba00c1c"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_offline_checks.py tests/test_skill_contract_examples.py",
+  "platforms": {
+    "Windows": {
+      "passed": 255
+    },
+    "Linux": {
+      "passed": 255
+    }
+  },
+  "scope": "Both hosts checked field presence across complete and partial interval updates. On Windows run python -I -B artifacts/research/2026-12-20/interval-presence/replay.py with the hashed book-responses dependencies. Three starting states and twelve choices per update give 5184 three-step sequences. Reload after every step. The previous example lost sparse field intent at 832 steps, the new example at zero. Full responses matched in both. The five interval checks also ran on Windows against each of three rendered previews. No archive installation or agent performance claim."
+}

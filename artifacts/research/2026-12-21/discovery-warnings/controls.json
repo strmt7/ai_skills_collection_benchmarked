@@ -1,0 +1,39 @@
+{
+  "before": {
+    "direct": {
+      "controls": {
+        "summary": "accepted",
+        "details": "accepted"
+      },
+      "clean": "494d9f4d59c04f5e1e3b4af4297a6e886548ed53b2d63f5d479ecfab27d8cdd4",
+      "full": "9472a0dfe1525c0e0a9f58dc7863c7262b1573c1e5fce3b8349ba5766c84dd04"
+    },
+    "library": {
+      "controls": {
+        "summary": "accepted",
+        "details": "accepted"
+      },
+      "clean": "5f5406615ae7417f3c568e5c06ce37cc435e606acc052e96efb45c21357e6962",
+      "full": "c585ae2bd8f00e87a9050c4436759aea6e40c4cbac9e30fcac4b479803591ecf"
+    }
+  },
+  "after": {
+    "direct": {
+      "controls": {
+        "summary": "rejected",
+        "details": "rejected"
+      },
+      "clean": "494d9f4d59c04f5e1e3b4af4297a6e886548ed53b2d63f5d479ecfab27d8cdd4",
+      "full": "9472a0dfe1525c0e0a9f58dc7863c7262b1573c1e5fce3b8349ba5766c84dd04"
+    },
+    "library": {
+      "controls": {
+        "summary": "rejected",
+        "details": "rejected"
+      },
+      "clean": "5f5406615ae7417f3c568e5c06ce37cc435e606acc052e96efb45c21357e6962",
+      "full": "c585ae2bd8f00e87a9050c4436759aea6e40c4cbac9e30fcac4b479803591ecf"
+    }
+  },
+  "procedure": "Replay recorded package-free discovery for both layouts. Change only the warning summary or only the details in separate copies. Check unchanged package-free receipts against the archived reports. For parser compatibility also replay the full streams using recorded entry descriptions. This last control checks warning handling only and cannot validate the source of a package."
+}

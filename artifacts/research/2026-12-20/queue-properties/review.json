@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "971144ac8391d92ae3d7034b333b09eca5f0bc26",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "7a79918dcf383f7e67fa4d9611dd79d3a500042892e65ae66be7d550c2564e18",
+    "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json": "3128bf751a8b9a5608ed55b367b7da6fdcb9b72f39c313ff244f17674d37bd3e",
+    "included/improved/skills/property-testing-current/SKILL.md": "55f3feabfe19aa0461ec0ae694a40d7efab4ab895fc7972161cf2c50fe0284d2",
+    "included/improved/skills/property-testing-current/references/controls.md": "3d540c4e17b829e61bc26ef2ce44edc7db9821adc344e885d0f200358f22fbaa",
+    "tests/test_property_oracle_optimization.py": "48a013bc8bd198c1bbadc6af5a93de28c8d07729db2d2ce52dedf9ccbbb62b5c",
+    "tests/test_improved_skills.py": "97d0abc07b354aa7da53db89cd11b4120e4879a5893eaecd11250d9b21e8ec4d",
+    "tests/test_improvement_ledger.py": "1b2290cba4d58a15ca3f3c1a0144803bc8232230e512304b01f77c4df4130eef",
+    "tests/test_package_skills.py": "4983b2b870529bef9efc05af104915e1279671c38e591679e6502202e721d1d1",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "benchmarks/dependency-regressions/property_oracle_controls.py": "abecd10c9d9edc3ba35718913246332a3b0d5c8f59cada0e705e147ea9fb616f"
+  },
+  "artifacts": {
+    "probe.py": "bf4757f554eeadd7d5f5350f01e84c4f24ad5860db483a701ba3773dde368453",
+    "outcomes.json": "e5eb43f69820c8e4010dca2acff00999ca10e4772183bd1bee88f96a7765f187"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_property_oracle_optimization.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_package_skills.py",
+  "platforms": {
+    "Windows": {
+      "passed": 341,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 342
+    }
+  },
+  "scope": "Windows skipped one POSIX extraction test that passed on Linux. Both platforms ran the two published Python examples under pytest and Hypothesis. Run python -I -B artifacts/research/2026-12-20/queue-properties/probe.py at the root with the development dependencies to replay all sequences of one to five operations over five concrete choices at capacities zero through four, then eight single-fault controls. Compare the JSON with outcomes.json. All three Windows package layouts retained the same runnable examples. These are functional controls only. Agent effectiveness remains unmeasured."
+}

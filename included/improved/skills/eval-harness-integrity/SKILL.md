@@ -56,8 +56,10 @@ inputs and acceptance checks independent of the instructions under evaluation.
    Treat repeated samples on one task as repeated observations of that task.
    Record shared repository or environment groups and account for their
    dependence when estimating uncertainty.
-   Use [repeated-attempt metrics](references/repeated-attempts.md) for best-of-k,
-   all-of-k, and incomplete outcomes.
+   Use [repeated-attempt metrics](references/repeated-attempts.md) for retry
+   budgets, consistency, missing outcomes and token comparisons. Before
+   attributing savings to a skill, check whether removing one matched run
+   reverses the result.
 5. **Iterate on development evidence.** Fix a general failure mechanism, rerun
    affected checks, and compare with the frozen baselines on untouched tasks.
    Compare resource use for comparable outcomes. Report neutral, harmful, and

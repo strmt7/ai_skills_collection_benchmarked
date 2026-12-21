@@ -1,0 +1,51 @@
+{
+  "tree": "f06fba8d2a5f7131fa9c43585c9d0112fc20c73d",
+  "files": 251,
+  "members_sha256": "28fa0cd58465630b3b00324a6ce2a9535ad959f1da4ff2e464ce45ccb3e12ceb",
+  "runs": [
+    {
+      "mode": "individual",
+      "git_invocations": 80,
+      "elapsed_seconds": 2.947317
+    },
+    {
+      "mode": "batch",
+      "git_invocations": 2,
+      "elapsed_seconds": 0.287428
+    },
+    {
+      "mode": "batch",
+      "git_invocations": 2,
+      "elapsed_seconds": 0.301282
+    },
+    {
+      "mode": "individual",
+      "git_invocations": 80,
+      "elapsed_seconds": 2.85977
+    },
+    {
+      "mode": "individual",
+      "git_invocations": 80,
+      "elapsed_seconds": 2.982933
+    },
+    {
+      "mode": "batch",
+      "git_invocations": 2,
+      "elapsed_seconds": 0.293947
+    },
+    {
+      "mode": "batch",
+      "git_invocations": 2,
+      "elapsed_seconds": 0.280414
+    },
+    {
+      "mode": "individual",
+      "git_invocations": 80,
+      "elapsed_seconds": 2.929356
+    }
+  ],
+  "median_seconds": {
+    "individual": 2.9383365,
+    "batch": 0.2906875
+  }
+}

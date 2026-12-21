@@ -34,10 +34,14 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.11.18", "3.12.16", "3.13.18", "3.14.10"]
+        python-version: ["3.11.18", "3.12.16", "3.13.18", "3.14.11"]
         include:
+          - os: ubuntu-latest
+            python-version: "3.14.11"
+            compare-layouts: true
           - os: windows-latest
-            python-version: "3.14.10"
+            python-version: "3.14.11"
+            compare-layouts: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -115,7 +119,7 @@ jobs:
         run: python tools/validate_catalog.py
       - name: Check exact mirror bytes for residual detected material
         run: python tools/check_mirror_content_admission.py --json
-      - name: Enforce mandatory agent-tool routing
+      - name: Validate optional tool definitions and links
         run: python tools/validate_agent_tool_policy.py --check --json
       - name: Verify current native qualification and historical source supersessions
         run: python tools/validate_native_qualification_index.py --check --json
@@ -148,6 +152,10 @@ jobs:
         run: python tools/audit_skill_quality.py --check
       - name: Validate complete improvement coverage and evidence
         run: python tools/manage_improvement_ledger.py --check --json
+      - name: Replay Azure, FastAPI and Pydantic examples with locked dependencies
+        if: startsWith(matrix.python-version, '3.14.')
+        timeout-minutes: 10
+        run: python -B -m pytest -n 0 -q tests/skill_sdk_replay.py
       - name: Verify the recorded upstream tree comparison
         run: >-
           python artifacts/research/2026-10-28/ecc-source-snapshots/generator.py.txt
@@ -185,6 +193,25 @@ jobs:
         run: python tools/report_workflow_evaluator_controls.py --check --json
       - name: Validate improved overlays and original provenance
         run: python tools/validate_improved_skills.py --json
+      - name: Check all portable maintained skills together
+        if: strategy.job-index == 0 || matrix.compare-layouts
+        shell: bash
+        run: |
+          tree=$(git rev-parse 'HEAD^{tree}')
+          mkdir "$RUNNER_TEMP/layouts"
+          preview=(python tools/package_skills.py preflight --tree "$tree" --all-portable --layout)
+          "${preview[@]}" direct > "$RUNNER_TEMP/layouts/direct.json"
+          "${preview[@]}" direct --inline > "$RUNNER_TEMP/layouts/inline.json"
+          "${preview[@]}" library --linux-cocoindex > "$RUNNER_TEMP/layouts/library.json"
+          cat "$RUNNER_TEMP"/layouts/*.json
+      - name: Upload portable previews
+        if: matrix.compare-layouts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: layouts-${{ runner.os }}
+          path: ${{ runner.temp }}/layouts
+          if-no-files-found: error
+          retention-days: 7
       - name: Verify frontend component control evidence and input freshness
         run: python benchmarks/component-controls/frontend/prepare.py --check
       - name: Verify API and backend component evidence and input freshness
@@ -226,6 +253,22 @@ jobs:
       - name: Compile Python
         run: python -m compileall -q tools tests benchmarks/agent-effectiveness/graders
 
+  portable-parity:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.11"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: layouts-*
+          path: ${{ runner.temp }}/previews
+      - name: Compare Windows and Linux package previews
+        shell: bash
+        run: python tools/compare_portable_layouts.py "$RUNNER_TEMP/previews" --tree "$(git rev-parse 'HEAD^{tree}')" --json
+
   latest-test-dependencies:
     name: Latest compatible development dependencies
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -239,10 +282,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest]
-        python-version: ["3.11.18", "3.12.16", "3.13.18", "3.14.10"]
+        python-version: ["3.11.18", "3.12.16", "3.13.18", "3.14.11"]
         include:
           - os: windows-latest
-            python-version: "3.14.10"
+            python-version: "3.14.11"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -292,7 +335,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.14.10"
+          python-version: "3.14.11"
       - name: Install hashed coverage parser
         run: >-
           python -m pip install --only-binary=:all: --require-hashes -r requirements-coverage-lock.txt
@@ -307,7 +350,7 @@ jobs:
           python tools/validate_coverage_bundle.py --directory coverage-reports
           --expected-reports 5
           --expected-lanes coverage-ubuntu-latest-3.11.18 coverage-ubuntu-latest-3.12.16
-          coverage-ubuntu-latest-3.13.18 coverage-ubuntu-latest-3.14.10 coverage-windows-latest-3.14.10
+          coverage-ubuntu-latest-3.13.18 coverage-ubuntu-latest-3.14.11 coverage-windows-latest-3.14.11
           --output coverage-bundle.json
           --github-output "$GITHUB_OUTPUT" --json
       - name: Upload measured Python tooling coverage to Codecov
@@ -341,7 +384,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.14.10"
+          python-version: "3.14.11"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "26.12.1"
@@ -412,7 +455,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python-version: ["3.11.18", "3.12.16", "3.13.18", "3.14.10"]
+        python-version: ["3.11.18", "3.12.16", "3.13.18", "3.14.11"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -460,6 +503,8 @@ jobs:
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --output "$RUNNER_TEMP/report-compatibility/task-differences.svg" --check
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --view paired --output "$RUNNER_TEMP/report-compatibility/paired-outcomes.svg"
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --view paired --output "$RUNNER_TEMP/report-compatibility/paired-outcomes.svg" --check
+          python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --view joint --output "$RUNNER_TEMP/report-compatibility/joint-outcomes.svg"
+          python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --view joint --output "$RUNNER_TEMP/report-compatibility/joint-outcomes.svg" --check
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --baseline karpathy --output "$RUNNER_TEMP/report-compatibility/karpathy-differences.svg"
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --baseline karpathy --output "$RUNNER_TEMP/report-compatibility/karpathy-differences.svg" --check
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --baseline karpathy --view paired --output "$RUNNER_TEMP/report-compatibility/karpathy-paired.svg"
@@ -482,7 +527,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.14.10"
+          python-version: "3.14.11"
       - name: Install hashed report dependencies
         run: python -m pip install --require-hashes -r requirements-reports-lock.txt
       - name: Reverify and render recorded comparisons
@@ -504,6 +549,8 @@ jobs:
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --output "$RUNNER_TEMP/matched-development-report/task-differences.svg" --check
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --view paired --output "$RUNNER_TEMP/matched-development-report/paired-outcomes.svg"
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --view paired --output "$RUNNER_TEMP/matched-development-report/paired-outcomes.svg" --check
+          python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --view joint --output "$RUNNER_TEMP/matched-development-report/joint-outcomes.svg"
+          python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --view joint --output "$RUNNER_TEMP/matched-development-report/joint-outcomes.svg" --check
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --baseline karpathy --output "$RUNNER_TEMP/matched-development-report/karpathy-differences.svg"
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --baseline karpathy --output "$RUNNER_TEMP/matched-development-report/karpathy-differences.svg" --check
           python tools/render_multi_task_chart.py --plan benchmarks/agent-effectiveness/development/multi-task-historical-example.json --baseline karpathy --view paired --output "$RUNNER_TEMP/matched-development-report/karpathy-paired.svg"
@@ -526,7 +573,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.14.10"
+          python-version: "3.14.11"
       - name: Pull pinned isolated runtime
         run: docker pull python@sha256:89fb7d3da20043c370643435258bdd7ab755d326d359001d02988ed15ae5219e
       - name: Reproduce source-bound extractor defects
@@ -548,7 +595,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.14.10"
+          python-version: "3.14.11"
       - name: Install hashed audit dependencies
         run: python -m pip install --require-hashes -r requirements-reports-lock.txt
       - name: Recheck latest stable release commits against workflow pins

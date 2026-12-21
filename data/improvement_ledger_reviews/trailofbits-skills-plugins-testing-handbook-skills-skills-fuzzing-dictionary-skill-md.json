@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "skill_dir_sha256": "343127ce216a9fc5a07b9e5de144e69f9b7b539ce8cf6bf7921fe44ad44ad204",
+    "skill_file_sha256": "3247064b931fdc5b259e9d7786a7e50858cde27cedbf6bef873a5d77827efed8"
+  },
+  "base_phases_sha256": "1dd39d8a64c12162e0cb6d836666b5b89d080e709e580710eb1ca13bcfe7ccdc",
+  "phases": {
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/repaired/skills/fuzzing-dictionary-current/SKILL.md",
+          "sha256": "f407438992fad351f01345f2308c0db1a36bccd0f0cc9590563ea62dc83a6337"
+        },
+        {
+          "path": "artifacts/research/native-testing/review.json",
+          "sha256": "aea83b4d908a2453de85a1661f8fefbe7240b77f16590ab3b41d75d116ea39f6"
+        }
+      ],
+      "status": "in_progress"
+    }
+  }
+}

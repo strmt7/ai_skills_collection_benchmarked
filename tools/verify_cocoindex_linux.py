@@ -203,6 +203,23 @@ def prepare(
     }
 
 
+def build_parser() -> argparse.ArgumentParser:
+    """Build the command-line parser without running the command.
+
+    Returns
+    -------
+    argparse.ArgumentParser
+        A fresh parser for ``verify_cocoindex_linux.py``.
+    """
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--wheel", type=Path, required=True)
+    parser.add_argument("--core-wheel", type=Path, required=True)
+    parser.add_argument("--stage", type=Path, required=True)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--installed", action="store_true")
+    return parser
+
+
 def main(argv: list[str] | None = None) -> int:
     """Validate the Linux CocoIndex wheels and print their admission result.
 
@@ -216,12 +233,7 @@ def main(argv: list[str] | None = None) -> int:
     int
         Zero when the wheel admission checks pass and one when the reported checks fail.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--wheel", type=Path, required=True)
-    parser.add_argument("--core-wheel", type=Path, required=True)
-    parser.add_argument("--stage", type=Path, required=True)
-    parser.add_argument("--check", action="store_true")
-    parser.add_argument("--installed", action="store_true")
+    parser = build_parser()
     args = parser.parse_args(argv)
     try:
         result = prepare(

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "8af48f84523d335572d55bb1940272447b2c3ff2",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "c0344dc01962a45fa7a3409ca574ae414ecb390a24fb6a131b57df7c43273582",
+    "tests/test_worker_discovery.py": "044a3f2c20244a7b2f4bbbaf90c580fb11b96ada397b1157e8221f0edde07677",
+    "tests/test_worker_requests.py": "47bfe623a3e100d095ba69d1eeade6c34eefb2f6810dd9efa075279c4fc2468e",
+    "tools/qualify_worker_discovery.py": "24cf7322aba9817cfa5ea1b7ec6f5a735be77a43a96e828f32b721ed802c5837"
+  },
+  "artifacts": {
+    "tests.json": "392d4996a8c73b36318e4ddc009941bf6525c0595631455b1ecaeb4bf3b83e74"
+  },
+  "suite": "python -B -m pytest -q -n 2 followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 90
+    },
+    "Linux": {
+      "passed": 90
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Worker discovery and request controls. Repeated listings must agree with the installed descriptions. Tests cover a consistently replaced, missing or invalid routing description. No model efficacy measured."
+}

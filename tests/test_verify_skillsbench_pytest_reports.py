@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
+from pathlib import Path
 
 import pytest
-from verify_skillsbench_pytest_reports import MAX_REPORT_BYTES, main, verify_reports
+from verify_skillsbench_pytest_reports import MAX_REPORT_BYTES, _grouped_outcomes, main, verify_reports
 
 NODE_IDS = (
     "test_metrics.py::test_total[empty - document]",
@@ -12,6 +14,26 @@ NODE_IDS = (
     "test_metrics.py::test_summary",
 )
 INVENTORY = hashlib.sha256("\n".join(NODE_IDS).encode()).hexdigest()
+
+
+@pytest.mark.parametrize("width", [2, 3])
+def test_grouping_matches_native_reporter_across_all_ordered_outcomes(width):
+    evidence = Path(__file__).resolve().parents[1] / "artifacts/research/2026-12-18/ctrf-outcomes/observations.json"
+    observed = json.loads(evidence.read_bytes())[str(width)]
+    labels = {"P": "passed", "F": "failed", "S": "skipped", "E": "error"}
+    cases = {}
+    for sequence in itertools.product(labels, repeat=width):
+        name = "test_matrix.py::test_" + "".join(sequence)
+        for suffix, code in zip("abc"[:width], sequence, strict=True):
+            cases[f"{name}[{suffix}]"] = labels[code]
+    assert hashlib.sha256("\n".join(cases).encode()).hexdigest() == observed["ordered_node_ids_sha256"]
+    expected = {"test_matrix.py::test_" + k: v for k, v in observed["outcomes"].items()}
+    assert _grouped_outcomes(cases) == expected
+
+
+def test_interleaved_parameter_groups_retain_independent_outcomes():
+    cases = {"a[1]": "skipped", "b[1]": "passed", "a[2]": "failed", "b[2]": "error"}
+    assert _grouped_outcomes(cases) == {"a": "skipped", "b": "failed"}
 
 
 @pytest.fixture
@@ -33,9 +55,9 @@ def reports():
     ctrf = {
         "results": {
             "tool": {"name": "pytest", "version": "8.3.4"},
-            "summary": {"tests": 2, "passed": 2, "failed": 0, "skipped": 0, "pending": 0, "other": 0},
+            "summary": {"tests": 2, "passed": 1, "failed": 1, "skipped": 0, "pending": 0, "other": 0},
             "tests": [
-                {"name": "test_metrics.py::test_total", "status": "passed"},
+                {"name": "test_metrics.py::test_total", "status": "failed"},
                 {"name": "test_metrics.py::test_summary", "status": "passed"},
             ],
         }
@@ -43,16 +65,16 @@ def reports():
     return {
         "ctrf": json.dumps(ctrf).encode(),
         "pytest_output": pytest_output.encode(),
-        "reward": b"1.0\n",
+        "reward": b"0.5\n",
         "expected_node_ids_sha256": INVENTORY,
         "pytest_version": "8.3.4",
     }
 
 
-def test_retains_official_reward_even_when_parameterized_case_failed(reports):
+def test_later_pass_does_not_erase_a_parameter_failure(reports):
     result = verify_reports(**reports)
-    assert result["official_grouped_reward"] == 1.0
-    assert result["ctrf"] == {"tests": 2, "passed": 2, "failed": 0}
+    assert result["official_grouped_reward"] == 0.5
+    assert result["ctrf"] == {"tests": 2, "passed": 1, "failed": 1}
     assert result["pytest"] == {"tests": 3, "passed": 2, "failed": 1}
     assert result["ordered_node_ids_sha256"] == INVENTORY
     assert result["report_sha256"]["ctrf"] == hashlib.sha256(reports["ctrf"]).hexdigest()
@@ -79,6 +101,13 @@ def test_unbound_or_invalid_evidence_stays_unscored(reports, key, replacement, m
     "old,replacement,message",
     [
         (b"collected 3", b"collected 4", "inventory is incomplete"),
+        (b"rootdir:", b"=== 1 failed in 0.1s ===\nrootdir:", "terminal summary"),
+        (b"rootdir:", b"collecting ... collected 4 items / 1 deselected\nrootdir:", "collection"),
+        (b"[ 66%]", b"[ 33%]", "progress percentage"),
+        (b"[100%]", b"[101%]", "progress percentage"),
+        (b"[100%]", b"[100%]\n../verifier/extra.py::test_other FAILED [???]", "malformed progress"),
+        (b"PASSED ../verifier/", b"FAILED ../verifier/missing\nPASSED ../verifier/", "invalid or ambiguous"),
+        (b"PASSED ../verifier/", b"SKIPPED [0] ../verifier/extra.py:1: bad\nPASSED ../verifier/", "malformed"),
         (b"1 failed, 2 passed", b"3 passed", "terminal counts disagree"),
         (b"================ short test summary info", b"================ interrupted", "terminal summary"),
         (b"FAILED ../verifier/test_metrics.py", b"PASSED ../verifier/test_metrics.py", "short summary disagree"),
@@ -90,12 +119,21 @@ def test_rejects_incomplete_or_contradictory_native_pytest(reports, old, replace
         verify_reports(**reports)
 
 
+def test_rejects_progress_before_collection(reports):
+    lines = reports["pytest_output"].splitlines(keepends=True)
+    index = lines.index(b"collecting ... collected 3 items\n")
+    lines[index], lines[index + 1] = lines[index + 1], lines[index]
+    reports["pytest_output"] = b"".join(lines)
+    with pytest.raises(ValueError, match="before collection"):
+        verify_reports(**reports)
+
+
 def test_rejects_consistent_report_using_wrong_group_reducer(reports):
     ctrf = json.loads(reports["ctrf"])
-    ctrf["results"]["tests"][0]["status"] = "failed"
-    ctrf["results"]["summary"].update(passed=1, failed=1)
-    reports.update(ctrf=json.dumps(ctrf).encode(), reward=b"0.5\n")
-    with pytest.raises(ValueError, match="last outcome"):
+    ctrf["results"]["tests"][0]["status"] = "passed"
+    ctrf["results"]["summary"].update(passed=2, failed=0)
+    reports.update(ctrf=json.dumps(ctrf).encode(), reward=b"1.0\n")
+    with pytest.raises(ValueError, match="grouped outcomes"):
         verify_reports(**reports)
 
 
@@ -183,5 +221,5 @@ def test_grouped_report_cannot_convert_an_individual_skip_to_a_failure(missing_s
     ctrf["results"]["tests"][1]["status"] = "failed"
     ctrf["results"]["summary"].update(failed=2, skipped=0)
     missing_submission_reports["ctrf"] = json.dumps(ctrf).encode()
-    with pytest.raises(ValueError, match="last outcome"):
+    with pytest.raises(ValueError, match="grouped outcomes"):
         verify_reports(**missing_submission_reports)

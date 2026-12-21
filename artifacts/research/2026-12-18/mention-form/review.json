@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "c3537cb6ffff8f1a3eedf4c1dd99fc21c92202f0",
+  "source_sha256": {
+    "docs/installation.md": "2e999615b08c2eebc6f38b004741ca47f978ca3ceafdf78c8032a7a606479a3d",
+    "docs/native-benchmark-controller.md": "de7c6391168391710f224f42c0e0d7eab410d36b4b7de19283293d0336ebbcb0",
+    "tools/qualify_package_activation.py": "931163d16fbdd8fcef32b3a488fd9b3fadda92d7ad7c3c13096a391ba11e4a27",
+    "tests/test_package_activation.py": "38b9036e59a2f6149e5cf815dbcf0bf34ddd0de4f9ec929269ab06b106605c94"
+  },
+  "prior_sha256": {
+    "docs/installation.md": "4e3bf2f713d88fd32e49cbe8595bb5bbf15cb358b94ecbfa942d19e7d88c01a9",
+    "docs/native-benchmark-controller.md": "bfa2445e76b36d8dc668975596fd50341934c31aed4fe95cc05b4c4395b18d73",
+    "tools/qualify_package_activation.py": "c58c1e31b8accacc4cdf99b6fbdb68d4d59693b1f15c74e8980ddee778268709",
+    "tests/test_package_activation.py": "205022b81679a2fc19e761192cb7d06623b668aa044eb6edaccd4af415eea15f"
+  },
+  "artifacts": {
+    "README.md": "1d7611c93bac030451314f839dc7256c9bcd477c50097a64a7c682ca6212a546",
+    "controls.json": "ca9fc674b2a10fdeba78673a61f99afdaa328c4e1c52e10b34cf5dee350386e0"
+  },
+  "sources": [
+    "https://learn.chatgpt.com/docs/build-skills"
+  ],
+  "model_attempts": 0
+}

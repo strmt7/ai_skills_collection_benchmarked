@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "6a8d27464aefdefd5c7d40c25863152b6c31f3e0",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "60460a1262932c6d1e0b952300ebc66d1bb7db4aab333a9071cc8695183c9fe6",
+    "tests/skill_sdk_replay.py": "83cace730454357050e723d62b8c6b40aff3d13c7325728d80103bc8e465478c",
+    "tests/fixtures/check_web_numbers.py": "b58521c70b00b96dcce84cfddd67e74fe43301dd2e8d73759536ad5592a5d162",
+    "docs/development.md": "5dedc2f2011c89edafa6117d6d31adb1a585bcc782c301064bf05c3f5127fa1e",
+    ".github/workflows/offline-validation.yml": "52afa0140a889775ecf00010899d95afeed901051649a69dacabcbe292866b2e",
+    "included/improved/skills/pydantic-partial-updates/examples/bounds.py": "18d690a8e2b6d9f3088dad3b6cfdc486edb5a3ba470b1035e4c4391dccf5c942",
+    "included/improved/skills/pydantic-partial-updates/SKILL.md": "d38fa93469d3b9b5f1fdf8d49ff592f4948463aafd5fe1ab6297eb8c80c1121e",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json": "b08cdd97497fe2969c66fcd9595083dc370fab71263c115ed2a5e5fb4e8e66c8",
+    "included/improved/skills/fastapi-router-contracts/examples/books.py": "5ef02bd2e381e9a865e08d4e9b153b4215f23366efe238e8ec9ea57f4a610a3b",
+    "included/improved/skills/fastapi-router-contracts/SKILL.md": "a6b95be25a47adb8d28715501fa7e55523818ccf08af9d8d10b0b56d4919f35c",
+    "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json": "a0bce919cff695019f56997060d95d6c4d0760d1f5917a14b01c96a3b1be3094",
+    "tests/fixtures/run_offline_checks.py": "8a220309086b21408bbc84d0b0285cd6f235108b1504761a15ad7d418cbab3e7",
+    "artifacts/research/2026-12-18/book-responses/requirements.lock": "ac90204d98c4cc14411f1aece81c7b6424fb311d590bc342d3cfdae39d744266"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/skill_sdk_replay.py tests/test_improved_skills.py tests/test_improvement_ledger.py tests/test_offline_checks.py tests/test_agent_tool_policy.py tests/test_coverage_bundle.py",
+  "passed_per_platform": {
+    "tests.skill_sdk_replay": 12,
+    "tests.test_improved_skills": 63,
+    "tests.test_improvement_ledger": 77,
+    "tests.test_offline_checks": 7,
+    "tests.test_agent_tool_policy": 42,
+    "tests.test_coverage_bundle": 54
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "web_replay_python_windows": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.10",
+    "3.14.11"
+  ],
+  "node_windows": "24.22.3",
+  "scope": "A returned book ID of 9007199254740993 decoded as 9007199254740992 in Node and produced a 404 on lookup. The interval model also accepted a decoded integer of 10**5000 whose JSON it could not read back. The two examples now restrict their numeric domains. The locked web replay checks the original interval and response controls plus numeric schemas, validation and HTTP round trips. Node preserved the accepted endpoint IDs and maximum interval index on all five Windows Python builds. No model or hosted comparison ran."
+}

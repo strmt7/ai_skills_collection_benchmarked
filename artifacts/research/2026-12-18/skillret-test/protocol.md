@@ -1,0 +1,1 @@
+Freeze before prediction. All test items, TaskIndex 7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7 vs publisher full BM25, same corpus fields, no tuning. Primary paired NDCG@5 with original_id cluster sandwich 95% normal interval. All 15 publisher metrics. No drops. Save positive top 20 before grading. No inference about agent capability.

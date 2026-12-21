@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "modules": {
+    "tests/test_skillret_test.py": "31169f92c94aa72c938140e1192dde9b4541f559e730f10467451b8fd2c0cfa0"
+  },
+  "outcomes": {
+    "tests.test_skillret_test.test_impossible_hits_cannot_score[-1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_impossible_hits_cannot_score[32768]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_impossible_hits_cannot_score[3]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_labels_follow_hit_order_and_cutoff": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_no_filtering_or_repeated_queries": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_precision_cutoff_and_multiple_labels": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_publisher_scores_match_all_rank_masks": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_replayed_labels_require_the_same_candidates_and_order[changed]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_replayed_labels_require_the_same_candidates_and_order[missing]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_replayed_labels_require_the_same_candidates_and_order[rank]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_replayed_labels_require_the_same_candidates_and_order[swapped]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_same_number_of_hits_can_hide_a_replacement": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_turnover_reconciles_every_labeled_pair": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_wrong_label_count_or_identity_is_rejected[-]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_wrong_label_count_or_identity_is_rejected[03]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_wrong_label_count_or_identity_is_rejected[11]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_wrong_label_count_or_identity_is_rejected[13]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_wrong_label_count_or_identity_is_rejected[1]": [
+      "passed",
+      "passed"
+    ],
+    "tests.test_skillret_test.test_wrong_label_count_or_identity_is_rejected[ab]": [
+      "passed",
+      "passed"
+    ]
+  },
+  "order": [
+    "Windows",
+    "Linux"
+  ]
+}

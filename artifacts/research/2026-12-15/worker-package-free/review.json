@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "180db3fb25d5aaf1d8b0991450f8b56aea960b09",
+  "scope": "Model-free instruction controls on a disposable Linux x64 benchmark worker using a Windows controller. No signed-in client.",
+  "model_attempts": 0,
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "946c3a787e275d8212641d8b380b5048ec3449a762dad60c8c58f6c6f0a7e0bc",
+    "tests/test_worker_discovery.py": "073562ddbbb2c955179e7d1056182131a5b8f53f66f971f7e1e454966e874162",
+    "tests/test_worker_requests.py": "0bdbfbaf2e1e690962c5045330680a8b0bff8d044a32842d01057e6c0fd0ec0e",
+    "tools/_discovery_worker.py": "533d97422601f8fe33ce2e1f9687ec785e0f1dfc432563c92361672d66e71958",
+    "tools/qualify_worker_discovery.py": "3d7e044bf218b05475e90df980ed1e2eb199a0a262764a893e0d6ee3abd01c13",
+    "tools/_worker_prompt_probe.py": "00cbf0f8e39478bd29b4becaf5df290c9321b2e9452846dc5d479d05c0537a2c",
+    "tools/_worker_request_check.py": "70bcec9e308c944e66137efff96d08513f779fc6296acbbcccfb5359237894a1"
+  },
+  "artifacts": {
+    "controls.json": "bb055995826c1223f8a05f6a823d22f9b3593932337ed61fec4c31bba536f054"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tests/test_worker_discovery.py",
+      "first_line": 1,
+      "last_line": 236,
+      "sha256": "073562ddbbb2c955179e7d1056182131a5b8f53f66f971f7e1e454966e874162"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "first_line": 1,
+      "last_line": 238,
+      "sha256": "0bdbfbaf2e1e690962c5045330680a8b0bff8d044a32842d01057e6c0fd0ec0e"
+    },
+    {
+      "path": "tools/_discovery_worker.py",
+      "first_line": 1,
+      "last_line": 145,
+      "sha256": "533d97422601f8fe33ce2e1f9687ec785e0f1dfc432563c92361672d66e71958"
+    },
+    {
+      "path": "tools/qualify_worker_discovery.py",
+      "first_line": 1,
+      "last_line": 467,
+      "sha256": "3d7e044bf218b05475e90df980ed1e2eb199a0a262764a893e0d6ee3abd01c13"
+    },
+    {
+      "path": "tools/_worker_prompt_probe.py",
+      "first_line": 1,
+      "last_line": 86,
+      "sha256": "00cbf0f8e39478bd29b4becaf5df290c9321b2e9452846dc5d479d05c0537a2c"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "first_line": 1,
+      "last_line": 165,
+      "sha256": "70bcec9e308c944e66137efff96d08513f779fc6296acbbcccfb5359237894a1"
+    }
+  ],
+  "sources": [
+    "https://learn.chatgpt.com/docs/auth?surface=cli"
+  ],
+  "setup": "The direct pilot and both final pairs used separate workers for the package-free and staged captures. Inventory-only runs retained their single-worker behavior. All eight leases closed and their container IDs were absent after cleanup. Discovery reported a bundled bubblewrap fallback and ignored untrusted project configuration.",
+  "method": "Start a clean worker first. Verify exact client, helper and probe inputs and an empty native inventory. Capture two fresh sessions and close the lease. Stage the package in another worker with the same image and resource limits. Compare eight more sessions with the two independent controls. Within each worker require stable installation metadata. Across workers require different installation UUIDs and compare the remaining normalized settings and messages. Keep raw client requests in private local storage.",
+  "observations": "Both layouts replayed offline. The clean workers saw zero entries. The direct package exposed 38 entries and activated pytest-split-coverage. The library exposed four and activated its router. The 20 final requests used distinct sessions. Each layout rejected 15 altered captures, including added files, resource or image drift, changed messages, session reuse and missing cleanup.",
+  "limits": "The prompt names the selected skill. A scripted responder cannot measure automatic selection or task success. This checks the transferred inputs and observed discovery, not every path a model-driven shell could reach. Signed-in execution, shell behavior and task isolation remain unqualified. No evidence here counts toward model comparisons."
+}

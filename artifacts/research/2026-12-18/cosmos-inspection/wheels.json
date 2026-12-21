@@ -1,0 +1,37 @@
+{
+  "azure-cosmos": {
+    "version": "4.17.2",
+    "observed": "Fri, 18 Dec 2026 14:37:23 GMT",
+    "metadata_sha256": "157565f68eae060afb553f624cc981f035894f085dc5418952c3d8fbf34a35db",
+    "wheels": [
+      {
+        "version": "4.17.1",
+        "filename": "azure_cosmos-4.17.1-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/ca/04/d99d0b32c9265d0890b071fc062ae76c0dedc94a8071b9c36c8b0962d6a2/azure_cosmos-4.17.1-py3-none-any.whl",
+        "sha256": "a33b796d055d1923b6dc7b6195aa1cfb5ae786dbc38771bb4ad702b0e5ec18db",
+        "uploaded": "2026-09-16T22:21:17.575597Z"
+      },
+      {
+        "version": "4.17.2",
+        "filename": "azure_cosmos-4.17.2-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/3f/9a/8336d08b577677ff4be14e01e07adba7e10121a0814b1ae352fa1dd304ed/azure_cosmos-4.17.2-py3-none-any.whl",
+        "sha256": "5534bc48e477b4d1c3568058b3ea6889871269730d8b0bb3c9f10a74f4123ef2",
+        "uploaded": "2026-12-16T15:47:31.706791Z"
+      }
+    ]
+  },
+  "azure-core": {
+    "version": "1.41.0",
+    "observed": "Fri, 18 Dec 2026 14:37:23 GMT",
+    "metadata_sha256": "3b4c2e0691b38cb4e92f1f058918b7e88a89b6ce7fe6343ab4e99c47666c7c10",
+    "wheels": [
+      {
+        "version": "1.41.0",
+        "filename": "azure_core-1.41.0-py3-none-any.whl",
+        "url": "https://files.pythonhosted.org/packages/5b/db/325c6d7312d2200251c52323878281045aaffcb5586612296484e4280eaa/azure_core-1.41.0-py3-none-any.whl",
+        "sha256": "522b4011e8180b1a3dcd2024396a4e7fe9ac37fb8597db47163d230b5efe892d",
+        "uploaded": "2026-05-07T23:30:56.357449Z"
+      }
+    ]
+  }
+}

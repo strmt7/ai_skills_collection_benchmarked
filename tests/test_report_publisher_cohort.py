@@ -3,7 +3,39 @@ import json
 from pathlib import Path
 
 import pytest
-from report_publisher_cohort import PREFLIGHT, SELECTION, TOPOLOGY, report
+from report_publisher_cohort import PREFLIGHT, SELECTION, TOPOLOGY, main, report, verify_declarations
+
+
+def test_planned_order_retains_zeros_and_stage_specific_imbalance():
+    schedule = report()["planned_order"]
+    total = schedule["overall"]
+    assert total["tasks"] == 12
+    assert total["position_counts"] == {name: [4, 4, 4] for name in ("default", "karpathy", "collection")}
+    assert total["earlier_than"]["collection"] == {"default": 6, "karpathy": 6}
+    groups = {
+        tuple(stage["method"] for stage in item["ordered_evaluators"]): item for item in schedule["by_evaluators"]
+    }
+    assert set(groups) == {("build_check", "unit_test"), ("unit_test",)}
+    build = groups["build_check", "unit_test"]
+    assert build["tasks"] == 3
+    assert build["position_counts"] == {"collection": [1, 0, 2], "default": [1, 2, 0], "karpathy": [1, 1, 1]}
+    assert build["earlier_than"]["collection"] == {"default": 1, "karpathy": 1}
+    for name, row in total["earlier_than"].items():
+        assert name not in row
+        for other, count in row.items():
+            assert sum(item["earlier_than"][name][other] for item in groups.values()) == count
+            for item in groups.values():
+                assert item["earlier_than"][name][other] + item["earlier_than"][other][name] == item["tasks"]
+
+
+def test_schedule_cli_distinguishes_plans_from_execution(capsys):
+    assert main([]) == 0
+    text = capsys.readouterr().out
+    assert "build_check -> unit_test" in text
+    assert "collection=1/0/2" in text
+    assert "counted 0 attempts" in text
+    assert main(["--json"]) == 0
+    assert json.loads(capsys.readouterr().out) == report()
 
 
 def test_report_retains_frozen_slots_and_ordered_publisher_evaluators() -> None:
@@ -159,3 +191,86 @@ def test_report_requires_exact_types_for_frozen_identities_and_counts(
     topology_path.write_text(json.dumps(topology), encoding="utf-8")
     with pytest.raises(ValueError, match=message):
         report(selection_path, preflight_path, topology_path)
+
+
+@pytest.mark.parametrize("damage", ["threshold", "command", "stages", "admission", "timeout", "image", "config"])
+def test_frozen_preflight_rejects_well_formed_substitutions(tmp_path, damage):
+    recorded = json.loads(PREFLIGHT.read_bytes())
+    task = next(item for item in recorded["tasks"] if len(item["enabled_evaluators"]) == 2)
+    if damage == "threshold":
+        task["enabled_evaluators"][-1]["params"]["min_pass_rate"] = 0.1
+    elif damage == "command":
+        task["enabled_evaluators"][-1]["params"]["test_command"] = "echo skipped"
+    elif damage == "stages":
+        task["enabled_evaluators"].pop(0)
+        recorded["enabled_evaluator_counts"]["build_check"] -= 1
+    elif damage == "admission":
+        task["common_execution_admitted"] = True
+    elif damage == "timeout":
+        task["publisher_limits"]["total_timeout_sec"] += 1
+    elif damage == "image":
+        task["publisher_image_reference"] += ":other"
+    else:
+        recorded["config_sha256"] = "a" * 64
+    path = tmp_path / "matrix.json"
+    path.write_bytes((json.dumps(recorded, indent=2, ensure_ascii=False) + "\n").encode())
+    with pytest.raises(ValueError, match="reviewed publisher preflight"):
+        report(preflight_path=path)
+
+
+def test_frozen_topology_rejects_well_formed_tree_substitution(tmp_path):
+    topology = json.loads(TOPOLOGY.read_bytes())
+    topology["projects"][0]["tree"] = "a" * 40
+    path = tmp_path / "source-topology.json"
+    path.write_bytes(json.dumps(topology).encode())
+    with pytest.raises(ValueError, match="reviewed source topology"):
+        report(topology_path=path)
+
+
+def test_publisher_configuration_is_bound_before_parsing(tmp_path):
+    path = tmp_path / "benchmark_config.yaml"
+    path.write_bytes(b"skills: []")
+    with pytest.raises(ValueError, match="configuration digest"):
+        report(publisher_config=path)
+
+
+def test_publisher_replay_preserves_order_types_and_commands():
+    task = json.loads(PREFLIGHT.read_bytes())["tasks"][0]
+    environment = {
+        "base_image": task["publisher_image_reference"],
+        "dockerfile": "",
+        "build_context": "",
+        "build_args": {},
+        "env_vars": {},
+        "setup_commands": [],
+        "pre_process": None,
+        "limits": task["publisher_limits"],
+        "evaluation": json.loads(json.dumps(task["enabled_evaluators"])),
+    }
+    source = {
+        "id": task["skill_id"],
+        "type": task["publisher_task_type"],
+        "repo": {
+            "url": "https://github.com/" + task["source_repository"].upper(),
+            "commit": task["source_commit"],
+            "sparse_checkout": [],
+        },
+        "environment": environment,
+    }
+    verify_declarations([source], [task])
+    for field, invalid in (("build_context", False), ("build_args", []), ("build_args", {"arg": "extra"})):
+        with pytest.raises(ValueError, match="build overrides"):
+            verify_declarations([{**source, "environment": {**environment, field: invalid}}], [task])
+    disabled = {"enabled": False}
+    environment["evaluation"].append(disabled)
+    verify_declarations([source], [task])
+    for value in (0, 1, "false", None):
+        environment["evaluation"][-1] = {"enabled": value}
+        with pytest.raises(ValueError, match="boolean"):
+            verify_declarations([source], [task])
+    environment["evaluation"].pop()
+    with pytest.raises(ValueError, match="duplicate"):
+        verify_declarations([source, source], [task])
+    environment["evaluation"][0]["params"]["min_pass_rate"] = True
+    with pytest.raises(ValueError, match="enabled_evaluators"):
+        verify_declarations([source], [task])

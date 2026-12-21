@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "b733e201e9cfe254894eb52244b274f169e755d2",
+  "source_sha256": {
+    "docs/research-skillsbench-native.md": "7a1f4e1eeafa736c26462c8e6233c3008761a0a71de117c116bcfb4f6fec49f3",
+    "tests/test_verify_skillsbench_pytest_reports.py": "78d3ff5f9658f93cae07c335ec3221c9336af36903aff0cfa90c000340f6b83b",
+    "tools/verify_skillsbench_pytest_reports.py": "3332d2d0b7f7927b60b34bd2a892742f58f723ef8e92438a8fbca3048135e069"
+  },
+  "artifacts": {
+    "tests.json": "a2a60bea3fa8d11bb9df3e8d9f0666fb24810d71475cad4f3be6b2c7f99b97fc",
+    "README.md": "01099d15748e863a443495be7e73829a6a1add671d4aa2d2baf03b783ebebaed",
+    "matrix.py": "35b58fbc3873efc0930f1686e6530d5152f19910b198bb0fae9f4bf7154b7130",
+    "observations.json": "4252476f8908401910db68784c6caf09c1df5200c2017a06d4c6301af8269838"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 28
+    },
+    "Linux": {
+      "passed": 28
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Native pytest 8.3.4 and pytest-json-ctrf 0.3.6 repeated on Python 3.12.8 with 224 deliberately mixed cases across 80 groups. This corrects the last-outcome interpretation in the November 11 benchmark qualification review. The original task observations are retained. The test totals here refer to verifier regression tests on Python 3.14.10. No model or publisher task was scored."
+}

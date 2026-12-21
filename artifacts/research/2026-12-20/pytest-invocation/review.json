@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "b16ad69fd1692eaebe2daa20bf34b839db43e964",
+  "source_sha256": {
+    "tests/test_grade_swe_skills_submission.py": "a528afc8908ead7cbccf155509ca180846949c8d998b571982b74d704f5d90b3",
+    "tools/grade_swe_skills_submission.py": "aed47c2306fc6877c872396102969f87e242bce2009ebfe8589e507e78139852",
+    "artifacts/research/2026-12-13/black-native-subject/controls.json": "3d73f06a8fc324da6420f6abdafada40b144f2899a4852c1f2d84911a695d479",
+    "tools/qualify_native_trial_boundary.py": "7df02bd269a62cc2b074c97482f710179bc43dadf396f2eaa59c8489f4080e03",
+    "tests/test_verify_swe_skills_bench_pytest_result.py": "8feeaf34cd2f89cc8547c34f5950e15453712c5f348d4c2aaeb12d11e45e18ed",
+    "tests/test_native_image_archive.py": "ebb26918989a52b33438deed213cdfcb002d8d924391dc739b25e81041d06142",
+    "tests/test_swe_skills_bench_aggregate.py": "5cafbb6b006c18927416be0b3c576877b6d8e2b70961421b802d5dcd53afbbdd",
+    "tests/test_trial_workspace_changes.py": "0e65ae506b06046e64e1fb10846b983d8cbef13fef43220aeb47cd9eac447c56"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_grade_swe_skills_submission.py tests/test_verify_swe_skills_bench_pytest_result.py tests/test_native_image_archive.py tests/test_swe_skills_bench_aggregate.py tests/test_trial_workspace_changes.py",
+  "passed_per_platform": {
+    "tests.test_grade_swe_skills_submission": 61,
+    "tests.test_verify_swe_skills_bench_pytest_result": 54,
+    "tests.test_native_image_archive": 30,
+    "tests.test_swe_skills_bench_aggregate": 28,
+    "tests.test_trial_workspace_changes": 17
+  },
+  "platforms": [
+    "Windows",
+    "Linux"
+  ],
+  "native_controls": {
+    "task": "swe-skills-bench/batch2/mypy-type-checking",
+    "verifier_sha256": "5034419f430e0f9d7166d63269659c2f0b6225b459109c4e29355b71d4c48baf",
+    "inventory_sha256": "1c9311f36da9a94463030783263d2fa2aed1018dd884fcaef7e54bd7d9f83ec1",
+    "image": "docker.io/zhangyiiiiii/swe-skills-bench-python@sha256:51d40310cdf44d00b3e383af1c4467bc460e6a3a25fedb1f9fab6a8d7b77b974",
+    "leases_closed": 12,
+    "cases": {
+      "pristine": {
+        "submission_manifest_sha256": "7ee87b35f56db382b2b4dd485b5bf3ba00a474d5d3e12b431acbaccc04d86f83",
+        "archive_sha256": "3727e5f05eba8a22b25b61b09e8cb13d1061d861d93186c6434d3308c6d77795",
+        "frozen": {
+          "passed": 0,
+          "failed": 19,
+          "execution_sha256": "f5a3dfa84fcbece9c27a0c8ac82d5782b897a980fdd4d5643e49cd9377482f9f",
+          "admission_sha256": "77cbcce51cbc5524a727e122b29da27c2e5e59b4f94bd825a76690b9d761ac2f"
+        },
+        "image_only": {
+          "passed": 0,
+          "failed": 19,
+          "execution_sha256": "d274c60b27bd4087482f00a828a7d79dcf6c155d29a9064af97d5f2ff93915fe",
+          "admission_sha256": "79f029e995b4a103d30ea47989aa59a5922fe8bc2958b774e461ec35df7c4027"
+        }
+      },
+      "reference": {
+        "submission_manifest_sha256": "6e5c14d1cccfbcd3428d842f8e269075a256bb24afd526819c3726501639a21e",
+        "archive_sha256": "4065efd2785890aec4bbd97211049a280587c6947da1b2cc62e69e55a0f805e6",
+        "frozen": {
+          "passed": 19,
+          "failed": 0,
+          "execution_sha256": "8e3ee7f17d03954c70bec78ec5b38126483f1250e5118a335d7e008c236891e5",
+          "admission_sha256": "6d2708d9e1db412034a7f775112b4d83c67b6f1f9eee06e4d62ced49866f3819"
+        },
+        "image_only": {
+          "passed": 16,
+          "failed": 3,
+          "execution_sha256": "3026ea74e83625702b737ba5c927d8511b256ace1668e91a2ada36dab0945f8c",
+          "admission_sha256": "3d67885f7ddb489b1ae8401aab3b9053d4e6e8fd12040d217bc06e71532ce1ee"
+        }
+      },
+      "strict_fit": {
+        "submission_manifest_sha256": "bd217c0a513fa9600f2a75f69666c589155c05ffd3cf797934187543fdc28af9",
+        "archive_sha256": "3e883caec1a884bcac3d70e956a20dff33b564794545ab513b850af7497b0688",
+        "frozen": {
+          "passed": 11,
+          "failed": 8,
+          "execution_sha256": "a7f0e951fca099b8f29df5b2e98d5cfc6e9dcd3209169e43d1ddd74a7bc99b5a",
+          "admission_sha256": "7c605116f29d61e7c31d7ba67adeace8584a86b176004bafccadc02c76df8ccd"
+        },
+        "image_only": {
+          "passed": 9,
+          "failed": 10,
+          "execution_sha256": "058986b8c6084e0550d7a3687983ce7637a664456cbceb62c0dc2dd31bf4fb1a",
+          "admission_sha256": "77d4c8a83aac0d220b4dda069f5e06957d40b58213df25e3657ea3e6c10a299d"
+        }
+      }
+    }
+  },
+  "scope": "Regraded identical Black captures through the original verifier and publisher mapper. Recorded the exact pytest arguments, work directory and timeout and checked the mapped command. Image-only controls lacked click and mypy and were rejected by the Black calibration prerequisite. Only the frozen grader reproduced all expected outcomes. No subject qualification, model call or comparison."
+}

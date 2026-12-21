@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a9238a81742f96c89acf6d83fce6d6b882ac4d1c",
+    "skill_dir_sha256": "53f9305d1f5aa913801c3440edebac442473211df2343f405debcae0ca2d7a88",
+    "skill_file_sha256": "ce30f3a1f52362bf9286c32445200abe8b0da6f2bc97d78b508e01ae6d20d9a1"
+  },
+  "base_phases_sha256": "cc9f38a6c92a836ec2452043d628a3e8aa24868307ffb8f602648011d875cb07",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/controls.json",
+          "sha256": "ebc4d51e0f8ff5f0546f83fe8a1ac6c7fdd0d7e1a7fc57378fdafa95312b63f8"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/controls.py",
+          "sha256": "482a31606438368d64e83e2b9873f89f2ea1dc59415dee028bd3b8969d2711fe"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/prompts.json",
+          "sha256": "678ce40ec33cda7158fab59c27be5e29b731b0e664dc72cac3df90dd120e8e1e"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/protocol.md",
+          "sha256": "e10b326e076f3ca112122d523fc1a0544ea9448ef924f90548263c87c054e24c"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/README.md",
+          "sha256": "8907dfc2e2d5e0710053a155e848cc2ff1318ad234b75105d149d82cb6cfb1eb"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/review.json",
+          "sha256": "4b8973bab2547a49aea3c68ae1f99a1a98e5b88882e32af207e9d558c09a21d7"
+        },
+        {
+          "path": "artifacts/research/2026-12-16/portable-guidance/routing.json",
+          "sha256": "45c713d70614f05b532c55a324bf564b1c3c4bbe9e1587cb6188ae143262a233"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "ce30f3a1f52362bf9286c32445200abe8b0da6f2bc97d78b508e01ae6d20d9a1",
+          "status": "reviewed",
+          "review_scope": "Start with the local routing file and one implementation and test pair. Avoid reading bulk frozen code. Expand on a named evidence gap and recheck changed dependencies before relying on earlier observations."
+        }
+      },
+      "status": "complete"
+    }
+  }
+}

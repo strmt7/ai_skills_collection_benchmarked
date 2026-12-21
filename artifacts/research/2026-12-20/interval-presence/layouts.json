@@ -1,0 +1,53 @@
+{
+  "previous_tree": "4d3fd400411600a8886a253e6c096029584fdae8",
+  "prior_example_sha256": "6973e7b2242e7f8e7d2b877ef46d31cb6e7780fc4edbb4efbe4c9be69fdef8f2",
+  "windows_previews": {
+    "direct": {
+      "manifest_sha256": "ea74111ef385e1f6d138ef4bf9d54fe05a6c4fe4c8fdc98a3e3f10aecd25bb7c",
+      "example": "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+      "passed": 5
+    },
+    "inline": {
+      "manifest_sha256": "439d00bcb7d8d695a595e6001d9c7b846f7630e4dd1d11860b8e70117002607d",
+      "example": "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+      "passed": 5
+    },
+    "library": {
+      "manifest_sha256": "cd21d9bb5ad7bdb26be32fb68204e0100ca833375459bc5e4327e8025197d547",
+      "example": "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+      "passed": 5
+    }
+  },
+  "before": {
+    "sequences": 5184,
+    "updates": 15552,
+    "sparse_mismatches": 832
+  },
+  "after": {
+    "sequences": 5184,
+    "updates": 15552,
+    "sparse_mismatches": 0
+  },
+  "additional_windows_runtimes": {
+    "3.11.18": {
+      "sequences": 5184,
+      "updates": 15552,
+      "sparse_mismatches": 0
+    },
+    "3.12.16": {
+      "sequences": 5184,
+      "updates": 15552,
+      "sparse_mismatches": 0
+    },
+    "3.13.18": {
+      "sequences": 5184,
+      "updates": 15552,
+      "sparse_mismatches": 0
+    },
+    "3.14.11": {
+      "sequences": 5184,
+      "updates": 15552,
+      "sparse_mismatches": 0
+    }
+  }
+}

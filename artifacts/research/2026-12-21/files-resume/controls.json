@@ -1,0 +1,101 @@
+{
+  "faults_detected": {
+    "early_commit": [
+      "test_checkpoint_write_failure_keeps_files_and_marker_together"
+    ],
+    "omit_snapshot": [
+      "test_checkpoint_bound_to_source"
+    ],
+    "ignore_conflicts": [
+      "test_duplicate_path_rolls_back_whole_page"
+    ],
+    "empty_as_end": [
+      "test_checkpoint_write_failure_keeps_files_and_marker_together",
+      "test_depth_error_keeps_pending_work",
+      "test_duplicate_path_rolls_back_whole_page",
+      "test_late_failure_retries_only_uncommitted_page",
+      "test_marker_cycle_is_not_completion",
+      "test_reopen_after_each_page"
+    ],
+    "wrong_status": [
+      "test_checkpoint_bound_to_source",
+      "test_checkpoint_write_failure_keeps_files_and_marker_together",
+      "test_reopen_after_each_page"
+    ],
+    "decode_again": [
+      "test_reopen_after_each_page"
+    ],
+    "bad_scope": [
+      "test_checkpoint_bound_to_source",
+      "test_checkpoint_bound_to_source"
+    ],
+    "ignore_depth": [
+      "test_depth_error_keeps_pending_work"
+    ]
+  },
+  "mutation_script_sha256": "ed555a7580f7030a68198357babfaced8049b2309f293f2b7a25259be29e389e",
+  "restart_script_sha256": "a3e8288f6ef2339ba6539012f4a67eac8399eb65edcf5b61f91c92245e9383b4",
+  "restart": {
+    "seed": {
+      "exit_code": 0,
+      "calls": [
+        [
+          "root",
+          ""
+        ],
+        [
+          "root",
+          "A+/=&more"
+        ]
+      ]
+    },
+    "interrupt": {
+      "exit_code": 73,
+      "calls": null
+    },
+    "resume": {
+      "exit_code": 0,
+      "calls": [
+        [
+          "root",
+          "last"
+        ],
+        [
+          "root/dir A",
+          ""
+        ],
+        [
+          "root/dir A",
+          "A+/=&more"
+        ],
+        [
+          "root/dir A/sub",
+          ""
+        ]
+      ]
+    }
+  },
+  "layouts": {
+    "direct": {
+      "portable": 94,
+      "manifest_sha256": "8f71a5404c86c6093da96d288a3ab2dea9b257459de5416190f58f8b60b1c40a",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md"
+      ]
+    },
+    "library": {
+      "portable": 94,
+      "manifest_sha256": "b2ea176dd8bae01c814fdded928949089c9fd657afddf8fe8b63f5852913b062",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md"
+      ]
+    },
+    "inline": {
+      "portable": 94,
+      "manifest_sha256": "b4c455507e5fbee222b02d2d267ac5091040a15cf60db6053fe328b2506865b1",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md"
+      ]
+    }
+  }
+}

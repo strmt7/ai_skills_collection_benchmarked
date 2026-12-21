@@ -29,6 +29,19 @@ def pinned_entry(root: Path, skill_id: str = "one", commit: str = "a" * 40) -> d
     return {**record, "skill_dir_sha256": sha256_tree(mirror), "skill_file_sha256": sha256_file(mirror / "SKILL.md")}
 
 
+def test_phase_totals_include_zeroes_and_keep_inapplicable_separate():
+    data = ledger.synchronize([entry(), {**entry("two"), "category": "documents"}], {})
+    data["skills"]["one"]["research"]["status"] = "complete"
+    data["skills"]["two"]["revision"]["status"] = "not_applicable"
+    data["skills"]["one"]["evaluation"]["status"] = "in_progress"
+    totals = ledger.summary(data)["phase_totals"]
+    assert totals["research"] == {"complete": 1, "pending": 1, "in_progress": 0, "not_applicable": 0}
+    assert totals["revision"]["not_applicable"] == 1
+    assert totals["evaluation"]["in_progress"] == 1
+    assert totals["evaluation"]["complete"] == 0
+    assert all(sum(counts.values()) == 2 for counts in totals.values())
+
+
 def test_inventory_covers_each_skill_without_claiming_research():
     result = ledger.synchronize([entry("two"), entry()], {})
     assert list(result["skills"]) == ["one", "two"]

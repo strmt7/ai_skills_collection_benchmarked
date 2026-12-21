@@ -1,0 +1,119 @@
+{
+  "current": {
+    "file-interrupted": {
+      "exact": false,
+      "ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "result": "error",
+      "written": 4
+    },
+    "file-normal": {
+      "exact": true,
+      "ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "result": 9,
+      "written": 9
+    },
+    "file-short": {
+      "exact": false,
+      "ranges": [
+        [
+          0,
+          9
+        ]
+      ],
+      "result": "error",
+      "written": 2
+    },
+    "file-stalled": {
+      "exact": false,
+      "ranges": [
+        [
+          0,
+          9
+        ]
+      ],
+      "result": "error",
+      "written": 0
+    },
+    "pipe-interrupted": {
+      "exact": false,
+      "ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "result": "error",
+      "written": 4
+    },
+    "pipe-normal": {
+      "exact": true,
+      "ranges": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "result": 9,
+      "written": 9
+    },
+    "pipe-short": {
+      "exact": false,
+      "ranges": [
+        [
+          0,
+          9
+        ]
+      ],
+      "result": "error",
+      "written": 2
+    },
+    "pipe-stalled": {
+      "exact": false,
+      "ranges": [
+        [
+          0,
+          9
+        ]
+      ],
+      "result": "error",
+      "written": 0
+    }
+  },
+  "current_example_sha256": "e5a3b3d5ef90643b2f15d15d77d1bbe6b343c93f72365d2661315c4f4e873d5a",
+  "fixture_sha256": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+  "model_inferences": 0
+}

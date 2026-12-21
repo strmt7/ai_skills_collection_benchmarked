@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
-from contextlib import contextmanager
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -184,6 +184,23 @@ def test_native_attempt_checks_input_overlap_before_writing(attempt, input_kind)
     assert state["collection_calls"] == state["grade_calls"] == 0
 
 
+@pytest.mark.parametrize("extra", [0, 1])
+def test_final_utf8_prompt_is_bounded_before_launch(attempt, extra):
+    path, output, state = attempt
+    admitted = trials.load_plan(path)
+    suffix = f"\n\nPython executable for this attempt: {admitted['runtime']['python']}\n"
+    admitted["prompt"] = "Ω" + "x" * (1024**2 - len(("Ω" + suffix).encode()) + extra)
+    result = invoke(attempt)
+    if extra:
+        assert result["status"] == "harness_error" and result["score"] is None
+        assert result["stage"] == "prompt" and result["error_type"] == "ValueError"
+        assert "prompt" not in state and not (output / "launch.json").exists()
+        assert state["grade_calls"] == 0
+    else:
+        assert state["prompt"] == admitted["prompt"] + suffix
+        assert state["grade_calls"] == 1
+
+
 def test_native_cleanup_failure_withholds_a_completed_grade(attempt, monkeypatch):
     reserve = trials.temporary_trial_paths
 
@@ -226,6 +243,36 @@ def test_cleanup_failure_retains_the_original_failed_attempt(attempt, monkeypatc
         (output / "collection/result.json").read_bytes()
     )
     assert "controlled release failure" not in json.dumps(result)
+
+
+def test_changed_signed_in_profile_stops_before_collection(attempt, tmp_path, monkeypatch):
+    (tmp_path / "user").mkdir()
+    monkeypatch.setattr("_trial_signin.shared_user_skills", lambda: tmp_path / "user" / ".agents" / "skills")
+    profile = tmp_path / "signin"
+    profile.mkdir()
+    plan = trials.load_plan(attempt[0])["plan"]
+    plan["provider"] = {"authentication": "codex_signin", "codex_home": str(profile), "credential_store": "file"}
+    monkeypatch.setattr("_trial_signin.read_signin_status", lambda *args: {})
+    monkeypatch.setattr(trials, "catalog_lease", lambda context, *args, **kwargs: nullcontext(context))
+    monkeypatch.setattr(
+        trials,
+        "create_context",
+        lambda home, workspace, cli, python, roots: TrialContext(
+            home, workspace, cli, python, roots, {"CODEX_HOME": str(home / "profile")}, {}
+        ),
+    )
+
+    def subject(*args, context, **kwargs):
+        assert context.signin.home == profile
+        (profile / "AGENTS.md").write_text("private instruction")
+        return 0, False, 0.1
+
+    monkeypatch.setattr(trials, "execute_agent", subject)
+    result = invoke(attempt)
+    assert result["status"] == "harness_error" and result["score"] is None
+    assert result["error_type"] == "TrialProfileChanged"
+    assert attempt[2]["collection_calls"] == attempt[2]["grade_calls"] == 0
+    assert "private instruction" not in json.dumps(result)
 
 
 def test_native_fraction_and_denominator_are_preserved(attempt):
@@ -618,6 +665,39 @@ def test_plan_changed_after_qualification_cannot_launch(attempt, monkeypatch):
     result = trials._run_controller(attempt[0], attempt[1], qualification=qualification)
     assert result["status"] == "harness_error" and result["score"] is None
     assert result["stage"] == "admission" and "context" not in attempt[2]
+
+
+@pytest.mark.parametrize("dirty", [True, False])
+def test_live_inventory_controls_subject_start_and_observations(attempt, monkeypatch, dirty):
+    from qualify_native_trial_boundary import SkillDiscoveryMismatch
+
+    observed = []
+
+    def probe(qualification):
+        if dirty:
+            raise SkillDiscoveryMismatch("Skill discovery not empty")
+        observed.append({"observed_fixture_entrypoints": 3, "initial_discovery_empty": True})
+        return observed[-1]
+
+    monkeypatch.setattr(trials, "verify_binding", probe)
+    qualification = trials.QualifiedNativeTrial(
+        sha256(attempt[0].read_bytes()), "receipt", "unit-profile", Path("receipt"), (), "source"
+    )
+    result = trials._run_controller(
+        attempt[0],
+        attempt[1],
+        qualification=qualification,
+        credential_source={"NATIVE_FIXTURE": "owned fixture credential"},
+    )
+    if dirty:
+        assert result["error_type"] == "SkillDiscoveryMismatch"
+        assert result["status"] == "harness_error" and result["score"] is None
+        assert result["stage"] == "admission" and "context" not in attempt[2]
+        assert attempt[2]["grade_calls"] == 0
+    else:
+        assert result["status"] == "task_failed" and result["score"] == 0.5
+        assert len(observed) == 2
+        assert result["discovery_before"] == observed[0] and result["discovery_after"] == observed[1]
 
 
 def test_changed_qualification_after_grading_withholds_score(attempt, monkeypatch):

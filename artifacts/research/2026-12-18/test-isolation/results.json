@@ -1,0 +1,121 @@
+{
+  "pytest": "9.2.0",
+  "runs": [
+    {
+      "setup": "shared",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_inventory[inspect-stock]"
+      ],
+      "failed": []
+    },
+    {
+      "setup": "shared",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_inventory[inspect-stock]",
+        "test_inventory[reserve-stock]"
+      ],
+      "failed": []
+    },
+    {
+      "setup": "shared",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_inventory[reserve-stock]",
+        "test_inventory[inspect-stock]"
+      ],
+      "failed": [
+        "test_inventory[inspect-stock]"
+      ]
+    },
+    {
+      "setup": "shallow",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_inventory[inspect-stock]"
+      ],
+      "failed": []
+    },
+    {
+      "setup": "shallow",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_inventory[inspect-stock]",
+        "test_inventory[reserve-stock]"
+      ],
+      "failed": []
+    },
+    {
+      "setup": "shallow",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_inventory[reserve-stock]",
+        "test_inventory[inspect-stock]"
+      ],
+      "failed": [
+        "test_inventory[inspect-stock]"
+      ]
+    },
+    {
+      "setup": "fresh",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_inventory[inspect-stock]"
+      ],
+      "failed": []
+    },
+    {
+      "setup": "fresh",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_inventory[inspect-stock]",
+        "test_inventory[reserve-stock]"
+      ],
+      "failed": []
+    },
+    {
+      "setup": "fresh",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_inventory[reserve-stock]",
+        "test_inventory[inspect-stock]"
+      ],
+      "failed": []
+    },
+    {
+      "setup": "shallow",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_rejection"
+      ],
+      "failed": []
+    },
+    {
+      "setup": "shallow",
+      "program": "23d77096759b64d123bd04ca028356f4fa08e97e8711bee6d6b7324b3fc29d5c",
+      "cases": [
+        "test_rejection"
+      ],
+      "failed": []
+    },
+    {
+      "setup": "snapshot",
+      "program": "f2b3b5f89e947d65304c4bc0470b3512ba29a117675c22d253524414e3285c9b",
+      "cases": [
+        "test_rejection"
+      ],
+      "failed": []
+    },
+    {
+      "setup": "snapshot",
+      "program": "23d77096759b64d123bd04ca028356f4fa08e97e8711bee6d6b7324b3fc29d5c",
+      "cases": [
+        "test_rejection"
+      ],
+      "failed": [
+        "test_rejection"
+      ]
+    }
+  ]
+}

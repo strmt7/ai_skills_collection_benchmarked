@@ -10,10 +10,6 @@ metadata:
 
 # Testing a feature with multiple implementations
 
-Read the repository instructions and `docs/agent-tools.md`. Apply Caveman for
-every task, CocoIndex Code before broad navigation, and Crawl4AI for web
-research. Keep the required execution evidence.
-
 ## Start with a concrete discrepancy
 
 Reproduce the user's symptom through the public entry point. Trace how the

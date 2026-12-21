@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_base_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Paired development comparison of the installed ranker with a proposed unordered window. Only training requests. No official benchmark or model evaluation.",
+  "adopted": false,
+  "decision": "The observed nDCG@3 gain of 0.00963154 fell below the required 0.01. No second round was scored. Keep the ordered-pair ranker.",
+  "dataset": "anonymous-ed-benchmark/SKILLRET",
+  "revision": "2952a620e1ed7cd7037934d96ac918f44da03e1e",
+  "split": "train",
+  "counted_model_attempts": 0,
+  "inputs": {
+    "qrels": "7480dbf936eeee9905c752a681b029bae8e13f67dcacdf4b716684ca21da83e1",
+    "queries": "e1189e402c74d11ba57af3bbc60308cc4a9b51f29f2de265e541d0599067624c",
+    "skills": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b"
+  },
+  "source_sha256": {
+    "tools/_package_ranking.py": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8",
+    "artifacts/research/2026-12-15/body-pair-ranking/verify.py": "bca65e9e3b5a351aa192440efa4ec8109a94de66b5383de6402c657d2c97b5b1",
+    "tests/test_window_retrieval.py": "8871af3b89accaec50f141c7b78bedf1197e809cabedc884281c3d8bbc0eccea",
+    "artifacts/research/2026-12-15/window-retrieval/verify.py": "bf9065328e213d51ad95ab3faebb5c9946a82ca8312533b7ffc18489e1a07ecf"
+  },
+  "artifacts": {
+    "verify.py": "bf9065328e213d51ad95ab3faebb5c9946a82ca8312533b7ffc18489e1a07ecf",
+    "protocol.md": "ac0762bc58a07885ff3dc2980f96c9674d75db2ce4856af303d7d4a69e61b1b6",
+    "hits.tsv": "20f484ee59813eaf6a945c13e560d64ae3754144897721e68a959e10a0cb60de"
+  },
+  "ranking": {
+    "inputs": {
+      "text": "3a9310601b7d31bf3bb0e290795008b92c7ac9410957a94f3db16b97169574df",
+      "skills": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b",
+      "method": "0ff80e42104d95a2c5bd7cd2cc0c78c1410fcee950f07b767d333849c8a10ea8"
+    },
+    "scripts": {
+      "prepare.py": "220be87fcc3e202f6eba54a392dc887c5fdaecb39c5a9539160b975ba8ee3e40",
+      "rank.py": "4dd586e866be154e94506f7df9120a92a407d45582629ea1d37fb7b958ce1517",
+      "protocol.md": "ac0762bc58a07885ff3dc2980f96c9674d75db2ce4856af303d7d4a69e61b1b6",
+      "score.py": "37964636f7a3fa04b23ca39e7837c64ec9016f8390c0441c011f303bad7c305d"
+    },
+    "output_sha256": "bf9fc04df87ef0cfeac7aa87397945033f8f2fb6678a666f9a0976bd009bde10",
+    "count": 4096,
+    "documents": 10123,
+    "times_seconds": {
+      "index": 25.584731700000702,
+      "both_lists": 92.24129900000116
+    }
+  },
+  "criteria": {
+    "minimum_gain": false,
+    "lower_positive": true,
+    "first": true,
+    "recall@3": true,
+    "complete@3": true,
+    "misses@3": true,
+    "recall@5": true,
+    "complete@5": true,
+    "misses@5": true,
+    "single_complete@3": true,
+    "multiple_complete@3": true
+  },
+  "metrics": {
+    "all": {
+      "requests": 4096,
+      "3": {
+        "installed": {
+          "ndcg": 0.6814272,
+          "recall": 0.64135742,
+          "complete": 1549,
+          "misses": 288,
+          "first": 3487
+        },
+        "proposed": {
+          "ndcg": 0.69105874,
+          "recall": 0.64978027,
+          "complete": 1577,
+          "misses": 253,
+          "first": 3543
+        },
+        "change": 0.00963154,
+        "approximate_95": [
+          0.00655588,
+          0.0127072
+        ],
+        "wins": 290,
+        "losses": 161,
+        "ties": 3645
+      },
+      "5": {
+        "installed": {
+          "ndcg": 0.70041399,
+          "recall": 0.67867025,
+          "complete": 1707,
+          "misses": 200,
+          "first": 3487
+        },
+        "proposed": {
+          "ndcg": 0.71077115,
+          "recall": 0.68794759,
+          "complete": 1751,
+          "misses": 179,
+          "first": 3543
+        },
+        "change": 0.01035716,
+        "approximate_95": [
+          0.00772689,
+          0.01298743
+        ],
+        "wins": 408,
+        "losses": 222,
+        "ties": 3466
+      },
+      "10": {
+        "installed": {
+          "ndcg": 0.71642761,
+          "recall": 0.71826172,
+          "complete": 1899,
+          "misses": 125,
+          "first": 3487
+        },
+        "proposed": {
+          "ndcg": 0.72675754,
+          "recall": 0.72741699,
+          "complete": 1944,
+          "misses": 102,
+          "first": 3543
+        },
+        "change": 0.01032993,
+        "approximate_95": [
+          0.00807649,
+          0.01258338
+        ],
+        "wins": 552,
+        "losses": 297,
+        "ties": 3247
+      }
+    },
+    "single": {
+      "requests": 1356,
+      "3": {
+        "installed": {
+          "ndcg": 0.86021435,
+          "recall": 0.88938053,
+          "complete": 1206,
+          "misses": 150,
+          "first": 1107
+        },
+        "proposed": {
+          "ndcg": 0.8741121,
+          "recall": 0.90412979,
+          "complete": 1226,
+          "misses": 130,
+          "first": 1126
+        },
+        "change": 0.01389775,
+        "approximate_95": [
+          0.00761517,
+          0.02018034
+        ],
+        "wins": 62,
+        "losses": 26,
+        "ties": 1268
+      },
+      "5": {
+        "installed": {
+          "ndcg": 0.87151339,
+          "recall": 0.91666667,
+          "complete": 1243,
+          "misses": 113,
+          "first": 1107
+        },
+        "proposed": {
+          "ndcg": 0.88347318,
+          "recall": 0.92699115,
+          "complete": 1257,
+          "misses": 99,
+          "first": 1126
+        },
+        "change": 0.01195978,
+        "approximate_95": [
+          0.00658226,
+          0.01733731
+        ],
+        "wins": 74,
+        "losses": 35,
+        "ties": 1247
+      },
+      "10": {
+        "installed": {
+          "ndcg": 0.88103871,
+          "recall": 0.94542773,
+          "complete": 1282,
+          "misses": 74,
+          "first": 1107
+        },
+        "proposed": {
+          "ndcg": 0.89289059,
+          "recall": 0.95575221,
+          "complete": 1296,
+          "misses": 60,
+          "first": 1126
+        },
+        "change": 0.01185188,
+        "approximate_95": [
+          0.00724072,
+          0.01646304
+        ],
+        "wins": 94,
+        "losses": 44,
+        "ties": 1218
+      }
+    },
+    "multiple": {
+      "requests": 2740,
+      "3": {
+        "installed": {
+          "ndcg": 0.59294714,
+          "recall": 0.51861314,
+          "complete": 343,
+          "misses": 138,
+          "first": 2380
+        },
+        "proposed": {
+          "ndcg": 0.60046737,
+          "recall": 0.52390511,
+          "complete": 351,
+          "misses": 123,
+          "first": 2417
+        },
+        "change": 0.00752023,
+        "approximate_95": [
+          0.00413501,
+          0.01090546
+        ],
+        "wins": 228,
+        "losses": 135,
+        "ties": 2377
+      },
+      "5": {
+        "installed": {
+          "ndcg": 0.61573853,
+          "recall": 0.56088808,
+          "complete": 464,
+          "misses": 87,
+          "first": 2380
+        },
+        "proposed": {
+          "ndcg": 0.62530256,
+          "recall": 0.5696472,
+          "complete": 494,
+          "misses": 80,
+          "first": 2417
+        },
+        "change": 0.00956403,
+        "approximate_95": [
+          0.00666925,
+          0.01245882
+        ],
+        "wins": 334,
+        "losses": 187,
+        "ties": 2219
+      },
+      "10": {
+        "installed": {
+          "ndcg": 0.63496314,
+          "recall": 0.60583942,
+          "complete": 617,
+          "misses": 51,
+          "first": 2380
+        },
+        "proposed": {
+          "ndcg": 0.64453987,
+          "recall": 0.61441606,
+          "complete": 648,
+          "misses": 42,
+          "first": 2417
+        },
+        "change": 0.00957674,
+        "approximate_95": [
+          0.00709861,
+          0.01205486
+        ],
+        "wins": 458,
+        "losses": 253,
+        "ties": 2029
+      }
+    },
+    "two": {
+      "requests": 1383,
+      "3": {
+        "installed": {
+          "ndcg": 0.64191419,
+          "recall": 0.58423717,
+          "complete": 318,
+          "misses": 85,
+          "first": 1202
+        },
+        "proposed": {
+          "ndcg": 0.64663788,
+          "recall": 0.58821403,
+          "complete": 321,
+          "misses": 77,
+          "first": 1211
+        },
+        "change": 0.00472369,
+        "approximate_95": [
+          -0.00042834,
+          0.00987572
+        ],
+        "wins": 90,
+        "losses": 66,
+        "ties": 1227
+      },
+      "5": {
+        "installed": {
+          "ndcg": 0.66310769,
+          "recall": 0.62653651,
+          "complete": 405,
+          "misses": 55,
+          "first": 1202
+        },
+        "proposed": {
+          "ndcg": 0.67117449,
+          "recall": 0.63665944,
+          "complete": 425,
+          "misses": 47,
+          "first": 1211
+        },
+        "change": 0.0080668,
+        "approximate_95": [
+          0.00369223,
+          0.01244136
+        ],
+        "wins": 134,
+        "losses": 90,
+        "ties": 1159
+      },
+      "10": {
+        "installed": {
+          "ndcg": 0.68040398,
+          "recall": 0.66955893,
+          "complete": 500,
+          "misses": 31,
+          "first": 1202
+        },
+        "proposed": {
+          "ndcg": 0.6879362,
+          "recall": 0.67859725,
+          "complete": 523,
+          "misses": 29,
+          "first": 1211
+        },
+        "change": 0.00753222,
+        "approximate_95": [
+          0.00376829,
+          0.01129615
+        ],
+        "wins": 182,
+        "losses": 122,
+        "ties": 1079
+      }
+    },
+    "three": {
+      "requests": 1357,
+      "3": {
+        "installed": {
+          "ndcg": 0.54304189,
+          "recall": 0.45173176,
+          "complete": 25,
+          "misses": 53,
+          "first": 1178
+        },
+        "proposed": {
+          "ndcg": 0.55341224,
+          "recall": 0.45836404,
+          "complete": 30,
+          "misses": 46,
+          "first": 1206
+        },
+        "change": 0.01037036,
+        "approximate_95": [
+          0.00599742,
+          0.0147433
+        ],
+        "wins": 138,
+        "losses": 69,
+        "ties": 1150
+      },
+      "5": {
+        "installed": {
+          "ndcg": 0.56746177,
+          "recall": 0.49398182,
+          "complete": 59,
+          "misses": 32,
+          "first": 1178
+        },
+        "proposed": {
+          "ndcg": 0.57855173,
+          "recall": 0.50135102,
+          "complete": 69,
+          "misses": 33,
+          "first": 1206
+        },
+        "change": 0.01108996,
+        "approximate_95": [
+          0.0073102,
+          0.01486972
+        ],
+        "wins": 200,
+        "losses": 97,
+        "ties": 1060
+      },
+      "10": {
+        "installed": {
+          "ndcg": 0.58865165,
+          "recall": 0.54089904,
+          "complete": 117,
+          "misses": 20,
+          "first": 1178
+        },
+        "proposed": {
+          "ndcg": 0.60031208,
+          "recall": 0.54900516,
+          "complete": 125,
+          "misses": 13,
+          "first": 1206
+        },
+        "change": 0.01166042,
+        "approximate_95": [
+          0.00845,
+          0.01487084
+        ],
+        "wins": 276,
+        "losses": 131,
+        "ties": 950
+      }
+    }
+  },
+  "replay": "Run python -B -I artifacts/research/2026-12-15/window-retrieval/verify.py from the study checkout. Add --data PATH to rebuild both ordered lists and check labels from the pinned queries, skills and qrels train.jsonl files."
+}

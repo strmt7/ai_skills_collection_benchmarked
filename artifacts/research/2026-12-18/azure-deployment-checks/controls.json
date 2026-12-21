@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "8d7b110ce4004fc260233353a38b4e8627601bac",
+  "scope": "Deployment lifecycle examples and artifact paths. Linux Bash and curl 8.5.0 with a loopback HTTP server. No Azure service or model calls.",
+  "sources": [
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs?view=azure-devops",
+      "native_result_sha256": "67501ba89d7ad0bbb061de2a51864eeed30680738acece5a3799554da5b3d0fa",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/jobs-deployment-strategy-run-once?view=azure-pipelines",
+      "native_result_sha256": "ca3db58417b12f6a1ec6bc85ccaa2bb27cd7667389a094b28a5a06a090e11896",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://curl.se/docs/manpage.html",
+      "native_result_sha256": "b3eb306178058f2cc79b50c1b018e960a3ba3e04faf700b67c9908523f179a90",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    },
+    {
+      "native_url": "https://learn.microsoft.com/en-us/azure/devops/pipelines/tasks/reference/azure-web-app-v1?view=azure-pipelines",
+      "native_result_sha256": "f73b699765df766e5ab766d92c543e67085d6d84a50a2efca4a7a5418a5412fb",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200
+    }
+  ],
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "7978dbd9c34f247117f69d0bd99579458976804b364dcd382da48d822fdbf311",
+    "included/improved/skills/azure-pipelines-generator/docs/best-practices.md": "5688610398d8a4298db39265a7138f3aa4cca217c7fb2b76891da73f75b1fe23",
+    "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md": "e233774a3ea95d01b6124b52db1a15588ed7287c84b39df7896e29d0af027268",
+    "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md": "e4ad7d18b045ac20dac772800260a433bc8131615f32ee0064f6c28de0791f25",
+    "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml": "552e62a201279922ab4fc7f99cb3ea0547c38c0dd67db7ca20211283fa1c2e0e",
+    "included/improved/skills/azure-pipelines-generator/examples/kubernetes-deploy.yml": "7670f724087b276959947f7e4d3d34dd43e83691007959b1939dc952356d5964",
+    "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml": "9c89a3c8ee9261bf3000ffdceb41656e78a6b780de1727c7d415d6933a5aa631",
+    "included/improved/skills/azure-pipelines-generator/examples/templates/check-health.yml": "5e04baac8f54bb64eae263ad01c3e43fb0218b41991ab5df185cf0688fe37464",
+    "included/improved/skills/azure-pipelines-generator/examples/templates/deploy-template.yml": "cc75c693a9949fcd84ae3d3c3b4058aae9fa73101f98716177bcc3a888162722",
+    "included/improved/skills/azure-pipelines-generator/NOTICE.md": "179a373a0bca92d959bb251f075df2f16791096d5a506bf09d835eef92e31b56",
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "6b66ae0fa570121683e774c0478b30dad66a15129031c3e4d27477e43f00fcf0",
+    "tests/test_azure_pipeline_examples.py": "d1b1a0b1d02279fd2264ad5c74c63c8548ebd4ce30f9fac4376af1ae33f70fcd"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "36ae98048907a4df50df913a1d5157777241270c26429594d4d7671d70e4e0bd",
+    "included/improved/skills/azure-pipelines-generator/docs/best-practices.md": "9565062efcbf9118d615a733c7d683af9433e64730fbccead43667ebeb2a4f00",
+    "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md": "4460752db5a44d890eb3396677032ef159f1a0f63712a6aaa1b51e2b56d5f8ce",
+    "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md": "e4becf99a383fb00e20c97765d716042ce66ff5bcfcb49faeefc6bc54a3e59b4",
+    "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml": "58ae23e8f9fc2a9478267fdf1166d119d8e2c7a537e76f51f74bb37f56e75608",
+    "included/improved/skills/azure-pipelines-generator/examples/kubernetes-deploy.yml": "614d0ac8777b1efd8497e0fdb00efeabd94a5b7e3382bef78f47958bbce9c6bf",
+    "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml": "2e1681f6343eeb1ce0285f6e3ef4839fb542dcd094133151b254fc93b84b2667",
+    "included/improved/skills/azure-pipelines-generator/examples/templates/deploy-template.yml": "02a2a125eecf058b0be3b52818bc125ad01de91b94137e0ca8168412701ae86f",
+    "included/improved/skills/azure-pipelines-generator/NOTICE.md": "c04cfc26221a821abb2317c398ae2f67eff774cbc5c953a4dd55495ee4433ab4",
+    "included/improved/skills/azure-pipelines-generator/SKILL.md": "62677f5b784b858b72efe356041a43426ff07f8a74cf3f153f28dfca713c3f95",
+    "tests/test_azure_pipeline_examples.py": "4d1a742c6bde72495578a94c2916c7a45280a2a9e8e9ec4029b261d00a4ed580"
+  },
+  "exit_codes": {
+    "before": {
+      "200": 0,
+      "204": 0,
+      "302": 0,
+      "404": 1,
+      "503": 1,
+      "0": 1
+    },
+    "after": {
+      "200": 0,
+      "204": 0,
+      "302": 1,
+      "404": 1,
+      "503": 1,
+      "0": 7
+    }
+  },
+  "interpretation": "The Go staging command previously returned zero on a redirect. The shared health step requires a direct 2xx. Status key 0 means no listening server. The earlier command used the loopback address in place of its sample host.",
+  "replay": "Run pytest tests/test_azure_pipeline_examples.py on Linux with Bash and curl. The five HTTP response controls exercise the maintained template.",
+  "model_attempts": 0
+}

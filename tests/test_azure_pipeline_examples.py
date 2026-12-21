@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any
 
@@ -226,3 +227,349 @@ def test_optional_reference_links_resolve_in_the_provider_index() -> None:
         source = (docs / f"{name}.md").read_text(encoding="utf-8")
         references = re.findall(r"\(provider-sources\.md#([a-z0-9-]+)\)", source)
         assert references and set(references) <= anchors
+
+
+def test_python_pipeline_publishes_only_the_tested_wheel_and_matching_reports() -> None:
+    pipeline = yaml.safe_load((EXAMPLES / "python-cicd.yml").read_bytes())
+    build, dev, prod = pipeline["stages"]
+    assert build["stage"] == "Build"
+    steps = build["jobs"][0]["steps"]
+    named = {step["displayName"]: step for step in steps if "displayName" in step}
+    tasks = {step["task"]: step for step in steps if "task" in step}
+    lint = named["Lint Python"]
+    package = named["Build and install wheel"]
+    test = named["Test installed wheel"]
+    report = tasks["PublishTestResults@2"]
+    coverage = tasks["PublishCodeCoverageResults@2"]
+    artifact = tasks["PublishPipelineArtifact@1"]
+    assert not any(step.get("continueOnError") for step in steps)
+    assert lint["bash"] == "python -m ruff check ."
+    ordered = [lint, package, tasks["UseDotNet@2"], test, report, coverage, artifact]
+    assert [step for step in steps if step in ordered] == ordered
+    assert "python -I -m pytest" in test["bash"]
+    assert "##vso[task.setvariable variable=testsStarted]true" in test["bash"]
+    assert (
+        report["condition"]
+        == coverage["condition"]
+        == "and(succeededOrFailed(), eq(variables['testsStarted'], 'true'))"
+    )
+    inputs = report["inputs"]
+    assert inputs["searchFolder"] == test["env"]["REPORT_DIR"]
+    assert inputs["testResultsFormat"] == "JUnit"
+    assert inputs["testResultsFiles"] == "tests.xml" and '--junitxml="$REPORT_DIR/tests.xml"' in test["bash"]
+    for key in ("failTaskOnFailedTests", "failTaskOnFailureToPublishResults", "failTaskOnMissingResultsFile"):
+        assert inputs[key] is True
+    assert coverage["inputs"] == {
+        "summaryFileLocation": inputs["searchFolder"] + "/coverage.xml",
+        "failIfCoverageEmpty": True,
+    }
+    assert '--cov-report="xml:$REPORT_DIR/coverage.xml"' in test["bash"]
+    assert "condition" not in artifact
+    assert artifact["inputs"]["targetPath"] == package["env"]["WHEEL_DIR"] == "$(Build.ArtifactStagingDirectory)/wheel"
+    for stage, branch, environment in ((dev, "develop", "development"), (prod, "main", "production")):
+        assert stage["dependsOn"] == "Build"
+        assert stage["condition"] == f"and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/{branch}'))"
+        (job,) = stage["jobs"]
+        checkout, download, hook = job["strategy"]["runOnce"]["deploy"]["steps"]
+        assert checkout == {"checkout": "self"}
+        assert download == {"download": "current", "artifact": artifact["inputs"]["artifact"]}
+        assert hook["env"]["WHEEL_DIR"] == "$(Pipeline.Workspace)/" + download["artifact"]
+        assert hook["env"]["DESTINATION"] == job["environment"] == environment
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="The Python deployment jobs use Linux Bash")
+@pytest.mark.parametrize("stage", [1, 2])
+def test_python_deployment_requires_one_wheel_and_propagates_project_status(tmp_path: Path, stage: int) -> None:
+    pipeline = yaml.safe_load((EXAMPLES / "python-cicd.yml").read_bytes())
+    job = pipeline["stages"][stage]["jobs"][0]
+    hook = job["strategy"]["runOnce"]["deploy"]["steps"][-1]
+    folder = tmp_path / "downloaded wheels"
+    folder.mkdir()
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    env = {"PATH": os.defpath, "WHEEL_DIR": str(folder), "DESTINATION": job["environment"]}
+
+    def run() -> subprocess.CompletedProcess[bytes]:
+        return subprocess.run(
+            ["bash", "-c", hook["bash"]], env=env, cwd=tmp_path, capture_output=True, timeout=10, check=False
+        )
+
+    assert run().returncode != 0
+    (folder / "package.whl").write_bytes(b"wheel bytes")
+    assert run().returncode != 0
+    (scripts / "deploy.sh").write_text('printf "%s:" "$1"\ncat "$2"\nexit 23\n', encoding="utf-8")
+    result = run()
+    assert result.returncode == 23
+    assert result.stdout == job["environment"].encode() + b":wheel bytes"
+    (folder / "other.whl").write_bytes(b"another build")
+    result = run()
+    assert result.returncode == 1 and not result.stdout
+
+
+def test_node_pipelines_share_one_report_contract() -> None:
+    def load(name: str) -> dict[str, Any]:
+        return yaml.safe_load((EXAMPLES / name).read_bytes())
+
+    basic = load("basic-ci.yml")
+    multi = load("multi-stage-cicd.yml")
+    reusable = load("templates/build-template.yml")
+    consumer = load("template-usage.yml")["stages"][0]["jobs"][0]["steps"][0]
+    assert consumer["template"] == "templates/build-template.yml"
+    assert consumer["parameters"]["runTests"] is True
+    defaults = {row["name"]: row["default"] for row in reusable["parameters"]}
+    assert consumer["parameters"]["nodeVersion"] == defaults["nodeVersion"] == "26.x"
+    assert all(p["variables"]["nodeVersion"] == defaults["nodeVersion"] for p in (basic, multi))
+    assert not any(step.get("continueOnError") for step in basic["steps"])
+    for steps in (basic["steps"], multi["stages"][1]["jobs"][0]["steps"]):
+        includes = [s for s in steps if "template" in s]
+        assert includes == [{"template": "templates/node-tests.yml"}]
+    (branch,) = [s for s in reusable["steps"] if "${{ if eq(parameters.runTests, true) }}" in s]
+    (include,) = branch["${{ if eq(parameters.runTests, true) }}"]
+    assert include == {
+        "template": "node-tests.yml",
+        "parameters": {"workingDirectory": "${{ parameters.workingDirectory }}"},
+    }
+    sdk, test, junit, coverage = load("templates/node-tests.yml")["steps"]
+    assert sdk["task"] == "UseDotNet@2"
+    assert test["workingDirectory"] == include["parameters"]["workingDirectory"]
+    assert junit["task"] == "PublishTestResults@2" and coverage["task"] == "PublishCodeCoverageResults@2"
+    assert junit["condition"] == coverage["condition"] == "and(succeededOrFailed(), ne(variables['jestReports'], ''))"
+    assert junit["inputs"]["searchFolder"] == "$(jestReports)"
+    assert junit["inputs"]["testResultsFiles"] == "tests.xml"
+    assert junit["inputs"]["failTaskOnMissingResultsFile"] is True
+    assert coverage["inputs"]["summaryFileLocation"] == "$(jestReports)/cobertura-coverage.xml"
+    assert coverage["inputs"]["failIfCoverageEmpty"] is True
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="The Jest job uses Linux Bash")
+@pytest.mark.parametrize(("exit_code", "reports"), [(0, True), (37, True), (0, False), (0, None)])
+def test_node_reporting_rejects_stale_or_missing_outputs(tmp_path: Path, exit_code: int, reports: bool | None) -> None:
+    workflow = yaml.safe_load((EXAMPLES / "templates/node-tests.yml").read_bytes())
+    script = workflow["steps"][1]["bash"]
+    binary = tmp_path / "npm"
+    binary.write_text(
+        "#!/bin/bash\nset -eu\n"
+        '[[ "$*" == *"--coverageReporters=cobertura"* && "$*" == *"--reporters=jest-junit"* ]] || exit 47\n'
+        'for arg in "$@"; do case "$arg" in --coverageDirectory=*) dest=${arg#*=} ;; esac; done\n'
+        'if [[ "$REPORTS" != "None" ]]; then echo junit > "$JEST_JUNIT_OUTPUT_FILE"; fi\n'
+        'if [[ "$REPORTS" == "True" ]]; then echo coverage > "$dest/cobertura-coverage.xml"; fi\n'
+        'exit "$STATUS"\n',
+        encoding="utf-8",
+    )
+    binary.chmod(0o755)
+    temp = tmp_path / "report space"
+    temp.mkdir()
+    (tmp_path / "tests.xml").write_text("stale", encoding="utf-8")
+    (tmp_path / "cobertura-coverage.xml").write_text("stale", encoding="utf-8")
+    env = {
+        "PATH": str(tmp_path) + os.pathsep + os.defpath,
+        "AGENT_TEMPDIRECTORY": str(temp),
+        "STATUS": str(exit_code),
+        "REPORTS": str(reports),
+    }
+    result = subprocess.run(
+        ["bash", "-c", script], cwd=tmp_path, env=env, capture_output=True, text=True, timeout=10, check=False
+    )
+    assert result.returncode == (exit_code if reports else 1)
+    (directory,) = temp.iterdir()
+    assert result.stdout.strip() == f"##vso[task.setvariable variable=jestReports]{directory}"
+    if reports:
+        assert (directory / "tests.xml").read_text(encoding="utf-8").strip() == "junit"
+        assert (directory / "cobertura-coverage.xml").read_text(encoding="utf-8").strip() == "coverage"
+
+
+def test_deployment_hooks_and_health_template_paths() -> None:
+    for name in ("best-practices.md", "yaml-schema.md"):
+        guide = (EXAMPLES.parent / "docs" / name).read_text(encoding="utf-8")
+        assert "postDeploy:" not in guide and "strategy.canary.increment" not in guide
+        assert "$(strategy.increment)" in guide and "postRouteTraffic:" in guide
+
+    health = EXAMPLES / "templates/check-health.yml"
+    for filename, count in (("go-cicd.yml", 2), ("templates/deploy-template.yml", 1), ("multi-stage-cicd.yml", 2)):
+        path = EXAMPLES / filename
+        pipeline = yaml.safe_load(path.read_bytes())
+        hooks = [
+            job["strategy"]["runOnce"]
+            for stage in pipeline["stages"]
+            for job in stage.get("jobs", [])
+            if "deployment" in job
+        ]
+        assert all("postDeploy" not in hook for hook in hooks)
+        checks = [hook["postRouteTraffic"]["steps"] for hook in hooks if "postRouteTraffic" in hook]
+        assert len(checks) == count
+        for steps in checks:
+            include = steps[-1]
+            assert (path.parent / include["template"]).samefile(health)
+            assert include["parameters"]["url"].endswith("/health")
+    smoke = yaml.safe_load((EXAMPLES / "kubernetes-deploy.yml").read_bytes())["stages"][-1]
+    assert (EXAMPLES / smoke["jobs"][0]["steps"][0]["template"]).samefile(health)
+    (step,) = yaml.safe_load(health.read_bytes())["steps"]
+    assert step["env"] == {"HEALTH_URL": "${{ parameters.url }}"}
+    assert step["timeoutInMinutes"] == 1 and not step.get("continueOnError")
+    assert "--connect-timeout 5" in step["bash"] and "--max-time 20" in step["bash"]
+
+
+def test_both_environments_promote_the_same_build_and_check_the_deployed_app() -> None:
+    pipeline = yaml.safe_load((EXAMPLES / "multi-stage-cicd.yml").read_bytes())
+    build, tests, staging, production = pipeline["stages"]
+    assert tests["dependsOn"] == build["stage"] and staging["dependsOn"] == tests["stage"]
+    (publish,) = [step for step in build["jobs"][0]["steps"] if step.get("task") == "PublishPipelineArtifact@1"]
+    assert publish["inputs"]["targetPath"] == "$(Build.SourcesDirectory)/dist"
+    assert pipeline["variables"]["stagingApp"] != pipeline["variables"]["productionApp"]
+    for stage, environment in ((staging, "staging"), (production, "production")):
+        (job,) = stage["jobs"]
+        assert job["environment"] == environment
+        hooks = job["strategy"]["runOnce"]
+        download, deploy = hooks["deploy"]["steps"]
+        assert download["download"] == "current" and download["artifact"] == publish["inputs"]["artifact"]
+        assert deploy["task"] == "AzureWebApp@1" and not deploy.get("continueOnError")
+        inputs = deploy["inputs"]
+        assert inputs["package"] == "$(Pipeline.Workspace)/" + download["artifact"]
+        assert inputs["appName"] == f"$({environment}App)"
+        (check,) = hooks["postRouteTraffic"]["steps"]
+        assert check["parameters"]["url"] == f"https://{inputs['appName']}.azurewebsites.net/health"
+
+
+def test_deployment_predicates_cannot_replace_the_success_gate() -> None:
+    template = yaml.safe_load((EXAMPLES / "templates/deploy-template.yml").read_bytes())
+    (stage,) = template["stages"]
+    defaults = {row["name"]: row.get("default") for row in template["parameters"]}
+    predicate = "${{ parameters.stageCondition }}"
+    assert stage["condition"] == f"and(succeeded(), {predicate})"
+    assert defaults["stageCondition"] == "true"
+    assert defaults["dependsOn"] == [] and "dependsOn" not in stage
+    assert stage["${{ if gt(length(parameters.dependsOn), 0) }}"]["dependsOn"] == "${{ parameters.dependsOn }}"
+    hooks = stage["jobs"][0]["strategy"]["runOnce"]
+    assert "preDeploy" not in hooks
+    assert any("preDeploy" in row for key, row in hooks.items() if isinstance(key, str) and key.startswith("${{ if "))
+    build, staging, production = yaml.safe_load((EXAMPLES / "template-usage.yml").read_bytes())["stages"]
+    assert build["stage"] == "Build" and "dependsOn" not in staging["parameters"]
+    assert production["parameters"]["dependsOn"] == ["Deploy_" + staging["parameters"]["environment"]]
+    branch = "variables['Build.SourceBranch']"
+    assert staging["parameters"]["stageCondition"] == f"in({branch}, 'refs/heads/main', 'refs/heads/develop')"
+    assert production["parameters"]["stageCondition"] == f"eq({branch}, 'refs/heads/main')"
+
+
+def test_template_guide_examples_and_stage_inputs() -> None:
+    guide = (EXAMPLES.parent / "docs/templates-guide.md").read_text(encoding="utf-8")
+    blocks = re.findall(r"^```yaml\n(.*?)^```", guide, re.MULTILINE | re.DOTALL)
+    assert blocks and all(isinstance(yaml.safe_load(block), dict) for block in blocks)
+    template, consumer = _examples_under("templates-guide.md", "3. Stage Templates")
+    params = template["parameters"]
+    required = {item["name"] for item in params if "default" not in item}
+    allowed = {item["name"] for item in params}
+    build, staging, production = consumer["stages"]
+    assert staging["parameters"]["dependsOn"] == [build["stage"]]
+    for entry in (staging, production):
+        assert required <= entry["parameters"].keys() <= allowed
+    (stage,) = template["stages"]
+    assert stage["condition"].startswith("and(succeeded(),")
+    hooks = stage["jobs"][0]["strategy"]["runOnce"]
+    download, deploy = hooks["deploy"]["steps"]
+    assert deploy["task"] == "AzureWebApp@1"
+    assert deploy["inputs"]["package"] == "$(Pipeline.Workspace)/" + download["artifact"]
+    (check,) = hooks["postRouteTraffic"]["steps"]
+    assert check["template"] == "check-health.yml"
+    assert check["parameters"]["url"] == "https://" + deploy["inputs"]["appName"] + ".azurewebsites.net/health"
+
+
+def test_dotnet_reports_have_a_single_owner_and_match_the_runner() -> None:
+    pipeline = yaml.safe_load((EXAMPLES / "dotnet-cicd.yml").read_bytes())
+    build, staging, production = pipeline["stages"]
+    steps = build["jobs"][0]["steps"]
+    (runner,) = [step["inputs"] for step in steps if step["inputs"].get("command") == "test"]
+    assert runner["publishTestResults"] is False
+    (trx,) = [step for step in steps if step["task"].startswith("PublishTestResults@")]
+    (coverage,) = [step for step in steps if step["task"].startswith("PublishCodeCoverageResults@")]
+    assert trx["task"] == "PublishTestResults@2" and coverage["task"] == "PublishCodeCoverageResults@2"
+    assert trx["condition"] == coverage["condition"] == "succeededOrFailed()"
+    assert not any(step.get("continueOnError") for step in steps)
+    folder = trx["inputs"]["searchFolder"]
+    assert f'--results-directory "{folder}"' in runner["arguments"]
+    assert f'--logger "trx;LogFileName={trx["inputs"]["testResultsFiles"]}"' in runner["arguments"]
+    assert "RunConfiguration.TreatNoTestsAsError=true" in runner["arguments"]
+    assert '--collect:"XPlat Code Coverage"' in runner["arguments"]
+    assert coverage["inputs"]["summaryFileLocation"] == folder + "/*/coverage.cobertura.xml"
+    assert coverage["inputs"]["failIfCoverageEmpty"] is True
+    [tasks] = _examples_under("tasks-reference.md", "PublishTestResults@2")
+    for inputs in (trx["inputs"], tasks[0]["inputs"]):
+        assert inputs["failTaskOnMissingResultsFile"] is True
+        assert inputs["failTaskOnFailureToPublishResults"] is True
+        assert inputs["failTaskOnFailedTests"] is True
+    publish, artifact = (step["inputs"] for step in steps[-2:])
+    assert publish["publishWebProjects"] is publish["zipAfterPublish"] is publish["modifyOutputPath"] is False
+    assert publish["projects"] == "src/App/App.csproj"
+    assert f'--output "{artifact["targetPath"]}"' in publish["arguments"]
+    for stage in (staging, production):
+        hooks = stage["jobs"][0]["strategy"]["runOnce"]
+        download, task = hooks["deploy"]["steps"]
+        assert download["artifact"] == artifact["artifact"]
+        assert task["inputs"]["package"] == "$(Pipeline.Workspace)/" + artifact["artifact"]
+        (health,) = hooks["postRouteTraffic"]["steps"]
+        assert health["template"] == "templates/check-health.yml"
+        assert health["parameters"]["url"] == "https://" + task["inputs"]["appName"] + ".azurewebsites.net/health"
+
+
+def test_documented_checks_keep_failure_and_use_published_artifacts() -> None:
+    (pipeline,) = _examples_under("best-practices.md", "1. Multi-Environment Deployment")
+    build, *deployments = pipeline["stages"]
+    command, publish = build["jobs"][0]["steps"]
+    assert command["bash"] == "bash scripts/build-and-test.sh"
+    for stage in deployments:
+        job = stage["jobs"][0]
+        (step,) = job["strategy"]["runOnce"]["deploy"]["steps"]
+        assert step["bash"] == f'bash "$(Pipeline.Workspace)/{publish["artifact"]}/deploy.sh" {job["environment"]}'
+    for name in ("best-practices", "tasks-reference", "yaml-schema"):
+        text = (EXAMPLES.parent / "docs" / f"{name}.md").read_text(encoding="utf-8")
+        blocks = re.findall(r"^```yaml\n(.*?)^```", text, re.MULTILINE | re.DOTALL)
+        assert blocks and all(yaml.safe_load(block) is not None for block in blocks)
+        assert "continueOnError: true" not in text
+
+
+def test_web_app_consumes_published_directory() -> None:
+    build = yaml.safe_load((EXAMPLES / "templates/build-template.yml").read_bytes())
+    (published,) = build["steps"][-1]["${{ if eq(parameters.publishArtifacts, true) }}"]
+    assert published["inputs"]["targetPath"] == "${{ parameters.workingDirectory }}/dist"
+    deploy = yaml.safe_load((EXAMPLES / "templates/deploy-template.yml").read_bytes())
+    download, task = deploy["stages"][0]["jobs"][0]["strategy"]["runOnce"]["deploy"]["steps"]
+    assert download["download"] == "current" and download["artifact"] == "${{ parameters.artifactName }}"
+    assert task["inputs"]["package"] == "$(Pipeline.Workspace)/" + download["artifact"]
+    consumer = yaml.safe_load((EXAMPLES / "template-usage.yml").read_bytes())
+    build_stage, staging, production = consumer["stages"]
+    assert build_stage["jobs"][0]["steps"][0]["parameters"]["publishArtifacts"] is True
+    assert {stage["parameters"]["artifactName"] for stage in (staging, production)} == {published["inputs"]["artifact"]}
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="The health check runs on a Linux agent")
+@pytest.mark.parametrize("status", [200, 204, 302, 404, 503])
+def test_health_step_requires_direct_success(status: int) -> None:
+    bash = shutil.which("bash")
+    if bash is None or shutil.which("curl") is None:
+        pytest.skip("Install Bash and curl to exercise the Linux deployment step")
+    (step,) = yaml.safe_load((EXAMPLES / "templates/check-health.yml").read_bytes())["steps"]
+
+    class Response(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            self.send_response(status)
+            if status == 302:
+                self.send_header("Location", "/login")
+            self.end_headers()
+
+    with HTTPServer(("127.0.0.1", 0), Response) as server:
+        server.timeout = 5
+        url = f"http://127.0.0.1:{server.server_port}/health"
+        with subprocess.Popen(
+            [bash, "-c", step["bash"]],
+            env={"PATH": os.environ["PATH"], "HEALTH_URL": url},
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        ) as process:
+            try:
+                server.handle_request()
+                stdout, stderr = process.communicate(timeout=5)
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                    process.wait()
+    assert process.returncode == (0 if status in {200, 204} else 1), (stdout, stderr)
+    assert f"HTTP {status}".encode() in stdout + stderr

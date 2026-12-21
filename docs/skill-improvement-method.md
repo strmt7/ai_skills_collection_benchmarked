@@ -72,6 +72,55 @@ The command validates the complete manifest before saving. Declare manifest
 version `1` as a JSON integer and use canonical repository-relative POSIX
 paths. Record package membership changes alongside the source edits.
 
+### Preserve the original file
+
+Record `original_raw_sha256` for the bytes at `original_path`. The catalog
+digest `source_file_sha256` normalizes whitespace. Two files can share that
+digest and still differ in a Markdown hard break or in the last newline.
+Refresh leaves both source identities alone. Validation checks the working
+copy. Inventory and export check the selected Git revision. Older manifests
+without the raw digest need a reviewed migration before export.
+
+For a new entry, compare the pinned upstream Git blob with the saved copy.
+Read in binary mode. Keep [Git text conversion](https://git-scm.com/docs/gitattributes)
+disabled for preserved originals. When a check fails, compare the upstream
+file, the historical mirror for that revision and the saved copy before
+replacing anything. Never adopt the observed digest as a repair. Retain
+required source transformations and record any differences separately.
+The [source comparison](../artifacts/research/2026-12-16/original-bytes/README.md)
+distinguishes local integrity from upstream identity.
+
+Before publishing a new overlay, obtain the file at the recorded upstream
+commit in binary form and its Git blob ID from the source provider. Use the
+file's blob ID, which differs from the commit ID. Keep the download outside
+the checkout. Run this read-only comparison from the collection root.
+
+```sh
+python tools/validate_improved_skills.py --compare-original SKILL_ID UPSTREAM_FILE GIT_BLOB --json
+```
+
+The command checks the supplied bytes against the blob ID, resolves the
+overlay's pinned catalog version and applies that version's normalization
+policy. It accepts a regular file up to 1 MiB. A successful report identifies
+either an exact byte match (`exact`) or an exact reproduction of the catalog
+transformation (`catalog_transform`). Only the former establishes identical
+bytes. The caller must independently verify that the blob belongs to the
+recorded repository, path and commit.
+
+A nonzero exit requires investigation. For example, a checkout can convert LF
+to CRLF while preserving the normalized digest. Compare the Git bytes before
+revising a saved original. Never copy a discarded example value back from an
+upstream file. The [three-source replay](../artifacts/research/2026-12-18/overlay-source-comparison/comparison.json)
+records the input identities and outcomes without redistributing downloads.
+
+Refresh and export use the same [frontmatter checks](../artifacts/research/2026-12-16/skill-creator-contract/README.md).
+Match the name to the overlay directory. Keep the description between 1 and
+1,024 characters. Omit `compatibility` when unnecessary, otherwise supply
+1–500 characters. Quoted spaces count toward these limits. Blank values
+fail validation. Use strings for metadata keys and values and a space-separated
+string for `allowed-tools`. Fix reported errors before retrying a refresh.
+The existing manifest stays intact when validation fails.
+
 Inspect the delivery identity of a committed overlay by its catalog ID.
 
 ```sh

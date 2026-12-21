@@ -32,8 +32,8 @@ cd ai_skills_collection_benchmarked
    settings to the selected folder. For a client that reads files, give it
    the selected `SKILL.md` path. [Agent-ready entrypoints](../included/agent-ready/README.md)
 3. Keep the checkout and its relative links together so the agent can
-   resolve the source, resources, benchmark guide and required tool policy.
-   [Mandatory agent tools](agent-tools.md)
+   resolve the source, resources, benchmark guide and tool guide.
+   [Agent tools](agent-tools.md)
 
 ## Find a skill before exporting
 
@@ -49,22 +49,48 @@ maintained skills for a way to test a parser.
 On Linux, use the [locked environment](development.md#set-up-validation-from-a-fresh-clone)
 and replace `.\dev.ps1 python` with `python3`.
 
-Task search ranks matches across names, descriptions and committed
-`SKILL.md` text. It reads instructions locally without executing them,
-sending them to a model or writing an index. Each search reads the selected
-instructions and keeps matches only for the requested words and phrases.
-Original and maintained
-versions can cover different tasks. In this example, the maintained
-search puts property-based testing first. Omit `--maintained` to search
-the original skills. The same request can return a different shortlist.
+Task search reads names, descriptions and `SKILL.md` files at the selected revision
+locally. It keeps only the matches needed for your request. It never runs
+the instructions, sends them to a model or writes an index to disk.
 
-The search uses word overlap. A result can match part of your request
-and miss a constraint or negation. Read the top suggestions and check
-the supported platforms and required inputs. If no skill fits, you can
-proceed without one. [Retrieval study and limitations](../artifacts/research/2026-12-14/skillret-discovery/REPRODUCE.md)
+Use specific phrases such as `connection pool`. Search rewards adjacent
+words in the same order, even when they appear only in the instructions.
+It ignores most punctuation and common English words when forming pairs.
+A match can still miss a constraint or negation. Check the supported
+platforms and inputs before you follow a suggestion.
+
+If several sources offer the same instructions, add `--distinct` to see
+more alternatives on one page.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py find --task "Edit a workbook and preserve formulas" --distinct
+```
+
+This groups matching entries by the exact bytes of the selected `SKILL.md`
+before pagination. Each result shows the highest-ranked source and lists the
+other matching IDs in `same_instruction_ids`. Check their supporting files,
+licenses and provenance separately. Use an exact ID lookup to inspect a
+different source. With this option, `total` and `--offset` count groups and
+`matched_entries` counts all matches. Omit the option for one row per source.
+
+For overlapping testing skills, choose by the decision you need to make.
+
+| What you need to establish | Maintained skill |
+| --- | --- |
+| What behavior should change, and does the test fail first? | `tdd-workflow-current` |
+| Does a rule hold across generated inputs and boundary cases? | `property-testing-current` |
+| Would the existing tests catch a deliberate fault? | `mutation-testing-current` |
+| Did the required checks pass on the build users actually receive? | `verification-loop-shell-status` |
+
+In the parser example, the maintained search puts property-based testing
+first. Omit `--maintained` to search the originals. The same request can
+return a different shortlist. If nothing fits, proceed without a skill.
+[How we evaluated word pairs](../artifacts/research/2026-12-15/body-pair-ranking/REPRODUCE.md)
 
 For a known ID, installed name or a few keywords, omit `--task`.
-This faster lookup reads metadata only.
+The default keyword lookup reads catalog metadata only. Add `--maintained`
+to search portable alternatives by both their verified descriptions and
+the original metadata. Use `--task` to rank by instruction text as well.
 
 ```powershell
 .\dev.ps1 python tools/package_skills.py find "property testing"
@@ -77,7 +103,8 @@ This faster lookup reads metadata only.
   [static findings](skill-risk-findings.md) for missing resources.
 - A `maintained` object gives the separate instructions and their installed
   name. A null value means no portable maintained package is listed.
-  Use `find --maintained` to browse just the portable alternatives.
+  Run `find --maintained` to browse portable alternatives and read
+  `maintained.description` for the instructions you would install.
 - Copy the chosen `id` into `--skill` in the export command below. Add
   `--maintained` to export the alternative. To keep the reviewed revision,
   pass `--expect-commit <collection_commit>` with the full hash from the
@@ -90,12 +117,84 @@ can contain up to 4,096 characters. The default page
 contains up to five results. Use `--limit` (1–25) and pass a non-null
 `next_offset` as `--offset` for the next page at the same commit.
 
-Lookup checks committed metadata and current source holds. Export verifies
+Lookup checks metadata and source holds at the selected revision. Export verifies
 the selected package files. Neither operation measures task performance.
 
 <a name="export-a-portable-installation"></a>
 
+## Check proposed maintained instructions
+
+Before committing, you can check the version in the Git index. Review
+`git diff --cached` first. The command below reads staged files, so
+unstaged edits and untracked files are outside the check.
+
+```powershell
+$tree = git write-tree
+if ($LASTEXITCODE -ne 0) { throw "Cannot read the staged tree" }
+.\dev.ps1 python tools/package_skills.py find --tree $tree --maintained --task "Python ordered concurrency with bounded read-ahead and duplicate inputs"
+```
+
+Include the language and the constraints that matter. A request like
+“Keep repeated inputs in order” can match unrelated testing skills.
+Check the description, then assign the exact `id` to `$catalogId`.
+The preview returns `collection_tree`. After publication, run `find`
+without `--tree` and use the returned `collection_commit` for export.
+A tree ID cannot stand in for the publication commit.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py preflight --tree $tree --skill $catalogId
+```
+
+Repeat `--skill` for additional IDs. The result names the tree and lists each selected overlay's file count,
+size and original SHA-256. It checks inventory, provenance and wrapper
+metadata without creating a ZIP.
+
+To check every portable maintained skill together, replace `--skill $catalogId`
+with `--all-portable`. This reads the manifest from the selected tree. The
+report lists checkout-only repairs under `checkout_only_ids` so you can see
+which skills need a full checkout. An unknown package location, duplicate ID
+or empty portable selection fails the check. Export still requires explicit
+selection.
+
+Add `--layout direct` or `--layout library` to check the corresponding
+installation before committing. For example, to include Linux code search
+in a library check, run this command.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py preflight --tree $tree --skill $catalogId --layout library --linux-cocoindex
+```
+
+The layout check reads the runtime files, generates routes and checks the
+same citation targets and size limits as export. It creates no ZIP or commit.
+
+To compare two previews, use the same tree, skill selection and options.
+Compare `manifest_sha256` with the other preview or the worker's staged tree
+report. The digest covers the tree ID, skill metadata and each file's path,
+mode, length and content hash. Equal file counts and sizes alone can miss
+changed instructions.
+
+`files` excludes the manifest. Both byte counts include it. Use
+`preview_uncompressed_bytes` for the staged tree and `uncompressed_bytes`
+for the projected export. A committed package records a commit ID and can
+have different citation URLs. Verify that archive separately with `--rebuild`.
+
 ## Export and verify a portable ZIP
+
+Use `verify` to check the ZIP against its own manifest. For a package you
+plan to distribute, also run the following command from a checkout that
+contains the recorded commit. Use the same version of the packaging tools.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py verify ./skills.zip --rebuild
+```
+
+Look for `"manifest_reproduced": true`. The command checks each member,
+rebuilds the selected skills and layout in temporary storage and compares
+the complete manifest, including content digests and file modes. Compression
+can differ. A missing commit, a tree ID in place of a commit or a different
+manifest fails the check. Compare the reported commit with the one you
+intended to distribute. Reproduction alone cannot establish publisher identity
+or agent performance.
 
 Use the exact catalog ID listed on the skill page. The exporter reads the
 catalog, selected inputs and tool support files from the checkout's committed
@@ -111,6 +210,30 @@ checkout for the [native testing repairs](research-native-testing-contracts.md).
 For a few skills, use the commands below. Each selection appears by its
 installed name in clients that discover `.agents/skills/`.
 
+If your client loads a skill but skips linked instructions, try a direct
+maintained export with `--inline`. Use the catalog ID from your search.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py export --maintained --inline --skill $catalogId --output inline.zip
+.\dev.ps1 python tools/package_skills.py verify inline.zip --rebuild
+```
+
+This puts the guide body in the installed entrypoint and adjusts local
+Markdown links. It keeps the separate guide, resources and provenance.
+An activated skill can use more context. Use the regular linked export if
+you prefer on-demand reading or if the exporter cannot relocate a link
+unambiguously. Inline mode requires a direct maintained package.
+
+To check an original skill before export, run
+`python tools/package_skills.py preflight --tree <tree> --skill <id> --original --layout direct`.
+Use `--layout library` for the shared router. Repeat `--skill` for more IDs.
+
+Original and maintained exports preserve `disable-model-invocation: true`
+from the pinned source. A library can suggest these skills, but its router
+requires an explicit request before using one. Check that your agent honors
+the flag before relying on manual activation. Re-export older packages if
+verification reports a missing restriction.
+
 For a large collection, add `--library` to the export command. Keep
 `--skill` to limit the selection, or replace **all** `--skill <id>` pairs
 with `--library` to include every original mirror. Maintained libraries
@@ -123,8 +246,37 @@ catalog from Windows into a new ZIP in the current directory, run
 
 Verify and extract the ZIP using its actual path. Open the extracted
 directory and ask the agent to use `skill-library` for your task. A library
-registers four project skills, including the three required tools. It keeps
+registers four project skills, including the three optional tools. It keeps
 all selected resources. Individual skills are available by path.
+
+**Choose direct installation for a small set you use by name.** For a large
+set, a library keeps the [first request](../artifacts/research/2026-12-18/layout-cost/README.md)
+shorter. If you already know the installed name, open
+`library/skills/<name>/SKILL.md` directly to avoid a search.
+
+The cost can reverse after a search. In an
+[eight-guide example](../artifacts/research/2026-12-18/lookup-cost/README.md),
+the library saved 280 bytes initially but used 1,681 more bytes after
+reading the router, one default search result list and the selected guide.
+With 52 guides, the library still saved 1,374 bytes on a different task.
+These are UTF-8 text measurements. Actual usage depends on what the agent
+opens and how the client handles context.
+
+Check [what the client lists](../artifacts/research/2026-12-15/package-discovery/review.json)
+before relying on descriptions for discovery.
+
+### If a listed skill does not load
+
+Check the installed name and ask the client to show which instructions it
+loaded. A listing alone cannot confirm that the client sent the guide.
+Try exporting just the affected ID to a fresh directory at the same commit.
+Keep the original installation for comparison.
+
+In a [Windows check](../artifacts/research/2026-12-18/mention-form/README.md),
+Codex CLI 0.178.0 omitted the FastAPI entrypoint in a 40-guide direct
+installation and included the same bytes in a one-guide installation.
+Using a file link did not resolve the omission in the larger package.
+This observation does not establish a general size limit.
 
 ### Find a skill in an extracted library
 
@@ -147,13 +299,90 @@ locked environment. The initial setup requires downloads.
 Task search ranks the selected skills using their names, descriptions and
 instruction text. It reads files locally and returns only entrypoint paths
 and short previews. The default is three matches. Use `--limit` from 1 to 5.
-When `more` is true, narrow the task or increase the limit. An unknown
-`--id` returns no matches. Check the chosen wrapper and its benchmark status
+When `more` is true, repeat the same task with `--offset` equal to the number
+of matches already seen. For example, after the default three results, add
+`--offset 3`, then `--offset 6`. With `--focused`, only filtered matches count.
+Restart at zero if the task, filter or library changes. Older libraries
+without `--offset` in `--help` can narrow the query or raise the limit to five.
+An unknown `--id` returns no matches. Check the chosen wrapper and its benchmark status
 before following instructions. If nothing fits, continue without a skill.
 
-The [retrieval comparison](../artifacts/research/2026-12-15/installed-skill-search/REPRODUCE.md)
-measures how reading the full instructions affects the top three suggestions.
-For a full replay with training data, run both retrieval studies from
+Start with three previews. For a multi-step task, check which steps the
+suggestions cover before loading full instructions. If a step is missing,
+try the next page or search for that step separately. In a
+[SkillRet training comparison](../artifacts/research/2026-12-20/retrieval-depth/README.md),
+results four through six supplied the first relevant skill for 115 of the
+295 requests with no relevant match in the first three. Even nine results
+often left some relevant skills out.
+
+A single shared word can produce a suggestion. For example, a match on
+“React” alone tells you little about support for hydration. Check the
+specific behavior in the linked instructions before loading more files.
+
+For original skills, look for a `compatibility` note in checkout and library
+search results. It describes a tested limitation of that source version.
+The installed entrypoint repeats it. For example, see the
+[Matplotlib checks](../artifacts/research/2026-12-20/matplotlib/README.md).
+Notes do not influence ranking. An absent note does not establish compatibility.
+
+If a preview ends in an ellipsis or several skills sound similar, add
+`--details` to see the catalog ID and full description for each match.
+This keeps the same order and limit. You can compare the scope of each
+skill without opening its instructions.
+
+```sh
+python -I -B library/find --task "check that required pytest cases actually ran" --details --limit 2
+```
+
+Start with ordinary task search. If too many results look unrelated, compare
+them with a focused search. Keep the original list available. In a
+[SkillRet training comparison](../artifacts/research/2026-12-18/focused-retrieval/README.md),
+the first three results contained a relevant guide for 7,653 of 8,192 requests
+by default and 4,446 with the filter. Even a nonempty filtered list can omit
+the guide you need.
+
+```sh
+python -I -B library/find --task "debug React hydration" --focused --explain
+```
+
+At least one distinct normalized task word must appear in the name or
+description. More than half must appear somewhere in the skill, including
+its instructions. Filtering happens before the result limit. Repeating a
+word does not help it pass. Remove `--focused` to recover broader matches,
+especially when paraphrasing or searching for an implementation detail.
+Use `--id` on its own for a known catalog ID.
+
+If a result looks surprising, add `--explain` to a task search. It works
+with previews or `--details`. The ranking and number of results stay the same.
+
+```sh
+python -I -B library/find --task "debug React hydration" --explain
+```
+
+The `overlap` object counts distinct words after normalization and removal
+of common words. Each word goes into exactly one group.
+
+| Field | Where the word appeared |
+| --- | --- |
+| `scope` | Skill name or full description, even if the preview was cut short |
+| `instructions_only` | Instruction file but neither name nor description |
+| `missing` | None of those sources |
+
+These counts explain word overlap. They do not measure confidence or
+reconstruct the ranking score. A guide may mention React only to exclude it.
+Another guide may cover hydration in a troubleshooting section without
+naming it in its description. Check the behavior you need before using either.
+Exact ID lookups do not accept `--explain`.
+
+In an older library, check `python -I -B library/find --help`. If
+`--details` is missing, read the description at the top of each returned
+`SKILL.md`. Use the catalog ID to check `docs/benchmark-results.md`.
+
+Older installations retain the search shipped with their library.
+The [original study](../artifacts/research/2026-12-14/skillret-discovery/REPRODUCE.md)
+and [installed search study](../artifacts/research/2026-12-15/installed-skill-search/REPRODUCE.md)
+measure how reading full instructions affects retrieval.
+For a full replay with training data, run those two studies from
 [the revision with their pinned ranker](https://github.com/strmt7/ai_skills_collection_benchmarked/tree/d358b819f6efc9c71e6a691a47cb33e054043ce9).
 You can check the recorded metrics on the current revision without the dataset.
 
@@ -235,7 +464,14 @@ skill and file counts, and the archive `sha256`. Retain the SHA-256 from
 the original export and compare it with the `verify` report for any copy.
 The ZIP also contains a manifest with the recorded source identities and
 file digests. Verification checks the manifest, exact member sizes and
-digests before installing. Path comparisons treat case differences and
+digests before installing. It checks each original wrapper’s catalog ID,
+source commit, mirror path, policy link and results link. For maintained
+skills, it rebuilds the wrapper from the installed instructions and checks
+for an exact match. Each wrapper and each maintained frontmatter block,
+including its closing line, must fit in 1 MiB. If verification fails, export
+again from the intended revision and compare the two manifests.
+
+Path comparisons treat case differences and
 equivalent Unicode spellings as the same path. ZIP entries keep their original
 spelling. The 512 MiB uncompressed package limit includes
 the manifest. The CLI reports verification errors, including ZIP versions
@@ -251,6 +487,32 @@ unavailable links and code examples. An example can name a placeholder
 or a file the skill expects you to supply. Maintained packages carry
 their own evaluation status.
 Archive verification alone cannot establish that the skill works.
+
+### Recover a pinned Markdown example
+
+If a recipe copied from the Makefile provenance fails with “missing separator”,
+recover the upstream Markdown before copying the example. In two nested examples,
+the catalog's whitespace normalization changes how a Markdown renderer handles
+the recipe tabs. The maintained scaffold generator is separate.
+
+Run this from the checkout with a maintained ZIP that contains the guide.
+Choose an unused Markdown filename outside the checkout.
+
+```powershell
+$id = 'akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md'
+.\dev.ps1 python tools/package_skills.py recover $package --skill $id --output "$env:TEMP\makefile-source.md"
+```
+
+The same command works offline with linked, inline and library maintained ZIPs.
+It checks the package, source URL and catalog bytes, then restores only reviewed
+spacing and line endings. It writes the file only when the byte count, SHA-256
+and Git blob ID match the pinned upstream file. The ZIP stays unchanged.
+
+Check the [supported IDs and revisions](../data/package_recovery.json) before
+running recovery. An exact copy needs no recovery. Read its `source_entrypoint`
+from `package-manifest.json` in the extracted ZIP. An unlisted ID can also
+indicate an unsupported difference, such as a sanitized example. Recovery
+rejects unlisted IDs and other revisions.
 
 ### Open a referenced file
 
@@ -282,7 +544,7 @@ included `README.md` has setup and search instructions. To move the
 installation, extract the verified ZIP at the new location and prepare
 provider caches there.
 
-Codex 0.173.0 and 0.174.0 discovered both package variants and their required
+Codex 0.173.0 and 0.174.0 discovered both package variants and their bundled
 tool skills after Linux x86_64 extraction. The 0.174.0 control used local
 discovery with networking disabled. Use the manifest's collection revision
 to resolve citations outside an installation. When GitHub renamed an upstream
@@ -290,12 +552,10 @@ repository, the manifest keeps the catalog's `source_repo` and records the
 GitHub name in `upstream_repo`.
 [Client discovery controls](../artifacts/research/2026-12-04/evidence-index-and-link-report/controls.json) · [Earlier client controls](../artifacts/research/2026-12-02/stable-client-discovery/controls.json)
 
-## Set up the providers for actual work
+## Set up optional providers
 
-Apply Caveman on each task. Use source-bound CocoIndex Code before conceptual
-repository navigation and Crawl4AI for web research where those scopes
-apply. Record the search and crawl receipts from the relevant work.
-[Mandatory tool policy](agent-tools.md)
+Skip setup unless you need semantic retrieval or reproducible web captures.
+Choose [agent tools](agent-tools.md) per task.
 
 On Windows x64, run the launcher from the checkout or extracted package.
 It provisions missing packages, native dependencies and the model or browser

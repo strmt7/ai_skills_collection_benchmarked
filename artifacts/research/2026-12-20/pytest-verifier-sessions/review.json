@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "7aa355cb2374adba6e62299de92bc2dc8f4fd313",
+  "source_sha256": {
+    "tests/test_verify_skillsbench_pytest_reports.py": "4e26bfc09ed147e3ff52f86ec603b50b9cac71d14cef73a7b87990855ad7c714",
+    "tests/test_verify_swe_skills_bench_pytest_result.py": "056fbf7ff2d46b38166fdbfc6b1892af2f8830823483a2903cacd3af182df0ae",
+    "tools/verify_skillsbench_pytest_reports.py": "691a45440132fb94762a9658fa2e5355f9fb85d0bd0a817b4173a4f8ef426648",
+    "tools/verify_swe_skills_bench_pytest_result.py": "7eed611a0e38d4a382b03eeaf8f95d9889e17ad870bb9df84bd15b082f174f69",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+    "tests/test_grade_swe_skills_submission.py": "a528afc8908ead7cbccf155509ca180846949c8d998b571982b74d704f5d90b3",
+    "tests/test_swe_skills_bench_aggregate.py": "5cafbb6b006c18927416be0b3c576877b6d8e2b70961421b802d5dcd53afbbdd",
+    "tests/test_transfer_benchmark_submission.py": "bb33b44f52c42fa7de108ed9d3a39fa93309e8b7390f61ff0a31371382ba5a30",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_verify_skillsbench_pytest_reports.py tests/test_verify_swe_skills_bench_pytest_result.py",
+  "platforms": {
+    "Windows": {
+      "passed": 101
+    },
+    "Linux": {
+      "passed": 101
+    }
+  },
+  "scope": "Five regression controls originally accepted inconsistent console output. Checked collection, ordering, malformed progress and terminal summaries against both verifier profiles. The SWE profile includes a live native pytest run. An additional 120 submission and aggregate tests passed on Windows. No external task or model was scored."
+}

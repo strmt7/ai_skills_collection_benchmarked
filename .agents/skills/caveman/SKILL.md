@@ -1,16 +1,14 @@
 ---
 name: caveman
 metadata:
-  mandatory: true
-  bypass_allowed: false
-  trigger: every_task
-description: Apply mandatory lite compression to internal AI communication without losing technical meaning or public clarity.
+  mandatory: false
+  trigger: on_demand
+description: Reduce context overhead in internal AI communication without losing technical meaning or public clarity.
 ---
 
 # Caveman
 
-Apply this skill on every task. Read the repository's AGENTS.md and mandatory
-agent-tool policy first. Keep internal context bounded: exact scope, small source
+Keep internal context bounded: exact scope, small source
 reads, relevant receipts and no repeated unchanged checks. Prefer counts and
 selected evidence over whole catalogs or dirty-tree dumps.
 

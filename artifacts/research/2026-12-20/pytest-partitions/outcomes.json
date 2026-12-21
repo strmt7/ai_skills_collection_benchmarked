@@ -1,0 +1,51 @@
+{
+  "direct": {
+    "checkout_only_ids": [
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+    ],
+    "checkout_targets": 11,
+    "collection_tree": "b4ab9656874406c886f582f56a2289932ab8dfeb",
+    "files": 442,
+    "layout": "direct",
+    "linux_cocoindex": false,
+    "manifest_sha256": "673fbcd7a7ca2feaf725cb457cb1dbfe5ea93299c35f1679adc6923b35d6348f",
+    "preview_uncompressed_bytes": 5018874,
+    "scope": "maintained_layout",
+    "skills": 53,
+    "uncompressed_bytes": 5018876
+  },
+  "inline": {
+    "checkout_only_ids": [
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+    ],
+    "checkout_targets": 11,
+    "collection_tree": "b4ab9656874406c886f582f56a2289932ab8dfeb",
+    "files": 442,
+    "inline": true,
+    "layout": "direct",
+    "linux_cocoindex": false,
+    "manifest_sha256": "bde7a2d7183278843cf3e1fa8495e9473afe2c83d0a3619b76950a9ffed92807",
+    "preview_uncompressed_bytes": 5208265,
+    "scope": "maintained_layout",
+    "skills": 53,
+    "uncompressed_bytes": 5208267
+  },
+  "library": {
+    "checkout_only_ids": [
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md",
+      "trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md"
+    ],
+    "checkout_targets": 11,
+    "collection_tree": "b4ab9656874406c886f582f56a2289932ab8dfeb",
+    "files": 460,
+    "layout": "library",
+    "linux_cocoindex": true,
+    "manifest_sha256": "afff7e8e6d2c2bf0d8d3eb3f0602dbc8a540fe3fe62cfb260e4f98de46656062",
+    "preview_uncompressed_bytes": 5146582,
+    "scope": "maintained_layout",
+    "skills": 53,
+    "uncompressed_bytes": 5146584
+  }
+}

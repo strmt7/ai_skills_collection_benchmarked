@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "74a01eded203550b5bb764d72d04621bb4038b8e",
+  "source_sha256": {
+    "tools/validate_testgeneval_guidance.py": "c514bef1a38d247dd24f3c1d7c9d1f6e7bdfede2a979930a6980f317f8d6b6c7",
+    "tools/validate_intact_test_runs.py": "da4cdf8958a52940417673db2560718d5cbda2ba8ee3168974c47e8f86a58531",
+    "tests/test_intact_test_runs.py": "9ec1baba707473b017dccff06a13a61548d37282a46ef6ad82d18f70454336ab",
+    "docs/testgeneval.md": "945806630a081927ce2425321b6b5cfbf636186bcd219a6fd9b04999fedc9049",
+    "README.md": "bb6ae3a8580637b7ee9f8a4977a11ad6ab7f2bba6452b2f309d5e23da653bf61",
+    "tests/test_testgeneval_guidance.py": "b43ae56441c23ba6f586f32d9694527996cbe9bc7a0fbf9af30dcead4689e7b7",
+    "tests/test_pytest_feedback.py": "404eddb4984c3d01f1f334af534796ae8825adea537d6e8c5c8a95d6dcfd6b41",
+    "tests/test_readme_badges.py": "97a1e95e3f8bb775076250ae2160e4a2e9c5d6e504ac92df426dcce175538398",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "artifacts/research/2026-12-15/testgeneval-intact-files/native.zip": "b4bdb3b5161303a40c9630f23d6bca680ab20963b1b16fc1a89a354d716a86e4",
+    "artifacts/research/2026-12-15/testgeneval-intact-files/schedule.json": "925f22d4d8a9277e67f8617c6b2cb117e9506b5b950a43c353f7628050b82b62",
+    "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/native-evidence.zip": "bf0a1fa86b17dc0dba343a187243af2b2db3d9b121ca2309278bbd1f8f1f7bcd",
+    "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/observations.json": "73b7e5dab9a59444f7657ad4f9a6ab2df85b5d311fe8f1d7171fa27144f8eafe",
+    "artifacts/research/2026-12-14/testgeneval-contract-guidance/native-evidence.zip": "d8bdd37212e0744a3937b12269eaeef8b4218a21af081d2be7ece93fc82f62b6",
+    "artifacts/research/2026-12-14/testgeneval-contract-guidance/observations.json": "a360beac55db4103099a4e0dbb614763399988f6d120628faad5f7b8424ddd2e"
+  },
+  "artifacts": {
+    "outcomes.json": "d04ac95d9bcf5dc99d7e529d26dd0fe3677a53e365358c69d85427ca6af75434",
+    "probe.py": "9440f86559873b3c831724f69e84faf64cc1da338be88fbe9d9d91e93278a715"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_intact_test_runs.py tests/test_testgeneval_guidance.py tests/test_pytest_feedback.py tests/test_readme_badges.py",
+  "platforms": {
+    "Windows": {
+      "passed": 93
+    },
+    "Linux": {
+      "passed": 93
+    }
+  },
+  "scope": "The frozen TestGenEval comparisons contain 32 attempts from four tasks. The eight repeated baseline files agree on compilation, publisher grades and intact outcomes. The independent replay groups raw extracted files by content and checks publisher verdicts against archived external exits. It compiles the submissions without executing them. Run python -I -B artifacts/research/2026-12-20/intact-comparison/probe.py at the repository root with development dependencies. All 24 distinct submissions failed intact. The study does not demonstrate a model advantage."
+}

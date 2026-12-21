@@ -5,8 +5,7 @@ description: Check whether a builder's project is ready for Show HN using the of
 
 # Review Show HN readiness
 
-Apply the [mandatory agent tools](../../../../docs/agent-tools.md) and project
-instructions. Use the [Show HN rules](https://news.ycombinator.com/showhn.html)
+Use the [Show HN rules](https://news.ycombinator.com/showhn.html)
 and the [HN guidelines](https://news.ycombinator.com/newsguidelines.html).
 HN asks authors to write their own posts and comments. Keep the output to
 private factual notes and leave all submitted wording to the author.

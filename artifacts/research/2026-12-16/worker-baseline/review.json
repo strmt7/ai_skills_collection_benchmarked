@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-16",
+  "prior_candidate_tree": "7362c55d90f4c62cf28b11fd0858f177729a46ec",
+  "source_sha256": {
+    "tests/test_worker_requests.py": "578273f79039aaac11829e26f4d58a6e2eb6ac89b1f1b26924d9b5c8d9405c2f",
+    "tools/_worker_request_check.py": "6c12902c6a14bd3e855af4aeb6424d90e4f06ca167c6b242ef5ad2a236fbc523"
+  },
+  "artifacts": {
+    "README.md": "fce1b6a154ad5816aef55395a7bd5675323ad6aca5b5d3330876871e8082c6ad",
+    "controls.json": "0bdd39eb67269a692626ac8c79b7d8054bdf871769cd8706432ef6d6661ac709"
+  },
+  "model_attempts": 0,
+  "complete_trial_boundary_qualified": false
+}

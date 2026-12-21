@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import Any
 
+from _lib_b.io_utils import dumps_deterministic
 from _native_benchmark_runtime import ContainerLease, DockerClient, LeaseResources, stage_inputs, write_json
 from _native_grader_dependencies import PYTHON, environment_packet, validate_environment
 from _trial_transcript import strict_json
@@ -17,13 +18,16 @@ from grade_testeval_submission import (
     ASSIGNMENT_FIELDS,
     CAPTURE_EVIDENCE,
     TEST_SUBMISSION,
+    XPASS_PLUGIN,
     grade,
     is_digest,
     load_test_snippets,
     sha256,
+    snippet_module,
     validate_plan,
     validate_task_plan,
 )
+from select_testeval_tasks import select
 from transfer_benchmark_submission import plan_handoff, restore
 from validate_testeval_calibration import read_evidence
 
@@ -58,7 +62,7 @@ else:
     if not tests:
         raise ValueError("Independent pytest stage requires generated test files")
     args=["-m","pytest","-q","-c","/dev/null","-p","no:cacheprovider",
-          "--junitxml=report.xml",*tests]
+          "-p","_testeval_outcomes","--junitxml=report.xml",*tests]
 os.execve(sys.executable,[sys.executable,"-B","-X","utf8",*args],env)
 """
 
@@ -116,7 +120,13 @@ def load_profile() -> tuple[bytes, dict[str, Any], dict[str, Any]]:
     profile = object_from(raw)
     if type(profile.get("schema_version")) is not int or profile["schema_version"] != 1:
         raise ValueError("Expected a version 1 TestEval collector profile")
-    selection = object_from(read_asset(PILOT / "selection.json", profile["selection_sha256"]))
+    digest = profile.get("selection_sha256")
+    if not is_digest(digest):
+        raise ValueError("Expected a frozen TestEval selection digest")
+    recorded = read_asset(PILOT / "selection.json", digest)
+    selection = select(read_asset(PILOT / "frame.json"))
+    if recorded != dumps_deterministic(selection).encode("utf-8"):
+        raise ValueError("The TestEval selection does not reproduce from its metadata frame")
     return raw, profile, selection
 
 
@@ -416,7 +426,7 @@ def _collect_admitted(
     publisher["predictions/subject.jsonl"] = prediction
     subject_files = {}
     for index, snippet in enumerate(snippets, 1):
-        name = "test_subject.py" if version == 1 else f"test_subject_{index:02}.py"
+        name = "test_subject.py" if version == 1 else snippet_module(index) + ".py"
         subject_files["stage/" + name] = b"from under_test import Solution\n\n" + snippet.encode("utf-8")
     programs = {"reference": task["code"].encode("utf-8")}
     for name, digest in plan["programs"].items():
@@ -462,6 +472,7 @@ def _collect_admitted(
     capture = {
         "schema_version": version,
         "plan_sha256": sha256(plan_bytes),
+        "pytest_plugin_sha256": sha256(XPASS_PLUGIN),
         "publisher": publisher_stage,
         "variants": variants,
     }
@@ -487,7 +498,7 @@ def _collect_admitted(
             client,
             output,
             stage_name,
-            {"stage/under_test.py": program, **subject_files},
+            {"stage/under_test.py": program, "stage/_testeval_outcomes.py": XPASS_PLUGIN, **subject_files},
             dependencies,
             environment,
         )
@@ -495,7 +506,7 @@ def _collect_admitted(
             termination=termination, exit_code=code, junit=report_file(output, stage_name + ".xml", content)
         )
         write_json(capture_path, capture)
-    result = grade(plan_bytes, capture_path)
+    result = grade(plan_bytes, capture_path, require_plugin=True)
     write_json(output / "grade.json", {"ok": True, "result": result})
     return result
 

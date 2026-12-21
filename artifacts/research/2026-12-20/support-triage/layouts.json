@@ -1,0 +1,49 @@
+{
+  "layouts": {
+    "direct": {
+      "portable": 81,
+      "manifest_sha256": "e82a2a97af7bf995c1f1600f8e74785f84ceb0957f73a10eaa135f47a86a029a",
+      "checked": [
+        "composio-community-support-skills-auto-tag-skill-md",
+        "composio-community-support-skills-freshdesk-triage-skill-md",
+        "composio-community-support-skills-inbox-zero-skill-md",
+        "composio-community-support-skills-intercom-resolve-skill-md",
+        "composio-community-support-skills-merge-tickets-skill-md",
+        "composio-community-support-skills-sla-monitor-skill-md",
+        "composio-community-support-skills-vip-alert-skill-md",
+        "composio-community-support-skills-zendesk-triage-skill-md",
+        "composio-community-support-skills-zoho-desk-triage-skill-md"
+      ]
+    },
+    "library": {
+      "portable": 81,
+      "manifest_sha256": "4ee9fd7ea576a393defdcef0bca5bb2237a75f3306fe38aa94de62f41705784c",
+      "checked": [
+        "composio-community-support-skills-auto-tag-skill-md",
+        "composio-community-support-skills-freshdesk-triage-skill-md",
+        "composio-community-support-skills-inbox-zero-skill-md",
+        "composio-community-support-skills-intercom-resolve-skill-md",
+        "composio-community-support-skills-merge-tickets-skill-md",
+        "composio-community-support-skills-sla-monitor-skill-md",
+        "composio-community-support-skills-vip-alert-skill-md",
+        "composio-community-support-skills-zendesk-triage-skill-md",
+        "composio-community-support-skills-zoho-desk-triage-skill-md"
+      ]
+    },
+    "inline": {
+      "portable": 81,
+      "manifest_sha256": "8cd4be583ef45daf75261138aae65b105e2a637fae8871eeb5f164978c85a1d6",
+      "checked": [
+        "composio-community-support-skills-auto-tag-skill-md",
+        "composio-community-support-skills-freshdesk-triage-skill-md",
+        "composio-community-support-skills-inbox-zero-skill-md",
+        "composio-community-support-skills-intercom-resolve-skill-md",
+        "composio-community-support-skills-merge-tickets-skill-md",
+        "composio-community-support-skills-sla-monitor-skill-md",
+        "composio-community-support-skills-vip-alert-skill-md",
+        "composio-community-support-skills-zendesk-triage-skill-md",
+        "composio-community-support-skills-zoho-desk-triage-skill-md"
+      ]
+    }
+  }
+}

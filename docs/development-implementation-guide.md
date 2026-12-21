@@ -221,18 +221,16 @@ control with each proposed behavior fix. For import changes, compare CLI output,
 startup samples and the actual operation with the pinned dependencies.
 [Skill review method](skill-improvement-method.md) · [Startup sampler](../artifacts/research/2026-12-02/provider-import-architecture/measure_startup.py)
 
-### Mandatory-tool context
+### Historical tool policy
 
 The primary policy read fell from 2,447 to 1,093 pinned WordPiece tokens.
 It carries the required tool triggers and completion checks. The companion
 retains the complete execution, setup, receipt and attribution details. The
 reproducer reconstructs the original 10,862 bytes, preserves all 17 prior link
 occurrences and verifies both section anchors. The existing policy validator
-accepts all 673 catalog entrypoints. [Mandatory tool policy](agent-tools.md) · [Execution reference](agent-tool-reference.md) · [Exact controls](../artifacts/research/2026-12-02/mandatory-tool-context/controls.json)
+accepts all 673 catalog entrypoints. [Current tool guide](agent-tools.md) · [Execution reference](agent-tool-reference.md) · [Exact controls](../artifacts/research/2026-12-02/mandatory-tool-context/controls.json)
 
-Start with the primary policy and open the detailed instructions for the tools
-the task requires. Reproduce the links and byte-exact transfer with Pandoc,
-then run the existing routing and task-receipt checks. [Markdown reproducer](../artifacts/research/2026-12-02/mandatory-tool-context/reproduce.py) · [Agent Skills progressive disclosure](https://agentskills.io/specification#progressive-disclosure)
+The transfer describes the earlier policy. Use the current guide for new work. [Markdown reproducer](../artifacts/research/2026-12-02/mandatory-tool-context/reproduce.py) · [Agent Skills progressive disclosure](https://agentskills.io/specification#progressive-disclosure)
 
 ### Canonical normalization and coverage receipt publication
 

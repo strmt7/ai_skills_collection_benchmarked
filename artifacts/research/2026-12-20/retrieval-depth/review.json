@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "304f8f3f0901edcbd800c4703ad62c78313ad887",
+  "source_sha256": {
+    "tests/test_package_ranking.py": "d2e88c9249229da19c999a1b200bc4bd7b1639dc816ee03c709763edee2271ec",
+    "docs/installation.md": "f66056a8d658dad33bc2b8400ae3989698d0fd5050711621b1d4e37576538bf4",
+    "README.md": "47ecf595bbc55bb0c08aea3d457900d2b22e1355221991a20c9346428c26ac52",
+    "tests/test_package_skills.py": "193f406a9712c9cf2a09fc897b100e2b3805bab983e0b7130987ef8e073c6f85",
+    "tests/test_window_retrieval.py": "8871af3b89accaec50f141c7b78bedf1197e809cabedc884281c3d8bbc0eccea",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "requirements-reports-lock.txt": "9c19698de5c124ab9c248f78394dafa31a2e8df5db3f9d16bcc467d51ce891e5",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+    "tools/package_skills.py": "86c9673cfcefd8b20d493160f96b49387af71bc9ec0d1edfff95bb2bf3cd6b7a",
+    "tools/_installed_search.py": "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84",
+    "artifacts/research/2026-12-14/skillret-discovery/pilot.tsv": "44f16a4fe6c47cc1d3f14698a7e134b8c0ade1e1600d026eda7f70c309e6511d",
+    "artifacts/research/2026-12-14/skillret-discovery/transfer.tsv": "d2409418dcf9a4f630225673a837aa0e453a056de39ebfebdd87818953e78bce",
+    "artifacts/research/2026-12-15/installed-skill-search/hits.tsv": "31461bf818532efdf8854472ff27279116359cf5e23320eb1ff26441f385306c",
+    "artifacts/research/2026-12-15/body-pair-ranking/hits.tsv": "23885e55fd1891cfa79d77ebb1951e09a4b3d75c050cbf2eb522bcf289f7a2e8",
+    "artifacts/research/2026-12-15/window-retrieval/hits.tsv": "20f484ee59813eaf6a945c13e560d64ae3754144897721e68a959e10a0cb60de"
+  },
+  "artifacts": {
+    "local.json": "c7c55531bfe1d951f803a7a36d6ca111af05788da52c16a403fd9eba899186ad",
+    "README.md": "4e2fb2c7d06bd98da9dbc3c052e407051e398894e474f185523e9871a4901bab",
+    "verify.py": "7c8371e54eae752cc166fb85bb12418cc0a1a776c548947970e4535267002cbe",
+    "hits.tsv": "cbe55a0d4c7741d548772449fcb4389db68d2c6435e2d176e826f47c6f1f6d0c",
+    "scores.json": "2b35d5ab725f6df2923181d9e165deb3c1152c9e1fdb37ff1ef9e951901461e1"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_package_ranking.py tests/test_package_skills.py tests/test_window_retrieval.py",
+  "platforms": {
+    "Windows": {
+      "passed": 254,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 255
+    }
+  },
+  "scope": "Isolated Python 3.14.11 tests on Linux and Windows. One POSIX-only extraction case skipped on Windows and passed on Linux. Two Windows ranking passes on Python 3.14.10 reproduced all hit positions on the SkillRet training panel. After two documentation-only edits, all 49 ranking and window tests passed again on Windows and the local query checks returned identical IDs. No model evaluation or official test score."
+}

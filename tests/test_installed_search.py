@@ -73,6 +73,40 @@ def test_ties_match_id_order_and_more_means_an_actual_remaining_hit(tmp_path, li
     assert [Path(item["entrypoint"]).parent.name for item in all_rows["matches"]] == ["alpha", "beta", "delta", "gamma"]
 
 
+@pytest.mark.parametrize("focused", [False, True])
+@pytest.mark.parametrize("explain", [False, True])
+def test_task_pages_preserve_order_and_explanations(tmp_path, library, focused, explain):
+    save(tmp_path, library)
+    options = dict(exact=False, focused=focused, explain=explain, details=True)
+    full = lookup.search(tmp_path, "shared", limit=5, **options)["matches"]
+    assert len(full) == 4
+    library["skills"].reverse()
+    save(tmp_path, library)
+    for offset in (0, 1, 2, 3, 4, 10**30):
+        assert lookup.search(tmp_path, "shared", limit=2, offset=offset, **options) == {
+            "matches": full[offset : offset + 2],
+            "more": offset < 2,
+        }
+
+
+def test_offset_counts_only_eligible_matches_and_checks_skipped_sources(tmp_path, library):
+    library["skills"][1]["search_description"] = "different"
+    save(tmp_path, library)
+    page = lookup.search(tmp_path, "shared", exact=False, limit=2, offset=1, focused=True)
+    assert [Path(row["entrypoint"]).parent.name for row in page["matches"]] == ["delta", "gamma"]
+    assert not page["more"]
+    (tmp_path / library["skills"][0]["maintained_entrypoint"]).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        lookup.search(tmp_path, "shared", exact=False, limit=2, offset=4)
+
+
+@pytest.mark.parametrize("mode, offset", [("--id", "0"), ("--id", "2"), ("--task", "-1")])
+def test_invalid_offset_fails_before_reading_the_library(mode, offset, capsys):
+    assert lookup.main([mode, "example-alpha", "--offset", offset]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out and "--offset" in json.loads(captured.err)["error"]
+
+
 def test_exact_id_never_guesses_or_loads_other_bodies(tmp_path, library):
     save(tmp_path, library)
     (tmp_path / library["skills"][0]["maintained_entrypoint"]).unlink()
@@ -82,6 +116,35 @@ def test_exact_id_never_guesses_or_loads_other_bodies(tmp_path, library):
     (tmp_path / library["skills"][1]["entrypoint"]).write_bytes(b"changed")
     with pytest.raises(ValueError, match="digest mismatch"):
         lookup.search(tmp_path, "example-beta", exact=True, limit=1)
+
+
+@pytest.mark.parametrize("exact", [True, False])
+def test_details_show_complete_scope_without_loading_instructions_into_results(tmp_path, library, exact):
+    row = library["skills"][1]
+    row["search_description"] = "Long scope. " * 20 + "Only for λ."
+    row["preview"] = row["search_description"][:143] + "…"
+    save(tmp_path, library)
+    if exact:
+        (tmp_path / row["maintained_entrypoint"]).unlink()
+    query = row["id"] if exact else "hiddenbeta"
+    result = lookup.search(tmp_path, query, exact=exact, limit=1, details=True)
+    assert result == {
+        "matches": [{"entrypoint": row["entrypoint"], "id": row["id"], "description": row["search_description"]}],
+        "more": False,
+    }
+    assert lookup.search(tmp_path, "unlisted", exact=exact, limit=1, details=True) == {"matches": [], "more": False}
+    (tmp_path / row["entrypoint"]).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        lookup.search(tmp_path, query, exact=exact, limit=1, details=True)
+
+
+def test_details_preserve_shortlist_and_pagination(tmp_path, library):
+    save(tmp_path, library)
+    compact = lookup.search(tmp_path, "shared", exact=False, limit=2)
+    detailed = lookup.search(tmp_path, "shared", exact=False, limit=2, details=True)
+    assert detailed["more"] is compact["more"] is True
+    assert [row["entrypoint"] for row in detailed["matches"]] == [row["entrypoint"] for row in compact["matches"]]
+    assert [row["id"] for row in detailed["matches"]] == ["example-alpha", "example-beta"]
 
 
 @pytest.mark.parametrize("key", ["entrypoint", "id"])
@@ -123,6 +186,22 @@ def test_bad_arguments_refused_before_file_access(tmp_path, query, limit):
         lookup.search(tmp_path, query, exact=False, limit=limit)
 
 
+def test_focused_study_recognizes_only_replayed_launchers(monkeypatch):
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.chdir(root)
+    study = root / "artifacts/research/2026-12-18/focused-retrieval"
+    checker = runpy.run_path(str(study / "verify.py"))
+    checker["verify"]()
+    digest = checker["v"]["file_digest"]
+    launcher = Path("tools/_installed_search.py")
+    previous = json.loads((study / "scores.json").read_bytes())["files"][launcher.as_posix()]
+    monkeypatch.setitem(checker["v"], "file_digest", lambda path: previous if path == launcher else digest(path))
+    checker["verify"]()
+    monkeypatch.setitem(checker["v"], "file_digest", lambda path: "0" * 64 if path == launcher else digest(path))
+    with pytest.raises(ValueError, match="Unverified search launcher"):
+        checker["verify"]()
+
+
 def test_skillret_summary_rebuilds_and_rejects_an_impossible_hit():
     root = Path(__file__).resolve().parents[1]
     study = root / "artifacts/research/2026-12-15/installed-skill-search"
@@ -134,3 +213,52 @@ def test_skillret_summary_rebuilds_and_rejects_an_impossible_hit():
     lines[1] = lines[1].rsplit(b"\t", 1)[0] + b"\t32\n"
     with pytest.raises(ValueError, match="Invalid relevance mask"):
         checker["summarize"](b"".join(lines), ref)
+
+
+@pytest.mark.parametrize("details", [False, True])
+def test_overlap_uses_distinct_normalized_terms_in_one_pass(tmp_path, library, monkeypatch, details):
+    save(tmp_path, library)
+    query = "THE BETA beta shared HiddenBeta unmatched"
+    reads = []
+    original = lookup._read
+
+    def observe(root, path, budget):
+        reads.append(path)
+        return original(root, path, budget)
+
+    monkeypatch.setattr(lookup, "_read", observe)
+    options = dict(exact=False, limit=2, details=details)
+    ordinary = lookup.search(tmp_path, query, **options)
+    expected_reads, reads = reads, []
+    result = lookup.search(tmp_path, query, explain=True, **options)
+    assert reads == expected_reads
+    assert "hiddenbeta" not in json.dumps(result).lower()
+    assert "unmatched" not in json.dumps(result).lower()
+    assert result["more"] is True
+    assert result["matches"][0]["entrypoint"].endswith("/beta/SKILL.md")
+    assert result["matches"][0].pop("overlap") == {"scope": 2, "instructions_only": 1, "missing": 1}
+    assert result["matches"][1].pop("overlap") == {"scope": 1, "instructions_only": 0, "missing": 3}
+    assert result == ordinary
+
+
+def test_overlap_does_not_hide_instruction_only_hits_or_ignore_changed_files(tmp_path, library):
+    save(tmp_path, library)
+
+    def explain(query):
+        return lookup.search(tmp_path, query, exact=False, limit=1, explain=True)
+
+    result = explain("hiddenbeta")
+    assert result["matches"][0]["overlap"] == {"scope": 0, "instructions_only": 1, "missing": 0}
+    assert explain("the and") == {"matches": [], "more": False}
+    assert explain("citationdecorator") == {"matches": [], "more": False}
+    (tmp_path / library["skills"][-1]["maintained_entrypoint"]).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        explain("hiddenbeta")
+
+
+def test_exact_id_does_not_have_a_task_explanation(tmp_path, capsys):
+    with pytest.raises(ValueError, match="--task"):
+        lookup.search(tmp_path, "example-alpha", exact=True, limit=1, explain=True)
+    assert lookup.main(["--id", "example-alpha", "--explain"]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out and "--task" in json.loads(captured.err)["error"]

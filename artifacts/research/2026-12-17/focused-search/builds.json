@@ -1,0 +1,17 @@
+{
+  "previous": {
+    "tree": "63001d86a7e503b3cd057d8219fa3dd9f857fcdc",
+    "library_sha256": "340a3dddc24fea3f762a8e7d686674d864ff7cdd40519d1ddb2c607ccd6cc572"
+  },
+  "current": {
+    "tree": "5ec3b009521585ddcd46e6ad6ea7b50f25dd5394",
+    "library_sha256": "37de0f98f288b9e8fb6a36c7504804a42ada63dbe572c8bd08c1f9c5895ff525"
+  },
+  "python_versions": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.10"
+  ],
+  "results_sha256": "0b05737712439d12dc289a77c87b9b037e4adbaf008256495776fef512f21397"
+}

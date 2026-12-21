@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "763e0e7334666fedbfb25b23bf1d0581df1057b6",
+  "source_sha256": {
+    "tools/_installed_search.py": "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84",
+    "tools/_package_library.py": "78dd0820b2e4a3f66007170b9cf96eb56c5cd9dc7a52eb42d1de69124e2d8f74",
+    "tools/package_skills.py": "86c9673cfcefd8b20d493160f96b49387af71bc9ec0d1edfff95bb2bf3cd6b7a",
+    "tests/test_package_skills.py": "193f406a9712c9cf2a09fc897b100e2b3805bab983e0b7130987ef8e073c6f85",
+    "docs/installation.md": "3e84b008c9c906d58dc5dfc992efe82eec29efab0dba9d9a91c76b24d44866bb",
+    "artifacts/research/2026-12-18/focused-retrieval/verify.py": "b6e94ed5ada7e7df952845a233bdeb78200b15e938037cc9c9941991b8c34917",
+    "data/skill_compatibility.json": "5a7a8172064462e7a04dccf33d537412b38f34fd400159dcf9cdc08c1e2928cb",
+    "tests/test_installed_search.py": "43f21626d70767e11cd336f846f3d736bc57ba9456d443deda60c1a080e6b95d",
+    "tests/test_package_ranking.py": "1728112e882bb4c767850471b474319933e2e11e39c0fb8ed985a7da8f321265",
+    "tests/test_skillret_test.py": "f2d4a4dba8045b3e5069f2e434177b7f23d20fecec81fc2a19ae5f4d24d4456d",
+    "tests/test_package_search.py": "3824293e6c3440281352cacdb12579624626d70552f877f918815571b0ca8e3f",
+    "tests/test_package_library.py": "6bf883d5fb3d8a7fdbdc8711e51ed286f8bdae50cbb3b0abe6464ebb67f1576a",
+    "tools/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+    "tools/_package_search.py": "8839971a2e30af033d7cc74410b114a92d7461bef90baa8122e07a8783490143",
+    "artifacts/research/2026-12-18/focused-retrieval/scores.json": "f1da252c6c6e4c922889a0715cb1f61e42da9c1bb83f4ebfb6335ab4df76a622",
+    "artifacts/research/2026-12-18/focused-retrieval/hits.tsv": "2538ad393715673c7719aef0b46eb74f898b696d079153b8991aa0999759c1cd",
+    "artifacts/research/2026-12-20/matplotlib/outcomes.json": "f7719ce30e663830e688d341f85fe7f5c822b46697a63c8e15f9ad056b179e57",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e"
+  },
+  "artifacts": {
+    "outcomes.json": "c3b521d610894ccfc63f0ef6647a33bb65d6540094d5ae81bbb2b07070209883",
+    "probe.py": "003d09c79efb5a721b2e791b1b389c79bf7e9a4cad7b0489b07edc42bae3306b"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_installed_search.py tests/test_package_ranking.py tests/test_package_skills.py tests/test_skillret_test.py tests/test_package_search.py tests/test_package_library.py",
+  "platforms": {
+    "Windows": {
+      "passed": 314,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 315
+    }
+  },
+  "scope": "Run python -I -B artifacts/research/2026-12-20/compatibility-notes/probe.py in a clean checkout with the tested tree in the Git index. Windows and Linux checked original Matplotlib lookup and rendered both layout manifests. Isolated fixture exports exercised the extracted launcher, wrapper integrity, missing or altered notes and stale inputs. A Windows filesystem case skipped there passed on Linux. Comparing the previous tree with both packagers reproduced 461 maintained library files and two original Matplotlib manifest hashes. Default and focused training results matched all 8,192 prior requests byte for byte. The installed library comparison checked 53 maintained IDs, aliases and 64 task queries without scoring relevance. No agent performance claim."
+}

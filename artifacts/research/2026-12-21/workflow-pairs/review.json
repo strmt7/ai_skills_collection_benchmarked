@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "previous_review_sha256": "f129cc9cee782210320f8073a247524bf7ce58f605e3332521d15d88b3693a1e",
+  "source_sha256": {
+    "tests/test_workflow_call_input_controls.py": "9dd8492252272cca6c723e0bd61aaba3664d63af107155afbe9a64cfe7c08f9d",
+    "included/improved/skills/workflow-call-inputs/SKILL.md": "749763d2d08eab4d80cfc9187c566cf341212a8a943699085a724b8dcdb0d902",
+    "benchmarks/component-controls/workflow-call-inputs/controls.py": "c0345d099a84e469f983ea1fbd7dd9a614e8775a9625c3d188a5bffa08f6afb3"
+  },
+  "artifacts": {
+    "windows.json": "717e2e6ecf86eeffe362314427a84c00a74839edeb5bfbaed8145cacaed33746",
+    "linux.json": "a8c9fdd7c05b39cd69d7086722af873b2f8157e323b5c53d613e6566001fe90a"
+  },
+  "scope": "Both pinned actionlint builds replayed all cases and caller pairs after optional tool guidance changed. The only difference was the guide digest. No model invocation."
+}

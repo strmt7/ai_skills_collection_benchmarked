@@ -249,6 +249,14 @@ def test_incomplete_or_changed_records_never_pass(observation, change):
         assert "Context qualification sources changed in tools/_trial_context.py" in result["errors"]
 
 
+def test_matching_requests_requires_the_complete_control_set():
+    requests = {name: message("control") for name in controls.PROMPT_CONDITIONS}
+    assert controls.matching_requests(requests)
+    assert not controls.matching_requests({**requests, "extra": message("control")})
+    for omitted in requests:
+        assert not controls.matching_requests({key: value for key, value in requests.items() if key != omitted})
+
+
 @pytest.mark.parametrize(
     "fault",
     [
@@ -259,6 +267,7 @@ def test_incomplete_or_changed_records_never_pass(observation, change):
         "cache_key",
         "reused_session",
         "reused_turn",
+        "reused_window",
         "missing_metadata",
         "missing_context",
         "malformed_turn",
@@ -299,6 +308,9 @@ def test_native_request_drift_fails_after_rehashing(observation, fault):
         if fault == "reused_session":
             changed["prompt_cache_key"] = original["thread_id"]
             metadata["x-codex-window-id"] = turn["window_id"] = original["x-codex-window-id"]
+    elif fault == "reused_window":
+        original = json.loads((path / "positive-prompt/request.native.json").read_bytes())["client_metadata"]
+        turn["context_window_id"] = json.loads(original[key])["context_window_id"]
     elif fault == "missing_metadata":
         del changed["client_metadata"]
     elif fault == "missing_context":
@@ -387,7 +399,8 @@ def test_prompt_peer_reads_only_a_bounded_frame_before_rejecting(monkeypatch, fr
     monkeypatch.setattr(request, "send_error", lambda code: replies.append((code, request.rfile.tell())))
     monkeypatch.setattr("_trial_prompt_peer.strict_json", lambda raw: pytest.fail("Parsed a rejected body"))
     peer = object.__new__(PromptPeer)
-    peer.request = None
+    peer.requests = []
+    peer.responses = (b"unused",)
     peer.rejected = 0
     request.server = peer
     request.do_POST()
@@ -416,6 +429,15 @@ def test_prompt_peer_accepts_only_one_credential_free_request():
         assert peer.request == raw
         assert post(peer.endpoint, raw, {})[0] == 400
         assert peer.rejected == 2
+    with prompt_peer(controls.MODEL, tool_reply=b"scripted first reply") as peer:
+        assert post(peer.endpoint, raw, {}) == (200, b"scripted first reply")
+        assert post(peer.endpoint, raw, {"Authorization": "owned canary"})[0] == 400
+        assert peer.requests == [raw]
+        followup = json.dumps({"model": controls.MODEL, "stream": True, "input": [{"type": "return"}]}).encode()
+        status, response = post(peer.endpoint, followup, {})
+        assert status == 200 and b"event: response.completed" in response
+        assert post(peer.endpoint, raw, {})[0] == 400
+        assert peer.rejected == 2 and peer.requests == [raw, followup] and peer.request == raw
 
 
 def test_rehashed_bare_git_command_cannot_prove_explicit_runtime_use(observation):

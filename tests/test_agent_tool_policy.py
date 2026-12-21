@@ -1,4 +1,4 @@
-"""Mandatory tool routing and evidence acceptance must fail visibly on drift."""
+"""Optional tool routing and evidence acceptance must fail visibly on drift."""
 
 from __future__ import annotations
 
@@ -34,13 +34,15 @@ def contract(tmp_path, monkeypatch):
     return tmp_path
 
 
-def test_all_catalog_entrypoints_receive_mandatory_policy():
+def test_all_catalog_entrypoints_receive_optional_policy():
     result = policy.validate(ROOT)
     assert result["ok"], result["errors"]
+    assert result["required_tools"] == []
+    assert result["available_tools"] == list(policy.TOOLS)
     assert result["entrypoints_checked"] == len(json.loads((ROOT / "data/skills_catalog.json").read_text()))
 
 
-def test_generator_preserves_mandatory_policy(contract):
+def test_generator_preserves_optional_policy(contract):
     assert policy.validate(contract)["ok"]
 
 
@@ -68,7 +70,7 @@ def test_benchmark_subject_policy_link_is_required(contract):
 
 
 @pytest.mark.parametrize("name", ["caveman", "cocoindex-code-search", "crawl4ai-research"])
-def test_missing_mandatory_skill_is_rejected(contract, name):
+def test_missing_bundled_skill_is_rejected(contract, name):
     (contract / policy.TOOLS[name]).unlink()
     result = policy.validate(contract)
     assert not result["ok"]
@@ -76,17 +78,17 @@ def test_missing_mandatory_skill_is_rejected(contract, name):
 
 
 @pytest.mark.parametrize("name", ["caveman", "cocoindex-code-search", "crawl4ai-research"])
-def test_optional_activation_cannot_replace_requirement(contract, name):
+def test_cannot_impose_mandatory_activation(contract, name):
     path = contract / policy.TOOLS[name]
-    path.write_text(path.read_text().replace("mandatory: true", "mandatory: false"), encoding="utf-8")
-    assert any("mandatory activation" in error for error in policy.validate(contract)["errors"])
+    path.write_text(path.read_text().replace("mandatory: false", "mandatory: true"), encoding="utf-8")
+    assert any("optional activation" in error for error in policy.validate(contract)["errors"])
 
 
 @pytest.mark.parametrize("name", ["caveman", "cocoindex-code-search", "crawl4ai-research"])
-def test_required_tool_cannot_enable_bypass(contract, name):
+def test_tool_cannot_force_activation(contract, name):
     path = contract / policy.TOOLS[name]
-    path.write_text(path.read_text().replace("bypass_allowed: false", "bypass_allowed: true"), encoding="utf-8")
-    assert any("mandatory activation" in error for error in policy.validate(contract)["errors"])
+    path.write_text(path.read_text().replace("trigger: on_demand", "trigger: every_task"), encoding="utf-8")
+    assert any("optional activation" in error for error in policy.validate(contract)["errors"])
 
 
 def test_every_missing_entrypoint_is_reported(contract):
@@ -359,3 +361,49 @@ def test_source_index_for_another_repository_is_rejected(contract, linked_execut
     receipt["cocoindex_code"]["corpus"] = str(contract.parent)
     path.write_text(json.dumps(receipt), encoding="utf-8")
     assert "outside this repository" in policy.validate_execution(contract, path)[0]
+
+
+def test_optional_receipt_validates_only_selected_tools(contract):
+    path, receipt = execution(contract)
+    receipt["schema_version"] = 2
+    del receipt["task_scope"]
+    for _ in range(2):
+        path.write_text(json.dumps(receipt), encoding="utf-8")
+        assert policy.validate_execution(contract, path) == []
+        receipt.pop("caveman", None)
+
+
+@pytest.mark.parametrize("key", ["caveman", "cocoindex_code", "crawl4ai", "unknown", "task_scope"])
+def test_optional_receipt_cannot_ignore_invalid_claims(contract, key):
+    path, _ = execution(contract)
+    receipt = {"schema_version": 2, "source_root": str(contract), key: {}}
+    path.write_text(json.dumps(receipt), encoding="utf-8")
+    assert policy.validate_execution(contract, path)
+
+
+@pytest.mark.parametrize("selected", ["cocoindex_code", "crawl4ai"])
+def test_single_provider_receipt_needs_no_other_tools(contract, linked_execution, selected):
+    path, receipt, _ = linked_execution
+    task = {"schema_version": 2, "source_root": str(contract), selected: receipt[selected]}
+    path.write_text(json.dumps(task), encoding="utf-8")
+    assert policy.validate_execution(contract, path) == []
+    task[selected]["sha256"] = "0" * 64
+    path.write_text(json.dumps(task), encoding="utf-8")
+    assert policy.validate_execution(contract, path)
+
+
+def test_entrypoint_cannot_turn_optional_tools_into_requirements(contract):
+    entry = json.loads((contract / "data/skills_catalog.json").read_text())[0]
+    path = contract / entry["agent_ready_path"]
+    path.write_text(path.read_text(encoding="utf-8").replace("are optional.", "are mandatory."), encoding="utf-8")
+    assert any(entry["agent_ready_path"] in error for error in policy.validate(contract)["errors"])
+
+
+def test_linked_parent_inside_checkout_is_rejected(contract):
+    directory = contract / ".agents"
+    target = directory.rename(contract / "other")
+    try:
+        directory.symlink_to(target, target_is_directory=True)
+    except OSError as exc:
+        pytest.skip(f"Cannot create a directory link on this host: {exc}")
+    assert any("external or linked" in error for error in policy.validate(contract)["errors"])

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "6b18d79c61ace6e852230e16b9162c220c4d82d2",
+  "source_sha256": {
+    "tools/_pytest_feedback.py": "9650f02e03c40e24709f5f279fa5149d13b1dd9bc94762d44ef14a70f3e1aa42",
+    "tools/validate_intact_test_runs.py": "22e96123c44eaa3e54a5cf254031d4a3c89f7b1a86aa40971727db54a9276ca7",
+    "tests/test_pytest_feedback.py": "6e10a9e7cb57592033a4a29bd2337089e2b7a7871a8741ec4badb305d8e11182",
+    "docs/testgeneval.md": "df7c696f064dd76b642cd13811bba1025efcd9bfa6f0492aa9e88055c56e1d80",
+    "tests/test_intact_test_runs.py": "9ec1baba707473b017dccff06a13a61548d37282a46ef6ad82d18f70454336ab",
+    "tests/test_testgeneval_guidance.py": "b43ae56441c23ba6f586f32d9694527996cbe9bc7a0fbf9af30dcead4689e7b7",
+    "tests/test_readme_badges.py": "97a1e95e3f8bb775076250ae2160e4a2e9c5d6e504ac92df426dcce175538398",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "artifacts/research/2026-12-15/testgeneval-intact-files/native.zip": "b4bdb3b5161303a40c9630f23d6bca680ab20963b1b16fc1a89a354d716a86e4",
+    "artifacts/research/2026-12-15/testgeneval-intact-files/schedule.json": "925f22d4d8a9277e67f8617c6b2cb117e9506b5b950a43c353f7628050b82b62",
+    "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/native-evidence.zip": "bf0a1fa86b17dc0dba343a187243af2b2db3d9b121ca2309278bbd1f8f1f7bcd",
+    "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/observations.json": "73b7e5dab9a59444f7657ad4f9a6ab2df85b5d311fe8f1d7171fa27144f8eafe",
+    "artifacts/research/2026-12-14/testgeneval-contract-guidance/native-evidence.zip": "d8bdd37212e0744a3937b12269eaeef8b4218a21af081d2be7ece93fc82f62b6",
+    "artifacts/research/2026-12-14/testgeneval-contract-guidance/observations.json": "a360beac55db4103099a4e0dbb614763399988f6d120628faad5f7b8424ddd2e"
+  },
+  "artifacts": {
+    "outcomes.json": "9ca002fe131e991b9fb649434e7e565e50cf1d5d461e3ceacc041ad9e949e9a7",
+    "probe.py": "3bd3e0e2e32d99244833ae26e036158a22660579e327de4dcf5aedb61ecac957"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_intact_test_runs.py tests/test_testgeneval_guidance.py tests/test_pytest_feedback.py tests/test_readme_badges.py",
+  "platforms": {
+    "Windows": {
+      "passed": 98
+    },
+    "Linux": {
+      "passed": 98
+    }
+  },
+  "scope": "Run python -I -B artifacts/research/2026-12-20/fault-matrix/probe.py from the repository root with locked development dependencies. Three arithmetic mutations are applied separately to a product module. Eight draft variants cover every subset of the three operations, with a constant node ID. The grader identifies every lost and gained fault in all 64 ordered pairs, including 12 equal-count swaps. It rejects 56 mismatched draft substitutions and preserves detection after renaming a witness. This tests the grader only. No model inference."
+}

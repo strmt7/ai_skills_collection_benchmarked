@@ -1,0 +1,20 @@
+{
+  "previous_windows": {
+    "records": 44,
+    "catalog_reads": 44,
+    "scenario_reads": 44,
+    "record_reads": 44
+  },
+  "windows": {
+    "records": 44,
+    "catalog_reads": 1,
+    "scenario_reads": 1,
+    "record_reads": 44
+  },
+  "linux": {
+    "records": 44,
+    "catalog_reads": 1,
+    "scenario_reads": 1,
+    "record_reads": 44
+  }
+}

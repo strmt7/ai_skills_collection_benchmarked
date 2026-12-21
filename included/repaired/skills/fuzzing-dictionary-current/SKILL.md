@@ -8,7 +8,6 @@ metadata:
 
 # Fuzzing dictionaries
 
-Follow the collection's [mandatory agent tools](../../../../docs/agent-tools.md).
 Derive tokens from the target's independently specified input format and actual
 parser comparisons. Keep the input encoding explicit. Dictionaries guide
 mutations; they do not enforce a grammar, replace structured seeds or guarantee

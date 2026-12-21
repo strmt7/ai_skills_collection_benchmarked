@@ -1,6 +1,6 @@
 # Multi-Stage CI/CD Pipeline
 # Complete pipeline with build, test, and deployment stages
-# Replace the placeholder deployment and smoke-test commands for the target application.
+# Configure a service connection and two Linux Web Apps that serve dist at the root and expose /health.
 
 trigger:
   branches:
@@ -10,8 +10,10 @@ trigger:
       - release/*
 
 variables:
-  nodeVersion: '20.x'
-  buildConfiguration: 'Release'
+  nodeVersion: '26.x'
+  azureSubscription: 'REPLACE_WITH_SERVICE_CONNECTION'
+  stagingApp: 'REPLACE_WITH_STAGING_APP'
+  productionApp: 'REPLACE_WITH_PRODUCTION_APP'
 
 stages:
   - stage: Build
@@ -20,13 +22,14 @@ stages:
       - job: BuildJob
         displayName: 'Build Application'
         pool:
-          vmImage: 'ubuntu-22.04'
+          vmImage: 'ubuntu-24.04'
 
         steps:
-          - task: NodeTool@0
+          - task: UseNode@1
             displayName: 'Install Node.js $(nodeVersion)'
             inputs:
-              versionSpec: $(nodeVersion)
+              versionSource: spec
+              version: $(nodeVersion)
 
           - task: Cache@2
             displayName: 'Cache npm packages'
@@ -36,23 +39,16 @@ stages:
                 npm | "$(Agent.OS)"
               path: $(Pipeline.Workspace)/.npm
 
-          - script: npm ci --cache $(Pipeline.Workspace)/.npm
+          - script: npm ci --cache "$(Pipeline.Workspace)/.npm"
             displayName: 'Install dependencies'
 
           - script: npm run build
             displayName: 'Build application'
 
-          - task: CopyFiles@2
-            displayName: 'Copy build artifacts'
-            inputs:
-              SourceFolder: '$(Build.SourcesDirectory)/dist'
-              Contents: '**'
-              TargetFolder: '$(Build.ArtifactStagingDirectory)/dist'
-
           - task: PublishPipelineArtifact@1
             displayName: 'Publish build artifacts'
             inputs:
-              targetPath: '$(Build.ArtifactStagingDirectory)'
+              targetPath: '$(Build.SourcesDirectory)/dist'
               artifact: 'drop'
               publishLocation: 'pipeline'
 
@@ -63,13 +59,14 @@ stages:
       - job: UnitTests
         displayName: 'Run Unit Tests'
         pool:
-          vmImage: 'ubuntu-22.04'
+          vmImage: 'ubuntu-24.04'
 
         steps:
-          - task: NodeTool@0
+          - task: UseNode@1
             displayName: 'Install Node.js $(nodeVersion)'
             inputs:
-              versionSpec: $(nodeVersion)
+              versionSource: spec
+              version: $(nodeVersion)
 
           - task: Cache@2
             displayName: 'Cache npm packages'
@@ -77,36 +74,21 @@ stages:
               key: 'npm | "$(Agent.OS)" | package-lock.json'
               path: $(Pipeline.Workspace)/.npm
 
-          - script: npm ci --cache $(Pipeline.Workspace)/.npm
+          - script: npm ci --cache "$(Pipeline.Workspace)/.npm"
             displayName: 'Install dependencies'
 
-          - script: npm test -- --coverage --ci
-            displayName: 'Run unit tests'
-
-          - task: PublishTestResults@2
-            condition: succeededOrFailed()
-            displayName: 'Publish test results'
-            inputs:
-              testResultsFormat: 'JUnit'
-              testResultsFiles: '**/junit.xml'
-              failTaskOnFailedTests: true
-
-          - task: PublishCodeCoverageResults@1
-            condition: succeededOrFailed()
-            displayName: 'Publish code coverage'
-            inputs:
-              codeCoverageTool: 'Cobertura'
-              summaryFileLocation: '$(System.DefaultWorkingDirectory)/**/coverage/cobertura-coverage.xml'
+          - template: templates/node-tests.yml
 
       - job: LintJob
         displayName: 'Run Linting'
         pool:
-          vmImage: 'ubuntu-22.04'
+          vmImage: 'ubuntu-24.04'
 
         steps:
-          - task: NodeTool@0
+          - task: UseNode@1
             inputs:
-              versionSpec: $(nodeVersion)
+              versionSource: spec
+              version: $(nodeVersion)
 
           - script: npm ci
             displayName: 'Install dependencies'
@@ -125,7 +107,7 @@ stages:
       - deployment: DeployStaging
         displayName: 'Deploy to Staging Environment'
         pool:
-          vmImage: 'ubuntu-22.04'
+          vmImage: 'ubuntu-24.04'
         environment: staging
         timeoutInMinutes: 30
         strategy:
@@ -134,13 +116,17 @@ stages:
               steps:
                 - download: current
                   artifact: drop
-                  displayName: 'Download build artifacts'
-
-                - script: echo "Deploying to staging environment"
-                  displayName: 'Deploy to Staging'
-
-                - script: echo "Running smoke tests on staging"
-                  displayName: 'Smoke Test'
+                - task: AzureWebApp@1
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    appType: webAppLinux
+                    appName: $(stagingApp)
+                    package: '$(Pipeline.Workspace)/drop'
+            postRouteTraffic:
+              steps:
+                - template: templates/check-health.yml
+                  parameters:
+                    url: 'https://$(stagingApp).azurewebsites.net/health'
 
   - stage: DeployProduction
     displayName: 'Deploy to Production'
@@ -152,35 +138,32 @@ stages:
       - deployment: DeployProduction
         displayName: 'Deploy to Production Environment'
         pool:
-          vmImage: 'ubuntu-22.04'
+          vmImage: 'ubuntu-24.04'
         environment: production
         timeoutInMinutes: 30
         strategy:
           runOnce:
-            preDeploy:
-              steps:
-                - script: echo "Pre-deployment checks"
-                  displayName: 'Pre-Deployment Validation'
-
             deploy:
               steps:
                 - download: current
                   artifact: drop
-                  displayName: 'Download build artifacts'
-
-                - script: echo "Deploying to production environment"
-                  displayName: 'Deploy to Production'
-
-            postDeploy:
+                - task: AzureWebApp@1
+                  inputs:
+                    azureSubscription: $(azureSubscription)
+                    appType: webAppLinux
+                    appName: $(productionApp)
+                    package: '$(Pipeline.Workspace)/drop'
+            postRouteTraffic:
               steps:
-                - script: echo "Post-deployment validation"
-                  displayName: 'Post-Deployment Validation'
+                - template: templates/check-health.yml
+                  parameters:
+                    url: 'https://$(productionApp).azurewebsites.net/health'
 
             on:
               failure:
                 steps:
-                  - script: echo "Deployment failed - initiating rollback"
-                    displayName: 'Rollback on Failure'
+                  - script: echo "Deployment failed"
+                    displayName: 'Failure notification'
 
               success:
                 steps:

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "dcaf3cca2d953841d66897ba12864427b489d34a",
+  "source_sha256": {
+    "tests/test_benchmark_registry.py": "e9ee4bddbd39781b3bb9e1a25e705bc2d7d34229bdd5ae47d108d1efff48518c",
+    "tests/test_benchmark_artifacts.py": "3bfaebf148151eae0b7995991fcf24e1d918a81d882000ba436f0d5e6b39d008",
+    "tests/test_catalog_validator_contracts.py": "2aa6127df6bc5591fcded9eeec1705da6e89d1d6b58a063868c422e18b6d58be",
+    "tools/validate_catalog.py": "d65adf983f2db072813ba0ddf62851f1021363635ef54280f233fd52b7b2b6c1",
+    "data/benchmark_tracks.json": "80250820122d30df7df9a97852bfad97c81818d5c94b63a149c5975188a5937d",
+    "data/benchmark_assignments.json": "001c563a42fdf4c7dc6a6ab59ee165546ba6c90c9b188ba3babd8661366bde0c",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "data/benchmark_scenarios.json": "65189485147d0c24e66d2aad3f3dba948624650dc6b041bb8421aed7b6ecb5d3",
+    "data/skills_catalog.json": "706cd6717bc111894b48b44ebf92cc3f938419d71904104e49101d4a694af3fb",
+    "tools/check_benchmark_artifact.py": "3b281907d8ced86cb26bd7aa9d168490a0eaab161235f13b77fffb7a8686517a",
+    "tools/run_static_benchmarks.py": "ba8293ecbd7c618206c334da536520ff364b8952f106296b64c4b6e48e05049b"
+  },
+  "artifacts": {
+    "outcomes.json": "3feb580f068ba73c72d1895ed580af9251dc715d93562222fed7159a022ebb28",
+    "probe.py": "3fc4f2bf053c93bb45b76e64799d193ff8e5189d288423dbde719a8a51a6a62d"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_benchmark_registry.py tests/test_benchmark_artifacts.py tests/test_catalog_validator_contracts.py",
+  "platforms": {
+    "Windows": {
+      "passed": 145
+    },
+    "Linux": {
+      "passed": 145
+    }
+  },
+  "scope": "Run python -I -B artifacts/research/2026-12-20/registry-order/probe.py from the repository root with locked development dependencies. Generation and freshness checks use the real loader with temporary registry files. A valid registry reaches a deliberately invalid artifact directory. With missing scenarios or an invalid input selector, the registry error occurs first. All six controls verify the files remain unchanged. The selected tests also guard the artifact reader and both output boundaries. No model inference."
+}

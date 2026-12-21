@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-20/matplotlib/outcomes.json",
+      "sha256": "c7b2f42b27e9856cdcf45d69c9106721495e3e01925f9035d043801236f00487"
+    },
+    {
+      "path": "artifacts/research/2026-12-20/matplotlib/probe.py",
+      "sha256": "f1ee3a7c3e8cee6a43670453da9b21d3bd9cf8f9e33a90f285d74a43cf714b3b"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/result.json",
+      "sha256": "eaf16466c166aa72628fac76a883a626ba5240ab9833083ea71c39f6fa0093dd"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+      "sha256": "ab709a35c524cc9e506b62c80ff87334038b9b1612c310be62795e19de0abaa5"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md.json",
+      "sha256": "d63e58a2d924395575a20238a3396a51bbc70d6a92a391102f51ab6aef5fb43f"
+    },
+    {
+      "path": "tests/test_native_qualification_index.py",
+      "sha256": "4432e66c813dd25592ed26dfb557a1161216995482ab7ce99838ff6aac793bb8"
+    },
+    {
+      "path": "tools/validate_native_qualification_index.py",
+      "sha256": "fa5a33927c5a30ab3c4a578c36e6ce794be2ded4a5024c245bbd6a31dfcd40b9"
+    }
+  ],
+  "artifacts": {
+    "controls.json": "7dc75290f263784719157c15a76bcb1d2c6d70ad3388b934055cb5e2946a15c2"
+  },
+  "model_invocations": 0,
+  "scope": "Windows backend replay on the recorded Node and Go runtimes reproduced all earlier outcomes. The second replay matched the updated input bindings. Both Matplotlib dependency sets reproduced the complete outcomes under CPython 3.14.10. Explicit source records preserve distinct paths and checked SHA-256 digests."
+}

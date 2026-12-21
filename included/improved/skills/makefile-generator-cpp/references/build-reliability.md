@@ -70,4 +70,19 @@ These recommendations follow source-grounded component controls for regenerated
 C translation units and recursive dummy projects on GNU Make 4.3/Linux. They do
 not establish C++ unity-build compatibility, faster builds, another Make
 implementation's behavior or improved coding-agent performance. The optional
-C++ scaffold does not add unity generation, recursive builds or flag tracking.
+C++ scaffold does not add unity generation or recursive builds.
+
+For the flat scaffold, each object records the command that produced it.
+Compare this with a single global flag stamp. If just one object is rebuilt
+and a global stamp advances, the other objects may still use the old settings.
+Check a partial rebuild followed by a full build and inspect the program's
+behavior. Keep distinct output directories for concurrent configurations.
+An up-to-date check or dry run must not change the recorded commands.
+
+A compiler can write dependencies before it reports a compilation error.
+If an earlier object survives, a failed configuration can erase a header
+edge and make the next build silently reuse stale code. Invalidate the
+object's command record before compiling. Write dependencies to a temporary
+file beside the final one and publish them only after success. Record the
+command last. Keep intermediate files outside the executable name space.
+When adopting the revised scaffold, start with a clean output directory.

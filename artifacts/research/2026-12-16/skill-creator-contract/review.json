@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-16",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "prior_candidate_tree": "17acab54b1b12fc35f859f9e8d57b5c5d617eada",
+  "source_sha256": {
+    "tools/_overlay_inventory.py": "fe81d603da1dd2ecbb83bb7f90d98696a14d21bf8e80d2062b11daf7d81c1884",
+    "tools/validate_improved_skills.py": "e90e11a44b73e94d9c4b65d7eac834390b0c57b4118dfb3e4ee1604a6b0ed1c9",
+    "tools/package_skills.py": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687",
+    "tests/test_improved_skills.py": "a48329b05808524159e71ef5d79e24787210d2aa3472cf0494354fc66f3cbd04",
+    "docs/skill-improvement-method.md": "cf15e065d451052b4a62a6425ca802529255e8440a2b738d3ef1b3f150b74169"
+  },
+  "code_read_ranges": [
+    {
+      "path": "tools/_overlay_inventory.py",
+      "first_line": 15,
+      "last_line": 42,
+      "sha256": "fe81d603da1dd2ecbb83bb7f90d98696a14d21bf8e80d2062b11daf7d81c1884"
+    },
+    {
+      "path": "tools/validate_improved_skills.py",
+      "first_line": 23,
+      "last_line": 23,
+      "sha256": "e90e11a44b73e94d9c4b65d7eac834390b0c57b4118dfb3e4ee1604a6b0ed1c9"
+    },
+    {
+      "path": "tools/validate_improved_skills.py",
+      "first_line": 269,
+      "last_line": 269,
+      "sha256": "e90e11a44b73e94d9c4b65d7eac834390b0c57b4118dfb3e4ee1604a6b0ed1c9"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 33,
+      "last_line": 38,
+      "sha256": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "first_line": 860,
+      "last_line": 865,
+      "sha256": "7c8807e4c57260f0d61276e95235299150ce7e559573dd57704feed0a9430687"
+    },
+    {
+      "path": "tests/test_improved_skills.py",
+      "first_line": 9,
+      "last_line": 9,
+      "sha256": "a48329b05808524159e71ef5d79e24787210d2aa3472cf0494354fc66f3cbd04"
+    },
+    {
+      "path": "tests/test_improved_skills.py",
+      "first_line": 12,
+      "last_line": 13,
+      "sha256": "a48329b05808524159e71ef5d79e24787210d2aa3472cf0494354fc66f3cbd04"
+    },
+    {
+      "path": "tests/test_improved_skills.py",
+      "first_line": 128,
+      "last_line": 173,
+      "sha256": "a48329b05808524159e71ef5d79e24787210d2aa3472cf0494354fc66f3cbd04"
+    }
+  ],
+  "range_scope": "Changed Python lines reviewed against the previous candidate.",
+  "artifacts": {
+    "comparison.json": "d99338eb320a2c908dc4d8fb1da086acd592ccccb6da615ee1ddf128c1ea97ca",
+    "README.md": "43227b1b6533e2fd1a78b09dbc5055d43b35ec9777ef2f065b94de536ac19744"
+  },
+  "model_attempts": 0,
+  "scope": "Skill creator source review and consistent maintained metadata validation during hash refresh and package export.",
+  "sources": [
+    {
+      "intended_url": "https://agentskills.io/specification",
+      "provider_version": "0.9.6+catalog.portable1",
+      "status_code": 200,
+      "native_result_sha256": "824ef7d8be450ff7ac98280588dc8c15837656a5d9b89a59c5876203c0798f87"
+    },
+    {
+      "url": "https://github.com/anthropics/skills/tree/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator"
+    }
+  ],
+  "method": "Compared each locked and upstream Git blob, rechecked all reviewed resources and earlier evidence, and exercised the validator on 14 authoring cases. See README.md.",
+  "observations": [
+    "Only the license appendix changed upstream. All 18 original files remain locked.",
+    "Ten of thirteen refresh and export test cases failed before unifying the checks. All thirteen passed with the revised code."
+  ],
+  "limits": "This review covers metadata correctness and prior source findings. It cannot establish runtime readiness or model efficacy."
+}

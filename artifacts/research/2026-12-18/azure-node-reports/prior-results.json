@@ -1,0 +1,23 @@
+{
+  "basic-ci.yml": {
+    "command": "npm test -- --coverage",
+    "status": 0,
+    "xml": [
+      "coverage/clover.xml"
+    ]
+  },
+  "multi-stage-cicd.yml": {
+    "command": "npm test -- --coverage --ci",
+    "status": 0,
+    "xml": [
+      "coverage/clover.xml"
+    ]
+  },
+  "templates/build-template.yml": {
+    "command": "npm test -- --coverage --ci",
+    "status": 0,
+    "xml": [
+      "coverage/clover.xml"
+    ]
+  }
+}

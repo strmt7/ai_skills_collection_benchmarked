@@ -1,0 +1,51 @@
+{
+  "pytest": "9.2.0",
+  "python": "3.14.10",
+  "cases": {
+    "loop": {
+      "test_sha256": "e204594bfedff0e234b3c82b57dcc1bec9b2fb8846c8a5821bcf3b44dda3d311",
+      "outcomes": {
+        "one": "passed",
+        "missing": "passed",
+        "duplicate": "passed"
+      }
+    },
+    "nonempty": {
+      "test_sha256": "7ed6f36bcf36cdd84d9e78bc99d9fcda1a48187ce36a242dba8449cd0e58ec26",
+      "outcomes": {
+        "one": "passed",
+        "missing": "failed assertion",
+        "duplicate": "passed"
+      }
+    },
+    "exact": {
+      "test_sha256": "517311c89b956010b45cab9a4105d8f0ec75c669d7be866bbc78df009a4a2d07",
+      "outcomes": {
+        "one": "passed",
+        "missing": "failed assertion",
+        "duplicate": "failed assertion"
+      }
+    }
+  },
+  "comparisons": {
+    "ids": {
+      "ok": true,
+      "expected": 1,
+      "selected": 1,
+      "missing": [],
+      "unexpected": [],
+      "overlap": []
+    },
+    "sources": {
+      "ok": false,
+      "changed_sources": [
+        "test_orders.py::test_order"
+      ],
+      "expected": 1,
+      "selected": 1,
+      "missing": [],
+      "unexpected": [],
+      "overlap": []
+    }
+  }
+}

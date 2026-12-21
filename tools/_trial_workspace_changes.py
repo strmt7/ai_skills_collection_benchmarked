@@ -9,6 +9,11 @@ from typing import Any
 from _trial_collection_manifest import validate_manifest
 
 
+def is_project_instruction(name: str) -> bool:
+    """Identify project documents at any depth in a validated POSIX file inventory."""
+    return name.rsplit("/", 1)[-1].casefold() in {"agents.md", "agents.override.md"}
+
+
 def workspace_changes(
     protocol: dict[str, Any], manifest: dict[str, Any]
 ) -> tuple[list[dict[str, Any]], list[str], list[str]]:
@@ -54,7 +59,9 @@ def workspace_changes(
             continue
         kind = "created" if left is None else "deleted" if right is None else "modified"
         changes.append({"path": name, "object": "file", "kind": kind, "before_sha256": left, "after_sha256": right})
-        if not allowed(name):
+        if is_project_instruction(name):
+            violations.append(f"project instruction changed: {name}")
+        elif not allowed(name):
             if name in protocol["input_sha256"]:
                 violations.append(f"protected source input changed: {name}")
             elif name in protocol.get("workspace_scaffold", {}):

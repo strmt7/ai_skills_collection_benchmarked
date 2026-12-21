@@ -7,6 +7,7 @@ import hashlib
 import itertools
 import json
 import math
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 
@@ -89,6 +90,112 @@ def test_analysis_preserves_direction_family_and_unverified_assumptions():
     assert reverse["reject_equal_discordance_under_assumptions"] is False
 
 
+def test_population_margin_uses_strict_familywise_bound_without_rounding():
+    report = task_report([("task_failed", "task_passed")] * 40)
+    original = target.analyze(report, analysis_plan())
+    assert "minimum_population_gain" not in original
+    bound = Fraction(**original["familywise_candidate_minus_baseline_interval"]["lower"])
+    assert 0 < bound < 1
+    with localcontext() as context:
+        context.prec = 70
+        exact = Decimal(bound.numerator) / Decimal(bound.denominator)
+        assert Fraction(exact) == bound
+        for offset in (-1, 0, 1):
+            margin = exact + offset * Decimal("1e-50")
+            plan = analysis_plan(schema_version=2, minimum_population_gain=str(margin))
+            result = target.analyze(report, plan)
+            assert result.pop("familywise_lower_bound_exceeds_margin") is (offset < 0)
+            assert Fraction(**result.pop("minimum_population_gain")) == Fraction(margin)
+            assert result == original
+            assert result["quality_superiority_established"] is False
+
+
+@pytest.mark.parametrize("margin", [None, True, 0.05, "0", "1", "NaN", "-0.1", "1e-101", ""])
+def test_versioned_plan_requires_explicit_positive_margin(margin):
+    with pytest.raises(ValueError):
+        target.parse_plan(analysis_plan(schema_version=2, minimum_population_gain=margin))
+
+
+def test_margin_cannot_be_implicitly_added_or_removed():
+    with pytest.raises(ValueError):
+        target.parse_plan(analysis_plan(minimum_population_gain="0.05"))
+    with pytest.raises(ValueError):
+        target.parse_plan(analysis_plan(schema_version=2))
+
+
+@pytest.mark.parametrize("gain", [None, True, 0.1, "NaN", "-0.1", "1.01", "1e-101", ""])
+def test_combined_plan_requires_exact_observed_gain(gain):
+    with pytest.raises(ValueError, match="observed gain"):
+        target.parse_plan(analysis_plan(schema_version=3, minimum_population_gain=".1", minimum_observed_gain=gain))
+
+
+def test_observed_rule_requires_explicit_version_and_both_thresholds():
+    for version, fields in [(2, {"minimum_observed_gain": ".1"}), (3, {})]:
+        with pytest.raises(ValueError, match="fields"):
+            target.parse_plan(analysis_plan(schema_version=version, minimum_population_gain=".1", **fields))
+    with pytest.raises(ValueError, match="fields"):
+        target.parse_plan(analysis_plan(schema_version=3, minimum_observed_gain=".1"))
+
+
+@pytest.mark.parametrize("direction", ["greater", "two-sided"])
+@pytest.mark.parametrize(
+    "wins, losses, favorable, margin", [(9, 0, False, True), (15, 5, True, False), (10, 0, True, True)]
+)
+def test_combined_decision_requires_both_events_on_the_same_tasks(direction, wins, losses, favorable, margin):
+    report = task_report(
+        [("task_failed", "task_passed")] * wins
+        + [("task_passed", "task_failed")] * losses
+        + [("task_passed", "task_passed")] * (20 - wins - losses)
+    )
+    plan = analysis_plan(
+        schema_version=3,
+        minimum_population_gain=".1",
+        minimum_observed_gain=".5",
+        family_alpha=".4",
+        alternative=direction,
+    )
+    result = target.analyze(report, plan)
+    assert result["favorable_rejection"] is favorable
+    assert result["familywise_lower_bound_exceeds_margin"] is margin
+    assert result["favorable_and_margin"] is (favorable and margin)
+    assert result["quality_superiority_established"] is False
+
+
+@pytest.mark.parametrize(
+    "gain, both", [("0", True), ("0.75", True), ("0.750000000000000000000000000001", False), ("1", False)]
+)
+def test_joint_decision_preserves_inclusive_decimal_threshold(gain, both):
+    report = task_report([("task_failed", "task_passed")] * 40)
+    report["condition_definitions"]["karpathy"] = {}
+    for i, task in enumerate(report["tasks"]):
+        status = "task_passed" if i < 10 else "task_failed"
+        task["attempts"].append({"condition": "karpathy", "repetition": 1, "status": status})
+    plan = analysis_plan(
+        schema_version=3, minimum_population_gain=".05", minimum_observed_gain=gain, second_baseline="karpathy"
+    )
+    result = target.analyze(report, plan)
+    assert Fraction(**result["minimum_observed_gain"]) == Fraction(gain)
+    assert result["both_lower_bounds_exceed_margin"] is True
+    assert result["both_favorable_and_margin"] is both
+    assert [row["favorable_and_margin"] for row in result["comparisons"]] == [True, both]
+
+
+@pytest.mark.parametrize("wins, losses, rejected", [(0, 10, True), (1, 0, False), (0, 0, False)])
+def test_zero_observed_threshold_still_requires_positive_significant_gain(wins, losses, rejected):
+    report = task_report(
+        [("task_failed", "task_passed")] * wins
+        + [("task_passed", "task_failed")] * losses
+        + [("task_failed", "task_failed")]
+    )
+    plan = analysis_plan(
+        schema_version=3, minimum_population_gain=".01", minimum_observed_gain="0", alternative="two-sided"
+    )
+    result = target.analyze(report, plan)
+    assert result["reject_equal_discordance_under_assumptions"] is rejected
+    assert result["favorable_rejection"] is False
+    assert result["favorable_and_margin"] is False
+
+
 def test_no_discordance_is_not_evidence_of_an_advantage():
     result = target.analyze(
         task_report([("task_passed", "task_passed"), ("task_failed", "task_failed")]), analysis_plan()
@@ -136,6 +243,56 @@ def test_invalid_analysis_plans_are_rejected(changes):
         target.parse_plan(analysis_plan(**changes))
 
 
+def test_snapshot_sensitivity_matches_all_binary_replacements():
+    statuses = ("task_failed", "task_passed")
+    pairs = list(itertools.product(statuses, repeat=2))
+    for roster in itertools.product(pairs, repeat=3):
+        report = task_report(roster)
+        original = target.analyze(report, analysis_plan())
+        assert original["snapshot_sensitivity"]["lower"] == {"numerator": -1, "denominator": 1}
+        assert original["snapshot_sensitivity"]["upper"] == {"numerator": 1, "denominator": 1}
+        for task, ids in zip(report["tasks"], (("a", "a"), ("a", "b"), ("a", None)), strict=True):
+            for attempt, snapshot in zip(task["attempts"], ids, strict=True):
+                attempt["provider_model_snapshot"] = snapshot
+        result = target.analyze(report, analysis_plan())
+        bounds = result["snapshot_sensitivity"]
+        replacements = []
+        for left, right in itertools.product(pairs, repeat=2):
+            net = sum((b == "task_passed") - (a == "task_passed") for a, b in (roster[0], left, right))
+            replacements.append(Fraction(net, 3))
+        assert bounds["uncertain_pairs"] == 2
+        assert bounds["net_wins_by_snapshot_pair"] == {
+            name: (b == "task_passed") - (a == "task_passed")
+            for name, (a, b) in zip(("same", "different", "incomplete"), roster, strict=True)
+        }
+        for key, value in (("lower", min(replacements)), ("upper", max(replacements))):
+            assert bounds[key] == {"numerator": value.numerator, "denominator": value.denominator}
+        for key in ("outcomes", "exact_conditional_p_value", "familywise_candidate_minus_baseline_interval"):
+            assert result[key] == original[key]
+
+
+def test_snapshot_sensitivity_keeps_control_specific_disagreement_visible():
+    report = task_report([("task_failed", "task_passed")] * 40)
+    report["condition_definitions"]["karpathy"] = {}
+    for i, task in enumerate(report["tasks"]):
+        for row in task["attempts"]:
+            row["provider_model_snapshot"] = "a" if i < 20 else "b"
+        task["attempts"].append(
+            {"condition": "karpathy", "repetition": 1, "status": "task_failed", "provider_model_snapshot": "b"}
+        )
+    plan = analysis_plan(
+        schema_version=3, second_baseline="karpathy", minimum_population_gain=".05", minimum_observed_gain=".10"
+    )
+    result = target.analyze(report, plan)
+    assert result["both_favorable_and_margin"] is True
+    first, second = result["comparisons"]
+    assert first["distinct_reported_snapshot_identifiers"] == 2
+    assert first["snapshot_sensitivity"]["lower"] == first["candidate_minus_baseline_pass_rate"]
+    assert second["snapshot_sensitivity"]["lower"] == {"numerator": 0, "denominator": 1}
+    assert second["snapshot_sensitivity"]["upper"] == {"numerator": 1, "denominator": 1}
+    assert result["quality_superiority_established"] is False
+
+
 def test_mixed_or_unavailable_snapshot_evidence_is_not_hidden():
     report = task_report([("task_failed", "task_passed")] * 3)
     for task, values in zip(report["tasks"], (("one", "one"), ("one", "two"), (None, "one")), strict=True):
@@ -144,10 +301,16 @@ def test_mixed_or_unavailable_snapshot_evidence_is_not_hidden():
     result = target.analyze(report, analysis_plan())
     assert result["reported_snapshot_pairs"] == {"same": 1, "different": 1, "incomplete": 1}
     assert result["distinct_reported_snapshot_identifiers"] == 2
+    assert result["snapshot_sensitivity"]["lower"] == {"numerator": -1, "denominator": 3}
     assert result["provider_model_identity_verified"] is False
 
 
-def test_cli_revalidates_real_report_fixture_and_binds_the_plan(matched, tmp_path: Path, capsys):
+@pytest.mark.parametrize(
+    ("matched", "version"),
+    [(("default", "improved"), 1), (("default", "karpathy", "improved"), 2), (("default", "karpathy", "improved"), 3)],
+    indirect=["matched"],
+)
+def test_cli_revalidates_real_report_fixture_and_binds_the_plan(matched, version, tmp_path: Path, capsys):
     protocol, trials = matched
     plan = tmp_path / "plan.json"
     plan.write_text(
@@ -168,22 +331,94 @@ def test_cli_revalidates_real_report_fixture_and_binds_the_plan(matched, tmp_pat
     )
     digest = hashlib.sha256(plan.read_bytes()).hexdigest()
     choices = tmp_path / "analysis.json"
-    choices.write_text(
-        json.dumps(analysis_plan(trial_plan_sha256=digest, partition="development", candidate="improved")),
-        encoding="utf-8",
-    )
-    assert target.main(["--plan", str(plan), "--analysis-plan", str(choices)]) == 0
-    result = json.loads(capsys.readouterr().out)
+    settings = analysis_plan(trial_plan_sha256=digest, partition="development", candidate="improved")
+    if version >= 2:
+        settings.update(schema_version=version, minimum_population_gain="0.05", second_baseline="karpathy")
+    if version == 3:
+        settings["minimum_observed_gain"] = "0.10"
+    choices.write_text(json.dumps(settings), encoding="utf-8")
+    args = ["--plan", str(plan), "--analysis-plan", str(choices)]
+    assert target.main(args) == 0
+    full = capsys.readouterr().out
+    result = json.loads(full)
+    assert target.main([*args, "--compact"]) == 0
+    compact = capsys.readouterr().out
+    assert json.loads(compact) == result
+    assert len(compact.splitlines()) == 1 and len(compact) < len(full)
     assert result["ok"] is True
     assert result["plan_sha256"] == digest
     assert result["analysis_plan_sha256"] == hashlib.sha256(choices.read_bytes()).hexdigest()
-    assert result["outcomes"]["both_passed"] == 1
-    choices.write_text(
-        json.dumps(analysis_plan(trial_plan_sha256="f" * 64, partition="development", candidate="improved")),
-        encoding="utf-8",
-    )
+    for pair in result.get("comparisons", [result]):
+        assert pair["snapshot_sensitivity"]["uncertain_pairs"] == 1 - pair["reported_snapshot_pairs"]["same"]
+    if version == 3:
+        assert result["both_favorable_and_margin"] is False
+    else:
+        assert "both_favorable_and_margin" not in result
+    if version >= 2:
+        assert result["both_lower_bounds_exceed_margin"] is False
+        assert [pair["outcomes"]["both_passed"] for pair in result["comparisons"]] == [1, 1]
+    else:
+        assert result["outcomes"]["both_passed"] == 1
+    settings["trial_plan_sha256"] = "f" * 64
+    choices.write_text(json.dumps(settings), encoding="utf-8")
     assert target.main(["--plan", str(plan), "--analysis-plan", str(choices)]) == 1
-    assert json.loads(capsys.readouterr().out)["ok"] is False
+    failure = json.loads(capsys.readouterr().out)
+    assert failure["ok"] is False
+    assert target.main([*args, "--compact"]) == 1
+    assert json.loads(capsys.readouterr().out) == failure
+
+
+@pytest.mark.parametrize("second", [None, "", " ", "default", "candidate", 2])
+def test_second_baseline_must_be_named_and_distinct(second):
+    with pytest.raises(ValueError):
+        target.parse_plan(analysis_plan(schema_version=2, minimum_population_gain="0.05", second_baseline=second))
+
+
+@pytest.mark.parametrize("other_passes", [0, 40])
+def test_joint_margin_reuses_one_verified_report(tmp_path, capsys, monkeypatch, other_passes):
+    report = task_report([("task_failed", "task_passed")] * 40)
+    report["condition_definitions"]["karpathy"] = {}
+    for i, task in enumerate(report["tasks"]):
+        status = "task_passed" if i < other_passes else "task_failed"
+        task["attempts"].append({"condition": "karpathy", "repetition": 1, "status": status})
+    plan = analysis_plan(schema_version=2, minimum_population_gain="0.05", second_baseline="karpathy")
+    choices = tmp_path / "analysis.json"
+    choices.write_text(json.dumps(plan), encoding="utf-8")
+    calls = []
+
+    def verified(path):
+        calls.append(path)
+        return report
+
+    monkeypatch.setattr(target, "run_plan", verified)
+    assert target.main(["--plan", "trial.json", "--analysis-plan", str(choices), "--compact"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert calls == [Path("trial.json")]
+    assert result["analysis_plan_sha256"] == hashlib.sha256(choices.read_bytes()).hexdigest()
+    assert result["both_lower_bounds_exceed_margin"] is (other_passes == 0)
+    assert result["quality_superiority_established"] is False
+    assert [pair["baseline"] for pair in result["comparisons"]] == ["default", "karpathy"]
+    for pair in result["comparisons"]:
+        separate = target.analyze(
+            report, analysis_plan(schema_version=2, minimum_population_gain="0.05", baseline=pair["baseline"])
+        )
+        assert {k: separate[k] for k in pair} == pair
+        assert all(result[k] == v for k, v in separate.items() if k not in pair)
+    report["tasks"][-1]["attempts"][-1]["status"] = "unscored"
+    with pytest.raises(ValueError, match="Unscored"):
+        target.analyze(report, plan)
+
+
+def test_second_baseline_requires_complete_family_and_both_conditions():
+    plan = analysis_plan(schema_version=2, minimum_population_gain="0.05", second_baseline="karpathy")
+    with pytest.raises(ValueError, match="family"):
+        target.parse_plan({**plan, "family_comparisons": 1})
+    report = task_report([("task_passed", "task_passed")])
+    with pytest.raises(ValueError, match="conditions"):
+        target.analyze(report, plan)
+    report["condition_definitions"]["karpathy"] = {}
+    with pytest.raises(ValueError, match="matched"):
+        target.analyze(report, plan)
 
 
 def test_non_default_reference_uses_its_own_matched_outcomes():

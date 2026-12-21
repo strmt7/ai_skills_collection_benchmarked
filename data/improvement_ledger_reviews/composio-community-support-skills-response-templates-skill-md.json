@@ -1,0 +1,37 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-20/support-replies/findings.md",
+          "sha256": "05f36f0edca30939e988138d695109c557d4a894d855aa9523d8042228ad4fb5"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Checked ten starter scenarios, placeholder handling, tone variants and length limit. Added eligibility boundaries and rendering checks before reuse.",
+          "sha256": "28efa0a17abca09f74d3074193efdafc9b2554485dae60f4a35bbe3e1c6643ba",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/improved/skills/support-response-templates/SKILL.md",
+          "sha256": "f8422b4683aded3315d48002088d23d6fdd9d8de010d38af4248623dfd7abdd9"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "b4f842c3cbdcae0c45771fd996c396aee80dde2e",
+    "skill_dir_sha256": "2040cbfc5a8737a93d3248979e78005523060b1c0f25c4e22ee2d378be28e255",
+    "skill_file_sha256": "28efa0a17abca09f74d3074193efdafc9b2554485dae60f4a35bbe3e1c6643ba"
+  }
+}

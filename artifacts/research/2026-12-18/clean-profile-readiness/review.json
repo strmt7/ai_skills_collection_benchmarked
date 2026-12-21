@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "0a4548c4c1acf0cec7a54fe3141a1ac6df841e17",
+  "source_sha256": {
+    "docs/native-benchmark-controller.md": "0b5d7c5a0d74fa87b61436446deb86147209414a2776d07ed3d4ca7307d3e121",
+    "tests/test_native_readiness_command.py": "d7509604c348ea8856c3d919ac960a08d764903ec4ecb35ed15ca29f48b694d8",
+    "tests/test_trial_account_readiness.py": "665aabfa0538a62f0ceb6a16ce71e0b93eda659fc206ed265ac48f11643d6125",
+    "tools/_trial_account_readiness.py": "48bd026646be120c1f6fa04b22e8ed81f3f1380efc5a8fccc17b1fec53d6a08b",
+    "tools/check_native_trial_readiness.py": "39b9b27eaf20e899cf644b7e14422f13c1f4aefc8a6596f474c3aa6cde09f2dd"
+  },
+  "artifacts": {
+    "tests.json": "7133eca53e9da1fbd108be47b2d0a244bad2a413246d0e69dd821aa17ae6bc4e"
+  },
+  "suite": "python -B -m pytest -q -n 2 followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 90
+    },
+    "Linux": {
+      "passed": 90
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Account readiness with and without profile checks. Tests use controlled CLI responses and local profile fixtures. They do not establish live sign-in, continuous isolation, launch qualification or model gains."
+}

@@ -123,11 +123,17 @@ def test_invalid_output_encoding_is_never_silently_replaced(tmp_path):
 
 def test_external_git_and_gitleaks_overrides_cannot_change_scan_scope(tmp_path, monkeypatch):
     """Discard inherited settings that could redirect or weaken the scan."""
-    monkeypatch.setenv("GIT_DIR", "untrusted")
-    monkeypatch.setenv("GIT_CONFIG_COUNT", "1")
-    monkeypatch.setenv("GIT_CONFIG_KEY_0", "core.longpaths")
-    monkeypatch.setenv("GIT_CONFIG_VALUE_0", "false")
-    monkeypatch.setenv("GITLEAKS_CONFIG", "untrusted")
+    # Restoring empty Git config values via putenv deletes them from the native
+    # Windows environment. Keep the synthetic inputs in a Python mapping only.
+    inherited = dict(
+        os.environ,
+        GIT_DIR="untrusted",
+        GIT_CONFIG_COUNT="1",
+        GIT_CONFIG_KEY_0="core.longpaths",
+        GIT_CONFIG_VALUE_0="false",
+        GITLEAKS_CONFIG="untrusted",
+    )
+    monkeypatch.setattr(os, "environ", inherited)
     env = worker.scan_environment(Path("git"), tmp_path)
     assert "GIT_DIR" not in env
     assert "GITLEAKS_CONFIG" not in env

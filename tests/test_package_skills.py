@@ -15,6 +15,7 @@ from threading import Barrier
 from typing import Any
 
 import _package_library as library_layout
+import compare_portable_layouts
 import package_skills
 import pytest
 import yaml
@@ -296,7 +297,7 @@ def test_export_uses_lock_and_resolves_all_delivered_routes(
     [
         ("  source_mirror:", "  source_mirror: wrong-route\n", "header or title"),
         ("- Source mirror:", "- Source mirror: missing\n", "source route"),
-        ("Before repository work", "[Mandatory agent tools](wrong-route)\n\n", "Mandatory agent tools link"),
+        ("[Agent tools](", "[Agent tools](wrong-route)\n\n", "Agent tools link"),
         (
             "- [Static benchmark results]",
             "- [Static benchmark results](wrong-route)\n",
@@ -430,6 +431,18 @@ def test_package_cli_reports_the_requested_output_parent(
         assert not parent.exists()
 
 
+@pytest.mark.parametrize("object_spec", ["HEAD^{tree}", "HEAD:data/skills_catalog.json"])
+def test_assembly_rejects_non_commit_ids_before_selection(
+    published_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, object_spec: str
+) -> None:
+    revision = package_skills.git_bytes(published_source, "rev-parse", object_spec).decode().strip()
+    output = tmp_path / "invalid.zip"
+    monkeypatch.setattr(package_skills, "selected_rows", lambda *_: pytest.fail("Read from an unverified revision"))
+    with pytest.raises(subprocess.CalledProcessError):
+        package_skills.assemble(published_source, revision, [ENTRY["id"]], output)
+    assert not output.exists()
+
+
 @pytest.mark.parametrize("revision_input", ["HEAD", "abbreviated"])
 def test_assembly_resolves_the_revision_before_recording_it(
     published_source: Path, tmp_path: Path, revision_input: str
@@ -443,6 +456,271 @@ def test_assembly_resolves_the_revision_before_recording_it(
 
     assert package_skills.verify(assembled) == expected
     assert assembled.read_bytes() == exported.read_bytes()
+
+
+@pytest.mark.parametrize("library", [False, True])
+@pytest.mark.parametrize("linux", [False, True])
+def test_rebuild_verifies_selected_package_from_commit(
+    published_source: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    library: bool,
+    linux: bool,
+) -> None:
+    path = tmp_path / "package.zip"
+    report = package_skills.export(published_source, [ENTRY["id"]], path, library=library, linux_cocoindex=linux)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    assert package_skills.main(["verify", str(path), "--rebuild"]) == 0
+    assert json.loads(capsys.readouterr().out) == {**report, "manifest_reproduced": True}
+    assert package_skills.verify(path) == report
+
+
+def test_preflight_checks_only_the_selected_tree_without_export(published_source, monkeypatch, capsys):
+    item = _maintained_fixture(published_source, False)
+    tree = package_skills.git_bytes(published_source, "rev-parse", "HEAD^{tree}").decode().strip()
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    monkeypatch.setattr(package_skills, "assemble", lambda *_args, **_kwargs: pytest.fail("unexpected ZIP"))
+    source = published_source / ORIGINAL
+    source.write_bytes(b"uncommitted change")
+    assert package_skills.main(["preflight", "--tree", tree, "--skill", ENTRY["id"]]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["collection_tree"] == tree and "collection_commit" not in report
+    assert report["scope"] == "maintained_inputs"
+    (row,) = report["skills"]
+    assert row["id"] == ENTRY["id"] and row["files"] == len(item["package_file_sha256"])
+    assert row["original_raw_sha256"] == item["original_raw_sha256"]
+    assert row["bytes"] == sum(len(data) for *_, data in package_skills.snapshot(published_source, tree, OVERLAY))
+    package_skills.git_bytes(published_source, "add", "--", ORIGINAL)
+    changed = package_skills.git_bytes(published_source, "write-tree").decode().strip()
+    with pytest.raises(ValueError, match="committed package bytes"):
+        package_skills.preflight(published_source, changed, [ENTRY["id"]])
+
+
+@pytest.mark.parametrize("layout", ["direct", "library"])
+@pytest.mark.parametrize("linux", [False, True])
+@pytest.mark.parametrize("original", [False, True])
+def test_layout_preflight_matches_export_without_opening_a_zip(
+    published_source, tmp_path, monkeypatch, capsys, layout, linux, original
+):
+    if not original:
+        _maintained_fixture(published_source)
+    tree = package_skills.git_bytes(published_source, "rev-parse", "HEAD^{tree}").decode().strip()
+    package = tmp_path / "verified.zip"
+    ids = [ENTRY["id"]]
+    report = package_skills.export(
+        published_source, ids, package, maintained=not original, library=layout == "library", linux_cocoindex=linux
+    )
+    with package_skills.zipfile.ZipFile(package) as archive:
+        size = sum(item.file_size for item in archive.infolist())
+        raw = archive.read(package_skills.MANIFEST)
+        manifest = json.loads(raw)
+        del manifest["collection_commit"]
+        manifest["collection_tree"] = tree
+        preview = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    monkeypatch.setattr(package_skills.zipfile, "ZipFile", lambda *_a, **_kw: pytest.fail("unexpected ZIP"))
+    args = ["preflight", "--tree", tree, "--skill", ENTRY["id"], "--layout", layout]
+    if original:
+        args.append("--original")
+    assert package_skills.main(args + (["--linux-cocoindex"] if linux else [])) == 0
+    assert json.loads(capsys.readouterr().out) == {
+        "scope": "original_layout" if original else "maintained_layout",
+        "collection_tree": tree,
+        "layout": layout,
+        "linux_cocoindex": linux,
+        "skills": 1,
+        "files": report["files"],
+        "uncompressed_bytes": size,
+        "preview_uncompressed_bytes": size - len(raw) + len(preview),
+        "manifest_sha256": hashlib.sha256(preview).hexdigest(),
+        "checkout_targets": 0,
+    }
+
+
+def test_original_preflight_requires_layout_and_explicit_ids(published_source, monkeypatch, capsys):
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    tree = package_skills.git_bytes(published_source, "rev-parse", "HEAD^{tree}").decode().strip()
+    args = ["preflight", "--tree", tree, "--original"]
+    for options, message in (
+        (["--all-portable", "--layout", "direct"], "explicit"),
+        (["--skill", ENTRY["id"]], "layout"),
+        (["--skill", ENTRY["id"], "--layout", "direct", "--inline"], "maintained"),
+    ):
+        assert package_skills.main(args + options) == 1
+        assert message in capsys.readouterr().err
+
+
+def test_all_portable_preflight_uses_tree_and_reports_repairs(published_source, monkeypatch, capsys):
+    item = _maintained_fixture(published_source)
+    repair = {**item, "skill_id": "checkout-only", "overlay_path": "included/repaired/skills/example"}
+    manifest = package_skills.OVERLAY_MANIFEST
+    path = published_source / manifest
+    path.write_bytes(package_skills.json_bytes({"manifest_version": 1, "skills": [repair, item]}))
+    package_skills.git_bytes(published_source, "-c", "core.autocrlf=false", "add", "--", manifest)
+    tree = package_skills.git_bytes(published_source, "write-tree").decode().strip()
+    path.write_bytes(b"uncommitted")
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    args = ["preflight", "--tree", tree, "--all-portable", "--layout"]
+    for mode, flags in (
+        ("direct", ["direct"]),
+        ("inline", ["direct", "--inline"]),
+        ("library", ["library", "--linux-cocoindex"]),
+    ):
+        assert package_skills.main([*args, *flags]) == 0
+        preview = capsys.readouterr().out
+        report = json.loads(preview)
+        assert report["collection_tree"] == tree and report["skills"] == 1
+        assert report["checkout_only_ids"] == ["checkout-only"]
+        for host in ("Linux", "Windows"):
+            directory = published_source / f"layouts-{host}"
+            directory.mkdir(exist_ok=True)
+            (directory / f"{mode}.json").write_text(preview, encoding="utf-8")
+    assert compare_portable_layouts.compare(published_source, tree) == []
+    with pytest.raises(SystemExit) as conflict:
+        package_skills.main([*args, "direct", "--inline", "--skill", ENTRY["id"]])
+    assert conflict.value.code == 2
+    path.write_bytes(package_skills.json_bytes({"manifest_version": 1, "skills": [repair]}))
+    package_skills.git_bytes(published_source, "-c", "core.autocrlf=false", "add", "--", manifest)
+    empty_tree = package_skills.git_bytes(published_source, "write-tree").decode().strip()
+    assert package_skills.main(["preflight", "--tree", empty_tree, "--all-portable"]) == 1
+    assert "no portable maintained skills" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("bad_path", ["included/improved/skils/example", "included/improved/skills/../example", None])
+def test_portable_selection_refuses_unrecognized_roots(bad_path):
+    with pytest.raises(ValueError, match="overlay path"):
+        package_skills._portable_selection(
+            {"manifest_version": 1, "skills": [{"skill_id": "a", "overlay_path": bad_path}]}
+        )
+
+
+def test_portable_selection_refuses_duplicate_ids_even_across_roots():
+    rows = [{"skill_id": "a", "overlay_path": f"included/{root}/skills/demo"} for root in ("improved", "repaired")]
+    with pytest.raises(ValueError, match="identifier"):
+        package_skills._portable_selection({"manifest_version": 1, "skills": rows})
+
+
+def test_layout_preflight_finds_missing_runtime_in_index_only(published_source):
+    _maintained_fixture(published_source)
+    ids = [ENTRY["id"]]
+    package_skills.git_bytes(published_source, "rm", "--cached", "--", package_skills.RUNTIME_PATHS[0])
+    tree = package_skills.git_bytes(published_source, "write-tree").decode().strip()
+    assert package_skills.preflight(published_source, tree, ids)["skills"]
+    for layout in ("direct", "library"):
+        with pytest.raises(ValueError, match="required package input"):
+            package_skills.preflight(published_source, tree, ids, layout=layout)
+    # A Git pathspec also matches descendants. A directory cannot stand in for the required launcher.
+    launcher = published_source / package_skills.RUNTIME_PATHS[0]
+    launcher.unlink()
+    launcher.mkdir()
+    (launcher / "child.txt").write_bytes(b"fixture")
+    package_skills.git_bytes(published_source, "add", "--", package_skills.RUNTIME_PATHS[0])
+    tree = package_skills.git_bytes(published_source, "write-tree").decode().strip()
+    with pytest.raises(ValueError, match="Package runtime"):
+        package_skills.preflight(published_source, tree, ids, layout="direct")
+    with pytest.raises(ValueError, match="Choose direct or library"):
+        package_skills.preflight(published_source, tree, ids, layout="other")
+    with pytest.raises(ValueError, match="Select a layout"):
+        package_skills.preflight(published_source, tree, ids, linux_cocoindex=True)
+
+
+def test_preflight_refuses_invalid_scope(published_source):
+    git = package_skills.git_bytes
+    tree = git(published_source, "rev-parse", "HEAD^{tree}").decode().strip()
+    for value in ("HEAD", tree[:12], git(published_source, "rev-parse", "HEAD").decode().strip()):
+        with pytest.raises(ValueError, match="tree ID"):
+            package_skills.preflight(published_source, value, [ENTRY["id"]])
+    for ids in ([], [ENTRY["id"], ENTRY["id"]]):
+        with pytest.raises(ValueError, match="distinct"):
+            package_skills.preflight(published_source, tree, ids)
+
+
+def test_preflight_and_export_reject_trailing_undeclared_file(published_source, tmp_path):
+    _maintained_fixture(published_source, False)
+    extra = OVERLAY + "/zzz-unexpected"
+    (published_source / extra).write_bytes(b"extra")
+    _commit_fixture_paths(published_source, [extra])
+    tree = package_skills.git_bytes(published_source, "rev-parse", "HEAD^{tree}").decode().strip()
+    with pytest.raises(ValueError, match="trailing package resource"):
+        package_skills.preflight(published_source, tree, [ENTRY["id"]])
+    output = tmp_path / "invalid.zip"
+    with pytest.raises(ValueError, match="trailing package resource"):
+        package_skills.export(published_source, [ENTRY["id"]], output, maintained=True)
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("split", [False, True])
+def test_overlay_stream_retains_git_order_across_batches(published_source, monkeypatch, split):
+    paths = [ENTRY["mirrored_path"], "artifacts/source-notices", "data"]
+    expected = [file for path in paths for file in package_skills.snapshot(published_source, "HEAD", path)]
+    if split:
+        monkeypatch.setattr(package_skills, "MAX_GIT_PATH_BYTES", max(len(p.encode()) for p in paths) + 3)
+    calls = []
+    snapshot = package_skills.snapshot
+
+    def trace(*args, **kwargs):
+        calls.append(args[2:])
+        return snapshot(*args, **kwargs)
+
+    monkeypatch.setattr(package_skills, "snapshot", trace)
+    items = [{"overlay_path": path} for path in paths]
+    assert list(package_skills._overlay_stream(published_source, "HEAD", items)) == expected
+    assert [p for batch in calls for p in batch] == paths
+    assert len(calls) == (2 if split else 1)
+
+
+@pytest.mark.parametrize("library", [False, True])
+def test_rebuild_maintained_from_historical_provenance(published_source: Path, tmp_path: Path, library: bool) -> None:
+    _maintained_fixture(published_source, True)
+    path = tmp_path / "maintained.zip"
+    report = package_skills.export(published_source, [ENTRY["id"]], path, maintained=True, library=library)
+    assert package_skills.verify(path, rebuild_from=published_source) == {**report, "manifest_reproduced": True}
+
+
+@pytest.mark.parametrize("digest", [None, 42, "a" * 63, "Z" * 64])
+def test_legacy_overlay_identifies_missing_or_invalid_digest(published_source: Path, digest: object) -> None:
+    item = _maintained_fixture(published_source, False)
+    if digest is None:
+        del item["original_raw_sha256"]
+    else:
+        item["original_raw_sha256"] = digest
+    with pytest.raises(ValueError, match="missing or invalid original_raw_sha256"):
+        package_skills.committed_overlay({"manifest_version": 1, "skills": [item]}, ENTRY["id"])
+
+
+@pytest.mark.parametrize("change", ["tree", "readme"])
+def test_standalone_verification_does_not_prove_reproducibility(
+    published_source: Path,
+    tmp_path: Path,
+    change: str,
+) -> None:
+    source, changed = tmp_path / "source.zip", tmp_path / "changed.zip"
+    package_skills.export(published_source, [ENTRY["id"]], source)
+    replacement = b"Different installation guide"
+    with zipfile.ZipFile(source) as original, zipfile.ZipFile(changed, "x") as output:
+        for member in original.infolist():
+            data = original.read(member)
+            if change == "readme" and member.filename == "README.md":
+                data = replacement
+            if member.filename == package_skills.MANIFEST:
+                manifest = json.loads(data)
+                if change == "tree":
+                    tree = package_skills.git_bytes(published_source, "rev-parse", "HEAD^{tree}")
+                    manifest["collection_commit"] = tree.decode().strip()
+                else:
+                    manifest["files"]["README.md"].update(
+                        bytes=len(replacement), sha256=hashlib.sha256(replacement).hexdigest()
+                    )
+                data = package_skills.json_bytes(manifest)
+            output.writestr(member, data)
+    assert "manifest_reproduced" not in package_skills.verify(changed)
+    if change == "tree":
+        with pytest.raises(subprocess.CalledProcessError):
+            package_skills.verify(changed, rebuild_from=published_source)
+    else:
+        with pytest.raises(ValueError, match="recorded commit rebuild"):
+            package_skills.verify(changed, rebuild_from=published_source)
 
 
 def test_assembly_and_verification_use_the_same_manifest_byte_budget(
@@ -707,6 +985,36 @@ def _commit_fixture_paths(root: Path, paths: list[str], executable: str | None =
         )
 
 
+@pytest.mark.parametrize("library", [False, True])
+def test_original_export_keeps_explicit_invocation(published_source, tmp_path, library):
+    source = ENTRY["mirrored_path"] + "/SKILL.md"
+    wrapper = ENTRY["agent_ready_path"]
+    path = published_source / source
+    original = package_skills.git_bytes(published_source, "show", f"HEAD:{source}")
+    path.write_bytes(original.replace(b"---\n", b"---\ndisable-model-invocation: true\n", 1))
+    _commit_fixture_paths(published_source, [source])
+    package = tmp_path / "manual.zip"
+    with pytest.raises(ValueError, match="header"):
+        package_skills.export(published_source, [ENTRY["id"]], package, library=library)
+    entry = dict(ENTRY, frontmatter_keys=["name", "description", "disable-model-invocation"])
+    rendered = package_skills.build_catalog.render_agent_ready_skill(entry, root=published_source)
+    (published_source / wrapper).write_bytes(rendered.encode())
+    _commit_fixture_paths(published_source, [wrapper])
+    report = package_skills.export(published_source, [ENTRY["id"]], package, library=library)
+    assert package_skills.verify(package, rebuild_from=published_source)["manifest_reproduced"]
+    assert package_skills.verify(package) == report
+    with zipfile.ZipFile(package) as archive:
+        skill = json.loads(archive.read(package_skills.MANIFEST))["skills"][0]
+        raw = archive.read(skill["entrypoint"])
+        assert package_skills.parse(raw.decode())[0]["disable-model-invocation"] is True
+        assert b"Use only on explicit request." in raw
+        with zipfile.ZipFile(tmp_path / "stripped.zip", "w") as stripped:
+            stripped.writestr(skill["entrypoint"], raw.replace(b"disable-model-invocation: true\n", b""))
+            stripped.writestr(skill["source_entrypoint"], archive.read(skill["source_entrypoint"]))
+    with zipfile.ZipFile(tmp_path / "stripped.zip") as stripped, pytest.raises(ValueError, match="wrapper"):
+        package_skills._verify_wrapper(stripped, skill, False)
+
+
 def test_export_routes_placeholders_to_the_original_directory(published_source, tmp_path):
     mirror = ENTRY["mirrored_path"]
     source = (
@@ -800,7 +1108,9 @@ def test_export_checks_git_framing_after_the_last_wrapper(published_source, tmp_
     assert not package.exists()
 
 
-def _maintained_fixture(root: Path, historical: bool = False, upstream: str | None = None) -> dict[str, Any]:
+def _maintained_fixture(
+    root: Path, historical: bool = False, upstream: str | None = None, *, manual_only: bool = False
+) -> dict[str, Any]:
     git = package_skills.git_bytes
     digest = package_skills.build_catalog.sha256_normalized_bytes
     current_source = git(root, "show", f"HEAD:{ENTRY['mirrored_path']}/SKILL.md")
@@ -821,6 +1131,8 @@ def _maintained_fixture(root: Path, historical: bool = False, upstream: str | No
         "data/skills_catalog.json": package_skills.json_bytes([current_entry]),
     }
     if historical:
+        if manual_only:
+            original = original.replace(b"---\r\n", b"---\r\ndisable-model-invocation: true\r\n", 1)
         original += b"Historical version.\r\n"
         revision = "d" * 40
         url = f"https://github.com/{upstream or ENTRY['source_repo']}/blob/{revision}/{ENTRY['source_path']}"
@@ -861,6 +1173,7 @@ def _maintained_fixture(root: Path, historical: bool = False, upstream: str | No
         "overlay_path": OVERLAY,
         "overlay_sha256": declared["SKILL.md"],
         "original_path": ORIGINAL,
+        "original_raw_sha256": hashlib.sha256(original).hexdigest(),
         "license": "MIT",
         "license_file_sha256": declared["LICENSE"],
         "performance_status": "unbenchmarked",
@@ -873,6 +1186,23 @@ def _maintained_fixture(root: Path, historical: bool = False, upstream: str | No
         file.write_bytes(data)
     _commit_fixture_paths(root, list(payloads), OVERLAY_SCRIPT)
     return item
+
+
+@pytest.mark.parametrize("library", [False, True])
+@pytest.mark.parametrize("historical", [False, True])
+def test_export_rejects_normalized_original_drift(published_source, tmp_path, library, historical):
+    item = _maintained_fixture(published_source, historical)
+    original = published_source / ORIGINAL
+    raw = original.read_bytes()
+    changed = raw.replace(b"\r\n", b"\n")
+    assert changed != raw
+    assert package_skills.build_catalog.sha256_normalized_bytes(changed) == item["source_file_sha256"]
+    original.write_bytes(changed)
+    _commit_fixture_paths(published_source, [ORIGINAL], OVERLAY_SCRIPT)
+    output = tmp_path / "changed.zip"
+    with pytest.raises(ValueError, match="original provenance bytes"):
+        package_skills.export(published_source, [ENTRY["id"]], output, maintained=True, library=library)
+    assert not output.exists()
 
 
 @pytest.mark.parametrize(
@@ -922,6 +1252,58 @@ def test_maintained_export_preserves_original_source_and_relational_routes(
     assert not (destination / OVERLAY / "untracked.txt").exists()
 
 
+def test_inline_maintained_export_preserves_original_and_resolves_links(published_source, tmp_path):
+    _maintained_fixture(published_source)
+    output = tmp_path / "inline.zip"
+    report = package_skills.export(published_source, [ENTRY["id"]], output, maintained=True, inline=True)
+    assert report["inline"] is True
+    assert package_skills.verify(output, rebuild_from=published_source)["manifest_reproduced"] is True
+    destination = tmp_path / "Moved Ω"
+    assert package_skills.extract(output, destination) == report
+    manifest = json.loads((destination / package_skills.MANIFEST).read_bytes())
+    [skill] = manifest["skills"]
+    entry = destination / skill["entrypoint"]
+    source = destination / skill["maintained_entrypoint"]
+    assert source.read_bytes() == (published_source / OVERLAY / "SKILL.md").read_bytes()
+    link = f"../../../{OVERLAY}/scripts/run.sh"
+    assert f"Follow [the fixture]({link})." in entry.read_text(encoding="utf-8")
+    assert (entry.parent / link).samefile(destination / OVERLAY_SCRIPT)
+    assert (entry.parent / "../../../docs/agent-tools.md").is_file()
+    changed = tmp_path / "changed.zip"
+    with zipfile.ZipFile(output) as original, zipfile.ZipFile(changed, "x") as replacement:
+        for item in original.infolist():
+            if item.filename == package_skills.MANIFEST:
+                continue
+            data = original.read(item)
+            if item.filename == skill["entrypoint"]:
+                data = data.replace(b"Follow", b"Ignore")
+                manifest["files"][item.filename]["sha256"] = hashlib.sha256(data).hexdigest()
+            replacement.writestr(item, data)
+        package_skills.put(replacement, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
+    with pytest.raises(ValueError, match="wrapper"):
+        package_skills.verify(changed)
+
+
+@pytest.mark.parametrize("library,maintained", [(True, True), (True, False), (False, False)])
+def test_inline_rejects_non_direct_or_original_exports(published_source, tmp_path, library, maintained):
+    output = tmp_path / "unsupported.zip"
+    with pytest.raises(ValueError, match="direct maintained"):
+        package_skills.export(
+            published_source, [ENTRY["id"]], output, maintained=maintained, library=library, inline=True
+        )
+    assert not output.exists()
+
+
+def test_inline_relocation_preserves_examples_and_url_suffixes():
+    move = package_skills.citations.inline_body
+    source, entry = "included/improved/skills/demo/SKILL.md", ".agents/skills/demo/SKILL.md"
+    body = "[one](doc.md?q=yes#id) [two](doc.md?q=yes#id) [web](https://example.org) `[example](x)`"
+    assert move(body, source, entry) == body.replace("(doc.md", "(../../../included/improved/skills/demo/doc.md")
+    for bad in (" ", "[x](doc.md) `[code](doc.md)`", "[ref][id]\n\n[id]: doc.md", "[x](/doc.md)"):
+        with pytest.raises(ValueError):
+            move(bad, source, entry)
+
+
 def test_maintained_export_binds_the_renamed_repository_to_the_committed_lock(
     published_source: Path, tmp_path: Path
 ) -> None:
@@ -953,6 +1335,160 @@ def test_maintained_export_requires_exact_committed_overlay(published_source: Pa
     with pytest.raises(ValueError, match="provenance or license"):
         package_skills.export(published_source, [ENTRY["id"]], output, maintained=True)
     assert not output.exists() and not list(tmp_path.glob(".skill-package-*"))
+
+
+@pytest.mark.parametrize("library", [False, True])
+@pytest.mark.parametrize("maintained", [False, True])
+@pytest.mark.parametrize("change", ["link", "layout"])
+def test_project_instructions_must_route_the_installed_package(published_source, tmp_path, library, maintained, change):
+    if maintained:
+        _maintained_fixture(published_source)
+    original, changed = tmp_path / "correct.zip", tmp_path / "wrong-route.zip"
+    package_skills.export(published_source, [ENTRY["id"]], original, maintained=maintained, library=library)
+    with zipfile.ZipFile(original) as clean, zipfile.ZipFile(changed, "x") as altered:
+        manifest = json.loads(clean.read(package_skills.MANIFEST))
+        for item in clean.infolist():
+            if item.filename == package_skills.MANIFEST:
+                continue
+            data = clean.read(item)
+            if item.filename == "AGENTS.md":
+                assert b"(docs/agent-tools.md)" in data
+                assert (b"skill-library/SKILL.md" in data) is library
+                data = (
+                    data.replace(b"docs/agent-tools.md", b"docs/missing.md")
+                    if change == "link"
+                    else package_skills.project_instructions(not library)
+                )
+                manifest["files"][item.filename].update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+            altered.writestr(item, data)
+        package_skills.put(altered, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
+    destination = tmp_path / "installation"
+    with pytest.raises(ValueError, match="project instructions"):
+        package_skills.verify(changed)
+    with pytest.raises(ValueError, match="project instructions"):
+        package_skills.extract(changed, destination)
+    assert not destination.exists()
+
+
+@pytest.mark.parametrize("library", [False, True])
+@pytest.mark.parametrize(
+    ("maintained", "before", "after"),
+    [
+        (True, "[maintained instructions](", "[maintained instructions](../wrong/"),
+        (True, "source_skill_id: ", "source_skill_id: other-"),
+        (False, '  source_mirror: "', '  source_mirror: "../wrong/'),
+        (False, "- Source mirror: `", "- Source mirror: `../wrong/"),
+        (False, "  category:", "  extra: field\n  category:"),
+        (False, "Use this skill when", "Read details; open `wrong` only when needed. Use this skill when"),
+        (False, "- Source commit: `", "- Source commit: `different-"),
+        (False, "  source_skill_id: ", "  source_skill_id: other-"),
+        (False, "[Agent tools](", "[Agent tools](../wrong/"),
+        (False, "[Static benchmark results](", "[Static benchmark results](../wrong/"),
+    ],
+)
+def test_wrong_wrapper_with_matching_digest_is_not_deliverable(
+    published_source: Path, tmp_path: Path, library: bool, maintained: bool, before: str, after: str
+) -> None:
+    if maintained:
+        _maintained_fixture(published_source)
+    original, changed = tmp_path / "correct.zip", tmp_path / "misrouted.zip"
+    package_skills.export(published_source, [ENTRY["id"]], original, maintained=maintained, library=library)
+    with zipfile.ZipFile(original) as clean, zipfile.ZipFile(changed, "x") as altered:
+        manifest = json.loads(clean.read(package_skills.MANIFEST))
+        wrapper = manifest["skills"][0]["entrypoint"]
+        for item in clean.infolist():
+            if item.filename == package_skills.MANIFEST:
+                continue
+            data = clean.read(item)
+            if item.filename == wrapper:
+                assert data.count(before.encode()) == 1
+                data = data.replace(before.encode(), after.encode())
+                manifest["files"][wrapper].update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+            altered.writestr(item, data)
+        package_skills.put(altered, package_skills.MANIFEST, package_skills.json_bytes(manifest), "100644")
+    destination = tmp_path / "installation"
+    with pytest.raises(ValueError, match="wrapper"):
+        package_skills.verify(changed)
+    with pytest.raises(ValueError, match="wrapper"):
+        package_skills.extract(changed, destination)
+    assert not destination.exists()
+
+
+@pytest.mark.parametrize("maintained", [True, False])
+def test_wrapper_verification_accepts_exact_byte_limit(
+    published_source: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, maintained: bool
+) -> None:
+    if maintained:
+        _maintained_fixture(published_source)
+    package = tmp_path / "package.zip"
+    package_skills.export(published_source, [ENTRY["id"]], package, maintained=maintained)
+    with zipfile.ZipFile(package) as archive:
+        skill = json.loads(archive.read(package_skills.MANIFEST))["skills"][0]
+        size = archive.getinfo(skill["entrypoint"]).file_size
+    monkeypatch.setattr(package_skills, "MAX_WRAPPER_BYTES", size)
+    assert package_skills.verify(package)["skills"] == 1
+    monkeypatch.setattr(package_skills, "MAX_WRAPPER_BYTES", size - 1)
+    with pytest.raises(ValueError, match="wrapper"):
+        package_skills.verify(package)
+
+
+def test_original_invocation_ignores_body_and_checks_header_boundary():
+    manual_only = package_skills.build_catalog.manual_invocation
+    header = b"\xef\xbb\xbf---\ndisable-model-invocation: true\n---"
+    assert not manual_only(b"---\nname: example\n---\ndisable-model-invocation: true")
+    assert not manual_only(header.replace(b"true", b"false"))
+    assert manual_only(header + b"\n\xff")
+    with pytest.raises(ValueError, match="boolean"):
+        manual_only(header.replace(b"true", b"'false'"))
+    assert manual_only(header, len(header))
+    with pytest.raises(ValueError, match="oversized"):
+        manual_only(header + b"more\n---\n", len(header))
+
+
+@pytest.mark.parametrize(("library", "inline"), [(False, False), (False, True), (True, False)])
+def test_maintained_invocation_uses_pinned_original(published_source, tmp_path, library, inline):
+    _maintained_fixture(published_source, historical=True, manual_only=True)
+    package = tmp_path / "manual.zip"
+    package_skills.export(published_source, [ENTRY["id"]], package, maintained=True, library=library, inline=inline)
+    with zipfile.ZipFile(package) as archive:
+        skill = json.loads(archive.read(package_skills.MANIFEST))["skills"][0]
+        wrapper = skill["entrypoint"]
+        raw = archive.read(wrapper)
+        assert package_skills.parse(raw.decode())[0]["disable-model-invocation"] is True
+        package_skills._verify_wrapper(archive, skill, True, inline=inline)
+        with zipfile.ZipFile(tmp_path / "stripped.zip", "w") as stripped:
+            stripped.writestr(wrapper, raw.replace(b"disable-model-invocation: true\n", b""))
+            for key in ("maintained_entrypoint", "source_entrypoint"):
+                stripped.writestr(skill[key], archive.read(skill[key]))
+    with zipfile.ZipFile(tmp_path / "stripped.zip") as stripped, pytest.raises(ValueError, match="wrapper"):
+        package_skills._verify_wrapper(stripped, skill, True, inline=inline)
+
+
+def test_wrapper_verification_uses_only_bounded_maintained_frontmatter(published_source, tmp_path, monkeypatch):
+    _maintained_fixture(published_source)
+    package = tmp_path / "package.zip"
+    package_skills.export(published_source, [ENTRY["id"]], package, maintained=True, library=True)
+    with zipfile.ZipFile(package) as archive:
+        skill = json.loads(archive.read(package_skills.MANIFEST))["skills"][0]
+        wrapper = skill["entrypoint"]
+        limit = archive.getinfo(wrapper).file_size
+        with pytest.raises(ValueError, match="wrapper"):
+            package_skills._verify_wrapper(archive, dict(skill, search_description="Different"), True)
+        header, fence, _ = archive.read(skill["maintained_entrypoint"]).partition(b"\n---\n")
+        data = archive.read(wrapper)
+    monkeypatch.setattr(package_skills, "MAX_WRAPPER_BYTES", limit)
+    for extra in (0, 1):
+        padded = header.ljust(limit - len(fence) + extra) + fence + b"Body outside the header budget."
+        with zipfile.ZipFile(tmp_path / "bounded.zip", "w") as fixture:
+            fixture.writestr(wrapper, data)
+            fixture.writestr(skill["maintained_entrypoint"], padded)
+            fixture.writestr(skill["source_entrypoint"], b"Original without a header.")
+        with zipfile.ZipFile(tmp_path / "bounded.zip") as fixture:
+            if extra:
+                with pytest.raises(ValueError, match="wrapper"):
+                    package_skills._verify_wrapper(fixture, skill, True)
+            else:
+                package_skills._verify_wrapper(fixture, skill, True)
 
 
 @pytest.mark.parametrize("defect", ["missing-original", "missing-blob", "wrong-upstream"])
@@ -1005,6 +1541,8 @@ def test_library_cli_installs_a_single_router(published_source, tmp_path, monkey
     manifest = json.loads((install / package_skills.MANIFEST).read_bytes())
     assert manifest["schema_version"] == 3
     assert manifest["routing_version"] == 3
+    router_text = (install / library_layout.ROUTER).read_text(encoding="utf-8")
+    assert "disable-model-invocation: true" in router_text and "explicitly requests that skill" in router_text
     [skill] = manifest["skills"]
     alias = "example-maintained" if maintained else "example-skill"
     assert skill["entrypoint"] == f"library/skills/{alias}/SKILL.md"
@@ -1022,10 +1560,51 @@ def test_library_cli_installs_a_single_router(published_source, tmp_path, monkey
     assert ("Check maintained instructions." if maintained else ENTRY["description"]) in page
 
     command = [sys.executable, "-I", "-B", str(install / "library/find")]
+    for path in ("README.md", library_layout.ROUTER):
+        assert "--details" in (install / path).read_text(encoding="utf-8")
+        guidance = (install / path).read_text(encoding="utf-8")
+        assert "Start with unfiltered" in guidance and "--focused" in guidance
+        assert "--offset 3" in guidance
+        assert "nonempty filtered list can omit" in guidance
+        assert "--explain" in (install / path).read_text(encoding="utf-8")
     for args in (["--id", skill["id"]], ["--task", "maintained" if maintained else "portable"]):
         result = subprocess.run([*command, *args], cwd=tmp_path, check=True, capture_output=True, timeout=15)
         assert json.loads(result.stdout) == {
             "matches": [{"entrypoint": skill["entrypoint"], "preview": skill["preview"]}],
+            "more": False,
+        }
+        full = subprocess.run([*command, *args, "--details"], cwd=tmp_path, check=True, capture_output=True, timeout=15)
+        focused = subprocess.run([*command, *args, "--focused"], cwd=tmp_path, capture_output=True, timeout=15)
+        if args[0] == "--id":
+            assert focused.returncode == 2 and not focused.stdout
+            assert "--task" in json.loads(focused.stderr)["error"]
+        else:
+            assert focused.returncode == 0
+            assert json.loads(focused.stdout) == json.loads(result.stdout)
+        explained = subprocess.run(
+            [*command, *args, "--details", "--explain"], cwd=tmp_path, capture_output=True, timeout=15
+        )
+        if args[0] == "--task":
+            later = subprocess.run(
+                [*command, *args, "--offset", "1"], cwd=tmp_path, check=True, capture_output=True, timeout=15
+            )
+            assert json.loads(later.stdout) == {"matches": [], "more": False}
+            assert explained.returncode == 0
+            payload = json.loads(explained.stdout)
+            overlap = payload["matches"][0].pop("overlap")
+            assert overlap["missing"] == 0 and overlap["scope"] + overlap["instructions_only"] == 1
+            assert payload == json.loads(full.stdout)
+        else:
+            assert explained.returncode == 2 and not explained.stdout
+            assert "--task" in json.loads(explained.stderr)["error"]
+        assert json.loads(full.stdout) == {
+            "matches": [
+                {
+                    "entrypoint": skill["entrypoint"],
+                    "id": skill["id"],
+                    "description": skill["search_description"],
+                }
+            ],
             "more": False,
         }
     assert not list(install.rglob("__pycache__"))
@@ -1068,6 +1647,55 @@ def test_directory_sorts_splits_and_quotes_descriptions():
     for field, value in (("category", "# Bad"), ("preview", "`"), ("preview", "x" * 145), ("preview", None)):
         with pytest.raises(ValueError, match="category or preview"):
             library_layout.directory([{**rows[0], field: value}])
+
+
+def test_router_keeps_discovery_paths_within_context_budget():
+    router = library_layout.directory([])[library_layout.ROUTER]
+    assert len(router) <= 900
+    for path in ("docs/agent-tools.md", "docs/benchmark-results.md", "README.md", "library/index.md"):
+        assert f"(../../../{path})".encode() in router
+    assert b"../../../library/skills/<name>/SKILL.md" in router
+    assert b"python -I -B library/find --task" in router
+    assert b"--id" in router
+
+
+@pytest.mark.parametrize(
+    ("name", "digest"),
+    [
+        ("PREVIOUS_FOCUSED_INSTRUCTIONS", "ae77c746fa9255c07bbaacd483e7c880d7cd3c2f4923591096e41a66d09bcb88"),
+        ("EXPANDED_INSTRUCTIONS", "826ab89d576014de9f6bbc2ce64e8c91175d4c6946447ded1bde227a794b594b"),
+        ("FOCUSED_INSTRUCTIONS", "bcd55e1df2ba5d7a0fc809f4d37a630e165d9ff0e86f174e716fe280fa83d3a1"),
+    ],
+)
+def test_previous_focused_library_rebuilds(published_source, tmp_path, monkeypatch, name, digest):
+    legacy = tmp_path / "legacy.zip"
+    # Give the fixture its own pinned launcher so verification selects the older help and router.
+    launcher = "tools/_installed_search.py"
+    source = b"# historical focused launcher fixture\n"
+    (published_source / launcher).write_bytes(source)
+    _commit_fixture_paths(published_source, [launcher])
+    monkeypatch.setitem(library_layout._FOCUSED_SEARCH, "library/find/__main__.py", hashlib.sha256(source).hexdigest())
+    instructions = getattr(library_layout, name)
+    assert hashlib.sha256(instructions.encode()).hexdigest() == digest
+    with monkeypatch.context() as previous:
+        previous.setattr(library_layout, "FOCUSED_INSTRUCTIONS", instructions)
+        if name == "PREVIOUS_FOCUSED_INSTRUCTIONS":
+            previous.setattr(library_layout, "FOCUSED_HELP", library_layout.PREVIOUS_FOCUSED_HELP)
+        report = package_skills.export(published_source, None, legacy, library=True)
+    assert package_skills.verify(legacy, rebuild_from=published_source) == {**report, "manifest_reproduced": True}
+    install = tmp_path / "legacy"
+    assert package_skills.extract(legacy, install) == report
+    assert (install / library_layout.ROUTER).read_bytes() == instructions.encode()
+    assert "--offset" not in (install / "README.md").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("router", [library_layout.LegacyRouter.PAGED, library_layout.LegacyRouter.PRE_CHOICE])
+def test_previous_paged_router_rebuilds_without_changing_instructions(published_source, tmp_path, monkeypatch, router):
+    path = tmp_path / "previous.zip"
+    with monkeypatch.context() as previous:
+        previous.setattr(library_layout, "INSTRUCTIONS", router.value)
+        report = package_skills.export(published_source, None, path, library=True)
+    assert package_skills.verify(path, rebuild_from=published_source) == {**report, "manifest_reproduced": True}
 
 
 @pytest.mark.parametrize("version", [1, 2])
@@ -1159,6 +1787,9 @@ def test_export_pins_checkout_citations_and_replays_adjusted_bytes(published_sou
     document.parent.mkdir(exist_ok=True)
     document.write_bytes(source)
     _commit_fixture_paths(published_source, [name, package_skills.OVERLAY_MANIFEST])
+    tree = package_skills.git_bytes(published_source, "write-tree").decode().strip()
+    with pytest.raises(ValueError, match="required package input"):
+        package_skills.preflight(published_source, tree, [ENTRY["id"]], layout="library" if library else "direct")
     output = tmp_path / "cited.zip"
     with pytest.raises(ValueError, match="required package input"):
         package_skills.export(published_source, [ENTRY["id"]], output, library=library, maintained=True)
@@ -1170,8 +1801,12 @@ def test_export_pins_checkout_citations_and_replays_adjusted_bytes(published_sou
     document.write_bytes(b"Uncommitted content")
     outcome = package_skills.export(published_source, [ENTRY["id"]], output, library=library, maintained=True)
     copy = f"{OVERLAY}/provenance/checkout/references/readme.md"
+    tree = package_skills.git_bytes(published_source, "write-tree").decode().strip()
+    summary = package_skills.preflight(published_source, tree, [ENTRY["id"]], layout="library" if library else "direct")
+    assert summary["checkout_targets"] == 1
     with zipfile.ZipFile(output) as archive:
         manifest = json.loads(archive.read(package_skills.MANIFEST))
+        assert summary["uncompressed_bytes"] == sum(entry.file_size for entry in archive.infolist())
         assert manifest["schema_version"] == 4 and manifest["library"] is library
         assert report not in manifest["files"]
         raw = package_skills.git_bytes(published_source, "show", f"HEAD:{name}")
@@ -1193,11 +1828,52 @@ def test_export_pins_checkout_citations_and_replays_adjusted_bytes(published_sou
     assert (destination / copy).read_bytes() == raw
 
 
+@pytest.mark.parametrize("library", [False, True])
+def test_missing_link_rejected_even_with_matching_package_hashes(published_source, tmp_path, library):
+    item = _maintained_fixture(published_source)
+    name = f"{OVERLAY}/references/start.md"
+    source = b"[run][tool]\n\n[tool]: ../scripts/Run.sh?mode=demo#start\n"
+    document = published_source / name
+    document.parent.mkdir(exist_ok=True)
+    document.write_bytes(source)
+    item["package_file_sha256"]["references/start.md"] = package_skills.build_catalog.sha256_normalized_bytes(source)
+    (published_source / package_skills.OVERLAY_MANIFEST).write_bytes(
+        package_skills.json_bytes({"manifest_version": 1, "skills": [item]})
+    )
+    _commit_fixture_paths(published_source, [name, package_skills.OVERLAY_MANIFEST])
+    tree = package_skills.git_bytes(published_source, "write-tree").decode().strip()
+    output = tmp_path / "broken.zip"
+    with pytest.raises(ValueError, match=r"references/start.md.*scripts/Run.sh"):
+        package_skills.preflight(published_source, tree, [ENTRY["id"]], layout="library" if library else "direct")
+    with pytest.raises(ValueError, match=r"references/start.md.*scripts/Run.sh"):
+        package_skills.export(published_source, [ENTRY["id"]], output, library=library, maintained=True)
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("target", ["missing.md", "images/Logo.svg", "images/missing%20file.svg"])
+def test_archive_checks_links_without_checkout_copies(tmp_path, target):
+    name = f"{OVERLAY}/SKILL.md"
+    image = f"{OVERLAY}/images/logo.svg"
+    with zipfile.ZipFile(tmp_path / "links.zip", "w") as archive:
+        archive.writestr(image, b"")
+        archive.writestr(name, f"![diagram]({target})")
+        with pytest.raises(ValueError, match="Missing package link"):
+            package_skills.citations.verify(archive, {name: {}, image: {}}, {OVERLAY}, "a" * 40, copies=False)
+
+
+def test_link_inventory_handles_directories_escaped_names_and_html():
+    available = package_skills.citations.destinations([f"{OVERLAY}/images/one two.svg"])
+    data = b"[all](images/) ![one](images/one%20two.svg?q#image) `[example](missing.md)`"
+    assert package_skills.citations.render(OVERLAY, OVERLAY + "/SKILL.md", data, "a" * 40, available) == (data, set())
+    with pytest.raises(ValueError, match="Missing package link"):
+        package_skills.citations.render(OVERLAY, OVERLAY + "/SKILL.md", b'<img src="absent.svg">', "a" * 40, available)
+
+
 def test_checkout_citations_leave_code_policy_and_remote_links_alone():
     safe = (
         b"[policy](../../../../docs/agent-tools.md)\n[site](https://example.org)\n`[sample](../../../../docs/file.md)`"
     )
-    assert package_skills.citations.render(OVERLAY, OVERLAY + "/SKILL.md", safe, "a" * 40) == (safe, set())
+    assert package_skills.citations.render(OVERLAY, OVERLAY + "/SKILL.md", safe, "a" * 40, set()) == (safe, set())
     for ambiguous in (
         b"[doc](../../../../docs/file.md)\n" + safe,
         b"[doc][id]\n\n[id]: ../../../../docs/file.md",
@@ -1205,7 +1881,122 @@ def test_checkout_citations_leave_code_policy_and_remote_links_alone():
         b"[doc](../../../../unrelated/file.txt)",
     ):
         with pytest.raises(ValueError, match="citation"):
-            package_skills.citations.render(OVERLAY, OVERLAY + "/SKILL.md", ambiguous, "a" * 40)
+            package_skills.citations.render(OVERLAY, OVERLAY + "/SKILL.md", ambiguous, "a" * 40, set())
+
+
+def test_tree_lookup_keeps_preview_and_export_identities_separate(published_source, monkeypatch, capsys, tmp_path):
+    _maintained_fixture(published_source)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    git = package_skills.git_bytes
+    tree = git(published_source, "write-tree").decode().strip()
+    commit = git(published_source, "rev-parse", "HEAD").decode().strip()
+    manifest = "data/improved_skills_manifest.json"
+    changed = json.loads((published_source / manifest).read_bytes())
+    del changed["skills"][0]["original_raw_sha256"]
+    (published_source / manifest).write_bytes(package_skills.json_bytes(changed))
+    git(published_source, "-c", "core.autocrlf=false", "add", "--", manifest)
+    invalid = git(published_source, "write-tree").decode().strip()
+    assert tree != invalid
+    assert package_skills.main(["find", "--tree", tree, "--maintained", "--task", "fixture"]) == 0
+    page = json.loads(capsys.readouterr().out)
+    assert page["collection_tree"] == tree and "collection_commit" not in page
+    assert page["matches"][0]["id"] == ENTRY["id"]
+    metadata = package_skills.find(published_source, ENTRY["id"], tree=tree)
+    assert metadata["collection_tree"] == tree and "collection_commit" not in metadata
+    assert metadata["matches"] == package_skills.find(published_source, ENTRY["id"])["matches"]
+    with pytest.raises(ValueError, match="original_raw_sha256"):
+        package_skills.find(published_source, ENTRY["id"], tree=invalid)
+    for wrong in ("", "HEAD", tree[:12], commit):
+        with pytest.raises(ValueError, match="tree ID"):
+            package_skills.find(published_source, ENTRY["id"], tree=wrong)
+    destination = tmp_path / "unpublished.zip"
+    assert (
+        package_skills.main(
+            ["export", "--expect-commit", tree, "--skill", ENTRY["id"], "--maintained", "--output", str(destination)]
+        )
+        == 1
+    )
+    assert not destination.exists()
+
+
+def _compatibility_fixture(root: Path, **overrides: str) -> str:
+    _maintained_fixture(root, True)
+    evidence = "artifacts/research/fixture/outcomes.json"
+    path = root / evidence
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b'{"rendered": false}\n')
+    record = {
+        "skill_dir_sha256": ENTRY["skill_dir_sha256"],
+        "note": "The quasar renderer rejects the old argument.",
+        "evidence": evidence,
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        **overrides,
+    }
+    table = "data/skill_compatibility.json"
+    (root / table).write_text(json.dumps({ENTRY["id"]: record}), encoding="utf-8")
+    _commit_fixture_paths(root, [evidence, table])
+    (root / table).write_text("uncommitted", encoding="utf-8")
+    return record["note"]
+
+
+@pytest.mark.parametrize("library", [False, True])
+def test_compatibility_reaches_original_search_and_export_without_affecting_ranking(
+    published_source, tmp_path, library
+):
+    root = published_source
+    note = _compatibility_fixture(root)
+    (match,) = package_skills.find(root, ENTRY["id"])["matches"]
+    assert match["compatibility"] == note
+    assert package_skills.find(root, "portable output", task=True)["matches"][0]["compatibility"] == note
+    assert "compatibility" not in package_skills.find(root, ENTRY["id"], maintained=True)["matches"][0]
+    assert package_skills.find(root, "quasar")["matches"] == []
+    archive = tmp_path / "example.zip"
+    package_skills.export(root, [ENTRY["id"]], archive, library=library)
+    install = tmp_path / "installed"
+    package_skills.extract(archive, install)
+    manifest = json.loads((install / package_skills.MANIFEST).read_bytes())
+    (skill,) = manifest["skills"]
+    assert note in (install / skill["entrypoint"]).read_text(encoding="utf-8")
+    assert note.encode() not in (install / skill["source_entrypoint"]).read_bytes()
+    if library:
+        for options in (["--id", ENTRY["id"]], ["--task", "portable output", "--details", "--explain"]):
+            output = subprocess.check_output([sys.executable, "-I", "-B", "library/find", *options], cwd=install)
+            assert json.loads(output)["matches"][0]["compatibility"] == note
+        assert not package_skills._installed_search.search(install, "quasar", exact=False, limit=1)["matches"]
+        for replacement in ("Everything works", None):
+            if replacement:
+                skill["compatibility"] = replacement
+            else:
+                del skill["compatibility"]
+            (install / package_skills.MANIFEST).write_text(json.dumps(manifest), encoding="utf-8")
+            with pytest.raises(ValueError, match="compatibility"):
+                package_skills._installed_search.search(install, ENTRY["id"], exact=True, limit=1)
+
+
+def test_previous_paged_launcher_stays_verifiable():
+    files = {path: {"git_blob": "f" * 40, "sha256": digest} for path, digest in library_layout._PAGED_SEARCH.items()}
+    assert library_layout.verify_search_program(files) is library_layout.SearchVersion.PAGED
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"skill_dir_sha256": "1" * 64},
+        {"sha256": "0" * 64},
+        {"note": "first\nsecond"},
+        {"note": "x" * 241},
+        {"evidence": "data/skills_catalog.json"},
+    ],
+)
+def test_compatibility_requires_matching_source_and_evidence(published_source, change, tmp_path):
+    _compatibility_fixture(published_source, **change)
+    assert not package_skills.find(published_source, ENTRY["id"], offset=1)["matches"]
+    with pytest.raises(ValueError, match="compatibility"):
+        package_skills.find(published_source, ENTRY["id"])
+    output = tmp_path / "invalid.zip"
+    with pytest.raises(ValueError, match="compatibility"):
+        package_skills.export(published_source, [ENTRY["id"]], output)
+    assert not output.exists()
 
 
 def test_find_and_export_bind_the_same_committed_package(published_source, tmp_path, monkeypatch, capsys):
@@ -1222,6 +2013,7 @@ def test_find_and_export_bind_the_same_committed_package(published_source, tmp_p
     assert result["mirror_risk"] == "likely_non_working"
     assert result["maintained"] == {
         "install_name": "example-maintained",
+        "description": "Check maintained instructions.",
         "entrypoint": f"{OVERLAY}/SKILL.md",
         "performance_status": "unbenchmarked",
     }
@@ -1263,6 +2055,39 @@ def test_lookup_rejects_mismatched_metadata(published_source, path):
         package_skills.find(published_source, "example")
 
 
+def test_distinct_grouping_preserves_rank_and_provenance():
+    matches = [{"id": name, "source_repo": name} for name in ("b", "c", "a", "d", "e")]
+    digests = {"a": "x", "b": "x", "c": "y", "d": "x", "e": "z"}
+    assert package_skills._distinct_instructions(matches, digests) == [
+        {**matches[0], "same_instruction_ids": ["a", "d"]},
+        {**matches[1], "same_instruction_ids": []},
+        {**matches[4], "same_instruction_ids": []},
+    ]
+    assert all("same_instruction_ids" not in row for row in matches)
+
+
+def test_distinct_requires_task_before_reading_sources(tmp_path):
+    with pytest.raises(ValueError, match="--distinct requires --task"):
+        package_skills.find(tmp_path, "parser", distinct=True)
+
+
+@pytest.mark.parametrize("maintained", [False, True])
+def test_distinct_cli_uses_the_selected_variant(published_source, monkeypatch, capsys, maintained):
+    _maintained_fixture(published_source)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    args = ["find", "--task", "fixture" if maintained else "portable"]
+    if maintained:
+        args.append("--maintained")
+    assert package_skills.main(args) == 0
+    original = json.loads(capsys.readouterr().out)
+    assert package_skills.main([*args, "--distinct"]) == 0
+    grouped = json.loads(capsys.readouterr().out)
+    assert grouped["total"] == grouped["matched_entries"] == 1
+    assert grouped["matches"][0].pop("same_instruction_ids") == []
+    del grouped["matched_entries"]
+    assert grouped == original
+
+
 def test_task_lookup_reads_only_committed_variant_and_reports_the_original_audit(published_source, monkeypatch, capsys):
     _maintained_fixture(published_source)
     monkeypatch.setattr(package_skills, "ROOT", published_source)
@@ -1281,14 +2106,24 @@ def test_task_lookup_reads_only_committed_variant_and_reports_the_original_audit
     assert package_skills.find(published_source, "portable", task=True, offset=1)["matches"] == []
 
 
-@pytest.mark.parametrize("maintained", [False, True])
-def test_task_lookup_rejects_source_drift(published_source, maintained):
+def test_keyword_lookup_uses_the_same_maintained_description_as_task_search(published_source):
+    _maintained_fixture(published_source)
+    (published_source / OVERLAY / "SKILL.md").write_bytes(b"Unpublished changes")
+    assert package_skills.find(published_source, "instructions")["total"] == 0
+    keyword = package_skills.find(published_source, "instructions", maintained=True)
+    task = package_skills.find(published_source, "instructions", maintained=True, task=True)
+    assert keyword["total"] == 1 and keyword["matches"] == task["matches"]
+    assert keyword["matches"][0]["description"] == ENTRY["description"]
+
+
+@pytest.mark.parametrize(("maintained", "task"), [(False, True), (True, True), (True, False)])
+def test_instruction_lookup_rejects_source_drift(published_source, maintained, task):
     _maintained_fixture(published_source)
     path = (OVERLAY if maintained else ENTRY["mirrored_path"]) + "/SKILL.md"
     (published_source / path).write_bytes(b"Changed after recording\n")
     _commit_fixture_paths(published_source, [path])
     with pytest.raises(ValueError, match="Instruction digest"):
-        package_skills.find(published_source, "test", task=True, maintained=maintained)
+        package_skills.find(published_source, "test", task=task, maintained=maintained)
 
 
 @pytest.mark.parametrize("query", ["", "  ", "X" * 4097], ids=["missing", "blank", "overlong"])
@@ -1302,3 +2137,190 @@ def test_git_path_batches_preserve_groups_and_count_utf8(monkeypatch):
     assert list(package_skills._path_batches([("a", "b"), ("c",), ("d",)])) == [["a", "b"], ["c", "d"]]
     with pytest.raises(ValueError, match="argument budget"):
         list(package_skills._path_batches([("é" * 4,)]))
+
+
+@pytest.mark.parametrize(("library", "inline"), [(False, False), (False, True), (True, False)])
+def test_recover_verified_source(published_source, tmp_path, monkeypatch, capsys, library, inline):
+    import _package_recovery
+
+    item = _maintained_fixture(published_source, historical=True)
+    package = tmp_path / "maintained.zip"
+    identifier = ENTRY["id"]
+    package_skills.export(published_source, [identifier], package, maintained=True, library=library, inline=inline)
+    original = (published_source / ORIGINAL).read_bytes()
+    expected = b"   " + original.replace(b"\r\n", b"\n").rstrip(b"\n") + b"\n\n"
+    record = {
+        "source": item["source_url"],
+        "catalog_sha256": hashlib.sha256(original).hexdigest(),
+        "upstream_sha256": hashlib.sha256(expected).hexdigest(),
+        "upstream_git_blob": hashlib.sha1(
+            package_skills.git_blob_header(len(expected)) + expected, usedforsecurity=False
+        ).hexdigest(),
+        "upstream_bytes": len(expected),
+        "spaces": [[1, 3, 0]],
+        "final_newlines": 2,
+    }
+    recipes = tmp_path / "reviewed.json"
+    monkeypatch.setattr(_package_recovery, "RECORDS", recipes)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    output = tmp_path / "Recovered 例.md"
+    args = ["recover", str(package), "--skill", identifier, "--output", str(output)]
+    for key in ("source", "catalog_sha256", "upstream_sha256", "upstream_git_blob", "upstream_bytes"):
+        recipes.write_bytes(json.dumps({identifier: {**record, key: "different"}}).encode())
+        assert package_skills.main(args) == 1
+        assert not output.exists()
+        assert not list(tmp_path.glob(".skill-recovery-*"))
+    recipes.write_bytes(json.dumps({identifier: record}).encode())
+    assert package_skills.main([*args[:-1], str(published_source / "copy.md")]) == 1
+    assert not (published_source / "copy.md").exists()
+    capsys.readouterr()
+    assert package_skills.main(args) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["recovery"]["upstream_sha256"] == record["upstream_sha256"]
+    assert report["recovery"]["upstream_git_blob"] == record["upstream_git_blob"]
+    assert report["sha256"] == hashlib.sha256(package.read_bytes()).hexdigest()
+    assert output.read_bytes() == expected
+    output.write_bytes(b"existing")
+    assert package_skills.main(args) == 1
+    assert output.read_bytes() == b"existing"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"spaces": [[True, 1, 0]]},
+        {"spaces": [[1, True, 0]]},
+        {"spaces": [[1, 0, 0]]},
+        {"spaces": [[1, 1, -1]]},
+        {"spaces": [[1, 1, 0], [1, 1, 0]]},
+        {"spaces": [[2, 1, 0], [1, 1, 0]]},
+        {"spaces": [[3, 1, 0]]},
+        {"spaces": [[1, 3, 0]]},
+        {"spaces": [[1, 1]]},
+        {"spaces": {}},
+        {"upstream_bytes": True},
+        {"upstream_bytes": 10**12},
+        {"final_newlines": True},
+        {"final_newlines": 3},
+        {"spaces": []},
+    ],
+)
+def test_recovery_rejects_ambiguous_or_oversized_edits(change):
+    from _package_recovery import _restore
+
+    with pytest.raises(ValueError):
+        _restore(b"x\ny\n", {"upstream_bytes": 6, "final_newlines": 1, "spaces": [[1, 1, 1]], **change})
+
+
+def test_recovery_preserves_non_line_break_bytes():
+    from _package_recovery import _restore
+
+    expected = "\talpha\u2028beta\n  Ω\n".encode()
+    assert (
+        _restore(
+            "\talpha\u2028beta\r\nΩ\r\n".encode(),
+            {"upstream_bytes": len(expected), "final_newlines": 1, "spaces": [[2, 2, 0]]},
+        )
+        == expected
+    )
+
+
+def test_recovery_records_reproduce_reviewed_files(tmp_path):
+    import _package_recovery
+
+    records = json.loads(_package_recovery.RECORDS.read_bytes())
+    manifest = json.loads((package_skills.ROOT / package_skills.OVERLAY_MANIFEST).read_bytes())
+    items = {item["skill_id"]: item for item in manifest["skills"]}
+    assert len(records) == 19
+    with zipfile.ZipFile(tmp_path / "sources.zip", "w") as archive:
+        for identifier, record in records.items():
+            item = items[identifier]
+            assert record["catalog_sha256"] == item["original_raw_sha256"]
+            path = item["original_path"]
+            archive.writestr(path, (package_skills.ROOT / path).read_bytes())
+            skill = {"id": identifier, "immutable_source_url": item["source_url"], "source_entrypoint": path}
+            result, _ = _package_recovery.recover(archive, [skill], identifier)
+            assert len(result) == record["upstream_bytes"]
+            assert (
+                hashlib.sha1(package_skills.git_blob_header(len(result)) + result, usedforsecurity=False).hexdigest()
+                == record["upstream_git_blob"]
+            )
+            assert package_skills.build_catalog.sha256_normalized_bytes(result) == item["source_file_sha256"]
+            if "makefile-generator" in identifier:
+                assert result.splitlines()[442].startswith(b"   \t")
+
+
+@pytest.mark.parametrize("library", [False, True])
+def test_tree_discovery_matches_exported_payload_without_claiming_a_commit(
+    published_source, tmp_path, monkeypatch, library
+):
+    import qualify_worker_discovery as discovery
+
+    _maintained_fixture(published_source)
+    tree = package_skills.git_bytes(published_source, "rev-parse", "HEAD^{tree}").decode().strip()
+    package = tmp_path / "verified.zip"
+    ids = [ENTRY["id"]]
+    package_skills.export(published_source, ids, package, maintained=True, library=library)
+    installed = tmp_path / "installed"
+    package_skills.extract(package, installed)
+    monkeypatch.setattr(discovery, "ROOT", published_source)
+    monkeypatch.setattr(package_skills.zipfile, "ZipFile", lambda *_a, **_kw: pytest.fail("unexpected ZIP"))
+    preview = tmp_path / "preview"
+    source = discovery.TreePreview(tree, tuple(ids), library)
+    result = discovery.prepare_layout(source, preview)
+    assert result["collection_tree"] == tree and "collection_commit" not in result
+    check = package_skills.preflight(published_source, tree, ids, layout="library" if library else "direct")
+    assert check["manifest_sha256"] == result["manifest_sha256"]
+    assert check["preview_uncompressed_bytes"] == result["uncompressed_bytes"]
+    assert check["manifest_sha256"] == hashlib.sha256((preview / package_skills.MANIFEST).read_bytes()).hexdigest()
+    assert discovery.report(result, b"worker", {})["scope"] == "offline_tree_discovery"
+    expected = json.loads((installed / package_skills.MANIFEST).read_bytes())
+    del expected["collection_commit"]
+    expected["collection_tree"] = tree
+    assert json.loads((preview / package_skills.MANIFEST).read_bytes()) == expected
+    for name in expected["files"]:
+        assert (installed / name).read_bytes() == (preview / name).read_bytes()
+
+
+def test_layout_digest_detects_equal_size_generator_drift(published_source, monkeypatch):
+    _maintained_fixture(published_source)
+    tree = package_skills.git_bytes(published_source, "rev-parse", "HEAD^{tree}").decode().strip()
+    ids = [ENTRY["id"]]
+    original = package_skills.preflight(published_source, tree, ids, layout="direct")
+    assert package_skills.preflight(published_source, tree, ids, layout="direct") == original
+    monkeypatch.setattr(package_skills, "PACKAGE_SETUP", package_skills.PACKAGE_SETUP.swapcase())
+    changed = package_skills.preflight(published_source, tree, ids, layout="direct")
+    assert original.pop("manifest_sha256") != changed.pop("manifest_sha256")
+    assert original == changed
+
+
+def test_tree_discovery_rejects_changed_staged_manifest(published_source, tmp_path, monkeypatch):
+    import qualify_worker_discovery as discovery
+
+    _maintained_fixture(published_source)
+    tree = package_skills.git_bytes(published_source, "rev-parse", "HEAD^{tree}").decode().strip()
+    monkeypatch.setattr(discovery, "ROOT", published_source)
+    render = package_skills._render_layout
+    destination = tmp_path / "preview"
+
+    def changed(*args, **kwargs):
+        summary = render(*args, **kwargs)
+        path = destination / package_skills.MANIFEST
+        path.write_bytes(path.read_bytes()[:-1] + b" ")
+        return summary
+
+    monkeypatch.setattr(package_skills, "_render_layout", changed)
+    with pytest.raises(ValueError, match="manifest differs"):
+        discovery.prepare_layout(discovery.TreePreview(tree, (ENTRY["id"],), False), destination)
+
+
+def test_tree_discovery_rejects_commit_and_duplicate_selection(published_source, tmp_path, monkeypatch):
+    import qualify_worker_discovery as discovery
+
+    monkeypatch.setattr(discovery, "ROOT", published_source)
+    commit = package_skills.git_bytes(published_source, "rev-parse", "HEAD").decode().strip()
+    ids = (ENTRY["id"],)
+    with pytest.raises(ValueError, match="tree"):
+        discovery.prepare_layout(discovery.TreePreview(commit, ids, False), tmp_path / "commit")
+    with pytest.raises(ValueError, match="distinct"):
+        discovery.prepare_layout(discovery.TreePreview(commit, ids + ids, False), tmp_path / "duplicate")

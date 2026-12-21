@@ -6,8 +6,7 @@ license: MIT
 
 # API contracts
 
-Apply the repository's [mandatory agent tools](../../../../docs/agent-tools.md)
-and controlling instructions before relevant work. Original catalog text remains
+Original catalog text remains
 in `provenance/`. This experimental overlay has no measured agent-efficacy claim.
 
 Start from the consumers, published schema, supported versions and failure
@@ -52,11 +51,42 @@ and distinguishes JSON syntax errors from schema failures. It assumes an already
 bounded, JSON-only ingress; it is not a server, authentication layer or universal
 error handler. Adapt its 400/422 choice to the established application contract.
 
-For Go's streaming decoder, read [decode-json.go](references/decode-json.go).
-One `Decode` call reads the next value, not necessarily the entire request.
-The reference enforces a byte budget and checks for EOF after one typed value.
-Unknown-field and domain validation policies remain the caller's responsibility.
-The server retains ownership of closing the request body.
+In Go, [DecodeJSON](references/decode-json.go) bounds the body and checks
+for EOF after one value. A type error can leave some fields populated.
+A second document or an over-budget tail can fail after the first value
+has decoded. Never pass a live record or a shallow copy with shared maps
+or slices as the destination. Decode into a fresh request type, validate
+it, then apply the accepted fields in one write.
+
+This helper for create requests uses the same package and imports `errors`,
+`net/http` and `strings`. Decoding through `&draft` keeps top-level
+`null` distinguishable from a record. The example requires a nonblank
+title and a positive page count.
+
+```go
+type CreateBook struct {
+	Title string
+	Pages int
+}
+
+func readBook(w http.ResponseWriter, r *http.Request, limit int64) (*CreateBook, error) {
+	var draft *CreateBook
+	if err := DecodeJSON(w, r, &draft, limit); err != nil {
+		return nil, err
+	}
+	if draft == nil || strings.TrimSpace(draft.Title) == "" || draft.Pages < 1 {
+		return nil, errors.New("invalid book")
+	}
+	return draft, nil
+}
+```
+
+Keep the original decoding error so the HTTP layer can recognize
+`*http.MaxBytesError`. The server closes the body. Choose unknown-field,
+case and duplicate-name policies separately. For partial updates, track
+field presence before merging with stored values. Test a valid object
+followed by another value or excess whitespace and verify that storage
+is unchanged.
 
 Verify ordinary success as well as malformed input, authorization boundaries,
 duplicate or replayed operations, and failure responses relevant to the change.

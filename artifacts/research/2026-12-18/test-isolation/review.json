@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "prior_candidate_tree": "f10ac3d283703e417114f7be9df0c61e8594cf08",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "73d9182b5a73ad91d02a0b78429ad359c902175c1d3660f711147cefd28e18b8",
+    "included/improved/skills/property-testing-current/SKILL.md": "5befa61597208c5cdfcdbb8e944dd10f4f7787fa339418fd2ec1e406e4dc2ef0",
+    "included/improved/skills/tdd-workflow-current/SKILL.md": "cd8e3481e9b141f8cac85d1bf521a00c4b905a5c376a3d1c75161194a59d7aff",
+    "included/improved/skills/mutation-testing-current/SKILL.md": "4e64d808afc95941e5e1676a0bea072639fbaa440a0145d2a1f6326b47998ea3",
+    "included/improved/skills/pytest-required-cases/SKILL.md": "21c8ca2b0d6a1ed55ad473bb6158d6c97417b585fc4ed59baf6791a7fce214b1"
+  },
+  "prior_sha256": {
+    "data/improved_skills_manifest.json": "9238b4d42b66446a152ff5513aba7f629d657df9a7d8a7c4a0fc0d1d25c3819d",
+    "included/improved/skills/property-testing-current/SKILL.md": "7fb7125829b6947dbbb83b78717493c01f13d00d81ec57cfe9f71f83eaaa24cc",
+    "included/improved/skills/tdd-workflow-current/SKILL.md": "8061eef4ea64d3a86db072b1baf881185d1018cc11236fd5894aa22800105f34",
+    "included/improved/skills/mutation-testing-current/SKILL.md": "930c7644dfd44b251db8f2888f50391a624a65dc89bed5d8b3479604266c83bc",
+    "included/improved/skills/pytest-required-cases/SKILL.md": "f8dcce4b84b505b8adc93055a74f9a4a9704e50029676a878d42ae5deed22337"
+  },
+  "artifacts": {
+    "README.md": "d642976188dd90f80232fd13fcfe0c3ebe9c2315aa8b303cff3ce9143f155fbc",
+    "results.json": "5c8b7186601afcae8eb6b47e781c789a11bf0bfe52add1d257017e1c97b02689",
+    "cases.py": "02fbaa0cf5539ed265d17c483ef05207cb50e46175f5ba666950b40c86efc490",
+    "check.py": "6d788af78891cb8cdb031bac22aa17343eccf6dc465669ff1deb9d3bf226fc43"
+  },
+  "sources": [
+    {
+      "native_url": "https://docs.pytest.org/en/stable/how-to/parametrize.html",
+      "native_result_sha256": "e3879c2be54c97f2405a70f0c7271574ca4a3ed33de3b9a16491a78780719d05",
+      "provider_version": "0.9.6+catalog.portable1"
+    }
+  ],
+  "model_attempts": 0
+}

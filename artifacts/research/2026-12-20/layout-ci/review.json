@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "60de55e15fac463dbdb32ce2bb6b0dfe58edd5f0",
+  "source_sha256": {
+    ".github/workflows/offline-validation.yml": "63b8909bb9e0b0e772d96e64f633c99cdfb49f95dee44fd7a25d35a2f275302a",
+    "tools/compare_portable_layouts.py": "b6cc3b425447c1b868c25aac17ff003fe5b219de4f1081731ed516854e6801f7",
+    "tests/test_compare_portable_layouts.py": "47cca9ebc41f625fc9a4aa21fa57d410273fec36bb004a47dfa3a2e74d79fb8f",
+    "tests/test_package_skills.py": "a404a94b53cd3e80a349b1715b2e7678843e7624ae6b01b7acb49c859ab5397f",
+    "tests/test_agent_tool_policy.py": "f6f5fd702c15ecaefc832da78ba902f9adab1cd4cb929af29b9b061d6874dcc8",
+    "tests/test_coverage_bundle.py": "f1d085819b29756e17bcc085899c1a4a89fe978af91164f9ac8c4e28a6175186",
+    "tools/package_skills.py": "036786dbb994510d38361fd085720a4220058e2440a75c55b8471f667671087c"
+  },
+  "artifacts": {
+    "outcomes.json": "69bd9e2d201993f4e3a252a47386ce540fb1eaa5e5746cd40154c5cf8875ec7c"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_agent_tool_policy.py tests/test_coverage_bundle.py tests/test_compare_portable_layouts.py tests/test_package_skills.py",
+  "platforms": {
+    "Windows": {
+      "passed": 310,
+      "skipped": 1
+    },
+    "Linux": {
+      "passed": 311
+    }
+  },
+  "scope": "Windows skipped one POSIX extraction test that passed on Linux. Both hosts used Python 3.14.10 in independent local checkouts. Ran the producer shell commands with the staged tree in place of HEAD. All three reports matched across hosts, including the library with the Linux runtime. The comparison command accepted both sets and rejected an altered digest and a missing report in separate trials. To repeat on a committed tree, run the portable preview step on both hosts and place the reports in layouts-Linux and layouts-Windows under a common directory. Pass that directory and the full tree ID to tools/compare_portable_layouts.py. Tree changes affect digests. Hosted Actions, artifact transfer and model efficacy remain unverified."
+}

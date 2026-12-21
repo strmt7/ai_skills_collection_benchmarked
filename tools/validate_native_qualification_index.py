@@ -23,6 +23,27 @@ HISTORY = "data/native_qualification_history.json"
 DOCUMENT_BYTE_LIMIT = 16 * 1024**2
 
 
+def review_sources(review: dict[str, Any]) -> dict[str, str]:
+    """Read legacy path maps or explicit file records without merging conflicting declarations."""
+    if "source_records" not in review:
+        legacy = review.get("source_sha256")
+        if not isinstance(legacy, dict):
+            raise ValueError("A review requires artifact and source inventories")
+        return legacy
+    rows = review["source_records"]
+    if "source_sha256" in review or not isinstance(rows, list) or not rows:
+        raise ValueError("Expected one nonempty source inventory")
+    sources = {}
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"path", "sha256"} or not isinstance(row["path"], str):
+            raise ValueError("Expected source records with a path and SHA-256 digest")
+        path = row["path"]
+        if path in sources:
+            raise ValueError("Repeated source record")
+        sources[path] = row["sha256"]
+    return sources
+
+
 def qualification_sections(
     index: dict[str, Any], load_history: Callable[[str], dict[str, Any]]
 ) -> tuple[list[Any], list[Any]]:
@@ -140,13 +161,13 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
                 del reviews[name]
             return path, source_digests
         value = read(path, expected_digest)
-        if not isinstance(value.get("artifacts"), dict) or not isinstance(value.get("source_sha256"), dict):
+        if not isinstance(value.get("artifacts"), dict):
             raise ValueError("A review requires artifact and source inventories")
-        for source, digest in value["source_sha256"].items():
+        source_digests = review_sources(value)
+        for source, digest in source_digests.items():
             require_digest(relative_path(source), digest)
         for artifact, digest in value["artifacts"].items():
             check_digest(checked_path(path.parent, artifact), digest)
-        source_digests = value["source_sha256"]
         if remaining_reviews[name]:
             reviews[name] = (expected_digest, source_digests)
         return path, source_digests

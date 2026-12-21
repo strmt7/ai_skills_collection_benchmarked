@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "tested_source_tree": "97269c08ea5e375f0bb9ac07adc7dbb6011e923b",
+  "source_sha256": {
+    "data/improved_skills_manifest.json": "40db341f3878e29821a97a82a9c36cbbab9fa0c629b610f40b3115bab0089663",
+    "docs/development-status.md": "46c8a9f5f42073f56ad835e9f210db9f1aa00f82ddccda99d603ef2047f6161e",
+    "included/improved/skills/azure-cosmos-container/SKILL.md": "c6a176f6abdf3949f29a1b1a93c9f8cb5e78636bab1561f3268d9852a5555c88",
+    "included/improved/skills/azure-cosmos-container/scripts/setup_cosmos_container.py": "0a200a9af055a93140b1acbcaae0d424d7d89881df39ad3a8d1dacdf183b1081",
+    "tests/test_azure_cosmos_overlay.py": "079e08bc67172de2a59bfe9c4ed399f3a744e3453e593a64a10ff98198393574"
+  },
+  "artifacts": {
+    "tests.json": "f5fb9361641a872ee22a21ba2ab90c30f436ba52dbe4847643f14bd3fb068b38",
+    "README.md": "7b4f2800450cd2a423017d590fd331095604b4e2f7a51c57a6d0bcf981476350",
+    "compare.py": "41342fe371658b76f41a984b48a252c5b93c44cf4c96a9b97f04a2c28925dd5e",
+    "upstream.json": "9f706a544d6448358c9257d129375936ec32efd2dcd2ecfa2eb77e18722a4e72",
+    "observed.json": "0454fca554a8cc38c1c594300133c96e4619339af5665b5af5463067ba3bdec3",
+    "wheels.json": "c84dbec604962cb4266260d03738b2769f3c5e8f34b9752f813ae1411eeb0e0a",
+    "requirements.txt": "12fa4cd94068d00863b7c3c5c7873cb9b512c988d03616277b1512c50e0db02f"
+  },
+  "suite": "python -B -m pytest -q followed by the modules listed in tests.json",
+  "python": "3.14.10",
+  "platforms": {
+    "Windows": {
+      "passed": 154
+    },
+    "Linux": {
+      "passed": 154
+    }
+  },
+  "skipped_on_both": [],
+  "scope": "Read-only inspection rejects all six creation options before opening a client. The earlier eight SDK cases reproduced identical local transport observations on Windows and Linux with azure-cosmos 4.17.1 and 4.17.2 and azure-core 1.41.0. No Azure service or model was used."
+}

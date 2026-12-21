@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "4703a18ad0c19318bf7deb5cc0337843282a6b1f",
+  "source_sha256": {
+    "tools/report_publisher_cohort.py": "795a834c285f91061506d4ea757638f0e0127c048f2d716cb5900371c28456f6",
+    "tests/test_report_publisher_cohort.py": "8d694576a73c1f69b3359324bca71e5902d61e96e693e20f680a7e67e95640ba",
+    "docs/recognized-skill-benchmarks.md": "9a747ec4265418256def08a38b66b00e8e996b906649abba4e8f7d4b2922de49",
+    "tests/test_swe_skills_bench_aggregate.py": "5cafbb6b006c18927416be0b3c576877b6d8e2b70961421b802d5dcd53afbbdd",
+    "tests/test_grade_swe_skills_submission.py": "a528afc8908ead7cbccf155509ca180846949c8d998b571982b74d704f5d90b3",
+    "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5",
+    "artifacts/research/2026-11-13/cohort-execution-preflight/matrix.json": "20b5e30a1b5105a72488349773fb29f46f7b63b8d750af2a7a4c58b70afb36fa",
+    "artifacts/research/2026-12-01/publisher-cohort-status/source-topology.json": "62f2204b6e51314e20df448f1e5c6e8d7cbf1dd513954f987dc1407a1c324b46"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_report_publisher_cohort.py tests/test_swe_skills_bench_aggregate.py tests/test_grade_swe_skills_submission.py",
+  "platforms": {
+    "Windows": {
+      "passed": 125
+    },
+    "Linux": {
+      "passed": 125
+    }
+  },
+  "publisher_config_sha256": "f658aca6273493e179b592e650341bc2cf76b1c48002633e592ab68c6cef212b",
+  "publisher_revision": "4d3450d9216a590a8726fcb3604b5143daca776b",
+  "planned_order": {
+    "overall": {
+      "tasks": 12,
+      "position_counts": {
+        "default": [
+          4,
+          4,
+          4
+        ],
+        "karpathy": [
+          4,
+          4,
+          4
+        ],
+        "collection": [
+          4,
+          4,
+          4
+        ]
+      },
+      "earlier_than": {
+        "default": {
+          "karpathy": 6,
+          "collection": 6
+        },
+        "karpathy": {
+          "default": 6,
+          "collection": 6
+        },
+        "collection": {
+          "default": 6,
+          "karpathy": 6
+        }
+      }
+    },
+    "by_evaluators": [
+      {
+        "ordered_evaluators": [
+          {
+            "level": "L2",
+            "method": "unit_test"
+          }
+        ],
+        "tasks": 9,
+        "position_counts": {
+          "default": [
+            3,
+            2,
+            4
+          ],
+          "karpathy": [
+            3,
+            3,
+            3
+          ],
+          "collection": [
+            3,
+            4,
+            2
+          ]
+        },
+        "earlier_than": {
+          "default": {
+            "karpathy": 4,
+            "collection": 4
+          },
+          "karpathy": {
+            "default": 5,
+            "collection": 4
+          },
+          "collection": {
+            "default": 5,
+            "karpathy": 5
+          }
+        }
+      },
+      {
+        "ordered_evaluators": [
+          {
+            "level": "L1",
+            "method": "build_check"
+          },
+          {
+            "level": "L2",
+            "method": "unit_test"
+          }
+        ],
+        "tasks": 3,
+        "position_counts": {
+          "default": [
+            1,
+            2,
+            0
+          ],
+          "karpathy": [
+            1,
+            1,
+            1
+          ],
+          "collection": [
+            1,
+            0,
+            2
+          ]
+        },
+        "earlier_than": {
+          "default": {
+            "karpathy": 2,
+            "collection": 2
+          },
+          "karpathy": {
+            "default": 1,
+            "collection": 2
+          },
+          "collection": {
+            "default": 1,
+            "karpathy": 1
+          }
+        }
+      }
+    ]
+  },
+  "scope": "Verified selected declarations against the original publisher YAML on Windows and Linux. Recomputed positions and pairwise precedence from the selection and native evaluator sequences. All 36 modified declarations were rejected. Scheduled positions only. No execution order or performance measured."
+}

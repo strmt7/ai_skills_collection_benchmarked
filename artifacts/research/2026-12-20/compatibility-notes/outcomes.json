@@ -1,0 +1,41 @@
+{
+  "layouts": {
+    "layouts": {
+      "direct": {
+        "checkout_targets": 0,
+        "files": 75,
+        "manifest_sha256": "5dd689b23283958fc465dd5b752c0bcac0ca4611eeab8f16ad96c53e9eb713bc",
+        "preview_uncompressed_bytes": 3117386,
+        "skills": 1,
+        "uncompressed_bytes": 3117388
+      },
+      "library": {
+        "checkout_targets": 0,
+        "files": 80,
+        "manifest_sha256": "cd94d0e50a7833be760c63b68cd289cd8f98036f667d587f270e6e58d3d81be7",
+        "preview_uncompressed_bytes": 3141841,
+        "skills": 1,
+        "uncompressed_bytes": 3141843
+      }
+    },
+    "note": "Matplotlib 3.11.2 rejects labels in boxplot. Use tick_labels. The histogram example needs SciPy. Reload saved dark styles to check for five missing colors.",
+    "original": "k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md",
+    "tree": "763e0e7334666fedbfb25b23bf1d0581df1057b6"
+  },
+  "previous": {
+    "tree": "7058f3420abcbc63c3ad1a45420d6d9c04a70314",
+    "file_digests": "918cfdd9cef4b653ed520e2738d9c9cd2269ed5da68ac25ba23ab7ff50087751",
+    "matching_files": 461,
+    "matching_original_manifests": 2
+  },
+  "parity": {
+    "tree": "763e0e7334666fedbfb25b23bf1d0581df1057b6",
+    "exact_ids": 53,
+    "aliases": 53,
+    "external_queries": 64,
+    "external_selection": "First 64 SKILLRET test query IDs by SHA256, no labels scored",
+    "nonempty_second_pages": 115,
+    "differences": []
+  },
+  "training_outcomes_sha256": "2538ad393715673c7719aef0b46eb74f898b696d079153b8991aa0999759c1cd"
+}

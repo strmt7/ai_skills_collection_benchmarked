@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "collection_source_revision": "513d6f6223924c2e05d534a9f62de498f3203b26",
+  "scope": "Assemble ordered SWE-Skills-Bench evidence and replay native build and pytest verification from the original bytes.",
+  "source_sha256": {
+    "artifacts/research/2026-12-01/publisher-aggregate/native-controls.json": "8f5a3e336f609933f34e459a76f2294446835dbce34bd4bb6a9f22445a961383",
+    "docs/publisher-aggregate.md": "1c32755ef2cf9e248603aad5da161c2e75d34d988897f8f626cebaf5804c2e9e",
+    "tests/test_swe_skills_bench_aggregate.py": "5cafbb6b006c18927416be0b3c576877b6d8e2b70961421b802d5dcd53afbbdd",
+    "tools/_catalog_publication.py": "feec38f004048b745d6c99b97069a8fa0d7ee94a2589ac72caf194761d5384fa",
+    "tools/_trial_collection_manifest.py": "caba5161682dc02b71321130a5bb01be0afa0431ba4d8b396f97cd4d5ccda1a2",
+    "tools/_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+    "tools/report_publisher_cohort.py": "6d575ae7636148a6a497eda9bea145d9876fc010c02c21b680895b213b9d77a1",
+    "tools/transfer_benchmark_submission.py": "287815902b201e3692072be9f6917dc98069f1c60ef7b20c24633f437d6ac381",
+    "tools/verify_swe_skills_bench_aggregate.py": "3189da9e780ab0dc578f48e9823267525bd737d5580addfa28cebf393030f194",
+    "tools/verify_swe_skills_bench_build_result.py": "63730569f2ea84fbe48b0223b04fb1484dc3d0942fb1f0b2d90585d3bf36f884",
+    "tools/verify_swe_skills_bench_pytest_result.py": "5be8a98a5d477e4c8964b869abc6d98e95f3f47f2839dd0f57e8d6ecb356b899"
+  },
+  "artifacts": {},
+  "replay": {
+    "input_sha256": "8f5a3e336f609933f34e459a76f2294446835dbce34bd4bb6a9f22445a961383",
+    "source_sha256": "3189da9e780ab0dc578f48e9823267525bd737d5580addfa28cebf393030f194",
+    "task": "component/aggregate/fractional-unit",
+    "rejected": [
+      "stage-1/execution.json",
+      "stage-1/inventory.json",
+      "stage-1/stderr.native",
+      "stage-1/stdout.native",
+      "stage-2/console.native",
+      "stage-2/inventory.json",
+      "stage-2/pytest.xml.native",
+      "stage-2/execution.json"
+    ],
+    "receipt_sha256": "a7b27f9ca7b342c97f56affac1bcbf4a7f93c378cfe05ef3b975b5024094eeb8",
+    "summary": 0.833
+  },
+  "controls": [
+    "The historical version 1 receipt accepted the original score after individual edits to seven raw inputs outside its admission scope. Version 2 rejected changes to every listed native input, including the added pytest execution record.",
+    "The retained fractional CPU example reproduced the original ordered publisher summary. Its pytest execution record uses the retained exit code and an explicit ordinary completion for this control.",
+    "The synthetic timeout contributes zero to the build stage. The synthetic pytest-only control preserves the test score without adding a build.",
+    "A contradictory pytest exit code failed even with newly calculated receipt and execution hashes. A failed assembly left no destination or staging directory."
+  ],
+  "reproduction": "python -m pytest -q -n 0 tests/test_swe_skills_bench_aggregate.py",
+  "limitations": [
+    "Component controls exercise replay. They cannot establish runtime identity, launch provenance, actual execution order or independent model efficacy.",
+    "The complete publisher project runs and counted model attempts remain pending. A legacy admission has no native replay claim."
+  ]
+}

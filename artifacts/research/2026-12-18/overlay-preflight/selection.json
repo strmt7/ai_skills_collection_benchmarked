@@ -1,0 +1,246 @@
+{
+  "scope": "maintained_inputs",
+  "collection_tree": "f06fba8d2a5f7131fa9c43585c9d0112fc20c73d",
+  "skills": [
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-api-design-skill-md",
+      "files": 7,
+      "bytes": 22014,
+      "original_raw_sha256": "de3be9cde47bd707b2a8af79254915ed03bfcd1b2aeb187f1d889597e8cbb76d"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md",
+      "files": 7,
+      "bytes": 26435,
+      "original_raw_sha256": "952e95fd7e8d0b17f13835dde8067d7dd2abd019e6e17821d5ebf913113c589e"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-bun-runtime-skill-md",
+      "files": 3,
+      "bytes": 6564,
+      "original_raw_sha256": "b93720b74ea93e870ca87418f490f939b16e4cddace7fb3c97d2fa21398cc985"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md",
+      "files": 6,
+      "bytes": 17693,
+      "original_raw_sha256": "f856f758c97fb62ddbfbd75d4570e03bf4ed04c258d13756fecdb313a04cc8d9"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md",
+      "files": 5,
+      "bytes": 17574,
+      "original_raw_sha256": "8cfa22c35e5370c1f85400921d27e259cc99ba67a890625412bf2fc650a1d038"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md",
+      "files": 5,
+      "bytes": 15507,
+      "original_raw_sha256": "49a5a10975860bb2d7e3c4e260ff19b6580e43f5fbc7770b32dece02dde48e49"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md",
+      "files": 5,
+      "bytes": 16768,
+      "original_raw_sha256": "f3d3984ea3d05a632379408dfe91974ab0c7d890e0a86115650b48b47274cbfc"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+      "files": 6,
+      "bytes": 22903,
+      "original_raw_sha256": "dd04a1c02503036ee7f4d649c9b7b75d2e6954a94d6f464faedfa992701d1978"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md",
+      "files": 5,
+      "bytes": 8284,
+      "original_raw_sha256": "f65da15aabeb9dca7ae08525739e72ab16e79a78ff4004f7cab6ad2de1c2a79b"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+      "files": 5,
+      "bytes": 8252,
+      "original_raw_sha256": "c83c4c9d60d30d508bbd2bf0c6ffa724b5fdac679addd4828b268892dc39dc1b"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+      "files": 4,
+      "bytes": 19503,
+      "original_raw_sha256": "e9507695657b05f26dd62127f1d6ff58e4015d624df65dd4d7e07f6470317393"
+    },
+    {
+      "id": "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+      "files": 5,
+      "bytes": 10125,
+      "original_raw_sha256": "6d4a399d856207297168cc03f3f8c90d4085ff14566bb928af3c97d9a31f2650"
+    },
+    {
+      "id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md",
+      "files": 26,
+      "bytes": 197240,
+      "original_raw_sha256": "99e7ae998f87bb6a54ee543f84539efe8e1bc46a9da3bb7a8ed584d1f5c96428"
+    },
+    {
+      "id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md",
+      "files": 5,
+      "bytes": 29372,
+      "original_raw_sha256": "485a62c648f2a163fe479948409bd4b146dd3b47712f742452efadeab6dcbe3a"
+    },
+    {
+      "id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md",
+      "files": 7,
+      "bytes": 121349,
+      "original_raw_sha256": "247b0e81a1e3815fc80fbbc2551a243d4042223d3ce46a84b3c548dff34ba8f4"
+    },
+    {
+      "id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+      "files": 10,
+      "bytes": 79069,
+      "original_raw_sha256": "e4e4f7968dfd00359897414f4718959459d7e1c2e5a011caf43b455852b33675"
+    },
+    {
+      "id": "anthropics-skills-skills-mcp-builder-skill-md",
+      "files": 11,
+      "bytes": 61104,
+      "original_raw_sha256": "0f4592dcb53cf2b5d6b7febee6b4152018b565551a1c29e3c612f57b218ab295"
+    },
+    {
+      "id": "anthropics-skills-skills-skill-creator-skill-md",
+      "files": 6,
+      "bytes": 55742,
+      "original_raw_sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf"
+    },
+    {
+      "id": "anthropics-skills-skills-webapp-testing-skill-md",
+      "files": 9,
+      "bytes": 27505,
+      "original_raw_sha256": "4f50750c77f8c7972da336df8ac892943745a3fdbd739c55a8627949839cd340"
+    },
+    {
+      "id": "composio-community-support-skills-qa-response-skill-md",
+      "files": 3,
+      "bytes": 6021,
+      "original_raw_sha256": "b74954fe239796f8d28c0f189311b7cb7c7a6131660df07da9c8f916edb21538"
+    },
+    {
+      "id": "k-dense-ai-scientific-agent-skills-scientific-skills-optimize-for-gpu-skill-md",
+      "files": 7,
+      "bytes": 52279,
+      "original_raw_sha256": "4b78e472412220006b7639f437c69cde89029912607f616df37c4f1a75c8abed"
+    },
+    {
+      "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-cosmos-py-skill-md",
+      "files": 8,
+      "bytes": 52469,
+      "original_raw_sha256": "230a61ff491af2378b96c37e728810766d7a64ca749c4ed2234bf4cef9e1e43d"
+    },
+    {
+      "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md",
+      "files": 7,
+      "bytes": 23035,
+      "original_raw_sha256": "9afca2d824bd3cb66950d689df72368dda2baa699099435eee065b3854b5e372"
+    },
+    {
+      "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md",
+      "files": 7,
+      "bytes": 26477,
+      "original_raw_sha256": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368"
+    },
+    {
+      "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md",
+      "files": 4,
+      "bytes": 10898,
+      "original_raw_sha256": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742"
+    },
+    {
+      "id": "microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md",
+      "files": 4,
+      "bytes": 8665,
+      "original_raw_sha256": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043"
+    },
+    {
+      "id": "microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md",
+      "files": 6,
+      "bytes": 16188,
+      "original_raw_sha256": "c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a"
+    },
+    {
+      "id": "microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md",
+      "files": 6,
+      "bytes": 16982,
+      "original_raw_sha256": "62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69"
+    },
+    {
+      "id": "trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md",
+      "files": 4,
+      "bytes": 27506,
+      "original_raw_sha256": "fef9189249c46d08d5172f7010e0d83ae8dc104cc3d07714a909dd12f9e92e79"
+    },
+    {
+      "id": "trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md",
+      "files": 5,
+      "bytes": 29679,
+      "original_raw_sha256": "24d6ac24476bd5f554e78dd0f6f73f781d1478b2a220989d78a8dc1283701ac5"
+    },
+    {
+      "id": "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+      "files": 5,
+      "bytes": 37760,
+      "original_raw_sha256": "e8cd955e7a413f3c14632d166a9544a9c5de99cf6f690c692ac901ebbf336794"
+    },
+    {
+      "id": "trailofbits-skills-plugins-trailmark-skills-genotoxic-skill-md",
+      "files": 5,
+      "bytes": 41514,
+      "original_raw_sha256": "ae4431f2721039851eebda99fadbbfaa58d887769ed06657ea9232d3c248723a"
+    },
+    {
+      "id": "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md",
+      "files": 15,
+      "bytes": 103067,
+      "original_raw_sha256": "748d1dff560f05c2c0867c13d87e85fdd2cdbb6041970ac6df5db918f8f6024b"
+    },
+    {
+      "id": "zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md",
+      "files": 5,
+      "bytes": 39763,
+      "original_raw_sha256": "a7365901325753daf319c138cb192904e0b6f03a38f6617f62530955dce35220"
+    },
+    {
+      "id": "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md",
+      "files": 5,
+      "bytes": 41749,
+      "original_raw_sha256": "d87dd408f9f3a909898e8b8a039be653ac0135462605bc7ea8133df352b57e4f"
+    },
+    {
+      "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+      "files": 4,
+      "bytes": 17287,
+      "original_raw_sha256": "e29260b01cad5684547130558d5a15b07b4a77f781e73fcabfde7902aaa5d085"
+    },
+    {
+      "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md",
+      "files": 3,
+      "bytes": 9655,
+      "original_raw_sha256": "85b32e7dd4ddb8f936a7f8c880df0ceff0954e55e93ac88095e4415b52ccb95a"
+    },
+    {
+      "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+      "files": 4,
+      "bytes": 23052,
+      "original_raw_sha256": "df0c0abbbd0e6a01811d1b1d10d8fa7a8a19ce73afdc9432d24843f62649cdd2"
+    },
+    {
+      "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+      "files": 4,
+      "bytes": 25825,
+      "original_raw_sha256": "b304a8c503af32644f97a889c5545ee4f90e91980462ad4ce33fee3dea6f414f"
+    },
+    {
+      "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md",
+      "files": 3,
+      "bytes": 10503,
+      "original_raw_sha256": "752b24a8a06b3df1ce35598a789af92a72b61ecbb3c73e69d9af38708015d903"
+    }
+  ]
+}

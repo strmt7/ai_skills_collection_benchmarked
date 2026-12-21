@@ -1,0 +1,59 @@
+{
+  "before": {
+    "direct": {
+      "mutations": {
+        "schema_version": "accepted",
+        "image_id": "accepted",
+        "lease_seconds": "accepted",
+        "cpu_count": "accepted",
+        "memory_bytes": "accepted",
+        "repository_executable": "accepted",
+        "container_id": "rejected"
+      },
+      "unchanged_package_free_receipt": true,
+      "report_sha256": "eb1b99c0e98f9dab9b962111b8716537c5147bfd1fc060d66519b55c9a4d05ca"
+    },
+    "library": {
+      "mutations": {
+        "schema_version": "accepted",
+        "image_id": "accepted",
+        "lease_seconds": "accepted",
+        "cpu_count": "accepted",
+        "memory_bytes": "accepted",
+        "repository_executable": "accepted",
+        "container_id": "rejected"
+      },
+      "unchanged_package_free_receipt": true,
+      "report_sha256": "c9ce460b86c6f9144c30bca7dfe4548ecf982f1298d2e634c464391633b25bce"
+    }
+  },
+  "after": {
+    "direct": {
+      "mutations": {
+        "schema_version": "rejected",
+        "image_id": "rejected",
+        "lease_seconds": "rejected",
+        "cpu_count": "rejected",
+        "memory_bytes": "rejected",
+        "repository_executable": "rejected",
+        "container_id": "rejected"
+      },
+      "unchanged_package_free_receipt": true,
+      "report_sha256": "eb1b99c0e98f9dab9b962111b8716537c5147bfd1fc060d66519b55c9a4d05ca"
+    },
+    "library": {
+      "mutations": {
+        "schema_version": "rejected",
+        "image_id": "rejected",
+        "lease_seconds": "rejected",
+        "cpu_count": "rejected",
+        "memory_bytes": "rejected",
+        "repository_executable": "rejected",
+        "container_id": "rejected"
+      },
+      "unchanged_package_free_receipt": true,
+      "report_sha256": "c9ce460b86c6f9144c30bca7dfe4548ecf982f1298d2e634c464391633b25bce"
+    }
+  },
+  "procedure": "On Windows, run read_worker with no package and with request captures enabled against the retained clean halves of the direct and library recordings. Compare each receipt with the archived package_free result. On separate copies set schema_version to 2.0, image_id to unknown, lease_seconds to 180, cpu_count to true, memory_bytes to 2147483648, repository_executable to false or container_id to null."
+}

@@ -1,0 +1,5 @@
+# Focused retrieval study
+
+Compare the existing default and optional focused mode unchanged, on both 4,096-request groups from the earlier SkillRet training study. Retain every query and all corpus documents, including documents with empty instructions. Verify all publisher file digests, the ordered representative roster and every default top-ten relevance mask against the earlier evidence. Report differences explicitly if reproduction fails. Compute recall, nDCG, first-choice hits, complete coverage and total misses at three and five. Count abstentions separately. Neither group is an untouched holdout. This study cannot measure true negatives, model performance or task completion.
+
+Use the current ranker with postings restricted to the union of query words and adjacent pairs. Keep full field lengths and document frequencies. Use the existing focused condition on the complete ranking before truncation. No parameter tuning, query filtering or new recommendations to enable this by default based on these results. Keep instructions as inert data. Record only hashed query identities and outcome masks.

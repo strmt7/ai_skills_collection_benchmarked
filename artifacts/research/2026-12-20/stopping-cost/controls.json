@@ -1,0 +1,311 @@
+{
+  "plan_sha256": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5",
+  "unchanged_default_report": true,
+  "report_sha256": "62932b2d70c7ba363766c953e669f4387fe59be38294d7ce103ccbd50bb0bc4d",
+  "previous_tree": "60be186dfcbf5fc8bee9a9efacd501f42762a674",
+  "unchanged_prior_fields": true,
+  "equal_task_bounds": {
+    "1": {
+      "default": {
+        "attempts": {
+          "lower": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "input_tokens": {
+          "lower": {
+            "numerator": 991978,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 991978,
+            "denominator": 3
+          }
+        },
+        "output_tokens": {
+          "lower": {
+            "numerator": 35449,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 35449,
+            "denominator": 3
+          }
+        }
+      },
+      "improved": {
+        "attempts": {
+          "lower": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "input_tokens": {
+          "lower": {
+            "numerator": 1034546,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 1034546,
+            "denominator": 3
+          }
+        },
+        "output_tokens": {
+          "lower": {
+            "numerator": 11482,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 11482,
+            "denominator": 1
+          }
+        }
+      },
+      "karpathy": {
+        "attempts": {
+          "lower": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "input_tokens": {
+          "lower": {
+            "numerator": 303753,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 303753,
+            "denominator": 1
+          }
+        },
+        "output_tokens": {
+          "lower": {
+            "numerator": 31255,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 31255,
+            "denominator": 3
+          }
+        }
+      }
+    },
+    "2": {
+      "default": {
+        "attempts": {
+          "lower": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "input_tokens": {
+          "lower": {
+            "numerator": 991978,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 991978,
+            "denominator": 3
+          }
+        },
+        "output_tokens": {
+          "lower": {
+            "numerator": 35449,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 35449,
+            "denominator": 3
+          }
+        }
+      },
+      "improved": {
+        "attempts": {
+          "lower": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "input_tokens": {
+          "lower": {
+            "numerator": 1034546,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 1034546,
+            "denominator": 3
+          }
+        },
+        "output_tokens": {
+          "lower": {
+            "numerator": 11482,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 11482,
+            "denominator": 1
+          }
+        }
+      },
+      "karpathy": {
+        "attempts": {
+          "lower": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "input_tokens": {
+          "lower": {
+            "numerator": 303753,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 303753,
+            "denominator": 1
+          }
+        },
+        "output_tokens": {
+          "lower": {
+            "numerator": 31255,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 31255,
+            "denominator": 3
+          }
+        }
+      }
+    },
+    "3": {
+      "default": {
+        "attempts": {
+          "lower": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "input_tokens": {
+          "lower": {
+            "numerator": 991978,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 991978,
+            "denominator": 3
+          }
+        },
+        "output_tokens": {
+          "lower": {
+            "numerator": 35449,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 35449,
+            "denominator": 3
+          }
+        }
+      },
+      "improved": {
+        "attempts": {
+          "lower": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "input_tokens": {
+          "lower": {
+            "numerator": 1034546,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 1034546,
+            "denominator": 3
+          }
+        },
+        "output_tokens": {
+          "lower": {
+            "numerator": 11482,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 11482,
+            "denominator": 1
+          }
+        }
+      },
+      "karpathy": {
+        "attempts": {
+          "lower": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 1,
+            "denominator": 1
+          }
+        },
+        "input_tokens": {
+          "lower": {
+            "numerator": 303753,
+            "denominator": 1
+          },
+          "upper": {
+            "numerator": 303753,
+            "denominator": 1
+          }
+        },
+        "output_tokens": {
+          "lower": {
+            "numerator": 31255,
+            "denominator": 3
+          },
+          "upper": {
+            "numerator": 31255,
+            "denominator": 3
+          }
+        }
+      }
+    },
+    "4": null
+  },
+  "enumeration": {
+    "profiles": 363,
+    "completions": 1364,
+    "orders": 350212,
+    "intervals": 4923
+  },
+  "replay_sha256": "c07160bd63ef90605f837142a7507a1154d7e997e292f8fd93396e2c918c8131"
+}

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from itertools import chain
 from pathlib import Path
 from typing import Any
 
@@ -27,6 +28,7 @@ from _trial_collection_manifest import validate_manifest
 from _trial_collection_policy import collection_policy
 from _trial_protocol import relative_path
 from _trial_transcript import strict_json
+from _trial_workspace_changes import is_project_instruction
 from run_agent_trial import execution_source_hashes
 from transfer_benchmark_submission import plan_handoff, seal
 from verify_swe_skills_bench_pytest_result import _inventory, verify_result
@@ -79,7 +81,7 @@ verifier.chmod(0o444)
 print(json.dumps(result))
 """
 EVALUATE = r"""
-import json,os,subprocess,sys,tempfile,time
+import json,os,shutil,subprocess,sys,tempfile,time
 from pathlib import Path
 root=Path("/tmp/benchmark-inputs")
 task=json.loads((root/"task.json").read_bytes())
@@ -100,22 +102,26 @@ if "python_environment" in task or "go_environment" in task:
 env["PYTHONPATH"]=os.pathsep.join(str(repo/path) for path in task["import_paths"])
 if task["python_safe_path"]:env["PYTHONSAFEPATH"]="1"
 else:env.pop("PYTHONSAFEPATH",None)
-started=time.monotonic()
 probe="import hashlib,importlib.util,json,sys; result={}\nfor name in sys.argv[1:]:\n spec=importlib.util.find_spec(name)\n path=spec.origin if spec is not None else None\n result[name]={'path':path,'sha256':hashlib.sha256(open(path,'rb').read()).hexdigest() if path else None}\nprint(json.dumps(result))"
 checked=subprocess.run([sys.executable,"-B","-c",probe,*task["expected_imports"]],cwd=repo,env=env,capture_output=True,check=True,timeout=10)
 origins=json.loads(checked.stdout)
 if checked.stderr or origins!=task["expected_imports"]:
     print(json.dumps({"import_error":True,"imports":origins,"expected_imports":task["expected_imports"]}))
     sys.exit(0)
+python=sys.executable if "python_environment" in task else "python"
+resolved=shutil.which(python,path=env.get("PATH"))
+if not resolved or not os.path.samefile(resolved,sys.executable):
+    raise ValueError("Pytest interpreter differs from the import probe")
+invocation={"args":[python,"-m","pytest","/workspace/tests/"+task["verifier"]["target"],"-v","--tb=short","-rs",
+                    "--junitxml=/tmp/pytest.xml"],"cwd":str(repo),"timeout":task["test_timeout_seconds"]}
 with open("/tmp/pytest.stdout","xb") as stdout,open("/tmp/pytest.stderr","xb") as stderr:
+    started=time.monotonic()
     try:
-        run=subprocess.run([sys.executable,"-m","pytest","/workspace/tests/"+task["verifier"]["target"],"-v","--tb=short","-rs",
-                            "--junitxml=/tmp/pytest.xml"],cwd=repo,env=env,stdout=stdout,stderr=stderr,
-                           timeout=task["test_timeout_seconds"],check=False)
+        run=subprocess.run(**invocation,env=env,stdout=stdout,stderr=stderr,check=False)
         result={"exit_code":run.returncode,"timed_out":False}
     except subprocess.TimeoutExpired:
         result={"exit_code":124,"timed_out":True}
-print(json.dumps({**result,"duration":time.monotonic()-started,"uid":os.getuid(),"imports":origins,"python_safe_path":task["python_safe_path"]}))
+print(json.dumps({**result,"invocation":invocation,"duration":time.monotonic()-started,"uid":os.getuid(),"imports":origins,"python_safe_path":task["python_safe_path"]}))
 """
 SCORE = r"""
 import asyncio,importlib.metadata,json,os,sys,tempfile
@@ -389,6 +395,112 @@ def _require_disjoint_grade_output(output: Path, *inputs: Path) -> None:
             raise ValueError("Native grade output must be separate from its input paths")
 
 
+def expected_imports(task: dict[str, Any], submission: dict[str, Any]) -> dict[str, Any]:
+    """Resolve the required module paths and hashes for one submitted tree."""
+    origins = {}
+    for name, origin in task["import_origins"].items():
+        if "source_path" in origin:
+            path = origin["source_path"]
+            identity = submission["files"].get(path)
+            origins[name] = {
+                "path": "/workspace/" + task["source_directory"] + "/" + path,
+                "sha256": identity["sha256"] if identity else None,
+            }
+        else:
+            path = (
+                str(DEPENDENCY_PREFIX / origin["environment_path"])
+                if "environment_path" in origin
+                else origin["image_path"]
+            )
+            origins[name] = {"path": path, "sha256": origin["sha256"]}
+    return origins
+
+
+def _publisher_command(task: dict[str, Any], native: dict[str, Any]) -> str:
+    """Match the actual launch to the frozen task before mapping its console."""
+    arguments = ["-m", "pytest", "/workspace/tests/" + task["verifier"]["target"], "-v", "--tb=short", "-rs"]
+    python = DEPENDENCY_PYTHON if "python_environment" in task else "python"
+    expected = {
+        "args": [python, *arguments, "--junitxml=/tmp/pytest.xml"],
+        "cwd": "/workspace/" + task["source_directory"],
+        "timeout": task["test_timeout_seconds"],
+    }
+    invocation = native.get("invocation")
+    if invocation != expected or type(invocation["timeout"]) is not int:
+        raise ValueError("Native pytest invocation differs from the frozen task")
+    # The publisher names Python generically and does not request the independent JUnit report.
+    return " ".join(["python", *arguments])
+
+
+def _score_native_run(
+    client: DockerClient,
+    output: Path,
+    task: dict[str, Any],
+    native: dict[str, Any],
+    streams: dict[str, bytes],
+) -> dict[str, Any]:
+    """Run the pinned publisher mapper on the same captured bytes as admission."""
+    if set(streams) != {"stdout", "stderr", "xml"}:
+        raise ValueError("Expected complete native pytest streams")
+    command = _publisher_command(task, native)
+    scorer = task["scorer"]
+    scorer_packet = {
+        "task.json": (json.dumps(task, sort_keys=True) + "\n").encode(),
+        "execution.json": (json.dumps({k: native[k] for k in ("exit_code", "timed_out", "duration")}) + "\n").encode(),
+        "console": streams["stdout"],
+        "stderr": streams["stderr"],
+        **{"scorer/" + row["target"]: asset(row) for row in scorer["files"]},
+        **{"wheels/" + Path(row["path"]).name: asset(row) for row in scorer["wheels"]},
+    }
+    lock = "".join(f"{row['project']}=={row['version']} --hash=sha256:{row['sha256']}\n" for row in scorer["wheels"])
+    scorer_packet["requirements.lock"] = lock.encode()
+    score_lease = ContainerLease(
+        client,
+        output / "scorer.lease.json",
+        seconds=90,
+        resources=LeaseResources(tmpfs_bytes=48 * 1024**2),
+    )
+    try:
+        scorer_id = score_lease.create()
+        score_lease.start()
+        stage_inputs(score_lease, output / "scorer-inputs", scorer_packet)
+        client.run(
+            "install-scorer",
+            [
+                "container",
+                "exec",
+                "--user=" + task["grader_user"],
+                "--env=PIP_CONFIG_FILE=/dev/null",
+                scorer_id,
+                *PYTHON,
+                "-m",
+                "pip",
+                "--disable-pip-version-check",
+                "install",
+                "--no-index",
+                "--no-deps",
+                "--no-cache-dir",
+                "--require-hashes",
+                "--find-links=/tmp/benchmark-inputs/wheels",
+                "--target=/tmp/scorer-dependencies",
+                "-r",
+                "/tmp/benchmark-inputs/requirements.lock",
+            ],
+            timeout=45,
+        )
+        scored = strict_json(_run(score_lease, "publisher-score", SCORE, user=task["grader_user"]).decode("utf-8"))
+        write_json(output / "publisher.json", scored)
+    finally:
+        score_lease.close()
+    for suffix, captured in streams.items():
+        if (output / f"pytest.{suffix}.native").read_bytes() != captured:
+            raise ValueError(f"Retained pytest {suffix} differs from the native capture")
+    details = scored["verdict"].get("details")
+    if not isinstance(details, dict) or details.get("test_command") != command:
+        raise ValueError("Publisher command differs from the native pytest invocation")
+    return scored
+
+
 def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path, output: Path) -> dict[str, Any]:
     """Grade a stopped subject's complete capture and retain every phase's evidence."""
     resolved_output = output.resolve()
@@ -418,23 +530,10 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
     before, base, after, submitted = captures
     try:
         plan = plan_handoff(before, after)
-        expected_imports = {}
-        for name, origin in task["import_origins"].items():
-            if "source_path" in origin:
-                path = origin["source_path"]
-                identity = plan.submission["files"].get(path)
-                expected_imports[name] = {
-                    "path": "/workspace/" + task["source_directory"] + "/" + path,
-                    "sha256": identity["sha256"] if identity else None,
-                }
-            else:
-                path = (
-                    str(DEPENDENCY_PREFIX / origin["environment_path"])
-                    if "environment_path" in origin
-                    else origin["image_path"]
-                )
-                expected_imports[name] = {"path": path, "sha256": origin["sha256"]}
-        runtime_task = {**task, "expected_imports": expected_imports}
+        for name in chain(plan.delta["writes"], plan.delta["deletes"]):
+            if is_project_instruction(name):
+                raise ValueError(f"project instruction changed: {name}")
+        runtime_task = {**task, "expected_imports": expected_imports(task, plan.submission)}
         report.update(task_id=task["id"], stage="handoff")
         delta = output / "delta.tar"
         sealed = seal(plan, submitted, delta)
@@ -528,6 +627,7 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
             write_json(output / "execution.json", native)
             if native.get("import_error"):
                 raise ValueError("Native framework or project imports differ from the declared source")
+            streams = {}
             for suffix in ("stdout", "stderr"):
                 data = client.run(
                     "collect-" + suffix,
@@ -540,6 +640,7 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
                         "/tmp/pytest." + suffix,
                     ],
                 )
+                streams[suffix] = data
                 (output / ("pytest." + suffix + ".native")).write_bytes(data)
             if native["timed_out"]:
                 raise ValueError("Native verifier exceeded its declared time budget")
@@ -547,6 +648,7 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
                 "collect-junit",
                 ["container", "exec", "--user=" + task["grader_user"], grader_id, "cat", "/tmp/pytest.xml"],
             )
+            streams["xml"] = xml
             (output / "pytest.xml.native").write_bytes(xml)
             if environment is not None:
                 final_inventory = strict_json(
@@ -567,59 +669,7 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
 
         report["stage"] = "publisher-score"
         write_json(output / "progress.json", report)
-        scorer = task["scorer"]
-        scorer_packet = {
-            "task.json": packet["task.json"],
-            "execution.json": (
-                json.dumps({k: native[k] for k in ("exit_code", "timed_out", "duration")}) + "\n"
-            ).encode(),
-            "console": (output / "pytest.stdout.native").read_bytes(),
-            "stderr": (output / "pytest.stderr.native").read_bytes(),
-            **{"scorer/" + row["target"]: asset(row) for row in scorer["files"]},
-            **{"wheels/" + Path(row["path"]).name: asset(row) for row in scorer["wheels"]},
-        }
-        lock = "".join(
-            f"{row['project']}=={row['version']} --hash=sha256:{row['sha256']}\n" for row in scorer["wheels"]
-        )
-        scorer_packet["requirements.lock"] = lock.encode()
-        score_lease = ContainerLease(
-            client,
-            output / "scorer.lease.json",
-            seconds=90,
-            resources=LeaseResources(tmpfs_bytes=48 * 1024**2),
-        )
-        try:
-            scorer_id = score_lease.create()
-            score_lease.start()
-            stage_inputs(score_lease, output / "scorer-inputs", scorer_packet)
-            client.run(
-                "install-scorer",
-                [
-                    "container",
-                    "exec",
-                    "--user=" + task["grader_user"],
-                    "--env=PIP_CONFIG_FILE=/dev/null",
-                    scorer_id,
-                    *PYTHON,
-                    "-m",
-                    "pip",
-                    "--disable-pip-version-check",
-                    "install",
-                    "--no-index",
-                    "--no-deps",
-                    "--no-cache-dir",
-                    "--require-hashes",
-                    "--find-links=/tmp/benchmark-inputs/wheels",
-                    "--target=/tmp/scorer-dependencies",
-                    "-r",
-                    "/tmp/benchmark-inputs/requirements.lock",
-                ],
-                timeout=45,
-            )
-            scored = strict_json(_run(score_lease, "publisher-score", SCORE, user=task["grader_user"]).decode("utf-8"))
-            write_json(output / "publisher.json", scored)
-        finally:
-            score_lease.close()
+        scored = _score_native_run(client, output, runtime_task, native, streams)
         report["stage"] = "admission"
         publisher = (json.dumps(scored["verdict"], sort_keys=True) + "\n").encode()
         (output / "publisher-result.json").write_bytes(publisher)
@@ -628,7 +678,7 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
         bound = {"submission_manifest": after, "handoff_result": rebuilt_raw} if profile["schema_version"] == 2 else {}
         result = verify_result(
             inventory=inventory,
-            console=(output / "pytest.stdout.native").read_bytes(),
+            console=streams["stdout"],
             junit=xml,
             publisher=publisher,
             exit_code=native["exit_code"],

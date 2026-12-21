@@ -1,0 +1,76 @@
+{
+  "current": {
+    "deferred": [
+      "PUT",
+      "rejected",
+      "CORO_CLOSED"
+    ],
+    "durable": [
+      "PUT",
+      "effect",
+      "DELETE"
+    ],
+    "false": [
+      "PUT",
+      "rejected"
+    ],
+    "missing": [
+      "PUT",
+      "rejected"
+    ],
+    "mutated": [
+      "PUT",
+      "effect",
+      "DELETE",
+      "task",
+      "renewed"
+    ],
+    "original": [
+      "PUT",
+      "effect",
+      "DELETE",
+      "task",
+      "renewed"
+    ]
+  },
+  "current_example_sha256": "82471d9a77a4a506c68253ecd31989c06da595f14884aea5254993a884af2942",
+  "fixture_sha256": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+  "model_inferences": 0,
+  "previous": {
+    "deferred": [
+      "PUT",
+      "rejected",
+      "CORO_CLOSED"
+    ],
+    "durable": [
+      "PUT",
+      "effect",
+      "DELETE"
+    ],
+    "false": [
+      "PUT",
+      "rejected"
+    ],
+    "missing": [
+      "PUT",
+      "effect",
+      "rejected"
+    ],
+    "mutated": [
+      "PUT",
+      "effect",
+      "DELETE",
+      "wrong-id",
+      "wrong-receipt"
+    ],
+    "original": [
+      "PUT",
+      "effect",
+      "DELETE",
+      "task",
+      "renewed"
+    ]
+  },
+  "previous_example_sha256": "8f8a9382be959cc1a0e1e4d0439620f31b1c7be26564b4f8083d1b5b2a961479",
+  "previous_tree": "c68c92c71cae778ebabf9ceed9f0e13638e1ee2c"
+}

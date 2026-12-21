@@ -9,9 +9,13 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from bisect import bisect_left
 from collections.abc import Callable
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
+from itertools import accumulate
+
+from _paired_interval import INTERVAL_GRID, binomial_upper
 
 
 def _decimal_probability_error(value: object) -> str | None:
@@ -87,19 +91,27 @@ def critical_tail(discordant: int, alpha: Fraction, alternative: str = "two-side
     _validate_alpha(alpha)
     if alternative not in {"greater", "two-sided"}:
         raise ValueError("Unsupported alternative")
-    total = 1 << discordant
-    term = 1
-    cumulative = 0
-    cutoff = -1
-    multiplier = 2 if alternative == "two-sided" else 1
-    limit = (discordant + 1) // 2 if alternative == "two-sided" else discordant
-    for losses in range(limit):
-        cumulative += term
-        if multiplier * cumulative * alpha.denominator > total * alpha.numerator:
-            break
-        cutoff = losses
-        term = term * (discordant - losses) // (losses + 1)
-    return cutoff
+    return _critical_tails(discordant, alpha, alternative)[-1]
+
+
+def _critical_tails(tasks: int, alpha: Fraction, alternative: str) -> list[int]:
+    """Track the first excluded loss count across successive fair binomials."""
+    denominator = alpha.denominator * (2 if alternative == "two-sided" else 1)
+    cutoffs = [-1]
+    # In row n, below counts outcomes with fewer than k losses and at_k counts exactly k.
+    k, below, at_k = 0, 0, 1
+    for n in range(1, tasks + 1):
+        # Pascal's rule moves the previous row's k-1 outcomes across the boundary.
+        crossing = at_k * k // (n - k)
+        below = 2 * below - crossing
+        at_k += crossing
+        # Adding one binary trial can move a quantile by at most one.
+        if (below + at_k) * denominator <= alpha.numerator << n:
+            below += at_k
+            at_k = at_k * (n - k) // (k + 1)
+            k += 1
+        cutoffs.append(k - 1)
+    return cutoffs
 
 
 def binomial_probability(n: int, k: int, p: float) -> float:
@@ -178,6 +190,18 @@ def power(
         If the task count, discordant probabilities, alpha or alternative
         are outside their supported domains.
     """
+    return _probabilities(tasks, candidate_only, baseline_only, alpha, alternative, 1)[0]
+
+
+def _probabilities(
+    tasks: int,
+    candidate_only: Decimal,
+    baseline_only: Decimal,
+    alpha: Fraction,
+    alternative: str,
+    minimum_net_wins: int,
+) -> tuple[float, float]:
+    """Return all rejections and the subset meeting the observed improvement threshold."""
     if type(tasks) is not int or tasks < 0:
         raise ValueError("tasks must be a nonnegative integer")
     _validate_alpha(alpha)
@@ -190,22 +214,150 @@ def power(
     if discordant_fraction > 1:
         raise ValueError("discordant probabilities must sum to at most one")
     if not discordant_fraction or tasks == 0:
-        return 0.0
+        return 0.0, 0.0
     discordance = float(discordant_fraction)
     candidate_given_discordance = float(candidate / discordant_fraction)
     discordant_mass = _binomial_mass(tasks, discordance)
+    favorable = []
     contributions = []
-    for count in range(1, tasks + 1):
-        cutoff = critical_tail(count, alpha, alternative)
+    for count, cutoff in enumerate(_critical_tails(tasks, alpha, alternative)):
         if cutoff < 0:
             continue
+        weight = discordant_mass(count)
+        if weight == 0:
+            continue
         conditional_mass = _binomial_mass(count, candidate_given_discordance)
-        wins = range(count - cutoff, count + 1)
-        rejection = math.fsum(conditional_mass(value) for value in wins)
+        # With d discordances and w wins, the pass-rate difference is (2w - d) / tasks.
+        first = count - cutoff
+        threshold = min(count + 1, max(first, (count + minimum_net_wins + 1) // 2))
+        masses = list(map(conditional_mass, range(first, count + 1)))
+        # Preserve the same summation order for power at every gain threshold.
+        rejection = math.fsum(masses)
+        qualifying = rejection if threshold == first else math.fsum(masses[threshold - first :])
+        favorable.append(weight * qualifying)
         if alternative == "two-sided":
-            rejection += math.fsum(conditional_mass(value) for value in range(cutoff + 1))
-        contributions.append(discordant_mass(count) * rejection)
-    return min(1.0, max(0.0, math.fsum(contributions)))
+            rejection += math.fsum(map(conditional_mass, range(cutoff + 1)))
+        contributions.append(weight * rejection)
+    return min(1.0, math.fsum(contributions)), min(1.0, math.fsum(favorable))
+
+
+def _endpoint_hint(n: int, k: int, tail: float) -> int:
+    """Locate a likely grid point cheaply. The exact test verifies both neighbors."""
+    low, high = 0, INTERVAL_GRID
+    log_coefficient = math.log(math.comb(n, k))
+    while low + 1 < high:
+        middle = (low + high) // 2
+        p = middle / INTERVAL_GRID
+        if p <= k / n:
+            low = middle
+            continue
+        # Sum from the largest term down. Stop once the tail is already too large.
+        term = math.exp(log_coefficient + k * math.log(p) + (n - k) * math.log1p(-p))
+        total = term
+        for i in range(k, 0, -1):
+            if total > tail or not term:
+                break
+            term *= i * (1 - p) / ((n - i + 1) * p)
+            total += term
+        if total <= tail:
+            high = middle
+        else:
+            low = middle
+    return high
+
+
+def _margin_limits(n: int, adjusted_alpha: Fraction, margin: Fraction) -> list[int]:
+    """Largest qualifying loss count for each win count, or -1 if impossible."""
+    tail = adjusted_alpha / 4
+    bounds = [binomial_upper(k, n, tail, proposal=_endpoint_hint(n, k, float(tail))) for k in range(n)]
+    bounds.append(Fraction(1))
+    # The analyzer requires 1 - upper(n - wins) - upper(losses) > margin.
+    # The left insertion point excludes equality. Ties still count toward n.
+    return [min(n - wins, bisect_left(bounds, 1 - bounds[n - wins] - margin) - 1) for wins in range(n + 1)]
+
+
+def _combined_limits(limits: list[int], alpha: Fraction, alternative: str, minimum: int) -> list[int]:
+    """Intersect the strict interval margin, observed gain and favorable rejection."""
+    cutoffs = _critical_tails(len(limits) - 1, alpha, alternative)
+    combined = []
+    for wins, limit in enumerate(limits):
+        losses = min(limit, wins - minimum)
+        # With wins fixed, removing a loss can only strengthen the favorable test.
+        while losses >= 0 and losses > cutoffs[wins + losses]:
+            losses -= 1
+        combined.append(max(-1, losses))
+    return combined
+
+
+def _margin_probability(limits: list[int], wins: Fraction, losses: Fraction) -> float:
+    """Integrate over the multinomial task outcomes by conditioning on the wins."""
+    n = len(limits) - 1
+    if wins == 1:
+        return float(limits[n] >= 0)
+    win_mass = _binomial_mass(n, float(wins))
+    conditional_loss = float(losses / (1 - wins))
+    contributions = []
+    for count, limit in enumerate(limits):
+        if limit < 0:
+            continue
+        remaining = n - count
+        loss_mass = _binomial_mass(remaining, conditional_loss)
+        qualifying = 1.0 if limit == remaining else math.fsum(map(loss_mass, range(limit + 1)))
+        contributions.append(win_mass(count) * qualifying)
+    return min(1.0, math.fsum(contributions))
+
+
+def _joint_bounds(first: float, second: float) -> dict[str, float]:
+    """Bound joint success without assuming independence between controls."""
+    return {"lower": max(0.0, math.fsum((first, second, -1.0))), "upper": min(first, second)}
+
+
+def _conditional_events(
+    passed: int, failed: int, rates: tuple[Fraction, Fraction], criteria: dict[str, list[int]]
+) -> dict[str, float]:
+    """Given the candidate outcomes, wins and losses occur on disjoint sets of tasks."""
+    candidate, baseline = rates
+    win_mass = _binomial_mass(passed, float(candidate))
+    loss_mass = _binomial_mass(failed, float(baseline))
+    weights = list(map(win_mass, range(passed + 1)))
+    cumulative = list(accumulate(map(loss_mass, range(failed + 1))))
+    cumulative[-1] = 1.0
+    return {
+        name: min(
+            1.0,
+            math.fsum(
+                weight * cumulative[min(failed, limits[wins])]
+                for wins, weight in enumerate(weights)
+                if limits[wins] >= 0
+            ),
+        )
+        for name, limits in criteria.items()
+    }
+
+
+def _shared_bounds(
+    n: int, rate: Fraction, pairs: list[tuple[Fraction, Fraction]], criteria: dict[str, list[int]]
+) -> dict[str, dict[str, float]]:
+    """Average conditional Fréchet bounds without specifying dependence between controls."""
+    rates = [
+        (wins / rate if rate else Fraction(0), losses / (1 - rate) if rate < 1 else Fraction(0))
+        for wins, losses in pairs
+    ]
+    mass = _binomial_mass(n, float(rate))
+    terms: dict[str, list[tuple[float, float]]] = {name: [] for name in criteria}
+    for passed in range(n + 1):
+        weight = mass(passed)
+        if not weight:
+            continue
+        first, second = (_conditional_events(passed, n - passed, pair, criteria) for pair in rates)
+        for name in criteria:
+            bounds = _joint_bounds(first[name], second[name])
+            terms[name].append((weight * bounds["lower"], weight * bounds["upper"]))
+    result = {}
+    for name, values in terms.items():
+        lower, upper = zip(*values, strict=True)
+        result[name] = {"lower": min(1.0, math.fsum(lower)), "upper": min(1.0, math.fsum(upper))}
+    return result
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -222,6 +374,29 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--baseline-only", type=probability, required=True, help="P(baseline passes, candidate fails)")
     parser.add_argument("--alpha", type=probability, default=Decimal("0.05"), help="Family significance level")
     parser.add_argument("--comparisons", type=int, default=1, help="Number of prespecified tests (Bonferroni)")
+    parser.add_argument(
+        "--minimum-observed-gain",
+        type=probability,
+        default=Decimal(0),
+        help="Minimum observed pass-rate gain for a favorable rejection (0.05 means five percentage points)",
+    )
+    parser.add_argument(
+        "--minimum-population-gain",
+        type=probability,
+        help="Estimate how often the familywise lower endpoint exceeds this margin, alone and with a favorable result",
+    )
+    parser.add_argument(
+        "--second-baseline",
+        nargs=2,
+        type=probability,
+        metavar=("CANDIDATE_ONLY", "BASELINE_ONLY"),
+        help="With --comparisons 2, bound favorable results against both baselines on the same tasks",
+    )
+    parser.add_argument(
+        "--candidate-pass-rate",
+        type=probability,
+        help="With --second-baseline, condition joint bounds on a hypothesized common candidate pass rate",
+    )
     parser.add_argument("--alternative", choices=("two-sided", "greater"), default="two-sided")
     return parser
 
@@ -257,8 +432,27 @@ def main(argv: list[str] | None = None) -> int:
     if not 1 <= args.comparisons <= 1000:
         parser.error("--comparisons must be between 1 and 1000")
     adjusted = Fraction(args.alpha) / args.comparisons
+    if args.minimum_population_gain is not None and not 0 < args.minimum_population_gain < 1:
+        parser.error("--minimum-population-gain must be strictly between zero and one")
     difference = candidate - baseline
-    result = {
+    minimum = max(1, math.ceil(Fraction(args.minimum_observed_gain) * args.tasks))
+    if args.second_baseline:
+        if args.comparisons != 2:
+            parser.error("--second-baseline requires --comparisons 2")
+        wins, losses = map(Fraction, args.second_baseline)
+        # A common candidate pass rate must lie in both [wins, 1 - losses] intervals.
+        if max(candidate, wins) + max(baseline, losses) > 1:
+            parser.error("the two scenarios cannot share a candidate pass rate")
+    if args.candidate_pass_rate is not None:
+        if not args.second_baseline:
+            parser.error("--candidate-pass-rate requires --second-baseline")
+        rate = Fraction(args.candidate_pass_rate)
+        if not max(candidate, wins) <= rate <= 1 - max(baseline, losses):
+            parser.error("--candidate-pass-rate is incompatible with the discordant probabilities")
+    total, favorable = _probabilities(
+        args.tasks, args.candidate_only, args.baseline_only, adjusted, args.alternative, minimum
+    )
+    result: dict[str, object] = {
         "method": f"{args.alternative} exact conditional McNemar test with Bonferroni adjustment",
         "alternative": args.alternative,
         "independent_scored_task_pairs": args.tasks,
@@ -268,7 +462,10 @@ def main(argv: list[str] | None = None) -> int:
         "family_alpha": str(args.alpha),
         "prespecified_comparisons": args.comparisons,
         "per_comparison_alpha": {"numerator": adjusted.numerator, "denominator": adjusted.denominator},
-        "power": power(args.tasks, args.candidate_only, args.baseline_only, adjusted, args.alternative),
+        "power": total,
+        "minimum_observed_gain": str(args.minimum_observed_gain),
+        "minimum_net_wins": minimum,
+        "favorable_probability": favorable,
         "limitations": [
             "Prospective calculation under fixed probabilities; not an observed agent result.",
             "Assumes independent, identically distributed task pairs and one scored comparison per task.",
@@ -276,8 +473,47 @@ def main(argv: list[str] | None = None) -> int:
             "Power is a modeled rejection probability, not a probability that the candidate is superior.",
             "A two-sided rejection can favor either condition; a greater alternative targets candidate-only passes.",
             "The exact conditional test may be conservative; probability sums use floating-point arithmetic.",
+            "The observed gain threshold filters rejections. The population margin uses a separate interval criterion.",
         ],
     }
+    if args.minimum_population_gain is not None:
+        limits = _margin_limits(args.tasks, adjusted, Fraction(args.minimum_population_gain))
+        combined = _combined_limits(limits, adjusted, args.alternative, minimum)
+        first_margin = _margin_probability(limits, candidate, baseline)
+        first_joint = first_margin if combined == limits else _margin_probability(combined, candidate, baseline)
+        result["minimum_population_gain"] = str(args.minimum_population_gain)
+        result["lower_bound_exceeds_margin_probability"] = first_margin
+        result["favorable_and_margin_probability"] = first_joint
+    if args.second_baseline:
+        second_candidate, second_baseline = args.second_baseline
+        second_total, second_favorable = _probabilities(
+            args.tasks, second_candidate, second_baseline, adjusted, args.alternative, minimum
+        )
+        second = {
+            "candidate_only_probability": str(second_candidate),
+            "baseline_only_probability": str(second_baseline),
+            "power": second_total,
+            "favorable_probability": second_favorable,
+        }
+        result["second_baseline"] = second
+        result["both_favorable_bounds"] = _joint_bounds(favorable, second_favorable)
+        if args.minimum_population_gain is not None:
+            other_margin = _margin_probability(limits, wins, losses)
+            other_joint = other_margin if combined == limits else _margin_probability(combined, wins, losses)
+            second["lower_bound_exceeds_margin_probability"] = other_margin
+            second["favorable_and_margin_probability"] = other_joint
+            result["both_margin_probability_bounds"] = _joint_bounds(first_margin, other_margin)
+            result["both_favorable_and_margin_bounds"] = _joint_bounds(first_joint, other_joint)
+        if args.candidate_pass_rate is not None:
+            unrestricted = list(range(args.tasks, -1, -1))
+            criteria = {"both_favorable_bounds": _combined_limits(unrestricted, adjusted, args.alternative, minimum)}
+            if args.minimum_population_gain is not None:
+                criteria["both_margin_probability_bounds"] = limits
+                criteria["both_favorable_and_margin_bounds"] = combined
+            result["shared_candidate"] = {
+                "assumed_pass_rate": str(args.candidate_pass_rate),
+                **_shared_bounds(args.tasks, rate, [(candidate, baseline), (wins, losses)], criteria),
+            }
     print(json.dumps(result, indent=2, allow_nan=False))
     return 0
 

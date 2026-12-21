@@ -1,0 +1,59 @@
+{
+  "layouts": {
+    "direct": {
+      "sdk_controls": 4,
+      "portable": 94,
+      "manifest_sha256": "26e86c19cc4a68bf72550c92085b60e04b47b2930d86c2c78284182685f104a3",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md"
+      ]
+    },
+    "library": {
+      "sdk_controls": 4,
+      "portable": 94,
+      "manifest_sha256": "4845b607d289d15ff616e7391f24bbe235974d4eb1f3d6f8a618bce69e3a1806",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md"
+      ]
+    },
+    "inline": {
+      "sdk_controls": 4,
+      "portable": 94,
+      "manifest_sha256": "dfa394a30fccdbf35ca1f3f9abcb743af42dbf3dc2986821bfb90e86dd3941a8",
+      "checked": [
+        "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md"
+      ]
+    }
+  },
+  "sdk_tests": {
+    "windows": [
+      "test_custom_topic_distinguishes_sources",
+      "test_namespace_retry_preserves_identity_and_time",
+      "test_rejection_reaches_caller",
+      "test_validate_entire_batch_before_send"
+    ],
+    "linux": [
+      "test_custom_topic_distinguishes_sources",
+      "test_namespace_retry_preserves_identity_and_time",
+      "test_rejection_reaches_caller",
+      "test_validate_entire_batch_before_send"
+    ]
+  },
+  "sdk_lock_sha256": "9496e5719d090c558647d57bf32f08def73eff1ed5b02724caafc1cc13c8fcf6",
+  "archive_sha256": "d0050d26f876b78ffbbd0e17bcd57cf6d680ffd3cd6deebefa1fbd74ee277029",
+  "versions": [
+    "azure-core==1.41.0",
+    "azure-eventgrid==4.22.1",
+    "azure-storage-queue==12.18.2",
+    "certifi==2026.11.20",
+    "cffi==2.1.1",
+    "charset-normalizer==3.5.3",
+    "cryptography==51.0.1",
+    "idna==3.22",
+    "isodate==0.7.2",
+    "pycparser==3.12",
+    "requests==2.34.2",
+    "typing-extensions==4.16.0",
+    "urllib3==2.8.1"
+  ]
+}

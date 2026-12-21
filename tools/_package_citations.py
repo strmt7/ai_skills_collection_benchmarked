@@ -6,6 +6,8 @@ import hashlib
 import posixpath
 import re
 from collections import Counter
+from collections.abc import Iterable, Iterator
+from pathlib import PurePosixPath
 from typing import Any
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
@@ -19,28 +21,68 @@ MAX_DOCUMENT = 2 * 1024**2
 LOCAL_DOCS = {"docs/agent-tools.md", "docs/benchmark-results.md", "README.md", "AGENTS.md"}
 
 
-def render(root: str, name: str, data: bytes, revision: str) -> tuple[bytes, set[str]]:
-    """Pin explicit checkout citations and preserve all other bytes, including line endings."""
-    if len(data) > MAX_DOCUMENT:
-        raise ValueError(f"Maintained Markdown exceeds the citation review limit: {name}")
-    text = data.decode()
-    before = Counter(local_urls(text))
-    links = {url: count for (url, example), count in before.items() if not example}
-    targets = set()
-    for url, count in links.items():
+def destinations(names: Iterable[str]) -> set[str]:
+    """Include implicit ZIP directories and preserve exact spelling on every host."""
+    paths = set(names)
+    return paths | {str(parent) for name in paths for parent in PurePosixPath(name).parents}
+
+
+def checkout_links(
+    root: str, name: str, links: Iterable[tuple[str, bool]], available: set[str]
+) -> Iterator[tuple[str, str, str]]:
+    """Check package-relative paths and yield checkout citations with their original suffixes."""
+    for url, example in links:
+        if example:
+            continue
         encoded = urlsplit(url).path
         path = unquote(encoded)
         target = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
-        if target == root or target.startswith(root + "/") or target in LOCAL_DOCS:
+        if target == root or target.startswith(root + "/"):
+            if target not in available:
+                raise ValueError(f"Missing package link in {name}: {url}")
+            continue
+        if target in LOCAL_DOCS:
             continue
         if not target.startswith(("docs/", "benchmarks/", "artifacts/research/")) or not re.fullmatch(
             r"[A-Za-z0-9._/-]+", target
         ):
             raise ValueError(f"Unsupported checkout citation in {name}: {url}")
+        yield url, target, url[len(encoded) :]
+
+
+def inline_body(body: str, source: str, entry: str) -> str:
+    """Relocate local Markdown links without editing code examples or external URLs."""
+    if not body.strip():
+        raise ValueError(f"Missing maintained instructions in {source}")
+    base = posixpath.relpath(posixpath.dirname(source), posixpath.dirname(entry))
+    expected = Counter(local_urls(body))
+    for (url, example), count in list(expected.items()):
+        if example:
+            continue
+        path = urlsplit(url).path
         marker = f"]({url})"
-        if text.count(marker) != count:
+        if not path or path.startswith("/") or body.count(marker) != count:
+            raise ValueError(f"Cannot unambiguously relocate a local link in {source}: {url}")
+        moved = posixpath.normpath(posixpath.join(base, path)) + url[len(path) :]
+        body = body.replace(marker, f"]({moved})")
+        del expected[url, False]
+        expected[moved, False] += count
+    if Counter(local_urls(body)) != expected:
+        raise ValueError(f"Relocation changed an unintended reference in {source}")
+    return body
+
+
+def render(root: str, name: str, data: bytes, revision: str, available: set[str]) -> tuple[bytes, set[str]]:
+    """Pin explicit checkout citations and preserve all other bytes, including line endings."""
+    if len(data) > MAX_DOCUMENT:
+        raise ValueError(f"Maintained Markdown exceeds the citation review limit: {name}")
+    text = data.decode()
+    before = Counter(local_urls(text))
+    targets = set()
+    for url, target, suffix in list(checkout_links(root, name, before, available)):
+        marker = f"]({url})"
+        if text.count(marker) != before[url, False]:
             raise ValueError(f"Ambiguous checkout citation in {name}: {url}")
-        suffix = url[len(encoded) :]
         text = text.replace(marker, f"]({COLLECTION}/blob/{revision}/{target}{suffix})")
         del before[url, False]
         targets.add(target)
@@ -49,14 +91,17 @@ def render(root: str, name: str, data: bytes, revision: str) -> tuple[bytes, set
     return text.encode(), targets
 
 
-def verify(archive: ZipFile, files: dict[str, Any], roots: set[str], revision: str) -> set[str]:
-    """Rebuild each installed view from a distinct Git-backed checkout copy."""
+def verify(archive: ZipFile, files: dict[str, Any], roots: set[str], revision: str, *, copies: bool) -> set[str]:
+    """Validate local references and replay rewritten views from their Git-backed copies."""
     derived: set[str] = set()
+    available = destinations(files)
     for original, row in files.items():
         root = "/".join(original.split("/", 4)[:4])
         prefix = f"{root}/{COPIES}"
         if root not in roots or not original.startswith(prefix):
             continue
+        if not copies:
+            raise ValueError(f"Unexpected checkout copy: {original}")
         relative = original.removeprefix(prefix)
         name = f"{root}/{relative}"
         view = files.get(name)
@@ -70,10 +115,19 @@ def verify(archive: ZipFile, files: dict[str, Any], roots: set[str], revision: s
             or archive.getinfo(original).file_size > MAX_DOCUMENT
         ):
             raise ValueError(f"Invalid checkout copy for {name}")
-        expected, targets = render(root, name, archive.read(original), revision)
+        expected, targets = render(root, name, archive.read(original), revision, available)
         if not targets or hashlib.sha256(expected).hexdigest() != view.get("sha256"):
             raise ValueError(f"Installed citations differ from the checkout copy: {name}")
         derived.add(name)
-    if not derived:
+    if copies and not derived:
         raise ValueError("Missing maintained checkout copies")
+    for name in files:
+        root = "/".join(name.split("/", 4)[:4])
+        if root not in roots or name in derived or not name.endswith(".md") or name.startswith(root + "/provenance/"):
+            continue
+        if archive.getinfo(name).file_size > MAX_DOCUMENT:
+            raise ValueError(f"Maintained Markdown exceeds the citation review limit: {name}")
+        _, targets = render(root, name, archive.read(name), revision, available)
+        if targets:
+            raise ValueError(f"Missing checkout copy for {name}")
     return derived

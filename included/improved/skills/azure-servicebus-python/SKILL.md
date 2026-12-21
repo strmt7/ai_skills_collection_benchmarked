@@ -38,7 +38,11 @@ exclusive responsibility for settlement.
 A completion timeout can follow a successful write. Never respond by
 abandoning or dead-lettering the same delivery. On redelivery, check the
 operation ID **and** the intended effect. Reusing an ID for different work
-is a conflict. Broker duplicate detection has a finite window.
+is a conflict. Use one representation across retries. A binary key and
+its decoded text can create separate records for the same operation.
+Broker duplicate detection has a finite window. Before completing a delivery,
+verify the expected write took effect. A statement can finish without
+changing a row. Roll back the operation marker if the effect was skipped.
 
 Use [delivery.py](examples/delivery.py) for the decision boundary and a
 file-backed replay exercise. [queue_ops.py](examples/queue_ops.py) shows

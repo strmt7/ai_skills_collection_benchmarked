@@ -1,0 +1,47 @@
+[
+  {
+    "catalog_sha256": "de3be9cde47bd707b2a8af79254915ed03bfcd1b2aeb187f1d889597e8cbb76d",
+    "comparison": "catalog_transform",
+    "credential_policy_version": 2,
+    "errors": [],
+    "historical": true,
+    "preserved_sha256": "de3be9cde47bd707b2a8af79254915ed03bfcd1b2aeb187f1d889597e8cbb76d",
+    "skill_id": "affaan-m-everything-claude-code-agents-skills-api-design-skill-md",
+    "source_commit": "846ffb75da9a5f4e677d927af1ad4a1951652267",
+    "source_url": "https://github.com/affaan-m/everything-claude-code/blob/846ffb75da9a5f4e677d927af1ad4a1951652267/.agents/skills/api-design/SKILL.md",
+    "upstream_blob": "a45aca06d84dfd2a5297ba162704d456574a6df8",
+    "upstream_sha256": "d2b090c4319e030fddb576950400724ff12ccb285083a540b6afb62431185d25",
+    "repository": "affaan-m/ECC",
+    "source_path": ".agents/skills/api-design/SKILL.md"
+  },
+  {
+    "catalog_sha256": "094fdaa49e8f74e43a61e70b017b1ea488c30a4d405e49915e1accec5ef91c19",
+    "comparison": "catalog_transform",
+    "credential_policy_version": 1,
+    "errors": [],
+    "historical": false,
+    "preserved_sha256": "094fdaa49e8f74e43a61e70b017b1ea488c30a4d405e49915e1accec5ef91c19",
+    "skill_id": "microsoft-skills-github-plugins-azure-sdk-typescript-skills-react-flow-node-ts-skill-md",
+    "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-typescript/skills/react-flow-node-ts/SKILL.md",
+    "upstream_blob": "ab4e1a6a5a4c1bf03f4d9b49dee6285e9ce0457d",
+    "upstream_sha256": "f0a4f37df3e8e7ed9645e947c08470fd78483f18b9587ae8cd20720022110781",
+    "repository": "microsoft/skills",
+    "source_path": ".github/plugins/azure-sdk-typescript/skills/react-flow-node-ts/SKILL.md"
+  },
+  {
+    "catalog_sha256": "dd69536e2f18a09eac999d036f963dbbf6874f44fe4ac73a6df89170de4a542b",
+    "comparison": "exact",
+    "credential_policy_version": 1,
+    "errors": [],
+    "historical": false,
+    "preserved_sha256": "dd69536e2f18a09eac999d036f963dbbf6874f44fe4ac73a6df89170de4a542b",
+    "skill_id": "microsoft-skills-github-plugins-azure-sdk-typescript-skills-zustand-store-ts-skill-md",
+    "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-typescript/skills/zustand-store-ts/SKILL.md",
+    "upstream_blob": "fe9aca17683b17d3c86c78cb3473f52a10b38f3d",
+    "upstream_sha256": "dd69536e2f18a09eac999d036f963dbbf6874f44fe4ac73a6df89170de4a542b",
+    "repository": "microsoft/skills",
+    "source_path": ".github/plugins/azure-sdk-typescript/skills/zustand-store-ts/SKILL.md"
+  }
+]

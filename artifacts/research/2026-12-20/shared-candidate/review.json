@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "abaf944f4b5362130cbf9565a15f8cb479b015d9",
+  "source_sha256": {
+    "tools/plan_paired_task_power.py": "3fd171827a333557b793dcbdb49769f5c4486837f48b8b4cd69aecccb3109c15",
+    "tests/test_plan_paired_task_power.py": "ecb2a00ad5c76f395000a4d90b252104302a07e240200ffa7796dd98e0e18a76",
+    "docs/agent-trial-protocol.md": "904aa1a04f83c00207eca262b7a72e5c202b5de3dcee7f6b2ca2906b8c45dc3d",
+    "tests/test_analyze_paired_task_outcomes.py": "dd932359eb0935cbc6d7847feed6fb7ca120649cacd4454671e4102a2264b984",
+    "requirements-dev-lock.txt": "e753d83dd89de6ecd4be4bc1a35ea8055d2a128158c6aa8b3d083175729c979e",
+    "tools/_paired_interval.py": "32889bc41a0fce78f1590170e36f4905626cf681e882352adb507d895ca957ae",
+    "tools/analyze_paired_task_outcomes.py": "ea9292551cb278912494864be5830f696634b67127100128fedf411f54146fa6"
+  },
+  "artifacts": {
+    "plans.json": "4ab14df55c934a161affa9f7f57f4eab7c8d800637bc5969cbf59314d4859a6e",
+    "replay.py": "78a654ac096c879936724d5ed1a6538b5daa10658c61913776eaf1ccac9c8f3c"
+  },
+  "suite": "python -B -m pytest -n 0 -q tests/test_plan_paired_task_power.py tests/test_analyze_paired_task_outcomes.py",
+  "platforms": {
+    "Windows": {
+      "passed": 217
+    },
+    "Linux": {
+      "passed": 217
+    }
+  },
+  "scope": "Run python -I -B artifacts/research/2026-12-20/shared-candidate/replay.py from the tested repository to reproduce plans.json. The two hosts agreed at nine decimal places for four sample sizes and five assumed pass rates with unchanged unconditional reports. Tests compare both test directions with independent counts of four-state tasks. These are hypothetical designs with independent tasks, not measured pass rates or agent performance."
+}

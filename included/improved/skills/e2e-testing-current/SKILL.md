@@ -10,8 +10,7 @@ metadata:
 
 # Reliable browser journeys
 
-Apply the repository's [mandatory agent tools](../../../../docs/agent-tools.md)
-and controlling instructions before relevant work. This maintained derivative
+This maintained derivative
 is unbenchmarked for agent efficacy; original guidance remains in `provenance/`.
 
 ## Establish the test contract

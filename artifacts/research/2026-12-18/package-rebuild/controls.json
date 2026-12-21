@@ -1,0 +1,135 @@
+{
+  "ids": [
+    "affaan-m-everything-claude-code-agents-skills-api-design-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-bun-runtime-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+    "anthropics-skills-skills-mcp-builder-skill-md",
+    "anthropics-skills-skills-skill-creator-skill-md",
+    "anthropics-skills-skills-webapp-testing-skill-md",
+    "composio-community-support-skills-qa-response-skill-md",
+    "k-dense-ai-scientific-agent-skills-scientific-skills-optimize-for-gpu-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-cosmos-py-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md",
+    "microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md",
+    "microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md",
+    "trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md",
+    "trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md",
+    "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+    "trailofbits-skills-plugins-trailmark-skills-genotoxic-skill-md",
+    "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md",
+    "zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md",
+    "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md"
+  ],
+  "maintained_missing_digest": [
+    "affaan-m-everything-claude-code-agents-skills-api-design-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-bun-runtime-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+    "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-loki-config-generator-skill-md",
+    "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
+    "anthropics-skills-skills-mcp-builder-skill-md",
+    "anthropics-skills-skills-skill-creator-skill-md",
+    "anthropics-skills-skills-webapp-testing-skill-md",
+    "k-dense-ai-scientific-agent-skills-scientific-skills-optimize-for-gpu-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-cosmos-py-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventhub-py-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md",
+    "microsoft-skills-github-plugins-deep-wiki-skills-wiki-changelog-skill-md",
+    "microsoft-skills-github-plugins-deep-wiki-skills-wiki-llms-txt-skill-md",
+    "trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md",
+    "trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md",
+    "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+    "trailofbits-skills-plugins-trailmark-skills-genotoxic-skill-md",
+    "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md"
+  ],
+  "maintained_missing_overlay": [
+    "composio-community-support-skills-qa-response-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md",
+    "microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md",
+    "zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md",
+    "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md",
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md"
+  ],
+  "original_rebuilds": [
+    {
+      "collection_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+      "skills": 40,
+      "files": 326,
+      "sha256": "9f161e0fd5a696ceaed7f97eef801e5f991f60f7bcf741a10370a9d70d18b317",
+      "manifest_reproduced": true
+    },
+    {
+      "collection_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+      "skills": 40,
+      "files": 339,
+      "sha256": "1d49f7c23cde5397696aae863aab31554c27fc466f82a6a5af1c2f918417cea6",
+      "library": true,
+      "variant": "original",
+      "manifest_reproduced": true
+    }
+  ],
+  "revision_checks": {
+    "direct": {
+      "uncommitted_tree_rejected": true,
+      "output_created": false,
+      "committed_control": {
+        "collection_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+        "skills": 1,
+        "files": 71,
+        "sha256": "2611dd00bae849367c245cf2ec09677f10eebad41df3b5bbd56d581cb32435aa"
+      }
+    },
+    "library": {
+      "uncommitted_tree_rejected": true,
+      "output_created": false,
+      "committed_control": {
+        "collection_commit": "513d6f6223924c2e05d534a9f62de498f3203b26",
+        "skills": 1,
+        "files": 76,
+        "sha256": "dd2b840e970a48ee119ab4f15f36bad84ff3fb03f55f4b8d9a5ce7617e338733",
+        "library": true,
+        "variant": "original"
+      }
+    }
+  },
+  "pre_fix_uncommitted_tree": "11c889aea3e56e3aad60e71af069955de8691b53",
+  "pre_fix_uncommitted_archives": {
+    "direct": "a3b4501c1b8f5797b5d1239916e7f838b3f3393e1273b47e82d51532e2166fdb",
+    "library": "dde9bfa7b53de573e7cd90686161858e53f7ffa116ca44a7803b3f7e099bd594"
+  }
+}

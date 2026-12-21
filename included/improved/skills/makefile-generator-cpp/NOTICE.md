@@ -18,3 +18,9 @@ guidance now covers explicit empty settings, command-line overrides, configurati
 paths, mixed-language object names, working-directory failures and staged removal.
 The original guides remain immutable. Component observations are limited to the
 declared fixtures and do not establish agent efficacy or full package readiness.
+
+The maintained C++ template tracks linked sources and per-output commands.
+The generator controls cover incremental rebuilds, failures and retries.
+Local archive and object paths in LDLIBS also trigger relinking when updated.
+The executable is staged until the linker succeeds and produces a nonempty
+regular file with execute permission.

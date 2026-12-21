@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-20",
+  "tested_source_tree": "789d1827bfa3f30129cff10bc97b24f473df8e8a",
+  "source_sha256": {
+    ".github/workflows/release.yml": "77456e367027b43136b1a96fa989ba74e5d8ff91e302b8f0a9360ba106eeef5f",
+    "tests/test_workflow_versions.py": "30dce867282de13a3b3e91f53a51420378444f76c7f5904bc469a66ec304cc17",
+    "tools/audit_workflow_versions.py": "fa98fd32c1daa8085781832d53d1910a13382d60b07b15b90b4a64a3dbcb4516"
+  },
+  "artifacts": {},
+  "suite": "python -B -m pytest -n 0 -q tests/test_workflow_versions.py",
+  "platforms": {
+    "Windows": {
+      "passed": 22
+    },
+    "Linux": {
+      "passed": 22
+    }
+  },
+  "action": {
+    "repo": "softprops/action-gh-release",
+    "stable_tag": "v3.1.0",
+    "commit_sha": "b8fc24e13ab96efed5a0dd7ec0e96411a26065e3",
+    "release_url": "https://github.com/softprops/action-gh-release/releases/tag/v3.1.0"
+  },
+  "action_manifest_blobs": [
+    "bc396a22224d01e2eb36166cd72c40fb06b44024",
+    "2c4b5d6790b5555697086e7fe1c40afb0afc8dbe"
+  ],
+  "scope": "Both action manifests use Node 24 and declare all seven supplied inputs. The workflow fixture exercised a complete asset set plus missing, empty, ambiguous and non-file inputs. This checks local preconditions only. No dispatch, release, upload or hosted verification. Separate version drift remains in CodeQL."
+}
