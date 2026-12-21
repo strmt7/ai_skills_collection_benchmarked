@@ -2114,6 +2114,66 @@
       "source_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
       "source_file_sha256": "fc136701621edcfceb2c3d8c7529120c32d39b4e57142941e0d55b08d252e78b",
       "source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/crosspost/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "original_path": "included/improved/skills/deep-research-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "e42c74a515e9c2a2f662f7846402c1ccd8b2bd278cba84450ff0960b07f0f995",
+      "overlay_path": "included/improved/skills/deep-research-current",
+      "overlay_sha256": "85dd497b5bdae6b97a9410911594ca1123cee864b76f284724c9566f216517ed",
+      "package_file_sha256": {
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "provenance/original-SKILL.md": "e42c74a515e9c2a2f662f7846402c1ccd8b2bd278cba84450ff0960b07f0f995",
+        "references/comparison.md": "157d7717859431d5e66bcc133d5dc93ab4126a9be721f08cd85716e1415be5ba",
+        "SKILL.md": "85dd497b5bdae6b97a9410911594ca1123cee864b76f284724c9566f216517ed"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "affaan-m-everything-claude-code-agents-skills-deep-research-skill-md",
+      "source_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "source_file_sha256": "e42c74a515e9c2a2f662f7846402c1ccd8b2bd278cba84450ff0960b07f0f995",
+      "source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/deep-research/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "original_path": "included/improved/skills/market-research-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "bcccf6d1976ca9cebb08b5b80e53b76fc01d13698ad4cac544955d9dbe5bee03",
+      "overlay_path": "included/improved/skills/market-research-current",
+      "overlay_sha256": "2a3ce1838975e769aa29ff695d18bf1515c0c0241eb7592083e3299de212a361",
+      "package_file_sha256": {
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "provenance/original-SKILL.md": "bcccf6d1976ca9cebb08b5b80e53b76fc01d13698ad4cac544955d9dbe5bee03",
+        "references/sizing.md": "52e66ee16b742aa3c4e3c3191c381836a51efaa9f50a4ce34908b4890aad4755",
+        "SKILL.md": "2a3ce1838975e769aa29ff695d18bf1515c0c0241eb7592083e3299de212a361"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "affaan-m-everything-claude-code-agents-skills-market-research-skill-md",
+      "source_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "source_file_sha256": "bcccf6d1976ca9cebb08b5b80e53b76fc01d13698ad4cac544955d9dbe5bee03",
+      "source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/market-research/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "license_source_sha": "b832b6f642312312367c07688dc7426db40a82ed",
+      "original_path": "included/improved/skills/exa-search-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "7d9004b9a874a9bdbb6025fd7cdd0b416b9e25b7ecfc8fca7bc7852392a7fb05",
+      "overlay_path": "included/improved/skills/exa-search-current",
+      "overlay_sha256": "fff067ab1f64b2b158698c24a3c0891897b210840ac664ab9dc0c1c0f3c9dc49",
+      "package_file_sha256": {
+        "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+        "provenance/original-SKILL.md": "7d9004b9a874a9bdbb6025fd7cdd0b416b9e25b7ecfc8fca7bc7852392a7fb05",
+        "references/search.md": "16b48c988beda7637b2a76fd897081dacc07a9138e498b4ff5ace793936721a9",
+        "SKILL.md": "fff067ab1f64b2b158698c24a3c0891897b210840ac664ab9dc0c1c0f3c9dc49"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "affaan-m-everything-claude-code-agents-skills-exa-search-skill-md",
+      "source_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+      "source_file_sha256": "7d9004b9a874a9bdbb6025fd7cdd0b416b9e25b7ecfc8fca7bc7852392a7fb05",
+      "source_url": "https://github.com/affaan-m/ECC/blob/c05b2d6614f62f6db0047669aa4eefb223d478f9/.agents/skills/exa-search/SKILL.md"
     }
   ]
 }

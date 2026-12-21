@@ -1,0 +1,49 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/research-guides/deep-research.json",
+          "sha256": "e8026af485044bdfda22a30704d23420c5397c561943bec696bb7fe209042de7"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "e42c74a515e9c2a2f662f7846402c1ccd8b2bd278cba84450ff0960b07f0f995",
+          "status": "reviewed",
+          "review_scope": "Reviewed the named search dependencies, fixed source quotas, parallel delegation, report template and evidence checks. The revision permits authorized single-session retrieval and traces repeated reports to the underlying observation."
+        },
+        "agents/openai.yaml": {
+          "sha256": "365e8b0370f67cf52b793593736da891a809ac49ef06b07f4b8b8a897c32fb3e",
+          "status": "reviewed",
+          "review_scope": "Checked the original client display name, color, prompt, activation setting and skill alias. The portable revision uses its own name and description without requiring a client-specific activation policy."
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/deep-research-current/SKILL.md",
+          "sha256": "85dd497b5bdae6b97a9410911594ca1123cee864b76f284724c9566f216517ed"
+        },
+        {
+          "path": "included/improved/skills/deep-research-current/references/comparison.md",
+          "sha256": "157d7717859431d5e66bcc133d5dc93ab4126a9be721f08cd85716e1415be5ba"
+        }
+      ],
+      "open_work": [
+        "Measure source attribution and handling of conflicting evidence in independent research tasks."
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "4386b4abcd3e063da2b8fa75860089ee383aabb8ebaf285dc1fadb5044fbed50",
+    "skill_file_sha256": "e42c74a515e9c2a2f662f7846402c1ccd8b2bd278cba84450ff0960b07f0f995"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/research-guides/deep-research.json",
+      "sha256": "e8026af485044bdfda22a30704d23420c5397c561943bec696bb7fe209042de7"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/research-guides/exa-search.json",
+      "sha256": "2223e305e8d98f51ed7fc935b7fb52c8479b5a3e7794bc84dff93120c14464ed"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/research-guides/market-research.json",
+      "sha256": "7885d115fcfa672ff5822ff31423626fc9e465ef3f475f15e39507c5c3e321ef"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "7da9ac1abfeb03b607b14f34aac13465ea97bb8479414ce771d8b27c8a37759c"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-deep-research-skill-md.json",
+      "sha256": "c23a73e161ab6d24f5ee9c31248c73dd2ddcb7f17be4a699baa9bb26f305f4b4"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-exa-search-skill-md.json",
+      "sha256": "72e74758db4fc928e1d119b41090959d7e28305a9f2f2a6dfd8e5c62ca3c7aee"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-market-research-skill-md.json",
+      "sha256": "e222b78ea154847d7355ff71cbf80ee6561a283ea62828bb6f07a8d8a3034aa2"
+    },
+    {
+      "path": "included/improved/skills/deep-research-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/deep-research-current/SKILL.md",
+      "sha256": "85dd497b5bdae6b97a9410911594ca1123cee864b76f284724c9566f216517ed"
+    },
+    {
+      "path": "included/improved/skills/deep-research-current/provenance/original-SKILL.md",
+      "sha256": "e42c74a515e9c2a2f662f7846402c1ccd8b2bd278cba84450ff0960b07f0f995"
+    },
+    {
+      "path": "included/improved/skills/deep-research-current/references/comparison.md",
+      "sha256": "157d7717859431d5e66bcc133d5dc93ab4126a9be721f08cd85716e1415be5ba"
+    },
+    {
+      "path": "included/improved/skills/exa-search-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/exa-search-current/SKILL.md",
+      "sha256": "fff067ab1f64b2b158698c24a3c0891897b210840ac664ab9dc0c1c0f3c9dc49"
+    },
+    {
+      "path": "included/improved/skills/exa-search-current/provenance/original-SKILL.md",
+      "sha256": "7d9004b9a874a9bdbb6025fd7cdd0b416b9e25b7ecfc8fca7bc7852392a7fb05"
+    },
+    {
+      "path": "included/improved/skills/exa-search-current/references/search.md",
+      "sha256": "16b48c988beda7637b2a76fd897081dacc07a9138e498b4ff5ace793936721a9"
+    },
+    {
+      "path": "included/improved/skills/market-research-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/market-research-current/SKILL.md",
+      "sha256": "2a3ce1838975e769aa29ff695d18bf1515c0c0241eb7592083e3299de212a361"
+    },
+    {
+      "path": "included/improved/skills/market-research-current/provenance/original-SKILL.md",
+      "sha256": "bcccf6d1976ca9cebb08b5b80e53b76fc01d13698ad4cac544955d9dbe5bee03"
+    },
+    {
+      "path": "included/improved/skills/market-research-current/references/sizing.md",
+      "sha256": "52e66ee16b742aa3c4e3c3191c381836a51efaa9f50a4ce34908b4890aad4755"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "0e3293c437045a72679f499b6a6765acc0a6df8d",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 103,
+    "files": 663,
+    "queries": [
+      {
+        "query": "Reconcile conflicting evidence from multiple sources in a research memo",
+        "first_three": [
+          "deep-research-current",
+          "support-feedback-digest",
+          "exa-search-current"
+        ]
+      },
+      {
+        "query": "Estimate market size and reachable buyers",
+        "first_three": [
+          "market-research-current",
+          "gpu-workload-evaluation",
+          "azure-eventhub-python"
+        ]
+      },
+      {
+        "query": "Use Exa to find code examples",
+        "first_three": [
+          "exa-search-current",
+          "article-writing-current",
+          "mutation-testing-current"
+        ]
+      },
+      {
+        "query": "Compare software vendors and pricing",
+        "first_three": [
+          "support-proposal-review",
+          "market-research-current",
+          "support-bot-evaluation"
+        ]
+      },
+      {
+        "query": "Find primary sources for a technical report",
+        "first_three": [
+          "deep-research-current",
+          "exa-search-current",
+          "search-first-current"
+        ]
+      },
+      {
+        "query": "Investigate a new product opportunity",
+        "first_three": [
+          "support-cause-analysis",
+          "support-account-priority",
+          "deep-research-current"
+        ]
+      }
+    ]
+  },
+  "provider_package": {
+    "url": "https://registry.npmjs.org/exa-mcp-server/-/exa-mcp-server-3.7.0.tgz",
+    "version": "3.7.0",
+    "sha256": "5e256f8d5cfcc54c95b24613d92ca1e8546b6e2b34c01aae10a7afb4e41440ad",
+    "member": "package/dist/stdio.cjs",
+    "scope": "Verified the tarball against the npm registry SHA-512 integrity value. Compared the tool deprecation annotations in the stdio entrypoint with the older names in the original instructions. No server was started and no search requests were sent."
+  },
+  "example_checks": [
+    "Count 108 first-attempt successes, nine retry successes and three failures as 120 jobs. The rates are 90% and 97.5%. Replacing the 7.5 percentage point gap with 9 failed the check.",
+    "Intersect two buyer lists with 200 common members, then compute annual contracts at 600 per buyer for each of the three conversion scenarios subject to an 18-buyer cap. Replacing the capped value of 10,800 with 18,000 failed the check.",
+    "All three deprecated tool replacements matched the package annotations. Substituting an unrelated tool name failed the comparison."
+  ],
+  "scope": "Each guide passed standalone preflight. Both direct and library preflight accepted the three together. The aggregate file count covers direct preflight for all portable skills. The listed maintained task searches are exploratory examples chosen after reading the guides. The broad product opportunity query did not return market research in its first three results. These checks do not measure independent retrieval, research quality, model performance or live provider availability."
+}

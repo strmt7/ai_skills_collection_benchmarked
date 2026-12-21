@@ -1,0 +1,12 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/market-research",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "SKILL.md": "8f9a08df94d06afd174460e459f6b14a30a00919",
+    "agents/openai.yaml": "749e6decc11c00d7b0364c69d2d03db7227df98b",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed competitive analysis, investor research, sizing and technology diligence. The revision distinguishes customers from users, removes overlapping buyer populations and checks acquisition estimates against delivery capacity."
+}

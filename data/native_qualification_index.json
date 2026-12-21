@@ -4331,7 +4331,6 @@
         "artifacts/research/2026-12-21/communication/brand-voice.json",
         "artifacts/research/2026-12-21/communication/content-engine.json",
         "artifacts/research/2026-12-21/communication/crosspost.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-brand-voice-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-content-engine-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-crosspost-skill-md.json",
@@ -4361,7 +4360,35 @@
         "tests/test_improvement_ledger.py",
         "tools/manage_improvement_ledger.py"
       ]
+    },
+    {
+      "id": "research-guides",
+      "review": {
+        "path": "artifacts/research/2026-12-21/research-guides/review.json",
+        "sha256": "cd5e632584c39f176be5ce2e7b53b12e49de017d6855157a752ae029a9d92263"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/research-guides/deep-research.json",
+        "artifacts/research/2026-12-21/research-guides/exa-search.json",
+        "artifacts/research/2026-12-21/research-guides/market-research.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-deep-research-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-exa-search-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-market-research-skill-md.json",
+        "included/improved/skills/deep-research-current/LICENSE",
+        "included/improved/skills/deep-research-current/SKILL.md",
+        "included/improved/skills/deep-research-current/provenance/original-SKILL.md",
+        "included/improved/skills/deep-research-current/references/comparison.md",
+        "included/improved/skills/exa-search-current/LICENSE",
+        "included/improved/skills/exa-search-current/SKILL.md",
+        "included/improved/skills/exa-search-current/provenance/original-SKILL.md",
+        "included/improved/skills/exa-search-current/references/search.md",
+        "included/improved/skills/market-research-current/LICENSE",
+        "included/improved/skills/market-research-current/SKILL.md",
+        "included/improved/skills/market-research-current/provenance/original-SKILL.md",
+        "included/improved/skills/market-research-current/references/sizing.md"
+      ]
     }
   ],
-  "history_sha256": "ca348452bb850fb8e7cf650c442f32684f801d553a1882b1e3cbcf089f870956"
+  "history_sha256": "2033258d0f55cf27b623b07695caa7e07245eb6fcd64c2e7e91be6058193c8e0"
 }

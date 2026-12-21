@@ -1,0 +1,12 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/exa-search",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "SKILL.md": "685d26b3b63183f3c94eb1311c8790dd901e37f8",
+    "agents/openai.yaml": "d8a6c58da28cb67a640342b7362cdf9153d71f6c",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed the named MCP operations, client setup, filters, code and company examples, and asynchronous delegation. Three registrations have explicit deprecation markers in the inspected server package. The revision checks runtime capabilities and requires separate permission for external operations."
+}

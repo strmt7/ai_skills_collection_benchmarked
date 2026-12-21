@@ -7126,6 +7126,15 @@
       "superseded_sources": [
         "AGENTS.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/communication/review.json",
+        "sha256": "394c3d2fd844fbd1c4c4f225fffcd7abe063ea51c41d31a108f19eb6a71652bf"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

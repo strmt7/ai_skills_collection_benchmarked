@@ -1,0 +1,49 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/research-guides/market-research.json",
+          "sha256": "7885d115fcfa672ff5822ff31423626fc9e465ef3f475f15e39507c5c3e321ef"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "bcccf6d1976ca9cebb08b5b80e53b76fc01d13698ad4cac544955d9dbe5bee03",
+          "status": "reviewed",
+          "review_scope": "Reviewed competitive analysis, investor research, sizing and technology diligence. The revision distinguishes customers from users, removes overlapping buyer populations and checks acquisition estimates against delivery capacity."
+        },
+        "agents/openai.yaml": {
+          "sha256": "27ec6c3bc8101a39a8acbf88025446f8287b1315281273b73e90910567969ab7",
+          "status": "reviewed",
+          "review_scope": "Checked the original client display name, color, prompt, activation setting and skill alias. The portable revision uses its own name and description without requiring a client-specific activation policy."
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/market-research-current/SKILL.md",
+          "sha256": "2a3ce1838975e769aa29ff695d18bf1515c0c0241eb7592083e3299de212a361"
+        },
+        {
+          "path": "included/improved/skills/market-research-current/references/sizing.md",
+          "sha256": "52e66ee16b742aa3c4e3c3191c381836a51efaa9f50a4ce34908b4890aad4755"
+        }
+      ],
+      "open_work": [
+        "Evaluate sizing assumptions and recommendation quality against independent market briefs."
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "5345354ad761fdbfe665060e803835f2ca59ff59e3fd19ea8cd765b975092bc7",
+    "skill_file_sha256": "bcccf6d1976ca9cebb08b5b80e53b76fc01d13698ad4cac544955d9dbe5bee03"
+  }
+}
