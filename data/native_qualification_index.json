@@ -1489,16 +1489,6 @@
       ]
     },
     {
-      "id": "windows-native-shell-paths",
-      "review": {
-        "path": "artifacts/research/2026-12-14/windows-native-shell-paths/review.json",
-        "sha256": "214ff43187cfe5113fd785303cfcb3339956ca3f5561a63cbe303aa48e4bbf5b"
-      },
-      "sources": [
-        "tests/test_trial_context.py"
-      ]
-    },
-    {
       "id": "managed-crawl-robots-policy",
       "review": {
         "path": "artifacts/research/2026-12-14/testgeneval-property-guidance-revision/qualification.json",
@@ -2625,8 +2615,7 @@
       },
       "sources": [
         "tests/test_trial_account_readiness.py",
-        "tools/_trial_account_readiness.py",
-        "tools/_trial_context.py"
+        "tools/_trial_account_readiness.py"
       ]
     },
     {
@@ -4810,7 +4799,18 @@
         "tests/test_windows_baseline.py",
         "tools/qualify_windows_baseline.ps1"
       ]
+    },
+    {
+      "id": "native-trial-paths",
+      "review": {
+        "path": "artifacts/research/2026-12-21/native-trial-paths/review.json",
+        "sha256": "32dc3ca737648fc1d5c2ff66e9c942edf321f8b328616d27f5d33571df7b3beb"
+      },
+      "sources": [
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py"
+      ]
     }
   ],
-  "history_sha256": "63a6c340d0651332ce5ad5061a56a476266078487df0cd64322443fe7747671c"
+  "history_sha256": "2b1bf4c76c53a109f3d935430b681344dc4264eaaf4dda38aaa3d6b120cc3a24"
 }

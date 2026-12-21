@@ -3445,6 +3445,7 @@
         "docs/native-benchmark-controller.md",
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
+        "tests/test_trial_context.py",
         "tools/_trial_context.py",
         "tools/check_native_trial_readiness.py",
         "tools/qualify_trial_context.py",
@@ -5733,6 +5734,7 @@
         "docs/native-benchmark-controller.md",
         "tests/test_native_trial_runner.py",
         "tests/test_trial_account_readiness.py",
+        "tests/test_trial_context.py",
         "tests/test_trial_signin.py",
         "tools/_trial_provider.py",
         "tools/_trial_signin.py",
@@ -5749,6 +5751,7 @@
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_account_readiness.py",
+        "tests/test_trial_context.py",
         "tests/test_trial_signin.py",
         "tools/_trial_provider.py",
         "tools/_trial_signin.py",
@@ -5862,7 +5865,9 @@
         "docs/native-benchmark-controller.md",
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
+        "tests/test_trial_context.py",
         "tests/test_trial_signin.py",
+        "tools/_trial_context.py",
         "tools/_trial_signin.py"
       ]
     },
@@ -5914,6 +5919,8 @@
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
         "tests/test_qualify_trial_context.py",
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py",
         "tools/_trial_signin.py"
       ]
     },
@@ -6890,6 +6897,7 @@
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
         "tests/test_native_readiness_command.py",
+        "tools/_trial_context.py",
         "tools/check_native_trial_readiness.py"
       ]
     },
@@ -6900,6 +6908,8 @@
       },
       "superseded_sources": [
         "tests/test_skill_inventory.py",
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py",
         "tools/_trial_rpc.py",
         "tools/qualify_skill_inventory.py",
         "tools/qualify_trial_context.py"
@@ -6968,6 +6978,7 @@
         ".github/workflows/windows-baseline.yml",
         "docs/native-benchmark-controller.md",
         "tests/test_skill_inventory.py",
+        "tests/test_trial_context.py",
         "tests/test_windows_baseline.py",
         "tools/qualify_skill_inventory.py"
       ]

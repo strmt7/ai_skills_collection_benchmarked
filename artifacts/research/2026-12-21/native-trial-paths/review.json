@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "tests/test_trial_context.py",
+      "sha256": "19a36b080a89d18eb1f8989104c0b3fefc2d2adead6d149a72369001fbfc9bed"
+    },
+    {
+      "path": "tools/_trial_context.py",
+      "sha256": "adbebd928c7ae037332c261a5a4a510e43fc4da855f062b017bd9c66b914d25a"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "f910da75b79520c2406b2169e4afff41fd64520c",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced noncanonical spelling with a mixed-case Windows temporary directory. The revised reservation retains the original directory identity across resolution and rejects a different directory. The semantic message comparator is unchanged.",
+    "Before the change an offline disposable Windows Sandbox passed preflight but failed matched_prefix, profile_skill_addition, matched_disabled_profile_context and native_command. The randomized helper directory appeared under a differently cased root in native messages.",
+    "With canonical paths, two fresh headless sandbox runs passed all three previously failing message checks. The final replay still failed native_command with 0xC0000142 and stopped before inventory request qualification. All disposable workers were stopped.",
+    "Passed 428 related tests on Windows. Ruff and mypy passed on the two changed modules."
+  ],
+  "scope": "Anonymous native context comparison under a headless system session with the pinned client. No signed-in worker or model performance qualification."
+}

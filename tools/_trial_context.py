@@ -120,7 +120,13 @@ def temporary_trial_paths() -> Iterator[tuple[Path, Path]]:
             continue
         try:
             try:
-                root = checked_path(Path(directory.name))
+                # Codex renders the native spelling of the existing directory in prompts.
+                # Admit the original path before resolution, then check the resolved spelling too.
+                original = checked_path(Path(directory.name))
+                identity = original.stat()
+                root = checked_path(original.resolve(strict=True))
+                if not os.path.samestat(identity, root.stat()):
+                    raise ValueError("The temporary trial directory changed during resolution")
                 workspace, controller = root / "workspace", root / "controller"
                 _require_native_profile_paths(controller, workspace / TOOL_PROFILE_DIRECTORY)
             except (OSError, ValueError) as error:

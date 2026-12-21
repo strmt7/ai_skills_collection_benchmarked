@@ -59,6 +59,21 @@ def test_controller_reservation_uses_the_os_temporary_location_outside_a_deep_ch
     assert not list(system_temporary.iterdir())
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows path casing")
+def test_trial_temp_preserves_native_directory_spelling(tmp_path, monkeypatch):
+    parent = tmp_path / "TrialRoot"
+    parent.mkdir()
+    alias = tmp_path / "trialroot"
+    if not alias.exists():
+        pytest.skip("Case-sensitive filesystem")
+    monkeypatch.setattr(context.tempfile, "gettempdir", lambda: str(alias))
+    with context.temporary_trial_paths() as (workspace, controller):
+        assert workspace.parent == controller.parent
+        assert workspace.parent.parent.samefile(parent)
+        assert str(workspace.parent) == str(workspace.parent.resolve(strict=True))
+    assert not list(parent.iterdir())
+
+
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows native shell profile length limit")
 def test_native_trial_uses_local_app_data_when_redirected_temporary_path_is_too_long(tmp_path, monkeypatch):
     reserve_units = len(str(tmp_path / "workspace/.trial-profile" / context.MODULE_CACHE_FILE))
@@ -132,6 +147,28 @@ def test_trial_temp_resolution_reports_missing_valid_location(tmp_path, monkeypa
         context.temporary_trial_paths(),
     ):
         pytest.fail("A trial reservation must require an available directory")
+
+
+def test_trial_temp_rejects_resolution_to_a_different_directory(tmp_path, monkeypatch):
+    other = tmp_path / "unrelated"
+    other.mkdir()
+    original = Path.resolve
+
+    def redirect(path, strict=False):
+        if path.name.startswith("skills-trial-"):
+            return other
+        return original(path, strict=strict)
+
+    monkeypatch.setattr(context.tempfile, "gettempdir", lambda: str(tmp_path))
+    monkeypatch.setattr(context, "_windows_local_app_data", lambda: tmp_path)
+    monkeypatch.setattr(Path, "resolve", redirect)
+    with (
+        pytest.raises(context.TrialPathAdmissionError, match="changed during resolution"),
+        context.temporary_trial_paths(),
+    ):
+        pytest.fail("A different directory must not become the trial root")
+    assert list(tmp_path.iterdir()) == [other]
+    assert not list(other.iterdir())
 
 
 def test_trial_cleanup_retries_a_transient_sharing_violation(tmp_path, monkeypatch):
