@@ -73,6 +73,7 @@
 /docs/** text eol=lf
 /README.md text eol=lf
 /.gitattributes text eol=lf
+/.gitignore text eol=lf
 /AGENTS.md text eol=lf
 /CONTRIBUTING.md text eol=lf
 /dev.ps1 text eol=lf

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".gitattributes",
+      "sha256": "d921b60adfa3573270c95d731656f04766760d30eaa632c1272681de4fa05494"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "df41865e5a58b9345b408307b7d3962c9cc8f6aafe0f4f4d077e4e25e96db516"
+    },
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "6848d2f93cbbbd184f7964efd3c2e18fd5d3741704d2b800a99b11fb18a0337d"
+    },
+    {
+      "path": "tests/test_trial_retention.py",
+      "sha256": "df51c52be73bd0224f781d9516ccfdc0aee8fc0baf80116b9b8e2d1a85c8e1c2"
+    }
+  ],
+  "artifacts": {},
+  "checks": {
+    "windows_tests_passed": 115,
+    "tests": [
+      "tests/test_trial_retention.py",
+      "tests/test_trial_transcript.py",
+      "tests/test_ci_transport.py",
+      "tests/test_summarize_agent_trials.py"
+    ],
+    "archived_v2": {
+      "valid": true,
+      "completed_attempts": 9,
+      "quality_superiority_established": false
+    }
+  },
+  "scope": "Withdrew the failed v1 attempt from the current tree. Git ignores new raw repetition directories by default. Existing tracked v2 inputs remain available for report verification. This change does not erase historical data or prevent forced adds."
+}

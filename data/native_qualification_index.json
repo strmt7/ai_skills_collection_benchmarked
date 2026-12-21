@@ -1639,7 +1639,6 @@
         "sha256": "63fde11642b5f140c47b526250fc11e57bfb741d556b27003754289145f3e8da"
       },
       "sources": [
-        ".gitattributes",
         "docs/repaired-skill-readiness.md",
         "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/github-issue-creator/SKILL.md",
         "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/official-vendor-reference/github-issue-creator/repair.json",
@@ -3394,7 +3393,6 @@
         "docs/README.md",
         "docs/agent-tool-reference.md",
         "docs/agent-tools.md",
-        "docs/agent-trial-protocol.md",
         "docs/benchmark-subject-policy.md",
         "docs/development-handoff.md",
         "docs/development-implementation-guide.md",
@@ -4245,7 +4243,20 @@
         "included/improved/skills/gitlab-pipeline-events/pipeline-needs.yml",
         "included/improved/skills/gitlab-pipeline-events/provenance/original.SKILL.md"
       ]
+    },
+    {
+      "id": "trial-retention",
+      "review": {
+        "path": "artifacts/research/2026-12-21/trial-retention/review.json",
+        "sha256": "1cbe2f48f85b18bbfac8e40bdcaab97c4e2fec6ebf136e2a1fde0c042c538efb"
+      },
+      "sources": [
+        ".gitattributes",
+        ".gitignore",
+        "docs/agent-trial-protocol.md",
+        "tests/test_trial_retention.py"
+      ]
     }
   ],
-  "history_sha256": "979b93ce57f2ad53cd25023af45f769afbea18690965aae6904f6050d8ccb693"
+  "history_sha256": "2c8a56d033966af1521f40032d75385a14aec19bfa467761227fc8bb2c6cdab7"
 }

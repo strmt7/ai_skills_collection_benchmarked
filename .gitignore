@@ -28,3 +28,6 @@ env/
 .vscode/
 .idea/
 .DS_Store
+
+# Raw attempts include private prompts, host details and submissions.
+/artifacts/agent-trials/**/repetition-*/

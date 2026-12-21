@@ -210,6 +210,20 @@ manifest came from the frozen grader's Git blob after execution. It catches
 omissions during reporting. Grader execution and observation authenticity need
 independent evidence. [Verified report](../artifacts/agent-trials/development-v2-report/README.md)
 
+### Keep raw attempts private
+
+Store new attempts outside the checkout. Prompts, transcripts, stderr, launch
+records and submissions can disclose local paths, private instructions and
+project data. Keep the original bytes in restricted storage for replay. Publish
+only reviewed aggregates and synthetic controls. Do not copy raw output into
+issues, workflow logs or uploaded artifacts.
+
+Git ignores new repetition directories under `artifacts/agent-trials/`. This
+guard cannot protect already tracked files or prevent forced adds. The failed
+v1 attempt was withdrawn from the current tree. It never contributed to the
+v2 comparison. Older revisions and the tracked v2 replay inputs still contain
+machine-specific data. Treat them as sensitive and avoid redistributing them.
+
 ### Replay the archived report
 
 Install the pinned reporting dependencies in an isolated environment, then
