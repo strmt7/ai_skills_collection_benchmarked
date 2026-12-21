@@ -189,7 +189,7 @@ To test actual installations from a committed checkout, run the following
 in the project's test environment with Python 3.14 and `uv` available.
 
 ```sh
-python -B -m pytest -n 0 -q tests/skill_sdk_replay.py -k installed_web
+python -B -m pytest -n 0 -q tests/skill_sdk_replay.py -k installed
 ```
 
 This downloads locked test dependencies. It exports all portable maintained
@@ -197,8 +197,20 @@ skills from the current commit in direct, inline and library layouts. Each
 archive is verified against a rebuild, then extracted to a temporary directory.
 The check compares each skill's installed files with the Git bytes, including
 the original copies of documents with adjusted links. On POSIX it also checks
-the executable bit. Only the FastAPI and Pydantic examples run in this check.
-Uncommitted skill changes are outside its scope.
+the owner executable bit. It checks the installed file list and content
+again after running the examples, then removes the temporary installations.
+
+| Installed examples | What the replay checks |
+| --- | --- |
+| FastAPI and Pydantic | HTTP response schemas, stored state and partial updates |
+| Azure Blob Storage, Data Lake, Files and Queues | Download, append, listing and message processing |
+| Azure Tables | Conditional update method, fields and version header |
+| Event Grid, Event Hubs and Service Bus | Publishing, batch handling and delivery behavior |
+| Ansible generator and validator on Linux | Preview, application, repeat runs, drift and rejected inputs |
+
+The Azure examples use local test doubles. These checks cover selected
+examples from the commit, without live service access or a model run.
+To run only one family, use a filter such as `-k installed_messaging`.
 
 To compare two previews, use the same tree, skill selection and options.
 Compare `manifest_sha256` with the other preview or the worker's staged tree

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "0a54b714b2620b08476914c11552f56f2f5862199ab9f41a08b96c4873f0e0b5"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "da30ba39fec7a3dab890398c53bc39d47d7d7aa9a7620d15c1becc67fd3feac1"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "4f277fd0a23a834eac4cd9e9f81c64593faa6a96",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the installed FastAPI, Pydantic, four Azure Storage, Azure Tables, three messaging and two Ansible examples across direct, inline and library layouts. All 46 tests passed on Linux. On Windows 38 passed and the eight Linux-only Ansible tests were skipped.",
+    "Each layout was built once for the shared source revision. After execution the original manifest, installed file inventory and file digests matched. POSIX owner executable bits matched. In separate disposable Windows trials, a modified manifest, an added file and a modified Event Hubs module each failed the post-run check.",
+    "Ruff passed. All eight Python 3.11 through 3.14 and Linux and Windows mypy configurations passed across 524 files."
+  ],
+  "scope": "Installed examples from the parent commit using offline SDK test doubles and local Ansible fixtures. No live cloud services, independent model results or full collection runtime claim."
+}

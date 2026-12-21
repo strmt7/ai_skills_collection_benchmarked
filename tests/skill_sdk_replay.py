@@ -21,7 +21,8 @@ TABLES = RESEARCH.parent / "2026-12-20/table-writes/requirements.lock"
 MESSAGING = ROOT / "tests/fixtures/messaging.lock"
 WEB = RESEARCH / "book-responses/requirements.lock"
 FIXTURE = STORAGE.parent / "check_storage.py"
-SKILLS = ROOT / "included/improved/skills"
+SKILL_ROOT = Path("included/improved/skills")
+SKILLS = ROOT / SKILL_ROOT
 
 
 @pytest.fixture(scope="module")
@@ -156,24 +157,50 @@ def test_web_contracts(sdk: Path, check: str, example: str) -> None:
     replay(sdk, script, record["checks"], SKILLS / example)
 
 
-@pytest.mark.parametrize("sdk", [WEB], indirect=True, ids=["web"])
-@pytest.mark.parametrize("layout", ["direct", "inline", "library"])
-def test_installed_web_contracts(sdk: Path, layout: str) -> None:
+LAYOUTS = ("direct", "inline", "library")
+
+
+@pytest.fixture(scope="module")
+def installations() -> Iterator[dict[str, Path]]:
+    """Build each layout once for all isolated SDK environments."""
     with tempfile.TemporaryDirectory(prefix="skill-install-") as directory:
-        replay_installed(sdk, Path(directory), layout)
+        root = Path(directory)
+        revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, timeout=30).decode().strip()
+        packages = {layout: install_portable(root, layout, revision) for layout in LAYOUTS}
+        originals = {layout: (path / "package-manifest.json").read_bytes() for layout, path in packages.items()}
+        yield packages
+        for layout, path in packages.items():
+            check_installed_files(path, originals[layout])
 
 
-def replay_installed(sdk: Path, tmp_path: Path, layout: str) -> None:
-    """Check all portable payloads, then run the public contracts outside the checkout."""
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, timeout=30).decode().strip()
+def check_installed_files(root: Path, manifest: bytes) -> None:
+    """Catch persistent changes or leftovers from any replay before removing the installation."""
+    assert (root / "package-manifest.json").read_bytes() == manifest
+    files = strict_json(manifest)["files"]
+    actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+    assert actual == set(files) | {"package-manifest.json"}
+    for name, metadata in files.items():
+        path = root / name
+        assert not path.is_symlink() and hashlib.sha256(path.read_bytes()).hexdigest() == metadata["sha256"], name
+        if os.name == "posix":
+            assert bool(path.stat().st_mode & stat.S_IXUSR) == (metadata["mode"] == "100755"), name
+
+
+@pytest.fixture(params=LAYOUTS)
+def installed(request: pytest.FixtureRequest, installations: dict[str, Path]) -> Path:
+    return installations[request.param]
+
+
+def install_portable(tmp_path: Path, layout: str, revision: str) -> Path:
+    """Check all portable payloads against a shared committed snapshot."""
     source = strict_json(
         subprocess.check_output(["git", "show", f"{revision}:data/improved_skills_manifest.json"], cwd=ROOT, timeout=30)
     )
-    portable = [item for item in source["skills"] if Path(item["overlay_path"]).parent == SKILLS.relative_to(ROOT)]
+    portable = [item for item in source["skills"] if Path(item["overlay_path"]).parent == SKILL_ROOT]
     ids = [item["skill_id"] for item in portable]
     assert ids and len(ids) == len(set(ids))
-    archive = tmp_path / "skills.zip"
-    install = tmp_path / "installed collection"
+    archive = tmp_path / f"{layout}.zip"
+    install = tmp_path / f"installed {layout}"
     report = package_skills.export(
         ROOT,
         ids,
@@ -190,14 +217,14 @@ def replay_installed(sdk: Path, tmp_path: Path, layout: str) -> None:
     manifest = strict_json((install / "package-manifest.json").read_bytes())
     assert manifest["collection_commit"] == revision
     assert sorted(row["id"] for row in manifest["skills"]) == sorted(ids)
-    installed = install / SKILLS.relative_to(ROOT)
+    installed = install / SKILL_ROOT
     # The catalog normalizes line endings. Compare raw Git bytes instead.
     declared = {f"{item['overlay_path']}/{name}" for item in portable for name in item["package_file_sha256"]}
     expected = set()
     # Read a single tree to avoid unbounded command lines as the collection grows.
     folders = {Path(item["overlay_path"]).name for item in portable}
-    for path, mode, _, raw in package_skills.snapshot(ROOT, revision, SKILLS.relative_to(ROOT).as_posix()):
-        relative = Path(path).relative_to(SKILLS.relative_to(ROOT))
+    for path, mode, _, raw in package_skills.snapshot(ROOT, revision, SKILL_ROOT.as_posix()):
+        relative = Path(path).relative_to(SKILL_ROOT)
         if relative.parts[0] not in folders:
             continue
         declared.remove(path)
@@ -217,11 +244,28 @@ def replay_installed(sdk: Path, tmp_path: Path, layout: str) -> None:
             assert hashlib.sha256(data).hexdigest() == manifest["files"][path]["sha256"]
     assert not declared
     assert {file.relative_to(install).as_posix() for file in installed.rglob("*") if file.is_file()} == expected
+    return install
+
+
+def test_installed_storage(sdk: Path, installed: Path) -> None:
+    script = RESEARCH / "storage-examples/check_examples.py"
+    replay(sdk, script, recording(script), installed / SKILL_ROOT, cwd=installed)
+
+
+@pytest.mark.parametrize("sdk", [TABLES], indirect=True, ids=["tables"])
+def test_installed_tables(sdk: Path, installed: Path) -> None:
+    # The recorded driver resolves its example relative to the working directory.
+    script = TABLES.parent / "replay.py"
+    replay(sdk, script, recording(script), cwd=installed)
+
+
+@pytest.mark.parametrize("sdk", [WEB], indirect=True, ids=["web"])
+def test_installed_web_contracts(sdk: Path, installed: Path) -> None:
     for check, example in WEB_CONTRACTS:
         script = RESEARCH / check
         record = recording(script)
         assert isinstance(record, dict), script
-        replay(sdk, script, record["checks"], installed / example, cwd=install)
+        replay(sdk, script, record["checks"], installed / SKILL_ROOT / example, cwd=installed)
 
 
 @pytest.mark.parametrize("sdk", [WEB], indirect=True, ids=["web"])
@@ -237,32 +281,59 @@ def test_web_boundaries(sdk: Path, script: str, count: int) -> None:
     )
 
 
+MESSAGING_EXAMPLES = (
+    ("azure-eventgrid-python/examples/test_publish.py", 4),
+    ("azure-eventhub-python/examples/check_offline.py", 7),
+    ("azure-servicebus-python/examples/check_offline.py", 5),
+)
+DELIVERY = RESEARCH.parent / "2026-12-17/messaging-replay/check_delivery.py"
+
+
+def check_messaging(sdk: Path, root: Path, script: Path, expected: int) -> None:
+    subprocess.run(
+        [sdk, "-I", "-B", ROOT / "tests/fixtures/run_offline_checks.py", script, str(expected)],
+        cwd=root,
+        env={**os.environ, "MESSAGING_SKILLS": str(root / SKILL_ROOT)},
+        check=True,
+        timeout=60,
+    )
+
+
 @pytest.mark.parametrize("sdk", [MESSAGING], indirect=True, ids=["messaging"])
 @pytest.mark.parametrize(
     ("script", "expected"),
     [
-        (SKILLS / "azure-eventgrid-python/examples/test_publish.py", 4),
+        *((SKILLS / name, count) for name, count in MESSAGING_EXAMPLES),
         (ROOT / "tests/fixtures/check_queue_publication.py", 3),
-        (SKILLS / "azure-eventhub-python/examples/check_offline.py", 7),
-        (SKILLS / "azure-servicebus-python/examples/check_offline.py", 5),
-        (RESEARCH.parent / "2026-12-17/messaging-replay/check_delivery.py", 4),
+        (DELIVERY, 4),
     ],
 )
 def test_messaging_examples(sdk: Path, script: Path, expected: int) -> None:
-    """Run each standalone unittest suite with local imports and a fixed checkout."""
-    subprocess.run(
-        [sdk, "-I", "-B", ROOT / "tests/fixtures/run_offline_checks.py", script, str(expected)],
-        cwd=ROOT,
-        env={**os.environ, "MESSAGING_SKILLS": str(SKILLS)},
-        check=True,
-        timeout=60,
-    )
+    check_messaging(sdk, ROOT, script, expected)
+
+
+@pytest.mark.parametrize("sdk", [MESSAGING], indirect=True, ids=["messaging"])
+def test_installed_messaging(sdk: Path, installed: Path) -> None:
+    for name, count in MESSAGING_EXAMPLES:
+        check_messaging(sdk, installed, installed / SKILL_ROOT / name, count)
+    check_messaging(sdk, installed, DELIVERY, 4)
 
 
 @pytest.mark.skipif(sys.platform != "linux", reason="Ansible local controller replay requires Linux")
 @pytest.mark.parametrize("sdk", [ROOT / "tests/fixtures/ansible.lock"], indirect=True)
 @pytest.mark.parametrize("kind", ["generator", "validator"])
 def test_ansible_examples(sdk: Path, tmp_path: Path, kind: str) -> None:
+    check_ansible(sdk, tmp_path, kind, SKILLS)
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Ansible local controller replay requires Linux")
+@pytest.mark.parametrize("sdk", [ROOT / "tests/fixtures/ansible.lock"], indirect=True)
+@pytest.mark.parametrize("kind", ["generator", "validator"])
+def test_installed_ansible(sdk: Path, tmp_path: Path, kind: str, installed: Path) -> None:
+    check_ansible(sdk, tmp_path, kind, installed / SKILL_ROOT)
+
+
+def check_ansible(sdk: Path, tmp_path: Path, kind: str, skills: Path) -> None:
     """Check declared effects against disk, including drift and invalid input."""
     command = sdk.with_name("ansible-playbook")
     env = {"HOME": str(tmp_path), "PATH": os.defpath, "ANSIBLE_CONFIG": str(tmp_path / "ansible.cfg")}
@@ -292,7 +363,7 @@ def test_ansible_examples(sdk: Path, tmp_path: Path, kind: str) -> None:
         assert b"ignored=0" in hosts[0]
         assert b"rescued=0" in hosts[0]
 
-    example = SKILLS / f"ansible-{kind}-current/examples"
+    example = skills / f"ansible-{kind}-current/examples"
     play = tmp_path / "site.yml"
     play.write_bytes((example / "site.yml").read_bytes())
     args: tuple[str, ...]

@@ -4823,12 +4823,21 @@
         "sha256": "9f1c7f03f73bdfa9e13b457dacf75f50b82b821e2818caabc889b01e453cf62d"
       },
       "sources": [
-        "docs/installation.md",
-        "tests/skill_sdk_replay.py",
         "tests/fixtures/check_interval_state.py",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json"
       ]
+    },
+    {
+      "id": "installed-sdk-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-21/installed-sdk-contracts/review.json",
+        "sha256": "24a1875e68934678328b909e82103ca09c1d5cc9b45907f31f56744d90e14a57"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/skill_sdk_replay.py"
+      ]
     }
   ],
-  "history_sha256": "0d33ef0df47f9d4fbf74a1ae7e951480eaa418d9777754de102cb68bb22fc3d1"
+  "history_sha256": "71e7ea48da2a2bbb721fdc5da4d98ad0ba8d15964c1fd3ff381406840c94d62b"
 }
