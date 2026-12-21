@@ -1955,7 +1955,6 @@
         "sha256": "cf07440c7e566d6c0e26a12b48de812044e84e2c34b9f5b30db33155462ece9b"
       },
       "sources": [
-        "tests/test_qualify_trial_context.py",
         "tools/_discovery_worker.py",
         "tools/_trial_prompt_peer.py"
       ]
@@ -2659,7 +2658,6 @@
         "sha256": "1f95340a8311e6e80b810a67047ade489fa55d0d270cd688d4631eede5c86bff"
       },
       "sources": [
-        "tools/qualify_trial_context.py",
         "tools/run_agent_trial.py"
       ]
     },
@@ -3305,16 +3303,6 @@
         "tests/test_worker_discovery.py",
         "tools/_command_evidence.py",
         "tools/qualify_worker_discovery.py"
-      ]
-    },
-    {
-      "id": "inventory-stream",
-      "review": {
-        "path": "artifacts/research/2026-12-21/inventory-stream/review.json",
-        "sha256": "784532caae2064680e2a14506b482828d58dcc63f92ff01290d1177a4d12db1f"
-      },
-      "sources": [
-        "tools/_trial_rpc.py"
       ]
     },
     {
@@ -4172,7 +4160,6 @@
         "sha256": "aa1789ca3c62228dd458083d46d5061ff8d27fb42564ae7fb86233a9741f0805"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "tests/test_skill_inventory.py",
         "tools/qualify_skill_inventory.py"
       ]
@@ -4233,7 +4220,20 @@
         "tools/compare_upstream_skill_trees.py",
         "tools/verify_upstream_skill_inventory.py"
       ]
+    },
+    {
+      "id": "native-control-stream",
+      "review": {
+        "path": "artifacts/research/2026-12-21/control-stream/review.json",
+        "sha256": "2cf6351667f2539215110bf046acec1ddf7051d21df421fa196232e6412419c5"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "tools/_trial_rpc.py",
+        "tools/qualify_trial_context.py",
+        "tests/test_qualify_trial_context.py"
+      ]
     }
   ],
-  "history_sha256": "52d51d7ff84b85b9f2d8c6e040b7b9be4fb5fa0ddeedfc67e029ddf87084cdbf"
+  "history_sha256": "3b70ad2b942e703cb0af95f513e8469eae87086021be78ab5b3f42f87edf7528"
 }

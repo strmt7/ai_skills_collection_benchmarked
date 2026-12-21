@@ -1391,12 +1391,22 @@ The summary reports the revision, digests and counts. Raw requests
 stay on the disposable runner.
 
 If the anonymous context fails, discovery does not run. The job reports the
-number of failed checks. For a failed native command it also shows the Windows
-exit code when the saved observation matches the capture digest and contains
-a valid integer status. A zero exit can still fail the expected output check.
-Malformed or inconsistent evidence fails the job without publishing the raw
-response. Repeat the context capture on the intended Windows user session
-before drawing conclusions about skill discovery.
+number of failed checks. A failed native command with a process result can
+report a Windows exit code. An RPC failure can occur before a process returns
+a status. In that case the job reports a fixed category. An internal error
+alone does not identify which part of the client failed. Raw responses,
+machine paths and server error messages stay private.
+
+For a successful command, the saved observation must agree with the completed
+native output stream. The verifier checks the client version, profile, platform,
+reply order, integer IDs and intervening notifications. It also checks the
+recorded request against the probe command, workspace, limits and two declared
+environment values. The loopback port must be a valid decimal port, but the
+record alone cannot establish that the listener was live. A zero exit still
+requires the expected probe result and clean process shutdown.
+
+Recapture the context in the intended Windows user session when the controller
+or evidence directory changes. Keep the original capture private and intact.
 
 A pass requires an empty starting inventory, discovery of three temporary
 guides and restoration of the starting inventory. An outside entry fails

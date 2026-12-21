@@ -100,26 +100,42 @@ def observation(tmp_path):
         },
     )
     put("host-command/process.json", process)
+    version = json.loads((controls.ROOT / "toolchains/bootstrap/codex.json").read_bytes())["version"]
+    init = {
+        "id": 1,
+        "result": {
+            "codexHome": str(home),
+            "platformOs": "windows",
+            "platformFamily": "windows",
+            "userAgent": f"trial-qualification/{version} test",
+        },
+    }
+    reply = {"id": 2, "result": {"exitCode": 0, "stdout": json.dumps(controls.EXPECTED_COMMAND), "stderr": ""}}
     put(
         "native-command/observations.json",
-        {
-            "command": {"result": {"exitCode": 0, "stdout": json.dumps(controls.EXPECTED_COMMAND)}},
-            "process": process,
-            "worker_stopped": True,
-        },
+        {"initialize": init, "command": reply, "process": process, "worker_stopped": True},
+    )
+    (tmp_path / "native-command/stdout.native").write_bytes(
+        b"".join(json.dumps(row).encode() + b"\n" for row in (init, reply))
     )
     put(
         "native-command/requests.json",
         [
-            {"method": "initialize"},
-            {"method": "initialized"},
             {
+                "id": 1,
+                "method": "initialize",
+                "params": {"clientInfo": {"name": "trial-qualification", "version": "1"}},
+            },
+            {"method": "initialized", "params": {}},
+            {
+                "id": 2,
                 "method": "command/exec",
                 "params": {
                     "command": controls.probe_command(python, shell, workspace / controls.PROBE_PATH),
                     "cwd": str(workspace),
                     "timeoutMs": 5000,
                     "outputBytesCap": 16384,
+                    "env": {"CONTROL_PORT": "12345", "CONTROL_SEALED": str(tmp_path / "sealed.txt")},
                 },
             },
         ],
@@ -554,3 +570,62 @@ def test_nuisance_comparison_preserves_meaning_and_other_runtime_paths(tmp_path,
         b, tmp_path / "another-home"
     )
     assert a[0]["id"] == "ABC123"
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["duplicate", "contradiction", "error", "reordered", "late", "truncated", "wrong-id", "profile", "client-error"],
+)
+def test_command_stream_must_support_recorded_success(observation, change):
+    path, record, put = observation
+    output = path / "native-command/stdout.native"
+    rows = [json.loads(line) for line in output.read_bytes().splitlines()]
+    result = json.loads((path / "native-command/observations.json").read_bytes())
+    if change == "duplicate":
+        rows.append(rows[-1])
+    elif change == "contradiction":
+        rows[-1]["result"]["exitCode"] = 1
+    elif change == "error":
+        rows[-1]["error"] = {"code": -32603, "message": "failed"}
+        result["command"] = rows[-1]
+    elif change == "reordered":
+        rows.reverse()
+    elif change == "late":
+        rows.append({"method": "unexpected"})
+    elif change == "wrong-id":
+        rows[-1]["id"] = 2.0
+        result["command"] = rows[-1]
+    elif change == "profile":
+        rows[0]["result"]["codexHome"] = "elsewhere"
+        result["initialize"] = rows[0]
+    elif change == "client-error":
+        result["client_error"] = {"type": "TimeoutError"}
+    wire = b"".join(json.dumps(row).encode() + b"\n" for row in rows)
+    output.write_bytes(wire[:-1] if change == "truncated" else wire)
+    put("native-command/observations.json", result)
+    for name in ("native-command/stdout.native", "native-command/observations.json"):
+        record["evidence_sha256"][name] = controls.digest(path / name)
+    put("qualification.json", record)
+    assert controls.check(path)["ok"] is False
+
+
+@pytest.mark.parametrize("change", ["method", "id", "extra", "port", "path", "timeout"])
+def test_probe_parameters_must_be_the_declared_control(observation, change):
+    path, _, put = observation
+    name = "native-command/requests.json"
+    requests = json.loads((path / name).read_bytes())
+    params = requests[2]["params"]
+    if change == "method":
+        requests[0]["params"]["clientInfo"]["name"] = "other"
+    elif change == "id":
+        requests[0]["id"] = True
+    elif change == "extra":
+        params["env"]["UNDECLARED"] = "value"
+    elif change == "port":
+        params["env"]["CONTROL_PORT"] = "65536"
+    elif change == "path":
+        params["env"]["CONTROL_SEALED"] = "different"
+    else:
+        params["timeoutMs"] = 5000.0
+    put(name, requests)
+    assert controls.observed_checks(path)["declared_command_only"] is False

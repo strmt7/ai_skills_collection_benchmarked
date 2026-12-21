@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "b08973c433bdd2b6a3b161370c54690eacfb71274b0ef8840af0bb183ec6791d"
+    },
+    {
+      "path": "tools/_trial_rpc.py",
+      "sha256": "4e0afadc48f5e03db6badfbf9794615c79cb8abed911e585a1491c1e6a9f5889"
+    },
+    {
+      "path": "tools/qualify_trial_context.py",
+      "sha256": "c2db65695af782e07f1b2c6a175e49bbc3ccf45c6358bb0b52dfb14b854e3977"
+    },
+    {
+      "path": "tests/test_qualify_trial_context.py",
+      "sha256": "a2974bc4d5480d725dc8df5174e04f4db5c8eb146d4d47068f21dbc14906fb4e"
+    }
+  ],
+  "artifacts": {},
+  "regression": "Nine inconsistent command transcripts and six undeclared request variants passed the previous checks. All fifteen are now rejected.",
+  "windows": {
+    "tests_passed": 1522,
+    "cli_version": "0.179.0",
+    "context_checks_passed": 31,
+    "context_replay": true,
+    "fixture_entrypoints": 3,
+    "initial_discovery_empty": false,
+    "inventory_exit": 3,
+    "prompt_requests": 0,
+    "model_inferences": 0
+  },
+  "linux": {
+    "passed": 275,
+    "skipped": 28,
+    "tests": [
+      "tests/test_qualify_trial_context.py",
+      "tests/test_skill_inventory.py",
+      "tests/test_trial_rpc.py",
+      "tests/test_trial_context.py"
+    ]
+  },
+  "scope": "Anonymous Windows client and local control evidence only. Outside discovery correctly stopped the run. No authenticated subject or hosted baseline was qualified. The stream check cannot establish custody of an independently supplied capture."
+}

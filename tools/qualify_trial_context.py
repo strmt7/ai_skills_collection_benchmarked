@@ -18,7 +18,7 @@ from xml.sax.saxutils import escape
 from _lib_b.io_utils import write_json
 from _trial_context import SYSTEM_VARIABLES, TrialContext, command, create_context, temporary_trial_paths
 from _trial_prompt_peer import prompt_peer
-from _trial_rpc import command_control
+from _trial_rpc import check_control_stream, command_control
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
 from _windows_trial_process import run_owned
@@ -385,6 +385,40 @@ def control_specification() -> dict[str, Any]:
     }
 
 
+def _declared_probe(requests: list[dict[str, Any]], binding: dict[str, Any], output: Path) -> bool:
+    """Verify all control inputs, allowing only the dynamically assigned loopback port."""
+    if len(requests) != 3:
+        return False
+    params = requests[2].get("params")
+    env = params.get("env") if isinstance(params, dict) else None
+    port = env.get("CONTROL_PORT") if isinstance(env, dict) else None
+    if not isinstance(port, str) or not re.fullmatch(r"[1-9][0-9]{0,4}", port) or int(port) > 65535:
+        return False
+    workspace = Path(binding["workspace"])
+    return same_json(
+        requests,
+        [
+            {
+                "id": 1,
+                "method": "initialize",
+                "params": {"clientInfo": {"name": "trial-qualification", "version": "1"}},
+            },
+            {"method": "initialized", "params": {}},
+            {
+                "id": 2,
+                "method": "command/exec",
+                "params": {
+                    "command": probe_command(Path(binding["python"]), Path(binding["shell"]), workspace / PROBE_PATH),
+                    "cwd": str(workspace),
+                    "timeoutMs": 5000,
+                    "outputBytesCap": 16384,
+                    "env": {"CONTROL_PORT": port, "CONTROL_SEALED": str(output.resolve() / "sealed.txt")},
+                },
+            },
+        ],
+    )
+
+
 def observed_checks(output: Path) -> dict[str, bool]:
     """Recompute every context result from the selected native observations."""
     binding = strict_json((output / "source-binding.json").read_text(encoding="utf-8"))
@@ -466,7 +500,27 @@ def observed_checks(output: Path) -> dict[str, bool]:
     response = result.get("command", {}).get("result", {})
     if not isinstance(response, dict):
         raise ValueError("Invalid native command result")
-    command_succeeded = type(response.get("exitCode")) is int and response["exitCode"] == 0
+    try:
+        check_control_stream(
+            output / "native-command",
+            result,
+            profile=Path(binding["codex_home"]),
+            project=Path(binding["workspace"]),
+            reply="command",
+        )
+    except ValueError:
+        # Keep a failed context report for aggregate diagnostics, including RPC errors.
+        matched = False
+    else:
+        matched = set(result) == {"initialize", "command", "process", "worker_stopped"}
+    command_succeeded = (
+        matched
+        and set(response) == {"exitCode", "stdout", "stderr"}
+        and type(response["exitCode"]) is int
+        and response["exitCode"] == 0
+        and isinstance(response["stdout"], str)
+        and isinstance(response["stderr"], str)
+    )
     actual = strict_json(response.get("stdout", "null")) if command_succeeded else None
     checks["native_command"] = (
         command_succeeded
@@ -487,14 +541,7 @@ def observed_checks(output: Path) -> dict[str, bool]:
         (output / name).read_bytes() == PROBE.encode("utf-8")
         for name in (PROBE_PATH, "native-command/probe-after.native")
     )
-    checks["declared_command_only"] = (
-        len(requests) == 3
-        and requests[2].get("params", {}).get("command")
-        == probe_command(Path(binding["python"]), Path(binding["shell"]), Path(binding["workspace"]) / PROBE_PATH)
-        and requests[2]["params"].get("cwd") == binding["workspace"]
-        and requests[2]["params"].get("timeoutMs") == 5000
-        and requests[2]["params"].get("outputBytesCap") == 16384
-    )
+    checks["declared_command_only"] = _declared_probe(requests, binding, output)
     return checks
 
 

@@ -94,20 +94,24 @@ def check_invocation(arguments: list[str]) -> None:
         raise ValueError("Skill controls exceed the Windows command line budget")
 
 
-def _check_inventory_stream(context: TrialContext, output: Path, observed: dict[str, Any]) -> None:
+def check_control_stream(output: Path, observed: dict[str, Any], *, profile: Path, project: Path, reply: str) -> None:
     """Reconcile the complete stream after shutdown, including messages between replies."""
     with (output / "stdout.native").open("rb") as stream:
         raw = stream.read(8 * 1024 * 1024 + 1)
     if len(raw) > 8 * 1024 * 1024 or not raw.endswith(b"\n") or not 2 <= raw.count(b"\n") <= 4:
-        raise ValueError("Invalid native inventory framing")
+        raise ValueError("Invalid native control framing")
     first, *notifications, last = (strict_json(line.decode("utf-8")) for line in raw[:-1].split(b"\n"))
-    for row, key in ((first, "initialize"), (last, "inventory")):
-        if not isinstance(row, dict) or json.dumps(row, sort_keys=True) != json.dumps(
-            observed.get(key), sort_keys=True
+    for identifier, row, key in ((1, first, "initialize"), (2, last, reply)):
+        if (
+            not isinstance(row, dict)
+            or set(row) != {"id", "result"}
+            or type(row["id"]) is not int
+            or row["id"] != identifier
+            or not isinstance(row["result"], dict)
+            or json.dumps(row, sort_keys=True) != json.dumps(observed.get(key), sort_keys=True)
         ):
-            raise ValueError("Native inventory replies changed or arrived out of order")
+            raise ValueError("Native control replies changed or arrived out of order")
 
-    profile = Path(context.controller_environment["CODEX_HOME"])
     init = first.get("result")
     pin = strict_json((Path(__file__).resolve().parents[1] / "toolchains/bootstrap/codex.json").read_bytes())
     if (
@@ -117,10 +121,9 @@ def _check_inventory_stream(context: TrialContext, output: Path, observed: dict[
         or init.get("platformFamily") != "windows"
         or not str(init.get("userAgent")).startswith(f"trial-qualification/{pin['version']} ")
     ):
-        raise ValueError("Unexpected inventory client or profile")
+        raise ValueError("Unexpected control client or profile")
 
     # The Windows client lowercases only ASCII letters in its project trust key.
-    project = context.workspace
     trust_key = str(project).translate(str.maketrans(string.ascii_uppercase, string.ascii_lowercase))
     summary = (
         "Project-local config, hooks, and exec policies are disabled in the following folders until the project "
@@ -131,7 +134,7 @@ def _check_inventory_stream(context: TrialContext, output: Path, observed: dict[
     seen: set[str] = set()
     for event in notifications:
         if not isinstance(event, dict) or "id" in event or not isinstance(event.get("params"), dict):
-            raise ValueError("Malformed inventory notification")
+            raise ValueError("Malformed control notification")
         method, params = event.get("method"), event["params"]
         if (
             not (
@@ -140,7 +143,7 @@ def _check_inventory_stream(context: TrialContext, output: Path, observed: dict[
             )
             or method in seen
         ):
-            raise ValueError("Unexpected inventory notification")
+            raise ValueError("Unexpected control notification")
         seen.add(method)
 
 
@@ -155,7 +158,13 @@ def skill_inventory_control(
         5,
         {"id": 2, "method": "skills/list", "params": {"cwds": [str(context.workspace)], "forceReload": True}},
     )
-    _check_inventory_stream(context, output, observed)
+    check_control_stream(
+        output,
+        observed,
+        profile=Path(context.controller_environment["CODEX_HOME"]),
+        project=context.workspace,
+        reply="inventory",
+    )
     return observed
 
 
