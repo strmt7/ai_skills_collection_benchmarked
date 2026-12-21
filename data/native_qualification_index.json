@@ -4450,7 +4450,6 @@
       "sources": [
         "artifacts/research/2026-12-21/api-responses/claude-api.json",
         "artifacts/research/2026-12-21/api-responses/x-api.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-claude-api-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-x-api-skill-md.json",
         "included/improved/skills/claude-api-current/LICENSE",
@@ -4473,7 +4472,24 @@
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "pr-writing",
+      "review": {
+        "path": "artifacts/research/2026-12-21/pr-writing/review.json",
+        "sha256": "7b015f104eba0f80cf660b7d2a66e637de9cec32c3a4c3b1e1b399009a087f18"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/pr-writing/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-pr-description-writer-skill-md.json",
+        "included/improved/skills/pr-description-writer-current/LICENSE",
+        "included/improved/skills/pr-description-writer-current/SKILL.md",
+        "included/improved/skills/pr-description-writer-current/provenance/original-SKILL.md",
+        "included/improved/skills/pr-description-writer-current/references/comparison.md",
+        "included/improved/skills/pr-description-writer-current/scripts/scope.py"
+      ]
     }
   ],
-  "history_sha256": "4e2554e238387fe876d4b72194da4dcbad9392e66559ff15fab666b42d6b68f7"
+  "history_sha256": "f2bd9fbfa537163a87299c92905e56fbf619d7efe5fab18c004f69d87199d8c5"
 }

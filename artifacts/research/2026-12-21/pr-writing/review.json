@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/pr-writing/source.json",
+      "sha256": "23f3cdaafddb695728644af87350e5c3c109334751e528f5122c94f843e16dea"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "d74b0483ec7e379e1526fc4b4cf9e2332bf0578748a2bf79449df3ad68d84db2"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-pr-description-writer-skill-md.json",
+      "sha256": "4c95c0aae47a0d1358f54f4ad81f11e64dd6fc27c01c92838968bfa60c227dec"
+    },
+    {
+      "path": "included/improved/skills/pr-description-writer-current/LICENSE",
+      "sha256": "14c562ebbaab1db479665cc884db539bd8554079e5cdbc08a7deb328616abc6e"
+    },
+    {
+      "path": "included/improved/skills/pr-description-writer-current/SKILL.md",
+      "sha256": "9b98e38950a8e98bd4858efaaf099479e7ab79d3b7ebb6271602b76b9ec96f34"
+    },
+    {
+      "path": "included/improved/skills/pr-description-writer-current/provenance/original-SKILL.md",
+      "sha256": "6a98470db309254d3a3f65f40794fd951b96615edcdb2beb3aad5bb3df11922f"
+    },
+    {
+      "path": "included/improved/skills/pr-description-writer-current/references/comparison.md",
+      "sha256": "71c771e93489dade6b67460850deeac527a9f770f35907b52391a8b3e4683bc3"
+    },
+    {
+      "path": "included/improved/skills/pr-description-writer-current/scripts/scope.py",
+      "sha256": "c9c188d3f127f47f7c7621c4c5b8dd5587953f53570ab8c8ed94780bf6a2e815"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "663527800b65c396d80e392934052fb8c8a1a89b",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 111,
+    "files": 710,
+    "queries": [
+      {
+        "query": "Draft a pull request description",
+        "first_three": [
+          "pr-description-writer-current",
+          "explain-pull-request",
+          "support-thread-reply"
+        ]
+      },
+      {
+        "query": "Write a PR body for the current branch",
+        "first_three": [
+          "pr-description-writer-current",
+          "explain-pull-request",
+          "deep-research-current"
+        ]
+      },
+      {
+        "query": "Revise a GitHub pull request title",
+        "first_three": [
+          "pr-description-writer-current",
+          "explain-pull-request",
+          "cover-image-workflow-current"
+        ]
+      },
+      {
+        "query": "Explain a pull request",
+        "first_three": [
+          "explain-pull-request",
+          "pr-description-writer-current",
+          "azure-pipelines-generator"
+        ]
+      },
+      {
+        "query": "Summarize a large diff for reviewers",
+        "first_three": [
+          "wiki-changelog-evidence",
+          "pr-description-writer-current",
+          "explain-pull-request"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    "Verified the pinned instruction blob with the catalog transformation and confirmed that the preserved copy differs only by four trailing blank lines. Bound all four upstream resources to the recorded Git tree.",
+    "Compared both parent orders of merge 1e2a2278c049b64f34419ebdfb0643fb2bbbab0b. The helper reported 2 head-only commits and 10 changed paths in one direction and 13 head-only commits and 22 changed paths in reverse. Compared totals against Git log and raw triple-dot diff with rename detection disabled.",
+    "Checked identical endpoints and a linear eight-commit range. Refused symbolic, abbreviated, nonexistent and tree inputs. Ruff and mypy passed on the helper.",
+    "Verified direct and library preflight. The large diff query placed the writer second. The explanation query favored the dedicated explanation skill."
+  ],
+  "scope": "Windows read-only local comparisons and exploratory search. No PR was created or edited. The upstream evaluation file was checked for identity only. No independent measurement of writing quality or agent advantage."
+}

@@ -1,0 +1,19 @@
+{
+  "repository": "Varnan-Tech/opendirectory",
+  "pin": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+  "compared_revision": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+  "pinned_blobs": {
+    "packages/cli/skills/pr-description-writer/SKILL.md": "7ce70392e2b0c5c85ad791c2380d106d3606d275",
+    "packages/cli/skills/pr-description-writer/README.md": "0476be45d370a259ea44036b6636b8293f1224b4",
+    "packages/cli/skills/pr-description-writer/references/pr-format-guide.md": "a13a8d9054077ea0101889619f2507446cfdb7eb",
+    "packages/cli/skills/pr-description-writer/evals/evals.json": "92d6a0996c25614ba8aeb166c5abcda1fc24e4dc"
+  },
+  "compared_blobs": {
+    "skills/pr-description-writer/SKILL.md": "2bb50dd5322740b10e1f6ab1a4d194975e9ac09e",
+    "skills/pr-description-writer/README.md": "89f8df49387960180ddab978f8efe569cd2dd984",
+    "skills/pr-description-writer/references/pr-format-guide.md": "a13a8d9054077ea0101889619f2507446cfdb7eb",
+    "skills/pr-description-writer/evals/evals.json": "92d6a0996c25614ba8aeb166c5abcda1fc24e4dc",
+    "LICENSE": "680d3188772d0883d47056b4f66b207b3f1f4c65"
+  },
+  "scope": "Both locations existed at the pin. The compared revision retains the top-level skill, fills the empty description and adds installation guidance. It retains the same format guide and the partial diff recommendation. The pinned README declares MIT. The package carries the full MIT notice from the compared root. The preserved instruction file uses catalog line endings with four trailing blank lines removed."
+}

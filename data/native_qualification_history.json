@@ -7200,6 +7200,15 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/api-responses/review.json",
+        "sha256": "a374cfb2c2a07642309916a13129a4b83541bf3dd526d1b525b82ae6143f7a31"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }
