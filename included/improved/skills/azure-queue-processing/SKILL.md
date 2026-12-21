@@ -25,3 +25,26 @@ For asynchronous processing, await both the write and the acknowledgement in an 
 - If a delete fails, reconcile completed work on the next delivery. Do not undo a successful business operation solely because the acknowledgement failed.
 
 Test a changed receipt, a failed renewal, a raised exception, an unawaited callback, a failed delete and redelivery after success. Verify which receipt was sent without logging its value or message content.
+
+## Make a local write safe to repeat
+
+For a single inventory database, use [the SQLite callback](examples/restock.py)
+with the synchronous handler. Initialize a new database once with `SCHEMA`
+and insert the stock rows. Pass `functools.partial(commit_restock, database)`
+as the callback, where `database` is a path to the existing file.
+
+A delivery of `{"operation":"order-1","sku":"tea","quantity":3}` should
+increase four units to seven. Record the business operation and update the
+stock in the same transaction. If deletion fails, a repeat with a new
+message ID and the same operation must still leave seven units. A different
+operation for three more units should leave ten.
+
+Use a unique operation ID within this database. The example compares the SKU
+and quantity on replay. A reused ID with different details raises before
+deletion. An unknown SKU rolls back the operation record so a corrected
+inventory can accept the retry. Keep completed IDs for the entire replay
+window. All workers must share the same durable state.
+
+This transaction covers only the database write. For a remote side effect,
+use an idempotency key at the destination or persist an outgoing event in the
+same transaction and deduplicate its delivery at the receiver.

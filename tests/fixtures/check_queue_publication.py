@@ -2,8 +2,12 @@
 
 import json
 import runpy
+import sqlite3
+import tempfile
 import unittest
+from contextlib import closing
 from datetime import datetime
+from functools import partial
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
@@ -15,6 +19,7 @@ from azure.storage.queue import QueueClient, QueueMessage
 from requests import Response, Session
 
 SKILLS = Path.cwd() / "included/improved/skills"
+stock = runpy.run_path(str(SKILLS / "azure-queue-processing/examples/restock.py"))
 publisher = runpy.run_path(str(SKILLS / "azure-eventgrid-python/examples/publish.py"))
 process_received = runpy.run_path(str(SKILLS / "azure-queue-processing/examples/process.py"))["process_received"]
 
@@ -30,6 +35,8 @@ class QueuePublication(unittest.TestCase):
         self.events: list[dict] = []
         self.topic: str | None = None
         self.reject = False
+        self.message_id = "message-1"
+        self.before_delete = lambda: None
         self.delivery = 0
         self.enterContext(patch.object(Session, "send", self.respond))
         self.queue = self.enterContext(
@@ -52,7 +59,7 @@ class QueuePublication(unittest.TestCase):
             body = b"{}"
         else:
             self.assertEqual(uri.hostname, "queue.invalid")
-            self.assertTrue(uri.path.endswith("/messages/message-1"))
+            self.assertTrue(uri.path.endswith(f"/messages/{self.message_id}"))
             params = parse_qs(uri.query)
             response.status_code = 204
             if request.method == "PUT":
@@ -62,6 +69,7 @@ class QueuePublication(unittest.TestCase):
             else:
                 self.assertEqual(request.method, "DELETE")
                 self.assertEqual(params["popreceipt"], [f"renewed-{self.delivery}"])
+                self.before_delete()
                 if self.delivery == 1:
                     response.status_code = 400
                     response.headers["Content-Type"] = "application/xml"
@@ -108,3 +116,81 @@ class QueuePublication(unittest.TestCase):
         with self.assertRaises(HttpResponseError):
             self.deliver()
         self.assertEqual(self.calls, ["PUT", "POST"])
+
+    def prepare_stock(self):
+        directory = self.enterContext(tempfile.TemporaryDirectory())
+        self.database = Path(directory) / "inventory #1.db"
+        with closing(sqlite3.connect(self.database)) as db, db:
+            db.executescript(stock["SCHEMA"])
+            db.execute("INSERT INTO stock VALUES ('tea', 4)")
+
+    def snapshot(self):
+        with closing(sqlite3.connect(self.database)) as db:
+            return db.execute("SELECT * FROM stock ORDER BY sku").fetchall(), db.execute(
+                "SELECT * FROM restocks ORDER BY operation"
+            ).fetchall()
+
+    def restock(self, payload, message_id="message-1"):
+        self.message_id = message_id
+        self.delivery += 1
+        message = QueueMessage(content=payload, id=message_id, pop_receipt=f"received-{self.delivery}")
+        process_received(self.queue, message, partial(stock["commit_restock"], self.database), visibility_seconds=60)
+
+    def test_restock_survives_failed_delete_and_replay(self):
+        self.prepare_stock()
+        expected = ([("tea", 7)], [("order-1", "tea", 3)])
+        self.before_delete = lambda: self.assertEqual(self.snapshot(), expected)
+        with self.assertRaises(HttpResponseError):
+            self.restock('{"operation":"order-1","sku":"tea","quantity":3}')
+        self.assertEqual(self.snapshot(), expected)
+        self.restock('{"quantity":3,"sku":"tea","operation":"order-1"}', message_id="message-2")
+        self.assertEqual(self.snapshot(), expected)
+        self.assertEqual(self.calls, ["PUT", "DELETE"] * 2)
+        for sku, quantity in (("tea", 4), ("coffee", 3)):
+            with self.assertRaisesRegex(ValueError, "reused"):
+                self.restock(json.dumps(dict(operation="order-1", sku=sku, quantity=quantity)))
+            self.assertEqual(self.snapshot(), expected)
+        self.assertEqual(self.calls[-2:], ["PUT", "PUT"])
+
+    def test_restock_rolls_back_marker_before_retry(self):
+        self.prepare_stock()
+        payload = '{"operation":"order-2","sku":"rice","quantity":2}'
+        with self.assertRaisesRegex(ValueError, "Unknown SKU"):
+            self.restock(payload)
+        self.assertEqual(self.snapshot(), ([("tea", 4)], []))
+        with closing(sqlite3.connect(self.database)) as db, db:
+            db.execute("INSERT INTO stock VALUES ('rice', 6)")
+        self.restock(payload)
+        self.assertEqual(self.snapshot(), ([("rice", 8), ("tea", 4)], [("order-2", "rice", 2)]))
+        self.assertEqual(self.calls, ["PUT", "PUT", "DELETE"])
+
+    def test_distinct_operations_with_equal_quantities_both_count(self):
+        self.prepare_stock()
+        for key in ("first", "second"):
+            payload = json.dumps(dict(operation=key, sku="tea", quantity=2))
+            if key == "first":
+                with self.assertRaises(HttpResponseError):
+                    self.restock(payload)
+            else:
+                self.restock(payload, message_id="message-2")
+        self.assertEqual(self.snapshot(), ([("tea", 8)], [("first", "tea", 2), ("second", "tea", 2)]))
+        self.assertEqual(self.calls, ["PUT", "DELETE"] * 2)
+
+    def test_invalid_restock_never_deletes_or_changes_stock(self):
+        self.prepare_stock()
+        for payload in [
+            "{}",
+            "[]",
+            '{"operation":" ","sku":"tea","quantity":1}',
+            r'{"operation":"a","sku":"tea","quantity":1,"quanti\u0074y":2}',
+            '{"operation":"a","sku":"tea","quantity":true}',
+            '{"operation":"a","sku":"tea","quantity":1.0}',
+            '{"operation":"a","sku":"tea","quantity":0}',
+            '{"operation":"a","sku":"tea","quantity":9223372036854775808}',
+        ]:
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                self.restock(payload)
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.restock('{"operation":"a","sku":"tea","quantity":9223372036854775807}')
+        self.assertEqual(self.snapshot(), ([("tea", 4)], []))
+        self.assertEqual(self.calls, ["PUT"] * 9)

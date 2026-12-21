@@ -5541,6 +5541,8 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json",
+        "included/improved/skills/azure-queue-processing/SKILL.md",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -7783,6 +7785,7 @@
         "docs/installation.md",
         "tests/fixtures/check_book_media.py",
         "tests/fixtures/check_interval_state.py",
+        "tests/fixtures/check_queue_publication.py",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -7893,6 +7896,16 @@
         "docs/agent-trial-protocol.md",
         "tests/test_native_trial_runner.py",
         "tools/run_swe_skills_trial.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/interval-conditional-write/review.json",
+        "sha256": "242daa3531191ba48caa6a94dd19fd65177b6e0f04aed9d3ed093fab46d37c6b"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
       ]
     }
   ]

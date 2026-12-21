@@ -69,7 +69,7 @@ def replay(python: Path, script: Path, expected: object, *args: Path, cwd: Path 
 STORAGE_CHECKS = (("check_blob_publication.py", 10), ("check_lake_recovery.py", 7), ("check_files_resume.py", 15))
 TABLE_CHECKS = ("check_table_writes.py", 5)
 WEB_CHECKS = (("check_web_numbers.py", 3), ("check_book_media.py", 10), ("check_interval_state.py", 13))
-QUEUE_CHECKS = (ROOT / "tests/fixtures/check_queue_publication.py", 3)
+QUEUE_CHECKS = (ROOT / "tests/fixtures/check_queue_publication.py", 7)
 
 
 def check_fixture(sdk: Path, root: Path, script: str | Path, count: int) -> None:

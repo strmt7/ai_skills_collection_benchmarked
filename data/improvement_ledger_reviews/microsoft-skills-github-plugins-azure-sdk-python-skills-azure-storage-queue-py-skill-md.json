@@ -47,7 +47,7 @@
         },
         {
           "path": "included/improved/skills/azure-queue-processing/SKILL.md",
-          "sha256": "a3a09faa2582aaffed8990a578e38299873b837760a5070d0fca8d0a4e9b100b"
+          "sha256": "7ab5864af4e81a890e85493abd39be7d3b1f9d4df39a18232f3ed6b7cabf5bdc"
         },
         {
           "path": "included/improved/skills/azure-queue-processing/examples/process.py",
@@ -88,6 +88,14 @@
         {
           "path": "artifacts/research/2026-12-20/queue-receipts/observed.json",
           "sha256": "4ad2fb31c4e95481ecc91ee51b52bf6d9ea85fe02f58fe3e3b0565c2e6f804f6"
+        },
+        {
+          "path": "included/improved/skills/azure-queue-processing/examples/restock.py",
+          "sha256": "0a29b114fc665a09c77fe7fdc5bd84ccf05be28aa16b5700b16cbad04e4af3af"
+        },
+        {
+          "path": "tests/fixtures/check_queue_publication.py",
+          "sha256": "301f02e276a92bacfefacebf2600c47c0118c4534f2145ce2d5079934ab3302a"
         }
       ],
       "status": "in_progress"

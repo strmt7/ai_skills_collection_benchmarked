@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "01c3a109b036c65fc03c2ba20bd2d1bc4c413f1bd5fddb295208922c8519310f"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json",
+      "sha256": "7563e4960bd92e1c851bf30f30c2628da05932464c228eb97104426724c44098"
+    },
+    {
+      "path": "included/improved/skills/azure-queue-processing/SKILL.md",
+      "sha256": "7ab5864af4e81a890e85493abd39be7d3b1f9d4df39a18232f3ed6b7cabf5bdc"
+    },
+    {
+      "path": "included/improved/skills/azure-queue-processing/examples/restock.py",
+      "sha256": "0a29b114fc665a09c77fe7fdc5bd84ccf05be28aa16b5700b16cbad04e4af3af"
+    },
+    {
+      "path": "tests/fixtures/check_queue_publication.py",
+      "sha256": "301f02e276a92bacfefacebf2600c47c0118c4534f2145ce2d5079934ab3302a"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "a6bf95d7cba32590336d8ab2f995d6324b75f11585a6665cfb5be59009cb5ead"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "fc40bdec95aea8f7fefb5ac094e14226bba26dd4",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the stock change through a second connection before acknowledgement. Forced a failed delete and repeated the same business operation under a new queue message ID. Checked conflicting IDs, rollback, retry, distinct operations and overflow.",
+    "Ran seven offline Queue Storage and Event Grid checks on Windows with Python 3.11.18, 3.12.16, 3.13.18 and 3.14.11. Ten Linux messaging and storage replay cases passed using pinned dependencies.",
+    "Rejected temporary variants that repeated an effect, committed a marker early, discarded a conflict or used transport identity. A separate six-worker SQLite check delivered 18 messages for three operations and observed three records and six units.",
+    "Validated the manifest, ledger and package preflight for 125 portable skills and the direct and library layouts for this skill."
+  ],
+  "scope": "One local SQLite database and a synchronous Queue Storage callback. Offline HTTP responses only. No live Azure operations, external side effects or model outcomes."
+}

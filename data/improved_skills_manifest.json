@@ -1174,11 +1174,12 @@
       "original_path": "included/improved/skills/azure-queue-processing/provenance/original-SKILL.md",
       "original_raw_sha256": "0a112cd53b476e107bcf7266ba26c84c648e4ea96bcb8f70c85356a7c3b47439",
       "overlay_path": "included/improved/skills/azure-queue-processing",
-      "overlay_sha256": "a3a09faa2582aaffed8990a578e38299873b837760a5070d0fca8d0a4e9b100b",
+      "overlay_sha256": "7ab5864af4e81a890e85493abd39be7d3b1f9d4df39a18232f3ed6b7cabf5bdc",
       "package_file_sha256": {
         "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-        "SKILL.md": "a3a09faa2582aaffed8990a578e38299873b837760a5070d0fca8d0a4e9b100b",
+        "SKILL.md": "7ab5864af4e81a890e85493abd39be7d3b1f9d4df39a18232f3ed6b7cabf5bdc",
         "examples/process.py": "82471d9a77a4a506c68253ecd31989c06da595f14884aea5254993a884af2942",
+        "examples/restock.py": "0a29b114fc665a09c77fe7fdc5bd84ccf05be28aa16b5700b16cbad04e4af3af",
         "provenance/original-SKILL.md": "0a112cd53b476e107bcf7266ba26c84c648e4ea96bcb8f70c85356a7c3b47439"
       },
       "performance_status": "unbenchmarked",

@@ -2485,8 +2485,6 @@
       "sources": [
         "artifacts/research/2026-12-20/queue-receipts/check_receipt.py",
         "artifacts/research/2026-12-20/queue-receipts/observed.json",
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json",
-        "included/improved/skills/azure-queue-processing/SKILL.md",
         "included/improved/skills/azure-queue-processing/examples/process.py"
       ]
     },
@@ -4728,8 +4726,7 @@
         "tests/fixtures/check_lake_recovery.py",
         "tests/fixtures/check_files_resume.py",
         "tests/fixtures/check_table_writes.py",
-        "tests/fixtures/check_web_numbers.py",
-        "tests/fixtures/check_queue_publication.py"
+        "tests/fixtures/check_web_numbers.py"
       ]
     },
     {
@@ -4857,12 +4854,10 @@
         "sha256": "242daa3531191ba48caa6a94dd19fd65177b6e0f04aed9d3ed093fab46d37c6b"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
         "included/improved/skills/pydantic-partial-updates/SKILL.md",
         "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
-        "tests/fixtures/check_interval_state.py",
-        "tests/skill_sdk_replay.py"
+        "tests/fixtures/check_interval_state.py"
       ]
     },
     {
@@ -4888,7 +4883,22 @@
         "tools/grade_swe_skills_submission.py",
         "tools/run_swe_skills_trial.py"
       ]
+    },
+    {
+      "id": "queue-restock-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-21/queue-restock-replay/review.json",
+        "sha256": "906fa3b4759321273fffa041ecf17027dd929bf150d32d90b8a748e59ca18e5b"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json",
+        "included/improved/skills/azure-queue-processing/SKILL.md",
+        "included/improved/skills/azure-queue-processing/examples/restock.py",
+        "tests/fixtures/check_queue_publication.py",
+        "tests/skill_sdk_replay.py"
+      ]
     }
   ],
-  "history_sha256": "fcd324847ae6bfcf7a7aa6928a1739f5d6c3c5e6e3e07e2103dadd0274756ed3"
+  "history_sha256": "577e3e3b940a3849c80ebb16162597a3b618ce49fce0882fe7907ccc225b9ebd"
 }
