@@ -1,0 +1,53 @@
+name: MCP stock example
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'included/improved/skills/mcp-server-patterns-current/**'
+      - '.github/workflows/mcp-stock.yml'
+      - '.gitattributes'
+  workflow_dispatch:
+  schedule:
+    - cron: '27 7 * * 3'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-stock-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  stdio:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.longpaths
+      GIT_CONFIG_VALUE_0: 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: included/improved/skills/mcp-server-patterns-current/example
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26.13.1'
+          package-manager-cache: false
+      - name: Install locked dependencies and exercise the stdio client
+        working-directory: included/improved/skills/mcp-server-patterns-current/example
+        shell: bash
+        run: |
+          node --version
+          npm --version
+          npm ci --ignore-scripts --strict-peer-deps --engine-strict --no-audit --no-fund
+          npm ls --all
+          node node_modules/typescript/bin/tsc --project tsconfig.json
+          result=$(node check.mts)
+          printf '%s\n' "$result"
+          test "$result" = 'Stock server checks passed'
