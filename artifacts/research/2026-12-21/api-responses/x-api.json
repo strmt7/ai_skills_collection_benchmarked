@@ -1,0 +1,17 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/x-api",
+  "pin": "846ffb75da9a5f4e677d927af1ad4a1951652267",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "pinned_git_blobs": {
+    "SKILL.md": "9100664ce19c5ec51d57b8d5b34c2061ce352c28",
+    "agents/openai.yaml": "2875958fb7e8d9dff9eb0777acc686a9be532fbb",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed search and timeline requests, authorization choices, thread publication, media uploads, throttling, analytics and error handling. The maintained example checks response metadata, deduplicates results and detects incomplete or repeated pages.",
+  "comparison": "The skill replaced origin metadata with an MIT license declaration. The client description and default prompt changed.",
+  "compared_git_blobs": {
+    "SKILL.md": "40d1a84025015b5e93f3d9def49f01db9100ddca",
+    "agents/openai.yaml": "1aa2982c7eac72136283f786376cb50cb95ea058"
+  }
+}

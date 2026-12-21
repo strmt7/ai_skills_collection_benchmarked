@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "846ffb75da9a5f4e677d927af1ad4a1951652267",
+    "skill_dir_sha256": "0d0c848964a309c5d52fcdaf35d9da8bd6841c9909ba6087db168f828f3e7f81",
+    "skill_file_sha256": "eeee3fc92c629ceba838bbc77a3af6d31fe6833416d5e7e2e217ed6b90144bb9"
+  },
+  "base_phases_sha256": "c0154df5f978bc91a63d59b57cb35ab1187fdeb743c74f8c7b8c43d22eea3e72",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/api-responses/x-api.json",
+          "sha256": "fb08cdbbdf8dc7bc9d4f25d8f05f57a1580890f2b083e03c700b7d92643e6a96"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "eeee3fc92c629ceba838bbc77a3af6d31fe6833416d5e7e2e217ed6b90144bb9",
+          "status": "reviewed",
+          "review_scope": "Reviewed search and timeline requests, authorization choices, thread publication, media uploads, throttling, analytics and error handling. The maintained example checks response metadata, deduplicates results and detects incomplete or repeated pages."
+        },
+        "agents/openai.yaml": {
+          "sha256": "e715a452d00323711ee94bf1a0428fe13c14b8b12116edc153b9c1eac2681cef",
+          "status": "reviewed",
+          "review_scope": "Checked the original client display name, color, prompt, activation setting and skill alias. The portable revision uses its own name and description without requiring a client-specific activation policy."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/x-api-current/SKILL.md",
+          "sha256": "9584021b878a679e47c43f6ea8529a1c407016442f947f78821fee16ea9bb729"
+        },
+        {
+          "path": "included/improved/skills/x-api-current/references/pages.md",
+          "sha256": "409262752213d47e5517e6a381ebd4cbf7da027dab53b3fdc68fd94cb8abf38c"
+        }
+      ],
+      "open_work": [
+        "Evaluate pagination and interrupted publication recovery with independent tasks."
+      ]
+    }
+  }
+}

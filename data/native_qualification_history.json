@@ -7189,6 +7189,15 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/media-workflows/review.json",
+        "sha256": "02a8e6a175aa0a99e95521ebba15c2b87aad7fa87808697a9ad908f28dd73d64"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

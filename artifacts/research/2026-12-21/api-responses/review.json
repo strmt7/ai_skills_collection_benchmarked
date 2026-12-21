@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/api-responses/claude-api.json",
+      "sha256": "e70602303db1e95856be77b664899ff9f3738892c2dd1a2dcff9789f91f3cd5c"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/api-responses/x-api.json",
+      "sha256": "fb08cdbbdf8dc7bc9d4f25d8f05f57a1580890f2b083e03c700b7d92643e6a96"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "0458d74fd54ba52ccc95457bdcab533f8e968483148c61db679a0435acf76e60"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-claude-api-skill-md.json",
+      "sha256": "670580182318f3082dd0631d95301dc63476a2a04d07b3291e7e8e44fa03516c"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-x-api-skill-md.json",
+      "sha256": "fa5acccd853f5a3d721112a80f49a0a1d40db136359d64274e0df770a2d9a102"
+    },
+    {
+      "path": "included/improved/skills/claude-api-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/claude-api-current/SKILL.md",
+      "sha256": "09ea330888cb23e8c012053d748e172d8850f081a78beb1800d21f708e1c917c"
+    },
+    {
+      "path": "included/improved/skills/claude-api-current/provenance/original-SKILL.md",
+      "sha256": "5092a3ce7e6bceb8f3ef2f0d12d292509183651c0f1b66fb56f514dba35a7525"
+    },
+    {
+      "path": "included/improved/skills/claude-api-current/references/tool-turn.md",
+      "sha256": "cd622d3747afaebcb997b48e713b022d394836b82d6a6a30649dfcebfb7781a0"
+    },
+    {
+      "path": "included/improved/skills/x-api-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/x-api-current/SKILL.md",
+      "sha256": "9584021b878a679e47c43f6ea8529a1c407016442f947f78821fee16ea9bb729"
+    },
+    {
+      "path": "included/improved/skills/x-api-current/provenance/original-SKILL.md",
+      "sha256": "eeee3fc92c629ceba838bbc77a3af6d31fe6833416d5e7e2e217ed6b90144bb9"
+    },
+    {
+      "path": "included/improved/skills/x-api-current/references/pages.md",
+      "sha256": "409262752213d47e5517e6a381ebd4cbf7da027dab53b3fdc68fd94cb8abf38c"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "968bbbd93c3675a7a590adf3031a13de0874b372",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 110,
+    "files": 704,
+    "queries": [
+      {
+        "query": "Handle multiple Claude tool calls",
+        "first_three": [
+          "claude-api-current",
+          "mcp-builder-current",
+          "paired-api-regression"
+        ]
+      },
+      {
+        "query": "Paginate X API recent search",
+        "first_three": [
+          "x-api-current",
+          "exa-search-current",
+          "crosspost-current"
+        ]
+      },
+      {
+        "query": "Build an Anthropic Messages integration",
+        "first_three": [
+          "claude-api-current",
+          "search-first-current",
+          "azure-servicebus-python"
+        ]
+      },
+      {
+        "query": "Recover a partially published Twitter thread",
+        "first_three": [
+          "x-api-current",
+          "support-thread-reply",
+          "support-escalation"
+        ]
+      },
+      {
+        "query": "Stream Claude API responses",
+        "first_three": [
+          "claude-api-current",
+          "support-survey-analysis",
+          "api-design-current"
+        ]
+      },
+      {
+        "query": "Read an X timeline and track engagement",
+        "first_three": [
+          "support-ticket-summary",
+          "x-api-current",
+          "crosspost-current"
+        ]
+      }
+    ]
+  },
+  "provider_packages": {
+    "anthropic": {
+      "version": "2.23.0",
+      "url": "https://files.pythonhosted.org/packages/ae/f2/3bf0585becb2fffe1f425383ef8165bd4d5d34d40f67f1c8f6f8e151f8d8/anthropic-2.23.0-py3-none-any.whl",
+      "sha256": "1a3dd47a77667a093bf5011a004ec481710389c69e9e34f2cdf5d57a2263dcb8"
+    },
+    "xdk": {
+      "version": "0.18.1",
+      "url": "https://files.pythonhosted.org/packages/43/d1/766de36c01577bc7e0f68894d04b09a0d3467144239086500136ff58422f/xdk-0.18.1-py3-none-any.whl",
+      "sha256": "dba4d6dcecb4a703ae3b0bcbaaf8ca3305ede0bf9322afb7b2fb5ca4e071c906"
+    }
+  },
+  "checks": [
+    "Verified the pinned Git blobs for both skills, their client metadata and the MIT license. Both package originals matched upstream bytes.",
+    "Checked published wheel digests against PyPI. Compared installed message, tool use and result declarations and XDK search client, models and schema files with the wheel bytes.",
+    "Built synthetic Anthropic Message values and validated both results with the SDK tool result type. Checked mixed content, zero stock, missing stock, unsupported operations, extra fields, invalid input types, missing and repeated IDs, no calls and truncation.",
+    "Used XDK recent search response models for overlapping pages, continuation after an empty page, terminal empty results, missing IDs, invalid cursors, missing metadata and inconsistent counts. Injected a partial response and checked invalid budgets and no overread.",
+    "Verified individual and combined preflight. The timeline and engagement query ranked the X guide second behind a support summary. The remaining five queries placed their intended guide first."
+  ],
+  "scope": "Windows offline examples with Python SDK types. No model inference, live endpoint calls or posts. No TypeScript runtime checks. Search observations followed guide authoring and do not establish independent retrieval performance."
+}

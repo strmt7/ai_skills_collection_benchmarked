@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "846ffb75da9a5f4e677d927af1ad4a1951652267",
+    "skill_dir_sha256": "d042421417392d1a733b4269c3a9d190040e78237c3033217d7364c96a9986bc",
+    "skill_file_sha256": "5092a3ce7e6bceb8f3ef2f0d12d292509183651c0f1b66fb56f514dba35a7525"
+  },
+  "base_phases_sha256": "a8b49c6b6f1736b0f4f0923a1a9ddc4aa7faa57ccbe846767a4b6049ba4bc66b",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/api-responses/claude-api.json",
+          "sha256": "e70602303db1e95856be77b664899ff9f3738892c2dd1a2dcff9789f91f3cd5c"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "5092a3ce7e6bceb8f3ef2f0d12d292509183651c0f1b66fb56f514dba35a7525",
+          "status": "reviewed",
+          "review_scope": "Reviewed model selection, Python and TypeScript messages, streaming, client tools, vision, reasoning, caching, batching, retries and metering. The maintained example handles several tool requests in one assistant turn and distinguishes missing items from zero counts."
+        },
+        "agents/openai.yaml": {
+          "sha256": "9e299d10017641404b0dbe45aa493a8d5c9ff4447c20ed7f7e1e34a898c1261a",
+          "status": "reviewed",
+          "review_scope": "Checked the original client display name, color, prompt, activation setting and skill alias. The portable revision uses its own name and description without requiring a client-specific activation policy."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/claude-api-current/SKILL.md",
+          "sha256": "09ea330888cb23e8c012053d748e172d8850f081a78beb1800d21f708e1c917c"
+        },
+        {
+          "path": "included/improved/skills/claude-api-current/references/tool-turn.md",
+          "sha256": "cd622d3747afaebcb997b48e713b022d394836b82d6a6a30649dfcebfb7781a0"
+        }
+      ],
+      "open_work": [
+        "Evaluate integration and streaming behavior with independent tasks."
+      ]
+    }
+  }
+}

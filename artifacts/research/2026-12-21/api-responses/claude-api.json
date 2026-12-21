@@ -1,0 +1,13 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/claude-api",
+  "pin": "846ffb75da9a5f4e677d927af1ad4a1951652267",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "pinned_git_blobs": {
+    "SKILL.md": "0c09b7401427b62575c92e94d7961540b433ed65",
+    "agents/openai.yaml": "9db910fc99eb61d42f63ba69265286bf307ad390",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed model selection, Python and TypeScript messages, streaming, client tools, vision, reasoning, caching, batching, retries and metering. The maintained example handles several tool requests in one assistant turn and distinguishes missing items from zero counts.",
+  "comparison": "GitHub returned 404 for the skill at the pinned path on the compared revision. This does not establish removal from every location."
+}

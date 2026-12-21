@@ -4431,7 +4431,6 @@
       "sources": [
         "artifacts/research/2026-12-21/media-workflows/fal-ai-media.json",
         "artifacts/research/2026-12-21/media-workflows/video-editing.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-fal-ai-media-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-video-editing-skill-md.json",
         "included/improved/skills/fal-ai-media-current/LICENSE",
@@ -4443,7 +4442,29 @@
         "included/improved/skills/video-editing-current/provenance/original-SKILL.md",
         "included/improved/skills/video-editing-current/references/cuts.md"
       ]
+    },
+    {
+      "id": "api-responses",
+      "review": {
+        "path": "artifacts/research/2026-12-21/api-responses/review.json",
+        "sha256": "a374cfb2c2a07642309916a13129a4b83541bf3dd526d1b525b82ae6143f7a31"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/api-responses/claude-api.json",
+        "artifacts/research/2026-12-21/api-responses/x-api.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-claude-api-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-x-api-skill-md.json",
+        "included/improved/skills/claude-api-current/LICENSE",
+        "included/improved/skills/claude-api-current/SKILL.md",
+        "included/improved/skills/claude-api-current/provenance/original-SKILL.md",
+        "included/improved/skills/claude-api-current/references/tool-turn.md",
+        "included/improved/skills/x-api-current/LICENSE",
+        "included/improved/skills/x-api-current/SKILL.md",
+        "included/improved/skills/x-api-current/provenance/original-SKILL.md",
+        "included/improved/skills/x-api-current/references/pages.md"
+      ]
     }
   ],
-  "history_sha256": "091adced60d05c72969a8ec49faaa2296efc58870c3eaa583551df13842ad400"
+  "history_sha256": "cd2ac56a4c83f6e291d8700cd242dc1363550ca5bed3d883d63d92335d29845e"
 }
