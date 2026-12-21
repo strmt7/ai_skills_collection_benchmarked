@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/article-writing/source.json",
+      "sha256": "744980fa14266ccef377a5d28cb63567b73535942f007ee531de367e4049d5cc"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "06e1af8af4e09fc665ec02d0589daface9acae5c44b5a8c29091add23963960c"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-article-writing-skill-md.json",
+      "sha256": "949f9e2d7cd7312af9a77d24695414d3246a69a61d4d67f06b42e793447dad21"
+    },
+    {
+      "path": "included/improved/skills/article-writing-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/article-writing-current/SKILL.md",
+      "sha256": "d75f0213e4cc630b8c3bcbcd904d2e7cf8eca054eb331de58483a370726e3e69"
+    },
+    {
+      "path": "included/improved/skills/article-writing-current/provenance/original-SKILL.md",
+      "sha256": "6305169f1aaf57e293284aa21bf646d995079ae2921499f7800c7db42d57091f"
+    },
+    {
+      "path": "included/improved/skills/article-writing-current/references/examples.md",
+      "sha256": "4a21abd776a110f9329144a48d3d706a82581b8f03ffbb4039e308910b06d223"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "previous_revision": "9464b6ea754e41bf4cf6aa5cba26aa857b5949b3",
+  "tutorial": {
+    "source": "included/improved/skills/article-writing-current/references/examples.md",
+    "python_block_sha256": "191b89cf31cbe2c054cb6d7ca34dd971a137c0db7392be326dda1d52843c70e2",
+    "windows": [
+      "3.11.18",
+      "3.12.16",
+      "3.13.18",
+      "3.14.10",
+      "3.15.2"
+    ],
+    "linux": [
+      "3.11.18",
+      "3.14.11"
+    ],
+    "checks": "Save the Python block verbatim with LF line endings. Run it in isolated mode. Expect exit 0 and output 2. Remove the double quotes enclosing one, two in the sample. Expect exit 1 and ValueError: Expected two fields in record 2. Call the unmodified count_records with each decoded text below. Numeric expectations are record counts. Other expectations name exception classes.",
+    "cases": [
+      {
+        "text": "",
+        "expected": "ValueError"
+      },
+      {
+        "text": "id,note",
+        "expected": 0
+      },
+      {
+        "text": "id,note\r\n1,\"first\r\nsecond\"\r\n2,a\r\n",
+        "expected": 2
+      },
+      {
+        "text": "id,note\n1,\"hi, \"\"there\"\"\"",
+        "expected": 1
+      },
+      {
+        "text": "id,note\n1,雪\n2,",
+        "expected": 2
+      },
+      {
+        "text": "note,id\n1,b",
+        "expected": "ValueError"
+      },
+      {
+        "text": "id,note\n1",
+        "expected": "ValueError"
+      },
+      {
+        "text": "id,note\n1,a,b",
+        "expected": "ValueError"
+      },
+      {
+        "text": "id,note\n\n",
+        "expected": "ValueError"
+      },
+      {
+        "text": "id,note\n1,\"unterminated",
+        "expected": "csv.Error"
+      }
+    ]
+  },
+  "scope": "The example, its negative edit and all ten input cases matched on each listed interpreter. Portable preflight covered 97 guides. These component checks do not evaluate prose quality, voice fidelity, client activation or model performance."
+}

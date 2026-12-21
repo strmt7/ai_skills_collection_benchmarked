@@ -7039,6 +7039,15 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/portable-documentation/review.json",
+        "sha256": "38e6980e96587f51bd4050aeee565c88940a5ffe515362ea476ff40fe49b6362"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

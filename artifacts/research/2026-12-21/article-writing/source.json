@@ -1,0 +1,12 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/article-writing",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "SKILL.md": "ab7f836ed26ed0a35ec4937fee99b33f9af3ee6f",
+    "agents/openai.yaml": "14dfe51eabd400c7db300f6cc2e807c78f140fc7",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Both upstream resources and the repository license matched at both revisions. The original delegates voice extraction to another skill. The maintained guide accepts a supplied profile or uses samples directly and includes a standalone example. The upstream client metadata names the original skill and is not an alias for the revised instructions."
+}
