@@ -7,6 +7,8 @@ from threading import Lock
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Response, status
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -38,6 +40,49 @@ class BookView(BaseModel):
 
 class BookError(BaseModel):
     detail: str
+
+
+class BookFieldError(BaseModel):
+    loc: list[str]
+    type: str
+    msg: str
+
+
+class BookValidationError(BaseModel):
+    detail: list[BookFieldError]
+
+
+ERROR_MESSAGES = {
+    "missing": "Field required",
+    "json_invalid": "Malformed JSON",
+    "extra_forbidden": "Unexpected field",
+    "string_type": "Expected a string",
+    "string_too_short": "String is too short",
+    "int_type": "Expected an integer",
+    "int_parsing": "Expected an integer",
+    "greater_than_equal": "Value below minimum",
+    "less_than_equal": "Value above maximum",
+}
+
+
+def validation_response(method: str, exc: RequestValidationError) -> JSONResponse:
+    """Expose declared names and stable messages without reflecting submitted data."""
+    fields = NewBook.model_fields if method == "POST" else RatingPatch.model_fields
+    detail = []
+    for error in exc.errors():
+        location = error["loc"]
+        if location[:2] == ("path", "book_id"):
+            public = ["path", "book_id"]
+        elif len(location) == 2 and location[0] == "body" and location[1] in fields:
+            public = ["body", location[1]]
+        else:
+            public = ["body"]
+        code = error["type"]
+        message = ERROR_MESSAGES.get(code)
+        if message is None:
+            code, message = "invalid", "Invalid request"
+        detail.append(BookFieldError(loc=public, type=code, msg=message))
+    return JSONResponse(status_code=422, content=BookValidationError(detail=detail).model_dump())
 
 
 class StoredBook(BookView):
@@ -77,7 +122,7 @@ def finite_number(token: str) -> float:
 
 
 def check_text(value: object) -> None:
-    """Require encodable text even in keys and values echoed by validation errors."""
+    """Require encodable text in keys and values before validation."""
     if isinstance(value, str):
         value.encode("utf-8")
     elif isinstance(value, dict):
@@ -122,13 +167,16 @@ class BookRoute(APIRoute):
                 if len(types) != 1 or types[0].partition(";")[0].strip().lower() != "application/json":
                     raise HTTPException(415, "Use application/json for book writes")
                 request = BookRequest(request.scope, request.receive)
-            return await handle(request)
+            try:
+                return await handle(request)
+            except RequestValidationError as exc:
+                return validation_response(request.method, exc)
 
         return route
 
 
 Library = Annotated[Shelf, Depends(get_shelf)]
-router = APIRouter(prefix="/books", route_class=BookRoute)
+router = APIRouter(prefix="/books", route_class=BookRoute, responses={422: {"model": BookValidationError}})
 BAD_DOCUMENT = {"model": BookError, "description": "Repeated JSON field, invalid Unicode text or unsupported number"}
 NOT_FOUND = {"model": BookError, "description": "Book not found"}
 UNSUPPORTED_MEDIA = {"model": BookError, "description": "Book writes require application/json"}

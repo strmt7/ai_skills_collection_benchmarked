@@ -93,3 +93,74 @@ class BookMedia(unittest.TestCase):
         updated = self.client.patch(ITEM, headers=headers, content=b'{"note":null,"stars":0}')
         self.assertEqual(updated.status_code, 200)
         self.assertEqual(self.client.get(ITEM).json(), BOOK | {"note": None, "stars": 0})
+
+    def test_validation_errors_exclude_submitted_data(self):
+        self.assertEqual(self.client.post(COLLECTION, json=BOOK).status_code, 201)
+        marker = "unpublished-fixture"
+        for method, path, body, location in [
+            ("POST", COLLECTION, {"id": 8, "note": marker}, ["body", "title"]),
+            ("POST", COLLECTION, {"id": 8, "title": [marker]}, ["body", "title"]),
+            ("PATCH", ITEM, {"stars": marker}, ["body", "stars"]),
+            ("PATCH", ITEM, {marker: "other"}, ["body"]),
+            ("PATCH", ITEM, [marker], ["body"]),
+            ("GET", f"{COLLECTION}/{marker}", None, ["path", "book_id"]),
+            ("DELETE", f"{COLLECTION}/{marker}", None, ["path", "book_id"]),
+        ]:
+            with self.subTest(method=method, location=location):
+                result = self.client.request(method, path, json=body)
+                self.assertEqual(result.status_code, 422)
+                self.assertNotIn(marker, result.text)
+                errors = result.json()["detail"]
+                self.assertEqual(len(errors), 1)
+                self.assertEqual(set(errors[0]), {"loc", "type", "msg"})
+                self.assertEqual(errors[0]["loc"], location)
+                self.assertTrue(errors[0]["msg"])
+                self.assertTrue(errors[0]["type"])
+                self.assertEqual(self.client.get(COLLECTION + "/8").status_code, 404)
+                self.assertEqual(self.client.get(ITEM).json(), BOOK)
+                self.assertEqual(self.app.state.shelf.books[7].revision, 1)
+
+    def test_book_errors_stay_local_to_the_router(self):
+        @self.app.get("/other/{count}")
+        def other(count: int):
+            return count
+
+        ordinary = self.client.get("/other/not-an-integer")
+        self.assertEqual(ordinary.status_code, 422)
+        self.assertEqual(ordinary.json()["detail"][0]["loc"], ["path", "count"])
+        paths = self.client.get("/openapi.json").json()["paths"]
+        content = paths["/other/{count}"]["get"]["responses"]["422"]["content"]
+        self.assertNotEqual(content["application/json"]["schema"]["$ref"], "#/components/schemas/BookValidationError")
+
+    def test_multiple_field_errors_keep_public_locations(self):
+        result = self.client.post(COLLECTION, json={"id": True, "stars": 6, "unknown": "draft"})
+        self.assertEqual(result.status_code, 422)
+        self.assertCountEqual(
+            [(err["loc"], err["type"]) for err in result.json()["detail"]],
+            [
+                (["body", "id"], "int_type"),
+                (["body", "title"], "missing"),
+                (["body", "stars"], "less_than_equal"),
+                (["body"], "extra_forbidden"),
+            ],
+        )
+
+    def test_validation_schema_matches_malformed_json_response(self):
+        spec = self.client.get("/openapi.json").json()
+        for path, methods in ((COLLECTION, ["post"]), (COLLECTION + "/{book_id}", ["get", "patch", "delete"])):
+            for method in methods:
+                content = spec["paths"][path][method]["responses"]["422"]["content"]
+                self.assertEqual(
+                    content["application/json"]["schema"]["$ref"], "#/components/schemas/BookValidationError"
+                )
+        models = spec["components"]["schemas"]
+        detail = models["BookValidationError"]["properties"]["detail"]
+        self.assertEqual(detail["items"]["$ref"], "#/components/schemas/BookFieldError")
+        self.assertEqual(set(models["BookFieldError"]["properties"]), {"loc", "type", "msg"})
+        result = self.client.post(
+            COLLECTION, content=b'{"unpublished-fixture":', headers={"Content-Type": "application/json"}
+        )
+        self.assertEqual(result.status_code, 422)
+        self.assertNotIn("unpublished-fixture", result.text)
+        self.assertEqual(result.json()["detail"][0]["type"], "json_invalid")
+        self.assertEqual(result.json()["detail"][0]["loc"], ["body"])

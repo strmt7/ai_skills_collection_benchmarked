@@ -2869,19 +2869,6 @@
       ]
     },
     {
-      "id": "book-wire-encoding",
-      "review": {
-        "path": "artifacts/research/2026-12-20/book-wire-encoding/review.json",
-        "sha256": "62f05f550dfa132a072732dc4405ad4cdc3c63a0f91f3a1111f133a1f06891b2"
-      },
-      "sources": [
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
-        "included/improved/skills/fastapi-router-contracts/SKILL.md",
-        "included/improved/skills/fastapi-router-contracts/examples/books.py",
-        "tests/fixtures/check_book_media.py"
-      ]
-    },
-    {
       "id": "interval-presence",
       "review": {
         "path": "artifacts/research/2026-12-20/interval-presence/review.json",
@@ -4798,12 +4785,10 @@
         "sha256": "00e86d9f7435cf798e2c3009555892fe70b7ed6529d4ce9420cc2ac3fc2654ce"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md.json",
         "included/improved/skills/ansible-validator-current/SKILL.md",
         "included/improved/skills/ansible-validator-current/examples/site.yml",
-        "included/improved/skills/ansible-validator-current/references/validation.md",
-        "tests/skill_sdk_replay.py"
+        "included/improved/skills/ansible-validator-current/references/validation.md"
       ]
     },
     {
@@ -4828,7 +4813,22 @@
         "tests/test_analyze_paired_task_outcomes.py",
         "tools/analyze_paired_task_outcomes.py"
       ]
+    },
+    {
+      "id": "book-validation-responses",
+      "review": {
+        "path": "artifacts/research/2026-12-21/book-validation-responses/review.json",
+        "sha256": "2b6d3c18bbe3bd0a4589ed8df2a4add7e91ecb56cce6cdc97557e888b273f7ca"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py",
+        "tests/fixtures/check_book_media.py",
+        "tests/skill_sdk_replay.py"
+      ]
     }
   ],
-  "history_sha256": "87fbc85f091e40713d1e0ad44cfbd22e98c16c45fac675ac69d10a0ec53ca6c0"
+  "history_sha256": "b9ae31c3de1a6a4b3e4633e12805dfe7bffaa8ace150ef54448e791383f3b9be"
 }

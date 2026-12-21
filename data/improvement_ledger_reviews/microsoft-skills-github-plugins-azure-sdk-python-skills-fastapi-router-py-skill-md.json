@@ -57,7 +57,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/fastapi-router-contracts/examples/books.py",
-          "sha256": "b812b9668437ac24114a7f1d66484590014a8397b3366142a25622bd407d4b6d"
+          "sha256": "4dcdbecb8fc7563562549f0e2eed0d575ea534fb7f5c3db7a27f716603b94a2f"
         },
         {
           "path": "included/improved/skills/fastapi-router-contracts/LICENSE",
@@ -69,7 +69,7 @@
         },
         {
           "path": "included/improved/skills/fastapi-router-contracts/SKILL.md",
-          "sha256": "39cb02576120937c7dca976c3082971177b20c7847e177540555b8d9e2710214"
+          "sha256": "48485993dd0049641a6a3181d9411a77162a1c0df3c7cb4e4e3f9376ab5e73c7"
         },
         {
           "path": "artifacts/research/2026-12-17/partial-update-formats/review.json",
@@ -97,10 +97,10 @@
         },
         {
           "path": "tests/fixtures/check_book_media.py",
-          "sha256": "cb1d4d7538f596198ff8aee54904713802b5a437755098e540192b3beb53caf5"
+          "sha256": "d567b4e5748ab754c5b77230dc4e120e153fe6e1b918342183137b99b2bcdb64"
         }
       ],
-      "disposition": "Maintained UTF-8 application/json create and partial update contracts. Replayed accepted and rejected media types and byte encodings through the mounted app and checked persisted state. Scope excludes database concurrency and model efficacy."
+      "disposition": "Maintained UTF-8 application/json create and partial update contracts. Checked media types, byte encodings, public validation errors, router isolation and stored state through the mounted app. Scope excludes database concurrency and model efficacy."
     }
   }
 }

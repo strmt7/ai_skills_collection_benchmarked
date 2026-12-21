@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "636c1edd71841eac7d1ad4e323a726519745bf7da9ee06fa2b5be4ab75f6a3a7"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
+      "sha256": "044b7dc4b35790cd583a5122a365a80e8656e9c5be1ff0983a672b66a9ebf1a6"
+    },
+    {
+      "path": "included/improved/skills/fastapi-router-contracts/SKILL.md",
+      "sha256": "48485993dd0049641a6a3181d9411a77162a1c0df3c7cb4e4e3f9376ab5e73c7"
+    },
+    {
+      "path": "included/improved/skills/fastapi-router-contracts/examples/books.py",
+      "sha256": "4dcdbecb8fc7563562549f0e2eed0d575ea534fb7f5c3db7a27f716603b94a2f"
+    },
+    {
+      "path": "tests/fixtures/check_book_media.py",
+      "sha256": "d567b4e5748ab754c5b77230dc4e120e153fe6e1b918342183137b99b2bcdb64"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "534ca243b657fd8a3311c676ad8e7f60716b2271f3c9c0afc9fbf2a0162fdf4c"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "2de3eba41595593b28f6cb21278ebc23105c9fc9",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced seven requests whose validation errors reflected synthetic values or field names. Checked missing fields, wrong types, an unknown key, invalid path parameters, malformed JSON and multiple validation errors. The revised responses retain public field locations without the injected marker.",
+    "Verified the published 422 schema across all four operations, unchanged stored data and revision after rejection, and the independent response contract of another route.",
+    "Ran the example and twelve media and numeric checks in isolated locked environments on Windows with Python 3.11.18, 3.12.16, 3.13.18 and 3.14.11. All 28 Linux SDK and Ansible replay tests passed.",
+    "Validated the manifest, ledger and package preflight for 125 portable skills and both FastAPI layouts. Ruff passed on the three Python files and mypy passed on the replay driver."
+  ],
+  "scope": "Mounted in-memory application and local clients. No external logs, persistent database, production deployment or independent model comparison."
+}

@@ -14,7 +14,7 @@ Check the client's Content-Type against the route's published request types. A J
 
 Send raw bytes when testing repeated names. A dictionary cannot represent both occurrences. For example, a decoder might reduce `{"stars":9,"stars":1}` to one valid value before a model sees it. Decide how the API handles repeats, including names that become equal after unescaping. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html#section-4) recommends unique names. This example rejects repeats on creation and update.
 
-Test nonfinite numbers too. Some decoders accept `NaN` or convert a large exponent to infinity. A validation error containing those values can itself fail JSON serialization. The books route rejects them while decoding, before touching the shelf. Keep malformed JSON and normal field validation on the framework's existing error path.
+Test nonfinite numbers too. Some decoders accept `NaN` or convert a large exponent to infinity. A validation error containing those values can itself fail JSON serialization. The books route rejects them while decoding, before touching the shelf. The example returns 422 for malformed JSON and ordinary field errors.
 
 Check that decoded strings can reach the response encoder before committing a write. Python's JSON decoder can return an unpaired surrogate from `"\ud800"`. A response can then fail after the database has already changed. Check keys and nested values too, since validation errors can echo them. Exercise the real HTTP encoder and read the record again after rejection. A valid escaped pair must round-trip without replacement.
 
@@ -63,8 +63,14 @@ Use `with TestClient(create_app()) as client` to exercise startup and shutdown. 
 
 Fetch the mounted app's OpenAPI document. Match each request to its path template and method, then find the observed status, media type and schema. Resolve local references before comparing fields. Check that the internal revision stays private and that a 204 declares no body.
 
-Document application errors in the route's `responses`. Raising `HTTPException` alone does not publish the contract. In this example 400, 404, 409 and 415 carry a string `detail`. The framework's 422 carries a list of field errors. Additional response models document the shape but do not validate the exception handler's output. Exercise both paths through the client.
+Document application errors in the route's `responses`. Raising `HTTPException` alone does not publish the contract. In this example 400, 404, 409 and 415 carry a string `detail`. The books router declares a 422 response with a list of field errors. Additional response models document the shape but do not validate the exception handler's output. Exercise both paths through the client.
 
-Report the exact request that reproduced the defect, the observed result after repair and any persistence or concurrency paths still untested.
+## Check what rejected requests reveal
+
+Send a synthetic marker as an invalid value, an unexpected key and a path parameter. Also omit a required field while the marker appears elsewhere in the document. Inspect the response bytes. A field error may include the whole input, and even a location can repeat an unknown key.
+
+The books router returns only declared locations, error codes and fixed messages. For example, an invalid rating points to `["body", "stars"]`. An unknown key points to `["body"]`. Check the 422 schema for every operation and confirm unrelated routes keep their error contract. In an existing API, coordinate changes to public error fields with clients. Check logging separately.
+
+Report a minimal reproduction with synthetic values, the observed result after repair and any persistence or concurrency paths still untested.
 
 See [FastAPI partial updates](https://fastapi.tiangolo.com/tutorial/body-updates/) for supplied-field extraction.

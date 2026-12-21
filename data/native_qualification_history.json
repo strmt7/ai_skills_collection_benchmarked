@@ -6303,6 +6303,10 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py",
+        "tests/fixtures/check_book_media.py",
         "tests/skill_sdk_replay.py",
         "tests/test_improvement_ledger.py",
         "tests/test_skill_contract_examples.py",
@@ -7613,6 +7617,16 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tools/analyze_paired_task_outcomes.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/ansible-duplicate-policy/review.json",
+        "sha256": "00e86d9f7435cf798e2c3009555892fe70b7ed6529d4ce9420cc2ac3fc2654ce"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
       ]
     }
   ]
