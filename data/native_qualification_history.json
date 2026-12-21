@@ -5439,12 +5439,17 @@
         ".github/workflows/windows-baseline.yml",
         "AGENTS.md",
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "docs/agent-trial-protocol.md",
         "docs/development.md",
         "docs/native-benchmark-controller.md",
+        "included/improved/skills/azure-servicebus-python/SKILL.md",
+        "included/improved/skills/azure-servicebus-python/examples/check_offline.py",
+        "included/improved/skills/azure-servicebus-python/examples/delivery.py",
+        "included/improved/skills/azure-servicebus-python/references/recovery.md",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
         "included/improved/skills/pytest-split-coverage/SKILL.md",
@@ -5457,6 +5462,7 @@
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_plan_paired_task_power.py",
         "tests/test_python_delivery.py",
+        "tests/test_servicebus_delivery.py",
         "tests/test_skill_contract_examples.py",
         "tests/test_skill_inventory.py",
         "tests/test_windows_baseline.py",
@@ -7770,6 +7776,16 @@
       "review": {
         "path": "artifacts/research/2026-12-21/book-path-identity/review.json",
         "sha256": "20ca6572fe9af41898c70654274bd4e522caa380d3631c81c993807f4acc0497"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/event-grid-json/review.json",
+        "sha256": "3f553026a54956605a1e49d17176cd1876588b6988ec19352cd702e5d2caeeb3"
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",

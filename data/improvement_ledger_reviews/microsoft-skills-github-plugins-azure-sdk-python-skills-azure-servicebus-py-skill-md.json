@@ -48,7 +48,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/azure-servicebus-python/SKILL.md",
-          "sha256": "3049c2f20177359de51cfc9ed59023d6877e38b803dbde12a0e7bd14174f8c44",
+          "sha256": "0f5929afa8d8ce379bc9d0cf7ac2b298377f10358500eacc60c3a2758648a003",
           "scope": "Revised Python application guide. Local tests only. Live qualification remains open."
         },
         {
@@ -63,23 +63,23 @@
         },
         {
           "path": "included/improved/skills/azure-servicebus-python/references/recovery.md",
-          "sha256": "faf1b5d67e396e92b8a1e90f7b77cbb5241f9ac165c7f5777850bd75da5cb882",
-          "scope": "Offline Service Bus settlement, file-backed replay and rollback on ignored SQLite writes."
+          "sha256": "cfad31d371af3cdd03936a55997f1c382ef77a2addae35ac5a559ae8f6eb1ffd",
+          "scope": "Offline Service Bus settlement and file-backed replay with final marker and quantity checks."
         },
         {
           "path": "included/improved/skills/azure-servicebus-python/examples/delivery.py",
-          "sha256": "1193e89f773fd8465a36d05d0f0fc31633efe27da6ece13953c997d9a6c2b588",
-          "scope": "Offline Service Bus settlement, file-backed replay and rollback on ignored SQLite writes."
+          "sha256": "970171e67af79ffe5396680d88b703582de336938f0541c2923a0b8d42b34b25",
+          "scope": "Offline Service Bus settlement and file-backed replay with final marker and quantity checks."
         },
         {
           "path": "included/improved/skills/azure-servicebus-python/examples/check_offline.py",
-          "sha256": "e49c6c3897e0f7ba9ff160774b146ea6f0646c0c8831380ee8801e54150f247c",
-          "scope": "Offline Service Bus settlement, file-backed replay and rollback on ignored SQLite writes."
+          "sha256": "9781c708dd472d8aba05df279e2a4758b83b531d2714ab480289603a1e9c8091",
+          "scope": "Offline Service Bus settlement and file-backed replay with final marker and quantity checks."
         },
         {
           "path": "tests/test_servicebus_delivery.py",
-          "sha256": "5b28c6bb25386761b880ff4eac4915f7935e6e4fc7537d071280d879991f519d",
-          "scope": "Offline Service Bus settlement, file-backed replay and rollback on ignored SQLite writes."
+          "sha256": "8a673535b2984fa83a596275a6391dab665fad4c7dad658ef22333226204769f",
+          "scope": "Offline Service Bus settlement and file-backed replay with final marker and quantity checks."
         }
       ],
       "status": "in_progress"

@@ -147,3 +147,68 @@ def test_invalid_input_never_opens_the_store(tmp_path: Path) -> None:
     assert not db.exists()
     with pytest.raises(ValueError, match="persistent"):
         record_scan(Path(":memory:"), "01", "tea")
+
+
+@pytest.mark.parametrize(
+    "trigger",
+    [
+        "CREATE TRIGGER fault AFTER UPDATE ON totals BEGIN "
+        "UPDATE totals SET quantity = OLD.quantity WHERE item = NEW.item; END",
+        "CREATE TRIGGER fault AFTER UPDATE ON totals BEGIN DELETE FROM scans WHERE operation_id = '02'; END",
+        "CREATE TRIGGER fault AFTER INSERT ON scans BEGIN "
+        "UPDATE scans SET item = 'other' WHERE operation_id = NEW.operation_id; END",
+        "CREATE TRIGGER fault AFTER INSERT ON scans BEGIN "
+        "UPDATE totals SET quantity = quantity + 1 WHERE item = NEW.item; END",
+    ],
+)
+def test_wrong_final_state_prevents_settlement_and_permits_retry(tmp_path: Path, trigger: str) -> None:
+    db = tmp_path / "scans.db"
+    receiver = _receiver()
+    record_scan(db, "01", "red")
+
+    async def handle(_message: object) -> object:
+        return record_scan(db, "02", "red")
+
+    with closing(sqlite3.connect(db)) as check:
+        check.execute(trigger)
+        with pytest.raises(RuntimeError):
+            asyncio.run(settle(receiver, object(), handle))
+        assert not receiver.mock_calls
+        assert check.execute("SELECT * FROM scans").fetchall() == [("01", "red")]
+        assert check.execute("SELECT * FROM totals").fetchall() == [("red", 1)]
+        check.execute("DROP TRIGGER fault")
+    assert asyncio.run(settle(receiver, object(), handle)) is Outcome.COMMITTED
+    assert record_scan(db, "02", "red") is Outcome.DUPLICATE
+    with closing(sqlite3.connect(db)) as check:
+        assert check.execute("SELECT quantity FROM totals").fetchall() == [(2,)]
+
+
+@pytest.mark.parametrize("quantity", [2**63 - 1, -1, 0.5, "invalid"])
+def test_invalid_or_exhausted_total_never_consumes_the_operation(tmp_path: Path, quantity: int | float | str) -> None:
+    db = tmp_path / "scans.db"
+    record_scan(db, "01", "red")
+    with closing(sqlite3.connect(db, isolation_level=None)) as check:
+        check.execute("UPDATE totals SET quantity = ?", (quantity,))
+        with pytest.raises(RuntimeError, match="total"):
+            record_scan(db, "02", "red")
+        assert check.execute("SELECT quantity FROM totals").fetchone() == (quantity,)
+        assert check.execute("SELECT operation_id FROM scans").fetchall() == [("01",)]
+
+
+def test_concurrent_distinct_operations_increment_the_same_total(tmp_path: Path) -> None:
+    db = tmp_path / "scans.db"
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(lambda key: record_scan(db, key, "red"), ["01", "02"] * 4))
+    assert results.count(Outcome.COMMITTED) == 2
+    assert results.count(Outcome.DUPLICATE) == 6
+    with closing(sqlite3.connect(db)) as check:
+        assert check.execute("SELECT quantity FROM totals").fetchall() == [(2,)]
+
+
+def test_replay_requires_an_existing_effect(tmp_path: Path) -> None:
+    db = tmp_path / "scans.db"
+    record_scan(db, "01", "red")
+    with closing(sqlite3.connect(db, isolation_level=None)) as check:
+        check.execute("DELETE FROM totals")
+    with pytest.raises(RuntimeError, match="total"):
+        record_scan(db, "01", "red")

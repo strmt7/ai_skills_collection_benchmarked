@@ -41,8 +41,10 @@ operation ID **and** the intended effect. Reusing an ID for different work
 is a conflict. Use one representation across retries. A binary key and
 its decoded text can create separate records for the same operation.
 Broker duplicate detection has a finite window. Before completing a delivery,
-verify the expected write took effect. A statement can finish without
-changing a row. Roll back the operation marker if the effect was skipped.
+verify the expected write took effect. A statement can report a changed
+row even when a trigger reverses the effect. In the same transaction, check
+the stored operation ID and item together with the expected change in the
+total. Roll back on a mismatch and leave the delivery unsettled.
 
 Use [delivery.py](examples/delivery.py) for the decision boundary and a
 file-backed replay exercise. [queue_ops.py](examples/queue_ops.py) shows

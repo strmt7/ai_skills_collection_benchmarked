@@ -89,11 +89,22 @@ URIs, temporary databases and binary filenames. Reopen the file after the
 first delivery and verify that replay returns `DUPLICATE` without changing
 the total.
 
-For the local drill, `record_scan` inserts the operation ID and updates
-the total in one transaction. If a trigger silently ignores the write,
-the affected row count is zero. Raising inside the transaction rolls back
-the marker and leaves the delivery unsettled. Reconcile any previously
-acknowledged scans against the totals before resuming consumption. Cancelling
+In the local drill, `BEGIN IMMEDIATE` reserves the SQLite writer before
+reading the operation marker and count. A competing writer may have to
+wait. Keep the transaction short and perform broker calls outside it.
+A replay with a matching marker needs an existing positive integer total.
+For a new scan, the sink checks the integer capacity before adding one.
+Then it reads the marker and total again before committing. This catches
+ignored writes, triggers that undo a change and missing deduplication
+records. A failed check leaves the message unsettled.
+
+Try a trigger that restores the prior quantity after an update. Verify
+that the count stays unchanged and the new operation ID is absent. Remove
+the trigger, retry and confirm one increment even after redelivery.
+
+These checks cover the current operation. A positive aggregate cannot
+prove every earlier scan contributed to it. Reconcile existing markers
+and totals before resuming after suspected data loss. Cancelling
 an await does not stop a running worker thread. Treat its outcome as unknown
 until reconciled. The example database cannot make an external API call
 atomic. For a remote effect, use an idempotency key at the destination or

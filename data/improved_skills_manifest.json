@@ -715,15 +715,15 @@
       "original_path": "included/improved/skills/azure-servicebus-python/provenance/original-SKILL.md",
       "original_raw_sha256": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368",
       "overlay_path": "included/improved/skills/azure-servicebus-python",
-      "overlay_sha256": "3049c2f20177359de51cfc9ed59023d6877e38b803dbde12a0e7bd14174f8c44",
+      "overlay_sha256": "0f5929afa8d8ce379bc9d0cf7ac2b298377f10358500eacc60c3a2758648a003",
       "package_file_sha256": {
         "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-        "SKILL.md": "3049c2f20177359de51cfc9ed59023d6877e38b803dbde12a0e7bd14174f8c44",
-        "examples/check_offline.py": "e49c6c3897e0f7ba9ff160774b146ea6f0646c0c8831380ee8801e54150f247c",
-        "examples/delivery.py": "1193e89f773fd8465a36d05d0f0fc31633efe27da6ece13953c997d9a6c2b588",
+        "SKILL.md": "0f5929afa8d8ce379bc9d0cf7ac2b298377f10358500eacc60c3a2758648a003",
+        "examples/check_offline.py": "9781c708dd472d8aba05df279e2a4758b83b531d2714ab480289603a1e9c8091",
+        "examples/delivery.py": "970171e67af79ffe5396680d88b703582de336938f0541c2923a0b8d42b34b25",
         "examples/queue_ops.py": "d705de1bd68004b37ed300e4a74fb91bb0da37eb97d438ac36cc610955d1caad",
         "provenance/original-SKILL.md": "149f024dd65077c1e0f2028e0f00779b5175a5d39521ec5cabd2273b113e5368",
-        "references/recovery.md": "faf1b5d67e396e92b8a1e90f7b77cbb5241f9ac165c7f5777850bd75da5cb882"
+        "references/recovery.md": "cfad31d371af3cdd03936a55997f1c382ef77a2addae35ac5a559ae8f6eb1ffd"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md",

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "ea2c17401865026369ee795f1269e33b8206e58405a956cd6783c7d9ddccecfd"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-servicebus-py-skill-md.json",
+      "sha256": "d0c7c9aaf6ee0bb84f8f8f91ec8e89c35ec884bfba4547e2081c9ecbec7e2430"
+    },
+    {
+      "path": "included/improved/skills/azure-servicebus-python/SKILL.md",
+      "sha256": "0f5929afa8d8ce379bc9d0cf7ac2b298377f10358500eacc60c3a2758648a003"
+    },
+    {
+      "path": "included/improved/skills/azure-servicebus-python/examples/check_offline.py",
+      "sha256": "9781c708dd472d8aba05df279e2a4758b83b531d2714ab480289603a1e9c8091"
+    },
+    {
+      "path": "included/improved/skills/azure-servicebus-python/examples/delivery.py",
+      "sha256": "970171e67af79ffe5396680d88b703582de336938f0541c2923a0b8d42b34b25"
+    },
+    {
+      "path": "included/improved/skills/azure-servicebus-python/references/recovery.md",
+      "sha256": "cfad31d371af3cdd03936a55997f1c382ef77a2addae35ac5a559ae8f6eb1ffd"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "742bee5b84c38d10064330b529131e3b9e86243162a699b1898e0ea79364be78"
+    },
+    {
+      "path": "tests/test_servicebus_delivery.py",
+      "sha256": "8a673535b2984fa83a596275a6391dab665fad4c7dad658ef22333226204769f"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "d4c69cb1900cbc214a61801a493a2d526e035539",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced three false commit reports with a reverted increment, a deleted operation marker and an integer count promoted to floating point. The revised transaction rolled back in all three cases.",
+    "Exercised trigger changes to both tables, invalid counts, a missing total on replay, retry after rollback and two concurrent writers replaying distinct operations. Checked that failed handlers left the delivery unsettled.",
+    "Passed 40 settlement and messaging replay cases on Windows and Linux. The six offline Service Bus SDK tests passed on Windows Python 3.11.18, 3.12.16, 3.13.18 and 3.14.11. Verified the improvement ledger, manifest and staged preflight of all 125 portable skills."
+  ],
+  "scope": "Local SQLite files and offline SDK controls. The current operation check cannot reconstruct historical totals. No live broker, distributed database or independent model comparison."
+}

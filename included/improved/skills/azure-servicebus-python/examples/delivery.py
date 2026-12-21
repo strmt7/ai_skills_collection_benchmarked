@@ -51,20 +51,38 @@ def record_scan(database: Path, operation_id: str, item: str) -> Outcome:
     if not isinstance(filename, str) or filename in ("", ":memory:") or filename.startswith("file:"):
         raise ValueError("Replay requires a persistent file path, not a SQLite URI or binary filename")
 
-    with closing(sqlite3.connect(filename, isolation_level="IMMEDIATE")) as db, db:
+    # Reserve the writer before reading the starting quantity. Returning from the
+    # context commits both changes, and any failed check rolls them both back.
+    with closing(sqlite3.connect(filename, isolation_level=None)) as db, db:
+        db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS scans (operation_id TEXT PRIMARY KEY, item TEXT NOT NULL)")
         db.execute("CREATE TABLE IF NOT EXISTS totals (item TEXT PRIMARY KEY, quantity INTEGER NOT NULL)")
-        inserted = db.execute(
-            "INSERT INTO scans VALUES (?, ?) ON CONFLICT(operation_id) DO NOTHING", (operation_id, item)
-        )
-        if inserted.rowcount == 0:
-            previous = db.execute("SELECT item FROM scans WHERE operation_id = ?", (operation_id,)).fetchone()
-            if previous != (item,):
-                raise ValueError("Operation ID reused for a different item")
+
+        def state() -> tuple[str | None, int | None]:
+            return db.execute(
+                "SELECT (SELECT item FROM scans WHERE operation_id = ?), (SELECT quantity FROM totals WHERE item = ?)",
+                (operation_id, item),
+            ).fetchone()
+
+        previous, quantity = state()
+        if previous is not None and previous != item:
+            raise ValueError("Operation ID reused for a different item")
+        if quantity is not None and (type(quantity) is not int or quantity < 1):
+            raise RuntimeError("Invalid inventory total")
+        if previous is not None:
+            if quantity is None:
+                raise RuntimeError("Recorded scan has no inventory total")
             return Outcome.DUPLICATE
-        effect = db.execute(
-            "INSERT INTO totals VALUES (?, 1) ON CONFLICT(item) DO UPDATE SET quantity = quantity + 1", (item,)
+        if quantity == 2**63 - 1:
+            raise RuntimeError("Inventory total exceeds SQLite integer capacity")
+
+        db.execute("INSERT INTO scans (operation_id, item) VALUES (?, ?)", (operation_id, item))
+        db.execute(
+            "INSERT INTO totals (item, quantity) VALUES (?, 1) ON CONFLICT(item) DO UPDATE SET quantity = quantity + 1",
+            (item,),
         )
-        if effect.rowcount != 1:
-            raise RuntimeError("The scan did not update exactly one inventory total")
+        # A nonzero row count cannot reveal a trigger that reverted the write.
+        recorded, total = state()
+        if recorded != item or type(total) is not int or total != (quantity or 0) + 1:
+            raise RuntimeError("Scan marker or inventory total differs after the write")
         return Outcome.COMMITTED

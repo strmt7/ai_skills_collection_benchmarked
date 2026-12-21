@@ -52,6 +52,30 @@ class QueueChecks(unittest.IsolatedAsyncioTestCase):
             with closing(sqlite3.connect(database)) as db:
                 self.assertEqual(db.execute("SELECT quantity FROM totals").fetchall(), [(2,)])
 
+    async def test_reverted_effect_is_not_acknowledged(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "inventory.sqlite"
+            record_scan(database, "01", "pear")
+            self.receiver.receive_messages.return_value = [Mock()]
+
+            async def handle(_message: object) -> Outcome:
+                return await asyncio.to_thread(record_scan, database, "02", "pear")
+
+            with closing(sqlite3.connect(database)) as db:
+                db.execute(
+                    "CREATE TRIGGER revert AFTER UPDATE ON totals BEGIN "
+                    "UPDATE totals SET quantity = OLD.quantity WHERE item = NEW.item; END"
+                )
+                with self.assertRaises(RuntimeError):
+                    await receive_one(self.client, "scans", handle)
+                self.receiver.complete_message.assert_not_called()
+                self.receiver.abandon_message.assert_not_called()
+                self.receiver.dead_letter_message.assert_not_called()
+                self.assertEqual(db.execute("SELECT operation_id FROM scans").fetchall(), [("01",)])
+                db.execute("DROP TRIGGER revert")
+            self.assertIs(await receive_one(self.client, "scans", handle), Outcome.COMMITTED)
+            self.receiver.complete_message.assert_awaited_once()
+
     async def test_idle(self) -> None:
         self.receiver.receive_messages.return_value = []
         handle = AsyncMock()
