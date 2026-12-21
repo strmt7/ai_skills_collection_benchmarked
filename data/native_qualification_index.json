@@ -4507,7 +4507,6 @@
         "sha256": "206ae92151e33a3e1a9b3625f59d0dfaf1a4af8749cc7e419e4e94729832d669"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json",
         "included/improved/skills/docs-from-code-current/references/example.md",
         "included/improved/skills/docs-from-code-current/scripts/declarations.py",
@@ -4542,7 +4541,25 @@
         "tools/summarize_agent_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
+    },
+    {
+      "id": "bash-generation",
+      "review": {
+        "path": "artifacts/research/2026-12-21/bash-generation/review.json",
+        "sha256": "f6f07f6d4ff87563ab2a6bd3f6ed6bfab0dd1995bee416860fdb3e6a7b9b417c"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/bash-generation/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-generator-skill-md.json",
+        "included/improved/skills/bash-script-generator-current/LICENSE",
+        "included/improved/skills/bash-script-generator-current/NOTICE.md",
+        "included/improved/skills/bash-script-generator-current/SKILL.md",
+        "included/improved/skills/bash-script-generator-current/provenance/original-SKILL.md",
+        "included/improved/skills/bash-script-generator-current/references/exit-status.md",
+        "included/improved/skills/bash-script-generator-current/scripts/count-lines.sh"
+      ]
     }
   ],
-  "history_sha256": "bbf7ed8b73d41e42ed91d63c1c738b266a5abb3c858492f4b623b9a7df0a827f"
+  "history_sha256": "bad290075e0c4120c7c67f80c78f9f4b3fd31d0c38e6be8f320577ecbf7c7675"
 }

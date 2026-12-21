@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "d19f60e5f169f828d6b9ff92beaac78ff280e913579e4ce8ede7a6031233fb1b",
+    "skill_file_sha256": "b47b1523883f16e171bfef13efa34ee0786b6e2225ef6f5e91b5bd726d43d4ab"
+  },
+  "base_phases_sha256": "17133c237c7594eb387eb634bc42764694eb6bafdd400069b85e198c08ca5858",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-bash-generator.md",
+          "sha256": "3b2ecccb77b837cd78786481eafe25182c27c99b9d737f7df7d84c46f2e2e241"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/bash-generator-v1/windows.json",
+          "sha256": "b818aca519869374e903596278c4e218ff1ba2b361e3032d877cecd7a8367431"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/bash-generator-v1/control.py",
+          "sha256": "a1a591a0aacf2e817b2f77c1d2d09fa4d1dfad1c20f839cbb0a9744b95f75168"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/bash-generator-v1/errexit-control.py",
+          "sha256": "a3101e4d9f135888ca0cb94586c43b7d713bd148c6fa8271cd674a015bb29f67"
+        },
+        {
+          "path": "artifacts/repaired-skill-readiness/bash-generator-v1/errexit-windows.json",
+          "sha256": "075e3655141a181efee1914e1fe53122d0956fcadc85212d4d248c5ae484f210"
+        },
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/bash-generation/source.json",
+          "sha256": "5b83aab1b787356910683c9711da8ab1149022aa7527996776706d8af8b76b8d"
+        }
+      ],
+      "open_work": [
+        "Review remaining package resources and the rest of the Bash guide; selected shell and error-handling behavior was studied."
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Checked generation stages, reference selection, validation choices and the template-first path. Make the actual caller contract drive script design.",
+          "sha256": "b47b1523883f16e171bfef13efa34ee0786b6e2225ef6f5e91b5bd726d43d4ab",
+          "status": "reviewed"
+        },
+        "assets/templates/standard-template.sh": {
+          "review_scope": "Checked strict mode, shared cleanup traps and argument parsing. Preserve failure status and avoid duplicate cleanup on signal and exit.",
+          "sha256": "33f8fc548cb1add2fa12ed9f2d6ae0ba883f2b004346b11f0228c8a59c54c277",
+          "status": "reviewed"
+        },
+        "docs/bash-scripting-guide.md": {
+          "sha256": "88addafc9e6bcc24374e87a25141b7656f48357fcefc66e8777bbf4151849ae0",
+          "status": "reviewed",
+          "review_scope": "Reviewed Bash versus sh, variable scope, strict mode and argument arrays. Include the interpreter in acceptance checks."
+        },
+        "docs/generation-best-practices.md": {
+          "sha256": "b208d49dc83c512718af10b6b5feb4f79369cb41775c03392aaebf761cd39c95",
+          "status": "reviewed",
+          "review_scope": "Reviewed structure, error handling and function boundaries. Separate local declaration from assignments that may fail."
+        },
+        "docs/script-patterns.md": {
+          "sha256": "e48c5874796cb9fa99fb2848cd08775bfd8bcd7a13019839b0b2e5b1af1b227d",
+          "status": "reviewed",
+          "review_scope": "Reviewed options, logging, parallel work, locking and signal handling. Define ownership before cleanup and collect child statuses."
+        },
+        "docs/text-processing-guide.md": {
+          "sha256": "67277e164969af6d4057afb1384823ce9fb5f840d3262b71ce29e30d39fc73f7",
+          "status": "reviewed",
+          "review_scope": "Reviewed text utility selection and pipelines. Keep no-match distinct from read failure and account for option-like input."
+        },
+        "examples/log-analyzer.sh": {
+          "sha256": "db63a1c5cd9c500580eb377dd6e127e05a0319a623d49cdd173a69389d0bdd8d",
+          "status": "reviewed",
+          "review_scope": "Reproduced a false zero count on a leading-dash filename using Bash. The example hides grep errors and converts empty output to a numeric zero."
+        },
+        "scripts/generate_script_template.sh": {
+          "review_scope": "Reviewed template selection and unconditional copy into the requested output path. Check destination ownership and replacement intent first.",
+          "sha256": "92a2341ab7f75e2e23a0d133780ce630015a607a1d71f48145f29deaccc44fb3",
+          "status": "reviewed"
+        },
+        "scripts/run_ci_checks.sh": {
+          "review_scope": "Checked shell file collection, syntax checks, optional and required lint modes and separate regression execution.",
+          "sha256": "50e31d9aceb0c09a0380adf4e6673b600cfe03169d30cc211f30ed0f75ad4826",
+          "status": "reviewed"
+        },
+        "scripts/test_generator.sh": {
+          "sha256": "8bea38a6876f35724dd11129b68d90a2811730c4e5cb987b6334dca84df82ad2",
+          "status": "reviewed",
+          "review_scope": "Reviewed the scope of generator checks and status assertions only. Upstream cases are excluded from independent evaluation."
+        }
+      },
+      "status": "complete",
+      "scope": "Compared all ten pinned Bash resources to the recorded revision. Reproduced an input handling failure and tested a new example. No independent agent outcome."
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/bash-script-generator-current/SKILL.md",
+          "sha256": "30df33f83bbbe0af94ed4351a5d5bc92d9b84e668b91ddb19d7189d90da87411"
+        },
+        {
+          "path": "included/improved/skills/bash-script-generator-current/references/exit-status.md",
+          "sha256": "59d2e1c4c26f316631c04de79192b32116319788a178e4d9037e28f932445cc3"
+        },
+        {
+          "path": "included/improved/skills/bash-script-generator-current/scripts/count-lines.sh",
+          "sha256": "9c6c772e1dd8a2cef20009269dd34ce5faba166712529f62446ae13d9009a244"
+        }
+      ],
+      "open_work": [
+        "Measure script correctness and recovery on independent tasks with unseen inputs."
+      ]
+    }
+  }
+}

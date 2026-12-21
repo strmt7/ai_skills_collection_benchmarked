@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/bash-generation/source.json",
+      "sha256": "5b83aab1b787356910683c9711da8ab1149022aa7527996776706d8af8b76b8d"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "fbe0b8cfdccbb3f5bfb5d009c3e9c366351ecc6d8d26f27c4a6c34cf32e39128"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-generator-skill-md.json",
+      "sha256": "e0a475b3cb8c5496bf4e11a1399516258e44e9e3c65fb8b1e8e218546008e8e7"
+    },
+    {
+      "path": "included/improved/skills/bash-script-generator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/bash-script-generator-current/NOTICE.md",
+      "sha256": "f44f758411c86ab883bd395efbf33655f64c4031b283ec93809c6834e0fc5b55"
+    },
+    {
+      "path": "included/improved/skills/bash-script-generator-current/SKILL.md",
+      "sha256": "30df33f83bbbe0af94ed4351a5d5bc92d9b84e668b91ddb19d7189d90da87411"
+    },
+    {
+      "path": "included/improved/skills/bash-script-generator-current/provenance/original-SKILL.md",
+      "sha256": "b47b1523883f16e171bfef13efa34ee0786b6e2225ef6f5e91b5bd726d43d4ab"
+    },
+    {
+      "path": "included/improved/skills/bash-script-generator-current/references/exit-status.md",
+      "sha256": "59d2e1c4c26f316631c04de79192b32116319788a178e4d9037e28f932445cc3"
+    },
+    {
+      "path": "included/improved/skills/bash-script-generator-current/scripts/count-lines.sh",
+      "sha256": "9c6c772e1dd8a2cef20009269dd34ce5faba166712529f62446ae13d9009a244"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "ac8c32894531b87032bf707e7da08f5e95cc3394",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 114,
+    "files": 730,
+    "queries": [
+      {
+        "query": "Generate a Bash script",
+        "first_three": [
+          "bash-script-generator-current",
+          "azure-pipelines-generator",
+          "loki-storage-config-current"
+        ]
+      },
+      {
+        "query": "Repair Bash pipeline exit status",
+        "first_three": [
+          "bash-script-generator-current",
+          "verification-loop-shell-status",
+          "azure-pipelines-generator"
+        ]
+      },
+      {
+        "query": "Build a shell command-line utility",
+        "first_three": [
+          "bash-script-generator-current",
+          "python-config-precedence",
+          "verification-loop-shell-status"
+        ]
+      },
+      {
+        "query": "Handle filenames in Bash",
+        "first_three": [
+          "bash-script-generator-current",
+          "claude-api-current",
+          "x-api-current"
+        ]
+      },
+      {
+        "query": "Count lines with grep",
+        "first_three": [
+          "search-first-current",
+          "python-ordered-work",
+          "pytest-required-cases"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    "Verified the pinned and compared Git tree identities for ten source files and the root Apache license. Preserved the original instruction bytes.",
+    "Reproduced a successful zero error count from the pinned log example with a leading-dash filename and one error line. The maintained example counts literal matching lines only.",
+    "Ran Bash 5.2.21 syntax checks and ShellCheck 0.9.0. Passed 15 runtime cases with GNU tools under Linux, including a leading dash, space, wildcard and newline in a filename, a missing final newline, empty input, literal punctuation and a failed search returning 17 after partial output.",
+    "Checked direct and library layout contents and all portable packages together. Four exploratory queries ranked this guide first. A grep query missed the first three. Queries were designed after reading the guidance."
+  ],
+  "scope": "Example behavior only. No other shell or platform execution, independent evaluation or model outcome."
+}

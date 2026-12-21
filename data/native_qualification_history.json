@@ -7295,6 +7295,15 @@
         "tools/analyze_paired_task_outcomes.py",
         "tools/summarize_multi_task_trials.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/documentation-helpers/review.json",
+        "sha256": "206ae92151e33a3e1a9b3625f59d0dfaf1a4af8749cc7e419e4e94729832d669"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }
