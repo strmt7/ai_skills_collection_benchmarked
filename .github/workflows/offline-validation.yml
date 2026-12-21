@@ -160,12 +160,12 @@ jobs:
         if: runner.os == 'Linux' && startsWith(matrix.python-version, '3.14.')
         timeout-minutes: 2
         run: python -B tests/skill_cli_replay.py BashExample -v
-      - name: Replay Helm charts, Prometheus rules and LogCLI pipelines
+      - name: Replay Helm, Prometheus, LogCLI, Terraform and OpenTofu examples
         if: >-
           runner.os == 'Linux' && startsWith(matrix.python-version, '3.14.') &&
           (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-        timeout-minutes: 18
-        run: python -B tests/skill_cli_replay.py NativeExamples -v
+        timeout-minutes: 25
+        run: python -B tests/skill_cli_replay.py NativeExamples InfrastructureExample -v
       - name: Verify the recorded upstream tree comparison
         run: >-
           python artifacts/research/2026-10-28/ecc-source-snapshots/generator.py.txt

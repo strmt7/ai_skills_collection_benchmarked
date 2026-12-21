@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/offline-validation.yml",
+      "sha256": "daa94cfa8dc4d4471a49a2cb8b2664cca33d890114d89ca29245747c31b11cf4"
+    },
+    {
+      "path": "docs/development.md",
+      "sha256": "d6ce1b211b963baf052250a62e2e6151b930295fcfe41cdd6f141c3a3bd326f9"
+    },
+    {
+      "path": "tests/skill_cli_replay.py",
+      "sha256": "9e25efedc0d759b9d12dbdb1bd00dea84ac63d6848dd3db1ff73f7016114208a"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "9e74788d3d6acd95df78d8521d49afd4cabef91c",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the maintained sample with Terraform 1.17.3 and OpenTofu 1.13.12 on Linux x86-64. Both passed format, validation and the four native tests.",
+    "Compared all resource actions against an independent local fixture for unchanged inputs, insertion, disabling a service and two rename cases. Verified the previous address when using the guide's moved block.",
+    "Replayed all six CLI tests with Python 3.14.11 and PyYAML 6.0.4. Checked the workflow with actionlint 1.7.12 and rejected an incorrect archive digest before installation. Ruff and mypy passed on the replay module."
+  ],
+  "scope": "Local examples only. Only a fixed terraform_data fixture was applied. No cloud deployment, hosted workflow result or model performance measurement."
+}

@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import tarfile
@@ -102,6 +104,91 @@ class BashExample(Replay):
         grep.chmod(0o700)
         self.env["PATH"] = str(self.root) + os.pathsep + self.env["PATH"]
         self.assertEqual(self.invoke("bash", script, "x", path.name, status=17), b"")
+
+
+class InfrastructureExample(Replay):
+    """Check plan changes against an independent, local-only starting state."""
+
+    def test_terraform(self) -> None:
+        self.replay(
+            "terraform",
+            "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip",
+            "c020da3e2b9e6ab1484119034bfe4233aa2b1669fc10e2455edded020ccd0510",
+        )
+
+    def test_opentofu(self) -> None:
+        self.replay(
+            "tofu",
+            "https://github.com/opentofu/opentofu/releases/download/v1.13.12/tofu_1.13.12_linux_amd64.zip",
+            "8b3aaaedb04ee0744419d9af85b19f86f7c2e9573c1624bb6cadd3d7ed4634db",
+        )
+
+    def seed_state(self) -> None:
+        # Only this fixed fixture is applied. No project files are present yet.
+        seed = self.root / "seed.tf"
+        seed.write_text(
+            """resource "terraform_data" "service" {
+  for_each = {
+    api    = { enabled = true,  replicas = 0, tier = "fast" }
+    batch  = { enabled = false, replicas = 0, tier = "standard" }
+    worker = { enabled = true,  replicas = 1, tier = "standard" }
+  }
+  input = {
+    project  = "demo"
+    enabled  = each.value.enabled
+    replicas = each.value.replicas
+    tags     = tomap({ owner = "shared", tier = each.value.tier })
+  }
+}
+""",
+            encoding="utf-8",
+        )
+        self.invoke(self.tool, "init", "-backend=false", "-input=false")
+        self.invoke(self.tool, "plan", "-input=false", "-out=seed.plan")
+        self.invoke(self.tool, "apply", "-input=false", "seed.plan")
+        seed.unlink()
+
+    def plan(self, inputs: dict[str, object], *, moves: dict[str, str] | None = None) -> dict[str, list[str]]:
+        (self.root / "inputs.tfvars.json").write_text(json.dumps(inputs), encoding="utf-8")
+        self.invoke(self.tool, "plan", "-input=false", "-var-file=inputs.tfvars.json", "-out=review.plan")
+        changes = json.loads(self.invoke(self.tool, "show", "-json", "review.plan"))["resource_changes"]
+        actions = {entry["address"]: entry["change"]["actions"] for entry in changes}
+        self.assertEqual(len(actions), len(changes), "Duplicate resource address in plan")
+        previous = {entry["address"]: entry["previous_address"] for entry in changes if "previous_address" in entry}
+        self.assertEqual(previous, moves or {})
+        return actions
+
+    def replay(self, member: str, url: str, digest: str) -> None:
+        self.tool = install(self.root, url, digest, member)
+        self.env.update(CHECKPOINT_DISABLE="1", TF_IN_AUTOMATION="1")
+        self.seed_state()
+        refs = SKILLS / "terraform-generator-current/references"
+        sample = refs / "sample"
+        for filename in ("main.tf", "settings.tftest.hcl"):
+            shutil.copyfile(sample / filename, self.root / filename)
+        self.invoke(self.tool, "fmt", "-check")
+        self.invoke(self.tool, "validate")
+        self.assertIn(b"4 passed, 0 failed", self.invoke(self.tool, "test", "-no-color"))
+        inputs = json.loads((sample / "sample.tfvars.json").read_bytes())
+        api = 'terraform_data.service["api"]'
+        batch = 'terraform_data.service["batch"]'
+        worker = 'terraform_data.service["worker"]'
+        renamed = 'terraform_data.service["renamed"]'
+        unchanged = {key: ["no-op"] for key in (api, batch, worker)}
+        self.assertEqual(self.plan(inputs), unchanged)
+        services = inputs["services"]
+        inserted = {"a-new": {}, **services}
+        self.assertEqual(
+            self.plan(dict(inputs, services=inserted)), {**unchanged, 'terraform_data.service["a-new"]': ["create"]}
+        )
+        disabled = {**services, "worker": {"enabled": False}}
+        self.assertEqual(self.plan(dict(inputs, services=disabled)), {**unchanged, worker: ["update"]})
+        services["renamed"] = services.pop("api")
+        self.assertEqual(self.plan(inputs), {**unchanged, api: ["delete"], renamed: ["create"]})
+        guide = (refs / "plan.md").read_text(encoding="utf-8")
+        (move,) = re.findall(r"```hcl\n(.*?)```", guide, re.DOTALL)
+        (self.root / "move.tf").write_text(move, encoding="utf-8")
+        self.assertEqual(self.plan(inputs, moves={renamed: api}), {key: ["no-op"] for key in (renamed, batch, worker)})
 
 
 class NativeExamples(Replay):

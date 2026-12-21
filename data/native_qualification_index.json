@@ -4615,18 +4615,6 @@
       ]
     },
     {
-      "id": "cli-replay",
-      "review": {
-        "path": "artifacts/research/2026-12-21/cli-replay/review.json",
-        "sha256": "145c8d3be9ec69a19147ac43542a2ce3a5cacfe6b10378c6e54a67e2830d766c"
-      },
-      "sources": [
-        ".github/workflows/offline-validation.yml",
-        "docs/development.md",
-        "tests/skill_cli_replay.py"
-      ]
-    },
-    {
       "id": "terraform-identity",
       "review": {
         "path": "artifacts/research/2026-12-21/terraform-identity/review.json",
@@ -4645,7 +4633,19 @@
         "included/improved/skills/terraform-generator-current/references/sample/sample.tfvars.json",
         "included/improved/skills/terraform-generator-current/references/sample/settings.tftest.hcl"
       ]
+    },
+    {
+      "id": "infrastructure-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-21/infrastructure-replay/review.json",
+        "sha256": "2e3be3c8dc12cc7133207663887cc9275a99ecf7448741f7c98690fd733be1b1"
+      },
+      "sources": [
+        ".github/workflows/offline-validation.yml",
+        "docs/development.md",
+        "tests/skill_cli_replay.py"
+      ]
     }
   ],
-  "history_sha256": "ca15542a0044695bd2fe63a5527e218f67653c38d5b229174b4311ca46373a77"
+  "history_sha256": "59ee4ae859129e3bd66f51bdc96470085a1238703a026ffdb6e5d2e14fec2f30"
 }

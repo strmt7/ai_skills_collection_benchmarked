@@ -126,16 +126,25 @@ unusual filenames and failure handling on every Linux Python 3.14 validation run
 
 For a full replay on Linux x86-64, run
 `python -B tests/skill_cli_replay.py -v` with curl available. The additional
-tests download pinned Helm 3 and 4, promtool and LogCLI archives into temporary
-directories and verify their SHA-256 digests before running the tools. Allow
-network access to GitHub release assets and get.helm.sh. Scheduled and manual
-Linux Python 3.14 validation runs include these downloads once per workflow.
+tests download pinned archives for Helm 3 and 4, promtool, LogCLI, Terraform
+and OpenTofu into temporary directories. They verify SHA-256 digests before
+running the tools. Allow network access to GitHub release assets, get.helm.sh
+and releases.hashicorp.com. Scheduled and manual Linux Python 3.14 validation
+runs include these downloads once per workflow.
 To update a tool, verify the release digest and rerun the affected tests before
 changing its version and hash together.
 
 The replay checks source and packaged charts, synthetic Prometheus rule tests
 and three log pipelines using standard input. It starts no services and
 contacts no cluster. Loki metric queries need a separate Loki instance.
+
+Run `python -B tests/skill_cli_replay.py InfrastructureExample -v` to check
+Terraform and OpenTofu separately from the monitoring examples. Each tool
+applies a fixed fixture using the built-in `terraform_data` resource in a
+temporary directory. The replay then copies the guide's sample and runs it
+in plan mode only. It checks defaults, insertion, disabling a service and
+renaming a key with and without a `moved` block. No cloud account is needed.
+
 Passing these examples does not measure model performance.
 
 ### Replay the Azure, FastAPI and Pydantic examples
