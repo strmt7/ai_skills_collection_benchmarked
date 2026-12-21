@@ -7250,6 +7250,17 @@
         "included/improved/skills/docs-from-code-current/references/example.md",
         "included/improved/skills/docs-from-code-current/scripts/declarations.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/partition-summary/review.json",
+        "sha256": "b7fdb2a4bc330a6cda9f7311fe64d7c5662788d2aff1d713682b1793d0ac43a6"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_audit_trial_partitions.py",
+        "tools/audit_trial_partitions.py"
+      ]
     }
   ]
 }

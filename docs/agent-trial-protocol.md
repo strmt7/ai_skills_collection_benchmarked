@@ -526,6 +526,15 @@ five matches per group. `manifest_rows` gives one-based positions in the
 manifest's `tasks` array, with development first for cross-partition pairs.
 The limit accepts 0 to 100 and never changes the counts or status.
 
+The audit indexes holdout rows by task ID, source group, declared task,
+effective prompt, workspace and input digest. It checks each pair sharing
+one or more of these values once, in manifest order. A shared input digest
+also catches subsets because every task must declare at least one input.
+All referenced records still undergo validation. Large groups with a
+common input can still require a quadratic number of comparisons. Keep
+shared inputs and source groups in the manifest even when they slow the
+audit. Omitting them can conceal dependence between tasks.
+
 Keep row examples and detailed diagnostics private. If you need every pair,
 the Python function `audit(path)` retains the full lists of task IDs and may
 raise exceptions containing local paths. For the compact command format

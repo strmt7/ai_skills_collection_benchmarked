@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "ac580f805518909a7f8842f244456b597081c901872c411e156bec19eed509be"
+    },
+    {
+      "path": "tests/test_audit_trial_partitions.py",
+      "sha256": "9013f144673df40f4143fcfdb75f59c1af483a5567b276c9decc4e1e5f5a3bd5"
+    },
+    {
+      "path": "tools/audit_trial_partitions.py",
+      "sha256": "5fc935446b4a4832d2dc7e3c05d7aacc29e001fb307573c6f807be16a73b8adc"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "6673b36d9eba83e54a0a0518b16a8b6d92a503cc",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the previous implementation scored disjoint pairs. The regression test now expects no such calls.",
+    "Compared private and compact reports with exhaustive enumeration for interleaved partitions, including a candidate. All 42 partition tests passed.",
+    "Compared 25 synthetic sets of 80 alternating records with the previous implementation at example limits null, 0, 3 and 100. All 100 comparisons matched, including ordered examples and reason counts.",
+    "Checked all four report modes against the public development manifest. Both implementations report incomplete with four development entries and no holdouts."
+  ],
+  "timing_method": "Windows CPython 3.14.10. Eight alternating runs per implementation using perf_counter_ns. Measured in-memory index construction and both comparison groups with an example limit of three, excluding task generation and record validation. Equal partition sizes, alternating rows and unique IDs. Other keys are unique per row for disjoint, shared per adjacent pair for paired, and common to all rows for dense. Compared every result to exhaustive enumeration.",
+  "measurements": {
+    "disjoint": {
+      "tasks": 1600,
+      "matching_pairs": 0,
+      "baseline_ms": [
+        387.1568,
+        415.453,
+        394.397,
+        398.5476,
+        385.0581,
+        318.3657,
+        445.5048,
+        428.3253
+      ],
+      "indexed_ms": [
+        3.3634,
+        4.0074,
+        4.1707,
+        4.9288,
+        4.4309,
+        4.9448,
+        4.2218,
+        4.4269
+      ]
+    },
+    "paired": {
+      "tasks": 1600,
+      "matching_pairs": 800,
+      "baseline_ms": [
+        364.1735,
+        359.3187,
+        422.3684,
+        437.2961,
+        423.066,
+        408.4174,
+        400.6794,
+        334.6028
+      ],
+      "indexed_ms": [
+        5.8007,
+        3.8394,
+        4.7703,
+        6.5014,
+        5.6922,
+        6.2977,
+        5.4271,
+        6.4791
+      ]
+    },
+    "dense": {
+      "tasks": 400,
+      "matching_pairs": 59900,
+      "baseline_ms": [
+        58.9472,
+        58.2297,
+        62.7525,
+        62.0315,
+        57.0141,
+        58.3701,
+        63.7155,
+        58.6852
+      ],
+      "indexed_ms": [
+        69.8463,
+        57.9056,
+        60.6953,
+        64.9047,
+        65.3494,
+        59.5284,
+        61.4788,
+        63.1195
+      ]
+    }
+  },
+  "scope": "Local synthetic comparison cost only. Sparse comparisons improved, dense comparisons were slower by median. No full trial timings, efficacy evidence or independence determination."
+}

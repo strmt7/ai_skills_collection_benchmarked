@@ -293,3 +293,44 @@ def test_counts_include_reasons_that_first_appear_after_example_limit(tmp_path):
 def test_summary_api_rejects_invalid_limits_before_reading(tmp_path, limit):
     with pytest.raises(ValueError, match="Example limit"):
         target.audit(tmp_path / "absent", example_limit=limit)
+
+
+@pytest.mark.parametrize("limit", [None, 0, 3, 100])
+def test_indexed_report_matches_exhaustive_comparison(tmp_path, limit):
+    """Cover interleaved rows, repeated keys, subsets, shared prompts and candidates."""
+    entries = []
+    for i in range(24):
+        partition = "holdout" if i % 3 else "development"
+        inputs = {f"file-{i}": f"{i % 7:064x}"}
+        if i % 4:
+            inputs["extra"] = f"{(i + 2) % 7:064x}"
+        entry = make_entry(
+            tmp_path, f"task-{i}", partition, inputs, [f"group-{i % 5}", f"family-{i % 8}"], brief=f"Job {i % 6}"
+        )
+        entries.append(dict(entry, kind="protocol"))
+    entries.append(make_candidate(tmp_path, "task-1", f"{3:064x}", ["group-4"]))
+    path = write_manifest(tmp_path, entries, version=2)
+    indexed = target.audit(path, example_limit=limit)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(target, "_candidate_pairs", exhaustive_pairs)
+        assert indexed == target.audit(path, example_limit=limit)
+
+
+def exhaustive_pairs(left, holdout, index, *, within):
+    for task in left:
+        for other in holdout:
+            if not within or task["row"] < other["row"]:
+                yield task, other
+
+
+def test_disjoint_tasks_skip_pair_scoring(tmp_path, monkeypatch):
+    entries = [
+        make_entry(tmp_path, str(i), "holdout" if i % 2 else "development", {"input": f"{i:064x}"}, [str(i)])
+        for i in range(40)
+    ]
+
+    def unexpected_pair(*_args):
+        pytest.fail("No shared declarations")
+
+    monkeypatch.setattr(target, "_overlap_reasons", unexpected_pair)
+    assert target.audit(write_manifest(tmp_path, entries))["status"] == "review_required"

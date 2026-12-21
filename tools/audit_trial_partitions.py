@@ -6,9 +6,9 @@ import argparse
 import hashlib
 import json
 import re
-from collections import Counter
-from collections.abc import Iterable
-from itertools import combinations, product
+from bisect import bisect_right
+from collections import Counter, defaultdict
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any, NoReturn
 
@@ -35,6 +35,41 @@ def _overlap_reasons(left: dict[str, Any], right: dict[str, Any]) -> list[str]:
     elif not a.isdisjoint(b):
         reasons.append("shared_input_content")
     return reasons
+
+
+def _keys(task: dict[str, Any]) -> Iterator[tuple[str, str]]:
+    """Every overlap reason requires a shared value in the same field.
+
+    In particular, both record types require nonempty input sets, so even
+    a strict subset shares a digest. Missing signatures never match.
+    """
+    for field in ("id", "task_signature", "prompt_signature", "workspace_signature"):
+        if task[field] is not None:
+            yield field, task[field]
+    for field in ("groups", "input_digests"):
+        for value in task[field]:
+            yield field, value
+
+
+def _candidate_pairs(
+    left: list[dict[str, Any]],
+    holdout: list[dict[str, Any]],
+    index: dict[tuple[str, str], list[int]],
+    *,
+    within: bool,
+) -> Iterator[tuple[dict[str, Any], dict[str, Any]]]:
+    """Visit each potentially matching pair once in original manifest order."""
+    for position, task in enumerate(left):
+        candidates: set[int] = set()
+        for key in _keys(task):
+            matches = index.get(key)
+            if matches:
+                if within:
+                    candidates.update(matches[bisect_right(matches, position) :])
+                else:
+                    candidates.update(matches)
+        for other in sorted(candidates):
+            yield task, holdout[other]
 
 
 def _compare(
@@ -184,8 +219,12 @@ def audit(path: Path, *, example_limit: int | None = None) -> dict[str, Any]:
         raise ValueError("Partition manifest changed during verification")
     development = [task for task in tasks if task["partition"] == "development"]
     holdout = [task for task in tasks if task["partition"] == "holdout"]
-    cross_count, overlaps = _compare(product(development, holdout), example_limit)
-    internal_count, within_holdout = _compare(combinations(holdout, 2), example_limit)
+    index: dict[tuple[str, str], list[int]] = defaultdict(list)
+    for position, task in enumerate(holdout):
+        for key in _keys(task):
+            index[key].append(position)
+    cross_count, overlaps = _compare(_candidate_pairs(development, holdout, index, within=False), example_limit)
+    internal_count, within_holdout = _compare(_candidate_pairs(holdout, holdout, index, within=True), example_limit)
     status = "overlap" if cross_count or internal_count else "review_required"
     if not development or not holdout:
         status = "incomplete"

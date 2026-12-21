@@ -4385,18 +4385,6 @@
       ]
     },
     {
-      "id": "partition-summary",
-      "review": {
-        "path": "artifacts/research/2026-12-21/partition-summary/review.json",
-        "sha256": "b7fdb2a4bc330a6cda9f7311fe64d7c5662788d2aff1d713682b1793d0ac43a6"
-      },
-      "sources": [
-        "docs/agent-trial-protocol.md",
-        "tests/test_audit_trial_partitions.py",
-        "tools/audit_trial_partitions.py"
-      ]
-    },
-    {
       "id": "investor-writing",
       "review": {
         "path": "artifacts/research/2026-12-21/investor-writing/review.json",
@@ -4539,7 +4527,19 @@
         "included/improved/skills/docs-from-code-current/scripts/declarations.py",
         "tests/test_documentation_helpers.py"
       ]
+    },
+    {
+      "id": "partition-index",
+      "review": {
+        "path": "artifacts/research/2026-12-21/partition-index/review.json",
+        "sha256": "7ef30024b4dedc6158b1c9e5d76feea5a8479ddae405cf134dc7c03c01796d04"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_audit_trial_partitions.py",
+        "tools/audit_trial_partitions.py"
+      ]
     }
   ],
-  "history_sha256": "dbc033efc176d0df7e492d0924c4620b5c97567bd9f1444dc70dd5dc9cf2f377"
+  "history_sha256": "ef82e70b2347f4fd6b3acf1e118450f40571f2e40ed67ce842c3e7f3128e22e4"
 }
