@@ -519,9 +519,20 @@ for material that must remain hidden. A public digest can record a commitment
 without publishing a private holdout; a digest alone does not prove when the
 material was created or who had access to it.
 
-The audit reports cross-partition matching IDs, declared groups, effective
-prompts and workspaces, and input-content subsets even when files are renamed.
-Shared files can be ordinary dependencies, so each reported match needs review.
+Read `potential_overlaps` for development exposure and `within_holdout_overlaps`
+for pairs of holdout tasks that may share evidence. Review both before counting
+tasks as independent. Either list can trigger `overlap` when both partitions
+exist. A missing partition still yields `incomplete`.
+
+The audit checks task IDs, declared groups, workspaces and rendered prompts.
+It compares prompts after substituting the brief and treating CRLF as LF,
+even when the workspaces differ. File comparisons use declared input digests
+regardless of filename. `shared_input_content` means the tasks share some
+content but each also has distinct inputs. `input_content_subset` includes
+equal sets. Shared dependencies and generic prompts can produce matches.
+Inspect the original records privately and document the sampling decision
+before running any trials.
+
 `review_required` means only that the automatic comparisons found no match;
 it does not establish independence. Group declarations may be incomplete, and
 semantic overlap, prior model exposure and whether a holdout stayed private

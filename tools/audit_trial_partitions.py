@@ -6,11 +6,33 @@ import argparse
 import hashlib
 import json
 import re
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
 from _trial_declarations import declared_task_signatures
 from _trial_transcript import strict_json
+
+
+def _overlap_reasons(left: dict[str, Any], right: dict[str, Any]) -> list[str]:
+    """Compare two declarations without including task material in the report."""
+    reasons = []
+    if left["id"] == right["id"]:
+        reasons.append("same_task_id")
+    if not left["groups"].isdisjoint(right["groups"]):
+        reasons.append("shared_declared_group")
+    if left["task_signature"] is not None and left["task_signature"] == right["task_signature"]:
+        reasons.append("same_declared_task")
+    elif left["prompt_signature"] is not None and left["prompt_signature"] == right["prompt_signature"]:
+        reasons.append("same_effective_prompt")
+    if left["workspace_signature"] is not None and left["workspace_signature"] == right["workspace_signature"]:
+        reasons.append("same_declared_workspace")
+    a, b = left["input_digests"], right["input_digests"]
+    if a <= b or b <= a:
+        reasons.append("input_content_subset")
+    elif not a.isdisjoint(b):
+        reasons.append("shared_input_content")
+    return reasons
 
 
 def audit(path: Path) -> dict[str, Any]:
@@ -81,6 +103,7 @@ def audit(path: Path) -> dict[str, Any]:
         record = strict_json(record_raw.decode("utf-8"))
         if not isinstance(record, dict):
             raise ValueError("Invalid task record")
+        prompt_signature: str | None = None
         task_signature: str | None = None
         workspace_signature: str | None = None
         if kind == "protocol":
@@ -89,6 +112,8 @@ def audit(path: Path) -> dict[str, Any]:
             if record["task"].get("id") != entry["id"] or record["task"].get("partition") != entry["partition"]:
                 raise ValueError("Protocol task identity or partition differs from manifest")
             task_signature, workspace_signature = declared_task_signatures(record)
+            prompt = record["prompt_template"].replace("<TASK_BRIEF>", record["task"]["brief"])
+            prompt_signature = hashlib.sha256(prompt.replace("\r\n", "\n").encode("utf-8")).hexdigest()
             inputs = set(record["input_sha256"].values())
         else:
             if entry["partition"] != "development":
@@ -115,6 +140,7 @@ def audit(path: Path) -> dict[str, Any]:
                 "partition": entry["partition"],
                 "kind": kind,
                 "groups": set(groups),
+                "prompt_signature": prompt_signature,
                 "task_signature": task_signature,
                 "workspace_signature": workspace_signature,
                 "input_digests": inputs,
@@ -124,23 +150,20 @@ def audit(path: Path) -> dict[str, Any]:
         raise ValueError("Partition manifest changed during verification")
     development = [task for task in tasks if task["partition"] == "development"]
     holdout = [task for task in tasks if task["partition"] == "holdout"]
-    overlaps = []
-    for left in development:
-        for right in holdout:
-            reasons = []
-            if left["id"] == right["id"]:
-                reasons.append("same_task_id")
-            if left["groups"] & right["groups"]:
-                reasons.append("shared_declared_group")
-            if left["task_signature"] is not None and left["task_signature"] == right["task_signature"]:
-                reasons.append("same_declared_task")
-            if left["workspace_signature"] is not None and left["workspace_signature"] == right["workspace_signature"]:
-                reasons.append("same_declared_workspace")
-            if left["input_digests"] <= right["input_digests"] or right["input_digests"] <= left["input_digests"]:
-                reasons.append("input_content_subset")
-            if reasons:
-                overlaps.append({"development_id": left["id"], "holdout_id": right["id"], "reasons": reasons})
-    status = "incomplete" if not development or not holdout else "overlap" if overlaps else "review_required"
+    overlaps = [
+        {"development_id": left["id"], "holdout_id": right["id"], "reasons": reasons}
+        for left in development
+        for right in holdout
+        if (reasons := _overlap_reasons(left, right))
+    ]
+    within_holdout = [
+        {"holdout_ids": [left["id"], right["id"]], "reasons": reasons}
+        for left, right in combinations(holdout, 2)
+        if (reasons := _overlap_reasons(left, right))
+    ]
+    status = "overlap" if overlaps or within_holdout else "review_required"
+    if not development or not holdout:
+        status = "incomplete"
     return {
         "manifest_sha256": hashlib.sha256(raw).hexdigest(),
         "development_tasks": len(development),
@@ -148,9 +171,10 @@ def audit(path: Path) -> dict[str, Any]:
         "holdout_tasks": len(holdout),
         "status": status,
         "potential_overlaps": overlaps,
+        "within_holdout_overlaps": within_holdout,
         "limitations": [
             "Group membership is declared, not independently verified; undeclared or semantic overlap may be missed.",
-            "A content subset can be ordinary shared files and requires review; it is not proof of contamination.",
+            "Shared prompts or files can be ordinary templates or dependencies. Review matches before drawing conclusions.",
             "This audit cannot establish holdout secrecy, prior model exposure, independence, or benchmark superiority.",
         ],
     }

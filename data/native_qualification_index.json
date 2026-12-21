@@ -960,16 +960,6 @@
       ]
     },
     {
-      "id": "auditable-callable-documentation",
-      "review": {
-        "path": "artifacts/research/2026-12-04/auditable-callable-documentation/review.json",
-        "sha256": "717b524a917d1eb70078757b27cf2f5c68f66fed47bf9ae4ee7d9c36bbd7c0e2"
-      },
-      "sources": [
-        "tools/audit_trial_partitions.py"
-      ]
-    },
-    {
       "id": "skill-audit-report-publication",
       "review": {
         "path": "artifacts/research/2026-12-04/skill-audit-report-publication/review.json",
@@ -2894,17 +2884,6 @@
       ]
     },
     {
-      "id": "shared-candidate-planning",
-      "review": {
-        "path": "artifacts/research/2026-12-20/shared-candidate/review.json",
-        "sha256": "a9b0edca1458377820d3e388eea7f7730558056905329f6a87b0300edc23d510"
-      },
-      "sources": [
-        "tests/test_plan_paired_task_power.py",
-        "tools/plan_paired_task_power.py"
-      ]
-    },
-    {
       "id": "book-wire-encoding",
       "review": {
         "path": "artifacts/research/2026-12-20/book-wire-encoding/review.json",
@@ -4283,18 +4262,6 @@
       ]
     },
     {
-      "id": "paired-overlap",
-      "review": {
-        "path": "artifacts/research/2026-12-21/paired-overlap/review.json",
-        "sha256": "2a28a8eaf220a7d17287e29a6755d585b8f47126c9869ebc2e438b4c934442d2"
-      },
-      "sources": [
-        "docs/agent-trial-protocol.md",
-        "tests/test_analyze_paired_task_outcomes.py",
-        "tools/analyze_paired_task_outcomes.py"
-      ]
-    },
-    {
       "id": "compact-package-lookup",
       "review": {
         "path": "artifacts/research/2026-12-21/compact-package-lookup/review.json",
@@ -4409,7 +4376,23 @@
         "included/improved/skills/mcp-server-patterns-current/example/tsconfig.json",
         "included/improved/skills/mcp-server-patterns-current/provenance/original-SKILL.md"
       ]
+    },
+    {
+      "id": "paired-partitions",
+      "review": {
+        "path": "artifacts/research/2026-12-21/paired-partitions/review.json",
+        "sha256": "74147fe537635a8b7c17494087fe74c9595af37ca6d918abbadb99de848e9dc2"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_audit_trial_partitions.py",
+        "tests/test_plan_paired_task_power.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/audit_trial_partitions.py",
+        "tools/plan_paired_task_power.py"
+      ]
     }
   ],
-  "history_sha256": "479f5d8d8de2ddc44f11f9f5d6d4e2144dcb799662110d95f09a37274ff70315"
+  "history_sha256": "3a85ee8fb1bc3e29d795bd9ad837757883149c7c6049d59443fcf6e95c044b0a"
 }

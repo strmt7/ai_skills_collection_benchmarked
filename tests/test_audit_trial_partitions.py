@@ -21,10 +21,10 @@ def test_data_modules_do_not_load_trial_scoring(module):
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-def make_entry(root, task_id, partition, inputs, groups):
+def make_entry(root, task_id, partition, inputs, groups, *, brief=None, template="<TASK_BRIEF>"):
     protocol = {
-        "task": {"id": task_id, "partition": partition, "brief": "Repair the behavior", "files": list(inputs)},
-        "prompt_template": "<TASK_BRIEF>",
+        "task": {"id": task_id, "partition": partition, "brief": brief or f"Repair {task_id}", "files": list(inputs)},
+        "prompt_template": template,
         "input_sha256": inputs,
     }
     raw = json.dumps(protocol).encode()
@@ -172,3 +172,41 @@ def test_candidate_requires_pinned_source_identity(tmp_path, field, value):
     candidate["source_record_sha256"] = hashlib.sha256(raw).hexdigest()
     with pytest.raises(ValueError, match="pinned source identity"):
         target.audit(write_manifest(tmp_path, [candidate], version=2))
+
+
+def test_same_effective_prompt_with_distinct_workspaces_is_visible(tmp_path):
+    left = make_entry(tmp_path, "dev", "development", {"a": "a" * 64}, ["a"], brief="Repair\r\nthe behavior")
+    right = make_entry(
+        tmp_path, "held", "holdout", {"b": "b" * 64}, ["b"], brief="the behavior", template="Repair\n<TASK_BRIEF>"
+    )
+    report = target.audit(write_manifest(tmp_path, [left, right]))
+    assert report["status"] == "overlap"
+    assert report["potential_overlaps"] == [
+        {"development_id": "dev", "holdout_id": "held", "reasons": ["same_effective_prompt"]}
+    ]
+    assert "the behavior" not in json.dumps(report)
+
+
+def test_partial_intersection_after_rename_is_visible(tmp_path):
+    left = make_entry(tmp_path, "dev", "development", {"a": "a" * 64, "b": "b" * 64}, ["a"])
+    right = make_entry(tmp_path, "held", "holdout", {"copy": "a" * 64, "c": "c" * 64}, ["b"])
+    report = target.audit(write_manifest(tmp_path, [left, right]))
+    assert report["status"] == "overlap"
+    assert report["potential_overlaps"][0]["reasons"] == ["shared_input_content"]
+    assert "a" * 64 not in json.dumps(report)
+
+
+def test_holdout_dependence_is_separate_from_development_exposure(tmp_path):
+    dev = make_entry(tmp_path, "dev", "development", {"a": "a" * 64}, ["dev"])
+    first = make_entry(tmp_path, "first", "holdout", {"b": "b" * 64}, ["family"])
+    second = make_entry(tmp_path, "second", "holdout", {"copy": "b" * 64}, ["family"])
+    third = make_entry(tmp_path, "third", "holdout", {"c": "c" * 64}, ["other"])
+    report = target.audit(write_manifest(tmp_path, [dev, first, second, third]))
+    assert report["status"] == "overlap"
+    assert report["potential_overlaps"] == []
+    assert report["within_holdout_overlaps"] == [
+        {"holdout_ids": ["first", "second"], "reasons": ["shared_declared_group", "input_content_subset"]}
+    ]
+    incomplete = target.audit(write_manifest(tmp_path, [first, second]))
+    assert incomplete["status"] == "incomplete"
+    assert incomplete["within_holdout_overlaps"] == report["within_holdout_overlaps"]

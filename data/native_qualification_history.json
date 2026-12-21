@@ -2464,6 +2464,7 @@
         "docs/documentation-guide.md",
         "tests/test_code_review_coverage.py",
         "tools/audit_skill_quality.py",
+        "tools/audit_trial_partitions.py",
         "tools/check_benchmark_artifact.py",
         "tools/report_code_review_coverage.py",
         "tools/verify_skillsbench_pytest_reports.py"
@@ -6262,7 +6263,9 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
-        "tools/analyze_paired_task_outcomes.py"
+        "tests/test_plan_paired_task_power.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/plan_paired_task_power.py"
       ]
     },
     {
@@ -6323,7 +6326,9 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
-        "tools/analyze_paired_task_outcomes.py"
+        "tests/test_plan_paired_task_power.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/plan_paired_task_power.py"
       ]
     },
     {
@@ -7143,6 +7148,17 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/paired-overlap/review.json",
+        "sha256": "2a28a8eaf220a7d17287e29a6755d585b8f47126c9869ebc2e438b4c934442d2"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tools/analyze_paired_task_outcomes.py"
       ]
     }
   ]

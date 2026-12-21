@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "039f3ab9e365935ea9b28b3dad04b592dfc958d8d9f7363c0b92234f76c080e7"
+    },
+    {
+      "path": "tests/test_analyze_paired_task_outcomes.py",
+      "sha256": "cf2fc080d70cd0127ad542b7fef96916ea1326eb0e157bda057506e3fd79a65f"
+    },
+    {
+      "path": "tests/test_audit_trial_partitions.py",
+      "sha256": "2d7bd53e3247dfe0c50e730d588f6a07bb00e691625d7e432e05a9c72088ffa9"
+    },
+    {
+      "path": "tests/test_plan_paired_task_power.py",
+      "sha256": "1736e8bdaad67c74af7c5bc44e108fdb43f532d65c8251f6dda8aabd14f6c322"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "sha256": "aa7154ca1d38c207d9f763b97cf36b2b9f3bfd944af139c6c075916c3c5190b9"
+    },
+    {
+      "path": "tools/audit_trial_partitions.py",
+      "sha256": "746bb5d59518d7013b2df900857d55d83dac070ff452667fc3d2d00f41e37a46"
+    },
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "sha256": "2db301709f93a94280d467d205155d37188fa23494479ba9513c049ec76fe345"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "5645adcf49bbb7e16d5628a381e8fca1e3cbb1cf",
+  "model_invocations": 0,
+  "tests": [
+    "tests/test_audit_trial_partitions.py",
+    "tests/test_trial_declarations.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_paired_usage_example.py"
+  ],
+  "windows": {
+    "passed": 279
+  },
+  "checks": [
+    "Compared normalized binomial rows with exact integer counts for 1000 tasks and checked a rare complement that rounds away in binary floating point.",
+    "Enumerated all binary replacements of two uncertain pairs per roster under both test directions and checked control-specific sensitivity.",
+    "Reproduced three missing overlap signals before the audit change. Verified rendered prompt reuse across different workspaces, partial file intersections after renaming and shared lineage within the holdout.",
+    "The public manifest contains one development protocol, three development candidates and no holdout. Its audit remains incomplete."
+  ],
+  "scope": "These controls exercise declarations and statistical calculations. They do not authenticate model identity, establish independent sampling or demonstrate a skill advantage."
+}
