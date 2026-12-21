@@ -14,7 +14,7 @@ from azure.core.exceptions import HttpResponseError
 from azure.storage.queue import QueueClient, QueueMessage
 from requests import Response, Session
 
-SKILLS = Path(__file__).resolve().parents[2] / "included/improved/skills"
+SKILLS = Path.cwd() / "included/improved/skills"
 publisher = runpy.run_path(str(SKILLS / "azure-eventgrid-python/examples/publish.py"))
 process_received = runpy.run_path(str(SKILLS / "azure-queue-processing/examples/process.py"))["process_received"]
 

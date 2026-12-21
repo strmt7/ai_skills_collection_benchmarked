@@ -12,7 +12,7 @@ from azure.data.tables import TableClient
 
 ROOT = Path(__file__).resolve().parents[2]
 wire = runpy.run_path(str(ROOT / "artifacts/research/2026-12-20/table-writes/replay.py"))
-example = runpy.run_path(str(ROOT / "included/improved/skills/azure-table-writes/examples/quantity.py"))
+example = runpy.run_path(str(Path.cwd() / "included/improved/skills/azure-table-writes/examples/quantity.py"))
 set_quantity = example["set_quantity"]
 set_quantities = example["set_quantities"]
 

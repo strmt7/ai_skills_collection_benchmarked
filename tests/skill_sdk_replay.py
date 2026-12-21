@@ -66,6 +66,24 @@ def replay(python: Path, script: Path, expected: object, *args: Path, cwd: Path 
     assert json.dumps(strict_json(result.stdout), sort_keys=True) == json.dumps(expected, sort_keys=True)
 
 
+STORAGE_CHECKS = (("check_blob_publication.py", 10), ("check_lake_recovery.py", 7), ("check_files_resume.py", 15))
+TABLE_CHECKS = ("check_table_writes.py", 5)
+WEB_CHECKS = (("check_web_numbers.py", 3), ("check_book_media.py", 9), ("check_interval_state.py", 10))
+QUEUE_CHECKS = (ROOT / "tests/fixtures/check_queue_publication.py", 3)
+
+
+def check_fixture(sdk: Path, root: Path, script: str | Path, count: int) -> None:
+    """Load the independent driver from the checkout and the examples from the selected working tree."""
+    fixtures = ROOT / "tests/fixtures"
+    subprocess.run(
+        [sdk, "-I", "-B", fixtures / "run_offline_checks.py", fixtures / script, str(count)],
+        cwd=root,
+        env={**os.environ, "MESSAGING_SKILLS": str(root / SKILL_ROOT)},
+        check=True,
+        timeout=60,
+    )
+
+
 def test_sdk_contracts(sdk: Path) -> None:
     replay(sdk, FIXTURE, recording(FIXTURE))
 
@@ -74,13 +92,7 @@ def test_sdk_contracts(sdk: Path) -> None:
 def test_table_writes(sdk: Path) -> None:
     script = TABLES.parent / "replay.py"
     replay(sdk, script, recording(script))
-    fixtures = ROOT / "tests/fixtures"
-    subprocess.run(
-        [sdk, "-I", "-B", fixtures / "run_offline_checks.py", fixtures / "check_table_writes.py", "5"],
-        cwd=ROOT,
-        check=True,
-        timeout=60,
-    )
+    check_fixture(sdk, ROOT, *TABLE_CHECKS)
 
 
 @pytest.mark.parametrize("invalid", ['{"ok":false,"\\u006fk":true}', "NaN", "1e999"])
@@ -102,44 +114,39 @@ def test_storage_examples(sdk: Path) -> None:
     replay(sdk, script, recording(script), SKILLS)
 
 
-@pytest.mark.parametrize(
-    ("script", "count"),
-    [("check_blob_publication.py", 10), ("check_lake_recovery.py", 7), ("check_files_resume.py", 15)],
-)
+@pytest.mark.parametrize(("script", "count"), STORAGE_CHECKS)
 def test_storage_publication(sdk: Path, script: str, count: int) -> None:
-    fixtures = ROOT / "tests/fixtures"
-    subprocess.run(
-        [sdk, "-I", "-B", fixtures / "run_offline_checks.py", fixtures / script, str(count)],
-        cwd=ROOT,
-        check=True,
-        timeout=60,
-    )
+    check_fixture(sdk, ROOT, script, count)
 
 
-@pytest.mark.parametrize(
-    ("script", "example", "observation"),
-    [
-        (
-            RESEARCH.parent / "2026-12-20/queue-receipts/check_receipt.py",
-            "azure-queue-processing/examples/process.py",
-            None,
-        ),
-        (
-            RESEARCH / "blob-completion/check_download.py",
-            "azure-blob-download/examples/download.py",
-            RESEARCH.parent / "2026-12-21/blob-version/observed.json",
-        ),
-        (RESEARCH / "lake-offsets/check_append.py", "azure-datalake-append/examples/append.py", None),
-        (RESEARCH / "files-listing/check_listing.py", "azure-files-directory/examples/listing.py", None),
-    ],
+STORAGE_REGRESSIONS: tuple[tuple[Path, str, Path | None], ...] = (
+    (
+        RESEARCH.parent / "2026-12-20/queue-receipts/check_receipt.py",
+        "azure-queue-processing/examples/process.py",
+        None,
+    ),
+    (
+        RESEARCH / "blob-completion/check_download.py",
+        "azure-blob-download/examples/download.py",
+        RESEARCH.parent / "2026-12-21/blob-version/observed.json",
+    ),
+    (RESEARCH / "lake-offsets/check_append.py", "azure-datalake-append/examples/append.py", None),
+    (RESEARCH / "files-listing/check_listing.py", "azure-files-directory/examples/listing.py", None),
 )
+
+
+@pytest.mark.parametrize(("script", "example", "observation"), STORAGE_REGRESSIONS)
 def test_storage_regression(sdk: Path, script: Path, example: str, observation: Path | None) -> None:
-    helper = SKILLS / example
+    check_storage_regression(sdk, ROOT, script, example, observation)
+
+
+def check_storage_regression(sdk: Path, root: Path, script: Path, example: str, observation: Path | None) -> None:
+    helper = root / SKILL_ROOT / example
     record = recording(script) if observation is None else strict_json(observation.read_bytes())
     assert isinstance(record, dict), script
     assert hashlib.sha256(helper.read_bytes()).hexdigest() == record["current_example_sha256"]
     assert hashlib.sha256(FIXTURE.read_bytes()).hexdigest() == record["fixture_sha256"]
-    replay(sdk, script, record["current"], helper, FIXTURE)
+    replay(sdk, script, record["current"], helper, FIXTURE, cwd=root)
 
 
 WEB_CONTRACTS = (
@@ -261,6 +268,10 @@ def test_installed_cli(installed: Path) -> None:
 def test_installed_storage(sdk: Path, installed: Path) -> None:
     script = RESEARCH / "storage-examples/check_examples.py"
     replay(sdk, script, recording(script), installed / SKILL_ROOT, cwd=installed)
+    for case in STORAGE_REGRESSIONS:
+        check_storage_regression(sdk, installed, *case)
+    for name, count in STORAGE_CHECKS:
+        check_fixture(sdk, installed, name, count)
 
 
 @pytest.mark.parametrize("sdk", [TABLES], indirect=True, ids=["tables"])
@@ -268,6 +279,7 @@ def test_installed_tables(sdk: Path, installed: Path) -> None:
     # The recorded driver resolves its example relative to the working directory.
     script = TABLES.parent / "replay.py"
     replay(sdk, script, recording(script), cwd=installed)
+    check_fixture(sdk, installed, *TABLE_CHECKS)
 
 
 @pytest.mark.parametrize("sdk", [WEB], indirect=True, ids=["web"])
@@ -277,19 +289,14 @@ def test_installed_web_contracts(sdk: Path, installed: Path) -> None:
         record = recording(script)
         assert isinstance(record, dict), script
         replay(sdk, script, record["checks"], installed / SKILL_ROOT / example, cwd=installed)
+    for name, count in WEB_CHECKS:
+        check_fixture(sdk, installed, name, count)
 
 
 @pytest.mark.parametrize("sdk", [WEB], indirect=True, ids=["web"])
-@pytest.mark.parametrize(
-    ("script", "count"), [("check_web_numbers.py", 3), ("check_book_media.py", 9), ("check_interval_state.py", 10)]
-)
+@pytest.mark.parametrize(("script", "count"), WEB_CHECKS)
 def test_web_boundaries(sdk: Path, script: str, count: int) -> None:
-    fixtures = ROOT / "tests/fixtures"
-    subprocess.run(
-        [sdk, "-I", "-B", fixtures / "run_offline_checks.py", fixtures / script, str(count)],
-        check=True,
-        timeout=60,
-    )
+    check_fixture(sdk, ROOT, script, count)
 
 
 MESSAGING_EXAMPLES = (
@@ -300,34 +307,25 @@ MESSAGING_EXAMPLES = (
 DELIVERY = RESEARCH.parent / "2026-12-17/messaging-replay/check_delivery.py"
 
 
-def check_messaging(sdk: Path, root: Path, script: Path, expected: int) -> None:
-    subprocess.run(
-        [sdk, "-I", "-B", ROOT / "tests/fixtures/run_offline_checks.py", script, str(expected)],
-        cwd=root,
-        env={**os.environ, "MESSAGING_SKILLS": str(root / SKILL_ROOT)},
-        check=True,
-        timeout=60,
-    )
-
-
 @pytest.mark.parametrize("sdk", [MESSAGING], indirect=True, ids=["messaging"])
 @pytest.mark.parametrize(
     ("script", "expected"),
     [
         *((SKILLS / name, count) for name, count in MESSAGING_EXAMPLES),
-        (ROOT / "tests/fixtures/check_queue_publication.py", 3),
+        QUEUE_CHECKS,
         (DELIVERY, 4),
     ],
 )
 def test_messaging_examples(sdk: Path, script: Path, expected: int) -> None:
-    check_messaging(sdk, ROOT, script, expected)
+    check_fixture(sdk, ROOT, script, expected)
 
 
 @pytest.mark.parametrize("sdk", [MESSAGING], indirect=True, ids=["messaging"])
 def test_installed_messaging(sdk: Path, installed: Path) -> None:
     for name, count in MESSAGING_EXAMPLES:
-        check_messaging(sdk, installed, installed / SKILL_ROOT / name, count)
-    check_messaging(sdk, installed, DELIVERY, 4)
+        check_fixture(sdk, installed, installed / SKILL_ROOT / name, count)
+    check_fixture(sdk, installed, DELIVERY, 4)
+    check_fixture(sdk, installed, *QUEUE_CHECKS)
 
 
 @pytest.mark.skipif(sys.platform != "linux", reason="Ansible local controller replay requires Linux")

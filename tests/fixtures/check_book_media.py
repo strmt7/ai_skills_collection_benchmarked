@@ -7,7 +7,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-EXAMPLE = Path(__file__).resolve().parents[2] / "included/improved/skills/fastapi-router-contracts/examples/books.py"
+EXAMPLE = Path.cwd() / "included/improved/skills/fastapi-router-contracts/examples/books.py"
 BOOK = {"id": 7, "title": "North", "stars": 3, "note": "draft"}
 COLLECTION = "/v1/books"
 ITEM = f"{COLLECTION}/7"

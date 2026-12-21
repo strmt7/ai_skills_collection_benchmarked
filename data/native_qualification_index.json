@@ -2490,16 +2490,6 @@
       ]
     },
     {
-      "id": "web-numeric-contracts",
-      "review": {
-        "path": "artifacts/research/2026-12-20/web-numeric-contracts/review.json",
-        "sha256": "7a1d1302ca919644019ac4a23532188f1618f9376f0a81a5c1762d810340ac83"
-      },
-      "sources": [
-        "tests/fixtures/check_web_numbers.py"
-      ]
-    },
-    {
       "id": "queue-receipts",
       "review": {
         "path": "artifacts/research/2026-12-20/queue-receipts/review.json",
@@ -3154,7 +3144,6 @@
         "sha256": "43c4176267b40c0b51cf366938df738b823d69c33dc0516f6c6b4627deb5d1ec"
       },
       "sources": [
-        "tests/fixtures/check_queue_publication.py",
         "tests/fixtures/messaging.in",
         "tests/fixtures/messaging.lock"
       ]
@@ -3168,8 +3157,7 @@
       "sources": [
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md.json",
         "included/improved/skills/azure-table-writes/SKILL.md",
-        "included/improved/skills/azure-table-writes/examples/quantity.py",
-        "tests/fixtures/check_table_writes.py"
+        "included/improved/skills/azure-table-writes/examples/quantity.py"
       ]
     },
     {
@@ -3194,8 +3182,7 @@
       "sources": [
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md.json",
         "included/improved/skills/azure-blob-download/SKILL.md",
-        "included/improved/skills/azure-blob-download/examples/download.py",
-        "tests/fixtures/check_blob_publication.py"
+        "included/improved/skills/azure-blob-download/examples/download.py"
       ]
     },
     {
@@ -3207,8 +3194,7 @@
       "sources": [
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md.json",
         "included/improved/skills/azure-datalake-append/SKILL.md",
-        "included/improved/skills/azure-datalake-append/examples/verify_tail.py",
-        "tests/fixtures/check_lake_recovery.py"
+        "included/improved/skills/azure-datalake-append/examples/verify_tail.py"
       ]
     },
     {
@@ -4034,8 +4020,7 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
         "docs/research-secret-scan-coverage.md",
         "included/improved/skills/azure-files-directory/SKILL.md",
-        "included/improved/skills/azure-files-directory/examples/inventory.py",
-        "tests/fixtures/check_files_resume.py"
+        "included/improved/skills/azure-files-directory/examples/inventory.py"
       ]
     },
     {
@@ -4795,8 +4780,7 @@
       "sources": [
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
         "included/improved/skills/fastapi-router-contracts/SKILL.md",
-        "included/improved/skills/fastapi-router-contracts/examples/books.py",
-        "tests/fixtures/check_book_media.py"
+        "included/improved/skills/fastapi-router-contracts/examples/books.py"
       ]
     },
     {
@@ -4817,7 +4801,6 @@
         "sha256": "9f1c7f03f73bdfa9e13b457dacf75f50b82b821e2818caabc889b01e453cf62d"
       },
       "sources": [
-        "tests/fixtures/check_interval_state.py",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json"
       ]
     },
@@ -4832,8 +4815,7 @@
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
         "included/improved/skills/makefile-validator-current/SKILL.md",
         "included/improved/skills/makefile-validator-current/examples/Makefile",
-        "included/improved/skills/makefile-validator-current/references/validation.md",
-        "tests/skill_sdk_replay.py"
+        "included/improved/skills/makefile-validator-current/references/validation.md"
       ]
     },
     {
@@ -4843,10 +4825,28 @@
         "sha256": "9b479f5f32a2363069bb03ecd714a73bfa474b625823757cfbe6df835204fb48"
       },
       "sources": [
-        "docs/installation.md",
         "tests/skill_cli_replay.py"
+      ]
+    },
+    {
+      "id": "installed-sdk-boundaries",
+      "review": {
+        "path": "artifacts/research/2026-12-21/installed-sdk-boundaries/review.json",
+        "sha256": "dda0c1895050c2f82aa3173d9c5587c41ae2c63402c2eb7ef380d0c7af57312c"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/skill_sdk_replay.py",
+        "tests/fixtures/check_blob_publication.py",
+        "tests/fixtures/check_lake_recovery.py",
+        "tests/fixtures/check_files_resume.py",
+        "tests/fixtures/check_table_writes.py",
+        "tests/fixtures/check_web_numbers.py",
+        "tests/fixtures/check_book_media.py",
+        "tests/fixtures/check_interval_state.py",
+        "tests/fixtures/check_queue_publication.py"
       ]
     }
   ],
-  "history_sha256": "ede80355d85b0c724f81ef575fe2009e8ec1ac09767b704f71af3532b3a42569"
+  "history_sha256": "ab4ae04ccbef5bae68d5d38688795cfbe1fbf9574afa0343237bb2f3d3be3688"
 }

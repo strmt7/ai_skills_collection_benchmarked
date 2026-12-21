@@ -13,8 +13,7 @@ from azure.core.pipeline.transport import HttpResponse, HttpTransport
 from azure.core.utils import CaseInsensitiveDict
 from azure.storage.filedatalake import DataLakeFileClient
 
-ROOT = Path(__file__).resolve().parents[2]
-EXAMPLES = ROOT / "included/improved/skills/azure-datalake-append/examples"
+EXAMPLES = Path.cwd() / "included/improved/skills/azure-datalake-append/examples"
 append = runpy.run_path(str(EXAMPLES / "append.py"))["append_chunks"]
 verify = runpy.run_path(str(EXAMPLES / "verify_tail.py"))["verify_tail"]
 PREFIX = b"start"

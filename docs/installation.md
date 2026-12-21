@@ -202,15 +202,18 @@ again after running the examples, then removes the temporary installations.
 
 | Installed examples | What the replay checks |
 | --- | --- |
-| FastAPI and Pydantic | HTTP response schemas, stored state and partial updates |
-| Azure Blob Storage, Data Lake, Files and Queues | Download, append, listing and message processing |
-| Azure Tables | Conditional update method, fields and version header |
-| Event Grid, Event Hubs and Service Bus | Publishing, batch handling and delivery behavior |
+| FastAPI and Pydantic | HTTP response schemas, media types, numeric limits, stored state and partial updates |
+| Azure Blob Storage, Data Lake, Files and Queues | Download publication, append recovery, listing resumption and message processing |
+| Azure Tables | Conditional updates, version headers, batch serialization and invalid rows |
+| Event Grid, Event Hubs and Service Bus | Publishing, queue processing, batch handling and delivery behavior |
 | Bash generator and validator, Makefile validator on Linux | Literal searches, compressed record handling, incremental builds and failed publication |
 | Ansible generator and validator on Linux | Preview, application, repeat runs, drift and rejected inputs |
 
-The Azure examples use local test doubles. These checks cover selected
-examples from the commit, without live service access or a model run.
+The replay loads its test drivers and expected results from the checkout.
+It runs the example code from each extracted package, so an absent example
+cannot be replaced by a file from the checkout. The Azure examples use local
+test doubles. These checks cover selected examples from the commit, without
+live service access or a model run.
 To run only one family, use a filter such as `-k installed_messaging`.
 
 On Linux x86-64 with curl and util-linux installed, replay all five LogQL

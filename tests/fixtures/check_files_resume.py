@@ -14,7 +14,7 @@ from azure.storage.fileshare import ShareDirectoryClient
 ROOT = Path(__file__).resolve().parents[2]
 RESEARCH = ROOT / "artifacts/research/2026-12-18"
 fixture = runpy.run_path(str(RESEARCH / "storage-contracts/check_storage.py"))
-example = ROOT / "included/improved/skills/azure-files-directory/examples/inventory.py"
+example = Path.cwd() / "included/improved/skills/azure-files-directory/examples/inventory.py"
 inventory = runpy.run_path(str(example))["inventory"]
 SNAPSHOT = "2026-01-01T00:00:00.0000000Z"
 MARKER = "A+/=&more"

@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
-EXAMPLES = ROOT / "included/improved/skills/azure-blob-download/examples"
+EXAMPLES = Path.cwd() / "included/improved/skills/azure-blob-download/examples"
 RESEARCH = ROOT / "artifacts/research/2026-12-18"
 verified_destination = runpy.run_path(str(EXAMPLES / "publish.py"))["verified_destination"]
 copy_blob = runpy.run_path(str(EXAMPLES / "download.py"))["copy_blob"]

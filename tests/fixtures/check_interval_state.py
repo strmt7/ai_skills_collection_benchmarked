@@ -8,7 +8,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-EXAMPLE = Path(__file__).resolve().parents[2] / "included/improved/skills/pydantic-partial-updates/examples/bounds.py"
+EXAMPLE = Path.cwd() / "included/improved/skills/pydantic-partial-updates/examples/bounds.py"
 ORIGINAL = {"firstIndex": 2, "lastIndex": 5, "label": "North", "enabled": False}
 
 

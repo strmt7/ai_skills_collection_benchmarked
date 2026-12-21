@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "8c981599b6bff6352e62db6a6629ed6b86777969263861d08286ddf9424d6e3c"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "762392834e661cc8dbb9b468a208136be1bb36c664e38243e0fdca72c3beb869"
+    },
+    {
+      "path": "tests/fixtures/check_blob_publication.py",
+      "sha256": "1f74535b563ee6da3ce08f65a880d8d6e3bce2fe548b36c5b5303945af02ceba"
+    },
+    {
+      "path": "tests/fixtures/check_lake_recovery.py",
+      "sha256": "c640582337b0ae4a2e2cae1ebfe16402d21dbd7ed9736b2437d54c0413a02ce5"
+    },
+    {
+      "path": "tests/fixtures/check_files_resume.py",
+      "sha256": "8a8db13fbecb35c8936b5f8f80937ef46053c3b0d2a3e7ff0cedbc771401c862"
+    },
+    {
+      "path": "tests/fixtures/check_table_writes.py",
+      "sha256": "bae67c19f6fd42f8ffbb3032ae0189823703fd4649e8904a139ddea4d6eecf55"
+    },
+    {
+      "path": "tests/fixtures/check_web_numbers.py",
+      "sha256": "a70befd588942d07b4fae4498ff926d6e7941ad6029a6dca9e97e63a6114419c"
+    },
+    {
+      "path": "tests/fixtures/check_book_media.py",
+      "sha256": "e8969b552a8b4aa6e4b2413ef99d0268803c89115f4e8438d57bdf656b66efaf"
+    },
+    {
+      "path": "tests/fixtures/check_interval_state.py",
+      "sha256": "0f3d09f3d8ef3553952c3c441987d98376010f3747c98c50aee946de59e5715c"
+    },
+    {
+      "path": "tests/fixtures/check_queue_publication.py",
+      "sha256": "e6dae6d9d578d4611a60de5d46d1110e6096b8fee29dc9b8577019b95d8d1824"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "97d25c04c969af541cb25f6d6609cee411412a23",
+  "model_invocations": 0,
+  "checks": [
+    "Replayed 62 additional offline checks and four recorded storage regressions per extracted layout. The direct, inline and library packages used the same independent expectations as the checkout. The replay verifies the installed file inventory and contents again at teardown.",
+    "On Windows each of the eight fixture suites passed with a direct installation and failed with FileNotFoundError for an absent example in an empty directory. The checkout remained available during the controls.",
+    "Windows passed 38 tests and skipped 11 Linux-only cases. Linux passed all 49 tests. Ruff and mypy passed on the nine Python files."
+  ],
+  "scope": "Installed examples with local SDK test doubles and local command-line checks. No live cloud services or independent model trials."
+}

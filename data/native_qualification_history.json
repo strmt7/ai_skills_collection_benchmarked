@@ -5508,6 +5508,7 @@
         "included/improved/skills/fastapi-router-contracts/examples/books.py",
         "included/improved/skills/pydantic-partial-updates/SKILL.md",
         "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+        "tests/fixtures/check_web_numbers.py",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -5842,6 +5843,7 @@
         "included/improved/skills/fastapi-router-contracts/SKILL.md",
         "included/improved/skills/fastapi-router-contracts/examples/books.py",
         "tests/fixtures/check_book_media.py",
+        "tests/fixtures/check_web_numbers.py",
         "tests/skill_sdk_replay.py",
         "tests/test_improvement_ledger.py"
       ]
@@ -5899,6 +5901,7 @@
         "included/improved/skills/pydantic-partial-updates/SKILL.md",
         "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
         "tests/fixtures/check_interval_state.py",
+        "tests/fixtures/check_web_numbers.py",
         "tests/skill_sdk_replay.py",
         "tests/test_improvement_ledger.py"
       ]
@@ -6720,6 +6723,7 @@
       },
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
+        "tests/fixtures/check_queue_publication.py",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -6754,6 +6758,7 @@
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
         "data/improved_skills_manifest.json",
+        "tests/fixtures/check_table_writes.py",
         "tests/skill_sdk_replay.py",
         "tests/test_improvement_ledger.py"
       ]
@@ -6766,6 +6771,7 @@
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
         "data/improved_skills_manifest.json",
+        "tests/fixtures/check_blob_publication.py",
         "tests/skill_sdk_replay.py",
         "tests/test_improvement_ledger.py"
       ]
@@ -6778,6 +6784,7 @@
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
         "data/improved_skills_manifest.json",
+        "tests/fixtures/check_lake_recovery.py",
         "tests/skill_sdk_replay.py",
         "tests/test_improvement_ledger.py"
       ]
@@ -7028,6 +7035,7 @@
         "AGENTS.md",
         "data/improved_skills_manifest.json",
         "docs/security-publication-checkpoint.md",
+        "tests/fixtures/check_files_resume.py",
         "tests/skill_sdk_replay.py",
         "tests/test_improvement_ledger.py"
       ]
@@ -7646,6 +7654,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "tests/fixtures/check_book_media.py",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -7668,6 +7677,7 @@
       },
       "superseded_sources": [
         "docs/installation.md",
+        "tests/fixtures/check_interval_state.py",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -7688,7 +7698,17 @@
       },
       "superseded_sources": [
         "docs/installation.md",
-        "tests/skill_cli_replay.py"
+        "tests/skill_cli_replay.py",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/loki-metric-replay/review.json",
+        "sha256": "9b479f5f32a2363069bb03ecd714a73bfa474b625823757cfbe6df835204fb48"
+      },
+      "superseded_sources": [
+        "docs/installation.md"
       ]
     }
   ]
