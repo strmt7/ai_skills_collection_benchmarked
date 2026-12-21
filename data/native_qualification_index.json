@@ -4780,10 +4780,19 @@
         "included/improved/skills/ansible-validator-current/examples/site.yml",
         "included/improved/skills/ansible-validator-current/provenance/original-SKILL.md",
         "included/improved/skills/ansible-validator-current/references/validation.md",
-        "tests/fixtures/ansible.lock",
+        "tests/fixtures/ansible.lock"
+      ]
+    },
+    {
+      "id": "ansible-drift",
+      "review": {
+        "path": "artifacts/research/2026-12-21/ansible-drift/review.json",
+        "sha256": "6fc87b1ed667c180b4cba6a5c11ede1d20a8035141abb000d68ba0fe8a9c6b6f"
+      },
+      "sources": [
         "tests/skill_sdk_replay.py"
       ]
     }
   ],
-  "history_sha256": "9bda4afa659c734ec9cce18d27375db4285448daac51e8aae4696531b7da78e2"
+  "history_sha256": "70f6e33181ccb5f0be6072c7bfb5b0a5205257816e774397a14618d3819e5f88"
 }

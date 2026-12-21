@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "11cc8e2e3ba6557305834cde55b069c95389d2497ff60bc7bf20cc7e20bcab6c"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "a41aa585033323486713f0fec8034ee337c737d8",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced a constant template that passed the previous replay. The revised test rejected that template, an exclusive upper limit and a line edit that appended a duplicate key.",
+    "Passed all 28 locked SDK and Ansible replay cases on Linux with Python 3.14.11. Tested valid worker counts 1, 4 and 32. Verified separate content and permission drift, no changes during preview or repeat application and preservation of the file after invalid input.",
+    "Ruff and mypy passed on the updated replay module."
+  ],
+  "scope": "Local controller replay and temporary files. No remote hosts or independent model outcomes."
+}

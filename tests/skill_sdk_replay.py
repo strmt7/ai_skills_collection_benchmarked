@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import stat
 import subprocess
 import sys
 import tempfile
@@ -191,7 +192,8 @@ def test_messaging_examples(sdk: Path, script: Path, expected: int) -> None:
 
 @pytest.mark.skipif(sys.platform != "linux", reason="Ansible local controller replay requires Linux")
 @pytest.mark.parametrize("sdk", [ROOT / "tests/fixtures/ansible.lock"], indirect=True)
-def test_ansible_examples(sdk: Path, tmp_path: Path) -> None:
+@pytest.mark.parametrize("kind", ["generator", "validator"])
+def test_ansible_examples(sdk: Path, tmp_path: Path, kind: str) -> None:
     """Check declared effects against disk, including drift and invalid input."""
     command = sdk.with_name("ansible-playbook")
     env = {"HOME": str(tmp_path), "PATH": os.defpath, "ANSIBLE_CONFIG": str(tmp_path / "ansible.cfg")}
@@ -206,7 +208,9 @@ def test_ansible_examples(sdk: Path, tmp_path: Path) -> None:
             timeout=30,
         )
         assert result.returncode == (2 if failed else 0)
-        recap = result.stdout.split(b"PLAY RECAP")[-1].splitlines()
+        _, marker, summary = result.stdout.rpartition(b"PLAY RECAP")
+        assert marker
+        recap = summary.splitlines()
         hosts = [line.split() for line in recap if b"unreachable=" in line]
         assert len(hosts) == 1
         assert hosts[0][0] == b"localhost"
@@ -214,39 +218,56 @@ def test_ansible_examples(sdk: Path, tmp_path: Path) -> None:
         assert f"changed={changes}".encode() in hosts[0]
         assert f"failed={int(failed)}".encode() in hosts[0]
 
-    for kind in ("generator", "validator"):
-        example = SKILLS / f"ansible-{kind}-current/examples"
-        play = tmp_path / "site.yml"
-        play.write_bytes((example / "site.yml").read_bytes())
-        args: tuple[str, ...]
-        if kind == "generator":
-            (tmp_path / "workers.j2").write_bytes((example / "workers.j2").read_bytes())
-            target = tmp_path / "workers.conf"
-            args = ("-e", '{"workers":4}')
-            expected = b"workers=4\n"
-        else:
-            target = tmp_path / "queue.conf"
-            args = ()
-            expected = b"queue_size=8\n"
+        assert b"ignored=0" in hosts[0]
+        assert b"rescued=0" in hosts[0]
+
+    example = SKILLS / f"ansible-{kind}-current/examples"
+    play = tmp_path / "site.yml"
+    play.write_bytes((example / "site.yml").read_bytes())
+    args: tuple[str, ...]
+    if kind == "generator":
+        (tmp_path / "workers.j2").write_bytes((example / "workers.j2").read_bytes())
+        target = tmp_path / "workers.conf"
+        args = ("-e", '{"workers":4}')
+        expected = b"workers=4\n"
+    else:
+        target = tmp_path / "queue.conf"
+        args = ()
+        expected = b"queue_size=8\n"
+
+    def snapshot() -> tuple[bytes, int, int, int, int]:
+        info = target.lstat()
+        assert stat.S_ISREG(info.st_mode)
+        return target.read_bytes(), stat.S_IMODE(info.st_mode), info.st_ino, info.st_mtime_ns, info.st_ctime_ns
+
+    def converge() -> None:
+        before = snapshot() if os.path.lexists(target) else None
         apply(play, "--check", *args, changes=1)
-        assert not target.exists()
+        if before is None:
+            assert not os.path.lexists(target)
+        else:
+            assert snapshot() == before
         apply(play, *args, changes=1)
-        assert target.read_bytes() == expected
-        assert target.stat().st_mode & 0o777 == 0o600
-        before = target.stat().st_mtime_ns
+        actual = snapshot()
+        assert actual[:2] == (expected, 0o600)
         apply(play, *args)
-        assert target.stat().st_mtime_ns == before
-        assert target.read_bytes() == expected
-        if kind == "generator":
-            for value in (True, "4", 0, 33):
-                apply(play, "-e", json.dumps({"workers": value}), failed=True)
-                assert target.read_bytes() == expected
-            drift = b"workers=1\n"
-        else:
-            drift = b"other=keep\nqueue_size=1\n"
-            expected = b"other=keep\n" + expected
-        target.write_bytes(drift)
-        apply(play, "--check", *args, changes=1)
-        assert target.read_bytes() == drift
-        apply(play, *args, changes=1)
-        assert target.read_bytes() == expected
+        assert snapshot() == actual
+
+    converge()
+    if kind == "generator":
+        before = snapshot()
+        for value in (True, "4", 0, 33):
+            apply(play, "-e", json.dumps({"workers": value}), failed=True)
+            assert snapshot() == before
+        for count in (1, 32):
+            args = ("-e", json.dumps({"workers": count}))
+            expected = f"workers={count}\n".encode()
+            converge()
+        target.write_bytes(b"workers=1\n")
+    else:
+        target.write_bytes(b"other=keep\nqueue_size=1\n")
+        expected = b"other=keep\n" + expected
+    converge()
+    # A permission-only change must be repaired even when every byte already matches.
+    target.chmod(0o640)
+    converge()
