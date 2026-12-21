@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/promql-matching/source.json",
+      "sha256": "4a139e6477711b59fb6ddb9f6c0bacedd214fffc4b1426505041b10197591291"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "453ee7ee2f37414983f96051adf9b777514926d0985f88cdfb2862cbfa33b7a9"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-promql-validator-skill-md.json",
+      "sha256": "11a157347f2bfcf57717ee8a893acbf7cfe3f804ee3ea33143e593ec4d99a5a0"
+    },
+    {
+      "path": "included/improved/skills/promql-validator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/promql-validator-current/NOTICE.md",
+      "sha256": "af6f918ccfc4b213f7ccc0f654f59742c9264dc48080ba5a333a7de1bb22f6ec"
+    },
+    {
+      "path": "included/improved/skills/promql-validator-current/SKILL.md",
+      "sha256": "de01b46b1dbff928b7eeeea32b3802d0b512166e773078eda64e2898a0a712c8"
+    },
+    {
+      "path": "included/improved/skills/promql-validator-current/provenance/original-SKILL.md",
+      "sha256": "ef8e6ece056ac4f2fab9f1be4e935d7caa235226990d2c29ffda4cc6f8f042f0"
+    },
+    {
+      "path": "included/improved/skills/promql-validator-current/references/join.md",
+      "sha256": "d49d196cbf99d0ee813557f56e0741baa0f4f39b6bf992cebc7fb6f60d1faf43"
+    },
+    {
+      "path": "included/improved/skills/promql-validator-current/references/sample/join.yml",
+      "sha256": "2108db88a5300ef34cf2f375b3a3fa3adef064a662c08d5feeba1d48c7cf54ed"
+    },
+    {
+      "path": "tests/skill_cli_replay.py",
+      "sha256": "1e8ea3f64a1a43c0638a883407a98cb6fedec68145a4d5933467cd14c096809f"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "ce183154592e0a292bc41e4e9799c65ee946d33c",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 119,
+    "files": 773,
+    "queries": [
+      {
+        "query": "Validate a PromQL query",
+        "first_three": [
+          "promql-validator-current",
+          "promql-generator-current",
+          "workflow-call-inputs"
+        ]
+      },
+      {
+        "query": "Review Prometheus alert rules",
+        "first_three": [
+          "promql-generator-current",
+          "promql-validator-current",
+          "support-account-priority"
+        ]
+      },
+      {
+        "query": "Diagnose a many-to-many error",
+        "first_three": [
+          "promql-validator-current",
+          "promql-generator-current",
+          "ruzzy-fuzzing-current"
+        ]
+      },
+      {
+        "query": "Check empty results after joining labels",
+        "first_three": [
+          "promql-validator-current",
+          "exa-search-current",
+          "promql-generator-current"
+        ]
+      },
+      {
+        "query": "Validate a recording rule with promtool",
+        "first_three": [
+          "promql-validator-current",
+          "promql-generator-current",
+          "video-editing-current"
+        ]
+      }
+    ]
+  },
+  "linux_amd64_archive_sha256": {
+    "prometheus_3.17.0": "9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427"
+  },
+  "checks": [
+    "Compared the ten pinned catalog resources and upstream license against the recorded revision. Checked the five line-ending differences against the pinned Git blobs. Excluded upstream tests from fixture design.",
+    "Promtool 3.17.0 accepted rule syntax with group_left and passed the four local expression cases. Confirmed the corresponding group_right expression with reversed operands, missing matches, duplicate diagnostics, stale samples and a zero metadata value.",
+    "Isolated negative controls failed as expected for conflicting owners, missing cluster key, reversed grouping without swapping operands, omitted grouping and a wrong sample expectation.",
+    "Ran the Prometheus replay, manifest and ledger validation, Ruff and mypy. Both layouts passed preflight, as did the full portable set. Four exploratory searches ranked this guide first and one ranked it second. The searches were authored after the guide."
+  ],
+  "scope": "Synthetic PromQL expression checks only. No live monitoring data, production cost measurement or independent agent performance outcome."
+}

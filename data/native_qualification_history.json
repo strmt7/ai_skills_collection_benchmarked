@@ -7373,6 +7373,24 @@
       "superseded_sources": [
         "tests/test_published_evidence_paths.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/terraform-identity/review.json",
+        "sha256": "66139354bca202d2b677e3ace67344436a372dafbcb7d8317d97d75777e73c50"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/infrastructure-replay/review.json",
+        "sha256": "2e3be3c8dc12cc7133207663887cc9275a99ecf7448741f7c98690fd733be1b1"
+      },
+      "superseded_sources": [
+        "tests/skill_cli_replay.py"
+      ]
     }
   ]
 }

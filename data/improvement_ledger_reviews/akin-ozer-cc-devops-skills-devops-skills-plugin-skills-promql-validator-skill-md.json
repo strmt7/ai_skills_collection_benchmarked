@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "661fd6c3c1b6f67234851ce76e9db434bdb43c98c6d313536169968d78321d8d",
+    "skill_file_sha256": "ef8e6ece056ac4f2fab9f1be4e935d7caa235226990d2c29ffda4cc6f8f042f0"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/promql-matching/source.json",
+          "sha256": "4a139e6477711b59fb6ddb9f6c0bacedd214fffc4b1426505041b10197591291"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".gitignore": {
+          "sha256": "177611b3c39ae1cbf261a902f6e3eabf3ce78fad1f166f0f994c6ab5e9fdcd9b",
+          "status": "reviewed",
+          "review_scope": "Compared the mirror ignore file and current Git tree. Keep generated Python caches outside the package."
+        },
+        "SKILL.md": {
+          "sha256": "ef8e6ece056ac4f2fab9f1be4e935d7caa235226990d2c29ffda4cc6f8f042f0",
+          "status": "reviewed",
+          "review_scope": "Reviewed the staged checks and mandatory pause. Require a clarification only when the unresolved intent changes the decision."
+        },
+        "docs/anti_patterns.md": {
+          "sha256": "7c4aedc3a0cbd7b390420b503226172dd5c2d9f9d35669a0dd1bb5dd86cf81d6",
+          "status": "reviewed",
+          "review_scope": "Reviewed cardinality and counter advice. An unfiltered selector and raw counter are contextual choices. Verify the intended population and unit."
+        },
+        "docs/best_practices.md": {
+          "sha256": "59196baa03617b576786a99cf7f3662403ccc5b19cfa082edebc2930df42ad73",
+          "status": "reviewed",
+          "review_scope": "Checked rate order and histogram grouping. Establish metric type from metadata before applying suffix-based advice."
+        },
+        "examples/bad_queries.promql": {
+          "sha256": "cd90a038a6d87a4624edcfd2ecedafd4e3fc06ea047988e2e2638dec5584fe45",
+          "status": "reviewed",
+          "review_scope": "Checked the missing grouping example. Explain which side repeats the key and why missing peers also matter."
+        },
+        "examples/good_queries.promql": {
+          "sha256": "3d08f867868686aee7cd8e8e31a94e19725892b22746e6ee80ce8ec0235a3e8e",
+          "status": "reviewed",
+          "review_scope": "Checked the service info example. Verify the one-side key is unique and the multiplier is one before copying labels."
+        },
+        "examples/optimization_examples.promql": {
+          "sha256": "558b67f2fea5f54f490fb4824a912055b166441cb1a0866c841308d041a84324",
+          "status": "reviewed",
+          "review_scope": "Reviewed before and after selectors. Estimated reductions do not prove speed or population equivalence."
+        },
+        "scripts/check_best_practices.py": {
+          "sha256": "8d19e88cded5370a4cb2b8fceb683047eda910f1ff48c5df28246687f1944399",
+          "status": "reviewed",
+          "review_scope": "Reviewed the vector matching checks. Text searches for on and ignoring cannot inspect the actual series or prove key uniqueness."
+        },
+        "scripts/test_validators.py": {
+          "sha256": "48c89722c5a863ed43efda7e6527b159531823633b8cd79f6369e811805e30e8",
+          "status": "reviewed",
+          "review_scope": "Verified the upstream test file identity only. Excluded its contents from fixture design and evaluation."
+        },
+        "scripts/validate_syntax.py": {
+          "sha256": "ffee17dadefa0bdac33b5d939abaa6c2d2fd9d3f4325a6e8b25a5560a89219fd",
+          "status": "reviewed",
+          "review_scope": "Reviewed the syntax checks and reversed grouping comments. Compare syntax acceptance with actual matching under representative inputs."
+        }
+      },
+      "scope": "Compared all ten catalog resources with the recorded revision. Checked PromQL joins, conflicts and stale metadata with synthetic samples in promtool. No independent agent outcome."
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/promql-validator-current/SKILL.md",
+          "sha256": "de01b46b1dbff928b7eeeea32b3802d0b512166e773078eda64e2898a0a712c8"
+        },
+        {
+          "path": "included/improved/skills/promql-validator-current/references/join.md",
+          "sha256": "d49d196cbf99d0ee813557f56e0741baa0f4f39b6bf992cebc7fb6f60d1faf43"
+        },
+        {
+          "path": "included/improved/skills/promql-validator-current/references/sample/join.yml",
+          "sha256": "2108db88a5300ef34cf2f375b3a3fa3adef064a662c08d5feeba1d48c7cf54ed"
+        }
+      ],
+      "open_work": [
+        "Evaluate query diagnosis on independently selected dashboards and rule changes."
+      ]
+    }
+  }
+}

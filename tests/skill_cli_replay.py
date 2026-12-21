@@ -202,6 +202,7 @@ class NativeExamples(Replay):
         inputs = SKILLS / "promql-generator-current/references"
         self.invoke(tool, "check", "rules", inputs / "rules.yml")
         self.invoke(tool, "test", "rules", inputs / "test.yml")
+        self.invoke(tool, "test", "rules", SKILLS / "promql-validator-current/references/sample/join.yml")
 
     def test_log_pipelines(self) -> None:
         tool = install(

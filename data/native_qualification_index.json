@@ -4610,7 +4610,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/terraform-identity/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-terraform-generator-skill-md.json",
         "included/improved/skills/terraform-generator-current/LICENSE",
         "included/improved/skills/terraform-generator-current/NOTICE.md",
@@ -4630,8 +4629,7 @@
       },
       "sources": [
         ".github/workflows/offline-validation.yml",
-        "docs/development.md",
-        "tests/skill_cli_replay.py"
+        "docs/development.md"
       ]
     },
     {
@@ -4655,7 +4653,26 @@
       "sources": [
         "tests/test_published_evidence_paths.py"
       ]
+    },
+    {
+      "id": "promql-matching",
+      "review": {
+        "path": "artifacts/research/2026-12-21/promql-matching/review.json",
+        "sha256": "532fdb81f6ceb2e4ea0f8e8f3389503ad10ae658ef99753ad5be790069f8f026"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/promql-matching/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-promql-validator-skill-md.json",
+        "included/improved/skills/promql-validator-current/LICENSE",
+        "included/improved/skills/promql-validator-current/NOTICE.md",
+        "included/improved/skills/promql-validator-current/SKILL.md",
+        "included/improved/skills/promql-validator-current/provenance/original-SKILL.md",
+        "included/improved/skills/promql-validator-current/references/join.md",
+        "included/improved/skills/promql-validator-current/references/sample/join.yml",
+        "tests/skill_cli_replay.py"
+      ]
     }
   ],
-  "history_sha256": "21d72ab7098126e7141ca68c47c932e4458138cfb9d63d1e1658d536d57f204c"
+  "history_sha256": "974fb98d471cd46e6cbc1b14b76cfdcc9ef31c88abde32f464b5c42e19559d00"
 }

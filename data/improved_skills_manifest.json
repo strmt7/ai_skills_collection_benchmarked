@@ -2502,6 +2502,28 @@
       "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
       "source_file_sha256": "ff3ee314acc7e95cf4c0fa62405e6c78cde6d0c710445d0663f415670df4a8e3",
       "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/terraform-generator/SKILL.md"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "original_path": "included/improved/skills/promql-validator-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "ef8e6ece056ac4f2fab9f1be4e935d7caa235226990d2c29ffda4cc6f8f042f0",
+      "overlay_path": "included/improved/skills/promql-validator-current",
+      "overlay_sha256": "de01b46b1dbff928b7eeeea32b3802d0b512166e773078eda64e2898a0a712c8",
+      "package_file_sha256": {
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.md": "af6f918ccfc4b213f7ccc0f654f59742c9264dc48080ba5a333a7de1bb22f6ec",
+        "provenance/original-SKILL.md": "ef8e6ece056ac4f2fab9f1be4e935d7caa235226990d2c29ffda4cc6f8f042f0",
+        "references/join.md": "d49d196cbf99d0ee813557f56e0741baa0f4f39b6bf992cebc7fb6f60d1faf43",
+        "references/sample/join.yml": "2108db88a5300ef34cf2f375b3a3fa3adef064a662c08d5feeba1d48c7cf54ed",
+        "SKILL.md": "de01b46b1dbff928b7eeeea32b3802d0b512166e773078eda64e2898a0a712c8"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-promql-validator-skill-md",
+      "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "source_file_sha256": "ef8e6ece056ac4f2fab9f1be4e935d7caa235226990d2c29ffda4cc6f8f042f0",
+      "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/promql-validator/SKILL.md"
     }
   ]
 }

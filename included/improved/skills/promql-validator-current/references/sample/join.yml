@@ -1,0 +1,133 @@
+evaluation_interval: 1m
+tests:
+- name: Two clusters with one missing owner
+  interval: 1m
+  input_series:
+  - series: queue_depth{cluster="east", service="api", shard="a"}
+    values: 7 7
+  - series: queue_depth{cluster="east", service="api", shard="b"}
+    values: 0 0
+  - series: queue_depth{cluster="west", service="api", shard="a"}
+    values: 3 3
+  - series: queue_depth{cluster="east", service="worker", shard="a"}
+    values: 2 2
+  - series: service_owner_info{cluster="east", service="api", team="red"}
+    values: 1 1
+  - series: service_owner_info{cluster="west", service="api", team="blue"}
+    values: 1 1
+  promql_expr_test:
+  - expr: count by (cluster, service) (service_owner_info) > 1
+    eval_time: 1m
+    exp_samples: []
+  - expr: queue_depth unless on (cluster, service) service_owner_info
+    eval_time: 1m
+    exp_samples:
+    - labels: queue_depth{cluster="east", service="worker", shard="a"}
+      value: 2
+  - expr: queue_depth * on (cluster, service) group_left(team) service_owner_info
+    eval_time: 1m
+    exp_samples: &owned_shards
+    - labels: '{cluster="east", service="api", shard="a", team="red"}'
+      value: 7
+    - labels: '{cluster="east", service="api", shard="b", team="red"}'
+      value: 0
+    - labels: '{cluster="west", service="api", shard="a", team="blue"}'
+      value: 3
+  - expr: service_owner_info * on (cluster, service) group_right(team) queue_depth
+    eval_time: 1m
+    exp_samples: *owned_shards
+  - expr: service_owner_info != 1
+    eval_time: 1m
+    exp_samples: []
+  - expr: service_owner_info unless on (cluster, service) queue_depth
+    eval_time: 1m
+    exp_samples: []
+- name: Two teams claim the same key
+  interval: 1m
+  input_series:
+  - series: queue_depth{cluster="east", service="api", shard="a"}
+    values: 7 7
+  - series: queue_depth{cluster="east", service="api", shard="b"}
+    values: 0 0
+  - series: queue_depth{cluster="west", service="api", shard="a"}
+    values: 3 3
+  - series: queue_depth{cluster="east", service="worker", shard="a"}
+    values: 2 2
+  - series: service_owner_info{cluster="east", service="api", team="red"}
+    values: 1 1
+  - series: service_owner_info{cluster="west", service="api", team="blue"}
+    values: 1 1
+  - series: service_owner_info{cluster="east", service="api", team="blue"}
+    values: 1 1
+  promql_expr_test:
+  - expr: count by (cluster, service) (service_owner_info) > 1
+    eval_time: 1m
+    exp_samples:
+    - labels: '{cluster="east", service="api"}'
+      value: 2
+  - expr: queue_depth unless on (cluster, service) service_owner_info
+    eval_time: 1m
+    exp_samples:
+    - labels: queue_depth{cluster="east", service="worker", shard="a"}
+      value: 2
+- name: Owner disappears while queue remains
+  interval: 1m
+  input_series:
+  - series: queue_depth{cluster="east", service="api", shard="a"}
+    values: 7 7
+  - series: queue_depth{cluster="east", service="api", shard="b"}
+    values: 0 0
+  - series: queue_depth{cluster="west", service="api", shard="a"}
+    values: 3 3
+  - series: queue_depth{cluster="east", service="worker", shard="a"}
+    values: 2 2
+  - series: service_owner_info{cluster="east", service="api", team="red"}
+    values: 1 stale
+  - series: service_owner_info{cluster="west", service="api", team="blue"}
+    values: 1 1
+  promql_expr_test:
+  - expr: queue_depth unless on (cluster, service) service_owner_info
+    eval_time: 0m
+    exp_samples:
+    - labels: queue_depth{cluster="east", service="worker", shard="a"}
+      value: 2
+  - expr: queue_depth unless on (cluster, service) service_owner_info
+    eval_time: 1m
+    exp_samples:
+    - labels: queue_depth{cluster="east", service="api", shard="a"}
+      value: 7
+    - labels: queue_depth{cluster="east", service="api", shard="b"}
+      value: 0
+    - labels: queue_depth{cluster="east", service="worker", shard="a"}
+      value: 2
+  - expr: queue_depth * on (cluster, service) group_left(team) service_owner_info
+    eval_time: 1m
+    exp_samples:
+    - labels: '{cluster="west", service="api", shard="a", team="blue"}'
+      value: 3
+- name: Zero ownership gauge
+  interval: 1m
+  input_series:
+  - series: queue_depth{cluster="east", service="api", shard="a"}
+    values: 7 7
+  - series: queue_depth{cluster="east", service="api", shard="b"}
+    values: 0 0
+  - series: queue_depth{cluster="west", service="api", shard="a"}
+    values: 3 3
+  - series: queue_depth{cluster="east", service="worker", shard="a"}
+    values: 2 2
+  - series: service_owner_info{cluster="east", service="api", team="red"}
+    values: 1 0
+  - series: service_owner_info{cluster="west", service="api", team="blue"}
+    values: 1 1
+  promql_expr_test:
+  - expr: service_owner_info != 1
+    eval_time: 1m
+    exp_samples:
+    - labels: service_owner_info{cluster="east", service="api", team="red"}
+      value: 0
+  - expr: queue_depth unless on (cluster, service) service_owner_info
+    eval_time: 1m
+    exp_samples:
+    - labels: queue_depth{cluster="east", service="worker", shard="a"}
+      value: 2

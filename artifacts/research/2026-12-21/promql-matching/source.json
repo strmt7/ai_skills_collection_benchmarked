@@ -1,0 +1,19 @@
+{
+  "repository": "akin-ozer/cc-devops-skills",
+  "pin": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+  "compared_revision": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+  "pinned_blobs": {
+    "LICENSE": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "devops-skills-plugin/skills/promql-validator/.gitignore": "550334a1eea4f0465b0dd9d1cd7ce7ea42bb7ef4",
+    "devops-skills-plugin/skills/promql-validator/SKILL.md": "adba12b20baa78921cdd5cdf60cb9ab395bc67ff",
+    "devops-skills-plugin/skills/promql-validator/docs/anti_patterns.md": "b1352a286f105637cc45a30b4a708729511b56aa",
+    "devops-skills-plugin/skills/promql-validator/docs/best_practices.md": "ba592c610c768fbbf6c523851e8d665be13ab868",
+    "devops-skills-plugin/skills/promql-validator/examples/bad_queries.promql": "2b409e17cd0beeba617b3500593f1d7dd89cd587",
+    "devops-skills-plugin/skills/promql-validator/examples/good_queries.promql": "623127373a182f7897d486db62bbdc5aaadaabbf",
+    "devops-skills-plugin/skills/promql-validator/examples/optimization_examples.promql": "253c0ccf7ea1e04f6e2558322630a47321a13b24",
+    "devops-skills-plugin/skills/promql-validator/scripts/check_best_practices.py": "b767549acb942b634d1e119c6b55018a1a5010bd",
+    "devops-skills-plugin/skills/promql-validator/scripts/test_validators.py": "8884bf4a44eb79de4e468082eb230f90a2385e7c",
+    "devops-skills-plugin/skills/promql-validator/scripts/validate_syntax.py": "df7ba6d2f70a51cfdaff82c8c2e871194b49f06e"
+  },
+  "scope": "Nine of ten mirrored resources and the root license are identical at both revisions. The newer tree drops the skill ignore file and two unmirrored Python cache files."
+}
