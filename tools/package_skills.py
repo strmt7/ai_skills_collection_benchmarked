@@ -737,8 +737,17 @@ def _portable_selection(manifest: Any) -> tuple[list[str], list[str]]:
     return sorted(portable), sorted(repairs)
 
 
+def _read_manifest(root: Path, revision: str) -> Any:
+    return strict_json(git_bytes(root, "show", f"{revision}:{OVERLAY_MANIFEST}").decode("utf-8"))
+
+
 def _select_maintained(
-    root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]], *, portable_subset: bool = False
+    root: Path,
+    revision: str,
+    rows: list[tuple[dict[str, Any], dict[str, Any]]],
+    *,
+    portable_subset: bool = False,
+    manifest: dict[str, Any] | None = None,
 ) -> dict[str, tuple[dict[str, Any], dict[str, Any]]]:
     """Bind each maintained package to its recorded source and ZIP routes.
 
@@ -753,6 +762,8 @@ def _select_maintained(
     portable_subset : bool
         For discovery only, select the declared portable overlays among the rows.
         Export always requires a portable overlay for every requested ID.
+    manifest : dict or None
+        Already read from the same immutable tree during full preflight.
 
     Returns
     -------
@@ -764,7 +775,8 @@ def _select_maintained(
     ValueError
         If the source, layout, provenance or license differs from its declaration.
     """
-    manifest = strict_json(git_bytes(root, "show", f"{revision}:{OVERLAY_MANIFEST}").decode("utf-8"))
+    if manifest is None:
+        manifest = _read_manifest(root, revision)
     if portable_subset:
         portable, _ = _portable_selection(manifest)
         ids = set(portable)
@@ -922,9 +934,20 @@ def preflight(
     linux_cocoindex: bool = False,
     inline: bool = False,
     original: bool = False,
+    all_portable: bool = False,
 ) -> dict[str, Any]:
     """Check maintained inputs or a complete layout in a Git tree without producing a package."""
+    if all_portable and (original or identifiers):
+        raise ValueError("--original or explicit --skill IDs cannot be combined with --all-portable")
     _require_tree(root, tree)
+    manifest = None
+    extra: dict[str, list[str]] = {}
+    if all_portable:
+        manifest = _read_manifest(root, tree)
+        identifiers, repairs = _portable_selection(manifest)
+        if not identifiers:
+            raise ValueError("The tree contains no portable maintained skills")
+        extra["checkout_only_ids"] = repairs
     if not identifiers or len(set(identifiers)) != len(identifiers):
         raise ValueError("Select distinct catalog IDs for the input check")
     if inline and layout != "direct":
@@ -940,6 +963,7 @@ def preflight(
             identifiers,
             None,
             maintained=not original,
+            portable_manifest=manifest,
             library=layout == "library",
             linux_cocoindex=linux_cocoindex,
             inline=inline,
@@ -951,11 +975,12 @@ def preflight(
             "linux_cocoindex": linux_cocoindex,
             **({"inline": True} if inline else {}),
             **summary,
+            **extra,
         }
     if linux_cocoindex:
         raise ValueError("Select a layout to check the Linux runtime")
     rows = selected_rows(root, tree, identifiers)
-    overlays = _select_maintained(root, tree, rows)
+    overlays = _select_maintained(root, tree, rows, manifest=manifest)
     resources = _overlay_stream(root, tree, (item for item, _ in overlays.values()))
     observations = []
     for identity, (item, details) in overlays.items():
@@ -976,7 +1001,7 @@ def preflight(
         )
     if next(resources, None) is not None:
         raise ValueError("Unexpected trailing package resource")
-    return {"scope": "maintained_inputs", "collection_tree": tree, "skills": observations}
+    return {"scope": "maintained_inputs", "collection_tree": tree, "skills": observations, **extra}
 
 
 def _resolve_package_commit(root: Path, revision: str) -> str:
@@ -1342,6 +1367,7 @@ def _render_layout(
     legacy_router: library_layout.LegacyRouter | None = None,
     inline: bool = False,
     observe: Callable[[str, bytes], None] | None = None,
+    portable_manifest: dict[str, Any] | None = None,
 ) -> dict[str, int | str]:
     """Render a commit archive or observe a maintained tree without producing a ZIP."""
     if inline and (not maintained or library):
@@ -1356,7 +1382,7 @@ def _render_layout(
         raise ValueError("Select at least one catalog skill")
     rows = selected_rows(root, revision, identifiers)
     wrapper_root = "library/skills" if library else ".agents/skills"
-    overlays = _select_maintained(root, revision, rows) if maintained else {}
+    overlays = _select_maintained(root, revision, rows, manifest=portable_manifest) if maintained else {}
     findings = {} if maintained else _mirror_findings(root, revision, rows)
     notes = {} if maintained else _compatibility_notes(root, revision, rows)
     files: dict[str, Any] = {}
@@ -1389,7 +1415,13 @@ def _render_layout(
                 files[name]["git_blob"] = git_blob
 
         runtime = (*RUNTIME_PATHS, *LINUX_COCOINDEX_PATHS) if linux_cocoindex else RUNTIME_PATHS
-        for name, mode, oid, data in snapshot(root, revision, *runtime):
+        # Keep the original ZIP order while loading the two search files with the runtime.
+        search = library_layout.SEARCH_FILES if library else {}
+        programs = []
+        for name, mode, oid, data in snapshot(root, revision, *runtime, *search):
+            if name in search:
+                programs.append((search[name][0], mode, oid, data))
+                continue
             write(name, data, mode, git_blob=oid)
         if set(files) != set(runtime):
             raise ValueError("Package runtime differs from the required file list")
@@ -1398,8 +1430,7 @@ def _render_layout(
         ) + PACKAGE_SETUP
         search_version = library_layout.SearchVersion.PREVIEW
         if library:
-            for name, mode, oid, data in snapshot(root, revision, *library_layout.SEARCH_FILES):
-                program_path, _ = library_layout.SEARCH_FILES[name]
+            for program_path, mode, oid, data in programs:
                 write(program_path, data, mode, git_blob=oid)
             search_version = library_layout.verify_search_program(files)
             readme += "\n" + library_layout.search_help(search_version, legacy_router)
@@ -2299,25 +2330,16 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps(_compact_lookup(result, args.maintained), separators=(",", ":")))
                 return 0
         elif args.operation == "preflight":
-            if args.original and args.all_portable:
-                raise ValueError("--original requires explicit --skill IDs, not --all-portable")
-            if args.all_portable:
-                _require_tree(ROOT, args.tree)
-                manifest = strict_json(git_bytes(ROOT, "show", f"{args.tree}:{OVERLAY_MANIFEST}").decode("utf-8"))
-                args.skill, repairs = _portable_selection(manifest)
-                if not args.skill:
-                    raise ValueError("The tree contains no portable maintained skills")
             result = preflight(
                 ROOT,
                 args.tree,
-                args.skill,
+                args.skill or [],
+                all_portable=args.all_portable,
                 layout=args.layout,
                 linux_cocoindex=args.linux_cocoindex,
                 inline=args.inline,
                 original=args.original,
             )
-            if args.all_portable:
-                result["checkout_only_ids"] = repairs
         elif args.operation == "export":
             result = export(
                 ROOT,

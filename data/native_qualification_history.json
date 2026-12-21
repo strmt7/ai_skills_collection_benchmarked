@@ -7129,7 +7129,9 @@
         "sha256": "16dc7e45a6c424ee2e1e4862c8b4947253fc8687c60325480b094ebc13e359e8"
       },
       "superseded_sources": [
-        "AGENTS.md"
+        "AGENTS.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     },
     {

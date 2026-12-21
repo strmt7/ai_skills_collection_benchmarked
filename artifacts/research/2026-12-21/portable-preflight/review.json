@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "f36d3e32226ec223ff2f20cd382309cd88ad5d6510762bc6687a5fea43d9dc9b"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "28e6bc512dc36c2abca22c036819cfcabc5fb06ed159e63afbaef86ae8241b0c"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "d0114900931c12d17b4e57fc27a22ccfdab71ad0",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced duplicate tree checks on the previous implementation. Counted Git subprocess calls on the same committed tree before and after the change. The input check went from 9 to 7, direct and inline from 13 to 11, and library with the Linux runtime from 15 to 11.",
+    "Compared complete command output across two alternating pairs per mode and four for library. The preflight reports were byte-identical.",
+    "Exported all 110 portable skills from the previous revision with both implementations. Verified identical archive digests and reports for direct, inline and library with Linux support. Rebuilt all three manifests from the same commit."
+  ],
+  "archive_sha256": {
+    "direct": "ec37b3b55897f549fdf71a9610dfed4e3691570e2bec0636df04448ac477a31b",
+    "inline": "b57269d5485e1d9912b0031cfada4960c92693eda02ff91d0e3013c932c8a95f",
+    "library_linux": "59ac4b367db8b58d0f192b45485932cfce84ac45651b4fa31543264788ab4ed2"
+  },
+  "scope": "Windows package assembly and local Git reads. The Linux runtime was packaged, not executed. These observations do not measure skill effectiveness."
+}

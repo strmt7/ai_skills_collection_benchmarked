@@ -561,13 +561,29 @@ def test_all_portable_preflight_uses_tree_and_reports_repairs(published_source, 
     tree = package_skills.git_bytes(published_source, "write-tree").decode().strip()
     path.write_bytes(b"uncommitted")
     monkeypatch.setattr(package_skills, "ROOT", published_source)
+    reads = []
+    read = package_skills.git_bytes
+
+    def trace(root, *args):
+        reads.append(args)
+        return read(root, *args)
+
+    monkeypatch.setattr(package_skills, "git_bytes", trace)
     args = ["preflight", "--tree", tree, "--all-portable", "--layout"]
     for mode, flags in (
         ("direct", ["direct"]),
         ("inline", ["direct", "--inline"]),
         ("library", ["library", "--linux-cocoindex"]),
     ):
+        reads.clear()
         assert package_skills.main([*args, *flags]) == 0
+        assert reads.count(("cat-file", "-t", tree)) == 1
+        assert reads.count(("show", f"{tree}:{manifest}")) == 1
+        runtime_reads = [call for call in reads if "ls-tree" in call and package_skills.RUNTIME_PATHS[0] in call]
+        assert len(runtime_reads) == 1
+        assert set(library_layout.SEARCH_FILES).intersection(runtime_reads[0]) == (
+            set(library_layout.SEARCH_FILES) if mode == "library" else set()
+        )
         preview = capsys.readouterr().out
         report = json.loads(preview)
         assert report["collection_tree"] == tree and report["skills"] == 1
@@ -577,6 +593,15 @@ def test_all_portable_preflight_uses_tree_and_reports_repairs(published_source, 
             directory.mkdir(exist_ok=True)
             (directory / f"{mode}.json").write_text(preview, encoding="utf-8")
     assert compare_portable_layouts.compare(published_source, tree) == []
+    reads.clear()
+    assert package_skills.main(args[:-1]) == 0
+    inputs = json.loads(capsys.readouterr().out)
+    assert inputs["checkout_only_ids"] == ["checkout-only"]
+    assert [row["id"] for row in inputs["skills"]] == [ENTRY["id"]]
+    assert reads.count(("cat-file", "-t", tree)) == 1
+    assert reads.count(("show", f"{tree}:{manifest}")) == 1
+    with pytest.raises(ValueError, match="explicit"):
+        package_skills.preflight(published_source, tree, [ENTRY["id"]], all_portable=True)
     with pytest.raises(SystemExit) as conflict:
         package_skills.main([*args, "direct", "--inline", "--skill", ENTRY["id"]])
     assert conflict.value.code == 2

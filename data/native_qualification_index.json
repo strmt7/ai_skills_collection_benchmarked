@@ -4268,9 +4268,7 @@
         "sha256": "16dc7e45a6c424ee2e1e4862c8b4947253fc8687c60325480b094ebc13e359e8"
       },
       "sources": [
-        "docs/installation.md",
-        "tests/test_package_skills.py",
-        "tools/package_skills.py"
+        "docs/installation.md"
       ]
     },
     {
@@ -4464,7 +4462,18 @@
         "included/improved/skills/x-api-current/provenance/original-SKILL.md",
         "included/improved/skills/x-api-current/references/pages.md"
       ]
+    },
+    {
+      "id": "portable-preflight",
+      "review": {
+        "path": "artifacts/research/2026-12-21/portable-preflight/review.json",
+        "sha256": "f3bccf89729404b9bcbbc6cf1e9ce65c8425b86c8d9c409d1f8dfc8fa227ca80"
+      },
+      "sources": [
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "cd2ac56a4c83f6e291d8700cd242dc1363550ca5bed3d883d63d92335d29845e"
+  "history_sha256": "4e2554e238387fe876d4b72194da4dcbad9392e66559ff15fab666b42d6b68f7"
 }
