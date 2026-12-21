@@ -4327,14 +4327,41 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/article-writing/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-article-writing-skill-md.json",
         "included/improved/skills/article-writing-current/LICENSE",
         "included/improved/skills/article-writing-current/SKILL.md",
         "included/improved/skills/article-writing-current/provenance/original-SKILL.md",
         "included/improved/skills/article-writing-current/references/examples.md"
       ]
+    },
+    {
+      "id": "communication",
+      "review": {
+        "path": "artifacts/research/2026-12-21/communication/review.json",
+        "sha256": "394c3d2fd844fbd1c4c4f225fffcd7abe063ea51c41d31a108f19eb6a71652bf"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/communication/brand-voice.json",
+        "artifacts/research/2026-12-21/communication/content-engine.json",
+        "artifacts/research/2026-12-21/communication/crosspost.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-brand-voice-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-content-engine-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-crosspost-skill-md.json",
+        "included/improved/skills/brand-voice-current/LICENSE",
+        "included/improved/skills/brand-voice-current/SKILL.md",
+        "included/improved/skills/brand-voice-current/provenance/original-SKILL.md",
+        "included/improved/skills/brand-voice-current/references/profile.md",
+        "included/improved/skills/content-engine-current/LICENSE",
+        "included/improved/skills/content-engine-current/SKILL.md",
+        "included/improved/skills/content-engine-current/provenance/original-SKILL.md",
+        "included/improved/skills/content-engine-current/references/sequence.md",
+        "included/improved/skills/crosspost-current/LICENSE",
+        "included/improved/skills/crosspost-current/SKILL.md",
+        "included/improved/skills/crosspost-current/provenance/original-SKILL.md",
+        "included/improved/skills/crosspost-current/references/delivery.md"
+      ]
     }
   ],
-  "history_sha256": "0d95abb8f1281f82024871be8b2809c86cacda3e5acd46245bab3c789c5c0395"
+  "history_sha256": "7baba764e5a5bc6f10e77982a088dc3a2582a1f2ce30fe23e91cbba94c76014a"
 }

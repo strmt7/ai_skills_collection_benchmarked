@@ -1,0 +1,12 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/crosspost",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "SKILL.md": "0b167a1349c60aa2c169133d879d51fb574b1789",
+    "agents/openai.yaml": "57866de8bbb17a1f65c0db8932f14b1f2984aff5",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed adaptation rules, posting order, platform examples and dependencies. The revised guide separates copy approval from delivery and addresses duplicate prevention and partial outcomes."
+}

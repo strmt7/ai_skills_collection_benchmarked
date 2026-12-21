@@ -1,0 +1,54 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/communication/brand-voice.json",
+          "sha256": "3969d9e9964d2b6b308a337e26a0f4faaecf3ef717488314f1b1341bcb8d3f27"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "63bb7231f1ec358dcd6b4d9c8bceb212d3c2475be2dd2b8336e3c265bc6d5c03",
+          "status": "reviewed",
+          "review_scope": "Reviewed source selection, account-specific defaults, persistence and voice reuse. The portable revision uses authorized samples, separates channels and distinguishes sparse observations from editorial rules."
+        },
+        "agents/openai.yaml": {
+          "sha256": "1ece788cc1f61f7f9e877556b9ad89c35dc6898cbcf30ce5eb3f210f3d431cb1",
+          "status": "reviewed",
+          "review_scope": "Checked the original client display name, color, prompt, activation setting and skill alias. The portable revision uses its own name and description without requiring a client-specific activation policy."
+        },
+        "references/voice-profile-schema.md": {
+          "sha256": "3c5c2b04fd4b68642d2d3279829541bc56d211fdefc3498e86c1486abee8261b",
+          "status": "reviewed",
+          "review_scope": "Reviewed profile sections, source labels, format preferences and prohibitions. The worked example distinguishes editorial rules from unsupported conclusions based on missing observations."
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/brand-voice-current/SKILL.md",
+          "sha256": "e6ba4fa13702aecef1d5123cf28de492c508e7c17f66961ab3386127e792ad4e"
+        },
+        {
+          "path": "included/improved/skills/brand-voice-current/references/profile.md",
+          "sha256": "55683ed012705ab1f30e782fa05593c0758745df13d011f27adb96f2794e64e9"
+        }
+      ],
+      "open_work": [
+        "Measure fidelity on independent samples and distinguish channel effects from stable preferences."
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "b4b3089799d9252c075e193d263041264992cd0717cbbd2797653d8e772020b8",
+    "skill_file_sha256": "63bb7231f1ec358dcd6b4d9c8bceb212d3c2475be2dd2b8336e3c265bc6d5c03"
+  }
+}

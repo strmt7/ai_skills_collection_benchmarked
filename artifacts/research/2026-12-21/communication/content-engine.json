@@ -1,0 +1,12 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/content-engine",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "SKILL.md": "14dc8ed7beec9cb62fe21da170efd076361b6cec",
+    "agents/openai.yaml": "c77f5080fcbf0bb764f2625789a4427c80de9d60",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed source gathering, voice prerequisites, platform formats and campaign planning. The revised guide tracks release status and permissions per claim and separates drafting from scheduling."
+}

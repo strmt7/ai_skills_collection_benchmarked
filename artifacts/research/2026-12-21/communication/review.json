@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/communication/brand-voice.json",
+      "sha256": "3969d9e9964d2b6b308a337e26a0f4faaecf3ef717488314f1b1341bcb8d3f27"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/communication/content-engine.json",
+      "sha256": "de151778fd4a91de66cb6d3280cb52cd7116fc8928b224f5da6b219f8d099eee"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/communication/crosspost.json",
+      "sha256": "3a4df9918ef9be7fce23aed2e66528828aff00de0297a90a2414e77005274029"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "91f195bd3f7150ee6200b8da5f24a1c59dd7f6d5feb6e8f1a1c45fdb153cfe1f"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-brand-voice-skill-md.json",
+      "sha256": "2344026ba8c947d653f1094e463d0e5f3437241a4b744fe6ec5f69e131d90789"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-content-engine-skill-md.json",
+      "sha256": "56a6347de1191c567ca21bc9083571847b4d455d4c34b40ef1946234bd04364a"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-crosspost-skill-md.json",
+      "sha256": "82bc49f46a12bc509a30831f358459a62d94cbd3048de17906073a3f5079cad8"
+    },
+    {
+      "path": "included/improved/skills/brand-voice-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/brand-voice-current/SKILL.md",
+      "sha256": "e6ba4fa13702aecef1d5123cf28de492c508e7c17f66961ab3386127e792ad4e"
+    },
+    {
+      "path": "included/improved/skills/brand-voice-current/provenance/original-SKILL.md",
+      "sha256": "63bb7231f1ec358dcd6b4d9c8bceb212d3c2475be2dd2b8336e3c265bc6d5c03"
+    },
+    {
+      "path": "included/improved/skills/brand-voice-current/references/profile.md",
+      "sha256": "55683ed012705ab1f30e782fa05593c0758745df13d011f27adb96f2794e64e9"
+    },
+    {
+      "path": "included/improved/skills/content-engine-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/content-engine-current/SKILL.md",
+      "sha256": "60d6e2990f775996df132d1a9c5fd351c184306c6becb134ed77053c93f20274"
+    },
+    {
+      "path": "included/improved/skills/content-engine-current/provenance/original-SKILL.md",
+      "sha256": "1daa87ef009908ac3851230bf366f87d6fde3da90372ff3f21069044a79e100b"
+    },
+    {
+      "path": "included/improved/skills/content-engine-current/references/sequence.md",
+      "sha256": "07e23be8477d96c48eb83284b388e00d9f6a4ee0cdb249278dc0c2bc0cac64b4"
+    },
+    {
+      "path": "included/improved/skills/crosspost-current/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+    },
+    {
+      "path": "included/improved/skills/crosspost-current/SKILL.md",
+      "sha256": "349546022a26d461c6dde5b7e2728799c025292bad7919ffc66c97933de2cd4c"
+    },
+    {
+      "path": "included/improved/skills/crosspost-current/provenance/original-SKILL.md",
+      "sha256": "fc136701621edcfceb2c3d8c7529120c32d39b4e57142941e0d55b08d252e78b"
+    },
+    {
+      "path": "included/improved/skills/crosspost-current/references/delivery.md",
+      "sha256": "d1ca9ed6d8fc6bfcab71406f2717bf152d311ce1c1fc4dca04b4a509cc52c1a2"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "49e4cb3649643fef32ea24e6d0b97822546933a0",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 100,
+    "files": 648,
+    "queries": [
+      {
+        "query": "Build a brand voice profile from newsletter samples",
+        "first_three": [
+          "brand-voice-current",
+          "article-writing-current",
+          "content-engine-current"
+        ]
+      },
+      {
+        "query": "Plan an editorial calendar for a feature launch",
+        "first_three": [
+          "content-engine-current",
+          "support-outreach-plan",
+          "tdd-workflow-current"
+        ]
+      },
+      {
+        "query": "Adapt one announcement for LinkedIn and Bluesky",
+        "first_three": [
+          "crosspost-current",
+          "search-first-current",
+          "brand-voice-current"
+        ]
+      },
+      {
+        "query": "Rewrite the same post for several social networks",
+        "first_three": [
+          "support-tone-rewrite",
+          "article-writing-current",
+          "pytest-split-coverage"
+        ]
+      },
+      {
+        "query": "Turn a demo into a newsletter and a video script",
+        "first_three": [
+          "content-engine-current",
+          "article-writing-current",
+          "support-bug-report"
+        ]
+      },
+      {
+        "query": "Extract style guidelines from the author's release notes",
+        "first_three": [
+          "verify-versioned-documentation",
+          "article-writing-current",
+          "brand-voice-current"
+        ]
+      }
+    ]
+  },
+  "scope": "Each of the three maintained guides passed direct preflight and exact name lookup. The file count covers direct preflight for all portable skills. The listed exploratory queries used maintained task search on the candidate tree. They were written after reading the guides and are not an independent retrieval benchmark. A broad social rewrite query missed the distribution guide in its first three suggestions. The examples describe fictional material only. No account access, live platform validation, delivery, audience study or independent writing evaluation was performed."
+}

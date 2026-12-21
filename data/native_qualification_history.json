@@ -7048,6 +7048,15 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/article-writing/review.json",
+        "sha256": "f4bd214206611bcb744773df2b1f1419cd5fc720465b87f524fdc65c72cc2236"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

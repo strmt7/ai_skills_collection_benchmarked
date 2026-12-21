@@ -1,0 +1,49 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/communication/crosspost.json",
+          "sha256": "3a4df9918ef9be7fce23aed2e66528828aff00de0297a90a2414e77005274029"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "fc136701621edcfceb2c3d8c7529120c32d39b4e57142941e0d55b08d252e78b",
+          "status": "reviewed",
+          "review_scope": "Reviewed adaptation rules, posting order, platform examples and dependencies. The revised guide separates copy approval from delivery and addresses duplicate prevention and partial outcomes."
+        },
+        "agents/openai.yaml": {
+          "sha256": "c25468fca15e3b23dcc4069f7f1a7986b9b4955911f4d3ca2c6858416de80cc6",
+          "status": "reviewed",
+          "review_scope": "Checked the original client display name, color, prompt, activation setting and skill alias. The portable revision uses its own name and description without requiring a client-specific activation policy."
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/crosspost-current/SKILL.md",
+          "sha256": "349546022a26d461c6dde5b7e2728799c025292bad7919ffc66c97933de2cd4c"
+        },
+        {
+          "path": "included/improved/skills/crosspost-current/references/delivery.md",
+          "sha256": "d1ca9ed6d8fc6bfcab71406f2717bf152d311ce1c1fc4dca04b4a509cc52c1a2"
+        }
+      ],
+      "open_work": [
+        "Qualify real destination constraints and independent delivery review before claiming operational readiness."
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "b34584d8e1c80aac880e8d92cff45d74b8a2c7af242ef7b5d5bd303980d14834",
+    "skill_file_sha256": "fc136701621edcfceb2c3d8c7529120c32d39b4e57142941e0d55b08d252e78b"
+  }
+}

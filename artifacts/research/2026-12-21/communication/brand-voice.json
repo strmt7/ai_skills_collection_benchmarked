@@ -1,0 +1,13 @@
+{
+  "repository": "affaan-m/ECC",
+  "path": ".agents/skills/brand-voice",
+  "pin": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+  "compared_revision": "6dbeeef5bfb97ecfca22fd1b4f3653cf6945af12",
+  "unchanged_git_blobs": {
+    "SKILL.md": "fb7bec09f6928a7a23eb007e926be6af5cf867b1",
+    "agents/openai.yaml": "42a51a14fc79aed133fe3ce731e23ca000988fda",
+    "references/voice-profile-schema.md": "60b126630c4b726a755347da31c8f9e8dd90d68e",
+    "/LICENSE": "b832b6f642312312367c07688dc7426db40a82ed"
+  },
+  "scope": "Reviewed source selection, account-specific defaults, persistence and voice reuse. The portable revision uses authorized samples, separates channels and distinguishes sparse observations from editorial rules."
+}
