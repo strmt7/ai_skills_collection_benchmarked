@@ -90,6 +90,9 @@ Distinguish mirror changes, maintained improvements and evaluations. Keep the
 catalog, source locks, README badges, evidence indexes and docs aligned. Follow
 [deterministic generation](CONTRIBUTING.md#determinism) and bind qualification to
 implementation and inputs used. Keep prior results with original identities.
+For ledger reviews, page with `--list-open` and `--cursor` on unchanged inputs.
+Use `--show-skills` for a bounded set of IDs and repeat `--inventory-skill`
+in one command when adding several inventories. Refresh the queue after edits.
 Requalify affected components when runtime, source or evidence changes.
 
 ## Benchmark subjects

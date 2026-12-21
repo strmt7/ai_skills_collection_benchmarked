@@ -2329,7 +2329,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-18/overlay-source-comparison/comparison.json",
-        "docs/skill-improvement-method.md",
         "tests/test_improved_skills.py",
         "tools/validate_improved_skills.py"
       ]
@@ -2420,17 +2419,6 @@
         "included/improved/skills/azure-files-directory/provenance/original-SKILL.md",
         "included/improved/skills/azure-queue-processing/LICENSE",
         "included/improved/skills/azure-queue-processing/provenance/original-SKILL.md"
-      ]
-    },
-    {
-      "id": "phase-totals",
-      "review": {
-        "path": "artifacts/research/2026-12-18/phase-totals/review.json",
-        "sha256": "87b47d5dc344663f7540504f48c87b6feb366fa145b7577d0a3c2f9f4866ff40"
-      },
-      "sources": [
-        "tests/test_improvement_ledger.py",
-        "tools/manage_improvement_ledger.py"
       ]
     },
     {
@@ -4313,7 +4301,6 @@
         "sha256": "16dc7e45a6c424ee2e1e4862c8b4947253fc8687c60325480b094ebc13e359e8"
       },
       "sources": [
-        "AGENTS.md",
         "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
@@ -4361,7 +4348,20 @@
         "included/improved/skills/crosspost-current/provenance/original-SKILL.md",
         "included/improved/skills/crosspost-current/references/delivery.md"
       ]
+    },
+    {
+      "id": "ledger-batch",
+      "review": {
+        "path": "artifacts/research/2026-12-21/ledger-batch/review.json",
+        "sha256": "ca36228f6dfab68eb50b1e20b644d5e1b9facb0fff8ffcad6493946b77ce9e92"
+      },
+      "sources": [
+        "AGENTS.md",
+        "docs/skill-improvement-method.md",
+        "tests/test_improvement_ledger.py",
+        "tools/manage_improvement_ledger.py"
+      ]
     }
   ],
-  "history_sha256": "7baba764e5a5bc6f10e77982a088dc3a2582a1f2ce30fe23e91cbba94c76014a"
+  "history_sha256": "ca348452bb850fb8e7cf650c442f32684f801d553a1882b1e3cbcf089f870956"
 }

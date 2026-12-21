@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "b6fe4866e5f04943248956b5f7b1ca366aff9889318d359d38b97330f52aaad9"
+    },
+    {
+      "path": "docs/skill-improvement-method.md",
+      "sha256": "600b155fa9a28944264fea86f28a1a294a9429c9c01cfaab343e4dbc3cd02fed"
+    },
+    {
+      "path": "tests/test_improvement_ledger.py",
+      "sha256": "35cb95938108180fbb9bb4b6548d95709cc424caa8c2aa2014342f298982226f"
+    },
+    {
+      "path": "tools/manage_improvement_ledger.py",
+      "sha256": "1afdf02af8816ad33a62538ea3560d97fb9b568ef1fd3c8624043b1b3f2088d5"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "88246b5ceabd03e2617bb606815746fc3e0264d9",
+  "model_invocations": 0,
+  "tests": {
+    "suite": "tests/test_improvement_ledger.py",
+    "windows": 94,
+    "linux": 94
+  },
+  "windows_cli": {
+    "version": "3.14.10",
+    "phase": "research",
+    "page_size": 137,
+    "pages": 5,
+    "records": 562,
+    "lookup_ids": [
+      "affaan-m-everything-claude-code-agents-skills-brand-voice-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-content-engine-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-crosspost-skill-md"
+    ],
+    "observations": [
+      {
+        "batch": false,
+        "seconds": 10.932
+      },
+      {
+        "batch": true,
+        "seconds": 3.898
+      },
+      {
+        "batch": true,
+        "seconds": 3.91
+      },
+      {
+        "batch": false,
+        "seconds": 11.46
+      },
+      {
+        "batch": false,
+        "seconds": 11.447
+      },
+      {
+        "batch": true,
+        "seconds": 3.692
+      }
+    ]
+  },
+  "scope": "Using the listed tool revision with the preceding catalog and ledger, compare cursor pages with --list-open research --limit 1000. All rows matched in order with unique IDs. For each timed group, invoke the CLI using a fresh interpreter per command. With batch false, run --show-skill once per listed ID. With batch true, run --show-skills with all three IDs. All six groups produced equivalent records. Wall time includes process startup, validation and JSON parsing. Three observations per mode on one host do not predict performance elsewhere."
+}

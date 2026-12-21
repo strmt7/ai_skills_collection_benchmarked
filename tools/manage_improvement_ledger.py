@@ -789,8 +789,21 @@ def summary(ledger: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _review_cursor(phase: str, category: str | None, remaining: list[tuple[str, Any]], offset: int) -> str:
+    """Bind the next position to the complete filtered queue, independent of presentation."""
+    payload = json.dumps([phase, category, remaining, offset], sort_keys=True, separators=(",", ":"))
+    return f"{offset}:{hashlib.sha256(payload.encode()).hexdigest()}"
+
+
 def open_reviews(
-    ledger: dict[str, Any], phase: str, category: str | None, offset: int, limit: int, *, summary_only: bool = False
+    ledger: dict[str, Any],
+    phase: str,
+    category: str | None,
+    offset: int,
+    limit: int,
+    *,
+    summary_only: bool = False,
+    cursor: str | None = None,
 ) -> dict[str, Any]:
     """Page through unfinished effective records for one phase.
 
@@ -809,6 +822,8 @@ def open_reviews(
     summary_only : bool
         Include skill IDs, categories, phase status and resource counts in
         each row. Omit the source signature, repository and mirror path.
+    cursor : str or None
+        Resume an unchanged queue at the supplied position. Leave offset at zero.
 
     Returns
     -------
@@ -835,6 +850,12 @@ def open_reviews(
         if (category is None or state["category"] == category) and state[phase]["status"] in {"in_progress", "pending"}
     ]
     remaining.sort(key=lambda item: (item[1][phase]["status"], item[1]["category"], item[0]))
+    if cursor is not None:
+        if offset or not isinstance(cursor, str) or not re.fullmatch(r"[1-9][0-9]{0,18}:[a-f0-9]{64}", cursor):
+            raise ValueError("Invalid review cursor or conflicting offset")
+        offset = int(cursor.split(":", 1)[0])
+        if offset >= len(remaining) or cursor != _review_cursor(phase, category, remaining, offset):
+            raise ValueError("Review cursor does not match the current queue. Restart from the first page.")
     rows = []
     for skill_id, state in remaining[offset : offset + limit]:
         resources = state["research"].get("resources")
@@ -859,6 +880,9 @@ def open_reviews(
         "phase": phase,
         "category": category,
         "total": len(remaining),
+        "next_cursor": _review_cursor(phase, category, remaining, offset + limit)
+        if offset + limit < len(remaining)
+        else None,
         "offset": offset,
         "limit": limit,
         "skills": rows,
@@ -878,7 +902,7 @@ def is_read_only(args: argparse.Namespace) -> bool:
     bool
         Whether the selected operation checks, shows or lists ledger records.
     """
-    return args.check or args.show_skill is not None or args.list_open is not None
+    return args.check or args.show_skill is not None or args.show_skills is not None or args.list_open is not None
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -895,6 +919,7 @@ def build_parser() -> argparse.ArgumentParser:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="Check coverage and evidence without changing files")
     mode.add_argument("--show-skill", help="Print the effective record for one skill as JSON")
+    mode.add_argument("--show-skills", nargs="+", metavar="ID", help="Print verified records keyed by skill ID")
     mode.add_argument("--list-open", choices=PHASES, help="List unfinished work for one phase as JSON")
     mode.add_argument("--inventory-category", help="Add pending resource records for a category")
     mode.add_argument(
@@ -904,7 +929,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--category", help="Exact category for --list-open")
     parser.add_argument("--limit", type=int, help="Maximum number of rows for --list-open (default: 25)")
-    parser.add_argument("--offset", type=int, help="Number of rows to skip for --list-open (default: 0)")
+    position = parser.add_mutually_exclusive_group()
+    position.add_argument("--cursor", help="Resume --list-open using the preceding page's next_cursor")
+    position.add_argument("--offset", type=int, help="Number of rows to skip for --list-open (default: 0)")
     parser.add_argument("--summary", action="store_true", help="Show only selection fields for --list-open")
     parser.add_argument("--json", action="store_true", help="Print machine-readable coverage and errors")
     mode.add_argument("--gate", help="Check a named time gate; exit 3 while it is closed")
@@ -952,6 +979,13 @@ def run(args: argparse.Namespace, directory: Path) -> int:
     read_only = is_read_only(args)
     if read_only and updated != previous:
         errors.append("ledger coverage is stale; synchronize before recording new research")
+    if args.show_skills is not None and not errors:
+        if len(set(args.show_skills)) != len(args.show_skills):
+            raise ValueError("Duplicate skill ID")
+        if not set(args.show_skills).issubset(updated["skills"]):
+            raise ValueError("Unknown skill ID")
+        print(dumps_deterministic({key: updated["skills"][key] for key in args.show_skills}), end="")
+        return 0
     if args.show_skill is not None and not errors:
         if args.show_skill not in updated["skills"]:
             raise ValueError("Unknown skill ID")
@@ -959,7 +993,13 @@ def run(args: argparse.Namespace, directory: Path) -> int:
         return 0
     if args.list_open is not None and not errors:
         report = open_reviews(
-            updated, args.list_open, args.category, args.offset, args.limit, summary_only=args.summary
+            updated,
+            args.list_open,
+            args.category,
+            args.offset,
+            args.limit,
+            summary_only=args.summary,
+            cursor=args.cursor,
         )
         print(dumps_deterministic(report), end="")
         return 0
@@ -1004,8 +1044,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.at is not None and args.gate is None:
         parser.error("--at requires --gate")
     if args.list_open is None:
-        if any(value is not None for value in (args.category, args.limit, args.offset)):
-            parser.error("--category, --limit and --offset require --list-open")
+        if any(value is not None for value in (args.category, args.limit, args.offset, args.cursor)):
+            parser.error("--category, --limit, --offset and --cursor require --list-open")
         if args.summary:
             parser.error("--summary requires --list-open")
     else:

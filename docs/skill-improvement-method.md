@@ -32,14 +32,40 @@ python tools/manage_improvement_ledger.py --inventory-skill <skill-id> --json
 python tools/manage_improvement_ledger.py --check --json
 ```
 
-Choose `research`, `revision`, or `evaluation` to see the unfinished records for
-that phase. The list puts in-progress work first and sorts rows within each
-status by category and skill ID. Use `--category` with the exact catalog title
-and `--offset` to page through an unchanged ledger. The summary includes the
-skill ID, category, phase status, and counts for inventoried and reviewed
-research resources. Resource counts are null until an inventory exists. The
-full page also includes source signatures, repository names and mirror paths.
-Use `--show-skill` for one complete source and evidence record.
+### Resume a review without skipping records
+
+Choose `research`, `revision`, or `evaluation`. Each queue puts in-progress
+work first, followed by pending work. Within each group the order is category,
+then skill ID. Use `--category` for an exact catalog title. The summary shows
+IDs, categories, phase status and resource counts. Counts are null until an
+inventory exists. Omit `--summary` to include source signatures, repository
+names and mirror paths.
+
+For the next page, pass the previous response's `next_cursor` to `--cursor`.
+Keep the same phase and category. You can change the page size or switch
+between summary and full records. Stop when `next_cursor` is null.
+
+```sh
+python tools/manage_improvement_ledger.py --list-open research --limit 10 --summary
+python tools/manage_improvement_ledger.py --list-open research --cursor "$cursor" --limit 10
+```
+
+Set `cursor` to the returned value before the second command. A change to
+any selected record can invalidate the cursor, even when the count stays
+the same. Restart from the first page after edits. When working through
+several batches, collect the IDs before editing or refresh the queue after
+each batch. Use `--offset` only for an intentional jump on an unchanged
+ledger. It cannot detect a change in ordering.
+
+### Inspect a batch
+
+Use `--show-skill` for one complete record. To inspect multiple skills with
+one validation pass, supply their exact IDs together. The result is a JSON
+object keyed by ID. An unknown or duplicate ID rejects the entire request.
+
+```sh
+python tools/manage_improvement_ledger.py --show-skills "$first_id" "$second_id"
+```
 
 With a review directory present, the inventory command records new inventories
 in `<skill-id>.json`. Before writing, it checks that the normalized resource

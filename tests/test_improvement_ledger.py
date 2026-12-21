@@ -719,3 +719,88 @@ def test_direct_open_reviews_rejects_invalid_page_contract(phase, category, offs
     data = ledger.synchronize([entry()], {})
     with pytest.raises(ValueError):
         ledger.open_reviews(data, phase, category, offset, limit)
+
+
+def test_review_cursor_visits_each_entry_once_across_page_sizes():
+    data = ledger.synchronize([entry(str(i)) for i in range(13)], {})
+    data["skills"]["7"]["revision"]["status"] = "in_progress"
+    data["skills"]["2"]["revision"]["status"] = "complete"
+    page = ledger.open_reviews(data, "revision", None, 0, 3, summary_only=True)
+    ids = [row["id"] for row in page["skills"]]
+    data["skills"] = dict(reversed(data["skills"].items()))
+    while page["next_cursor"] is not None:
+        page = ledger.open_reviews(data, "revision", None, 0, 5, cursor=page["next_cursor"])
+        assert page["offset"] == len(ids)
+        ids.extend(row["id"] for row in page["skills"])
+    assert ids == ["7", "0", "1", "10", "11", "12", "3", "4", "5", "6", "8", "9"]
+
+
+@pytest.mark.parametrize("change", ["status", "replacement", "source", "scope", "phase", "category", "position"])
+def test_review_cursor_rejects_drift_even_at_same_count(change):
+    data = ledger.synchronize([entry("a"), entry("b"), entry("c")], {})
+    cursor = ledger.open_reviews(data, "research", None, 0, 1)["next_cursor"]
+    phase, category = "research", None
+    if change == "status":
+        data["skills"]["c"]["research"]["status"] = "in_progress"
+    elif change == "replacement":
+        data["skills"]["d"] = data["skills"].pop("a")
+    elif change == "source":
+        data["skills"]["b"]["source_signature"]["commit_sha"] = "e" * 40
+    elif change == "scope":
+        data["skills"]["a"]["research"]["open_work"] = ["Review the revised sample."]
+    elif change == "phase":
+        phase = "revision"
+    elif change == "category":
+        category = "coding"
+    else:
+        cursor = "2" + cursor[1:]
+    with pytest.raises(ValueError, match="cursor"):
+        ledger.open_reviews(data, phase, category, 0, 1, cursor=cursor)
+
+
+@pytest.mark.parametrize("bad", ["", "0", "2:", "1:" + "g" * 64, "9" * 5000 + ":" + "f" * 64, True])
+def test_review_cursor_rejects_invalid_values(bad):
+    with pytest.raises(ValueError, match="cursor"):
+        ledger.open_reviews(ledger.synchronize([entry()], {}), "revision", None, 0, 1, cursor=bad)
+
+
+def test_batch_lookup_and_cursor_read_effective_evidence_once(review_workspace, tmp_path, capsys, monkeypatch):
+    _, path, catalog, directory, args = review_workspace
+    entries = [pinned_entry(tmp_path), entry("two"), entry("three")]
+    data = ledger.synchronize(entries, {})
+    ledger.write_json(catalog, entries)
+    ledger.write_json(path, data)
+    updated, _ = ledger.inventory_skills(data, tmp_path, ["one"])
+    phase = updated["skills"]["one"]["research"]
+    phase["status"] = "in_progress"
+    ledger.write_json(directory / "one.json", ledger.review_record(data["skills"]["one"], {"research": phase}))
+    validated = []
+    validate = ledger.validate
+
+    def track(*args, **kwargs):
+        validated.append(1)
+        return validate(*args, **kwargs)
+
+    monkeypatch.setattr(ledger, "validate", track)
+    assert ledger.main([*args, "--show-skills", "two", "one"]) == 0
+    assert validated == [1]
+    result = json.loads(capsys.readouterr().out)
+    assert result == {k: updated["skills"][k] for k in ("one", "two")}
+    for bad in (["one", "unknown"], ["one", "one"]):
+        assert ledger.main([*args, "--show-skills", *bad]) == 1
+        assert list(json.loads(capsys.readouterr().out)) == ["errors"]
+    lookup = [*args, "--list-open", "research"]
+    assert ledger.main([*lookup, "--limit", "1"]) == 0
+    cursor = json.loads(capsys.readouterr().out)["next_cursor"]
+    assert ledger.main([*lookup, "--cursor", cursor, "--summary"]) == 0
+    assert [row["id"] for row in json.loads(capsys.readouterr().out)["skills"]] == ["three", "two"]
+    assert ledger.main([*lookup, "--cursor", "wrong"]) == 1
+    assert list(json.loads(capsys.readouterr().out)) == ["errors"]
+    assert not (tmp_path / ".venv").exists()
+
+
+@pytest.mark.parametrize("flags", [["--cursor", "a"], ["--list-open", "revision", "--offset", "0", "--cursor", "a"]])
+def test_cursor_requires_list_open_without_offset(flags):
+    with pytest.raises(SystemExit) as exc:
+        ledger.main(flags)
+    assert exc.value.code == 2
