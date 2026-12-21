@@ -7333,6 +7333,15 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/helm-overrides/review.json",
+        "sha256": "76cb1ecafc87992f469ee957870cdfabc3aa8e5dc59afec17856c46160390878"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

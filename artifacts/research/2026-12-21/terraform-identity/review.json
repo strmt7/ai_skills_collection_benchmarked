@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/terraform-identity/source.json",
+      "sha256": "04b98f5558b4bc643f60d6ebab43217d1b091b42aec8c1f8820c80bcf7267b52"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "f93c11363975b9be915b8d7deaf1a860a2f5d4ab868d2085cbd8736e70bce2e9"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-terraform-generator-skill-md.json",
+      "sha256": "8ae618dd0520d3592e9d15846d255db3cd70117ef7aa6ac72d88dcd921bea025"
+    },
+    {
+      "path": "included/improved/skills/terraform-generator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/terraform-generator-current/NOTICE.md",
+      "sha256": "79005626f8893ae5577fd5dd2fc31a9bab9e756702864a4dacf902b7929f5c4a"
+    },
+    {
+      "path": "included/improved/skills/terraform-generator-current/SKILL.md",
+      "sha256": "209b6c756305dc44e4f7d3337115e6445a77eb18566d1b558a7fa98bdbfb558b"
+    },
+    {
+      "path": "included/improved/skills/terraform-generator-current/provenance/original-SKILL.md",
+      "sha256": "ff3ee314acc7e95cf4c0fa62405e6c78cde6d0c710445d0663f415670df4a8e3"
+    },
+    {
+      "path": "included/improved/skills/terraform-generator-current/references/plan.md",
+      "sha256": "d938a53b8ab6581eaaf05377a2aeb39e1ebe6ab7a0af9d2b937178e25f82b3d0"
+    },
+    {
+      "path": "included/improved/skills/terraform-generator-current/references/sample/main.tf",
+      "sha256": "6ff494aa3cd33374206bebbfec5ec2a295fe121e73d1a8d34c7b285d1569852f"
+    },
+    {
+      "path": "included/improved/skills/terraform-generator-current/references/sample/sample.tfvars.json",
+      "sha256": "f8e8b38b44f9d41bdf489c1a39e9c968c83ee6b77839811e7751cc75266f5748"
+    },
+    {
+      "path": "included/improved/skills/terraform-generator-current/references/sample/settings.tftest.hcl",
+      "sha256": "8eb1fe0bff4f6013cd16947263b0fd9ef77d76eb7f4679f64dc0afe360e2fc77"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "0bda9b3e1356d0b58f4c4367603a416e3a35b483",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 118,
+    "files": 766,
+    "queries": [
+      {
+        "query": "Generate Terraform configuration",
+        "first_three": [
+          "terraform-generator-current",
+          "loki-storage-config-current",
+          "cover-image-workflow-current"
+        ]
+      },
+      {
+        "query": "Refactor OpenTofu module",
+        "first_three": [
+          "terraform-generator-current",
+          "tdd-workflow-current",
+          "react-flow-title-editor"
+        ]
+      },
+      {
+        "query": "Review infrastructure plan",
+        "first_three": [
+          "support-outreach-plan",
+          "content-engine-current",
+          "fal-ai-media-current"
+        ]
+      },
+      {
+        "query": "Migrate Terraform state addresses",
+        "first_three": [
+          "terraform-generator-current",
+          "mcp-builder-current",
+          "intercom-conversation-review"
+        ]
+      },
+      {
+        "query": "Validate Terraform inputs",
+        "first_three": [
+          "terraform-generator-current",
+          "workflow-call-inputs",
+          "mcp-server-patterns-current"
+        ]
+      }
+    ]
+  },
+  "linux_amd64_archive_sha256": {
+    "terraform_1.17.3": "c020da3e2b9e6ab1484119034bfe4233aa2b1669fc10e2455edded020ccd0510",
+    "opentofu_1.13.12": "8b3aaaedb04ee0744419d9af85b19f86f7c2e9573c1624bb6cadd3d7ed4634db"
+  },
+  "checks": [
+    "Verified the pinned and compared Git tree identities for 14 catalog resources and the Apache license. Preserved original instructions.",
+    "Checked Terraform and OpenTofu release archive digests. Both CLIs accepted a null project name in the pinned minimal example and the supplied tags were absent from the resource input.",
+    "Both CLIs passed formatting, initialization without a remote backend, validation, four native plan tests and a plan with three creates for the supplied example values.",
+    "In disposable directories with built-in terraform_data only, applied a local sample plan and inspected subsequent plans as JSON. Repeating the plan was a no-op, adding one key created only that resource and disabling an existing service updated it in place. Renaming a key alone planned deletion and creation. A moved block removed both resource actions. Six invalid input cases failed on each CLI.",
+    "Verified direct and library preflight and all portable packages together. Four exploratory queries ranked this guide first. A generic infrastructure plan query missed the first three. Queries were designed after reading the guidance."
+  ],
+  "scope": "Local built-in resources only. No external provider or cloud deployment, production migration or independent model performance measurement."
+}

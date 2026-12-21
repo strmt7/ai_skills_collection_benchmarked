@@ -2478,6 +2478,30 @@
       "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
       "source_file_sha256": "71e7bf30488a8712faaf8e0b9576f349dafd3b56b4cdd5e776691f73a65f6df0",
       "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/helm-generator/SKILL.md"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "original_path": "included/improved/skills/terraform-generator-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "ff3ee314acc7e95cf4c0fa62405e6c78cde6d0c710445d0663f415670df4a8e3",
+      "overlay_path": "included/improved/skills/terraform-generator-current",
+      "overlay_sha256": "209b6c756305dc44e4f7d3337115e6445a77eb18566d1b558a7fa98bdbfb558b",
+      "package_file_sha256": {
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.md": "79005626f8893ae5577fd5dd2fc31a9bab9e756702864a4dacf902b7929f5c4a",
+        "provenance/original-SKILL.md": "ff3ee314acc7e95cf4c0fa62405e6c78cde6d0c710445d0663f415670df4a8e3",
+        "references/plan.md": "d938a53b8ab6581eaaf05377a2aeb39e1ebe6ab7a0af9d2b937178e25f82b3d0",
+        "references/sample/main.tf": "6ff494aa3cd33374206bebbfec5ec2a295fe121e73d1a8d34c7b285d1569852f",
+        "references/sample/sample.tfvars.json": "f8e8b38b44f9d41bdf489c1a39e9c968c83ee6b77839811e7751cc75266f5748",
+        "references/sample/settings.tftest.hcl": "8eb1fe0bff4f6013cd16947263b0fd9ef77d76eb7f4679f64dc0afe360e2fc77",
+        "SKILL.md": "209b6c756305dc44e4f7d3337115e6445a77eb18566d1b558a7fa98bdbfb558b"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-terraform-generator-skill-md",
+      "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "source_file_sha256": "ff3ee314acc7e95cf4c0fa62405e6c78cde6d0c710445d0663f415670df4a8e3",
+      "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/terraform-generator/SKILL.md"
     }
   ]
 }

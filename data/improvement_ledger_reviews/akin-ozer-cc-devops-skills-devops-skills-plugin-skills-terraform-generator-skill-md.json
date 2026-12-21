@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "2d149ef0cd5fa3b241b6feb93f5aec82ced33ef75e88963134c46d87ff77e64f",
+    "skill_file_sha256": "ff3ee314acc7e95cf4c0fa62405e6c78cde6d0c710445d0663f415670df4a8e3"
+  },
+  "base_phases_sha256": "cb15ec62b21d18424239264404114853d09ca7b24b9d1c91c2a0e9d15d239521",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/terraform-identity/source.json",
+          "sha256": "04b98f5558b4bc643f60d6ebab43217d1b091b42aec8c1f8820c80bcf7267b52"
+        }
+      ],
+      "scope": "Compared 14 pinned resources with the recorded revision and tested input validation and resource addressing in Terraform and OpenTofu. No independent agent outcome.",
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "ff3ee314acc7e95cf4c0fa62405e6c78cde6d0c710445d0663f415670df4a8e3",
+          "status": "reviewed",
+          "review_scope": "Checked generation stages, data source recommendations and version features. Avoid unnecessary remote reads and verify feature compatibility per CLI."
+        },
+        "assets/README.md": {
+          "sha256": "e938754ee0f0fefe1903d8e0cca6a28f24680f6d155c3c14957fbb9b449dbc1d",
+          "status": "reviewed",
+          "review_scope": "Reviewed template selection. Use an isolated copy for each runtime."
+        },
+        "assets/minimal-project/README.md": {
+          "sha256": "288dbd1ef8466ba735643db4f04ca186401ee02d1f9f0bc8972373fdae78ddab",
+          "status": "reviewed",
+          "review_scope": "Checked minimal project setup and customization steps against the available files."
+        },
+        "assets/minimal-project/main.tf": {
+          "sha256": "a52b55f45b829aa9cb7b5f63f2e51f51eda3c7cc0942c63ac0e4abaa75f578ff",
+          "status": "reviewed",
+          "review_scope": "Verified the built-in resource uses project and environment but excludes supplied common tags."
+        },
+        "assets/minimal-project/outputs.tf": {
+          "sha256": "b328882509432c19ddfd7b12305b957d5fea2766f5a46015ef6b3982a3fb855b",
+          "status": "reviewed",
+          "review_scope": "Checked project and environment outputs. The maintained example exposes effective per-service settings."
+        },
+        "assets/minimal-project/terraform.tfvars.example": {
+          "sha256": "db5ab88481a33dd5c0405d5d6a8bc40e704bab7977c29823822c5b6cc0388d38",
+          "status": "reviewed",
+          "review_scope": "Reviewed sample inputs for tag propagation. Used separate synthetic values in the local probe."
+        },
+        "assets/minimal-project/variables.tf": {
+          "sha256": "247b0a74867245a042e7bc0ebe1d163e22751ab44b41113a1822819e64f54964",
+          "status": "reviewed",
+          "review_scope": "Confirmed null project names are accepted by the template on both runtimes. Added validation for required nonblank values."
+        },
+        "assets/minimal-project/versions.tf": {
+          "sha256": "260c0a8611faacd2906d7720d308b3099fc4cd8106b98e1afb3dda7df6edec32",
+          "status": "reviewed",
+          "review_scope": "Checked the declared version range and optional provider examples. No external provider is needed for local tests."
+        },
+        "references/common_patterns.md": {
+          "sha256": "523921e34714db44191a5c1b73bd22c693e5784cce02c10d3f44ed7090715316",
+          "status": "reviewed",
+          "review_scope": "Reviewed conditional maps, workspace scope and tag precedence. Tested explicit disablement without address removal."
+        },
+        "references/provider_examples.md": {
+          "sha256": "15224367305afadc0f19f86259d05ee9a3f89ea50cb1d153ec9ca3a8b3425d26",
+          "status": "reviewed",
+          "review_scope": "Reviewed provider-specific configuration and positional instance references. No live cloud resources were used."
+        },
+        "references/terraform_best_practices.md": {
+          "sha256": "5fd766ab42762423d07fa0191c19ca04ef115986ea9ced63494c3867e5a83f6e",
+          "status": "reviewed",
+          "review_scope": "Reviewed version pinning, input design and state management. Tested key additions, deactivation and explicit address migration."
+        },
+        "scripts/check_feature_version_consistency.sh": {
+          "sha256": "965f24711e6d1d4388f8ad5cb9ddab5bf63c77630973b5f1d35d489d77b15fb1",
+          "status": "reviewed",
+          "review_scope": "Checked static consistency assertions. Supplement text checks with executable version-specific plans."
+        },
+        "scripts/run_ci_checks.sh": {
+          "sha256": "d64aa454444d9fb555baeae3aaeca5e974a67fe8d8da566b40655e610c4f85f2",
+          "status": "reviewed",
+          "review_scope": "Reviewed optional formatting and lint checks. Executed formatting and plan tests directly."
+        },
+        "tests/test_feature_version_consistency.sh": {
+          "sha256": "465bc839e8e3b3bb3cb5b3fd7ac524366459061d908bea86590d50845ec073fa",
+          "status": "reviewed",
+          "review_scope": "Recorded the upstream consistency test blob identity only. Excluded upstream cases from design and scoring."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/terraform-generator-current/SKILL.md",
+          "sha256": "209b6c756305dc44e4f7d3337115e6445a77eb18566d1b558a7fa98bdbfb558b"
+        },
+        {
+          "path": "included/improved/skills/terraform-generator-current/references/plan.md",
+          "sha256": "d938a53b8ab6581eaaf05377a2aeb39e1ebe6ab7a0af9d2b937178e25f82b3d0"
+        },
+        {
+          "path": "included/improved/skills/terraform-generator-current/references/sample/main.tf",
+          "sha256": "6ff494aa3cd33374206bebbfec5ec2a295fe121e73d1a8d34c7b285d1569852f"
+        },
+        {
+          "path": "included/improved/skills/terraform-generator-current/references/sample/sample.tfvars.json",
+          "sha256": "f8e8b38b44f9d41bdf489c1a39e9c968c83ee6b77839811e7751cc75266f5748"
+        },
+        {
+          "path": "included/improved/skills/terraform-generator-current/references/sample/settings.tftest.hcl",
+          "sha256": "8eb1fe0bff4f6013cd16947263b0fd9ef77d76eb7f4679f64dc0afe360e2fc77"
+        }
+      ],
+      "open_work": [
+        "Evaluate configuration and migration correctness on independent projects."
+      ]
+    }
+  }
+}

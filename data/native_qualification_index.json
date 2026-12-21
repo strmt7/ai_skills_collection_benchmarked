@@ -4601,7 +4601,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/helm-overrides/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-helm-generator-skill-md.json",
         "included/improved/skills/helm-generator-current/LICENSE",
         "included/improved/skills/helm-generator-current/NOTICE.md",
@@ -4626,7 +4625,27 @@
         "docs/development.md",
         "tests/skill_cli_replay.py"
       ]
+    },
+    {
+      "id": "terraform-identity",
+      "review": {
+        "path": "artifacts/research/2026-12-21/terraform-identity/review.json",
+        "sha256": "66139354bca202d2b677e3ace67344436a372dafbcb7d8317d97d75777e73c50"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/terraform-identity/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-terraform-generator-skill-md.json",
+        "included/improved/skills/terraform-generator-current/LICENSE",
+        "included/improved/skills/terraform-generator-current/NOTICE.md",
+        "included/improved/skills/terraform-generator-current/SKILL.md",
+        "included/improved/skills/terraform-generator-current/provenance/original-SKILL.md",
+        "included/improved/skills/terraform-generator-current/references/plan.md",
+        "included/improved/skills/terraform-generator-current/references/sample/main.tf",
+        "included/improved/skills/terraform-generator-current/references/sample/sample.tfvars.json",
+        "included/improved/skills/terraform-generator-current/references/sample/settings.tftest.hcl"
+      ]
     }
   ],
-  "history_sha256": "6b4bc7ad14ee96907b7a9baf22a0cdcfc9c5f9536001f1b6231488dd36280c61"
+  "history_sha256": "ca15542a0044695bd2fe63a5527e218f67653c38d5b229174b4311ca46373a77"
 }

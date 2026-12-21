@@ -1,0 +1,23 @@
+{
+  "repository": "akin-ozer/cc-devops-skills",
+  "pin": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+  "compared_revision": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+  "pinned_blobs": {
+    "LICENSE": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "devops-skills-plugin/skills/terraform-generator/SKILL.md": "6173516b76a8e1f99ca5964ac5fef7fba27a142c",
+    "devops-skills-plugin/skills/terraform-generator/assets/README.md": "f6a99b61e223dbc78e5838652c5c9fbf0310feba",
+    "devops-skills-plugin/skills/terraform-generator/assets/minimal-project/README.md": "a8fd61f108a6e9877ea5cb0ce8a7d985fbe17606",
+    "devops-skills-plugin/skills/terraform-generator/assets/minimal-project/main.tf": "cff5f10f706e3a297bc302e382fcb773babdd9e0",
+    "devops-skills-plugin/skills/terraform-generator/assets/minimal-project/outputs.tf": "9bd66d52f28aaa4d02a16e2436dbda7a2226fe2c",
+    "devops-skills-plugin/skills/terraform-generator/assets/minimal-project/terraform.tfvars.example": "c29f2028dcdbbb9ba824a15001f341ff858e17a1",
+    "devops-skills-plugin/skills/terraform-generator/assets/minimal-project/variables.tf": "e6326995ff04dfab06eda95000b0c7a74b8dddaa",
+    "devops-skills-plugin/skills/terraform-generator/assets/minimal-project/versions.tf": "159b1e519f8f814e7b15ab1224628f73f9c46ce2",
+    "devops-skills-plugin/skills/terraform-generator/references/common_patterns.md": "96ae2a12a86df20c5d726850ac6cf3296941786a",
+    "devops-skills-plugin/skills/terraform-generator/references/provider_examples.md": "c4ddbba1e26130b3baf2f9dce195eb960912e6a6",
+    "devops-skills-plugin/skills/terraform-generator/references/terraform_best_practices.md": "8cd3a8be177ce420d552f05ca4924c51f2f49133",
+    "devops-skills-plugin/skills/terraform-generator/scripts/check_feature_version_consistency.sh": "8fff6f48b29311ca7f566e58a8da13e78670754c",
+    "devops-skills-plugin/skills/terraform-generator/scripts/run_ci_checks.sh": "199e2597839e2766b4ba69ae4e0e4b42bb800ba3",
+    "devops-skills-plugin/skills/terraform-generator/tests/test_feature_version_consistency.sh": "d09defe64286d5651365b5928d330b79485d8518"
+  },
+  "scope": "All 14 upstream resources and the root Apache license remain byte-identical across the two Git trees."
+}
