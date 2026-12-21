@@ -266,7 +266,7 @@
         {"path": "artifacts/research/2026-11-13/makefile-standard-targets/review.json", "sha256": "67040e5a809f9baa77fefd0623b1f91953e2b97eb0c7f13386da9756700cbe3b"},
         {"path": "artifacts/research/2026-11-13/e2e-readiness/review.json", "sha256": "720f19fcd7a1cc3b075b930e835e2a6337027c74f453338493c7e36a6a6a7ea8"},
         {"path": "artifacts/research/2026-11-13/makefile-optimization/review.json", "sha256": "8652d340315d1e10c6e09b27ad7d92c208c3fa1193648e070baba3b79fdee8ae"},
-        {"path": "artifacts/research/2026-11-13/makefile-guide-contracts/review.json", "sha256": "6ee4fe76b6776d6775503351471a5e4ad7726b54e846695a24a42cc3ee36635d"},
+        {"path": "artifacts/research/2026-11-13/makefile-guide-contracts/review.json", "sha256": "e44519ecd41581480871aa836c8fcdb4400a0b8753237fc60447027b41c5f869"},
         {"path": "artifacts/research/2026-11-13/makefile-go/review.json", "sha256": "02e8aa2b038e20e5d99047a9080d1315c995b561404bcdf906f1f8a6b4f28eb0"},
         {"path": "artifacts/research/2026-11-13/makefile-project-wrappers/review.json", "sha256": "5a7522ca9714acda243949731007f39a1b8da516cc46feb744a0220487fc371b"},
         {"path": "artifacts/research/2026-11-25/ecc-testing-requalification/review.json", "sha256": "d7be0e096565bfc9122823d9a4e28c68877b63551f6d7364fd9df93abb966050", "scope": "Four current source packages, a late-response browser control and a completed-research inventory regression."},

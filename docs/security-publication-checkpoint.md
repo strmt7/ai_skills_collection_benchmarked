@@ -51,10 +51,12 @@ archived. Other source changes still invalidate the resource review.
 
 This historical preview used an attribution policy that has since been retired.
 For current publication, follow the [connector policy](../AGENTS.md).
-Original authorship mappings and messages must remain in the review
-record in `artifacts/research/2026-10-07/history-publication-review.json`;
-identity normalization is not evidence that the original human-labelled
-work was produced by an AI.
+The [public preview record](../artifacts/research/2026-10-07/history-publication-review.json)
+maps original commits to preview commits. Version 2 retains public GitHub
+attribution, dates and message digests. It omits copied messages, contact
+details and local backup paths. Earlier scan inventories refer to the original
+record digest. Changing a commit identity does not establish who wrote the code.
+This redaction affects the current snapshot only.
 
 Replacing public main with rewritten history requires a force-with-lease push
 and changes commit IDs. No such push has been made. The public v0.2.0 tag, old PR

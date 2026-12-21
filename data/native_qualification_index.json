@@ -4073,7 +4073,6 @@
       "sources": [
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
         "docs/research-secret-scan-coverage.md",
-        "docs/security-publication-checkpoint.md",
         "included/improved/skills/azure-files-directory/SKILL.md",
         "included/improved/skills/azure-files-directory/examples/inventory.py",
         "tests/fixtures/check_files_resume.py",
@@ -4221,7 +4220,6 @@
         "benchmarks/component-controls/backend/prepare_backend.py",
         "benchmarks/component-controls/backend/result.json",
         "benchmarks/component-controls/backend/run_backend_native.py",
-        "data/development_plan.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
         "tests/test_backend_control_evidence.py"
       ]
@@ -4476,16 +4474,6 @@
       ]
     },
     {
-      "id": "evidence-paths",
-      "review": {
-        "path": "artifacts/research/2026-12-21/evidence-paths/review.json",
-        "sha256": "74c8c1137a679942dfc8a370969edc9b6cb56b1530fdb8c8a3d16cb027f63e16"
-      },
-      "sources": [
-        "tests/test_published_evidence_paths.py"
-      ]
-    },
-    {
       "id": "docs-from-code",
       "review": {
         "path": "artifacts/research/2026-12-21/docs-from-code/review.json",
@@ -4645,7 +4633,20 @@
         "docs/development.md",
         "tests/skill_cli_replay.py"
       ]
+    },
+    {
+      "id": "evidence-minimization",
+      "review": {
+        "path": "artifacts/research/2026-12-21/evidence-minimization/review.json",
+        "sha256": "3d9ddd33e84730edf5e72f27fc31c15fc069e393dec614ff4a1309cfe64d04ae"
+      },
+      "sources": [
+        "data/development_plan.json",
+        "docs/security-publication-checkpoint.md",
+        "tests/test_published_evidence_paths.py",
+        "tests/test_hash_portability.py"
+      ]
     }
   ],
-  "history_sha256": "59ee4ae859129e3bd66f51bdc96470085a1238703a026ffdb6e5d2e14fec2f30"
+  "history_sha256": "e760d59e2f461aea29086073d48b5a6b91707e4506c05fa50163ca423c62a3a6"
 }

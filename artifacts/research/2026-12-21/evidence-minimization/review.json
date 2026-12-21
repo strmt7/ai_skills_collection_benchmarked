@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/development_plan.json",
+      "sha256": "572a71bea8100c52acf8cbb6a134c791e73c702271aa1b7a22f35ce26201b654"
+    },
+    {
+      "path": "docs/security-publication-checkpoint.md",
+      "sha256": "bb08c67ba1933db18418bc12bd99eabc6a2ef6acaf489ad41d09c0044a34a060"
+    },
+    {
+      "path": "tests/test_published_evidence_paths.py",
+      "sha256": "898be8bf6c82afe9afa51114bb3f4b057a22c2a94c7b9f425313790364766a83"
+    },
+    {
+      "path": "tests/test_hash_portability.py",
+      "sha256": "f38adff0cbbbfd26363f12d844a874b72ae7a97eb1dc9135718231f9b7034520"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "550a4891dea943fb092cc221317db37bb34448a3",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the public projection of all 62 historical commit mappings against the previous revision, including dates, public attribution and message digests.",
+    "Recomputed the matching checkout patterns and UTF-8 output digests from both Make database records. Verified that the other observations were unchanged.",
+    "Reproduced ten failing profile and metadata checks before the change. All 35 evidence and portability tests passed on Linux with Python 3.14.11 and hash-locked development dependencies. Ruff and mypy passed on both test modules."
+  ],
+  "scope": "Current evidence and publication format. Does not erase Git history, guarantee detection of all personal information or establish model performance."
+}

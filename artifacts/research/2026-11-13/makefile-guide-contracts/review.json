@@ -107,7 +107,7 @@
   },
   "artifacts": {
     "contracts.json": "fa66196285a06240ff7a0e33c64398af442a7bb6e92bff75a21c1a08ef6a8002",
-    "native-controls.json": "8ffc392f9efa97d65143305eb58a5a4182c5d08742e48a2d7eea9911adfb49ad",
+    "native-controls.json": "512a550590408dcc5db3b62eaa96cff71429baaf888fe3d562c796f93fbba35f",
     "component-control.py.txt": "1e0adb6ddc15de26f6327332b7aaa605cfbc174634df36d2bbc9994f7b369b65",
     "NOTICE.md": "0584816b9117419014bbfca0f94e35f80803d683685ce26720f6d40f40ca75ad",
     "primary-sources.json": "f1027f21344b8a6e26daa8811f5165e0a5a4b89e06453a6e40615d3841e41675"

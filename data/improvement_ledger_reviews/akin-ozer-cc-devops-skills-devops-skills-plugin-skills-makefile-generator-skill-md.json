@@ -1,5 +1,5 @@
 {
-  "base_phases_sha256": "d74f7811b9848d4bd73aba471a106406012204fba2ae0545e2f0d0900237f5d6",
+  "base_phases_sha256": "6652931ac61790405a14d23d2aabfe82146de2116e7249261bfd7854c2f2cf09",
   "phases": {
     "research": {
       "evidence": [
@@ -55,7 +55,7 @@
         {
           "path": "artifacts/research/2026-11-13/makefile-guide-contracts/review.json",
           "scope": "Five nonsecurity resource dispositions and 18 native correctness controls; no whole-package qualification or model efficacy.",
-          "sha256": "6ee4fe76b6776d6775503351471a5e4ad7726b54e846695a24a42cc3ee36635d"
+          "sha256": "e44519ecd41581480871aa836c8fcdb4400a0b8753237fc60447027b41c5f869"
         },
         {
           "path": "artifacts/research/2026-11-13/makefile-go/review.json",

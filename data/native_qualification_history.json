@@ -6998,6 +6998,7 @@
       "superseded_sources": [
         "AGENTS.md",
         "data/improved_skills_manifest.json",
+        "docs/security-publication-checkpoint.md",
         "tests/test_improvement_ledger.py"
       ]
     },
@@ -7240,6 +7241,7 @@
         "sha256": "a4b7b91f6a0fd8b258be4ac46c06d4e350ca8f5f6b48c9074edf28c39983b736"
       },
       "superseded_sources": [
+        "data/development_plan.json",
         "tests/test_published_evidence_paths.py"
       ]
     },
@@ -7352,6 +7354,15 @@
         ".github/workflows/offline-validation.yml",
         "docs/development.md",
         "tests/skill_cli_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/evidence-paths/review.json",
+        "sha256": "74c8c1137a679942dfc8a370969edc9b6cb56b1530fdb8c8a3d16cb027f63e16"
+      },
+      "superseded_sources": [
+        "tests/test_published_evidence_paths.py"
       ]
     }
   ]

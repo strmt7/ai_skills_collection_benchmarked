@@ -41,11 +41,12 @@ def _write_fixture(root: Path, mode_group_world: int) -> None:
     run_sh.chmod(base | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
 
 
-def test_sha256_tree_independent_of_umask_group_world_bits(tmp_path):
+@pytest.mark.parametrize("group_world", [0o060, 0o064])
+def test_sha256_tree_independent_of_umask_group_world_bits(tmp_path, group_world):
     a = tmp_path / "a"
     b = tmp_path / "b"
     _write_fixture(a, mode_group_world=0o044)  # 644 equivalent
-    _write_fixture(b, mode_group_world=0o060)  # 664 equivalent (what `berfarto54` sees)
+    _write_fixture(b, mode_group_world=group_world)
     assert build_catalog.sha256_tree(a) == build_catalog.sha256_tree(b)
 
 
