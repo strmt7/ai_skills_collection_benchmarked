@@ -56,7 +56,7 @@ function Get-ContextFailures($checks) {
     }
     'matched_prefix', 'matched_request_options', 'profile_skill_fixture'
     'profile_skill_addition', 'matched_disabled_profile_context', 'declared_intervention_only'
-    'host_countercontrol', 'native_command', 'native_cleanup', 'model_free_methods'
+    'host_countercontrol', 'host_shell_countercontrol', 'native_command', 'native_cleanup', 'model_free_methods'
     'declared_probe', 'declared_command_only', 'sources_unchanged'
   )
   $failed = [Collections.Generic.HashSet[string]]::new([StringComparer]::Ordinal)

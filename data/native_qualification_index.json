@@ -4109,9 +4109,7 @@
         "sha256": "2cf6351667f2539215110bf046acec1ddf7051d21df421fa196232e6412419c5"
       },
       "sources": [
-        "tools/_trial_rpc.py",
-        "tools/qualify_trial_context.py",
-        "tests/test_qualify_trial_context.py"
+        "tools/_trial_rpc.py"
       ]
     },
     {
@@ -4788,19 +4786,6 @@
       ]
     },
     {
-      "id": "windows-context-diagnostics",
-      "review": {
-        "path": "artifacts/research/2026-12-21/windows-context-diagnostics/review.json",
-        "sha256": "febdc6e941f3859d59ca0b677e66532531b8da44cffde7e56b5cf55091d78933"
-      },
-      "sources": [
-        "docs/native-benchmark-controller.md",
-        "tests/fixtures/baseline_console.ps1",
-        "tests/test_windows_baseline.py",
-        "tools/qualify_windows_baseline.ps1"
-      ]
-    },
-    {
       "id": "native-trial-paths",
       "review": {
         "path": "artifacts/research/2026-12-21/native-trial-paths/review.json",
@@ -4810,7 +4795,22 @@
         "tests/test_trial_context.py",
         "tools/_trial_context.py"
       ]
+    },
+    {
+      "id": "matched-shell-control",
+      "review": {
+        "path": "artifacts/research/2026-12-21/matched-shell-control/review.json",
+        "sha256": "ce62f6519a5e8e40a8fc92ad0c4d02bc395a4df235e3fde66f0605fb9cd8e3a0"
+      },
+      "sources": [
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_qualify_trial_context.py",
+        "tests/test_windows_baseline.py",
+        "tools/qualify_trial_context.py",
+        "tools/qualify_windows_baseline.ps1"
+      ]
     }
   ],
-  "history_sha256": "2b1bf4c76c53a109f3d935430b681344dc4264eaaf4dda38aaa3d6b120cc3a24"
+  "history_sha256": "222bb6e1ab3675ddd04df601eb31f90f76a5d83eb9454dc5b51b54146c8d8b5c"
 }

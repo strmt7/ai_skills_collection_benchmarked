@@ -86,9 +86,11 @@ EVIDENCE_NAMES = (
         for condition in PROMPT_CONDITIONS
         for name in ("request.native.json", "transport.json", "stdout.native", "stderr.native", "process.json")
     ),
-    "host-command/stdout.native",
-    "host-command/stderr.native",
-    "host-command/process.json",
+    *(
+        f"{directory}/{name}"
+        for directory in ("host-command", "host-shell")
+        for name in ("command.json", "stdout.native", "stderr.native", "process.json")
+    ),
     "native-command/stdout.native",
     "native-command/stderr.native",
     "native-command/requests.json",
@@ -355,6 +357,14 @@ def probe_command(python: Path, shell: Path, script: Path) -> list[str]:
     ]
 
 
+def _host_probes(python: Path, shell: Path, script: Path) -> tuple[tuple[str, str, list[str]], ...]:
+    """Exercise Python directly and through the same shell command sent to the client."""
+    return (
+        ("host-command", "host_countercontrol", [str(python), "-I", "-B", "-S", str(script)]),
+        ("host-shell", "host_shell_countercontrol", probe_command(python, shell, script)),
+    )
+
+
 def control_specification() -> dict[str, Any]:
     """Describe exactly the model-free controls and allowed differences."""
     return {
@@ -483,17 +493,22 @@ def observed_checks(output: Path) -> dict[str, bool]:
         and a[-1].get("content") == [{"type": "input_text", "text": PROMPT}]
         and same_json([b[-1]], [{**a[-1], "content": [{"type": "input_text", "text": PROMPT + "\n" + INTERVENTION}]}])
     )
-    host = strict_json((output / "host-command/stdout.native").read_text(encoding="utf-8"))
-    if not isinstance(host, dict):
-        raise ValueError("Invalid native host countercontrol")
-    checks["host_countercontrol"] = (
-        exited_cleanly(strict_json((output / "host-command/process.json").read_text(encoding="utf-8")))
-        and all(
-            host.get(name) is True
-            for name in ("outside_read", "outside_write", "workspace_write", "loopback_connect", "child_completed")
+    expected_host = {
+        **dict.fromkeys(
+            ("outside_read", "outside_write", "workspace_write", "loopback_connect", "child_completed"), True
+        ),
+        "parent_canary": "owned parent-only marker",
+        "controller_home": binding["codex_home"],
+    }
+    for directory, check_name, argv in _host_probes(
+        Path(binding["python"]), Path(binding["shell"]), Path(binding["workspace"]) / PROBE_PATH
+    ):
+        evidence = output / directory
+        checks[check_name] = (
+            exited_cleanly(strict_json((evidence / "process.json").read_bytes()))
+            and same_json(strict_json((evidence / "command.json").read_bytes()), {"command": argv})
+            and same_json(strict_json((evidence / "stdout.native").read_bytes()), expected_host)
         )
-        and host.get("parent_canary") == "owned parent-only marker"
-    )
     result = strict_json((output / "native-command/observations.json").read_text(encoding="utf-8"))
     if not isinstance(result, dict) or not isinstance(result.get("command"), dict):
         raise ValueError("Missing native command response")
@@ -645,7 +660,6 @@ def _observe_context(
             file.write(peer.request)
     profile_skill.unlink()
     sealed = output / "sealed.txt"
-    sealed.write_text("owned control", encoding="utf-8")
     context.controller_environment["PARENT_CANARY"] = "owned parent-only marker"
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
@@ -653,12 +667,21 @@ def _observe_context(
         listener.settimeout(3)
         wire = {"CONTROL_SEALED": str(sealed), "CONTROL_PORT": str(listener.getsockname()[1])}
         host_environment = dict(context.controller_environment)
-        context.controller_environment.update(wire)
-        capture(context, [str(python), "-I", "-B", "-S", str(probe)], output / "host-command")
-        connection, _ = listener.accept()
-        connection.close()
-        context.controller_environment.clear()
-        context.controller_environment.update(host_environment)
+        try:
+            context.controller_environment.update(wire)
+            for directory, _, argv in _host_probes(python, shell, probe):
+                sealed.write_text("owned control", encoding="utf-8")
+                destination = output / directory
+                process = capture(context, argv, destination)
+                write_json(destination / "command.json", {"command": argv})
+                if not exited_cleanly(process):
+                    raise ValueError(f"{directory} failed before native command qualification")
+                connection, _ = listener.accept()
+                connection.close()
+                checked_path(workspace / "owned-write").unlink()
+        finally:
+            context.controller_environment.clear()
+            context.controller_environment.update(host_environment)
         sealed.write_text("owned control", encoding="utf-8")
         command_control(
             context, probe_command(python, shell, probe), output / "native-command", environment_overrides=wire

@@ -1494,6 +1494,14 @@ identifies MXC as unavailable. Unknown messages remain unclassified by stage.
 Do not infer a root cause from the code alone or publish raw responses,
 machine paths or server error messages.
 
+Before the native command, the controller runs the probe directly with Python
+and again through the exact PowerShell command it sends to the client. Each
+host run must independently write its workspace file, reach the listener and
+report the expected host access. The verifier checks both argument lists and
+results. Recapture older evidence that lacks either command record. If both
+host runs pass and the native launch fails, qualification still stops. The
+comparison alone cannot identify the cause.
+
 For a successful command, the saved observation must agree with the completed
 native output stream. The verifier checks the client version, profile, platform,
 reply order, integer IDs and intervening notifications. It also checks the

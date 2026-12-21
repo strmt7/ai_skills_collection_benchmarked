@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "7ec55c09150583b5812df3e88e86b6bac154b282dc570b628033a21d869b0f89"
+    },
+    {
+      "path": "tests/fixtures/baseline_console.ps1",
+      "sha256": "cbdd1dfe5f79cddf24ddafca9100f20ac37e3892992e9f25a69e4a45fab841c9"
+    },
+    {
+      "path": "tests/test_qualify_trial_context.py",
+      "sha256": "5812760f7e0a32b1f5a743999744162814d8f927674605c492923a69126fbf76"
+    },
+    {
+      "path": "tests/test_windows_baseline.py",
+      "sha256": "b538bec5c6f8ad9c49125bd9a4cf96fbf96b076de7f2087fbcbcb0a53818e74e"
+    },
+    {
+      "path": "tools/qualify_trial_context.py",
+      "sha256": "cfdb5232ecdb4500fe0844d83d9ba7d2476f47ca738a7f04607a8d9dbea07259"
+    },
+    {
+      "path": "tools/qualify_windows_baseline.ps1",
+      "sha256": "b8561c0e2482c07bb7bdd8b94427614dd1f7f8327057de2e030ac68d40921c84"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "929b6ff03d353eeadf9f9005395313a202712683",
+  "model_invocations": 0,
+  "checks": [
+    "Verified both the direct Python probe and the exact PowerShell invocation used by the client on a disposable offline Windows worker. All prompt checks passed. Only native_command failed with 0xC0000142. The worker was stopped.",
+    "Exercised command substitution, process failure, incomplete cleanup, invalid types, changed home, incomplete child execution and unexpected output separately for both host controls.",
+    "Passed 464 related tests on Windows. Ruff checks, formatting and mypy passed on the three changed Python files."
+  ],
+  "scope": "Anonymous native context controls only. No signed-in model trial or performance qualification."
+}

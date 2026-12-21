@@ -89,17 +89,29 @@ def observation(tmp_path):
         put(condition + "-prompt/request.native.json", native)
         put(condition + "-prompt/transport.json", {"listener_stopped": True, "rejected_requests": 0})
         put(condition + "-prompt/process.json", process)
-    put(
-        "host-command/stdout.native",
-        {
-            **{
-                key: True
-                for key in ("outside_read", "outside_write", "workspace_write", "loopback_connect", "child_completed")
+    for directory, argv in (
+        ("host-command", [str(python), "-I", "-B", "-S", str(workspace / controls.PROBE_PATH)]),
+        ("host-shell", controls.probe_command(python, shell, workspace / controls.PROBE_PATH)),
+    ):
+        put(f"{directory}/command.json", {"command": argv})
+        put(
+            f"{directory}/stdout.native",
+            {
+                **{
+                    key: True
+                    for key in (
+                        "outside_read",
+                        "outside_write",
+                        "workspace_write",
+                        "loopback_connect",
+                        "child_completed",
+                    )
+                },
+                "parent_canary": "owned parent-only marker",
+                "controller_home": str(home),
             },
-            "parent_canary": "owned parent-only marker",
-        },
-    )
-    put("host-command/process.json", process)
+        )
+        put(f"{directory}/process.json", process)
     version = json.loads((controls.ROOT / "toolchains/bootstrap/codex.json").read_bytes())["version"]
     init = {
         "id": 1,
@@ -513,6 +525,33 @@ def test_consistently_rehashed_wrong_command_still_fails_behavioral_recheck(obse
     record["evidence_sha256"]["native-command/requests.json"] = controls.digest(path / "native-command/requests.json")
     put("qualification.json", record)
     assert controls.check(path)["ok"] is False
+
+
+@pytest.mark.parametrize(
+    ("directory", "check"), [("host-command", "host_countercontrol"), ("host-shell", "host_shell_countercontrol")]
+)
+@pytest.mark.parametrize(
+    ("file", "field", "value"),
+    [
+        ("command.json", "command", ["unrelated"]),
+        ("process.json", "exit_code", -1073741502),
+        ("process.json", "job_active_processes_after_cleanup", 1),
+        ("stdout.native", "outside_write", 1),
+        ("stdout.native", "controller_home", None),
+        ("stdout.native", "child_completed", False),
+        ("stdout.native", "unexpected", True),
+    ],
+)
+def test_host_probe_replay_requires_exact_command_and_effects(observation, directory, check, file, field, value):
+    path, _, put = observation
+    relative = f"{directory}/{file}"
+    assert relative in controls.EVIDENCE_NAMES
+    record = json.loads((path / relative).read_bytes())
+    record[field] = value
+    put(relative, record)
+    results = controls.observed_checks(path)
+    assert results[check] is False
+    assert results["native_command"] is True
 
 
 @pytest.mark.parametrize("stdout", ["", "MXC launch failed", json.dumps(controls.EXPECTED_COMMAND)])

@@ -104,6 +104,7 @@ if ($args[1] -eq 'tools/qualify_trial_context.py') {
         if ($env:CASE -eq 'capture-drift') { Add-Content $file ' ' }
         if ($env:CASE -eq 'capture-invalid') { 'private-host'; exit 1 }
         if ($env:CASE -eq 'capture-combined') {
+            $context.checks.host_shell_countercontrol=$false
             $context.checks.matched_disabled_profile_context=$false
             $context.checks.profile_skill_addition=$false
             $context.checks.matched_prefix=$false
