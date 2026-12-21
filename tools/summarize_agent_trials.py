@@ -41,6 +41,7 @@ from _trial_grading_process import (
 from _trial_manifest import read_grading_manifest, validate_grade_checks
 from _trial_prompt import verify_prompt
 from _trial_protocol import validate_declaration
+from _trial_report_cli import REPORT_ERRORS, ReportParser, diagnostic
 from _trial_signin import SigninAdmissionError, verify_failed_signin_admission
 from _trial_transcript import parse_events, strict_json
 from _trial_workspace_changes import workspace_changes
@@ -1214,7 +1215,7 @@ def build_parser() -> argparse.ArgumentParser:
     argparse.ArgumentParser
         Parser for trial inputs, report destination, check mode, charts and bytecode transports.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = ReportParser(prog=Path(__file__).name, description=__doc__, allow_abbrev=False)
     parser.add_argument("--protocol", type=Path, required=True)
     parser.add_argument("--trials", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
@@ -1277,8 +1278,15 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
         return 0
-    except (OSError, ValueError, KeyError, TypeError, ImportError, zipfile.BadZipFile) as exc:
-        print(json.dumps({"valid": False, "errors": [str(exc)]}))
+    except REPORT_ERRORS as exc:
+        print(
+            json.dumps(
+                {
+                    "valid": False,
+                    "errors": [diagnostic(exc, "Check the protocol, retained attempts and generated report.")],
+                }
+            )
+        )
         return 1
 
 

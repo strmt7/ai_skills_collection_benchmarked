@@ -14,6 +14,7 @@ from _lib_b.hashing import sha256_file
 from _trial_comparisons import TOKEN_KEYS
 from _trial_declarations import declared_task_signatures
 from _trial_plan import read_plan
+from _trial_report_cli import REPORT_ERRORS, ReportParser, diagnostic
 from _trial_summary import aggregate, fraction, summarize_planned_order
 from summarize_agent_trials import summarize
 
@@ -420,7 +421,10 @@ def build_parser() -> argparse.ArgumentParser:
     ArgumentParser
         Parser requiring the frozen plan path.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = ReportParser(prog=Path(__file__).name, description=__doc__, allow_abbrev=False)
+    parser.add_argument(
+        "--verify-only", action="store_true", help="Run all requested checks and print only status and plan digests."
+    )
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument(
         "--expect-plan-sha256", help="Require the exact plan digest captured before collecting outcomes."
@@ -472,8 +476,14 @@ def main(argv: list[str] | None = None) -> int:
             result["cache_breakdown"] = _cache_breakdown(result["tasks"])
         if k is not None:
             result["attempt_subsets"] = _attempt_subsets(result["tasks"], k)
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        print(json.dumps({"ok": False, "error": str(exc)}, indent=2))
+        if args.verify_only:
+            result = {"plan_sha256": result["plan_sha256"]}
+    except REPORT_ERRORS as exc:
+        print(
+            json.dumps(
+                {"ok": False, "error": diagnostic(exc, "Check the plan, protocols and retained attempts.")}, indent=2
+            )
+        )
         return 1
     print(json.dumps({"ok": True, **result}, indent=2))
     return 0

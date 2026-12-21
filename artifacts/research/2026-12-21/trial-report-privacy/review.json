@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "41cc48b93cefabd11ca9e115d9e08ee06e3333a4761d1ef2e1dbaf656eecedae"
+    },
+    {
+      "path": "tests/test_analyze_paired_task_outcomes.py",
+      "sha256": "7dfef980fdd8f0ba0eb496dd8cd22c48c05714ba648b64c073b5f3e899e5cc5d"
+    },
+    {
+      "path": "tests/test_trial_report_privacy.py",
+      "sha256": "f9380dd923e6d229ad239332e96d3eab50cb7e395ef1df75583cb27d3c104b32"
+    },
+    {
+      "path": "tools/_trial_report_cli.py",
+      "sha256": "fd35395e6ac3f89f31f031241a78c83fedb3766299833f6f3c085dd37ef7d8d0"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "sha256": "4d9279d27b47812c074e6cafe6b00e9c7e96e0e1aff636a9494f70c4cc90b976"
+    },
+    {
+      "path": "tools/summarize_agent_trials.py",
+      "sha256": "680c621dc0c34d61655228733e34631e17fd78a02b8f2b281de7d49e85077981"
+    },
+    {
+      "path": "tools/summarize_multi_task_trials.py",
+      "sha256": "11ede98f39a9bb31f8e060109de7fbf604e17812f3b8d500177e799b5a29a34d"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "a6c87de46cfb3f3d4ec2ab6d9514b6cdd7f1ad90",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced 16 failing cases on the previous commands covering missing paths, argument errors, exception data and verification mode.",
+    "Ran 353 local tests across the reporting commands, including subprocess checks with synthetic malformed records and injected archive failures. Verified digest-only output for successful multi-task and paired checks.",
+    "Revalidated nine historical development attempts using the single-task report check. Replayed the existing multi-task plan with its pinned digest and verification-only output."
+  ],
+  "scope": "Expected command diagnostics and selected successful output. Does not cover shell or external logs, arbitrary exceptions, report file contents or historical repository privacy. No new model results."
+}

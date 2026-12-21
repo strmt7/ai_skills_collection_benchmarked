@@ -3418,7 +3418,8 @@
         "tests/test_native_trial_runner.py",
         "tools/qualify_native_trial_boundary.py",
         "tools/run_agent_trial.py",
-        "tools/run_swe_skills_trial.py"
+        "tools/run_swe_skills_trial.py",
+        "tools/summarize_agent_trials.py"
       ]
     },
     {
@@ -6471,6 +6472,7 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_agent_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
     },
@@ -6483,6 +6485,7 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_agent_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
     },
@@ -6495,6 +6498,7 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_agent_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
     },
@@ -6653,6 +6657,7 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_agent_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
     },
@@ -6856,6 +6861,7 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_agent_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
     },
@@ -7276,6 +7282,18 @@
         "docs/agent-trial-protocol.md",
         "tests/test_audit_trial_partitions.py",
         "tools/audit_trial_partitions.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/holdout-plan/review.json",
+        "sha256": "3d01e5ebda2979a41a3101f4b3b4dbdcabe655c1910b433cdbcd675935369acf"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/summarize_multi_task_trials.py"
       ]
     }
   ]

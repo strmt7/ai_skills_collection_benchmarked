@@ -350,6 +350,12 @@ def test_cli_revalidates_real_report_fixture_and_binds_the_plan(matched, version
     assert len(compact.splitlines()) == 1 and len(compact) < len(full)
     assert result["ok"] is True
     assert result["plan_sha256"] == digest
+    assert target.main([*args, "--compact", "--verify-only"]) == 0
+    assert json.loads(capsys.readouterr().out) == {
+        "ok": True,
+        "plan_sha256": digest,
+        "analysis_plan_sha256": hashlib.sha256(choices.read_bytes()).hexdigest(),
+    }
     assert result["analysis_plan_sha256"] == hashlib.sha256(choices.read_bytes()).hexdigest()
     for pair in result.get("comparisons", [result]):
         assert pair["snapshot_sensitivity"]["uncertain_pairs"] == 1 - pair["reported_snapshot_pairs"]["same"]

@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from _paired_interval import binomial_upper as _binomial_upper
+from _trial_report_cli import REPORT_ERRORS, ReportParser, diagnostic
 from _trial_summary import fraction
 from _trial_transcript import strict_json
 from plan_paired_task_power import probability
@@ -467,7 +468,10 @@ def build_parser() -> argparse.ArgumentParser:
     argparse.ArgumentParser
         Parser for the multi-task trial plan and the recorded analysis plan.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = ReportParser(prog=Path(__file__).name, description=__doc__, allow_abbrev=False)
+    parser.add_argument(
+        "--verify-only", action="store_true", help="Run all requested checks and print only status and plan digests."
+    )
     parser.add_argument("--plan", type=Path, required=True, help="Multi-task trial plan")
     parser.add_argument("--analysis-plan", type=Path, required=True, help="Recorded statistical analysis choices")
     parser.add_argument("--compact", action="store_true", help="Emit the same JSON fields without layout whitespace")
@@ -501,8 +505,13 @@ def main(argv: list[str] | None = None) -> int:
         if args.analysis_plan.read_bytes() != raw:
             raise ValueError("Analysis plan changed during verification")
         result["analysis_plan_sha256"] = hashlib.sha256(raw).hexdigest()
-    except (OSError, ValueError, KeyError, TypeError, UnicodeError) as exc:
-        result = {"ok": False, "error": str(exc)}
+        if args.verify_only:
+            result = {key: result[key] for key in ("plan_sha256", "analysis_plan_sha256")}
+    except REPORT_ERRORS as exc:
+        result = {
+            "ok": False,
+            "error": diagnostic(exc, "Check the analysis plan, matched conditions and scored outcomes."),
+        }
     else:
         result = {"ok": True, **result}
     print(

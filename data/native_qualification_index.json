@@ -1485,8 +1485,7 @@
         "tests/test_trial_setup_accounting.py",
         "tests/test_windows_trial_process.py",
         "tools/_trial_execution_evidence.py",
-        "tools/_windows_trial_process.py",
-        "tools/summarize_agent_trials.py"
+        "tools/_windows_trial_process.py"
       ]
     },
     {
@@ -4522,16 +4521,28 @@
         "sha256": "3d01e5ebda2979a41a3101f4b3b4dbdcabe655c1910b433cdbcd675935369acf"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
-        "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_audit_trial_partitions.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/_trial_plan.py",
+        "tools/audit_trial_partitions.py"
+      ]
+    },
+    {
+      "id": "trial-report-privacy",
+      "review": {
+        "path": "artifacts/research/2026-12-21/trial-report-privacy/review.json",
+        "sha256": "64875e6a636bfc2d572d838b28a47ca1be7821ca29b7d98c56b8d219a7b142c8"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_trial_report_privacy.py",
+        "tools/_trial_report_cli.py",
         "tools/analyze_paired_task_outcomes.py",
-        "tools/audit_trial_partitions.py",
+        "tools/summarize_agent_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
     }
   ],
-  "history_sha256": "06465787e579e3c6fb31fa2d1640b7c55ed0c05a3f61de9e6f473b04a5fb7d07"
+  "history_sha256": "bbf7ed8b73d41e42ed91d63c1c738b266a5abb3c858492f4b623b9a7df0a827f"
 }

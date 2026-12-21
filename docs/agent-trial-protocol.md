@@ -542,8 +542,21 @@ Use the original plan digest in the analysis plan's `trial_plan_sha256` and
 replace PLAN_DIGEST below with that same value.
 
 ```bash
-python tools/summarize_multi_task_trials.py --plan plan.json --expect-plan-sha256 PLAN_DIGEST
+python tools/summarize_multi_task_trials.py --plan plan.json --expect-plan-sha256 PLAN_DIGEST --verify-only
 ```
+
+Use `--verify-only` on the multi-task summary or paired analysis when
+checking private evidence in an environment that retains console output.
+Both run the requested checks. Successful output contains `ok` and
+`plan_sha256`. Paired analysis also returns `analysis_plan_sha256`.
+Review digests before sharing them. Omit the option for full results in a
+private environment. The `--compact` option changes whitespace only.
+
+The single-task command writes reports by default. Use `--check` with
+existing reports to verify them without writing new ones. These three
+commands use fixed diagnostics for expected input and reporting failures.
+Run them privately with neutral filenames. Shell history, job configuration,
+external tooling and unexpected crashes can still reveal details.
 
 Both the pinned summary and paired analysis reject changed plan bytes
 before opening any protocol or results. Keep full summaries, diagnostics,
