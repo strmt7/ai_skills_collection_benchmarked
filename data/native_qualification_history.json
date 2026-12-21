@@ -7225,6 +7225,7 @@
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_audit_trial_partitions.py",
+        "tests/test_plan_paired_task_power.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/audit_trial_partitions.py",
         "tools/plan_paired_task_power.py"
@@ -7634,7 +7635,8 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
-        "tools/analyze_paired_task_outcomes.py"
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/plan_paired_task_power.py"
       ]
     },
     {
@@ -7729,6 +7731,15 @@
       "superseded_sources": [
         "docs/installation.md",
         "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/joint-snapshot-sensitivity/review.json",
+        "sha256": "506eca7994f2b1aa9ab2f45708ba0347565464dc52f1b93188d69c0423ad561a"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md"
       ]
     }
   ]

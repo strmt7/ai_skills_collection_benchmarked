@@ -689,6 +689,38 @@ For example, changing only `--minimum-observed-gain` to `0.15` above gives
 a joint probability between 0% and 3.52%. Choose the decision rule, task
 count and assumptions before looking at outcomes.
 
+### Can the study demonstrate the planned gain?
+
+Before committing to a sample size, use `--decision-table` to check the
+best possible outcome against each baseline. For example, consider 12
+independent tasks, two prespecified comparisons, a two-sided family
+significance level of 0.05 and a five-percentage-point requirement for
+both the observed gain and the population margin.
+
+```bash
+python tools/plan_paired_task_power.py --tasks 12 --comparisons 2 --candidate-only 0.20 --baseline-only 0.10 --second-baseline 0.30 0.20 --minimum-observed-gain 0.05 --minimum-population-gain 0.05 --decision-table
+```
+
+Read `decision_table.minimum_candidate_only_by_baseline_only` by index,
+starting at zero. A win means only the candidate passes a task. A loss
+means only the baseline passes. Both kinds of ties count toward the 12 tasks.
+
+| Losses against one baseline | Minimum wins needed against it |
+| --- | --- |
+| 0 | 10 |
+| 1 | 11 |
+| 2 or more | Impossible (`null`) |
+
+Here `maximum_baseline_passes` is 2. If either baseline passes three tasks,
+even a perfect candidate can win at most nine against that baseline. A
+`null` maximum means no outcome can meet all selected criteria. These limits
+depend on the design, independently of the hypothetical probabilities
+used to calculate power. Apply the same table separately to both controls.
+
+Use the table to plan a new study. Preserve frozen task sets, thresholds
+and stopping rules. Never remove observed ties, losses or easy tasks to
+make the target attainable.
+
 ### When the same candidate run is scored against both controls
 
 If you can justify a hypothetical candidate pass rate, add

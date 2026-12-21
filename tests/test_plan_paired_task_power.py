@@ -541,3 +541,55 @@ def test_large_one_directional_scenario_preserves_probability_mass() -> None:
     # With no losses, six or more wins reject at two-sided alpha .05.
     expected = 1 - sum(math.comb(1000, k) for k in range(6)) / 2**1000
     assert power(1000, Decimal("0.5"), Decimal(0), Fraction(1, 20)) == pytest.approx(expected, abs=1e-15)
+
+
+@pytest.mark.parametrize("direction", ["greater", "two-sided"])
+@pytest.mark.parametrize("margin", [None, "0.05"])
+def test_decision_table_matches_every_analyzer_outcome(capsys, direction, margin):
+    n = 20
+    args = [
+        "--tasks",
+        "20",
+        "--comparisons",
+        "2",
+        "--candidate-only",
+        "0.20",
+        "--baseline-only",
+        "0.10",
+        "--minimum-observed-gain",
+        "0.21",
+        "--alternative",
+        direction,
+    ]
+    if margin:
+        args.extend(["--minimum-population-gain", margin])
+    assert main(args) == 0
+    original = json.loads(capsys.readouterr().out)
+    assert main([*args, "--decision-table"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    table = report.pop("decision_table")
+    assert report == original
+    thresholds = table["minimum_candidate_only_by_baseline_only"]
+    assert len(thresholds) == n + 1
+    possible = []
+    for losses, threshold in enumerate(thresholds):
+        for wins in range(n - losses + 1):
+            qualifies = wins - losses >= 5 and exact_p_value(wins, losses, direction) <= Fraction(1, 40)
+            if margin:
+                lower, _ = paired_difference_interval(wins, losses, n, Fraction(1, 20), 2)
+                qualifies = qualifies and lower > Fraction(margin)
+            assert (threshold is not None and wins >= threshold) == qualifies
+            if qualifies:
+                possible.append(n - wins)
+    assert table["maximum_baseline_passes"] == max(possible)
+
+
+def test_decision_table_distinguishes_impossibility_from_zero_probability(capsys):
+    args = ["--candidate-only", "0", "--baseline-only", "0", "--comparisons", "2", "--decision-table"]
+    for n, threshold in [(6, None), (7, 7)]:
+        assert main([*args, "--tasks", str(n)]) == 0
+        result = json.loads(capsys.readouterr().out)
+        assert result["favorable_probability"] == 0
+        table = result["decision_table"]
+        assert table["minimum_candidate_only_by_baseline_only"] == [threshold] + [None] * n
+        assert table["maximum_baseline_passes"] == (None if n == 6 else 0)

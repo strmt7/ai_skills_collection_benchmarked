@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "9ea6a42c6eca265a875d478ff700fc0123092ef562c13880e0a95a7119054ee6"
+    },
+    {
+      "path": "tests/test_plan_paired_task_power.py",
+      "sha256": "ffa244b6a0a169210e917701036c72042731f3d82702873e6d1d63a923119269"
+    },
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "sha256": "443ba685c0c1de755cde1064731630fc3af29819a14116b0249282facff6c700"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "8a1929a70988e6a1d073bd4a3c8cd4211c991d62",
+  "model_invocations": 0,
+  "checks": [
+    "Compared the reported thresholds with every valid win and loss count at 20 tasks for two alternatives with and without a population margin. All 924 comparisons agreed with the outcome analyzer. The optional report preserved all original probability fields.",
+    "Recomputed the 12-task documentation example using rational binomial sums and bisection on the fixed dyadic interval grid. All 91 outcomes agreed with the analyzer and the table. The only qualifying pairs of wins and losses were (10,0), (11,0), (11,1) and (12,0). The maximum baseline pass count was two.",
+    "Distinguished an impossible outcome at six tasks from a possible outcome with zero assumed probability at seven. The planner and analyzer suites passed 264 tests. Ruff and mypy passed."
+  ],
+  "scope": "Prospective design calculations only. No model outcomes, task selection changes or trial admission."
+}

@@ -4284,16 +4284,6 @@
       ]
     },
     {
-      "id": "paired-partitions",
-      "review": {
-        "path": "artifacts/research/2026-12-21/paired-partitions/review.json",
-        "sha256": "74147fe537635a8b7c17494087fe74c9595af37ca6d918abbadb99de848e9dc2"
-      },
-      "sources": [
-        "tests/test_plan_paired_task_power.py"
-      ]
-    },
-    {
       "id": "investor-writing",
       "review": {
         "path": "artifacts/research/2026-12-21/investor-writing/review.json",
@@ -4744,8 +4734,7 @@
         "sha256": "a63412e0c7f44bc12b338185c09f3a640168c67f361da44efff6171244ddabfb"
       },
       "sources": [
-        "tools/_paired_interval.py",
-        "tools/plan_paired_task_power.py"
+        "tools/_paired_interval.py"
       ]
     },
     {
@@ -4755,7 +4744,6 @@
         "sha256": "506eca7994f2b1aa9ab2f45708ba0347565464dc52f1b93188d69c0423ad561a"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tools/analyze_paired_task_outcomes.py"
       ]
@@ -4846,7 +4834,19 @@
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "paired-decision-table",
+      "review": {
+        "path": "artifacts/research/2026-12-21/paired-decision-table/review.json",
+        "sha256": "c27acf0992f9c3fc1ffa50d2928e27a20a25e779282fe87e3c35ef4c67dbe922"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_plan_paired_task_power.py",
+        "tools/plan_paired_task_power.py"
+      ]
     }
   ],
-  "history_sha256": "f64cbe048d2a16e67dbd3ec126a21f1635ff785714c20e1d803bd06b9f5e4cb0"
+  "history_sha256": "d1a53cfc0d68949ca0e9b92981b6ccb5624dcb5e5b1985f05a55a79cf142bcdd"
 }

@@ -268,6 +268,23 @@ def _combined_limits(limits: list[int], alpha: Fraction, alternative: str, minim
     return combined
 
 
+def _decision_table(limits: list[int]) -> dict[str, object]:
+    """Invert exact loss limits into minimum wins for each possible loss count."""
+    thresholds: list[int | None] = [None] * len(limits)
+    # Each win count covers a prefix of losses. Visit each newly covered loss once.
+    covered = -1
+    for wins, limit in enumerate(limits):
+        for losses in range(covered + 1, limit + 1):
+            thresholds[losses] = wins
+        covered = max(covered, limit)
+    # A perfect candidate ties on all baseline passes and wins every other task.
+    minimum = thresholds[0]
+    return {
+        "minimum_candidate_only_by_baseline_only": thresholds,
+        "maximum_baseline_passes": None if minimum is None else len(limits) - 1 - minimum,
+    }
+
+
 def _margin_probability(limits: list[int], wins: Fraction, losses: Fraction) -> float:
     """Integrate over the multinomial task outcomes by conditioning on the wins."""
     n = len(limits) - 1
@@ -373,6 +390,11 @@ def build_parser() -> argparse.ArgumentParser:
         type=probability,
         help="With --second-baseline, condition joint bounds on a hypothesized common candidate pass rate",
     )
+    parser.add_argument(
+        "--decision-table",
+        action="store_true",
+        help="Show the minimum candidate-only passes for each baseline-only count under all selected criteria",
+    )
     parser.add_argument("--alternative", choices=("two-sided", "greater"), default="two-sided")
     return parser
 
@@ -460,6 +482,13 @@ def main(argv: list[str] | None = None) -> int:
         result["minimum_population_gain"] = str(args.minimum_population_gain)
         result["lower_bound_exceeds_margin_probability"] = first_margin
         result["favorable_and_margin_probability"] = first_joint
+    if args.candidate_pass_rate is not None or (args.decision_table and args.minimum_population_gain is None):
+        unrestricted = list(range(args.tasks, -1, -1))
+        favorable_limits = _combined_limits(unrestricted, adjusted, args.alternative, minimum)
+    if args.decision_table:
+        result["decision_table"] = _decision_table(
+            favorable_limits if args.minimum_population_gain is None else combined
+        )
     if args.second_baseline:
         second_candidate, second_baseline = args.second_baseline
         second_total, second_favorable = _probabilities(
@@ -481,8 +510,7 @@ def main(argv: list[str] | None = None) -> int:
             result["both_margin_probability_bounds"] = _joint_bounds(first_margin, other_margin)
             result["both_favorable_and_margin_bounds"] = _joint_bounds(first_joint, other_joint)
         if args.candidate_pass_rate is not None:
-            unrestricted = list(range(args.tasks, -1, -1))
-            criteria = {"both_favorable_bounds": _combined_limits(unrestricted, adjusted, args.alternative, minimum)}
+            criteria = {"both_favorable_bounds": favorable_limits}
             if args.minimum_population_gain is not None:
                 criteria["both_margin_probability_bounds"] = limits
                 criteria["both_favorable_and_margin_bounds"] = combined
