@@ -210,3 +210,86 @@ def test_holdout_dependence_is_separate_from_development_exposure(tmp_path):
     incomplete = target.audit(write_manifest(tmp_path, [first, second]))
     assert incomplete["status"] == "incomplete"
     assert incomplete["within_holdout_overlaps"] == report["within_holdout_overlaps"]
+
+
+def test_cli_summarizes_every_match_without_printing_private_data(tmp_path, capsys):
+    entries = [
+        make_entry(tmp_path, f"private-{i}", partition, {"private.py": "d" * 64}, ["private-source"])
+        for i, partition in enumerate(("holdout", "development", "holdout", "development", "holdout"))
+    ]
+    path = write_manifest(tmp_path, entries)
+    private = target.audit(path)
+    assert len(private["potential_overlaps"]) == 6
+    assert len(private["within_holdout_overlaps"]) == 3
+    for limit in (None, 0, 1, 10):
+        options = [] if limit is None else ["--example-limit", str(limit)]
+        assert target.main(["--manifest", str(path), *options]) == 0
+        captured = capsys.readouterr()
+        assert not captured.err
+        assert "private" not in captured.out
+        assert "d" * 64 not in captured.out
+        report = json.loads(captured.out)
+        assert report["status"] == private["status"] == "overlap"
+        assert report["manifest_sha256"] == private["manifest_sha256"]
+        for key, count, first in (("potential_overlaps", 6, [2, 1]), ("within_holdout_overlaps", 3, [1, 3])):
+            group = report[key]
+            assert group["matching_pairs"] == count
+            assert group["reason_counts"] == dict.fromkeys(
+                ["shared_declared_group", "same_declared_workspace", "input_content_subset"], count
+            )
+            assert len(group["examples"]) == min(count, limit or 0)
+            if limit:
+                assert group["examples"][0]["manifest_rows"] == first
+                assert group["examples"][0]["reasons"] == private[key][0]["reasons"]
+
+
+@pytest.mark.parametrize("case", ["missing_manifest", "missing_record", "invalid_json", "too_deep"])
+def test_cli_errors_do_not_echo_filesystem_or_manifest_data(tmp_path, capsys, case):
+    path = tmp_path / "private-manifest.json"
+    if case == "missing_record":
+        entry = make_entry(tmp_path, "private-task", "development", {"a": "a" * 64}, ["one"])
+        (tmp_path / entry["protocol"]).unlink()
+        path = write_manifest(tmp_path, [entry])
+    elif case == "invalid_json":
+        path.write_text("private-input", encoding="utf-8")
+    elif case == "too_deep":
+        path.write_text("[" * 4000 + "]" * 4000, encoding="utf-8")
+    assert target.main(["--manifest", str(path)]) == 1
+    captured = capsys.readouterr()
+    assert not captured.err
+    assert "private" not in captured.out
+    assert tmp_path.name not in captured.out
+    assert json.loads(captured.out)["ok"] is False
+
+
+@pytest.mark.parametrize("value", ["-1", "101", "private-value"])
+def test_cli_refuses_invalid_example_limits_without_echoing_arguments(capsys, value):
+    with pytest.raises(SystemExit) as exc:
+        target.main(["--manifest", "private-manifest", "--example-limit", value])
+    assert exc.value.code == 2
+    assert "private" not in capsys.readouterr().err
+
+
+def test_counts_include_reasons_that_first_appear_after_example_limit(tmp_path):
+    entries = [
+        make_entry(tmp_path, "same", "development", {"a": "a" * 64}, ["family"]),
+        make_entry(tmp_path, "other", "holdout", {"b": "b" * 64}, ["family"]),
+        make_entry(tmp_path, "same", "holdout", {"a": "a" * 64}, ["independent"]),
+    ]
+    report = target.audit(write_manifest(tmp_path, entries), example_limit=1)
+    group = report["potential_overlaps"]
+    assert group["matching_pairs"] == 2
+    assert group["examples"] == [{"manifest_rows": [1, 2], "reasons": ["shared_declared_group"]}]
+    assert group["reason_counts"] == {
+        "shared_declared_group": 1,
+        "same_task_id": 1,
+        "same_declared_task": 1,
+        "same_declared_workspace": 1,
+        "input_content_subset": 1,
+    }
+
+
+@pytest.mark.parametrize("limit", [True, -1, 101, 2.5])
+def test_summary_api_rejects_invalid_limits_before_reading(tmp_path, limit):
+    with pytest.raises(ValueError, match="Example limit"):
+        target.audit(tmp_path / "absent", example_limit=limit)

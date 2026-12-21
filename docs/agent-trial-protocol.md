@@ -519,6 +519,19 @@ for material that must remain hidden. A public digest can record a commitment
 without publishing a private holdout; a digest alone does not prove when the
 material was created or who had access to it.
 
+The command reports counts without task IDs or paths. Each overlap group
+contains `matching_pairs`, `reason_counts` and `examples`. A pair counts
+once but can have multiple reasons. Add `--example-limit 5` for the first
+five matches per group. `manifest_rows` gives one-based positions in the
+manifest's `tasks` array, with development first for cross-partition pairs.
+The limit accepts 0 to 100 and never changes the counts or status.
+
+Keep row examples and detailed diagnostics private. If you need every pair,
+the Python function `audit(path)` retains the full lists of task IDs and may
+raise exceptions containing local paths. For the compact command format
+use `audit(path, example_limit=0)`. Review the manifest digest and counts
+before sharing them, especially for small or confidential studies.
+
 Read `potential_overlaps` for development exposure and `within_holdout_overlaps`
 for pairs of holdout tasks that may share evidence. Review both before counting
 tasks as independent. Either list can trigger `overlap` when both partitions

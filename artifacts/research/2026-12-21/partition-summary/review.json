@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "30ab647bddaaf59c77e09bcf71c4d7a67b5476f4084647010de0d8441217f04c"
+    },
+    {
+      "path": "tests/test_audit_trial_partitions.py",
+      "sha256": "137a1d2ebfc45aa37698879b5076a42c757b420e4003fc5e2e31938a48d0ec6d"
+    },
+    {
+      "path": "tools/audit_trial_partitions.py",
+      "sha256": "a84404155bfbcaacdadb884750e8035b6cd36737c108448e453e8d37a82dacda"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "ef4d10ec13778c09e18f875301e37e6a71a7a794",
+  "model_invocations": 0,
+  "tests": [
+    "tests/test_audit_trial_partitions.py",
+    "tests/test_trial_declarations.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_paired_usage_example.py"
+  ],
+  "windows": {
+    "passed": 292
+  },
+  "checks": [
+    "Verified the command reports aggregate match and reason counts without echoing task identifiers, input digests, operating system paths or invalid argument values in the tested cases.",
+    "Compared the full private report with compact reports on 150 development tasks and 150 holdout tasks. All shared the workspace and group. Matching labels and briefs were reused across the two partitions only for corresponding tasks.",
+    "Counted all 22500 cross-partition matches and 11175 within-holdout matches with both zero and three example rows per group. Only 150 cross-partition pairs shared an identifier and complete declaration.",
+    "The public manifest remains incomplete with no holdout tasks."
+  ],
+  "scope": "Synthetic audit controls only. Review aggregate counts and the manifest digest before disclosure. The private Python report retains task IDs. No benchmark tasks were scored."
+}

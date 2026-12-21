@@ -4384,15 +4384,24 @@
         "sha256": "74147fe537635a8b7c17494087fe74c9595af37ca6d918abbadb99de848e9dc2"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
-        "tests/test_audit_trial_partitions.py",
         "tests/test_plan_paired_task_power.py",
         "tools/analyze_paired_task_outcomes.py",
-        "tools/audit_trial_partitions.py",
         "tools/plan_paired_task_power.py"
+      ]
+    },
+    {
+      "id": "partition-summary",
+      "review": {
+        "path": "artifacts/research/2026-12-21/partition-summary/review.json",
+        "sha256": "b7fdb2a4bc330a6cda9f7311fe64d7c5662788d2aff1d713682b1793d0ac43a6"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_audit_trial_partitions.py",
+        "tools/audit_trial_partitions.py"
       ]
     }
   ],
-  "history_sha256": "3a85ee8fb1bc3e29d795bd9ad837757883149c7c6049d59443fcf6e95c044b0a"
+  "history_sha256": "55e03e1010eb6cc6a99dc8ea1874f7453fd01e965b511552dca2e1e1754b213a"
 }

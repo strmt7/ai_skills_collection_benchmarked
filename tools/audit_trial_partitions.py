@@ -6,9 +6,11 @@ import argparse
 import hashlib
 import json
 import re
-from itertools import combinations
+from collections import Counter
+from collections.abc import Iterable
+from itertools import combinations, product
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 
 from _trial_declarations import declared_task_signatures
 from _trial_transcript import strict_json
@@ -35,13 +37,42 @@ def _overlap_reasons(left: dict[str, Any], right: dict[str, Any]) -> list[str]:
     return reasons
 
 
-def audit(path: Path) -> dict[str, Any]:
+def _compare(
+    pairs: Iterable[tuple[dict[str, Any], dict[str, Any]]], example_limit: int | None
+) -> tuple[int, dict[str, Any] | list[dict[str, Any]]]:
+    """Count all matches. Retain identifiers only for the private Python report."""
+    examples: list[dict[str, Any]] = []
+    counts: Counter[str] = Counter()
+    matches = 0
+    for left, right in pairs:
+        reasons = _overlap_reasons(left, right)
+        if not reasons:
+            continue
+        matches += 1
+        if example_limit is None:
+            if left["partition"] == "development":
+                examples.append({"development_id": left["id"], "holdout_id": right["id"], "reasons": reasons})
+            else:
+                examples.append({"holdout_ids": [left["id"], right["id"]], "reasons": reasons})
+        else:
+            counts.update(reasons)
+            if matches <= example_limit:
+                examples.append({"manifest_rows": [left["row"], right["row"]], "reasons": reasons})
+    if example_limit is None:
+        return matches, examples
+    return matches, {"matching_pairs": matches, "reason_counts": dict(counts), "examples": examples}
+
+
+def audit(path: Path, *, example_limit: int | None = None) -> dict[str, Any]:
     """Check declared development and holdout partitions for potential overlap.
 
     Parameters
     ----------
     path : Path
         JSON manifest identifying the pinned protocols and candidate task records.
+    example_limit : int or None, optional
+        A limit from 0 to 100 returns counts and at most that many row examples per
+        comparison group. None returns all matching task IDs for private review.
 
     Returns
     -------
@@ -55,6 +86,8 @@ def audit(path: Path) -> dict[str, Any]:
     OSError
         If the manifest or a required task definition cannot be read.
     """
+    if example_limit is not None and (type(example_limit) is not int or not 0 <= example_limit <= 100):
+        raise ValueError("Example limit must be an integer from 0 to 100")
     raw = path.read_bytes()
     manifest = strict_json(raw.decode("utf-8"))
     if (
@@ -68,7 +101,7 @@ def audit(path: Path) -> dict[str, Any]:
         raise ValueError("Invalid partition manifest")
     tasks = []
     identities: set[tuple[str, str]] = set()
-    for entry in manifest["tasks"]:
+    for row, entry in enumerate(manifest["tasks"], start=1):
         if not isinstance(entry, dict):
             raise ValueError("Invalid partition task")
         kind = entry.get("kind") if manifest["schema_version"] == 2 else "protocol"
@@ -136,6 +169,7 @@ def audit(path: Path) -> dict[str, Any]:
             inputs = {source_hash}
         tasks.append(
             {
+                "row": row,
                 "id": entry["id"],
                 "partition": entry["partition"],
                 "kind": kind,
@@ -150,18 +184,9 @@ def audit(path: Path) -> dict[str, Any]:
         raise ValueError("Partition manifest changed during verification")
     development = [task for task in tasks if task["partition"] == "development"]
     holdout = [task for task in tasks if task["partition"] == "holdout"]
-    overlaps = [
-        {"development_id": left["id"], "holdout_id": right["id"], "reasons": reasons}
-        for left in development
-        for right in holdout
-        if (reasons := _overlap_reasons(left, right))
-    ]
-    within_holdout = [
-        {"holdout_ids": [left["id"], right["id"]], "reasons": reasons}
-        for left, right in combinations(holdout, 2)
-        if (reasons := _overlap_reasons(left, right))
-    ]
-    status = "overlap" if overlaps or within_holdout else "review_required"
+    cross_count, overlaps = _compare(product(development, holdout), example_limit)
+    internal_count, within_holdout = _compare(combinations(holdout, 2), example_limit)
+    status = "overlap" if cross_count or internal_count else "review_required"
     if not development or not holdout:
         status = "incomplete"
     return {
@@ -180,6 +205,12 @@ def audit(path: Path) -> dict[str, Any]:
     }
 
 
+class _AuditParser(argparse.ArgumentParser):
+    def error(self, message: str) -> NoReturn:
+        """Avoid echoing paths or other private arguments into logs."""
+        super().error("Expected --manifest PATH and optional --example-limit 0..100")
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the partition audit command parser.
 
@@ -188,8 +219,15 @@ def build_parser() -> argparse.ArgumentParser:
     argparse.ArgumentParser
         Parser requiring the partition manifest path.
     """
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = _AuditParser(prog="audit_trial_partitions.py", description=__doc__, allow_abbrev=False)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument(
+        "--example-limit",
+        type=int,
+        default=0,
+        metavar="N",
+        help="Show the first N matching row pairs per group (0 to 100, default 0). Counts always cover every pair.",
+    )
     return parser
 
 
@@ -207,11 +245,17 @@ def main(argv: list[str] | None = None) -> int:
         Zero once the audit returns a result, including overlap or incomplete
         statuses. One if the manifest or its inputs cannot be audited.
     """
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not 0 <= args.example_limit <= 100:
+        parser.error("Invalid example limit")
     try:
-        result = audit(args.manifest)
-    except (OSError, ValueError, TypeError, KeyError) as exc:
-        print(json.dumps({"ok": False, "error": str(exc)}, indent=2))
+        result = audit(args.manifest, example_limit=args.example_limit)
+    except OSError:
+        print(json.dumps({"ok": False, "error": "Cannot read the manifest or a referenced task record"}))
+        return 1
+    except (ValueError, TypeError, KeyError, RecursionError):
+        print(json.dumps({"ok": False, "error": "Invalid manifest, task declaration or record digest"}))
         return 1
     print(json.dumps({"ok": True, **result}, indent=2))
     return 0

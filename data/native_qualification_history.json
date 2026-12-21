@@ -7160,6 +7160,17 @@
         "tests/test_analyze_paired_task_outcomes.py",
         "tools/analyze_paired_task_outcomes.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/paired-partitions/review.json",
+        "sha256": "74147fe537635a8b7c17494087fe74c9595af37ca6d918abbadb99de848e9dc2"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_audit_trial_partitions.py",
+        "tools/audit_trial_partitions.py"
+      ]
     }
   ]
 }
