@@ -1,0 +1,29 @@
+{
+  "repository": "Varnan-Tech/opendirectory",
+  "pin": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+  "compared_revision": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+  "pinned_blobs": {
+    "packages/cli/skills/docs-from-code/SKILL.md": "3749524977ae7b3303e79f228ed29f098c951af4",
+    "packages/cli/skills/docs-from-code/README.md": "46accd25143fe58c71534042a810c87c4361d024",
+    "packages/cli/skills/docs-from-code/references/extraction-guide.md": "cc20d7c4443b4dc4648f0f65edca6416899e0f32",
+    "packages/cli/skills/docs-from-code/references/output-template.md": "7776701ad7a23c9484c820a6a96f79520d02f50c",
+    "packages/cli/skills/docs-from-code/scripts/extract_py.py": "cde6103e99f640f7c66e3daadeb658fe1cb5cc8e",
+    "packages/cli/skills/docs-from-code/scripts/extract_ts.ts": "abba0985afbb994c06369b7140facd5351c926f9",
+    "packages/cli/skills/docs-from-code/scripts/package.json": "e04ee551e74440c139bb5bc3c1d009a992e41158",
+    "packages/cli/skills/docs-from-code/.env.example": "5fa3026d185a1ba1a96797aaa25e6541f68e50ca",
+    "packages/cli/skills/docs-from-code/evals/evals.json": "fa549c5ed3c7aa6db3a83321ae1fe9f9892bfaa3"
+  },
+  "compared_blobs": {
+    "skills/docs-from-code/SKILL.md": "5b890eed775c7a69330eff7abb38048a866d3e39",
+    "skills/docs-from-code/README.md": "a855803572bd46d754d67bd814c8b8db033f7bcd",
+    "skills/docs-from-code/references/extraction-guide.md": "cc20d7c4443b4dc4648f0f65edca6416899e0f32",
+    "skills/docs-from-code/references/output-template.md": "7776701ad7a23c9484c820a6a96f79520d02f50c",
+    "skills/docs-from-code/scripts/extract_py.py": "cde6103e99f640f7c66e3daadeb658fe1cb5cc8e",
+    "skills/docs-from-code/scripts/extract_ts.ts": "abba0985afbb994c06369b7140facd5351c926f9",
+    "skills/docs-from-code/scripts/package.json": "e04ee551e74440c139bb5bc3c1d009a992e41158",
+    "skills/docs-from-code/.env.example": "5fa3026d185a1ba1a96797aaa25e6541f68e50ca",
+    "skills/docs-from-code/evals/evals.json": "fa549c5ed3c7aa6db3a83321ae1fe9f9892bfaa3",
+    "LICENSE": "680d3188772d0883d47056b4f66b207b3f1f4c65"
+  },
+  "scope": "Compared revision removes compatibility metadata and adds installation guidance. Both extractors and both reference documents remain byte-identical. Pinned README declares MIT. Included the compared root MIT license and the catalog instruction text with two trailing blank lines removed."
+}

@@ -7229,6 +7229,15 @@
       "superseded_sources": [
         "tests/test_published_evidence_paths.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/project-instructions/review.json",
+        "sha256": "153a7be64b9b4ec0a26fad0e10892180f0794fbcf65ad1df6dc187ba9408ca42"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

@@ -4494,7 +4494,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/project-instructions/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
         "included/improved/skills/claude-md-generator-current/LICENSE",
         "included/improved/skills/claude-md-generator-current/NOTICE.md",
@@ -4513,7 +4512,24 @@
       "sources": [
         "tests/test_published_evidence_paths.py"
       ]
+    },
+    {
+      "id": "docs-from-code",
+      "review": {
+        "path": "artifacts/research/2026-12-21/docs-from-code/review.json",
+        "sha256": "026fae43c9f0818fbea834069f3f4054084343f947da96ff4b81f0d30efe3ba3"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/docs-from-code/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json",
+        "included/improved/skills/docs-from-code-current/LICENSE",
+        "included/improved/skills/docs-from-code-current/SKILL.md",
+        "included/improved/skills/docs-from-code-current/provenance/original-SKILL.md",
+        "included/improved/skills/docs-from-code-current/references/example.md",
+        "included/improved/skills/docs-from-code-current/scripts/declarations.py"
+      ]
     }
   ],
-  "history_sha256": "44e3dda008ed38a86631865e8cfd6fe7f6f977a2c376cd10645a2e0382579d03"
+  "history_sha256": "6904ca2dcf32157f2a65e80b1fb260c8592d15a87490da2567910146516f85ca"
 }

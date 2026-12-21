@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/docs-from-code/source.json",
+      "sha256": "6c0e9c191b98d6e552d53f01916b1479bbf5de4796652e49824378b838c85143"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "4f2ff5f6d707c8d85527bacf67846ca128e013848c70041f8aed59f0d45f3790"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json",
+      "sha256": "9b9527202e9f3e83dadd935b96b98196aaf5aa316d4fc85b263a1925f21317b6"
+    },
+    {
+      "path": "included/improved/skills/docs-from-code-current/LICENSE",
+      "sha256": "14c562ebbaab1db479665cc884db539bd8554079e5cdbc08a7deb328616abc6e"
+    },
+    {
+      "path": "included/improved/skills/docs-from-code-current/SKILL.md",
+      "sha256": "2f5ef603e1dc7d8aa1c2cc4edcc27228578490fc5834fe8b8a6c1c646ba83b98"
+    },
+    {
+      "path": "included/improved/skills/docs-from-code-current/provenance/original-SKILL.md",
+      "sha256": "5d14fa7f29a9e3d8b572e370052ecbd295b81c7f5ec19ac95d619b6f691a000e"
+    },
+    {
+      "path": "included/improved/skills/docs-from-code-current/references/example.md",
+      "sha256": "95560b1a2ff3463ed6363d6ebc58e0bdce84f646208d45579e9101964b7d7742"
+    },
+    {
+      "path": "included/improved/skills/docs-from-code-current/scripts/declarations.py",
+      "sha256": "46e6ebe36c564e47c71a8dc61b808c14f5822b034cf0faa0e66b4d4381a8693f"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "5bc4189df5970b3c670deb82d0910412074a4d1c",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 113,
+    "files": 723,
+    "queries": [
+      {
+        "query": "Generate README from code",
+        "first_three": [
+          "docs-from-code-current",
+          "loki-storage-config-current",
+          "azure-pipelines-generator"
+        ]
+      },
+      {
+        "query": "Update stale API reference",
+        "first_three": [
+          "docs-from-code-current",
+          "azure-queue-processing",
+          "zustand-request-state"
+        ]
+      },
+      {
+        "query": "Document public exports from source",
+        "first_three": [
+          "docs-from-code-current",
+          "paired-api-regression",
+          "fastapi-router-contracts"
+        ]
+      },
+      {
+        "query": "Check a Python call example",
+        "first_three": [
+          "pytest-required-cases",
+          "python-ordered-work",
+          "workflow-call-inputs"
+        ]
+      },
+      {
+        "query": "Write a quickstart for my package",
+        "first_three": [
+          "docs-from-code-current",
+          "bun-runtime-current",
+          "support-response-templates"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    "Verified nine pinned blob identities, including catalog normalization and one replaced example placeholder. Compared the top-level source at the recorded revision. Excluded upstream evaluation cases from development.",
+    "Reproduced missing parameter kinds, variadic names and default markers with the pinned Python extractor on a synthetic module. Checked the replacement on ten offline cases including a module with a write side effect. No marker appeared.",
+    "Ran the documented Python assertions and confirmed TypeError on the invalid call. Checked the helper output against the documented shape.",
+    "Checked direct and library preflight and all portable packages together. Four of five exploratory queries ranked this guide first. The generic Python example query missed the first three. Searches were designed after reading the skill."
+  ],
+  "scope": "Windows offline Python checks only. No TypeScript execution, live publication, or independent agent effectiveness measurement."
+}

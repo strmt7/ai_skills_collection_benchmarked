@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+    "skill_dir_sha256": "ecd7305e8f4522591ee92e98e46f27a07b7db7e38a17a6f096aa603c9193a80e",
+    "skill_file_sha256": "5d14fa7f29a9e3d8b572e370052ecbd295b81c7f5ec19ac95d619b6f691a000e"
+  },
+  "base_phases_sha256": "df0b07ecc22a5676e765470845a841eb82c8f20d935805d86c4d6cae5ef6ba77",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-docs-from-code.md",
+          "sha256": "d029cdfc232ebaffda56bb844fdf8e2b6c6e06c406a866c7000b9f3b37bdef63"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/docs-from-code-python-extractor/reproduce.py",
+          "sha256": "07fb4a58dea9c8f5b5888c4b8dd590cef7ac03f7a296c13b3c3cca18a3191de2"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/docs-from-code-python-extractor/windows-result.json",
+          "sha256": "304a95323a5e5fc19b69da7d3ffe4d6bb51a3b311981caae3fec635b106045fc"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/docs-from-code-python-extractor/linux-result.json",
+          "sha256": "876187d4b3d6ab970a0b1ad1bc38558c24f5765c5453291023add1e09f5eea55"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/docs-from-code-python-extractor/source-evidence.json",
+          "sha256": "973c17a764889431a8b35d0a3a868e000c9878315d51d3daa8d640d5323c9455"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/docs-from-code-typescript-extractor/reproduce.py",
+          "sha256": "d576575ec022acb8b0f6642ec90d9fb83b44bd7086c282f625c61483d835f6d3"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/docs-from-code-typescript-extractor/windows-result.json",
+          "sha256": "61f29a4fcbc1d53bed5cc56b137a65e4c51ff5991d6227c639cac20bb21f54d3"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/docs-from-code-typescript-extractor/linux-result.json",
+          "sha256": "f7a9cc7505f632ee791873db5fd6908a1ba46ece42cba40afd9ead4c95da45d3"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/docs-from-code-typescript-extractor/qualification-package-lock.json",
+          "sha256": "0219a1c50383072beeb9250cce4ced3a6bb3210b868e1ff5d77a14e3d0a887be"
+        },
+        {
+          "path": "benchmarks/dependency-regressions/docs_from_code_controls.py",
+          "sha256": "603aba1358a60fca87aae86e257d6de836cef33b65e3fdafd690e9d107c1633a"
+        },
+        {
+          "path": "benchmarks/dependency-regressions/docs_from_code_fixture.py",
+          "sha256": "d635c8fd0d227e75bc9e6cb0188c25aed3e411e01ae2f3316f20954867725c34"
+        },
+        {
+          "path": "tests/test_docs_from_code_controls.py",
+          "sha256": "938fbda91839728d4a398ad3eb8565d6d5bf13c419bebf265062b2686745ead1"
+        },
+        {
+          "path": "docs/research-docs-from-code-python-inventory.md",
+          "scope": "Selected Python source and Flask/FastAPI controls; no graphify, TypeScript repair, or agent efficacy.",
+          "sha256": "b88be2f54c01a8ab28009dcc1e9832c3573ab26facbfc68dc907bf5427147db3"
+        },
+        {
+          "path": "docs/research-docs-from-code-js-inventory.md",
+          "scope": "Selected JavaScript and TypeScript parser and Express/Next.js controls; not agent efficacy.",
+          "sha256": "81bf82e8e01b77e93b3340824fd206b872ca89921dc5fffe37aa691cacc8229e"
+        },
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-11-25/dependency-consumer-controls/review.json",
+          "sha256": "86105ef6edb788548a19d807229c0e4a4e002d7d5545959c2f5c534b89d767cc"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/docs-from-code/source.json",
+          "sha256": "6c0e9c191b98d6e552d53f01916b1479bbf5de4796652e49824378b838c85143"
+        }
+      ],
+      "open_work": [
+        "Review remaining package and broader framework coverage; test primary graphify workflow and agent effectiveness independently",
+        "Qualify any upstream source-lock update separately"
+      ],
+      "scope": "Compared pinned and current guidance and tested Python argument extraction. Kept upstream evaluation material out of development and scoring.",
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".env.example": {
+          "sha256": "68977cb07d63fa5a89f4a668cd5dc94a190763224befd75eea0987b07368fbff",
+          "status": "reviewed",
+          "review_scope": "Checked variable names for applicability. No repository token is needed for local source documentation."
+        },
+        "README.md": {
+          "sha256": "70c14cec2db6ac7e26ccc0e09e02e4d4e7c71520f43dc3cf98b39a04270fd3bc",
+          "status": "reviewed",
+          "review_scope": "Checked requirements, language coverage and pinned MIT declaration. A graph is optional for targeted documentation."
+        },
+        "SKILL.md": {
+          "sha256": "5d14fa7f29a9e3d8b572e370052ecbd295b81c7f5ec19ac95d619b6f691a000e",
+          "status": "reviewed",
+          "review_scope": "Checked graph setup, fallback, generated files and automatic cleanup and publication. Separate local edits from any release or remote action."
+        },
+        "evals/evals.json": {
+          "sha256": "d0350ef2eee749465ea6eae837b1ab61d53874ddeb60798de017dd3bfa4ba483",
+          "status": "reviewed",
+          "review_scope": "Compared immutable evaluation blob identities for provenance only. Excluded case content from design and scoring."
+        },
+        "references/extraction-guide.md": {
+          "sha256": "52a1576a53da16475d9e90a2ed58b470bdf4773804dc954dbc63a081918c631b",
+          "status": "reviewed",
+          "review_scope": "Reviewed framework heuristics and schema. Verify graph freshness and trace exported operations to the installed package."
+        },
+        "references/output-template.md": {
+          "sha256": "8f3566769a0cc21e73f0ac3bc6903707313203b4ded741a16d635982b94eace8",
+          "status": "reviewed",
+          "review_scope": "Confirmed the catalog replaces one credential placeholder. Reviewed README, configuration, quickstart and API templates. Keep examples executable and distinguish actual outputs from suggestions."
+        },
+        "scripts/extract_py.py": {
+          "sha256": "1578e5f233658b36ae3a7918b26a22cc599d0692162221152afb405ddbb78596",
+          "status": "reviewed",
+          "review_scope": "Reproduced loss of positional and keyword restrictions, variadic parameters and default markers. Syntax and decoding failures can silently omit modules."
+        },
+        "scripts/extract_ts.ts": {
+          "sha256": "09cf1ffabb5de4d1e4ada61a4989ba10633a1d6057896d5e3f21149f680aa0b5",
+          "status": "reviewed",
+          "review_scope": "Checked export filtering, route conventions and catch behavior. Validate actual package entrypoints and mounted routes before inferring public scope."
+        },
+        "scripts/package.json": {
+          "sha256": "29e2cc8667a4c4d0b7ebfbba9616bbedb9a8107e58486c84f28eb7e526c3b647",
+          "status": "reviewed",
+          "review_scope": "Checked ts-morph dependency range. No installation or runtime qualification of the optional TypeScript tool."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/docs-from-code-current/SKILL.md",
+          "sha256": "2f5ef603e1dc7d8aa1c2cc4edcc27228578490fc5834fe8b8a6c1c646ba83b98"
+        },
+        {
+          "path": "included/improved/skills/docs-from-code-current/references/example.md",
+          "sha256": "95560b1a2ff3463ed6363d6ebc58e0bdce84f646208d45579e9101964b7d7742"
+        },
+        {
+          "path": "included/improved/skills/docs-from-code-current/scripts/declarations.py",
+          "sha256": "46e6ebe36c564e47c71a8dc61b808c14f5822b034cf0faa0e66b4d4381a8693f"
+        }
+      ],
+      "open_work": [
+        "Evaluate documentation correctness, coverage and example usability on independent projects."
+      ]
+    }
+  }
+}
