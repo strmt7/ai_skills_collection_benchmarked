@@ -2365,7 +2365,8 @@
         "docs/development-status.md",
         "docs/documentation-guide.md",
         "tools/compare_upstream_skill_trees.py",
-        "tools/update_readme_badges.py"
+        "tools/update_readme_badges.py",
+        "tools/verify_upstream_skill_inventory.py"
       ]
     },
     {
@@ -3095,7 +3096,8 @@
       },
       "superseded_sources": [
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/compare_upstream_skill_trees.py"
       ]
     },
     {
@@ -6665,7 +6667,9 @@
         "sha256": "476c9ed3f8b9927a5da2b665c9ece3b091c46427b4933e6f6fd47489a0df97e5"
       },
       "superseded_sources": [
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "tests/test_compare_upstream_skill_trees.py",
+        "tools/compare_upstream_skill_trees.py"
       ]
     },
     {
@@ -6786,7 +6790,8 @@
       },
       "superseded_sources": [
         "AGENTS.md",
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "docs/improvement-plan.md"
       ]
     },
     {

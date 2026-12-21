@@ -38,6 +38,9 @@ def verify(capture: Path, selection_path: Path, source_lock_path: Path) -> dict[
     lock = json.loads(lock_bytes)
     summary_bytes = (capture / "summary.json").read_bytes()
     summary = json.loads(summary_bytes)
+    version = summary.get("schema_version")
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("Invalid inventory schema version")
     if summary["selection_sha256"] != digest(selection_bytes) or summary["source_lock_sha256"] != digest(lock_bytes):
         raise ValueError("Selection or source lock digest differs")
     locked = {item["repo"]: {skill["id"]: skill["source_path"] for skill in item["skills"]} for item in lock["sources"]}
@@ -78,7 +81,8 @@ def verify(capture: Path, selection_path: Path, source_lock_path: Path) -> dict[
 
     comparisons = 0
     candidate_count = 0
-    if {repo["repo"] for repo in summary["results"]} != set(selection):
+    names = [repo["repo"] for repo in summary["results"]]
+    if not selection or len(names) != len(selection) or set(names) != set(selection):
         raise ValueError("Repository selection is incomplete")
     for repo in summary["results"]:
         name = repo["repo"]
@@ -92,7 +96,10 @@ def verify(capture: Path, selection_path: Path, source_lock_path: Path) -> dict[
             raise ValueError("Repository skill selection is incomplete")
         metadata = raw[f"repos/{name}"]
         branch = metadata["default_branch"]
-        head = raw[f"repos/{name}/commits/{quote(branch, safe='')}"]["sha"]
+        if not isinstance(branch, str) or not branch or repo["default_branch"] != branch:
+            raise ValueError("Default branch identity differs")
+        branch_ref = branch if version == 1 else "refs/heads/" + branch
+        head = raw[f"repos/{name}/commits/{quote(branch_ref, safe='')}"]["sha"]
         if metadata["full_name"].lower() != name.lower() or head != repo["observed_head"]:
             raise ValueError("Default branch observation differs")
         pinned = files(name, repo["pinned_tree"])
@@ -104,7 +111,10 @@ def verify(capture: Path, selection_path: Path, source_lock_path: Path) -> dict[
             release = repo["latest_release"]
             release_meta = raw[f"repos/{name}/releases/latest"]
             tag = release_meta["tag_name"]
-            resolved = raw[f"repos/{name}/commits/{quote(tag, safe='')}"]["sha"]
+            if not isinstance(tag, str) or not tag:
+                raise ValueError("Missing release tag")
+            tag_ref = tag if version == 1 else "refs/tags/" + tag
+            resolved = raw[f"repos/{name}/commits/{quote(tag_ref, safe='')}"]["sha"]
             if (
                 tag != release["tag"]
                 or resolved != release["commit"]
@@ -187,6 +197,7 @@ def verify(capture: Path, selection_path: Path, source_lock_path: Path) -> dict[
                 raise ValueError("Aggregate counts differ from individual skills")
     return {
         "ok": True,
+        "qualified_refs": version == 2,
         "summary_sha256": digest(summary_bytes),
         "repository_count": len(summary["results"]),
         "skill_tree_comparisons": comparisons,

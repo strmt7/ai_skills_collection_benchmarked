@@ -151,7 +151,7 @@ and the complete effective required-check policy still require verification;
 a prior administrative read was denied to the integration. Never extrapolate
 that endpoint limitation to all API access or attribute it to the owner.
 
-On 20 December 2026, the community baseline's main branch still matched
+On 21 December 2026, the community baseline's main branch still matched
 2c606141936f1eeef17fa3043a72095b4765b9c2 in
 [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills),
 formerly forrestchang/andrej-karpathy-skills. This is a community Karpathy-inspired
@@ -165,8 +165,19 @@ compares the recorded branches and tags with upstream Git objects. Of 673
 catalog entries, 70 had matching revision pins and 4 retained the verified
 historical tag. Two EvoLinkAI repositories returned public HTTP 404 responses.
 Keep those entries unresolved. The 73 entries under the security hold were
-outside this comparison. For 11 single-entry branch locks, latest-release
-discovery remains open. A branch comparison alone cannot settle that question.
+outside this comparison.
+
+The [21 December follow-up](../artifacts/research/2026-12-21/upstream-releases/review.json)
+checked all 11 remaining single-entry release endpoints. Eight repositories
+were accessible without a latest release. Two repository lookups also returned
+404, leaving their status unresolved. GitHub redirected two repository names.
+Both destinations still resolved their locked commits. Review the renamed
+infographic package before updating its lock. Its published release and branch
+head matched each other, with 164 changed paths relative to the pin.
+
+New inventory captures resolve branches and tags separately, even when they
+share a name. Version 1 replays retain short names. Check `qualified_refs` in
+the verification result before relying on a capture for release selection.
 
 Prioritize the 524 entries on different revisions as follows.
 

@@ -144,13 +144,13 @@ def test_invalid_tree_responses_are_rejected(change):
 def test_repository_summary_uses_pinned_and_resolved_default_heads():
     responses = {
         "repos/o/r": {"full_name": "o/r", "default_branch": "main"},
-        "repos/o/r/commits/main": {"sha": B},
+        "repos/o/r/commits/refs%2Fheads%2Fmain": {"sha": B},
         "repos/o/r/releases/latest": {
-            "tag_name": "v1",
+            "tag_name": "main",
             "draft": False,
             "prerelease": False,
         },
-        "repos/o/r/commits/v1": {"sha": A},
+        "repos/o/r/commits/refs%2Ftags%2Fmain": {"sha": A},
         f"repos/o/r/git/commits/{A}": {"sha": A, "tree": {"sha": C}},
         f"repos/o/r/git/commits/{B}": {"sha": B, "tree": {"sha": D}},
         f"repos/o/r/git/trees/{C}?recursive=1": tree(C, [entry("a/SKILL.md", A)]),
@@ -164,7 +164,7 @@ def test_repository_summary_uses_pinned_and_resolved_default_heads():
     )
     assert result["pinned_commit"] == A and result["observed_head"] == B
     assert result["entrypoints_changed"] == result["directories_changed"] == 1
-    assert result["latest_release"]["tag"] == "v1"
+    assert result["latest_release"]["tag"] == "main"
     assert result["latest_release"]["entrypoints_changed"] == 0
 
     def unavailable(endpoint, status):
@@ -297,7 +297,8 @@ def test_timeout_keeps_partial_streams_and_replays_as_timeout(tmp_path, monkeypa
     assert (destination / "0000.stderr").read_bytes() == b"diagnostic"
 
 
-def test_independent_verifier_reconciles_and_rejects_changed_evidence(tmp_path):
+@pytest.mark.parametrize("version", [1, 2])
+def test_independent_verifier_reconciles_and_rejects_changed_evidence(tmp_path, version):
     lock = tmp_path / "lock.json"
     selection = tmp_path / "selection.json"
     skill = {"id": "a", "source_path": "a/SKILL.md"}
@@ -309,19 +310,26 @@ def test_independent_verifier_reconciles_and_rejects_changed_evidence(tmp_path):
     capture = target.Capture(seed)
     responses = {
         "repos/o/r": {"full_name": "o/r", "default_branch": "main"},
-        "repos/o/r/commits/main": {"sha": B},
+        "repos/o/r/commits/refs%2Fheads%2Fmain": {"sha": B},
         f"repos/o/r/git/commits/{A}": {"sha": A, "tree": {"sha": C}},
         f"repos/o/r/git/commits/{B}": {"sha": B, "tree": {"sha": D}},
         f"repos/o/r/git/trees/{C}?recursive=1": tree(C, [entry("a/SKILL.md", A)]),
         f"repos/o/r/git/trees/{D}?recursive=1": tree(D, [entry("a/SKILL.md", B)]),
     }
+    if version == 1:
+        responses["repos/o/r/commits/main"] = responses.pop("repos/o/r/commits/refs%2Fheads%2Fmain")
+    else:
+        responses["repos/o/r/releases/latest"] = {"tag_name": "main", "draft": False, "prerelease": False}
+        responses["repos/o/r/commits/refs%2Ftags%2Fmain"] = {"sha": A}
     for endpoint, payload in responses.items():
         capture.record(endpoint, json.dumps(payload).encode(), b"", 0)
-    with pytest.raises(target.GitHubApiError):
-        capture.record("repos/o/r/releases/latest", b'{"status":"404"}', b"HTTP 404", 1)
-    replay = target.ReplayCapture(output, seed, {"captures": capture.receipts})
+    if version == 1:
+        with pytest.raises(target.GitHubApiError):
+            capture.record("repos/o/r/releases/latest", b'{"status":"404"}', b"HTTP 404", 1)
+    replay = target.ReplayCapture(output, seed, {"schema_version": version, "captures": capture.receipts})
     result = target.inspect("o/r", {"commit_sha": A}, [skill], replay)
     summary: dict[str, Any] = {
+        "schema_version": version,
         "selection_sha256": hashlib.sha256(selection.read_bytes()).hexdigest(),
         "source_lock_sha256": hashlib.sha256(lock.read_bytes()).hexdigest(),
         "results": [{"status": "complete", **result}],
@@ -329,7 +337,29 @@ def test_independent_verifier_reconciles_and_rejects_changed_evidence(tmp_path):
     }
     summary_path = output / "summary.json"
     summary_path.write_text(json.dumps(summary), encoding="utf-8")
-    assert verifier.verify(output, selection, lock)["skill_tree_comparisons"] == 1
+    receipt = verifier.verify(output, selection, lock)
+    assert receipt["skill_tree_comparisons"] == version
+    assert receipt["qualified_refs"] is (version == 2)
+    if version == 2:
+        edited = copy.deepcopy(summary)
+        edited["results"][0]["latest_release"]["commit"] = B
+        summary_path.write_text(json.dumps(edited), encoding="utf-8")
+        with pytest.raises(ValueError, match="Latest-release"):
+            verifier.verify(output, selection, lock)
+    for key, value in (("default_branch", "wrong"), ("repo", "other")):
+        edited = copy.deepcopy(summary)
+        edited["results"][0][key] = value
+        summary_path.write_text(json.dumps(edited), encoding="utf-8")
+        with pytest.raises(ValueError):
+            verifier.verify(output, selection, lock)
+    for invalid in (False, True, 1.0, 3):
+        summary_path.write_text(json.dumps({**summary, "schema_version": invalid}), encoding="utf-8")
+        with pytest.raises(ValueError, match="schema"):
+            verifier.verify(output, selection, lock)
+    repeated = {**summary, "results": summary["results"] * 2}
+    summary_path.write_text(json.dumps(repeated), encoding="utf-8")
+    with pytest.raises(ValueError, match="selection"):
+        verifier.verify(output, selection, lock)
     summary["results"][0]["entrypoints_changed"] = 0
     summary_path.write_text(json.dumps(summary), encoding="utf-8")
     with pytest.raises(ValueError, match="Aggregate counts"):

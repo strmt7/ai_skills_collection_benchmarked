@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "06bfb972e6a6e9ea15a63a3650978f74f73d679a329afe903a814a6511921382"
+    },
+    {
+      "path": "tests/test_compare_upstream_skill_trees.py",
+      "sha256": "4f8404214d7bc346c63364657992c1159bc1b7a9003714cbc848a8de51f6b365"
+    },
+    {
+      "path": "tools/compare_upstream_skill_trees.py",
+      "sha256": "79e435c876372ec9def2aa1e007a37cd72ef7787d3d6b3903b5d9b9aa43dab13"
+    },
+    {
+      "path": "tools/verify_upstream_skill_inventory.py",
+      "sha256": "f6f7afd9b20163afe5b02055b26edcb96073332a091d8e12f982593bce1079e7"
+    }
+  ],
+  "artifacts": {},
+  "previous_inventory_sha256": "476c9ed3f8b9927a5da2b665c9ece3b091c46427b4933e6f6fd47489a0df97e5",
+  "community_baseline": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+  "observations": [
+    {
+      "repo": "twwch/comfyui-workflow-skill",
+      "repository_status": 200,
+      "latest_release_status": 404,
+      "repository_response_sha256": "afc672c55ee982553bdc1cb46769e0345942f1ba894a12631ecd595c3f03d113",
+      "release_response_sha256": "d9e37600354c1839f6b22cebde497e9d14750d2401a06c9a51b1619baf991613",
+      "canonical_repo": "LingyiChen-AI/comfyui-workflow-skill",
+      "repository_id": 1201037376,
+      "redirect_status": 301,
+      "verified_locked_commit": "61e6b7984de7f415a8df59c97522265cac6d3b1b"
+    },
+    {
+      "repo": "EvoLinkAI/video-generation-skill-for-openclaw",
+      "repository_status": 404,
+      "latest_release_status": 404,
+      "repository_response_sha256": "4f50e254a719a6b1b06b529bdaa08980e4acf0878aad0090cba7771f6ebdf0b9",
+      "release_response_sha256": "d9e37600354c1839f6b22cebde497e9d14750d2401a06c9a51b1619baf991613"
+    },
+    {
+      "repo": "EvoLinkAI/music-generation-skill-for-openclaw",
+      "repository_status": 404,
+      "latest_release_status": 404,
+      "repository_response_sha256": "4f50e254a719a6b1b06b529bdaa08980e4acf0878aad0090cba7771f6ebdf0b9",
+      "release_response_sha256": "d9e37600354c1839f6b22cebde497e9d14750d2401a06c9a51b1619baf991613"
+    },
+    {
+      "repo": "designrique/ai-graphic-design-skill",
+      "repository_status": 200,
+      "latest_release_status": 404,
+      "repository_response_sha256": "7177654cd7b250ec91d92f5e9c151ce093ac9739671f9ca3f4f29404f150d294",
+      "release_response_sha256": "d9e37600354c1839f6b22cebde497e9d14750d2401a06c9a51b1619baf991613",
+      "canonical_repo": "designrique/ai-graphic-design-skill",
+      "repository_id": 1198793449
+    },
+    {
+      "repo": "yuvalsuede/agent-media-skill",
+      "repository_status": 200,
+      "latest_release_status": 404,
+      "repository_response_sha256": "b526d4c6fa3ddaa0d92fdd1808fb956f586f88af318eaa4c864b02803c6342ec",
+      "release_response_sha256": "d9e37600354c1839f6b22cebde497e9d14750d2401a06c9a51b1619baf991613",
+      "canonical_repo": "yuvalsuede/agent-media-skill",
+      "repository_id": 1160838734
+    },
+    {
+      "repo": "Raven7979/ai-video-editing-skill",
+      "repository_status": 200,
+      "latest_release_status": 404,
+      "repository_response_sha256": "ffdcd07cd9a98a8fdf05ed62b4c866976374f182b5784ad018c6a1ae5eed15c4",
+      "release_response_sha256": "d9e37600354c1839f6b22cebde497e9d14750d2401a06c9a51b1619baf991613",
+      "canonical_repo": "Raven7979/ai-video-editing-skill",
+      "repository_id": 1177550488
+    },
+    {
+      "repo": "ztj7728/gemini-image-generation",
+      "repository_status": 200,
+      "latest_release_status": 404,
+      "repository_response_sha256": "9787380898f99aebca8f7086225dd3f3ca3a8b3b02296025343eeec668dd4f4a",
+      "release_response_sha256": "d9e37600354c1839f6b22cebde497e9d14750d2401a06c9a51b1619baf991613",
+      "canonical_repo": "ztj7728/gemini-image-generation",
+      "repository_id": 1178060630
+    },
+    {
+      "repo": "fruteroclub/marketing-designer",
+      "repository_status": 200,
+      "latest_release_status": 404,
+      "repository_response_sha256": "fee86740a3133d66b70acd596d420ddf672e4070b01dcc68db3907a1c0be3312",
+      "release_response_sha256": "d9e37600354c1839f6b22cebde497e9d14750d2401a06c9a51b1619baf991613",
+      "canonical_repo": "fruteroclub/marketing-designer",
+      "repository_id": 1159307501
+    },
+    {
+      "repo": "aizzaku/create-infographics",
+      "repository_status": 200,
+      "latest_release_status": 200,
+      "repository_response_sha256": "a6ff2d6f6b7de43a1ac49f5bef25b5de422840fbaa688e031513435dc314b79c",
+      "release_response_sha256": "d803802a2f852daddd29422a983ffdbaf1a7b081ef3efa93961be2ed02251606",
+      "canonical_repo": "aizzaku/aiz-infographic",
+      "repository_id": 1179864801,
+      "redirect_status": 301,
+      "verified_locked_commit": "5c8c8821026e7ee5998c886780237e64193e54c3",
+      "tag": "v2026.11.10",
+      "published_at": "2026-11-10T11:47:21Z",
+      "commit": "4cb7acb98ae5a8cc1b7445f3c3d070281bb285f7",
+      "tree": "e14a280509077187d587bcc25342d7455b5af110",
+      "entrypoint_changed": true,
+      "changed_paths": 164
+    },
+    {
+      "repo": "supermemoryai/skills",
+      "repository_status": 200,
+      "latest_release_status": 404,
+      "repository_response_sha256": "6f350edf9d4c48768b5fc5c6f6e015c1f0e9195aa338ceb60a75adacf3cacd6d",
+      "release_response_sha256": "d9e37600354c1839f6b22cebde497e9d14750d2401a06c9a51b1619baf991613",
+      "canonical_repo": "supermemoryai/skills",
+      "repository_id": 1185989543
+    },
+    {
+      "repo": "hardikpandya/stop-slop",
+      "repository_status": 200,
+      "latest_release_status": 404,
+      "repository_response_sha256": "a1190beeea29d04dd53fc6f2f2e1c6cb0f6c69de2295471de0ab5ddb61a9ed7a",
+      "release_response_sha256": "d9e37600354c1839f6b22cebde497e9d14750d2401a06c9a51b1619baf991613",
+      "canonical_repo": "hardikpandya/stop-slop",
+      "repository_id": 1132137660
+    }
+  ],
+  "verification": {
+    "ok": true,
+    "qualified_refs": true,
+    "summary_sha256": "a874409b9ea6b28c091ae1b295f5060877e4b37d85421992010c51ac665f95aa",
+    "repository_count": 1,
+    "skill_tree_comparisons": 2,
+    "candidate_directories_checked": 0,
+    "native_streams_checked": 16,
+    "scope": "Complete root tree reconciliation only; source quality, relocations and agent effectiveness were not verified."
+  },
+  "checks": "Windows Python, 167 tests across upstream comparison, source locks, development plan and native qualification. Ruff lint, format and mypy on all changed Python files.",
+  "scope": "Public repository and latest-release API observations, with redirects checked by numeric repository ID. The infographic replay used the canonical name in a temporary single-source lock with the original pin and selection. Both comparisons used fully qualified refs. Private raw streams are excluded. No mirror updates, admission decisions or model scores."
+}

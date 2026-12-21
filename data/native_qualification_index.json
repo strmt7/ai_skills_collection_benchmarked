@@ -933,8 +933,7 @@
       },
       "sources": [
         "included/improved/skills/skill-authoring-current/scripts/build_skill_review.py",
-        "tools/build_skill_review.py",
-        "tools/verify_upstream_skill_inventory.py"
+        "tools/build_skill_review.py"
       ]
     },
     {
@@ -1357,8 +1356,7 @@
         "sha256": "1c76d8fd4c72ab5cc368221393d755455677dab3bf7e0f1a12f8f27239f70a6e"
       },
       "sources": [
-        "tests/test_upstream_skill_snapshot_index.py",
-        "tools/compare_upstream_skill_trees.py"
+        "tests/test_upstream_skill_snapshot_index.py"
       ]
     },
     {
@@ -3418,7 +3416,6 @@
         "docs/benchmark-subject-policy.md",
         "docs/development-handoff.md",
         "docs/development-implementation-guide.md",
-        "docs/improvement-plan.md",
         "docs/installation.md",
         "docs/toolchain-maintenance.md",
         "included/agent-ready/README.md",
@@ -4223,7 +4220,20 @@
         "tests/test_native_qualification_index.py",
         "tools/validate_native_qualification_index.py"
       ]
+    },
+    {
+      "id": "qualified-upstream-refs",
+      "review": {
+        "path": "artifacts/research/2026-12-21/upstream-releases/review.json",
+        "sha256": "3b19de637b61bc39b27771b222d6a6f2db56ded78cf1c0a3cbd577008fdb83ed"
+      },
+      "sources": [
+        "docs/improvement-plan.md",
+        "tests/test_compare_upstream_skill_trees.py",
+        "tools/compare_upstream_skill_trees.py",
+        "tools/verify_upstream_skill_inventory.py"
+      ]
     }
   ],
-  "history_sha256": "62f04cd4b1c0f7a6dfc9580477611b7a95ecfd32d836796f8a4eb170c5ead09b"
+  "history_sha256": "52d51d7ff84b85b9f2d8c6e040b7b9be4fb5fa0ddeedfc67e029ddf87084cdbf"
 }

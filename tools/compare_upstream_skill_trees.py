@@ -399,6 +399,9 @@ class ReplayCapture(Capture):
     def __init__(self, directory: Path, source: Path, manifest: dict[str, Any]):
         super().__init__(directory)
         self.source = source
+        self.schema_version = manifest.get("schema_version", 2)
+        if type(self.schema_version) is not int or self.schema_version not in (1, 2):
+            raise ValueError("Invalid capture schema version")
         captures = manifest["captures"]
         if not isinstance(captures, list) or any(not isinstance(item, dict) for item in captures):
             raise ValueError("Replay capture manifest is invalid")
@@ -476,7 +479,14 @@ def inspect(repo: str, source: dict[str, Any], selected: list[dict[str, Any]], f
     canonical, branch = meta["full_name"], meta["default_branch"]
     if not isinstance(canonical, str) or canonical.lower() != repo.lower() or not isinstance(branch, str) or not branch:
         raise ValueError("Repository identity or default branch differs")
-    head = fetch(f"repos/{repo}/commits/{quote(branch, safe='')}")["sha"]
+
+    def resolve(namespace: str, name: str) -> str:
+        # Only historical captures can use the ambiguous short-name endpoint.
+        legacy = isinstance(fetch, ReplayCapture) and fetch.schema_version == 1
+        ref = name if legacy else f"refs/{namespace}/{name}"
+        return fetch(f"repos/{repo}/commits/{quote(ref, safe='')}")["sha"]
+
+    head = resolve("heads", branch)
     pinned = source["commit_sha"]
     left = Snapshot(repo, commit_tree(repo, pinned, fetch), fetch)
     right = Snapshot(repo, commit_tree(repo, head, fetch), fetch)
@@ -497,7 +507,7 @@ def inspect(repo: str, source: dict[str, Any], selected: list[dict[str, Any]], f
             or release.get("prerelease") is not False
         ):
             raise ValueError("Latest-release metadata is not a published stable release")
-        release_commit = fetch(f"repos/{repo}/commits/{quote(tag, safe='')}")["sha"]
+        release_commit = resolve("tags", tag)
         release_snapshot = Snapshot(repo, commit_tree(repo, release_commit, fetch), fetch)
         release_rows = [compare_skill(skill, left, release_snapshot) for skill in selected]
         release_result = {
@@ -594,7 +604,8 @@ def run(args: argparse.Namespace) -> int:
     if args.replay:
         replay_manifest = json.loads((args.replay / "summary.json").read_bytes())
         if (
-            replay_manifest.get("schema_version") != 1
+            type(replay_manifest.get("schema_version")) is not int
+            or replay_manifest["schema_version"] not in (1, 2)
             or replay_manifest.get("source_lock_sha256") != hashlib.sha256(lock_bytes).hexdigest()
             or replay_manifest.get("selection_sha256") != hashlib.sha256(selection_bytes).hexdigest()
             or replay_manifest.get("observed_at_utc") != args.observed_at_utc
@@ -634,7 +645,7 @@ def run(args: argparse.Namespace) -> int:
         ) as exc:
             results.append({"repo": repo, "status": "error", "error": str(exc)})
     summary = {
-        "schema_version": 1,
+        "schema_version": capture.schema_version if isinstance(capture, ReplayCapture) else 2,
         "observed_at_utc": args.observed_at_utc,
         "source_lock_sha256": hashlib.sha256(lock_bytes).hexdigest(),
         "selection_sha256": hashlib.sha256(selection_bytes).hexdigest(),
