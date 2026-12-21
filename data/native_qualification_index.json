@@ -2226,8 +2226,6 @@
         "sha256": "77016e41b44a4c986282e70a561f03b47ab86581bc92431cc2a5d65ab8420c0a"
       },
       "sources": [
-        "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
-        "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
         "included/improved/skills/azure-pipelines-generator/examples/templates/check-health.yml"
       ]
     },
@@ -4922,18 +4920,30 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/azure-web-app-targets/README.md",
-        "data/improved_skills_manifest.json",
-        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
-        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
-        "included/improved/skills/azure-pipelines-generator/SKILL.md",
         "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
         "included/improved/skills/azure-pipelines-generator/examples/dotnet-cicd.yml",
         "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml",
         "included/improved/skills/azure-pipelines-generator/examples/template-usage.yml",
-        "included/improved/skills/azure-pipelines-generator/examples/templates/deploy-template.yml",
+        "included/improved/skills/azure-pipelines-generator/examples/templates/deploy-template.yml"
+      ]
+    },
+    {
+      "id": "azure-host-jobs",
+      "review": {
+        "path": "artifacts/research/2026-12-21/azure-host-jobs/review.json",
+        "sha256": "e31fdb99f6a3751f613fa7f15337994b1e86a27408f19014b71d34eea6eeb94a"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/azure-host-jobs/README.md",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "included/improved/skills/azure-pipelines-generator/SKILL.md",
+        "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
+        "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
         "tests/test_azure_pipeline_examples.py"
       ]
     }
   ],
-  "history_sha256": "10b04c1e77797e79f2e142635f243e9c5948a51e3449fcde4dd67aa934ab243c"
+  "history_sha256": "2db8f8bf17aa26e90b1747215cbd9cb37af020c51ac97ecdac17b2a0f2122da3"
 }

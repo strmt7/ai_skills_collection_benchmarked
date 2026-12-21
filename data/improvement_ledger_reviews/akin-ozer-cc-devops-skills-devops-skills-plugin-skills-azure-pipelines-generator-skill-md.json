@@ -91,7 +91,11 @@
         },
         {
           "path": "tests/test_azure_pipeline_examples.py",
-          "sha256": "af9948ee9de8512498fe4d2e259906e4bea23eb6c329d97bf0a6c7fff55cabd4"
+          "sha256": "2f54b8cff82249d16b863f9acde962cc82934d572d17cc4dd104a81c727ad244"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/azure-host-jobs/README.md",
+          "sha256": "4768d7728ea41a5c6fc102a74990c237084d2d92309067264afa45f20379baff"
         }
       ],
       "status": "in_progress",
@@ -123,7 +127,8 @@
         },
         "docs/yaml-schema.md": {
           "sha256": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f",
-          "status": "pending"
+          "status": "reviewed",
+          "review_scope": "Reviewed the 34 schema blocks, job and stage boundaries, expressions, service addressing and matrix bindings. Replayed a host job against disposable PostgreSQL. Azure-hosted expansion and the OS matrix remain unqualified."
         },
         "examples/basic-ci.yml": {
           "sha256": "1475c23454c1386ed0019d119233bc20b04ae32d7827bae53a7ef06801e52215",
@@ -177,7 +182,7 @@
         }
       },
       "open_work": [
-        "Complete remaining source-reference ranges and retain separately qualified provider execution evidence."
+        "Best practices job examples reviewed. The security section and provider execution remain unqualified."
       ]
     },
     "revision": {
@@ -241,11 +246,15 @@
         },
         {
           "path": "tests/test_azure_pipeline_examples.py",
-          "sha256": "af9948ee9de8512498fe4d2e259906e4bea23eb6c329d97bf0a6c7fff55cabd4"
+          "sha256": "2f54b8cff82249d16b863f9acde962cc82934d572d17cc4dd104a81c727ad244"
         },
         {
           "path": "artifacts/research/2026-12-21/azure-web-app-targets/README.md",
           "sha256": "6d5755002c2fce5c5e074c8c86f10c8877edd218a7587871ea6abb3f804ac1ca"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/azure-host-jobs/README.md",
+          "sha256": "4768d7728ea41a5c6fc102a74990c237084d2d92309067264afa45f20379baff"
         }
       ],
       "status": "in_progress",

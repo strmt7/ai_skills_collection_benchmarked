@@ -1,6 +1,6 @@
 # Azure Pipelines YAML Schema Reference
 
-This document provides a comprehensive reference for Azure Pipelines YAML syntax and structure.
+Use these fragments to assemble a pipeline. The linked jobs assume a project with an npm lockfile and the indicated scripts.
 
 ## How to Use This Reference
 
@@ -27,7 +27,7 @@ trigger:
   - main
 
 pool:
-  vmImage: 'ubuntu-22.04'
+  vmImage: 'ubuntu-24.04'
 
 steps:
 - script: echo "Hello World"
@@ -97,6 +97,7 @@ resources:
   repositories:
   - repository: templates
     type: github
+    endpoint: githubConnection
     name: org/repo
     ref: refs/heads/main
 
@@ -125,7 +126,7 @@ Microsoft-hosted jobs select an image.
 
 ```yaml
 pool:
-  vmImage: ubuntu-22.04
+  vmImage: ubuntu-24.04
 ```
 
 Self-hosted jobs name the pool and can request agent capabilities.
@@ -202,6 +203,7 @@ stages:
   jobs:
   - job: BuildJob
     steps:
+    - script: npm ci
     - script: npm run build
 ```
 
@@ -233,7 +235,7 @@ jobs:
 
   # Pool for this job
   pool:
-    vmImage: 'ubuntu-22.04'
+    vmImage: $(imageName)
 
   # Job dependencies
   dependsOn: []
@@ -252,13 +254,17 @@ jobs:
   strategy:
     matrix:
       linux:
-        imageName: 'ubuntu-22.04'
+        imageName: 'ubuntu-24.04'
       mac:
-        imageName: 'macOS-12'
+        imageName: 'macOS-15'
       windows:
-        imageName: 'windows-2022'
+        imageName: 'windows-2025'
 
   steps:
+  - task: UseNode@1
+    inputs:
+      version: '24.x'
+  - script: npm ci
   - script: npm run build
 ```
 
@@ -489,7 +495,7 @@ Run jobs in Docker containers.
 resources:
   containers:
   - container: node
-    image: node:26-bookworm
+    image: node:26.15.1-bookworm
 
 jobs:
 - job: BuildInContainer
@@ -501,26 +507,50 @@ jobs:
 
 ## Service Containers
 
-Run sidecar containers alongside your job.
+This job runs on the Linux host. Docker assigns a free loopback port to the
+database. Azure publishes it under the service alias (db), which can differ
+from the resource name (postgres). A job running inside a container would
+instead connect to db on port 5432 over the shared network.
+
+Define testDatabasePassword as a secret pipeline variable for this disposable
+database. The project needs a lockfile and an npm test script that reads the
+PostgreSQL environment variables, applies the test schema and fails on a
+connection error. The health check waits for TCP before tests start. It does
+not verify credentials, migrations or application readiness.
 
 ```yaml
 resources:
   containers:
   - container: postgres
-    image: postgres:15
+    image: postgres:19.0-alpine3.25
     env:
-      POSTGRES_PASSWORD: password
+      POSTGRES_DB: app_test
+      POSTGRES_USER: app_test
+      POSTGRES_PASSWORD: $(testDatabasePassword)
     ports:
-    - 5432:5432
+    - '127.0.0.1::5432'
+    options: >-
+      --health-cmd "pg_isready -h 127.0.0.1 -U app_test -d app_test"
+      --health-interval 2s --health-timeout 3s --health-retries 20
 
 jobs:
 - job: Test
+  pool:
+    vmImage: ubuntu-24.04
   services:
-    postgres: postgres
+    db: postgres
   steps:
+  - task: UseNode@1
+    inputs:
+      version: '24.x'
+  - script: npm ci
   - script: npm test
     env:
-      DATABASE_URL: postgres://postgres:password@postgres:5432/test
+      PGHOST: '127.0.0.1'
+      PGPORT: $(agent.services.db.ports.5432)
+      PGDATABASE: app_test
+      PGUSER: app_test
+      PGPASSWORD: $(testDatabasePassword)
 ```
 
 ## Matrix Strategy
@@ -537,7 +567,7 @@ strategy:
       imageName: 'ubuntu-24.04'
       nodeVersion: '26'
     mac_node24:
-      imageName: 'macOS-latest'
+      imageName: 'macOS-15'
       nodeVersion: '24'
   maxParallel: 3
 

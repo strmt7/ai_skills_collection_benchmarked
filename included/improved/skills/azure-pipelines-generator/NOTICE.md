@@ -37,3 +37,6 @@ v284 manifests. The Kubernetes deployment assumes an existing namespace.
 
 Web App examples now take the health check hostname separately from the
 resource name. Existing deployment template callers must pass healthHost.
+
+The collection revised the matrix, timeout and PostgreSQL host job examples
+to consume runtime selections and the assigned service port.

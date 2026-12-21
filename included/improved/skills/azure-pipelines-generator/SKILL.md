@@ -50,6 +50,14 @@ within 20 seconds. A redirect to a sign-in page must fail. If readiness
 requires a particular response body, check that too. A failure message
 does not roll back a deployment.
 
+## Verify what runs on each agent
+
+Trace each matrix value to the pool or task input that consumes it. Check
+the selected OS and runtime in the job log. Install locked dependencies on
+each fresh agent. For a database service, distinguish a [host job](docs/yaml-schema.md#service-containers)
+using a published port from a container job using the service alias.
+Run a real query before relying on database readiness.
+
 ## Check the deployment prerequisites
 
 For the Go and Kubernetes examples, provision the target namespaces before

@@ -87,13 +87,16 @@ Cache dependencies to speed up builds.
       npm | "$(Agent.OS)"
     path: $(Pipeline.Workspace)/.npm
 
-- script: npm ci --cache $(Pipeline.Workspace)/.npm
+- script: npm ci --cache "$(Pipeline.Workspace)/.npm"
   displayName: 'Install dependencies'
 ```
 
 ### 2. Optimize Dependencies with `dependsOn` and `condition`
 
-Use explicit dependencies to run jobs in parallel when possible.
+Jobs without dependencies can run concurrently within a stage. Here each
+test job installs its own dependencies and tests the source. If tests need
+the build output, publish it from Build and download it in Test. Stage
+ordering alone does not transfer files.
 
 ```yaml
 stages:
@@ -152,7 +155,8 @@ Only publish what's needed and set expiration.
 
 ### 5. Use Matrix for Parallel Execution
 
-Test across multiple configurations in parallel.
+Use a separate job for each runtime. maxParallel caps concurrency. Available
+parallel jobs and agents determine how many runs can actually overlap.
 
 ```yaml
 strategy:
@@ -163,7 +167,15 @@ strategy:
       nodeVersion: '24'
     node26:
       nodeVersion: '26'
-  maxParallel: 3  # Run 3 at a time
+  maxParallel: 3
+pool:
+  vmImage: ubuntu-24.04
+steps:
+- task: UseNode@1
+  inputs:
+    version: $(nodeVersion)
+- script: npm ci
+- script: npm test
 ```
 
 ## Maintainability
@@ -297,12 +309,17 @@ jobs:
 - job: Build
   timeoutInMinutes: 30  # Prevent hung jobs
   cancelTimeoutInMinutes: 5
+  pool:
+    vmImage: ubuntu-24.04
+  steps:
+  - script: npm ci
+  - script: npm run build
 ```
 
 ### 2. Use Conditions Appropriately
 
 ```yaml
-# Always run cleanup
+# Attempt cleanup even after failure or cancellation
 - script: ./cleanup.sh
   displayName: 'Cleanup'
   condition: always()
@@ -347,7 +364,7 @@ parameters:
   default: false
 
 pool:
-  vmImage: ubuntu-22.04
+  vmImage: ubuntu-24.04
 stages:
 - stage: Build
   jobs:

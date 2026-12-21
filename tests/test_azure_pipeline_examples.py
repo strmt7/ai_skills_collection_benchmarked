@@ -122,7 +122,7 @@ def _examples_under(document: str, heading: str) -> list[Any]:
 
 def test_yaml_reference_keeps_alternate_pools_and_provider_contract() -> None:
     hosted, self_hosted = _examples_under("yaml-schema.md", "pool")
-    assert hosted["pool"] == {"vmImage": "ubuntu-22.04"}
+    assert hosted["pool"] == {"vmImage": "ubuntu-24.04"}
     assert self_hosted["pool"] == {"name": "MyAgentPool", "demands": ["agent.os -equals Linux"]}
     [variables] = _examples_under("yaml-schema.md", "variables")
     assert variables["variables"] == [
@@ -135,6 +135,49 @@ def test_yaml_reference_keeps_alternate_pools_and_provider_contract() -> None:
         text = (guides / name).read_text(encoding="utf-8")
         assert re.search(r"GitHub (and|or) Bitbucket Cloud", text)
         assert re.search(r"Azure\s+Repos Git", text)
+
+
+def test_hosted_matrix_selects_the_requested_system_and_installs_before_build() -> None:
+    [example] = _examples_under("yaml-schema.md", "Regular Job")
+    [job] = example["jobs"]
+    assert job["pool"]["vmImage"] == "$(imageName)"
+    matrix = job["strategy"]["matrix"]
+    assert {row["imageName"].split("-")[0].lower() for row in matrix.values()} == {"ubuntu", "macos", "windows"}
+    assert len({row["imageName"] for row in matrix.values()}) == len(matrix)
+    select, install, build = job["steps"]
+    assert select["task"] == "UseNode@1" and select["inputs"]["version"] == "24.x"
+    assert install["script"] == "npm ci" and build["script"] == "npm run build"
+
+
+def test_host_job_connects_to_the_published_service_port() -> None:
+    [example] = _examples_under("yaml-schema.md", "Service Containers")
+    [job] = example["jobs"]
+    [db] = example["resources"]["containers"]
+    assert "container" not in job
+    [(alias, resource)] = job["services"].items()
+    assert resource == db["container"]
+    assert db["ports"] == ["127.0.0.1::5432"]
+    assert "pg_isready -h 127.0.0.1" in db["options"]
+    select, install, test = job["steps"]
+    assert select["task"] == "UseNode@1"
+    assert install["script"] == "npm ci" and test["script"] == "npm test"
+    env = test["env"]
+    assert env["PGHOST"] == "127.0.0.1"
+    assert env["PGPORT"] == f"$(agent.services.{alias}.ports.5432)"
+    for key in ("USER", "PASSWORD", "DATABASE"):
+        assert env["PG" + key] == db["env"]["POSTGRES_" + ("DB" if key == "DATABASE" else key)]
+    assert re.fullmatch(r"\$\([a-zA-Z0-9_]+\)", env["PGPASSWORD"])
+
+
+def test_matrix_template_and_timeout_examples_include_work() -> None:
+    [matrix] = _examples_under("best-practices.md", "5. Use Matrix for Parallel Execution")
+    assert matrix["steps"][0]["inputs"]["version"] == "$(nodeVersion)"
+    assert all(row["nodeVersion"] for row in matrix["strategy"]["matrix"].values())
+    assert [step["script"] for step in matrix["steps"][1:]] == ["npm ci", "npm test"]
+    [pipeline] = _examples_under("best-practices.md", "1. Set Timeouts")
+    [job] = pipeline["jobs"]
+    assert job["timeoutInMinutes"] > job["cancelTimeoutInMinutes"] > 0
+    assert job["steps"]
 
 
 def test_documented_node_template_consumes_its_declared_input() -> None:

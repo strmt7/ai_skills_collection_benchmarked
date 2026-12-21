@@ -4987,8 +4987,10 @@
         "docs/native-source-topology.md",
         "included/improved/skills/azure-pipelines-generator/NOTICE.md",
         "included/improved/skills/azure-pipelines-generator/SKILL.md",
+        "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
         "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
         "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+        "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
         "included/improved/skills/azure-pipelines-generator/examples/dotnet-cicd.yml",
         "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml",
         "included/improved/skills/azure-pipelines-generator/examples/kubernetes-deploy.yml",
@@ -7954,6 +7956,19 @@
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
         "included/improved/skills/azure-pipelines-generator/NOTICE.md",
         "included/improved/skills/azure-pipelines-generator/SKILL.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/azure-web-app-targets/review.json",
+        "sha256": "647ded1a9052d9758670887f36ba9b3d3765638b68c4a2ad0e22f7aad236c499"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "included/improved/skills/azure-pipelines-generator/SKILL.md",
+        "tests/test_azure_pipeline_examples.py"
       ]
     }
   ]
