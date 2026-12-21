@@ -25,6 +25,11 @@ class Bounds(BaseModel):
     label: str | None
     enabled: bool = True
 
+    @property
+    def model_fields_set(self) -> set[str]:
+        """Return a selection callers can edit without changing sparse storage."""
+        return super().model_fields_set.copy()
+
     @field_validator("label")
     @classmethod
     def check_label(cls, value: str | None) -> str | None:
@@ -80,6 +85,15 @@ def load_json(document: bytes) -> Bounds:
 def apply_json(current: Bounds, document: bytes) -> Bounds:
     """Validate a partial update and return a new interval."""
     return apply_patch(current, decode_document(document))
+
+
+def replacement_json(current: Bounds, document: bytes) -> bytes | None:
+    """Prepare a sparse replacement. Invalid updates raise before the no-op check."""
+    updated = apply_json(current, document)
+    # Equal scalar values can differ in whether a default was explicitly supplied.
+    if updated == current and updated.model_fields_set == current.model_fields_set:
+        return None
+    return updated.model_dump_json(exclude_unset=True).encode("utf-8")
 
 
 if __name__ == "__main__":

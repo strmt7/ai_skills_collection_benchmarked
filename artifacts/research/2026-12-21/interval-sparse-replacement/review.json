@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "0976922f4bd23e52ef13067f00c0da289d063d616c5d111c17df1f7ec6f2c8c3"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+      "sha256": "92e6a34e5dfc1d79e1d23fcf0b6e0704ff717376adcc91cab3979b75c3032a25"
+    },
+    {
+      "path": "included/improved/skills/pydantic-partial-updates/SKILL.md",
+      "sha256": "c2c307d2ea4c2a7290e2d157882465d7bae24b5e655b0f1b28920bfdcc433edc"
+    },
+    {
+      "path": "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+      "sha256": "a4550ab7f2f12b90adc723ba3c966d52dc2e2b0f427914db63ca420cfa2a263f"
+    },
+    {
+      "path": "tests/fixtures/check_interval_state.py",
+      "sha256": "80979e94ae417bb1fd4019ff0b91562b5dc92eb11ea6970734e1d3e3a0d44d34"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "d03d9add5b44023ce34ecb31fbc0601a58706be795f9a7e9a902d8e973f57a03"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "c4b2cee410fb3d1c8bb7192371318c5178e6c5e3",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced edits through the returned field set changing sparse output on a frozen snapshot. Verified that equal scalar values can still require one write when the update explicitly supplies the default.",
+    "Exercised 576 initial-state and patch combinations against dictionary results. Checked order validation, unchanged input, sparse reload and repeated requests. The checks rejected temporary variants that returned a shared field set, compared values alone or emitted unset defaults.",
+    "Ran the example and thirteen interval and numeric checks in isolated locked environments on Windows with Python 3.11.18, 3.12.16, 3.13.18 and 3.14.11. All 28 Linux SDK and Ansible replay tests passed.",
+    "Validated the manifest, ledger and package preflight for 125 portable skills and both Pydantic layouts. Ruff passed on the three Python files and mypy passed on the replay driver."
+  ],
+  "scope": "Flat scalar intervals with one fixed default. No persistent database, concurrent writers, nested model validation or independent model comparison."
+}

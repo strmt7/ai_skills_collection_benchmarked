@@ -1,5 +1,6 @@
 """Verify that interval readers preserve field intent and validated snapshots."""
 
+import itertools
 import json
 import runpy
 import unittest
@@ -74,4 +75,74 @@ class IntervalState(unittest.TestCase):
         reset = apply(restored, b'{"label":null,"enabled":true}')
         self.assertEqual(load(reset.model_dump_json().encode()), reset)
         self.assertEqual(json.loads(reset.model_dump_json()), updated.model_dump() | {"label": None, "enabled": True})
+        self.assertEqual(self.original.model_dump(), ORIGINAL)
+
+    def test_replacement_matches_sparse_record_across_combinations(self):
+        omitted = object()
+        keys = ("firstIndex", "lastIndex", "label", "enabled")
+        choices = ((omitted, 0, 2, 6), (omitted, 1, 5, 7), (omitted, None, "", "North"), (omitted, False, True))
+        replace = self.api["replacement_json"]
+        for initial in (omitted, False, True):
+            source = {key: value for key, value in ORIGINAL.items() if key != "enabled"}
+            if initial is not omitted:
+                source["enabled"] = initial
+            current = self.api["load_json"](json.dumps(source).encode())
+            for values in itertools.product(*choices):
+                patch = {key: v for key, v in zip(keys, values, strict=True) if v is not omitted}
+                expected = source | patch
+                document = json.dumps(patch).encode()
+                with self.subTest(source=source, patch=patch):
+                    if expected["firstIndex"] > expected["lastIndex"]:
+                        with self.assertRaises(ValidationError):
+                            replace(current, document)
+                    elif expected == source:
+                        self.assertIsNone(replace(current, document))
+                    else:
+                        wire = replace(current, document)
+                        self.assertEqual(json.loads(wire), expected)
+                        self.assertIsNone(replace(self.api["load_json"](wire), document))
+                    self.assertEqual(current.model_dump(exclude_unset=True), source)
+
+    def test_selecting_fields_cannot_enable_a_disabled_interval(self):
+        selected = self.original.model_fields_set
+        selected.discard("enabled")
+        self.assertNotIn("enabled", selected)
+        self.assertFalse(self.original.model_dump(exclude_unset=True)["enabled"])
+        changed = self.api["apply_json"](self.original, b'{"label":"changed"}')
+        self.assertFalse(changed.enabled)
+        self.assertEqual(self.original.model_dump(), ORIGINAL)
+
+    def test_external_presence_edits_cannot_change_sparse_storage(self):
+        source = {"firstIndex": 1, "lastIndex": 4, "label": None}
+        current = self.api["load_json"](json.dumps(source).encode())
+        fields = current.model_fields_set
+        fields.clear()
+        fields.add("enabled")
+        self.assertEqual(json.loads(current.model_dump_json(exclude_unset=True)), source)
+        self.assertEqual(self.api["apply_patch"](current, {}).model_fields_set, {"first_index", "last_index", "label"})
+
+    def test_explicit_default_needs_one_write_even_when_values_match(self):
+        current = self.api["load_json"](b'{"firstIndex":2,"lastIndex":5,"label":null}')
+        request = b'{"enabled":true}'
+        updated = self.api["apply_json"](current, request)
+        self.assertEqual(current, updated)
+        self.assertNotEqual(current.model_fields_set, updated.model_fields_set)
+        wire = self.api["replacement_json"](current, request)
+        self.assertIsInstance(wire, bytes)
+        self.assertEqual(json.loads(wire), {"firstIndex": 2, "lastIndex": 5, "label": None, "enabled": True})
+        stored = self.api["load_json"](wire)
+        self.assertIsNone(self.api["replacement_json"](stored, request))
+        self.assertIsNone(self.api["replacement_json"](current, b"{}"))
+        self.assertNotIn("enabled", current.model_fields_set)
+
+    def test_sparse_changes_distinguish_rejected_and_repeated_writes(self):
+        replace = self.api["replacement_json"]
+        request = b'{"label":null,"firstIndex":0}'
+        stored = self.api["load_json"](replace(self.original, request))
+        self.assertEqual(stored.model_dump(), ORIGINAL | {"label": None, "firstIndex": 0})
+        self.assertIsNone(replace(stored, request))
+        with self.assertRaises(ValidationError):
+            replace(stored, b'{"firstIndex":6}')
+        with self.assertRaisesRegex(ValueError, "Repeated JSON field"):
+            replace(stored, b'{"enabled":false,"enabled":true}')
         self.assertEqual(self.original.model_dump(), ORIGINAL)

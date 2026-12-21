@@ -157,7 +157,7 @@ def test_web_contracts(sdk: Path, check: str, example: str) -> None:
 
 @pytest.mark.parametrize("sdk", [WEB], indirect=True, ids=["web"])
 @pytest.mark.parametrize(
-    ("script", "count"), [("check_web_numbers.py", 3), ("check_book_media.py", 9), ("check_interval_state.py", 5)]
+    ("script", "count"), [("check_web_numbers.py", 3), ("check_book_media.py", 9), ("check_interval_state.py", 10)]
 )
 def test_web_boundaries(sdk: Path, script: str, count: int) -> None:
     fixtures = ROOT / "tests/fixtures"

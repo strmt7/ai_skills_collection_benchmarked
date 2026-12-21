@@ -2869,19 +2869,6 @@
       ]
     },
     {
-      "id": "interval-presence",
-      "review": {
-        "path": "artifacts/research/2026-12-20/interval-presence/review.json",
-        "sha256": "8b74b979815db3b91707bc9fafa99ac1fa3866fae6963d38ea714df0465e2b6b"
-      },
-      "sources": [
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
-        "included/improved/skills/pydantic-partial-updates/SKILL.md",
-        "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
-        "tests/fixtures/check_interval_state.py"
-      ]
-    },
-    {
       "id": "python-31411",
       "review": {
         "path": "artifacts/research/2026-12-20/python-31411/review.json",
@@ -4821,14 +4808,27 @@
         "sha256": "2b6d3c18bbe3bd0a4589ed8df2a4add7e91ecb56cce6cdc97557e888b273f7ca"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
         "included/improved/skills/fastapi-router-contracts/SKILL.md",
         "included/improved/skills/fastapi-router-contracts/examples/books.py",
-        "tests/fixtures/check_book_media.py",
+        "tests/fixtures/check_book_media.py"
+      ]
+    },
+    {
+      "id": "interval-sparse-replacement",
+      "review": {
+        "path": "artifacts/research/2026-12-21/interval-sparse-replacement/review.json",
+        "sha256": "99b09658b1d73b885a51edc437f171303aa0e31a7b8b53b48b603fdf2162ff30"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+        "tests/fixtures/check_interval_state.py",
         "tests/skill_sdk_replay.py"
       ]
     }
   ],
-  "history_sha256": "b9ae31c3de1a6a4b3e4633e12805dfe7bffaa8ace150ef54448e791383f3b9be"
+  "history_sha256": "0fda340cf87a988b04c2af4f024f0bf168067dd6f68dd17533f02a5816eb61fd"
 }

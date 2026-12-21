@@ -6329,6 +6329,10 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
+        "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
+        "tests/fixtures/check_interval_state.py",
         "tests/skill_sdk_replay.py",
         "tests/test_improvement_ledger.py",
         "tests/test_skill_contract_examples.py",
@@ -7623,6 +7627,16 @@
       "review": {
         "path": "artifacts/research/2026-12-21/ansible-duplicate-policy/review.json",
         "sha256": "00e86d9f7435cf798e2c3009555892fe70b7ed6529d4ce9420cc2ac3fc2654ce"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/book-validation-responses/review.json",
+        "sha256": "2b6d3c18bbe3bd0a4589ed8df2a4add7e91ecb56cce6cdc97557e888b273f7ca"
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",

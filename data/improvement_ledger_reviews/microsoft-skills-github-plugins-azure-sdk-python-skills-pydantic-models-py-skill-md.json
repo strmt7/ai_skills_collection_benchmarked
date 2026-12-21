@@ -57,7 +57,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
-          "sha256": "07f2ffb46223fec10724649a6446d690d89b953af214b07159f200d9ca611bfc"
+          "sha256": "a4550ab7f2f12b90adc723ba3c966d52dc2e2b0f427914db63ca420cfa2a263f"
         },
         {
           "path": "included/improved/skills/pydantic-partial-updates/LICENSE",
@@ -69,7 +69,7 @@
         },
         {
           "path": "included/improved/skills/pydantic-partial-updates/SKILL.md",
-          "sha256": "c9bcce33add5e82b9f831f79313e0c6c927a1e10768a556de052dfe21f0b9291"
+          "sha256": "c2c307d2ea4c2a7290e2d157882465d7bae24b5e655b0f1b28920bfdcc433edc"
         },
         {
           "path": "artifacts/research/2026-12-17/partial-update-formats/review.json",
@@ -97,10 +97,10 @@
         },
         {
           "path": "tests/fixtures/check_interval_state.py",
-          "sha256": "cf87fa7ceaa1d8d30b191c913cf9459a198f9dcf6b7d1585b3a9a85dff1e3169"
+          "sha256": "80979e94ae417bb1fd4019ff0b91562b5dc92eb11ea6970734e1d3e3a0d44d34"
         }
       ],
-      "disposition": "Maintained complete and partial interval readers with duplicate detection, frozen scalar snapshots and validated replacement. Sparse records preserve the distinction between an omitted static default and an explicit reset. Scope excludes database concurrency and model efficacy."
+      "disposition": "Maintained complete and partial interval readers with duplicate detection, frozen scalar snapshots and validated replacement. Sparse replacements distinguish an omitted static default from an explicit reset, preserve field presence during selection and skip unchanged writes. Scope excludes database concurrency and model efficacy."
     }
   }
 }

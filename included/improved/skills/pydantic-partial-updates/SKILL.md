@@ -66,6 +66,13 @@ Freezing is shallow. For mutable containers, also test mutations through
 references retained by the caller. Preserve the existing mutation contract
 when adapting this pattern to another application.
 
+Check field presence as well as field values. In the tested version,
+editing the set returned by a standard model's `model_fields_set` can
+change what a later sparse dump includes, even when the model is frozen.
+For example, removing `enabled` from that set can turn a stored false into
+the default true on reload. Copy the set before filtering it. The interval
+example returns a detached set so callers can select fields safely.
+
 ## Match serialized output to the public contract
 
 Decide whether storage must remember which fields were supplied. Start with
@@ -84,6 +91,24 @@ value and track presence separately so a later read cannot generate new state.
 Compare three schemas. The patch can omit any field. A complete input must supply both indexes and the nullable label. The full response always includes `enabled`, even when the input omitted it. Inspect the response with `Bounds.model_json_schema(mode="serialization")`. Using the validation schema for both directions loses this distinction.
 
 The example emits camelCase by default. Use `model_dump(by_alias=False)` for the internal merge. If callers already depend on Python names, set aliases at the wire boundary instead of changing their default. Check actual output after framework serialization, especially if it excludes unset fields, defaults or nulls.
+
+## Decide when to write
+
+For sparse storage, compare both the validated values and the supplied
+fields. A model that omits `enabled` can compare equal to one that
+explicitly sets it to true. A value-only comparison loses that reset.
+
+The example's `replacement_json(current, document)` raises on an invalid
+update, returns `None` if storage is unchanged and otherwise returns
+replacement bytes. Send `{"enabled":true}` to a record with no `enabled`
+key. Save the returned bytes and reload them. The same request should
+now return `None`. A patch that clears the label still produces bytes
+when the old label was a string.
+
+This comparison works for the flat scalar model shown here. For nested
+updates, check presence at each changed level or compare the complete
+storage representations. A parent field set cannot describe which child
+fields were supplied.
 
 ## Verify the result
 
