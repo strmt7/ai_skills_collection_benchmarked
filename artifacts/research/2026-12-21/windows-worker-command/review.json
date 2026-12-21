@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/windows-baseline.yml",
+      "sha256": "f1733c328b00187444f7708e406b387a81828b70219b33301e743199129a7a22"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "d7bc2460cd085a65a1d6bb98529f2185d61f99fecf739245530902fd2040233b"
+    },
+    {
+      "path": "tests/fixtures/baseline_console.ps1",
+      "sha256": "90c63f0d2b2d744f87c3a362c5012300f0b6517dbf38665c28e1d936994d00f5"
+    },
+    {
+      "path": "tests/test_windows_baseline.py",
+      "sha256": "578e68152b069c02035312f2f80ed07c7b78702dcf341b0bba6a440d239f3c71"
+    },
+    {
+      "path": "tools/qualify_windows_baseline.ps1",
+      "sha256": "ec0a8dc73facf934ed2060d9d669e97dc17653148df74bdb0b36d4907c142872"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "9af518349f641bb500ae00ad14229cc89ee8c81f",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the local entry point from outside the checkout root on Windows x64. With shared skills present the live command returned 3 and created no baseline directory.",
+    "Passed ten launcher tests using a scripted development command for local and hosted paths, including clean discovery, invalid evidence, shared skills and MXC rejection. These are command integration controls only.",
+    "Passed 392 related inventory, context and readiness tests. Checked the workflow with actionlint 1.7.12. Ruff and mypy passed on the launcher tests."
+  ],
+  "scope": "Anonymous preparation and failure reporting. A live clean Windows worker, successful native execution and signed-in model qualification remain unverified for this change."
+}

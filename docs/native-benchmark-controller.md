@@ -1407,6 +1407,26 @@ captures a model-free context and checks discovery without a sign-in.
 The summary reports the revision, digests and counts. Raw requests
 stay on the disposable runner.
 
+For a dedicated Windows x64 worker with PowerShell 7, run the same
+model-free checks from the checkout root without GitHub Actions.
+
+```powershell
+pwsh -NoProfile -NonInteractive -File ./tools/qualify_windows_baseline.ps1
+```
+
+The local command first screens the shared skills directory. Exit 3 at
+this stage means the profile already has shared skills. Leave them in
+place and use a separate worker. If the screen is clear, the launcher
+prepares the pinned CLI and runs the same discovery, context and request
+controls as the workflow. A later failure stops the sequence. In particular,
+a clean inventory cannot compensate for a failed native command.
+
+On success the command prints a summary and the name of the private
+evidence directory under `.venv`. Keep that directory on the worker for
+the next qualification step. It can contain machine paths and raw client
+messages. Exit 0 confirms these anonymous controls only. It does not
+qualify a signed-in session or authorize a model trial.
+
 #### Screen a worker before context capture
 
 Check worker suitability before preparing any benchmark tasks. Use the same

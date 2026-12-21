@@ -24,6 +24,7 @@ def test_baseline_runs_only_on_main_with_read_only_checkout():
     assert checkout["uses"].startswith("actions/checkout@")
     assert checkout["with"]["persist-credentials"] == "false"
     assert probe["shell"] == "pwsh"
+    assert probe["run"].strip() == "./tools/qualify_windows_baseline.ps1 -Hosted"
     assert "secrets." not in WORKFLOW.read_text(encoding="utf-8").lower()
 
 
@@ -34,6 +35,7 @@ def test_push_filters_cover_every_qualified_context_source():
     inputs = {
         *SOURCES,
         "tests/fixtures/baseline_console.ps1",
+        "tools/qualify_windows_baseline.ps1",
         "tools/qualify_skill_inventory.py",
         "toolchains/bootstrap/codex.json",
         "dev.ps1",
@@ -42,19 +44,70 @@ def test_push_filters_cover_every_qualified_context_source():
     assert not {name for name in inputs if not any(PurePosixPath(name).match(pattern) for pattern in filters)}
 
 
-def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_path):
+@pytest.fixture
+def baseline_worker(tmp_path):
+    """Run the real entry point with a scripted launcher and a private working directory."""
     shell = shutil.which("pwsh")
     if not shell:
         pytest.skip("The native workflow step requires PowerShell 7")
     root = WORKFLOW.parents[2]
-    for name in ("toolchains/bootstrap/codex.json", "tools/qualify_skill_inventory.py"):
+    for name in (
+        "toolchains/bootstrap/codex.json",
+        "tools/qualify_skill_inventory.py",
+        "tools/qualify_windows_baseline.ps1",
+    ):
         target = tmp_path / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / name, target)
     shutil.copyfile(root / "tests/fixtures/baseline_console.ps1", tmp_path / "dev.ps1")
+    environment = {name: os.environ[name] for name in ("SystemRoot", "TEMP", "TMP", "PATH") if name in os.environ}
+    environment.update(HOME=str(tmp_path), USERPROFILE=str(tmp_path))
+    return shell, environment
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Local discovery requires Windows x64")
+@pytest.mark.parametrize(
+    "case,status",
+    [
+        ("empty", 0),
+        ("shared", 3),
+        ("shared-error", 1),
+        ("shared-invalid", 1),
+        ("shared-stale", 1),
+        ("capture-rpc-executor", 1),
+        ("early-outside", 1),
+    ],
+)
+def test_local_baseline_stops_before_ineligible_steps(tmp_path, baseline_worker, case, status):
+    shell, environment = baseline_worker
+    entry = tmp_path / "tools/qualify_windows_baseline.ps1"
+    summary = tmp_path / "unused.md"
+    process = subprocess.run(
+        [shell, "-NoProfile", "-NonInteractive", "-File", str(entry)],
+        cwd=entry.parent,
+        capture_output=True,
+        env={**environment, "CASE": case, "GITHUB_STEP_SUMMARY": str(summary)},
+        timeout=30,
+        check=False,
+    )
+    assert process.returncode == status
+    assert b"private-host" not in process.stdout + process.stderr
+    assert not summary.exists()
+    assert (tmp_path / "screened").exists()
+    assert (tmp_path / "client").exists() == (not case.startswith("shared"))
+    assert (tmp_path / f"captured-{case}").exists() == (case in {"empty", "capture-rpc-executor"})
+    assert (tmp_path / f"discovered-{case}").exists() == (case == "empty")
+    if case == "empty":
+        assert b"19 scripted sessions" in process.stdout
+        assert b"Signed-in trial eligibility remains unverified" in process.stdout
+    if case == "capture-rpc-executor":
+        assert b"MXC unavailable on executor" in process.stdout
+
+
+def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_path, baseline_worker):
+    shell, environment = baseline_worker
     step = tmp_path / "step.ps1"
     step.write_text(yaml.safe_load(WORKFLOW.read_bytes())["jobs"]["discover"]["steps"][-1]["run"], encoding="utf-8")
-    environment = {name: os.environ[name] for name in ("SystemRoot", "TEMP", "TMP", "PATH") if name in os.environ}
     environment.update(
         HOME=str(tmp_path),
         USERPROFILE=str(tmp_path),

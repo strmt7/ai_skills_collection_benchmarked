@@ -4197,11 +4197,7 @@
         "sha256": "3c924127e9f3fdfe194b3c5eb6f392f8515faa2af0df89d131589f1b44c226a9"
       },
       "sources": [
-        ".github/workflows/windows-baseline.yml",
-        "docs/native-benchmark-controller.md",
-        "tests/fixtures/baseline_console.ps1",
         "tests/test_verify_swe_skills_bench_pytest_result.py",
-        "tests/test_windows_baseline.py",
         "tools/verify_swe_skills_bench_pytest_result.py"
       ]
     },
@@ -4699,7 +4695,21 @@
         "included/improved/skills/terraform-validator-current/references/validation.md",
         "tests/skill_cli_replay.py"
       ]
+    },
+    {
+      "id": "windows-worker-command",
+      "review": {
+        "path": "artifacts/research/2026-12-21/windows-worker-command/review.json",
+        "sha256": "20d0669b500cb690e42cf4f970e0ba254baaf11b35659a482389ee09c7c5c67f"
+      },
+      "sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_windows_baseline.py",
+        "tools/qualify_windows_baseline.ps1"
+      ]
     }
   ],
-  "history_sha256": "11305ed3e00b13ad76ff188251dda5fa5ace001c9683041f51cfb7107c6ea5c1"
+  "history_sha256": "cb0b28fd1fc5eaab036da5ed457caa9b5aee1bb4dd11a52214f81decf468f32c"
 }

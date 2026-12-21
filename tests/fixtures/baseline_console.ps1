@@ -1,6 +1,23 @@
 $pin = Get-Content toolchains/bootstrap/codex.json -Raw | ConvertFrom-Json -AsHashtable
 $cli = $pin.files[$pin.executable].sha256
+if ($args.Count -gt 1 -and $args[1] -eq 'tools/check_native_trial_readiness.py') {
+    if (($args -join ' ') -cne 'python tools/check_native_trial_readiness.py --check-shared-skills --summary') {
+        throw 'Unexpected shared skills check'
+    }
+    New-Item -ItemType File -Path screened | Out-Null
+    $screen = @{status='clear'; schema_version=1; eligible=$false; model_inferences=0; scope='windows_shared_skills_only'; private='private-host'}
+    $status = 0
+    switch ($env:CASE) {
+        'shared' { $screen.status='ineligible'; $status=1 }
+        'shared-error' { $screen.status='harness_error'; $status=2 }
+        'shared-stale' { $status=1 }
+        'shared-invalid' { $screen.model_inferences='0' }
+    }
+    $screen | ConvertTo-Json
+    exit $status
+}
 if ($args[-1] -eq 'codex') {
+    New-Item -ItemType File -Path client -Force | Out-Null
     $ready = if ($env:CASE -eq 'text-ready') { 'false' } else { $true }
     @{ready=$ready; version=$pin.version; cli='cli'; readable_root='runtime'} | ConvertTo-Json
     exit 0
