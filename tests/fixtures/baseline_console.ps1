@@ -1,19 +1,25 @@
 $pin = Get-Content toolchains/bootstrap/codex.json -Raw | ConvertFrom-Json -AsHashtable
 $cli = $pin.files[$pin.executable].sha256
 if ($args.Count -gt 1 -and $args[1] -eq 'tools/check_native_trial_readiness.py') {
-    if (($args -join ' ') -cne 'python tools/check_native_trial_readiness.py --check-shared-skills --summary') {
+    if (($args -join ' ') -cne 'python tools/check_native_trial_readiness.py --check-worker --summary') {
         throw 'Unexpected shared skills check'
     }
-    New-Item -ItemType File -Path screened | Out-Null
-    $screen = @{status='clear'; schema_version=1; eligible=$false; model_inferences=0; scope='windows_shared_skills_only'; private='private-host'}
+    New-Item -ItemType File -Path "screened-$env:CASE" | Out-Null
+    $screen = @{status='clear'; schema_version=1; eligible=$false; model_inferences=0; scope='windows_worker_prerequisites'; checks=@{shared_skills='clear';process_container_api='clear'}}
     $status = 0
     switch ($env:CASE) {
-        'shared' { $screen.status='ineligible'; $status=1 }
-        'shared-error' { $screen.status='harness_error'; $status=2 }
+        'platform' { $screen.checks.process_container_api='ineligible'; $screen.status='ineligible'; $status=1 }
+        'both' { $screen.checks.process_container_api='ineligible'; $screen.checks.shared_skills='ineligible'; $screen.status='ineligible'; $status=1 }
+        'unknown' { $screen.checks.process_container_api='private-host' }
+        'missing' { $screen.checks.Remove('process_container_api') }
+        'hidden' { $screen.checks.process_container_api='ineligible' }
+        'mixed' { $screen.checks.process_container_api='harness_error'; $screen.checks.shared_skills='ineligible'; $screen.status='harness_error'; $status=2 }
+        'shared' { $screen.checks.shared_skills='ineligible'; $screen.status='ineligible'; $status=1 }
+        'shared-error' { $screen.checks.shared_skills='harness_error'; $screen.status='harness_error'; $status=2 }
         'shared-stale' { $status=1 }
         'shared-invalid' { $screen.model_inferences='0' }
     }
-    $screen | ConvertTo-Json
+    $screen | ConvertTo-Json -Depth 4
     exit $status
 }
 if ($args[-1] -eq 'codex') {

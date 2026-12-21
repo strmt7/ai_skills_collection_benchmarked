@@ -10,6 +10,8 @@ on:
       - "toolchains/bootstrap/*"
       - "tests/test_windows_baseline.py"
       - "tests/fixtures/baseline_console.ps1"
+      - "tests/test_native_readiness_command.py"
+      - "tools/check_native_trial_readiness.py"
       - "tools/qualify_skill_inventory.py"
       - "tools/qualify_trial_context.py"
       - "tools/qualify_windows_baseline.ps1"

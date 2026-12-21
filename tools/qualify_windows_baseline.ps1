@@ -112,26 +112,45 @@ function Get-NativeDiagnostic($context) {
 Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 try {
   $output = Join-Path $PWD ".venv/baseline-$([guid]::NewGuid().ToString('N'))"
+  $screening = ./dev.ps1 python tools/check_native_trial_readiness.py --check-worker --summary
+  $screenStatus = $LASTEXITCODE
+  $worker = Read-EvidenceObject $screening
+  if ($worker.schema_version -isnot [long] -or $worker.schema_version -ne 1 -or
+      $worker.scope -isnot [string] -or $worker.scope -cne 'windows_worker_prerequisites' -or
+      $worker.status -isnot [string] -or $worker.model_inferences -isnot [long] -or
+      $worker.model_inferences -ne 0 -or $worker.eligible -isnot [bool] -or $worker.eligible -or
+      $worker.checks -isnot [System.Collections.IDictionary] -or $worker.checks.psbase.Count -ne 2) {
+    throw 'Invalid worker screening evidence'
+  }
+  $shared = $worker.checks['shared_skills']
+  $platform = $worker.checks['process_container_api']
+  $states = @('clear', 'ineligible', 'harness_error')
+  if ($shared -isnot [string] -or $shared -cnotin $states -or
+      $platform -isnot [string] -or $platform -cnotin $states) {
+    throw 'Invalid worker check'
+  }
+  # A failed probe takes precedence over a known unmet prerequisite.
+  $expected = [Math]::Max([array]::IndexOf($states, $shared), [array]::IndexOf($states, $platform))
+  if ($screenStatus -ne $expected -or $worker.status -cne $states[$expected]) {
+    throw 'Inconsistent worker screening evidence'
+  }
+  if ($expected) {
+    $reasons = @(
+      if ($shared -ceq 'ineligible') { 'Shared skills detected. Leave existing skills intact and use a clean profile.' }
+      if ($shared -ceq 'harness_error') { 'Shared skills probe failed.' }
+      if ($platform -ceq 'ineligible') { 'Process container API unavailable. Use a compatible Windows worker.' }
+      if ($platform -ceq 'harness_error') { 'Process container API probe failed.' }
+      'CLI setup and qualification were not run.'
+    )
+    Write-Host ($reasons -join ' ')
+    if ($Hosted) { $reasons -join "`n`n" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY }
+    if ($expected -eq 1) { exit 3 }
+    throw 'Worker screening failed'
+  }
   if ($Hosted) {
     $cache = Join-Path $env:RUNNER_TEMP 'baseline-tools'
     $runtime = ./dev.ps1 --cache-root $cache codex
   } else {
-    $screening = ./dev.ps1 python tools/check_native_trial_readiness.py --check-shared-skills --summary
-    $screenStatus = $LASTEXITCODE
-    $shared = Read-EvidenceObject $screening
-    if ($shared.schema_version -isnot [long] -or $shared.schema_version -ne 1 -or
-        $shared.scope -isnot [string] -or $shared.scope -cne 'windows_shared_skills_only' -or
-        $shared.status -isnot [string] -or $shared.model_inferences -isnot [long] -or
-        $shared.model_inferences -ne 0 -or $shared.eligible -isnot [bool] -or $shared.eligible) {
-      throw 'Invalid shared skills evidence'
-    }
-    if ($screenStatus -eq 1 -and $shared.status -ceq 'ineligible') {
-      Write-Host 'Shared skills detected. Use a dedicated Windows worker and leave existing skills intact.'
-      exit 3
-    }
-    if ($screenStatus -ne 0 -or $shared.status -cne 'clear') {
-      throw 'Shared skills check failed'
-    }
     $runtime = ./dev.ps1 codex
   }
   if ($LASTEXITCODE) { throw 'CLI setup failed' }

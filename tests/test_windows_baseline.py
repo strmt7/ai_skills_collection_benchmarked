@@ -34,6 +34,8 @@ def test_push_filters_cover_every_qualified_context_source():
     filters = yaml.load(WORKFLOW.read_bytes(), Loader=yaml.BaseLoader)["on"]["push"]["paths"]
     inputs = {
         *SOURCES,
+        "tools/check_native_trial_readiness.py",
+        "tests/test_native_readiness_command.py",
         "tests/fixtures/baseline_console.ps1",
         "tools/qualify_windows_baseline.ps1",
         "tools/qualify_skill_inventory.py",
@@ -93,7 +95,7 @@ def test_local_baseline_stops_before_ineligible_steps(tmp_path, baseline_worker,
     assert process.returncode == status
     assert b"private-host" not in process.stdout + process.stderr
     assert not summary.exists()
-    assert (tmp_path / "screened").exists()
+    assert (tmp_path / f"screened-{case}").exists()
     assert (tmp_path / "client").exists() == (not case.startswith("shared"))
     assert (tmp_path / f"captured-{case}").exists() == (case in {"empty", "capture-rpc-executor"})
     assert (tmp_path / f"discovered-{case}").exists() == (case == "empty")
@@ -218,6 +220,7 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
             timeout=30,
             check=False,
         )
+        assert (tmp_path / f"screened-{case}").is_file()
         output = summary.read_bytes() if summary.is_file() else b""
         assert b"private-host" not in process.stdout + process.stderr + output
         assert process.returncode == int(case != "empty"), case
@@ -260,3 +263,40 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
             assert (b"Request controls skipped" in output) == (case != "empty")
         else:
             assert not output
+
+
+@pytest.mark.parametrize("hosted", [False, True])
+@pytest.mark.parametrize("case", ["platform", "both", "mixed", "unknown", "missing", "hidden"])
+def test_worker_screen_stops_before_client_setup(tmp_path, baseline_worker, case, hosted):
+    shell, environment = baseline_worker
+    summary = tmp_path / "summary.md"
+    script = tmp_path / "tools/qualify_windows_baseline.ps1"
+    if not hosted and os.name != "nt":
+        pytest.skip("Local discovery requires Windows x64")
+    result = subprocess.run(
+        [shell, "-NoProfile", "-NonInteractive", "-File", str(script), *(["-Hosted"] if hosted else [])],
+        cwd=tmp_path,
+        capture_output=True,
+        env={
+            **environment,
+            "CASE": case,
+            "RUNNER_OS": "Windows",
+            "RUNNER_ARCH": "X64",
+            "RUNNER_TEMP": str(tmp_path),
+            "GITHUB_STEP_SUMMARY": str(summary),
+        },
+        timeout=30,
+    )
+    assert (tmp_path / f"screened-{case}").is_file()
+    assert not (tmp_path / "client").exists()
+    assert not (tmp_path / f"early-{case}").exists()
+    output = summary.read_bytes() if summary.is_file() else b""
+    assert b"private-host" not in result.stdout + result.stderr + output
+    assert result.returncode == (3 if case in {"platform", "both"} else 1)
+    if case in {"platform", "both", "mixed"}:
+        assert b"Process container API" in result.stdout
+        assert (b"Shared skills detected" in result.stdout) == (case != "platform")
+        assert (b"probe failed" in result.stdout) == (case == "mixed")
+        assert (b"Process container API" in output) == hosted
+    else:
+        assert not output

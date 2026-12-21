@@ -7510,6 +7510,19 @@
         "sha256": "20d0669b500cb690e42cf4f970e0ba254baaf11b35659a482389ee09c7c5c67f"
       },
       "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_windows_baseline.py",
+        "tools/qualify_windows_baseline.ps1"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/windows-worker-prerequisites/review.json",
+        "sha256": "5f916ab9e93f061e5134021550c84bceab2f7c49741f26d5108cca7b65af6a6d"
+      },
+      "superseded_sources": [
         "docs/native-benchmark-controller.md"
       ]
     }

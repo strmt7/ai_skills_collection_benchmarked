@@ -1425,12 +1425,16 @@ model-free checks from the checkout root without GitHub Actions.
 pwsh -NoProfile -NonInteractive -File ./tools/qualify_windows_baseline.ps1
 ```
 
-The local command first screens the shared skills directory. Exit 3 at
-this stage means the profile already has shared skills. Leave them in
-place and use a separate worker. If the screen is clear, the launcher
-prepares the pinned CLI and runs the same discovery, context and request
-controls as the workflow. A later failure stops the sequence. In particular,
-a clean inventory cannot compensate for a failed native command.
+Both launchers check shared skills and Windows process container support
+before installing the pinned CLI. Exit 3 at this stage means at least one
+prerequisite is missing. Use a clean profile for shared skills and a
+compatible Windows worker for missing platform support. A failed probe
+stops setup even if the other check completed. The hosted summary reports
+both problems when they occur together.
+
+A clear screen starts the full discovery, context and request checks.
+It cannot establish that the client can execute the native command.
+A later failure still stops qualification.
 
 On success the command prints a summary and the name of the private
 evidence directory under `.venv`. Keep that directory on the worker for

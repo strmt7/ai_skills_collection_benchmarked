@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/windows-baseline.yml",
+      "sha256": "e37ae44e2050d3818af366d2f0a40594a40229ed8d5315dc281464e119b1815d"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "ffc646bfc052cac91b9a132c890962d9643962217f20d080d7b6db5235eb3597"
+    },
+    {
+      "path": "tests/fixtures/baseline_console.ps1",
+      "sha256": "f9993b497bb9dcecd1bdf5dd9b021c57745d04c64480605537ac4dae2e8f8473"
+    },
+    {
+      "path": "tests/test_windows_baseline.py",
+      "sha256": "8ca32c522427bcfc8e6a4f9d806126a0697a9bd702b9eb50509777ef49e687f1"
+    },
+    {
+      "path": "tools/qualify_windows_baseline.ps1",
+      "sha256": "93ab2442d52d162b9e0f53394bb86c1cd1adacb4be8f45e5af47f722e0c3aa53"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "53e707c974586754baab51766b2e759995df1796",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced three failures before integration. Both entry paths now screen platform and profile before CLI setup. The workflow tracks changes to the screening command and tests.",
+    "Passed 64 launcher and readiness tests with PowerShell 7 on Windows. Scripted local and hosted controls rejected missing, unknown or contradictory checks, missing platform support and mixed outcomes before client setup. The successful fixture retained all 19 scripted sessions.",
+    "The live launcher returned 3 with shared skills present and created no baseline directory. Ruff, mypy and actionlint passed."
+  ],
+  "scope": "Anonymous worker screening and launcher sequencing only. No signed-in model execution or live hosted qualification is claimed."
+}
