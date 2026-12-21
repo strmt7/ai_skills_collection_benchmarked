@@ -7680,6 +7680,16 @@
         "docs/installation.md",
         "tests/skill_sdk_replay.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/make-directory-output/review.json",
+        "sha256": "d6ea1190e1558e04a8e84208cf96370162d3329fe4bc955ed300657d4244ad63"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/skill_cli_replay.py"
+      ]
     }
   ]
 }

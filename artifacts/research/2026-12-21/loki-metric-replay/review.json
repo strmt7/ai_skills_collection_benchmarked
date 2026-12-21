@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "90dfe4450f33d08002d94d6d39b4ec99fe502e74201ec30170ef3dfcd8c3834c"
+    },
+    {
+      "path": "tests/skill_cli_replay.py",
+      "sha256": "4ee01ec38be09debac021a4fe5ed056a6123360e56931f1e88174422a96c4277"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "03d054df57f905e2bfad4610cc149239ca54a691",
+  "model_invocations": 0,
+  "checks": [
+    "Replayed the three LogCLI filters and both instant metric queries with checksum-pinned Grafana tools 3.7.11 on Linux x86-64. The published events yielded two errors and 0.3 seconds mean latency despite an expired event and a separate application.",
+    "Two regions with unequal event counts yielded two errors and a 0.4 second mean. Both vectors were empty after expiration. Disposable copies with a one-minute count window and extra regional grouping failed the relevant assertions.",
+    "Ruff and mypy passed on the replay module."
+  ],
+  "scope": "Synthetic events on a temporary loopback Loki instance. No production service or independent model trials."
+}

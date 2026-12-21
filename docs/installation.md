@@ -213,6 +213,18 @@ The Azure examples use local test doubles. These checks cover selected
 examples from the commit, without live service access or a model run.
 To run only one family, use a filter such as `-k installed_messaging`.
 
+On Linux x86-64 with curl and util-linux installed, replay all five LogQL
+examples from the checkout with the following command.
+
+```bash
+python -B tests/skill_cli_replay.py NativeExamples.test_log_pipelines NativeExamples.test_loki_metrics -v
+```
+
+The tests download checksum-pinned LogCLI and Loki archives. LogCLI checks
+the three line filters. A temporary Loki instance listens on loopback and
+uses synthetic events to check the error count and mean latency across
+regions and time windows. No existing Loki installation or log data is needed.
+
 To compare two previews, use the same tree, skill selection and options.
 Compare `manifest_sha256` with the other preview or the worker's staged tree
 report. The digest covers the tree ID, skill metadata and each file's path,

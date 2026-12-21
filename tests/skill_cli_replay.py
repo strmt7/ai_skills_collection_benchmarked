@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import gzip
 import hashlib
+import http.client
 import json
 import os
 import platform
@@ -13,10 +14,12 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import unittest
 import zipfile
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode
 
 import yaml
 
@@ -418,6 +421,136 @@ class NativeExamples(Replay):
         self.invoke(tool, "check", "rules", inputs / "rules.yml")
         self.invoke(tool, "test", "rules", inputs / "test.yml")
         self.invoke(tool, "test", "rules", SKILLS / "promql-validator-current/references/sample/join.yml")
+
+    def start_loki(self) -> int:
+        tool = install(
+            self.root,
+            "https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-amd64.zip",
+            "85063c20203a7c1f24c2eaab3b057ae088a849118a1ee7828351785ce195af79",
+            "loki-linux-amd64",
+        )
+        config = """
+auth_enabled: false
+analytics: {reporting_enabled: false}
+server:
+  http_listen_address: 127.0.0.1
+  grpc_listen_address: 127.0.0.1
+  http_listen_port: 0
+  grpc_listen_port: 0
+common:
+  instance_addr: 127.0.0.1
+  path_prefix: ./data
+  storage:
+    filesystem: {chunks_directory: ./data/chunks, rules_directory: ./data/rules}
+  replication_factor: 1
+  ring: {kvstore: {store: inmemory}}
+schema_config:
+  configs:
+    - from: 2020-10-24
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index: {prefix: index_, period: 24h}
+"""
+        (self.root / "loki.yaml").write_text(config, encoding="utf-8")
+        log = self.root / "server.log"
+        with log.open("wb") as output:
+            server = subprocess.Popen(
+                [
+                    "setpriv",
+                    "--pdeathsig",
+                    "KILL",
+                    "prlimit",
+                    "--cpu=60",
+                    "--fsize=67108864",
+                    "--",
+                    tool,
+                    "-config.file=loki.yaml",
+                ],
+                cwd=self.root,
+                env={**self.env, "GOMEMLIMIT": "256MiB"},
+                stdin=subprocess.DEVNULL,
+                stdout=output,
+                stderr=subprocess.STDOUT,
+            )
+            self.addCleanup(self.stop_loki, server)
+        deadline = time.monotonic() + 40
+        while time.monotonic() < deadline:
+            if server.poll() is not None:
+                self.fail(f"Loki exited during startup with status {server.returncode}")
+            with log.open("rb") as stream:
+                match = re.search(rb"http=127\.0\.0\.1:(\d+) grpc=127\.0\.0\.1:\d+\s", stream.read(65536))
+            if match:
+                port = int(match[1])
+                status, _ = self.loki_request(port, "/ready")
+                if status == 200:
+                    return port
+                self.assertEqual(status, 503)
+            time.sleep(0.25)
+        self.fail("Loki did not become ready within 40 seconds")
+
+    @staticmethod
+    def stop_loki(server: subprocess.Popen[bytes]) -> None:
+        server.terminate()
+        try:
+            server.wait(timeout=6)
+        except subprocess.TimeoutExpired:
+            server.kill()
+            server.wait(timeout=5)
+
+    def loki_request(self, port: int, path: str, body: bytes | None = None) -> tuple[int, bytes]:
+        connection = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+        try:
+            connection.request("GET" if body is None else "POST", path, body, {"Content-Type": "application/json"})
+            with connection.getresponse() as response:
+                data = response.read(1048577)
+                self.assertLessEqual(len(data), 1048576)
+                return response.status, data
+        finally:
+            connection.close()
+
+    def test_loki_metrics(self) -> None:
+        inputs = SKILLS / "logql-generator-current/references"
+        events = (inputs / "events.txt").read_text(encoding="utf-8").splitlines()
+        queries = (inputs / "queries.logql").read_text(encoding="utf-8").splitlines()[3:]
+        port = self.start_loki()
+        base = time.time_ns() - 920_000_000_000
+
+        def stamp(offset: int) -> str:
+            return str(base + offset * 1_000_000_000)
+
+        slow = '{"response":{"status":503},"latency":"900ms"}'
+        medium = '{"response":{"status":500},"latency":"200ms"}'
+        fast = '{"response":{"status":200},"latency":"100ms"}'
+        values = [[stamp(i), line] for i, line in enumerate(events, -len(events))]
+        streams = [
+            {
+                "stream": {"app": "api", "region": "east"},
+                "values": [[stamp(-301), slow], *values, [stamp(598), medium], [stamp(599), fast]],
+            },
+            {"stream": {"app": "api", "region": "west"}, "values": [[stamp(301), slow]]},
+            {"stream": {"app": "other"}, "values": [[stamp(-1), slow]]},
+        ]
+        status, _ = self.loki_request(port, "/loki/api/v1/push", json.dumps({"streams": streams}).encode())
+        self.assertEqual(status, 204)
+        # Published example, then a five-minute window spanning two regions, then an empty window.
+        for offset, expected in [(0, (2.0, 0.3)), (600, (2.0, 0.4)), (901, (None, None))]:
+            for query, value in zip(queries, expected, strict=True):
+                with self.subTest(offset=offset, query=query):
+                    params = urlencode({"query": query, "time": stamp(offset)})
+                    status, payload = self.loki_request(port, "/loki/api/v1/query?" + params)
+                    self.assertEqual(status, 200)
+                    result = json.loads(payload)
+                    self.assertEqual(result["status"], "success")
+                    data = result["data"]
+                    self.assertEqual(data["resultType"], "vector")
+                    samples = data["result"]
+                    if value is None:
+                        self.assertEqual(samples, [])
+                    else:
+                        self.assertEqual(len(samples), 1)
+                        self.assertEqual(samples[0]["metric"], {"app": "api"})
+                        self.assertAlmostEqual(float(samples[0]["value"][1]), value)
 
     def test_log_pipelines(self) -> None:
         tool = install(

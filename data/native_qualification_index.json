@@ -4830,14 +4830,23 @@
       "sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
-        "docs/installation.md",
         "included/improved/skills/makefile-validator-current/SKILL.md",
         "included/improved/skills/makefile-validator-current/examples/Makefile",
         "included/improved/skills/makefile-validator-current/references/validation.md",
-        "tests/skill_cli_replay.py",
         "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "id": "loki-metric-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-21/loki-metric-replay/review.json",
+        "sha256": "9b479f5f32a2363069bb03ecd714a73bfa474b625823757cfbe6df835204fb48"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/skill_cli_replay.py"
       ]
     }
   ],
-  "history_sha256": "c420f1e122b67f9a656f7afba7bbffb7fe500265ed9da9b3c99dce725d6c8e32"
+  "history_sha256": "ede80355d85b0c724f81ef575fe2009e8ec1ac09767b704f71af3532b3a42569"
 }
