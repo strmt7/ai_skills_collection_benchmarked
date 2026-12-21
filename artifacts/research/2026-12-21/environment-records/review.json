@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "tests/test_published_evidence_paths.py",
+      "sha256": "800d11762144231d8e363338f51be26eedb1a3aef7e46cdd3d4f92a07baf112d"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "57631727a16bf4c4e08bd9736af646930a8446b9",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced 18 missed environment assignments before the change. Exercised nested ZIP and gzip records, JSON escaping, encoded delimiters, Windows shell output and NUL-separated process environments.",
+    "Passed 74 evidence checks on Windows and Linux, including the review of 4,187 tracked artifact and benchmark paths at the previous revision. The current files produced no matches and no unreadable inputs. Ruff and mypy passed on the updated module.",
+    "Checked that source expressions, empty values, unrelated fields and XML attributes are distinct from captured environment assignments."
+  ],
+  "scope": "Selected host and session assignments in published evidence. This review does not certify the absence of all personal data or remove historical content."
+}

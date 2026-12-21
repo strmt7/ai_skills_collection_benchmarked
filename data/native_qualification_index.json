@@ -4615,16 +4615,6 @@
       ]
     },
     {
-      "id": "evidence-environment",
-      "review": {
-        "path": "artifacts/research/2026-12-21/evidence-environment/review.json",
-        "sha256": "2712f641a2f87547c73c3e6ca6d4201edd0e26c8a0ca7ae401d78986e7be368e"
-      },
-      "sources": [
-        "tests/test_published_evidence_paths.py"
-      ]
-    },
-    {
       "id": "promql-matching",
       "review": {
         "path": "artifacts/research/2026-12-21/promql-matching/review.json",
@@ -4739,7 +4729,17 @@
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "environment-records",
+      "review": {
+        "path": "artifacts/research/2026-12-21/environment-records/review.json",
+        "sha256": "697cfd9c719fdd03cfa81d424d5aaaf692d69fcf42b6c137301e7bf2729d0c2e"
+      },
+      "sources": [
+        "tests/test_published_evidence_paths.py"
+      ]
     }
   ],
-  "history_sha256": "84cdfd42e089cb6a3b5ecea90d4d4cbd0e47b8e19f1e4cf45df49c3f0a58ac0e"
+  "history_sha256": "e09dbf9a66c6912ed986aeb257c96189ff4c362b7d4a7dbf57c09782dbe6fa27"
 }

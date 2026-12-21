@@ -1,4 +1,4 @@
-"""Reject private paths and Make environment dumps in tracked evidence without printing matches."""
+"""Reject private paths and captured environment data in tracked evidence without printing matches."""
 
 from __future__ import annotations
 
@@ -32,6 +32,19 @@ HOME = re.compile(
 # GNU Make labels each imported assignment in its database. Captures can
 # contain only a fragment or be escaped as JSON embedded in another report.
 MAKE_ENVIRONMENT = re.compile(rb"# environment(?: under -e)?[ \t]*(?:\r?\n|(?:\\+r)?\\+n)[ \t]*[^=\s]+[ \t]+:{0,3}=")
+# Match environment records, including shell output embedded in JSON.
+# A bare key must start a record. In the middle of a line, hostname and
+# username are also common XML attributes and program expressions.
+HOST_ASSIGNMENT = re.compile(
+    rb"""(?:(?:^|[\r\n\x00]|\\[nrt])[ \t]*(?:(?:set|export)[ \t]+|\$env:)?|[{,][ \t]*(?=\\*["']))"""
+    rb"""(?:\\*["'])?"""
+    rb"(?:HOSTNAME|USERNAME|COMPUTERNAME|USERDOMAIN(?:_ROAMINGPROFILE)?|LOGONSERVER|CLIENTNAME|"
+    rb"SSH_(?:CLIENT|CONNECTION|TTY)|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS|"
+    rb"WSL_DISTRO_NAME|PROCESSOR_IDENTIFIER|SESSIONNAME)"
+    rb"""(?:\\*["'][ \t]*:|[ \t]*=|[ \t]+:)[ \t]*(?:\\*["'])?"""
+    rb"""(?![a-z_]\w*\()(?=[^\s"'\\,}\]=]|\\{2,}[^\s"'\\])""",
+    re.IGNORECASE,
+)
 ESCAPED_ASCII = re.compile(rb"\\u00([0-7][a-f0-9])", re.IGNORECASE)
 
 
@@ -66,7 +79,13 @@ def contains_profile(data: bytes) -> bool:
 
 def contains_private_data(data: bytes) -> bool:
     text = decoded_text(data)
-    return profile_in_text(text) or (b"# environment" in text and MAKE_ENVIRONMENT.search(text) is not None)
+    return (
+        profile_in_text(text)
+        or (b"# environment" in text and MAKE_ENVIRONMENT.search(text) is not None)
+        or HOST_ASSIGNMENT.search(text) is not None
+        # NUL-delimited process environments lose field boundaries during UTF-16 normalization.
+        or (b"\0" in data and HOST_ASSIGNMENT.search(data) is not None)
+    )
 
 
 def gzip_metadata_contains_private_data(raw: bytes) -> bool:
@@ -325,3 +344,51 @@ def test_make_environment_excerpt_is_private(tmp_path: Path) -> None:
     assert contains_private_data(rb"\u0023 environment\nLANG = C")
     report.write_bytes(b"# environment\nThe environment is disposable.\n")
     assert review_evidence(Path(report.name), tmp_path) == (0, 0)
+
+
+@pytest.mark.parametrize(
+    "sample",
+    [
+        b"COMPUTERNAME=fixture-pc",
+        b"HOSTNAME=example",
+        b"$env:USERNAME = 'fixture'",
+        b"LANG=C\0USERNAME=fixture\0",
+        rb"LOGONSERVER=\\example",
+        b"UserDomain_RoamingProfile : example",
+        b"USERDOMAIN=example",
+        b"set CLIENTNAME=fixture",
+        b"SESSIONNAME=Console",
+        b"PROCESSOR_IDENTIFIER=Example processor",
+        b"WSL_DISTRO_NAME=Example",
+        b"SSH_CONNECTION=192.0.2.1 1234 192.0.2.2 22",
+        b"SSH_CLIENT=192.0.2.1 1234 22",
+        b"SSH_TTY=/dev/pts/9",
+        b"XDG_RUNTIME_DIR=/run/user/1234",
+        b"DBUS_SESSION_BUS_ADDRESS=unix:path=/run/example",
+        rb'{"env":{"ComputerName":"example"}}',
+        rb"{\"env\":{\"ComputerName\":\"example\"}}",
+        rb"output\nCOMPUTERNAME\u003dexample",
+        b"USERDOMAIN%3Dexample",
+        "COMPUTERNAME=example".encode("utf-16-le"),
+    ],
+)
+def test_host_assignments_in_compressed_evidence(sample: bytes) -> None:
+    assert evidence_contains_private_data(packed(gzip.compress(sample), "session.log.gz"))
+
+
+@pytest.mark.parametrize(
+    "sample",
+    [
+        b"Unset COMPUTERNAME before capture.",
+        b"XDG_RUNTIME_DIR=str(paths['tmp'])",
+        b"OTHER_COMPUTERNAME=fixture",
+        b'<testsuite hostname="example">',
+        b"const options = { hostname: 'example' }",
+        b'  hostname: "example.invalid",',
+        b"COMPUTERNAME==expected",
+        b"COMPUTERNAME=\r\nOK",
+        b'{"COMPUTERNAME":""}',
+    ],
+)
+def test_host_field_references_are_not_captured_values(sample: bytes) -> None:
+    assert not contains_private_data(sample)

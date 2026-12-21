@@ -7459,6 +7459,15 @@
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/evidence-environment/review.json",
+        "sha256": "2712f641a2f87547c73c3e6ca6d4201edd0e26c8a0ca7ae401d78986e7be368e"
+      },
+      "superseded_sources": [
+        "tests/test_published_evidence_paths.py"
+      ]
     }
   ]
 }
