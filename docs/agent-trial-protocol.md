@@ -874,6 +874,26 @@ pairs the observed result determines `always` or `never`. These labels give
 no probabilities. A `sometimes` result against each baseline does not show
 that a single assignment of shared candidate outcomes passes both.
 
+For two controls under version 3, use
+`joint_snapshot_sensitivity.combined_decision_stability` to check the
+decision against both at once. Each task has one candidate outcome. Keep
+both outcomes of every pair with matching reported identifiers. If the
+candidate matches only the default run, for example, only the Karpathy
+outcome can change. If neither pair matches, all three outcomes can change.
+`variable_candidate_tasks` counts those fully variable tasks.
+
+Each comparison's `snapshot_sensitivity` reports how many uncertain pairs
+retain a candidate pass or failure because of the other comparison
+(`fixed_candidate_passes` and `fixed_candidate_failures`). A fixed pass
+can become a tie or win, never a loss. A fixed failure permits a tie or
+loss. Read `shared_candidate_stability` for the resulting decision against
+that control. Both comparisons can reach their best cases together by
+passing every variable candidate and failing every variable control.
+Reversing those choices gives both worst cases. The joint label is
+`always` if both worst cases pass, `never` if either best case fails,
+and `sometimes` otherwise. This checks sensitivity under the stated
+replacement rules. Matching identifiers alone cannot prove model identity.
+
 The exact conditional calculation follows the binomial form of
 [McNemar's test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html).
 It assumes independent task pairs, appropriate sampling and equal discordant

@@ -300,6 +300,7 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
         result["both_lower_bounds_exceed_margin"] = all(pair["familywise_lower_bound_exceeds_margin"] for pair in pairs)
         if minimum is not None:
             result["both_favorable_and_margin"] = all(pair["favorable_and_margin"] for pair in pairs)
+            result["joint_snapshot_sensitivity"] = _joint_sensitivity(pairs)
             # Changing a shared task can overturn either comparison. Breaking
             # their conjunction only requires breaking the more fragile one.
             result["minimum_task_replacements_to_fail_either"] = min(
@@ -360,6 +361,22 @@ def _joint_outcomes(tasks: list[_MatchedTask], conditions: list[str]) -> list[di
     ]
 
 
+def _joint_sensitivity(pairs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Both best cases coexist, as do both worst cases, with one candidate per task."""
+    first = pairs[0]["snapshot_sensitivity"]
+    labels = {pair["snapshot_sensitivity"]["shared_candidate_stability"] for pair in pairs}
+    # Every variable candidate can pass against both controls at once or
+    # fail against both. Unmatched baseline outcomes vary independently.
+    return {
+        "variable_candidate_tasks": (
+            first["uncertain_pairs"] - first["fixed_candidate_passes"] - first["fixed_candidate_failures"]
+        ),
+        "combined_decision_stability": (
+            "never" if "never" in labels else "always" if labels == {"always"} else "sometimes"
+        ),
+    }
+
+
 def _comparison(
     tasks: list[_MatchedTask],
     plan: dict[str, Any],
@@ -374,6 +391,10 @@ def _comparison(
     snapshots: Counter[str] = Counter()
     net_by_snapshot: Counter[str] = Counter()
     matched_wins = 0
+    fixed_passes = fixed_failures = 0
+    other = None
+    if minimum is not None and "second_baseline" in plan:
+        other = plan["second_baseline"] if baseline == plan["baseline"] else plan["baseline"]
     identifiers: set[str] = set()
     for task in tasks:
         first_pass, first_snapshot = task[baseline]
@@ -393,6 +414,13 @@ def _comparison(
         snapshots[category] += 1
         if category == "same" and second_pass and not first_pass:
             matched_wins += 1
+        if category != "same" and other is not None and _snapshot_group(second_snapshot, task[other][1]) == "same":
+            # A matching pair with the other baseline fixes the candidate
+            # even though this baseline's outcome may still change.
+            if second_pass:
+                fixed_passes += 1
+            else:
+                fixed_failures += 1
         net_by_snapshot[category] += int(second_pass) - int(first_pass)
     uncertain = snapshots["different"] + snapshots["incomplete"]
     matched_net = net_by_snapshot["same"]
@@ -460,17 +488,28 @@ def _comparison(
             # Replacing a loss with a tie or a tie with a win can only help the
             # gain and lower endpoint. For a positive gain, neither exact
             # p-value can increase. Only the opposite extreme needs checking.
-            stability = "always" if combined else "never"
-            if uncertain:
-                matched_losses = matched_wins - matched_net
-                extreme = (
-                    qualifies(matched_wins, matched_losses + uncertain)
-                    if combined
-                    else qualifies(matched_wins + uncertain, matched_losses)
+            matched_losses = matched_wins - matched_net
+
+            def stability(replacements: int) -> str:
+                if combined:
+                    if not qualifies(matched_wins, matched_losses + replacements):
+                        return "sometimes"
+                    return "always"
+                if qualifies(matched_wins + replacements, matched_losses):
+                    return "sometimes"
+                return "never"
+
+            sensitivity = result["snapshot_sensitivity"]
+            independent = stability(uncertain) if uncertain else ("always" if combined else "never")
+            sensitivity["combined_decision_stability"] = independent
+            if other is not None:
+                sensitivity["fixed_candidate_passes"] = fixed_passes
+                sensitivity["fixed_candidate_failures"] = fixed_failures
+                # A fixed pass prevents a loss. A fixed failure prevents a win.
+                blocked = fixed_passes if combined else fixed_failures
+                sensitivity["shared_candidate_stability"] = (
+                    stability(uncertain - blocked) if blocked and independent == "sometimes" else independent
                 )
-                if extreme != combined:
-                    stability = "sometimes"
-            result["snapshot_sensitivity"]["combined_decision_stability"] = stability
     return result
 
 

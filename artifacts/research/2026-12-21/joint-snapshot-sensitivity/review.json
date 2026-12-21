@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "0a1d8220e87a66a1118f303ec337a2e04799c54f5390ffceeb504ef48d088277"
+    },
+    {
+      "path": "tests/test_analyze_paired_task_outcomes.py",
+      "sha256": "94715087dfe60d4f672e18ff3474298335be174d1cb8ac7e2bab0130bff0262a"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "sha256": "4ebef4e0ec962f0c01cd2a5a9305158a5c14172bb5809bac6ab15743369451e3"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "002864b89c3fa958fedcdfe4e56207aa6e3e1acf",
+  "model_invocations": 0,
+  "checks": [
+    "Verified cases where both independent snapshot comparisons vary but the shared decision is fixed. Two further regressions cover a fixed candidate outcome that still permits a tie and changes the joint decision.",
+    "Compared all pre-existing fields against the parent analyzer on 480 synthetic rosters. Enumerated 10821 consistent assignments for two varying tasks per roster and verified both constrained comparisons and their conjunction. The joint decision held for every assignment on 141 rosters, some assignments on 150 and none on 189.",
+    "Passed 291 paired analysis, power planning, usage and report privacy tests. Ruff and mypy passed on the two modified Python modules."
+  ],
+  "scope": "Synthetic sensitivity checks preserve matched candidate and baseline pairs. No authenticated model identity, new model trials or superiority claim."
+}

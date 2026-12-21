@@ -7603,6 +7603,17 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/paired-outcome-sensitivity/review.json",
+        "sha256": "a63412e0c7f44bc12b338185c09f3a640168c67f361da44efff6171244ddabfb"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tools/analyze_paired_task_outcomes.py"
+      ]
     }
   ]
 }

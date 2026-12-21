@@ -4813,13 +4813,22 @@
         "sha256": "a63412e0c7f44bc12b338185c09f3a640168c67f361da44efff6171244ddabfb"
       },
       "sources": [
+        "tools/_paired_interval.py",
+        "tools/plan_paired_task_power.py"
+      ]
+    },
+    {
+      "id": "joint-snapshot-sensitivity",
+      "review": {
+        "path": "artifacts/research/2026-12-21/joint-snapshot-sensitivity/review.json",
+        "sha256": "506eca7994f2b1aa9ab2f45708ba0347565464dc52f1b93188d69c0423ad561a"
+      },
+      "sources": [
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
-        "tools/_paired_interval.py",
-        "tools/analyze_paired_task_outcomes.py",
-        "tools/plan_paired_task_power.py"
+        "tools/analyze_paired_task_outcomes.py"
       ]
     }
   ],
-  "history_sha256": "a7fc085b7648cb5db70464e0823e25d87403a966e2f981131b4786ce34ca8cd1"
+  "history_sha256": "87fbc85f091e40713d1e0ad44cfbd22e98c16c45fac675ac69d10a0ec53ca6c0"
 }

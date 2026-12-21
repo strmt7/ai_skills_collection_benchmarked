@@ -786,3 +786,91 @@ def test_replacement_diagnostic_requires_a_combined_decision():
     report = task_report([("task_failed", "task_passed")] * 40)
     for plan in (analysis_plan(), analysis_plan(schema_version=2, minimum_population_gain=".01")):
         assert "minimum_task_replacements_to_fail" not in target.analyze(report, plan)
+
+
+def shared_snapshot_report(fixed_wins, rows, snapshots):
+    # The first 18 tasks match across all three conditions.
+    fixed = [(True, False, False)] * fixed_wins + [(False, False, False)] * (18 - fixed_wins)
+    report = three_arm_report(fixed + rows)
+    for i, task in enumerate(report["tasks"]):
+        candidate, first, second = ("a", "a", "a") if i < 18 else snapshots[i - 18]
+        for attempt, snapshot in zip(task["attempts"], (first, candidate, second), strict=True):
+            attempt["provider_model_snapshot"] = snapshot
+        task["attempts"].reverse()
+    return report
+
+
+@pytest.mark.parametrize("passed, wins, label", [(False, 8, "never"), (True, 9, "always")])
+def test_pairwise_uncertainty_can_hide_a_fixed_joint_decision(passed, wins, label):
+    plan = analysis_plan(
+        schema_version=3,
+        second_baseline="karpathy",
+        minimum_population_gain=".01",
+        minimum_observed_gain=".45",
+        family_alpha=".4",
+    )
+    report = shared_snapshot_report(wins, [(passed, passed, passed)] * 2, [("a", "a", "b"), ("a", None, "a")])
+    result = target.analyze(report, plan)
+    assert result["joint_snapshot_sensitivity"]["combined_decision_stability"] == label
+    assert result["joint_snapshot_sensitivity"]["variable_candidate_tasks"] == 0
+    for pair in result["comparisons"]:
+        assert pair["snapshot_sensitivity"]["combined_decision_stability"] == "sometimes"
+        assert pair["snapshot_sensitivity"]["fixed_candidate_passes"] == int(passed)
+        assert pair["snapshot_sensitivity"]["fixed_candidate_failures"] == int(not passed)
+
+
+@pytest.mark.parametrize("alternative", ["greater", "two-sided"])
+@pytest.mark.parametrize("wins", [4, 8, 9, 14])
+def test_joint_stability_matches_every_consistent_assignment(alternative, wins):
+    plan = analysis_plan(
+        schema_version=3,
+        second_baseline="karpathy",
+        minimum_population_gain=".01",
+        minimum_observed_gain=".45",
+        family_alpha=".4",
+        alternative=alternative,
+    )
+    snapshots = [("a", "a", None), ("a", "b", "a"), (None, "a", "a")]
+    rows = [(False, True, False), (True, True, False), (True, False, True)]
+    result = target.analyze(shared_snapshot_report(wins, rows, snapshots), plan)
+    # First task fixes candidate and default. Second fixes candidate and
+    # Karpathy. Third has no matched candidate and permits all eight triples.
+    decisions = set()
+    for a, b, c, d, e in itertools.product((False, True), repeat=5):
+        changed = [(False, True, a), (True, b, False), (c, d, e)]
+        report = shared_snapshot_report(wins, changed, [("x", "x", "x")] * 3)
+        decisions.add(target.analyze(report, plan)["both_favorable_and_margin"])
+    expected = "sometimes" if len(decisions) == 2 else "always" if True in decisions else "never"
+    assert result["joint_snapshot_sensitivity"] == {
+        "variable_candidate_tasks": 1,
+        "combined_decision_stability": expected,
+    }
+
+
+@pytest.mark.parametrize("passed, wins", [(True, 6), (False, 7)])
+def test_fixed_candidate_still_allows_tie_at_decision_boundary(passed, wins):
+    plan = analysis_plan(
+        schema_version=3,
+        second_baseline="karpathy",
+        minimum_population_gain=".01",
+        minimum_observed_gain="0",
+        family_alpha=".3",
+    )
+    # Six wins and no losses fall short. Seven wins pass, but adding a
+    # loss breaks that decision. The variable control can tie in both cases.
+    rows = [(passed, False, not passed), (True, False, True)]
+    result = target.analyze(shared_snapshot_report(wins, rows, [("a", "a", "b"), ("a", "a", "a")]), plan)
+    assert result["both_favorable_and_margin"] is passed
+    assert result["joint_snapshot_sensitivity"] == {
+        "variable_candidate_tasks": 0,
+        "combined_decision_stability": "sometimes",
+    }
+
+
+def test_joint_stability_requires_two_baselines_and_both_thresholds():
+    report = three_arm_report([(True, False, False)] * 40)
+    for plan in (
+        analysis_plan(schema_version=2, second_baseline="karpathy", minimum_population_gain=".05"),
+        analysis_plan(schema_version=3, minimum_population_gain=".05", minimum_observed_gain=".2"),
+    ):
+        assert "joint_snapshot_sensitivity" not in target.analyze(report, plan)
