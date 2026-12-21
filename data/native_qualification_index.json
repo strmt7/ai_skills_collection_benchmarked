@@ -4550,7 +4550,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/bash-generation/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-generator-skill-md.json",
         "included/improved/skills/bash-script-generator-current/LICENSE",
         "included/improved/skills/bash-script-generator-current/NOTICE.md",
@@ -4559,7 +4558,26 @@
         "included/improved/skills/bash-script-generator-current/references/exit-status.md",
         "included/improved/skills/bash-script-generator-current/scripts/count-lines.sh"
       ]
+    },
+    {
+      "id": "promql-rules",
+      "review": {
+        "path": "artifacts/research/2026-12-21/promql-rules/review.json",
+        "sha256": "cbd7ccdeaf9e260e4f3c63d9e04cb2364b8d7b7600b4d826c1770682d77cb9cc"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/promql-rules/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-promql-generator-skill-md.json",
+        "included/improved/skills/promql-generator-current/LICENSE",
+        "included/improved/skills/promql-generator-current/NOTICE.md",
+        "included/improved/skills/promql-generator-current/SKILL.md",
+        "included/improved/skills/promql-generator-current/provenance/original-SKILL.md",
+        "included/improved/skills/promql-generator-current/references/http.md",
+        "included/improved/skills/promql-generator-current/references/rules.yml",
+        "included/improved/skills/promql-generator-current/references/test.yml"
+      ]
     }
   ],
-  "history_sha256": "bad290075e0c4120c7c67f80c78f9f4b3fd31d0c38e6be8f320577ecbf7c7675"
+  "history_sha256": "9963afc49f9d38286ec1ae4ed250fee0a7e99cb9c8c12218b3e4c03e2975bc6f"
 }

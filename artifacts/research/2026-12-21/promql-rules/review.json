@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/promql-rules/source.json",
+      "sha256": "046a732122a066285300d08c21ef1adafe576eff5f6dabf4019dab18693b5579"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "57d597066bfdc525de77dd0262cf8870effbe06eea8221ffcfd5fd8b26492a44"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-promql-generator-skill-md.json",
+      "sha256": "6bc3577d8fb700a3d15ebb020a608f96ee5bdc05d473d44c5799ad1343831481"
+    },
+    {
+      "path": "included/improved/skills/promql-generator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/promql-generator-current/NOTICE.md",
+      "sha256": "a94068779c5b0978efb1f947705ddaa20cefeaf80ff5b952d84368a1f9af42fc"
+    },
+    {
+      "path": "included/improved/skills/promql-generator-current/SKILL.md",
+      "sha256": "81b917e925a6d27ca42849401f6bd436e3f4e0e0f428879cdcb5ed48718290cc"
+    },
+    {
+      "path": "included/improved/skills/promql-generator-current/provenance/original-SKILL.md",
+      "sha256": "e0ef53892d987ab969149a47499ea8fc205e467ccf20dc4dacb2df463ed06ba9"
+    },
+    {
+      "path": "included/improved/skills/promql-generator-current/references/http.md",
+      "sha256": "27655b5e5baae81d754c5be6ac6b356344df35a982b915b5b10cb7410177c4db"
+    },
+    {
+      "path": "included/improved/skills/promql-generator-current/references/rules.yml",
+      "sha256": "660021799cf1950df919f1cae00d14fa277d22f5e171b15a5d7c9680f24d7054"
+    },
+    {
+      "path": "included/improved/skills/promql-generator-current/references/test.yml",
+      "sha256": "29c1c1d10d2d4292501100c25bb0b005021c1cd3eeec5f9e2d6aaa8a5c9073b3"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "5eb4b871b639f688acb37a6120294ab496eb013d",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 115,
+    "files": 738,
+    "queries": [
+      {
+        "query": "Generate PromQL for a dashboard",
+        "first_three": [
+          "promql-generator-current",
+          "loki-storage-config-current",
+          "cover-image-workflow-current"
+        ]
+      },
+      {
+        "query": "Write Prometheus recording rules",
+        "first_three": [
+          "promql-generator-current",
+          "video-editing-current",
+          "gitlab-pipeline-events"
+        ]
+      },
+      {
+        "query": "Test alert timing with promtool",
+        "first_three": [
+          "promql-generator-current",
+          "support-account-priority",
+          "video-editing-current"
+        ]
+      },
+      {
+        "query": "Calculate HTTP service error ratio",
+        "first_three": [
+          "promql-generator-current",
+          "api-design-current",
+          "fastapi-router-contracts"
+        ]
+      },
+      {
+        "query": "Handle histogram latency and counter resets",
+        "first_three": [
+          "promql-generator-current",
+          "x-api-current",
+          "claude-api-current"
+        ]
+      }
+    ]
+  },
+  "tool_release": {
+    "assets": [
+      {
+        "browser_download_url": "https://github.com/prometheus/prometheus/releases/download/v3.17.0/prometheus-3.17.0.linux-amd64.tar.gz",
+        "digest": "sha256:9a73a05033c76ccec9dba2285eabdd897d347186908fa79417356f915fdb9427",
+        "name": "prometheus-3.17.0.linux-amd64.tar.gz",
+        "size": 116601677
+      }
+    ],
+    "prerelease": false,
+    "tag_name": "v3.17.0"
+  },
+  "checks": [
+    "Verified the pinned and compared Git tree identities for 14 catalog resources and the root Apache license. Preserved the original instruction bytes.",
+    "Verified the Linux amd64 Prometheus 3.17.0 release archive digest before extracting only promtool. Checked the syntax of 23 upstream alerting and 41 recording rules.",
+    "Checked all three new rules and ran promtool test rules on synthetic jobs with no errors, all errors, idle traffic, missing status labels, a threshold tie, alert recovery and a replica reset.",
+    "Three independent edits passed syntax checks but failed behavior tests. A Boolean comparison fired for a healthy job and a threshold tie. Removing the fallback lost the healthy series. Including zero denominators yielded NaN for an idle job.",
+    "Checked direct and library preflight and all portable packages together. Five exploratory queries ranked this guide first. Queries were designed after reading the guidance."
+  ],
+  "scope": "Offline promtool checks only. No live telemetry, notification delivery or independent agent performance evaluation."
+}

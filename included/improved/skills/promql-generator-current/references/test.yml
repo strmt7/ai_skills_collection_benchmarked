@@ -1,0 +1,67 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 1m
+tests:
+  - name: different workloads
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="ok",status_code="200"}'
+        values: '0+60x6'
+      - series: 'http_requests_total{job="idle",status_code="200"}'
+        values: '10+0x6'
+      - series: 'http_requests_total{job="missing-code"}'
+        values: '0+60x6'
+      - series: 'http_requests_total{job="broken",status_code="503"}'
+        values: '0+60x6'
+      - series: 'http_requests_total{job="edge",status_code="200",instance="a"}'
+        values: '0+54x6'
+      - series: 'http_requests_total{job="edge",status_code="500",instance="b"}'
+        values: '0+6x6'
+    promql_expr_test:
+      - expr: job:http_requests:error_ratio_rate5m
+        eval_time: 5m
+        exp_samples:
+          - labels: 'job:http_requests:error_ratio_rate5m{job="ok"}'
+            value: 0
+          - labels: 'job:http_requests:error_ratio_rate5m{job="broken"}'
+            value: 1
+          - labels: 'job:http_requests:error_ratio_rate5m{job="edge"}'
+            value: 0.1
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: ExampleHighErrorRatio
+        exp_alerts: []
+      - eval_time: 3m
+        alertname: ExampleHighErrorRatio
+        exp_alerts:
+          - exp_labels: {job: broken}
+
+  - name: traffic continues after errors stop
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="recover",status_code="200"}'
+        values: '0+60x9'
+      - series: 'http_requests_total{job="recover",status_code="503"}'
+        values: '0 60 120 180 180 180 180 180 180 180'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: ExampleHighErrorRatio
+        exp_alerts:
+          - exp_labels: {job: recover}
+      - eval_time: 8m
+        alertname: ExampleHighErrorRatio
+        exp_alerts: []
+
+  - name: one replica resets while another keeps growing
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="api",instance="a",status_code="200"}'
+        values: '0 60 120 0 60 120'
+      - series: 'http_requests_total{job="api",instance="b",status_code="200"}'
+        values: '0+60x5'
+    promql_expr_test:
+      - expr: job:http_requests:rate5m
+        eval_time: 5m
+        exp_samples:
+          - labels: 'job:http_requests:rate5m{job="api"}'
+            value: 1.75

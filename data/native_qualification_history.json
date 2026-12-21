@@ -7304,6 +7304,15 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/bash-generation/review.json",
+        "sha256": "f6f07f6d4ff87563ab2a6bd3f6ed6bfab0dd1995bee416860fdb3e6a7b9b417c"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

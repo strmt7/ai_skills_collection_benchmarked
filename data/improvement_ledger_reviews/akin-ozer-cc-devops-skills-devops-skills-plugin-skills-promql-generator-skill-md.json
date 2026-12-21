@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "2fa2b67b85b526429653708be9fa2aff79c7c1fa5f945a898bb836c8b7ee20ac",
+    "skill_file_sha256": "e0ef53892d987ab969149a47499ea8fc205e467ccf20dc4dacb2df463ed06ba9"
+  },
+  "base_phases_sha256": "cb15ec62b21d18424239264404114853d09ca7b24b9d1c91c2a0e9d15d239521",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/promql-rules/source.json",
+          "sha256": "046a732122a066285300d08c21ef1adafe576eff5f6dabf4019dab18693b5579"
+        }
+      ],
+      "scope": "Compared 14 pinned resources with the recorded revision and tested PromQL alert and recording behavior using synthetic time series. No independent agent outcome.",
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "e0ef53892d987ab969149a47499ea8fc205e467ccf20dc4dacb2df463ed06ba9",
+          "status": "reviewed",
+          "review_scope": "Checked generation workflow and alert semantics. The Boolean comparison recommendation can keep false matches active. Reproduced that behavior in a synthetic rule test."
+        },
+        "examples/alerting_rules.yaml": {
+          "sha256": "ba519c5a5e5db0b07a6fb6f8797a3abb97216060d4677a625fddafcc514579b0",
+          "status": "reviewed",
+          "review_scope": "Checked syntax of 23 alert rules with promtool. Separate firing conditions from numeric indicators and check pending and recovery times."
+        },
+        "examples/common_queries.promql": {
+          "sha256": "19ecf48c7eaeec8cd4e30730780d2c4a51acb2ec1e1d8f04cdbc8f6eeb85b2e6",
+          "status": "reviewed",
+          "review_scope": "Reviewed request rates, status filters and histogram aggregation. Missing error series require an explicit policy."
+        },
+        "examples/kubernetes_patterns.promql": {
+          "sha256": "a18bf5642653aced20d5ee6dd96d8d22af3d0352e44f7fa485b843358f9ed5d2",
+          "status": "reviewed",
+          "review_scope": "Reviewed Kubernetes joins and grouping. Verify uniqueness of the lookup labels and deployment boundaries."
+        },
+        "examples/recording_rules.yaml": {
+          "sha256": "a871a475e34a2a58aecf1308426b4464a5bc0dad0bbef2995f7121135c0d9a97",
+          "status": "reviewed",
+          "review_scope": "Checked syntax of 41 recording rules. Reviewed job-level ratios for missing numerators and zero denominators."
+        },
+        "examples/red_method.promql": {
+          "sha256": "9194c1dd10b65090eb2a32229138f290222917df652219af0bb19b22287f4e31",
+          "status": "reviewed",
+          "review_scope": "Reviewed request rate, error and duration dimensions. Preserve caller units and histogram bucket labels."
+        },
+        "examples/slo_patterns.promql": {
+          "sha256": "fd78542c7f72f8112c2b22af7f4ed9757f04d09709ed101a6c055bd115c80001",
+          "status": "reviewed",
+          "review_scope": "Reviewed availability and burn rate formulas. Require an explicit event population and shared window semantics."
+        },
+        "examples/use_method.promql": {
+          "sha256": "54449aa345968a7e1e8c1aa6a0a79158a3fc4e5caee0083d76e41ae191d47017",
+          "status": "reviewed",
+          "review_scope": "Reviewed resource utilization and saturation signals. Do not equate queueing with utilization."
+        },
+        "references/best_practices.md": {
+          "sha256": "48e4992b79c84c022faaeac19dc068f80aafc53b390cf9150ca4a5036cf19d2f",
+          "status": "reviewed",
+          "review_scope": "Checked cardinality guidance and rate windows. Start with constrained selectors and inspect cardinality before broadening."
+        },
+        "references/metric_types.md": {
+          "sha256": "ee2a3a956f5a9d2f8c3d5737d7d0f199e0b3f26d37c886d4a6204b6bee4737fd",
+          "status": "reviewed",
+          "review_scope": "Reviewed counters, gauges, histograms and summary quantiles. Preserve individual counter resets before aggregation."
+        },
+        "references/promql_functions.md": {
+          "sha256": "2bd431983acd01a5cb8799e38c1033e37c5c59fc0f7c25dd8735f9998b34febc",
+          "status": "reviewed",
+          "review_scope": "Reviewed rate, time and histogram function selection. Confirm target version and runtime warnings."
+        },
+        "references/promql_patterns.md": {
+          "sha256": "13ecae24d3ff571b76e7bc10f87daabec1678be5686c4c3f6418bbadee257c61",
+          "status": "reviewed",
+          "review_scope": "Reviewed RED, USE and latency patterns. Distinguish population ratios from per-instance averages."
+        },
+        "tests/test_service_down_portability.py": {
+          "sha256": "a25b9ce6263f151adb697194d7f60f68404b295f094ae2f5a49e2deff50b0eb6",
+          "status": "reviewed",
+          "review_scope": "Recorded the portability test blob identity for provenance only. Excluded upstream tests from independent scoring."
+        },
+        "tests/test_time_window_semantics.py": {
+          "sha256": "8e4db5f98cb19dddc66c0d305d271b7c2df994ba49a2ec0df0386c82f08fd1c5",
+          "status": "reviewed",
+          "review_scope": "Recorded the time-window test blob identity for provenance only. Excluded upstream tests from independent scoring."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/promql-generator-current/SKILL.md",
+          "sha256": "81b917e925a6d27ca42849401f6bd436e3f4e0e0f428879cdcb5ed48718290cc"
+        },
+        {
+          "path": "included/improved/skills/promql-generator-current/references/http.md",
+          "sha256": "27655b5e5baae81d754c5be6ac6b356344df35a982b915b5b10cb7410177c4db"
+        },
+        {
+          "path": "included/improved/skills/promql-generator-current/references/rules.yml",
+          "sha256": "660021799cf1950df919f1cae00d14fa277d22f5e171b15a5d7c9680f24d7054"
+        },
+        {
+          "path": "included/improved/skills/promql-generator-current/references/test.yml",
+          "sha256": "29c1c1d10d2d4292501100c25bb0b005021c1cd3eeec5f9e2d6aaa8a5c9073b3"
+        }
+      ],
+      "open_work": [
+        "Evaluate query correctness and alert behavior on independent monitoring tasks."
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "repository": "akin-ozer/cc-devops-skills",
+  "pin": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+  "compared_revision": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+  "unchanged_blobs": {
+    "LICENSE": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "devops-skills-plugin/skills/promql-generator/SKILL.md": "c1befd405bb7cd4e76d05ef1bdf06f72a57a490b",
+    "devops-skills-plugin/skills/promql-generator/examples/alerting_rules.yaml": "e17f33f25f51dfcb45eeaa7c8695ce34def75a46",
+    "devops-skills-plugin/skills/promql-generator/examples/common_queries.promql": "a56f06fbc876b39a9864aaa7e1c0cf4601241305",
+    "devops-skills-plugin/skills/promql-generator/examples/kubernetes_patterns.promql": "ec42fcb4ae18acc5cfa7a12b96cb3800b044e5a7",
+    "devops-skills-plugin/skills/promql-generator/examples/recording_rules.yaml": "84e267fb556f52de5eae329e703564b38294c73c",
+    "devops-skills-plugin/skills/promql-generator/examples/red_method.promql": "9552a68016d652e1ab42fc19670e69fe506ea12d",
+    "devops-skills-plugin/skills/promql-generator/examples/slo_patterns.promql": "a516bb3c079a25013b9f683212b962b96bd5000a",
+    "devops-skills-plugin/skills/promql-generator/examples/use_method.promql": "d6b99d127a3d3759b2835d0b40cc9dbf7d1415dc",
+    "devops-skills-plugin/skills/promql-generator/references/best_practices.md": "6ddb033ff49f660fa6fa30648415ae14444a4838",
+    "devops-skills-plugin/skills/promql-generator/references/metric_types.md": "e13aefc2598715e551a861c1441649dab6bd8846",
+    "devops-skills-plugin/skills/promql-generator/references/promql_functions.md": "ca7010f3b985f82b51e6061c283990076818bcbe",
+    "devops-skills-plugin/skills/promql-generator/references/promql_patterns.md": "838720e30d9c78350dd23d2cc063ae1a940d2089",
+    "devops-skills-plugin/skills/promql-generator/tests/test_service_down_portability.py": "45f339f3ba7c24badf83301dac3c60af24e407ad",
+    "devops-skills-plugin/skills/promql-generator/tests/test_time_window_semantics.py": "7638a2f29e610b30538017edf78653a7f4e43275"
+  },
+  "scope": "The compared tree retains all 14 catalog resources and the Apache license. Two upstream bytecode cache entries from the pinned tree are absent. Checked source blob identity or line content against the mirror."
+}
