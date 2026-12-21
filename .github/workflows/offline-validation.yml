@@ -156,6 +156,16 @@ jobs:
         if: startsWith(matrix.python-version, '3.14.')
         timeout-minutes: 10
         run: python -B -m pytest -n 0 -q tests/skill_sdk_replay.py
+      - name: Replay Bash argument and failure handling
+        if: runner.os == 'Linux' && startsWith(matrix.python-version, '3.14.')
+        timeout-minutes: 2
+        run: python -B tests/skill_cli_replay.py BashExample -v
+      - name: Replay Helm charts, Prometheus rules and LogCLI pipelines
+        if: >-
+          runner.os == 'Linux' && startsWith(matrix.python-version, '3.14.') &&
+          (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        timeout-minutes: 18
+        run: python -B tests/skill_cli_replay.py NativeExamples -v
       - name: Verify the recorded upstream tree comparison
         run: >-
           python artifacts/research/2026-10-28/ecc-source-snapshots/generator.py.txt

@@ -6792,6 +6792,7 @@
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
         "CONTRIBUTING.md",
+        "docs/development.md",
         "tests/test_workflow_call_input_controls.py"
       ]
     },
@@ -6908,6 +6909,7 @@
         "sha256": "12215cd2df3d5266a058554ae05cfcbe1dba37c38c787d75e6d13404c1069cd2"
       },
       "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
         "AGENTS.md",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",

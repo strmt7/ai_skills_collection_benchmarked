@@ -118,6 +118,26 @@ When changing a qualified component, update its evidence for the changed
 scope. Historical rows retain their original source digests and artifacts.
 [Development status](development-status.md)
 
+### Check the command-line examples
+
+Run `python -B tests/skill_cli_replay.py BashExample -v` in the development
+environment on Linux with Bash and grep. This checks literal searches,
+unusual filenames and failure handling on every Linux Python 3.14 validation run.
+
+For a full replay on Linux x86-64, run
+`python -B tests/skill_cli_replay.py -v` with curl available. The additional
+tests download pinned Helm 3 and 4, promtool and LogCLI archives into temporary
+directories and verify their SHA-256 digests before running the tools. Allow
+network access to GitHub release assets and get.helm.sh. Scheduled and manual
+Linux Python 3.14 validation runs include these downloads once per workflow.
+To update a tool, verify the release digest and rerun the affected tests before
+changing its version and hash together.
+
+The replay checks source and packaged charts, synthetic Prometheus rule tests
+and three log pipelines using standard input. It starts no services and
+contacts no cluster. Loki metric queries need a separate Loki instance.
+Passing these examples does not measure model performance.
+
 ### Replay the Azure, FastAPI and Pydantic examples
 
 With the development environment active, Python 3.14 and the pinned uv on

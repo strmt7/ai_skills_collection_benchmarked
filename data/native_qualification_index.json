@@ -2933,7 +2933,6 @@
         ".github/workflows/release.yml",
         ".github/workflows/ruff.yml",
         ".github/workflows/slides-navigation.yml",
-        "docs/development.md",
         "tests/test_dependency_lock.py",
         "toolchains/bootstrap/bootstrap.ps1",
         "toolchains/bootstrap/manifest.json"
@@ -3262,7 +3261,6 @@
         ".agents/skills/caveman/SKILL.md",
         ".agents/skills/cocoindex-code-search/SKILL.md",
         ".agents/skills/crawl4ai-research/SKILL.md",
-        ".github/workflows/offline-validation.yml",
         "CONTRIBUTING.md",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md.json",
@@ -4616,7 +4614,19 @@
         "included/improved/skills/helm-generator-current/references/sample/values.schema.json",
         "included/improved/skills/helm-generator-current/references/sample/values.yaml"
       ]
+    },
+    {
+      "id": "cli-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-21/cli-replay/review.json",
+        "sha256": "145c8d3be9ec69a19147ac43542a2ce3a5cacfe6b10378c6e54a67e2830d766c"
+      },
+      "sources": [
+        ".github/workflows/offline-validation.yml",
+        "docs/development.md",
+        "tests/skill_cli_replay.py"
+      ]
     }
   ],
-  "history_sha256": "d832d16936475d88f72dab415b642e2b642bc59d44f24b1a7c11a07aa46e3aa9"
+  "history_sha256": "6b4bc7ad14ee96907b7a9baf22a0cdcfc9c5f9536001f1b6231488dd36280c61"
 }
