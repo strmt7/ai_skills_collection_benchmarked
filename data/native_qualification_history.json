@@ -6433,7 +6433,9 @@
         "sha256": "1905b086085adb86d9bf70b1a3336601db55f69493efe0e0127717b8d1c1ba33"
       },
       "superseded_sources": [
+        "README.md",
         "docs/installation.md",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
@@ -6447,6 +6449,7 @@
         "data/improved_skills_manifest.json",
         "docs/installation.md",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
@@ -6471,6 +6474,7 @@
         "included/improved/skills/support-shift-handoff/SKILL.md",
         "included/improved/skills/support-ticket-summary/SKILL.md",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py"
@@ -6494,6 +6498,7 @@
         "included/improved/skills/support-survey-analysis/SKILL.md",
         "included/improved/skills/support-weekly-report/SKILL.md",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py"
@@ -6548,6 +6553,7 @@
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-explain-this-pr-skill-md.json",
         "included/improved/skills/explain-pull-request/SKILL.md",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py"
@@ -6561,6 +6567,7 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
@@ -6590,6 +6597,7 @@
         "included/improved/skills/support-ticket-translation/SKILL.md",
         "included/improved/skills/support-tone-rewrite/SKILL.md",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
@@ -6622,6 +6630,7 @@
         "included/improved/skills/zendesk-queue-review/SKILL.md",
         "included/improved/skills/zoho-department-triage/SKILL.md",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
@@ -6660,6 +6669,7 @@
         "included/improved/skills/support-retention-review/SKILL.md",
         "included/improved/skills/support-whatsapp-queue/SKILL.md",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
@@ -6678,6 +6688,7 @@
         "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
         "included/improved/skills/makefile-generator-cpp/test_generator.py",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
@@ -6706,6 +6717,7 @@
         "data/improved_skills_manifest.json",
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
@@ -6724,6 +6736,7 @@
         "included/improved/skills/azure-eventgrid-python/examples/publish.py",
         "included/improved/skills/azure-eventgrid-python/examples/test_publish.py",
         "tests/test_improvement_ledger.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
@@ -6893,6 +6906,7 @@
         "included/agent-ready/by-category/security-compliance-risk/support-reference/sla-monitor/SKILL.md",
         "included/agent-ready/by-category/testing-qa-benchmarking/support-reference/qa-response/SKILL.md",
         "tests/test_agent_ready_portability.py",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_package_library.py",
         "tools/build_catalog.py",
@@ -7775,6 +7789,7 @@
         "sha256": "8154880203d8942780a84c0f5397428845d4a479de3608a04d42fdb697a3421c"
       },
       "superseded_sources": [
+        "docs/installation.md",
         "tests/skill_sdk_replay.py"
       ]
     },

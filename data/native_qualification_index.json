@@ -2924,17 +2924,6 @@
       ]
     },
     {
-      "id": "retrieval-depth",
-      "review": {
-        "path": "artifacts/research/2026-12-20/retrieval-depth/review.json",
-        "sha256": "1905b086085adb86d9bf70b1a3336601db55f69493efe0e0127717b8d1c1ba33"
-      },
-      "sources": [
-        "README.md",
-        "tests/test_package_ranking.py"
-      ]
-    },
-    {
       "id": "support-handoff",
       "review": {
         "path": "artifacts/research/2026-12-20/support-handoff/review.json",
@@ -4786,7 +4775,6 @@
         "sha256": "8154880203d8942780a84c0f5397428845d4a479de3608a04d42fdb697a3421c"
       },
       "sources": [
-        "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
@@ -4864,7 +4852,21 @@
         "tests/skill_sdk_replay.py",
         "tests/test_eventhub_delivery.py"
       ]
+    },
+    {
+      "id": "skillret-label-coverage",
+      "review": {
+        "path": "artifacts/research/2026-12-21/skillret-label-coverage/review.json",
+        "sha256": "8facfd758b18cbd0ad05e9538df024fbe3b8f423072ee09cc5ab17d211db4bcf"
+      },
+      "sources": [
+        "README.md",
+        "docs/installation.md",
+        "docs/retrieval-depth.svg",
+        "tests/test_package_ranking.py",
+        "tools/report_retrieval_depth.py"
+      ]
     }
   ],
-  "history_sha256": "2a6750c16e5d6fcd2ca503eaf26e20e27caf5ac04070f20b9c69c85272c81559"
+  "history_sha256": "ced940ef97a2b0a8409fa5af3894c0fbdc41effd3af5473d1ad937c64e95ba5b"
 }

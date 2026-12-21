@@ -42,8 +42,10 @@ to search the original collection, or [browse online](docs/catalog/index.md).
 
 On 4,096 [SkillRet training requests](artifacts/research/2026-12-20/retrieval-depth/README.md),
 the first three results contained at least one labeled skill for 3,801
-requests and every labeled skill for 1,553. Check for missing steps before
-using a suggestion.
+requests and every label for 1,553. For requests with three labels, only
+37 of 1,431 had all three in the first page.
+[Compare search depths](docs/installation.md#how-many-results-should-i-read)
+before relying on one suggestion for a multi-step task.
 
 Across two [test-generation comparisons](docs/testgeneval.md), none of the
 24 distinct generated files passed unchanged. Rebuilding suites from selected

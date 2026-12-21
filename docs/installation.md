@@ -368,13 +368,38 @@ without `--offset` in `--help` can narrow the query or raise the limit to five.
 An unknown `--id` returns no matches. Check the chosen wrapper and its benchmark status
 before following instructions. If nothing fits, continue without a skill.
 
-Start with three previews. For a multi-step task, check which steps the
-suggestions cover before loading full instructions. If a step is missing,
-try the next page or search for that step separately. In a
-[SkillRet training comparison](../artifacts/research/2026-12-20/retrieval-depth/README.md),
-results four through six supplied the first relevant skill for 115 of the
-295 requests with no relevant match in the first three. Even nine results
-often left some relevant skills out.
+### How many results should I read?
+
+Start with three previews. List the steps in your task and check which ones
+the suggestions cover. If the results cover only part of the task, search
+for the missing step separately. For example, a guide to publishing events
+may leave out consumer recovery. Search for the recovery behavior and the
+specific service before loading another guide.
+
+In a [SkillRet training comparison](../artifacts/research/2026-12-20/retrieval-depth/README.md),
+the first three results included all labels for 1,173 of 1,321 requests
+with one label, 343 of 1,344 with two and 37 of 1,431 with three.
+Reading through rank nine raised those counts to 1,240, 502 and 135.
+
+![Requests with any match and all labels found at depths three, six and nine](retrieval-depth.svg)
+
+If none of the first three results fits, try the next page. It supplied
+the first labeled match for 115 of 295 requests with no match on page one.
+Of the 2,248 requests with partial coverage on page one, 250 reached full
+coverage by rank nine.
+
+The study ranks 10,123 external skills. It measures agreement with the
+training labels. It does not show which skills are essential, whether
+separate searches help or how well a coding agent performs. To reproduce
+the chart from the recorded rankings, run the following command from the
+checkout. The JSON includes results with and without instruction text at
+every depth from one through nine.
+
+```sh
+python tools/report_retrieval_depth.py --check --json
+```
+
+### Check a suggestion before loading it
 
 A single shared word can produce a suggestion. For example, a match on
 “React” alone tells you little about support for hydration. Check the

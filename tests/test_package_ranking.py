@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import itertools
 import json
 import runpy
 import shutil
@@ -7,6 +8,7 @@ from pathlib import Path
 
 import _package_library as library
 import pytest
+import report_retrieval_depth as depth
 from _package_ranking import Document, TaskIndex, _BodyPairs, _Field, _length_norms, rank_task
 
 
@@ -393,3 +395,51 @@ def test_focused_task_search_filters_before_pagination(tmp_path, monkeypatch):
     assert all(row["overlap"] == {"scope": 1, "instructions_only": 1, "missing": 1} for row in full["matches"])
     for task in ("violet violet unmatched", "the and", "quartz"):
         assert search.search(tmp_path, task, exact=False, limit=1, focused=True) == {"matches": [], "more": False}
+
+
+def test_depth_report_reconstructs_paired_counts_and_chart(capsys):
+    assert depth.main(["--check", "--json"]) == 0
+    report = json.loads(capsys.readouterr().out)
+    study = runpy.run_path(str(DEPTH_STUDY / "verify.py"))
+    original = study["verify"](DEPTH_STUDY)
+    assert report["panel_sha256"] == original["hits_sha256"]
+    rows = report["rows"]
+    assert len(rows) == 27
+    assert {(r["labels"], r["depth"]) for r in rows} == set(itertools.product((1, 2, 3), range(1, 10)))
+    panel = study["outcomes"]((DEPTH_STUDY / "hits.tsv").read_bytes())
+    for row in rows:
+        k, labels = row["depth"], row["labels"]
+        pairs = [(left[:k], right[:k]) for n, left, right in panel.values() if n == labels]
+        complete = [{i for i, pair in enumerate(pairs) if pair[j].count("1") == labels} for j in (0, 1)]
+        assert row["requests"] == len(pairs)
+        assert row["any"] == sum("1" in right for _, right in pairs)
+        assert row["summary_any"] == sum("1" in left for left, _ in pairs)
+        assert row["summary_complete"] == len(complete[0])
+        assert row["complete"] == len(complete[1])
+        assert row["full_only_complete"] == len(complete[1] - complete[0])
+        assert row["summary_only_complete"] == len(complete[0] - complete[1])
+    assert sum(r["first_hit_after_three"] for r in rows if r["depth"] == 6) == 115
+    assert sum(r["partial_at_three_now_complete"] for r in rows if r["depth"] == 9) == 250
+    for cutoff, recorded in original["cutoffs"].items():
+        block = [r for r in rows if r["depth"] == int(cutoff)]
+        assert sum(r["requests"] for r in block) == original["requests"]
+        for field in ("any", "complete"):
+            assert sum(r[field] for r in block) == recorded["full"][field]
+            assert sum(r["summary_" + field] for r in block) == recorded["summary"][field]
+
+
+def test_depth_check_preserves_mismatched_chart_and_rejects_changed_panel(tmp_path, monkeypatch, capsys):
+    target = tmp_path / "chart.svg"
+    monkeypatch.setattr(depth, "CHART", target)
+    assert depth.main(["--write"]) == 0
+    assert target.read_bytes() == (depth.ROOT / "docs/retrieval-depth.svg").read_bytes()
+    target.write_bytes(b"stale")
+    assert depth.main(["--check"]) == 1
+    assert target.read_bytes() == b"stale"
+    capsys.readouterr()
+    panel = tmp_path / "hits.tsv"
+    panel.write_bytes(depth.PANEL.read_bytes().replace(b"100000000", b"010000000", 1))
+    monkeypatch.setattr(depth, "PANEL", panel)
+    assert depth.main(["--write", "--json"]) == 1
+    assert json.loads(capsys.readouterr().out)["ok"] is False
+    assert target.read_bytes() == b"stale"

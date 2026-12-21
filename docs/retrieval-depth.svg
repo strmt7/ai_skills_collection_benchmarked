@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="544" viewBox="0 0 840 544" role="img" aria-labelledby="title description">
+<title id="title">SkillRet training requests by number of labeled skills</title>
+<desc id="description">Each row counts requests with at least one match and with all labels found. The dark segment shows complete coverage within the longer any-match bar.</desc>
+<rect width="840" height="544" fill="#ffffff"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#132f45" font-size="15">
+<text x="24" y="36" font-weight="bold" font-size="23">How often did search find every labeled skill?</text>
+<text x="24" y="64">4,096 SkillRet training requests · Names, descriptions and instructions</text>
+<path d="M24 80H816" stroke="#bfd1db"/>
+<text x="24" y="109">Labeled skills</text>
+<text x="170" y="109">Top</text>
+<text x="233" y="109">0%</text><text x="610" y="109" text-anchor="end">100%</text>
+<rect x="644" y="96" width="13" height="13" fill="#86c7d7"/><text x="663" y="109">Any</text>
+<rect x="741" y="96" width="13" height="13" fill="#114c6b"/><text x="760" y="109">All</text>
+<text x="24" y="162" font-weight="bold">1</text>
+<text x="24" y="185" font-size="13">1,321 requests</text>
+<text x="200" y="145" text-anchor="end">3</text>
+<rect x="233" y="130" width="377" height="18" fill="#edf2f5"/>
+<rect x="233" y="130" width="334.76" height="18" fill="#86c7d7"/>
+<text x="697" y="145" text-anchor="end">1,173</text>
+<rect x="233" y="130" width="334.76" height="18" fill="#114c6b"/>
+<text x="794" y="145" text-anchor="end">1,173</text>
+<text x="200" y="181" text-anchor="end">6</text>
+<rect x="233" y="166" width="377" height="18" fill="#edf2f5"/>
+<rect x="233" y="166" width="346.46" height="18" fill="#86c7d7"/>
+<text x="697" y="181" text-anchor="end">1,214</text>
+<rect x="233" y="166" width="346.46" height="18" fill="#114c6b"/>
+<text x="794" y="181" text-anchor="end">1,214</text>
+<text x="200" y="217" text-anchor="end">9</text>
+<rect x="233" y="202" width="377" height="18" fill="#edf2f5"/>
+<rect x="233" y="202" width="353.88" height="18" fill="#86c7d7"/>
+<text x="697" y="217" text-anchor="end">1,240</text>
+<rect x="233" y="202" width="353.88" height="18" fill="#114c6b"/>
+<text x="794" y="217" text-anchor="end">1,240</text>
+<path d="M24 239H816" stroke="#bfd1db"/>
+<text x="24" y="286" font-weight="bold">2</text>
+<text x="24" y="309" font-size="13">1,344 requests</text>
+<text x="200" y="269" text-anchor="end">3</text>
+<rect x="233" y="254" width="377" height="18" fill="#edf2f5"/>
+<rect x="233" y="254" width="355.68" height="18" fill="#86c7d7"/>
+<text x="697" y="269" text-anchor="end">1,268</text>
+<rect x="233" y="254" width="96.21" height="18" fill="#114c6b"/>
+<text x="794" y="269" text-anchor="end">343</text>
+<text x="200" y="305" text-anchor="end">6</text>
+<rect x="233" y="290" width="377" height="18" fill="#edf2f5"/>
+<rect x="233" y="290" width="366.62" height="18" fill="#86c7d7"/>
+<text x="697" y="305" text-anchor="end">1,307</text>
+<rect x="233" y="290" width="124.26" height="18" fill="#114c6b"/>
+<text x="794" y="305" text-anchor="end">443</text>
+<text x="200" y="341" text-anchor="end">9</text>
+<rect x="233" y="326" width="377" height="18" fill="#edf2f5"/>
+<rect x="233" y="326" width="369.15" height="18" fill="#86c7d7"/>
+<text x="697" y="341" text-anchor="end">1,316</text>
+<rect x="233" y="326" width="140.81" height="18" fill="#114c6b"/>
+<text x="794" y="341" text-anchor="end">502</text>
+<path d="M24 363H816" stroke="#bfd1db"/>
+<text x="24" y="410" font-weight="bold">3</text>
+<text x="24" y="433" font-size="13">1,431 requests</text>
+<text x="200" y="393" text-anchor="end">3</text>
+<rect x="233" y="378" width="377" height="18" fill="#edf2f5"/>
+<rect x="233" y="378" width="358.29" height="18" fill="#86c7d7"/>
+<text x="697" y="393" text-anchor="end">1,360</text>
+<rect x="233" y="378" width="9.75" height="18" fill="#114c6b"/>
+<text x="794" y="393" text-anchor="end">37</text>
+<text x="200" y="429" text-anchor="end">6</text>
+<rect x="233" y="414" width="377" height="18" fill="#edf2f5"/>
+<rect x="233" y="414" width="367.52" height="18" fill="#86c7d7"/>
+<text x="697" y="429" text-anchor="end">1,395</text>
+<rect x="233" y="414" width="26.08" height="18" fill="#114c6b"/>
+<text x="794" y="429" text-anchor="end">99</text>
+<text x="200" y="465" text-anchor="end">9</text>
+<rect x="233" y="450" width="377" height="18" fill="#edf2f5"/>
+<rect x="233" y="450" width="370.41" height="18" fill="#86c7d7"/>
+<text x="697" y="465" text-anchor="end">1,406</text>
+<rect x="233" y="450" width="35.57" height="18" fill="#114c6b"/>
+<text x="794" y="465" text-anchor="end">135</text>
+<path d="M24 487H816" stroke="#bfd1db"/>
+<text x="24" y="521" font-size="14">Bar lengths use the request count in each group. Counts measure retrieval only.</text>
+</g></svg>

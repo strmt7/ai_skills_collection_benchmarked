@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "README.md",
+      "sha256": "0235cb0a7e20fe52354ea1287862f60e57951a1081636a76415eb885479e69bf"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "f257fb11abe708b33e15b0addfba2a4001217273c933e8f9baa141e292b048be"
+    },
+    {
+      "path": "docs/retrieval-depth.svg",
+      "sha256": "9f0ed0e798ce5fc7c33a78a7ec68d0523c8b75f7910014998d9877c1a02dcc11"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "ae481849a11741208d9e1130dfc0d83a5fed89b5a93ce3b0e5c9ca3c85092842"
+    },
+    {
+      "path": "tools/report_retrieval_depth.py",
+      "sha256": "09eef81f62ede22278a88f9231343d32a95cf0bccaf42bc9632a8bca00951f05"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "9138f7b54da0f0dd43d270dc58c80b4a5c50d364",
+  "model_invocations": 0,
+  "checks": [
+    "Recomputed first hits, complete retrieval and paired differences by label count and depth from the 4,096 recorded training requests. Verified all 27 rows against the archived decoder and all five published cutoff totals for both ranking conditions.",
+    "Of 1,431 requests labeled with three skills, the first three results contained one or more labels for 1,360 requests and all three for 37. By rank nine, 135 had complete coverage. Of 2,248 partially covered requests across the panel at rank three, 250 reached complete coverage by rank nine.",
+    "Rendered the chart and verified byte reproduction. Tests rejected a changed hit mask and a stale chart without replacing the evidence. All 69 ranking, window and README checks passed on Linux."
+  ],
+  "scope": "Secondary analysis of the frozen SkillRet training panel. The catalog ranker was unchanged. No new retrieval runs, official test labels, agent outcomes or efficacy claims."
+}
