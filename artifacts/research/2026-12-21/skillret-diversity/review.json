@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "6f971d11e5f672ddd5ea6237436fde581546ff25641d2d60bdd7978b8bf629e6"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "5ebc095bc7ac38a914983fda2f210337f15df7116e2da0e45749ce919178ab4c"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/skillret-diversity/README.md",
+      "sha256": "1c2367533c584f3216e9347eb56e10e0b266ab3dac45d9671ee3031926d95d38"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/skillret-diversity/verify.py",
+      "sha256": "8724c5076c3636c66948a4f7ba40e9061511a05261436606e3c4aa05ce6a0e10"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/skillret-diversity/scores.json",
+      "sha256": "74d3baa114770a7c80b41bfb63d33acf19d6b666a6666becbf0022785d681422"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/skillret-diversity/candidate.txt",
+      "sha256": "5e073750565a25dc35f7c00935189db8ac208b694d3ee415c3809db21676c57e"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "41bfe93767aad3638508c62874b694df82477590",
+  "model_invocations": 0,
+  "checks": [
+    "Replayed both prediction orders for 4,096 SkillRet training requests over 10,123 skills. Verified the combined prediction digest before reading relevance labels and matched all recorded baseline and candidate hits.",
+    "At rank three the alternative gained complete coverage on 141 requests and lost it on 39. Single-label coverage fell from 1,173 to 1,169. Requests with any match fell from 3,801 to 3,800. Retained the existing ranking.",
+    "Checked all 32 reported conditions against exact rational means. All 71 focused tests passed on Windows and Linux, including rejection of changed candidate masks and stale totals."
+  ],
+  "scope": "Exploratory retrieval on a previously analyzed training panel. No model outcomes, held-out performance or release qualification."
+}

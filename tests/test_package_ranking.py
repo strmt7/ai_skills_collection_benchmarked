@@ -443,3 +443,45 @@ def test_depth_check_preserves_mismatched_chart_and_rejects_changed_panel(tmp_pa
     assert depth.main(["--write", "--json"]) == 1
     assert json.loads(capsys.readouterr().out)["ok"] is False
     assert target.read_bytes() == b"stale"
+
+
+DIVERSITY_STUDY = depth.ROOT / "artifacts/research/2026-12-21/skillret-diversity"
+
+
+def test_diverse_shortlist_preserves_first_and_breaks_adjusted_ties_by_rank():
+    diversify = runpy.run_path(str(DIVERSITY_STUDY / "verify.py"))["diversify"]
+    order = ["a", "b", "c", "d"]
+    scores = dict(a=10, b=8, c=6, d=4)
+    masks = dict(a=1, b=1, c=2, d=4)
+    assert diversify(order, scores, masks) == ["a", "c", "b", "d"]
+    assert diversify(order, scores, dict.fromkeys(order, 0)) == order
+    assert diversify([], {}, {}) == []
+
+
+def test_diversity_report_pairs_gains_and_losses_and_rejects_drift(tmp_path):
+    study = runpy.run_path(str(DIVERSITY_STUDY / "verify.py"))
+    verify = study["verify"]
+    scores = verify(DIVERSITY_STUDY)
+    for group in scores["1"].values():
+        assert group["baseline"] == group["candidate"]
+        assert group["gained_complete"] == group["lost_complete"] == 0
+    for blocks in scores.values():
+        for group in blocks.values():
+            assert group["candidate"]["complete"] - group["baseline"]["complete"] == (
+                group["gained_complete"] - group["lost_complete"]
+            )
+    top = scores["3"]
+    assert [(top[k]["gained_complete"], top[k]["lost_complete"]) for k in ("1", "2", "3")] == [
+        (17, 21),
+        (77, 16),
+        (47, 2),
+    ]
+    assert top["all"]["candidate"]["any"] < top["all"]["baseline"]["any"]
+    candidate = tmp_path / "candidate.txt"
+    shutil.copyfile(DIVERSITY_STUDY / candidate.name, candidate)
+    (tmp_path / "scores.json").write_bytes(b"{}")
+    with pytest.raises(ValueError, match="Results differ"):
+        verify(tmp_path)
+    candidate.write_bytes(candidate.read_bytes()[10:])
+    with pytest.raises(ValueError, match="Unexpected candidate"):
+        verify(tmp_path)

@@ -386,7 +386,9 @@ Reading through rank nine raised those counts to 1,240, 502 and 135.
 If none of the first three results fits, try the next page. It supplied
 the first labeled match for 115 of 295 requests with no match on page one.
 Of the 2,248 requests with partial coverage on page one, 250 reached full
-coverage by rank nine.
+coverage by rank nine. A [diversity experiment](../artifacts/research/2026-12-21/skillret-diversity/README.md)
+improved coverage for multi-skill requests but lost some single-skill matches.
+The default order remains unchanged.
 
 The study ranks 10,123 external skills. It measures agreement with the
 training labels. It does not show which skills are essential, whether

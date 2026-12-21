@@ -7831,6 +7831,16 @@
       "superseded_sources": [
         "tests/test_published_evidence_paths.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/skillret-label-coverage/review.json",
+        "sha256": "8facfd758b18cbd0ad05e9538df024fbe3b8f423072ee09cc5ab17d211db4bcf"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_ranking.py"
+      ]
     }
   ]
 }
