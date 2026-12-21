@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "ab024bfa8adfc14c18cd105cf087ab6dbcc4d753d134294452c7112d11519985",
+    "skill_file_sha256": "758d3db075a39e71f878dc843cffe4e7c775c90def3de9938880146abb4ecde5"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/make-rebuilds/source.json",
+          "sha256": "85df00e83c7a821b42627dd1566a17b78e16d13c4c7dd2265ac586b6f781fe20"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "758d3db075a39e71f878dc843cffe4e7c775c90def3de9938880146abb4ecde5",
+          "status": "reviewed",
+          "review_scope": "Checked the dry-run, lint and format sequence. Separate parse-time execution from proof of correct outputs."
+        },
+        "docs/bake-tool.md": {
+          "sha256": "4200f616390cae38a925671c259147a4a8b0cca5fb61807a57d53b2d4ab93489",
+          "status": "reviewed",
+          "review_scope": "Reviewed the formatting and check modes. Keep these independent of rebuild and recovery evidence."
+        },
+        "docs/best-practices.md": {
+          "sha256": "c10a3ff8a463d2ab20d962b8287ad18ee6a8327a5320e10e9b2d0687358caad7",
+          "status": "reviewed",
+          "review_scope": "Reviewed special targets and deletion on failure. Test preservation of an earlier successful result separately."
+        },
+        "docs/common-mistakes.md": {
+          "sha256": "0f1fbec26dd64cb62a60651d73337335dda330e507bf3a8b72c22c7680eabe22",
+          "status": "reviewed",
+          "review_scope": "Reviewed missing dependency and phony target guidance. Exercise stale inputs and unrelated output stability."
+        },
+        "examples/bad-makefile.mk": {
+          "sha256": "76ad497bb4607f18e6c019aff17e249b9ac963cdec95a8de7f261ab14e77eead",
+          "status": "reviewed",
+          "review_scope": "Checked repeated expansion and phony declaration errors. Keep the exercise independent of these examples."
+        },
+        "examples/good-makefile.mk": {
+          "sha256": "f50872f7fd81224f16c0d28bb3aab68a6c48bc2f9a11a59c32512db6d367fbac",
+          "status": "reviewed",
+          "review_scope": "Reviewed the order-only directory and action targets. Exercise directory timestamp changes explicitly."
+        },
+        "scripts/test_validate.sh": {
+          "sha256": "040f955a3632e4ae051c82770b4db29b3937b568ffdfd8c8749420529ca4f997",
+          "status": "reviewed",
+          "review_scope": "Verified the upstream test script identity only. Excluded its expected results from the new exercise."
+        },
+        "scripts/validate_makefile.sh": {
+          "sha256": "cca591c6a1cf6c71967e8e202395fed5ef20c40aec412c1d445d11d583d3cd6b",
+          "status": "reviewed",
+          "review_scope": "Checked stage selection, tool fallback and diagnostics. Verify actual artifacts with GNU Make in a disposable directory."
+        }
+      },
+      "scope": "Compared eight catalog resources. Checked GNU Make rebuilds and output preservation in a two-report exercise. No independent agent outcome."
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/makefile-validator-current/SKILL.md",
+          "sha256": "a70f339cdb459bd1969a0107a5f62cea151ca3ac2d51ccfc5ac45af229ca62d0"
+        },
+        {
+          "path": "included/improved/skills/makefile-validator-current/references/validation.md",
+          "sha256": "e86d9d19892831df354c0884bf59c28184dda6352a332fbbb5006b3464cd8742"
+        },
+        {
+          "path": "included/improved/skills/makefile-validator-current/examples/Makefile",
+          "sha256": "5ce45306575c2bb95dc1e42a9d16c99389228e92a478a313ddc7e47117abd465"
+        }
+      ],
+      "open_work": [
+        "Evaluate diagnosis of stale artifacts and parallel races in independent builds."
+      ]
+    }
+  }
+}

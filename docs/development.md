@@ -120,10 +120,12 @@ scope. Historical rows retain their original source digests and artifacts.
 
 ### Check the command-line examples
 
-Run `python -B tests/skill_cli_replay.py BashExample -v` in the development
-environment on Linux with Bash, GNU grep and gzip. Every Linux Python 3.14
+Run `python -B tests/skill_cli_replay.py BashExample MakeExample -v` in the development
+environment on Linux with Bash, GNU grep, gzip, GNU Make, awk and coreutils. Every Linux Python 3.14
 validation run checks literal searches, unusual filenames and pipeline failures,
-including a bad checksum after a successful match.
+including a bad checksum after a successful match. The Make exercise verifies
+a parallel build, a missing output, incremental changes and recovery after
+an invalid input without cleaning the workspace.
 
 For a full replay on Linux x86-64, run
 `python -B tests/skill_cli_replay.py -v` with curl available. The additional

@@ -1,0 +1,17 @@
+{
+  "repository": "akin-ozer/cc-devops-skills",
+  "pin": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+  "compared_revision": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+  "pinned_blobs": {
+    "LICENSE": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "devops-skills-plugin/skills/makefile-validator/SKILL.md": "09d2c927d70df82da8153860ffef80bbe485da8a",
+    "devops-skills-plugin/skills/makefile-validator/docs/bake-tool.md": "15240291a1c1a39fcbf8df8dd9698886d860e1f8",
+    "devops-skills-plugin/skills/makefile-validator/docs/best-practices.md": "6127440a350fd3997d5ae7338e47f5640db10a9b",
+    "devops-skills-plugin/skills/makefile-validator/docs/common-mistakes.md": "f38b16a7f8771fd5813d6e14c934ba4a58cb947a",
+    "devops-skills-plugin/skills/makefile-validator/examples/bad-makefile.mk": "b8c4e84f4f515e7e9ed35a0afe3ddbb9c6618b3f",
+    "devops-skills-plugin/skills/makefile-validator/examples/good-makefile.mk": "29161eede25cffa6d2de9a8b8a1504c09aaa0e9a",
+    "devops-skills-plugin/skills/makefile-validator/scripts/test_validate.sh": "6481bb34564847fab4833cd555749350e58c32a2",
+    "devops-skills-plugin/skills/makefile-validator/scripts/validate_makefile.sh": "6627d7d236804594a20f52f3b75e6df4d2ee3701"
+  },
+  "scope": "All eight catalog resources and the root Apache license remain identical at both revisions."
+}

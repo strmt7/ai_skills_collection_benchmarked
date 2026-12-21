@@ -4705,18 +4705,14 @@
         "sha256": "539ac3117b0f118c50937cb977ae56a9abfe21b1594c9be4adca9795cfda6f76"
       },
       "sources": [
-        ".github/workflows/offline-validation.yml",
         "artifacts/research/2026-12-21/bash-pipeline/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-validator-skill-md.json",
-        "docs/development.md",
         "included/improved/skills/bash-script-validator-current/LICENSE",
         "included/improved/skills/bash-script-validator-current/NOTICE.md",
         "included/improved/skills/bash-script-validator-current/SKILL.md",
         "included/improved/skills/bash-script-validator-current/provenance/original-SKILL.md",
         "included/improved/skills/bash-script-validator-current/references/validation.md",
-        "included/improved/skills/bash-script-validator-current/scripts/has-record.sh",
-        "tests/skill_cli_replay.py"
+        "included/improved/skills/bash-script-validator-current/scripts/has-record.sh"
       ]
     },
     {
@@ -4739,7 +4735,28 @@
       "sources": [
         "tests/test_published_evidence_paths.py"
       ]
+    },
+    {
+      "id": "make-rebuilds",
+      "review": {
+        "path": "artifacts/research/2026-12-21/make-rebuilds/review.json",
+        "sha256": "e06b1d251f9354c4a603e6f29ef6f7dbd08f8521863a83b175b46da65b9b10f7"
+      },
+      "sources": [
+        ".github/workflows/offline-validation.yml",
+        "artifacts/research/2026-12-21/make-rebuilds/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
+        "docs/development.md",
+        "included/improved/skills/makefile-validator-current/LICENSE",
+        "included/improved/skills/makefile-validator-current/NOTICE.md",
+        "included/improved/skills/makefile-validator-current/SKILL.md",
+        "included/improved/skills/makefile-validator-current/examples/Makefile",
+        "included/improved/skills/makefile-validator-current/provenance/original-SKILL.md",
+        "included/improved/skills/makefile-validator-current/references/validation.md",
+        "tests/skill_cli_replay.py"
+      ]
     }
   ],
-  "history_sha256": "e09dbf9a66c6912ed986aeb257c96189ff4c362b7d4a7dbf57c09782dbe6fa27"
+  "history_sha256": "6f855daef263254979b7498226de5d50d9026462a810a5a1a3241b65242e31dc"
 }

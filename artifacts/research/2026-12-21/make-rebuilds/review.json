@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/offline-validation.yml",
+      "sha256": "dbd09c44c019bd2fcc306acc66cb54cd1b2f48e4b282b38fc17bd1e24d84330a"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/make-rebuilds/source.json",
+      "sha256": "85df00e83c7a821b42627dd1566a17b78e16d13c4c7dd2265ac586b6f781fe20"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "5cdf5f91fed8ef95045a9cde2c18d9a68788e8d0f59c2b5d79888f1cf2804d40"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
+      "sha256": "2820701adceaa7817b4058a69b8687f8c81964d434f3e51e516abf78721f6e6a"
+    },
+    {
+      "path": "docs/development.md",
+      "sha256": "0f11ca84585a847cdedd3c0120b4c640ded49ce61204501b14818dba8c4ce488"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/NOTICE.md",
+      "sha256": "752a92cfdaffa28c36f8692e91f97abf6698f1de5088fd704ddb6276f9a5eb71"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/SKILL.md",
+      "sha256": "a70f339cdb459bd1969a0107a5f62cea151ca3ac2d51ccfc5ac45af229ca62d0"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/examples/Makefile",
+      "sha256": "5ce45306575c2bb95dc1e42a9d16c99389228e92a478a313ddc7e47117abd465"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/provenance/original-SKILL.md",
+      "sha256": "758d3db075a39e71f878dc843cffe4e7c775c90def3de9938880146abb4ecde5"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/references/validation.md",
+      "sha256": "e86d9d19892831df354c0884bf59c28184dda6352a332fbbb5006b3464cd8742"
+    },
+    {
+      "path": "tests/skill_cli_replay.py",
+      "sha256": "7b7d175ac61519ef11627a49a36566d4a399da3ae464a4bf1265fea6c671bbf6"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "5ff5c3bf59a99c0bbd0436c7fd06503cd722c513",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 123,
+    "files": 807,
+    "queries": [
+      {
+        "query": "Validate a Makefile",
+        "first_three": [
+          "makefile-validator-current",
+          "makefile-generator-cpp",
+          "terraform-validator-current"
+        ]
+      },
+      {
+        "query": "Diagnose stale targets in a parallel build",
+        "first_three": [
+          "makefile-validator-current",
+          "azure-queue-processing",
+          "makefile-generator-cpp"
+        ]
+      },
+      {
+        "query": "Review GNU Make dependencies",
+        "first_three": [
+          "makefile-validator-current",
+          "makefile-generator-cpp",
+          "gitlab-pipeline-events"
+        ]
+      },
+      {
+        "query": "Check incremental rebuilds",
+        "first_three": [
+          "makefile-validator-current",
+          "support-account-priority",
+          "support-ticket-translation"
+        ]
+      },
+      {
+        "query": "Investigate a failed Make recipe",
+        "first_three": [
+          "makefile-validator-current",
+          "makefile-generator-cpp",
+          "bash-script-validator-current"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    "Verified the upstream Git identities of eight resources and the Apache license at both revisions. Reproduced the six differing mirror files with the catalog normalizer and neutralization policy 3. Excluded upstream regression expectations from the exercise.",
+    "Ran the guide and the Linux CLI replay with GNU Make 4.3. Verified parallel outputs, missing output recovery, query status, local and shared input changes, failure cleanup and retry. The replay rejected five temporary changes involving a missing heading dependency, a normal directory dependency, accepting invalid records, retaining temporary files and failure to publish.",
+    "Ruff, mypy, actionlint 1.7.12, manifest, ledger and direct and library preflight checks passed. The full portable preflight selected 123 skills. All five exploratory searches ranked this guide first. Queries followed guide development."
+  ],
+  "scope": "Example build behavior on Linux. No independent task or model outcome."
+}

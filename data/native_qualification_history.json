@@ -7468,6 +7468,18 @@
       "superseded_sources": [
         "tests/test_published_evidence_paths.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/bash-pipeline/review.json",
+        "sha256": "539ac3117b0f118c50937cb977ae56a9abfe21b1594c9be4adca9795cfda6f76"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
+        "data/improved_skills_manifest.json",
+        "docs/development.md",
+        "tests/skill_cli_replay.py"
+      ]
     }
   ]
 }

@@ -91,6 +91,59 @@ class Replay(unittest.TestCase):
         return result.stdout
 
 
+class MakeExample(Replay):
+    def test_incremental_reports(self) -> None:
+        makefile = SKILLS / "makefile-validator-current/examples/Makefile"
+        command = ("make", "-rR", "-f", makefile, "-j2")
+        heading = self.root / "heading"
+        east = self.root / "east.data"
+        west = self.root / "west.data"
+        output = self.root / "out"
+        first, second = output / "east.txt", output / "west.txt"
+
+        def age(*paths: Path) -> None:
+            # Establish strict timestamp ordering even on coarse filesystems.
+            for path in paths:
+                os.utime(path, (946684800, 946684800))
+
+        heading.write_bytes(b"count\n")
+        east.write_bytes(b"12\n")
+        west.write_bytes(b"34\n")
+        self.invoke(*command)
+        self.assertEqual(first.read_bytes(), b"count\n12\n")
+        self.assertEqual(second.read_bytes(), b"count\n34\n")
+        second.unlink()
+        self.invoke(*command[:-1], "-j1")
+        self.assertEqual(second.read_bytes(), b"count\n34\n")
+        # A newer directory alone must not trigger either recipe.
+        age(heading, east, west)
+        for path in (first, second):
+            os.utime(path, (978307200, 978307200))
+        self.invoke(*command, "-q")
+        untouched = second.stat().st_mtime_ns
+
+        east.write_bytes(b"56\n")
+        self.invoke(*command, "-q", status=1)
+        self.invoke(*command)
+        self.assertEqual(first.read_bytes(), b"count\n56\n")
+        self.assertEqual(second.stat().st_mtime_ns, untouched)
+        age(east, west, first, second)
+        heading.write_bytes(b"total\n")
+        self.invoke(*command)
+        self.assertEqual(first.read_bytes(), b"total\n56\n")
+        self.assertEqual(second.read_bytes(), b"total\n34\n")
+
+        age(first, heading)
+        east.write_bytes(b"78\ninvalid\n")
+        self.invoke(*command, status=2)
+        self.assertEqual(first.read_bytes(), b"total\n56\n")
+        self.assertEqual(set(output.iterdir()), {first, second})
+        east.write_bytes(b"78\n")
+        self.invoke(*command)
+        self.assertEqual(first.read_bytes(), b"total\n78\n")
+        self.invoke(*command, "-q")
+
+
 class BashExample(Replay):
     def test_compressed_records(self) -> None:
         script = SKILLS / "bash-script-validator-current/scripts/has-record.sh"
