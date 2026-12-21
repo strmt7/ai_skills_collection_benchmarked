@@ -4237,8 +4237,7 @@
         "benchmarks/component-controls/backend/run_backend_native.py",
         "data/development_plan.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
-        "tests/test_backend_control_evidence.py",
-        "tests/test_published_evidence_paths.py"
+        "tests/test_backend_control_evidence.py"
       ]
     },
     {
@@ -4504,7 +4503,17 @@
         "included/improved/skills/claude-md-generator-current/references/workspace.md",
         "included/improved/skills/claude-md-generator-current/scripts/check_scripts.py"
       ]
+    },
+    {
+      "id": "evidence-paths",
+      "review": {
+        "path": "artifacts/research/2026-12-21/evidence-paths/review.json",
+        "sha256": "74c8c1137a679942dfc8a370969edc9b6cb56b1530fdb8c8a3d16cb027f63e16"
+      },
+      "sources": [
+        "tests/test_published_evidence_paths.py"
+      ]
     }
   ],
-  "history_sha256": "b785746090a728dd96f0353116d4462523cb4ad45c964a4ebd103971e57d6263"
+  "history_sha256": "44e3dda008ed38a86631865e8cfd6fe7f6f977a2c376cd10645a2e0382579d03"
 }

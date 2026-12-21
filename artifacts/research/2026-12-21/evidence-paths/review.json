@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "tests/test_published_evidence_paths.py",
+      "sha256": "bf86b608db64b361a4099cb338ec53d799c6840fb1577fe96430f2ef535706d6"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "6dce619074d9df1ad3f1dbd58966e28170215365",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced six failures covering additional desktop paths, encoded evidence, nesting and total expansion limits before extending the gate.",
+    "Passed 15 focused tests, including malformed input reporting and a lowercase HTTP route as a negative control.",
+    "Inspected 4155 tracked evidence files, including 30 ZIP archives with 1698 entries, 19 gzip files and 12 Base64 files. No unreadable evidence or matching profile paths."
+  ],
+  "scope": "Tracked artifacts and benchmarks at the previous revision. Selected desktop profile forms only. This check cannot establish absence of personal data or cover Git history."
+}
