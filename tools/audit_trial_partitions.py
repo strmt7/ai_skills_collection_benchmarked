@@ -13,7 +13,12 @@ from pathlib import Path
 from typing import Any, NoReturn
 
 from _trial_declarations import declared_task_signatures
+from _trial_plan import read_plan
 from _trial_transcript import strict_json
+
+
+class HoldoutMismatch(ValueError):
+    """The scoring plan does not match the declared holdout population."""
 
 
 def _overlap_reasons(left: dict[str, Any], right: dict[str, Any]) -> list[str]:
@@ -98,7 +103,7 @@ def _compare(
     return matches, {"matching_pairs": matches, "reason_counts": dict(counts), "examples": examples}
 
 
-def audit(path: Path, *, example_limit: int | None = None) -> dict[str, Any]:
+def audit(path: Path, *, example_limit: int | None = None, holdout_plan: Path | None = None) -> dict[str, Any]:
     """Check declared development and holdout partitions for potential overlap.
 
     Parameters
@@ -108,6 +113,10 @@ def audit(path: Path, *, example_limit: int | None = None) -> dict[str, Any]:
     example_limit : int or None, optional
         A limit from 0 to 100 returns counts and at most that many row examples per
         comparison group. None returns all matching task IDs for private review.
+
+    holdout_plan : Path or None, optional
+        Require exactly the declared holdout IDs and pinned protocol hashes in
+        this multi-task plan. No trial outcomes are read.
 
     Returns
     -------
@@ -135,6 +144,7 @@ def audit(path: Path, *, example_limit: int | None = None) -> dict[str, Any]:
     ):
         raise ValueError("Invalid partition manifest")
     tasks = []
+    expected: set[tuple[str, str]] = set()
     identities: set[tuple[str, str]] = set()
     for row, entry in enumerate(manifest["tasks"], start=1):
         if not isinstance(entry, dict):
@@ -202,6 +212,8 @@ def audit(path: Path, *, example_limit: int | None = None) -> dict[str, Any]:
             ):
                 raise ValueError("Candidate source record lacks pinned source identity")
             inputs = {source_hash}
+        if entry["partition"] == "holdout":
+            expected.add((entry["id"], digest))
         tasks.append(
             {
                 "row": row,
@@ -215,6 +227,15 @@ def audit(path: Path, *, example_limit: int | None = None) -> dict[str, Any]:
                 "input_digests": inputs,
             }
         )
+    binding = {}
+    if holdout_plan is not None:
+        plan_hash, records = read_plan(holdout_plan)
+        planned = {(item["id"], item["protocol_sha256"]) for item, _ in records}
+        if planned != expected:
+            raise HoldoutMismatch("Plan must include exactly the declared holdout protocols")
+        if hashlib.sha256(holdout_plan.read_bytes()).hexdigest() != plan_hash:
+            raise ValueError("Multi-task plan changed during verification")
+        binding["plan_sha256"] = plan_hash
     if path.read_bytes() != raw:
         raise ValueError("Partition manifest changed during verification")
     development = [task for task in tasks if task["partition"] == "development"]
@@ -229,6 +250,7 @@ def audit(path: Path, *, example_limit: int | None = None) -> dict[str, Any]:
     if not development or not holdout:
         status = "incomplete"
     return {
+        **binding,
         "manifest_sha256": hashlib.sha256(raw).hexdigest(),
         "development_tasks": len(development),
         "development_candidates": sum(task["kind"] == "candidate" for task in development),
@@ -247,7 +269,7 @@ def audit(path: Path, *, example_limit: int | None = None) -> dict[str, Any]:
 class _AuditParser(argparse.ArgumentParser):
     def error(self, message: str) -> NoReturn:
         """Avoid echoing paths or other private arguments into logs."""
-        super().error("Expected --manifest PATH and optional --example-limit 0..100")
+        super().error("Expected --manifest PATH with optional --holdout-plan PATH and --example-limit 0..100")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -260,6 +282,11 @@ def build_parser() -> argparse.ArgumentParser:
     """
     parser = _AuditParser(prog="audit_trial_partitions.py", description=__doc__, allow_abbrev=False)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument(
+        "--holdout-plan",
+        type=Path,
+        help="Verify the exact holdout set and report the plan digest without reading results.",
+    )
     parser.add_argument(
         "--example-limit",
         type=int,
@@ -289,7 +316,17 @@ def main(argv: list[str] | None = None) -> int:
     if not 0 <= args.example_limit <= 100:
         parser.error("Invalid example limit")
     try:
-        result = audit(args.manifest, example_limit=args.example_limit)
+        result = audit(args.manifest, example_limit=args.example_limit, holdout_plan=args.holdout_plan)
+    except HoldoutMismatch:
+        print(
+            json.dumps(
+                {
+                    "ok": False,
+                    "error": "Check the plan against all holdout IDs and protocol hashes, excluding development tasks",
+                }
+            )
+        )
+        return 1
     except OSError:
         print(json.dumps({"ok": False, "error": "Cannot read the manifest or a referenced task record"}))
         return 1

@@ -6682,6 +6682,7 @@
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "tests/test_improvement_ledger.py",
         "tests/test_package_skills.py",
+        "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py"
       ]
@@ -6853,7 +6854,9 @@
       },
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
-        "tests/test_analyze_paired_task_outcomes.py"
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/summarize_multi_task_trials.py"
       ]
     },
     {
@@ -7172,7 +7175,9 @@
       },
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_audit_trial_partitions.py",
+        "tools/analyze_paired_task_outcomes.py",
         "tools/audit_trial_partitions.py"
       ]
     },
@@ -7255,6 +7260,17 @@
       "review": {
         "path": "artifacts/research/2026-12-21/partition-summary/review.json",
         "sha256": "b7fdb2a4bc330a6cda9f7311fe64d7c5662788d2aff1d713682b1793d0ac43a6"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_audit_trial_partitions.py",
+        "tools/audit_trial_partitions.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/partition-index/review.json",
+        "sha256": "7ef30024b4dedc6158b1c9e5d76feea5a8479ddae405cf134dc7c03c01796d04"
       },
       "superseded_sources": [
         "docs/agent-trial-protocol.md",

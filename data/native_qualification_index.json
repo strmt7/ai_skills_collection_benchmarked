@@ -3177,17 +3177,6 @@
       ]
     },
     {
-      "id": "omission-sensitivity",
-      "review": {
-        "path": "artifacts/research/2026-12-20/omission-sensitivity/review.json",
-        "sha256": "049248259cd8652f895e080fefec0301fe5618ae39de01e75b1b5338a34b2733"
-      },
-      "sources": [
-        "tests/test_summarize_multi_task_trials.py",
-        "tools/summarize_multi_task_trials.py"
-      ]
-    },
-    {
       "id": "eventgrid-publishing",
       "review": {
         "path": "artifacts/research/2026-12-20/eventgrid-publishing/review.json",
@@ -4378,9 +4367,7 @@
         "sha256": "74147fe537635a8b7c17494087fe74c9595af37ca6d918abbadb99de848e9dc2"
       },
       "sources": [
-        "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_plan_paired_task_power.py",
-        "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py"
       ]
     },
@@ -4529,17 +4516,22 @@
       ]
     },
     {
-      "id": "partition-index",
+      "id": "holdout-plan",
       "review": {
-        "path": "artifacts/research/2026-12-21/partition-index/review.json",
-        "sha256": "7ef30024b4dedc6158b1c9e5d76feea5a8479ddae405cf134dc7c03c01796d04"
+        "path": "artifacts/research/2026-12-21/holdout-plan/review.json",
+        "sha256": "3d01e5ebda2979a41a3101f4b3b4dbdcabe655c1910b433cdbcd675935369acf"
       },
       "sources": [
         "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_audit_trial_partitions.py",
-        "tools/audit_trial_partitions.py"
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/_trial_plan.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/audit_trial_partitions.py",
+        "tools/summarize_multi_task_trials.py"
       ]
     }
   ],
-  "history_sha256": "ef82e70b2347f4fd6b3acf1e118450f40571f2e40ed67ce842c3e7f3128e22e4"
+  "history_sha256": "06465787e579e3c6fb31fa2d1640b7c55ed0c05a3f61de9e6f473b04a5fb7d07"
 }

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "9bf645f600ea0d6a7ac19c05ff9ee99f2c482ec4521435828709c689d7a626a5"
+    },
+    {
+      "path": "tests/test_analyze_paired_task_outcomes.py",
+      "sha256": "5d5e1b85e4f1003ad677541963308f41b16832499a1b5387d6905263ee6b6d39"
+    },
+    {
+      "path": "tests/test_audit_trial_partitions.py",
+      "sha256": "c6675bd3943ade0dc23613ef7d41b964595b609426104aed78ff0c472de576c6"
+    },
+    {
+      "path": "tests/test_summarize_multi_task_trials.py",
+      "sha256": "d68b63227303f2627b83d0d19f8ae0f7d6cb88053f6a61170dd930dd7481761c"
+    },
+    {
+      "path": "tools/_trial_plan.py",
+      "sha256": "6eecc577f39e1c334673f9b13b3b7b74f69cc99b2e75294f1f3f7708f1d3e1a7"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "sha256": "64160776bba9d8ab91bb41daf752bad44f419202058a5537e99b0fa81a8a2864"
+    },
+    {
+      "path": "tools/audit_trial_partitions.py",
+      "sha256": "4ee96b2b940e224168fbf37f6ca53455343dd49af469db00b45a8f98dd0bd782"
+    },
+    {
+      "path": "tools/summarize_multi_task_trials.py",
+      "sha256": "7fa511ab5940b7fcecad721041cab80d5b2cb5ec96dcc7009e773a8925f20045"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "d43c99470d2d5a9c82bdb5d684d6670c7f5e7c7e",
+  "model_invocations": 0,
+  "checks": [
+    "Verified exact membership on synthetic private plans without any trial directory. Checked missing, extra, duplicate, swapped, rehashed and redirected entries, invalid schema and a plan changed during verification. A matching plan preserves overlap status.",
+    "Verified digest checking before parsing a changed scoring plan. Confirmed paired analysis passes the registered digest to the shared plan reader through the scorer.",
+    "Replayed the historical development plan with its exact digest. The audit rejected it as a holdout plan against the development manifest. No historical task was relabeled.",
+    "313 local tests passed across the partition audit, task declarations, multi-task summary and exact paired analysis. Ruff and mypy passed on the changed Python files."
+  ],
+  "scope": "Scoring plan membership and byte identity only. No private study, new outcomes, independence proof or model performance claim."
+}

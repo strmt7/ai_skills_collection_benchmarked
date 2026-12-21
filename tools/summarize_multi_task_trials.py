@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from collections.abc import Mapping
 from fractions import Fraction
@@ -14,8 +13,8 @@ from typing import Any, Literal
 from _lib_b.hashing import sha256_file
 from _trial_comparisons import TOKEN_KEYS
 from _trial_declarations import declared_task_signatures
+from _trial_plan import read_plan
 from _trial_summary import aggregate, fraction, summarize_planned_order
-from _trial_transcript import strict_json
 from summarize_agent_trials import summarize
 
 
@@ -109,7 +108,9 @@ def _paired_influence(
     return pairs
 
 
-def run_plan(path: Path, *, omission_margin_bps: int | None = None) -> dict[str, Any]:
+def run_plan(
+    path: Path, *, omission_margin_bps: int | None = None, expected_sha256: str | None = None
+) -> dict[str, Any]:
     """Verify each planned task and combine its observed outcomes.
 
     Parameters
@@ -120,6 +121,8 @@ def run_plan(path: Path, *, omission_margin_bps: int | None = None) -> dict[str,
         resolve against the plan's directory.
     omission_margin_bps : int | None
         Optional candidate lead in basis points for the minimum omission diagnostic.
+    expected_sha256 : str or None
+        Reject a changed plan before opening protocols or trial results.
 
     Returns
     -------
@@ -139,35 +142,14 @@ def run_plan(path: Path, *, omission_margin_bps: int | None = None) -> dict[str,
         type(omission_margin_bps) is not int or not 0 <= omission_margin_bps <= 10_000
     ):
         raise ValueError("Omission margin must be an integer from 0 to 10000 basis points")
-    raw = path.read_bytes()
-    plan_hash = hashlib.sha256(raw).hexdigest()
-    plan = strict_json(raw.decode("utf-8"))
-    if (
-        not isinstance(plan, dict)
-        or set(plan) != {"schema_version", "tasks"}
-        or type(plan["schema_version"]) is not int
-        or plan["schema_version"] != 1
-    ):
-        raise ValueError("Invalid multi-task plan")
-    if not isinstance(plan["tasks"], list) or not plan["tasks"]:
-        raise ValueError("Plan must list at least one task")
+    plan_hash, records = read_plan(path, expected_sha256)
     reports = []
     definitions = []
     configs = []
-    hashes = set()
-    for item in plan["tasks"]:
-        if not isinstance(item, dict) or set(item) != {"id", "protocol", "protocol_sha256", "trials"}:
-            raise ValueError("Invalid task plan entry")
-        if any(not isinstance(item[key], str) or not item[key] for key in item):
-            raise ValueError("Task plan values must be nonempty strings")
+    for item, config in records:
         protocol = path.parent / item["protocol"]
         trials = path.parent / item["trials"]
-        source = protocol.read_bytes()
-        digest = hashlib.sha256(source).hexdigest()
-        if digest != item["protocol_sha256"] or digest in hashes:
-            raise ValueError("Protocol hash differs or occurs more than once")
-        hashes.add(digest)
-        config = strict_json(source.decode("utf-8"))
+        digest = item["protocol_sha256"]
         report = summarize(protocol, trials)
         if report["protocol_sha256"] != digest or report["task_id"] != item["id"]:
             raise ValueError("Verified task identity does not match the plan")
@@ -441,6 +423,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument(
+        "--expect-plan-sha256", help="Require the exact plan digest captured before collecting outcomes."
+    )
+    parser.add_argument(
         "--omission-margin-bps",
         type=int,
         metavar="BPS",
@@ -480,7 +465,9 @@ def main(argv: list[str] | None = None) -> int:
         k = args.attempt_subset_size
         if k is not None and k < 1:
             raise ValueError("Attempt subset size must be a positive integer")
-        result = run_plan(args.plan, omission_margin_bps=args.omission_margin_bps)
+        result = run_plan(
+            args.plan, omission_margin_bps=args.omission_margin_bps, expected_sha256=args.expect_plan_sha256
+        )
         if args.cache_breakdown:
             result["cache_breakdown"] = _cache_breakdown(result["tasks"])
         if k is not None:

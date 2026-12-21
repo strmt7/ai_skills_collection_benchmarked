@@ -519,6 +519,39 @@ for material that must remain hidden. A public digest can record a commitment
 without publishing a private holdout; a digest alone does not prove when the
 material was created or who had access to it.
 
+### Bind a private holdout to its scoring plan
+
+Before collecting results, prepare the multi-task plan with the intended
+trial directories. They do not need to exist for this check. Run locally in
+the private study directory, substituting absolute paths to the repository tools.
+
+```bash
+python tools/audit_trial_partitions.py --manifest partitions.json --holdout-plan plan.json
+```
+
+The plan must contain every holdout exactly once and no development tasks.
+The audit matches task IDs and protocol SHA-256 values, verifies the bytes
+at both sets of paths and leaves trial directories unopened. Row order can
+differ. A changed path, order or formatting still changes the plan digest.
+Review the partition status separately. Matching membership cannot resolve
+overlap, incomplete development records or prior exposure.
+
+Retain the returned `manifest_sha256` and `plan_sha256` in the study record
+before running any subject. Recheck both against that record at scoring time.
+Use the original plan digest in the analysis plan's `trial_plan_sha256` and
+replace PLAN_DIGEST below with that same value.
+
+```bash
+python tools/summarize_multi_task_trials.py --plan plan.json --expect-plan-sha256 PLAN_DIGEST
+```
+
+Both the pinned summary and paired analysis reject changed plan bytes
+before opening any protocol or results. Keep full summaries, diagnostics,
+plans and task records private. The digest check cannot prove the study was
+registered before outcomes were known.
+
+### Interpret the partition audit
+
 The command reports counts without task IDs or paths. Each overlap group
 contains `matching_pairs`, `reason_counts` and `examples`. A pair counts
 once but can have multiple reasons. Add `--example-limit 5` for the first

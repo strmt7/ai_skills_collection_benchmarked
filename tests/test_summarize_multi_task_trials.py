@@ -1418,3 +1418,21 @@ def test_plan_rejects_reusing_a_protocol_under_another_task_id(tmp_path, monkeyp
     monkeypatch.setattr(target, "summarize", lambda *args: first)
     with pytest.raises(ValueError, match="occurs more than once"):
         target.run_plan(plan)
+
+
+def test_changed_plan_rejected_before_protocol_reads(tmp_path, capsys):
+    plan = tmp_path / "plan.json"
+    plan.write_text("invalid private content", encoding="utf-8")
+    assert target.main(["--plan", str(plan), "--expect-plan-sha256", "0" * 64]) == 1
+    assert json.loads(capsys.readouterr().out) == {
+        "ok": False,
+        "error": "Multi-task plan differs from the expected SHA-256",
+    }
+
+
+def test_expected_digest_preserves_historical_report():
+    plan = (
+        Path(__file__).resolve().parents[1]
+        / "benchmarks/agent-effectiveness/development/multi-task-historical-example.json"
+    )
+    assert target.run_plan(plan, expected_sha256=single.sha256(plan)) == target.run_plan(plan)

@@ -496,7 +496,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         raw = args.analysis_plan.read_bytes()
         plan = parse_plan(strict_json(raw.decode("utf-8")))
-        report = run_plan(args.plan)
+        report = run_plan(args.plan, expected_sha256=plan["trial_plan_sha256"])
         result = analyze(report, plan)
         if args.analysis_plan.read_bytes() != raw:
             raise ValueError("Analysis plan changed during verification")

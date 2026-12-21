@@ -334,3 +334,91 @@ def test_disjoint_tasks_skip_pair_scoring(tmp_path, monkeypatch):
 
     monkeypatch.setattr(target, "_overlap_reasons", unexpected_pair)
     assert target.audit(write_manifest(tmp_path, entries))["status"] == "review_required"
+
+
+def holdout_fixture(root):
+    development = make_entry(root, "private-dev", "development", {"d": "d" * 64}, ["dev"])
+    first = make_entry(root, "private-a", "holdout", {"a": "a" * 64}, ["a"])
+    second = make_entry(root, "private-b", "holdout", {"b": "b" * 64}, ["b"])
+    manifest = write_manifest(root, [development, first, second])
+    plan = root / "plans/private.json"
+    plan.parent.mkdir()
+    rows = [
+        {
+            "id": item["id"],
+            "protocol": "../" + item["protocol"],
+            "protocol_sha256": item["protocol_sha256"],
+            "trials": "private-trials/" + item["id"],
+        }
+        for item in (second, first)
+    ]
+    plan.write_text(json.dumps({"schema_version": 1, "tasks": rows}), encoding="utf-8")
+    return manifest, plan
+
+
+def test_bind_all_holdouts_before_collecting_results(tmp_path, capsys):
+    manifest, plan = holdout_fixture(tmp_path)
+    assert target.main(["--manifest", str(manifest), "--holdout-plan", str(plan)]) == 0
+    captured = capsys.readouterr()
+    assert not captured.err and "private" not in captured.out
+    report = json.loads(captured.out)
+    assert report["status"] == "review_required"
+    assert report["plan_sha256"] == hashlib.sha256(plan.read_bytes()).hexdigest()
+    assert report["holdout_tasks"] == 2
+    assert "plan_sha256" not in target.audit(manifest)
+
+
+@pytest.mark.parametrize("change", ["omitted", "extra", "duplicate", "swapped", "file", "rehash", "schema"])
+def test_holdout_plan_drift_is_private(tmp_path, change, capsys):
+    manifest, plan = holdout_fixture(tmp_path)
+    payload = json.loads(plan.read_bytes())
+    rows = payload["tasks"]
+    if change == "omitted":
+        rows.pop()
+    elif change == "extra":
+        dev = json.loads(manifest.read_bytes())["tasks"][0]
+        rows.append(
+            dict(rows[0], id=dev["id"], protocol="../" + dev["protocol"], protocol_sha256=dev["protocol_sha256"])
+        )
+    elif change == "duplicate":
+        rows.append(rows[0])
+    elif change == "swapped":
+        rows[0]["id"], rows[1]["id"] = rows[1]["id"], rows[0]["id"]
+    elif change == "file":
+        rows[0]["protocol"] = rows[1]["protocol"]
+    elif change == "rehash":
+        source = (plan.parent / rows[0]["protocol"]).read_bytes() + b"\n"
+        (plan.parent / "private-copy.json").write_bytes(source)
+        rows[0].update(protocol="private-copy.json", protocol_sha256=hashlib.sha256(source).hexdigest())
+    else:
+        payload["schema_version"] = True
+    plan.write_text(json.dumps(payload), encoding="utf-8")
+    assert target.main(["--manifest", str(manifest), "--holdout-plan", str(plan)]) == 1
+    captured = capsys.readouterr()
+    assert not captured.err and "private" not in captured.out
+    error = json.loads(captured.out)
+    assert error["ok"] is False
+    if change in {"omitted", "extra", "swapped", "rehash"}:
+        assert "holdout IDs" in error["error"]
+
+
+def test_holdout_plan_change_during_preflight_is_rejected(tmp_path, monkeypatch):
+    manifest, plan = holdout_fixture(tmp_path)
+    read = target.read_plan
+
+    def change_after_read(path):
+        result = read(path)
+        path.write_bytes(path.read_bytes() + b" ")
+        return result
+
+    monkeypatch.setattr(target, "read_plan", change_after_read)
+    with pytest.raises(ValueError, match="changed during verification"):
+        target.audit(manifest, holdout_plan=plan)
+
+
+def test_matching_plan_does_not_clear_overlap(tmp_path):
+    manifest, plan = holdout_fixture(tmp_path)
+    payload = json.loads(manifest.read_bytes())
+    payload["tasks"][0]["groups"] = payload["tasks"][1]["groups"]
+    manifest.write_text(json.dumps(payload), encoding="utf-8")
+    assert target.audit(manifest, holdout_plan=plan)["status"] == "overlap"

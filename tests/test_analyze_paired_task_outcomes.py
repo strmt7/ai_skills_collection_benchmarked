@@ -392,7 +392,8 @@ def test_joint_margin_reuses_one_verified_report(tmp_path, capsys, monkeypatch, 
     choices.write_text(json.dumps(plan), encoding="utf-8")
     calls = []
 
-    def verified(path):
+    def verified(path, *, expected_sha256):
+        assert expected_sha256 == plan["trial_plan_sha256"]
         calls.append(path)
         return report
 
