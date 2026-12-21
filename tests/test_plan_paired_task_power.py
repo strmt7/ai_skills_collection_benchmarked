@@ -11,7 +11,15 @@ from fractions import Fraction
 import pytest
 from _paired_interval import INTERVAL_GRID, binomial_upper
 from analyze_paired_task_outcomes import exact_p_value, paired_difference_interval
-from plan_paired_task_power import _margin_limits, _margin_probability, binomial_probability, critical_tail, main, power
+from plan_paired_task_power import (
+    _binomial_row,
+    _margin_limits,
+    _margin_probability,
+    binomial_probability,
+    critical_tail,
+    main,
+    power,
+)
 
 
 def enumerate_task_pairs(
@@ -509,3 +517,27 @@ def test_power_reuses_one_log_probability_per_distribution(monkeypatch):
     result = power(80, Decimal("0.3"), Decimal("0.1"), Fraction(1, 20))
     assert 0 < result < 1
     assert len(calls) <= 81
+
+
+@pytest.mark.parametrize("numerator,denominator", [(1, 2), (1, 100), (9, 10), (997, 1000)])
+def test_large_distributions_match_exact_counts(numerator: int, denominator: int) -> None:
+    tasks = 1000
+    observed = _binomial_row(tasks, Fraction(numerator, denominator))
+    total = denominator**tasks
+    expected = [
+        (math.comb(tasks, k) * numerator**k * (denominator - numerator) ** (tasks - k)) / total
+        for k in range(tasks + 1)
+    ]
+    assert math.fsum(abs(a - b) for a, b in zip(observed, expected, strict=True)) < 2e-15
+
+
+def test_rare_complement_survives_rounding_to_one() -> None:
+    p = Fraction(10**30 - 1, 10**30)
+    assert float(p) == 1
+    assert _binomial_row(1000, p)[999] == pytest.approx(float(1000 * p**999 * (1 - p)), rel=1e-14, abs=0)
+
+
+def test_large_one_directional_scenario_preserves_probability_mass() -> None:
+    # With no losses, six or more wins reject at two-sided alpha .05.
+    expected = 1 - sum(math.comb(1000, k) for k in range(6)) / 2**1000
+    assert power(1000, Decimal("0.5"), Decimal(0), Fraction(1, 20)) == pytest.approx(expected, abs=1e-15)

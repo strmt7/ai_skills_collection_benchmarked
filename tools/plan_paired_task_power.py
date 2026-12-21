@@ -10,7 +10,6 @@ import argparse
 import json
 import math
 from bisect import bisect_left
-from collections.abc import Callable
 from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from itertools import accumulate
@@ -140,23 +139,29 @@ def binomial_probability(n: int, k: int, p: float) -> float:
         raise ValueError("binomial counts must be integers with zero <= k <= n")
     if isinstance(p, bool) or not isinstance(p, (int, float)) or not 0 <= p <= 1 or not math.isfinite(p):
         raise ValueError("p must be a finite probability between zero and one")
-    return _binomial_mass(n, p)(k)
+    if p == 0 or p == 1:
+        return float(k == (n if p else 0))
+    log_choose = math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+    return math.exp(log_choose + k * math.log(p) + (n - k) * math.log1p(-p))
 
 
-def _binomial_mass(n: int, p: float) -> Callable[[int], float]:
-    """Reuse the invariant log terms for all outcomes from one distribution."""
-    if p == 0:
-        return lambda k: float(k == 0)
-    if p == 1:
-        return lambda k: float(k == n)
-    log_n = math.lgamma(n + 1)
-    log_p = math.log(p)
-    log_q = math.log1p(-p)
-
-    def mass(k: int) -> float:
-        return math.exp(log_n - math.lgamma(k + 1) - math.lgamma(n - k + 1) + k * log_p + (n - k) * log_q)
-
-    return mass
+def _binomial_row(n: int, probability: Fraction) -> list[float]:
+    """Normalize adjacent probability ratios around a mode for repeated lookups."""
+    yes = probability.numerator
+    no = probability.denominator - yes
+    mode = min(n, (n + 1) * yes // probability.denominator)
+    weights = [0.0] * (n + 1)
+    weights[mode] = 1.0
+    if not yes or not no:
+        return weights
+    # Moving outward keeps ratios at most one, even when either tail underflows.
+    # Divide integers only after forming the ratio to preserve rare complements.
+    for k in range(mode, 0, -1):
+        weights[k - 1] = weights[k] * ((k * no) / ((n - k + 1) * yes))
+    for k in range(mode, n):
+        weights[k + 1] = weights[k] * (((n - k) * yes) / ((k + 1) * no))
+    total = math.fsum(weights)
+    return [weight / total for weight in weights]
 
 
 def power(
@@ -215,28 +220,27 @@ def _probabilities(
         raise ValueError("discordant probabilities must sum to at most one")
     if not discordant_fraction or tasks == 0:
         return 0.0, 0.0
-    discordance = float(discordant_fraction)
-    candidate_given_discordance = float(candidate / discordant_fraction)
-    discordant_mass = _binomial_mass(tasks, discordance)
+    candidate_given_discordance = candidate / discordant_fraction
+    discordant_mass = _binomial_row(tasks, discordant_fraction)
     favorable = []
     contributions = []
     for count, cutoff in enumerate(_critical_tails(tasks, alpha, alternative)):
         if cutoff < 0:
             continue
-        weight = discordant_mass(count)
+        weight = discordant_mass[count]
         if weight == 0:
             continue
-        conditional_mass = _binomial_mass(count, candidate_given_discordance)
+        conditional_mass = _binomial_row(count, candidate_given_discordance)
         # With d discordances and w wins, the pass-rate difference is (2w - d) / tasks.
         first = count - cutoff
         threshold = min(count + 1, max(first, (count + minimum_net_wins + 1) // 2))
-        masses = list(map(conditional_mass, range(first, count + 1)))
+        masses = conditional_mass[first:]
         # Preserve the same summation order for power at every gain threshold.
         rejection = math.fsum(masses)
         qualifying = rejection if threshold == first else math.fsum(masses[threshold - first :])
         favorable.append(weight * qualifying)
         if alternative == "two-sided":
-            rejection += math.fsum(map(conditional_mass, range(cutoff + 1)))
+            rejection += math.fsum(conditional_mass[: cutoff + 1])
         contributions.append(weight * rejection)
     return min(1.0, math.fsum(contributions)), min(1.0, math.fsum(favorable))
 
@@ -294,16 +298,15 @@ def _margin_probability(limits: list[int], wins: Fraction, losses: Fraction) -> 
     n = len(limits) - 1
     if wins == 1:
         return float(limits[n] >= 0)
-    win_mass = _binomial_mass(n, float(wins))
-    conditional_loss = float(losses / (1 - wins))
+    win_mass = _binomial_row(n, wins)
+    conditional_loss = losses / (1 - wins)
     contributions = []
     for count, limit in enumerate(limits):
-        if limit < 0:
+        if limit < 0 or not win_mass[count]:
             continue
         remaining = n - count
-        loss_mass = _binomial_mass(remaining, conditional_loss)
-        qualifying = 1.0 if limit == remaining else math.fsum(map(loss_mass, range(limit + 1)))
-        contributions.append(win_mass(count) * qualifying)
+        qualifying = 1.0 if limit == remaining else math.fsum(_binomial_row(remaining, conditional_loss)[: limit + 1])
+        contributions.append(win_mass[count] * qualifying)
     return min(1.0, math.fsum(contributions))
 
 
@@ -317,10 +320,8 @@ def _conditional_events(
 ) -> dict[str, float]:
     """Given the candidate outcomes, wins and losses occur on disjoint sets of tasks."""
     candidate, baseline = rates
-    win_mass = _binomial_mass(passed, float(candidate))
-    loss_mass = _binomial_mass(failed, float(baseline))
-    weights = list(map(win_mass, range(passed + 1)))
-    cumulative = list(accumulate(map(loss_mass, range(failed + 1))))
+    weights = _binomial_row(passed, candidate)
+    cumulative = list(accumulate(_binomial_row(failed, baseline)))
     cumulative[-1] = 1.0
     return {
         name: min(
@@ -343,10 +344,10 @@ def _shared_bounds(
         (wins / rate if rate else Fraction(0), losses / (1 - rate) if rate < 1 else Fraction(0))
         for wins, losses in pairs
     ]
-    mass = _binomial_mass(n, float(rate))
+    mass = _binomial_row(n, rate)
     terms: dict[str, list[tuple[float, float]]] = {name: [] for name in criteria}
     for passed in range(n + 1):
-        weight = mass(passed)
+        weight = mass[passed]
         if not weight:
             continue
         first, second = (_conditional_events(passed, n - passed, pair, criteria) for pair in rates)
