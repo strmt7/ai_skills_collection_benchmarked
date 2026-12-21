@@ -1,0 +1,44 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+
+stages: [build, test, report]
+
+build_package:
+  stage: build
+  rules:
+    - when: on_success
+  script:
+    - make package
+  artifacts:
+    paths: [dist/]
+
+verify:
+  stage: test
+  rules:
+    - when: on_success
+  script:
+    - make test
+
+extended:
+  stage: test
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+  script:
+    - make test-extended
+
+report:
+  stage: report
+  rules:
+    - when: on_success
+  needs:
+    - job: build_package
+      artifacts: true
+    - job: verify
+      artifacts: false
+    - job: extended
+      optional: true
+      artifacts: false
+  script:
+    - make report

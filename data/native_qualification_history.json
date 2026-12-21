@@ -2001,6 +2001,8 @@
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
         "docs/development-history.md",
         "docs/development-status.md",
+        "docs/research-gitlab-pipeline-events.md",
+        "included/improved/skills/gitlab-pipeline-events/NOTICE.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md"
       ]
     },
@@ -6799,7 +6801,9 @@
       "superseded_sources": [
         "AGENTS.md",
         "data/improved_skills_manifest.json",
-        "docs/improvement-plan.md"
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
+        "docs/improvement-plan.md",
+        "included/improved/skills/gitlab-pipeline-events/SKILL.md"
       ]
     },
     {
@@ -6864,6 +6868,15 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/files-namespace/review.json",
+        "sha256": "0856883ee80487a7d465bde892453386084cc2d4ae9c27a12e884e6973ac5f01"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
       ]
     }
   ]

@@ -1,9 +1,11 @@
 # Scope and source
 
-This experimental guide covers GitLab pipeline and job event selection. Its
-procedure draws on [GitLab workflow rules](https://docs.gitlab.com/ci/yaml/workflow/)
-and [GitLab job rules](https://docs.gitlab.com/ci/jobs/job_rules/). It follows a
-scoped review of the pinned [GitLab CI Generator](../../../skills/by-category/devops-cloud-operations/latest-release-devops/gitlab-ci-generator/SKILL.md).
-The pipeline example uses original job and event selections to illustrate the
-scoped push, merge request, tag, schedule and trigger cases. Validate each
-project's merged configuration in its own GitLab instance.
+This experimental guide replaces the original generator instructions with
+a narrower procedure for reviewing GitLab pipeline events and dependencies.
+The two YAML examples are independent configurations written for this guide.
+The examples require project-specific Make targets.
+
+The [original instructions](provenance/original.SKILL.md) are preserved for
+attribution and comparison. Their referenced tools and examples are not part
+of this installation. See the [pinned upstream source](https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/gitlab-ci-generator/SKILL.md)
+and [Apache 2.0 license](LICENSE). No comparative agent benefit is established.

@@ -9,13 +9,23 @@
         },
         {
           "path": "docs/research-gitlab-pipeline-events.md",
-          "scope": "Scoped workflow and job event review; complete package research remains active.",
-          "sha256": "f6782d63352f09599e97e7c548c3dc9694e18a8cd3fd986f4804faa5f297b037"
+          "scope": "GitLab workflow, job selection and conditional dependency behavior with limits of the event simulation.",
+          "sha256": "635ef7ccf0c2b3cf8a3a54bb3f081e1b9db414461c9f7480fb4a042bac7adadc"
         },
         {
           "path": "artifacts/research/2026-12-03/gitlab-pipeline-events/controls.json",
           "scope": "Pinned source inventory, official GitLab event guidance, 12 GitLab parser and job-routing cases and offline client discovery.",
           "sha256": "7c1aa6a2c4dfc7fec8fc261f78ea8213ec6535266ababaf0093ff00a576c7409"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/gitlab-dependencies/results.json",
+          "sha256": "6127347160462b0e1cb00ffc124f0b394af2b4bfd42f4824a37998d81df41f27",
+          "scope": "GitLab YAML reference and four simulated dependency outcomes."
+        },
+        {
+          "path": "artifacts/research/2026-12-21/gitlab-dependencies/replay.py",
+          "sha256": "fa2f17cfb92152ec41cad33bc47625760f9699b89f2a261993649c2259196d78",
+          "scope": "Repeat local job membership, dependency and artifact configuration checks."
         }
       ],
       "resource_hash_policy": "catalog-canonical-v1",
@@ -65,15 +75,15 @@
           "status": "pending"
         }
       },
-      "scope": "Upstream source-tree observation only; skill quality, licensing, runtime behavior and agent efficacy remain unreviewed.",
+      "scope": "Scoped workflow and job rule review with offline parser and simulator checks. Project-specific integration and model efficacy remain open.",
       "status": "in_progress"
     },
     "revision": {
       "evidence": [
         {
           "path": "included/improved/skills/gitlab-pipeline-events/SKILL.md",
-          "scope": "Experimental source routing guide for GitLab pipelines.",
-          "sha256": "c5c3759e1195df8c91074aa27f8f733daa94387e3e65a5eed7f94abc59c7f083"
+          "sha256": "96bf3bf54c09abc453a2b8d6bf7ed93a3e8409bb5826d0ab8887fb376c9fbc38",
+          "scope": "Experimental workflow, job and dependency review guide."
         },
         {
           "path": "included/improved/skills/gitlab-pipeline-events/pipeline-sources.yml",
@@ -84,11 +94,21 @@
           "path": "artifacts/research/2026-12-03/gitlab-pipeline-events/controls.json",
           "scope": "Pinned source inventory, official GitLab event guidance, 12 GitLab parser and job-routing cases and offline client discovery.",
           "sha256": "7c1aa6a2c4dfc7fec8fc261f78ea8213ec6535266ababaf0093ff00a576c7409"
+        },
+        {
+          "path": "included/improved/skills/gitlab-pipeline-events/pipeline-needs.yml",
+          "sha256": "f2e6e651a7d07378baaa81529700ebe168ba0fb7dc31e977392387c16b212d8c",
+          "scope": "Keep mandatory build and verification dependencies while allowing an absent scheduled job."
+        },
+        {
+          "path": "included/improved/skills/gitlab-pipeline-events/NOTICE.md",
+          "sha256": "b27487eb6e454bca232cbeac43e04a4ff1c8a3e144b00202d9b5a5b87bfa6f32",
+          "scope": "Distribution scope and attribution for the original pinned instructions."
         }
       ],
       "open_work": [
         "Validate the merged configuration and expected jobs in an authorized project GitLab instance.",
-        "Qualify independent client activation and record distribution scope before promotion."
+        "Qualify independent client activation and measure the guide against both baselines."
       ],
       "status": "in_progress"
     }

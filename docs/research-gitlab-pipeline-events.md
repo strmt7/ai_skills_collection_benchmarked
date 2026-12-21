@@ -29,8 +29,8 @@ GitLab's default for a job without rules excludes merge requests.
    checks the test job in all 12 cases. Six admitted events run the job.
    CI configuration merge and instance-level CI Lint remain checks for the
    project that adopts the guide.
-3. Codex 0.173.0 discovered one guide in a relocated workspace and zero
-   entries in the empty control. The guide contains 375 pinned WordPiece
+3. In the 3 December revision, Codex 0.173.0 discovered one guide in a relocated workspace and zero
+   entries in the empty control. That guide contained 375 pinned WordPiece
    tokens and the YAML example contains 159. The archived full generator
    entrypoint contains 11,250 tokens and serves a broader authoring scope.
 4. Check the adopting project's GitLab version, includes and intended event
@@ -40,3 +40,43 @@ GitLab's default for a job without rules excludes merge requests.
    are recorded.
 
 [Scoped controls](../artifacts/research/2026-12-03/gitlab-pipeline-events/controls.json)
+
+## Check the dependency graph for each event
+
+The [dependency example](../included/improved/skills/gitlab-pipeline-events/pipeline-needs.yml)
+runs a build and verification on merge requests and schedules. Scheduled runs
+also include extended tests. The report needs the build artifact and must wait
+for verification even when extended tests are absent. Only the extended test
+dependency is optional. This preserves the required checks and lets a merge
+request create a valid graph.
+
+The [GitLab YAML reference](https://docs.gitlab.com/ci/yaml/#needsoptional)
+describes the behavior of absent jobs. Check artifact selection independently.
+A job using [needs with artifacts](https://docs.gitlab.com/ci/yaml/#needsartifacts)
+can only download from its listed producers. A matching
+[conditional needs list](https://docs.gitlab.com/ci/yaml/#rulesneeds)
+replaces the full job-level list.
+
+The [local replay](../artifacts/research/2026-12-21/gitlab-dependencies/replay.py)
+compared the example with a version requiring the extended job on both events.
+Only the merge request with the missing required job failed dependency validation.
+[Results and versions](../artifacts/research/2026-12-21/gitlab-dependencies/results.json)
+
+To repeat on Linux with Node 26 and Python 3, install `gitlab-ci-local@4.79.1`
+in a temporary npm project with lifecycle scripts disabled. Run the replay from
+the collection root with the installed command and example as arguments.
+
+```sh
+python3 artifacts/research/2026-12-21/gitlab-dependencies/replay.py \
+  "$project/node_modules/.bin/gitlab-ci-local" \
+  included/improved/skills/gitlab-pipeline-events/pipeline-needs.yml
+```
+
+The simulator uses synthetic event variables and fallback Git metadata in
+temporary directories. It checks job selection and dependencies without running
+jobs or transferring artifacts. It does not confirm workflow creation, approval
+semantics, project includes or compatibility with a particular GitLab instance.
+
+Find the experimental package with
+`./dev.ps1 python tools/package_skills.py find --maintained gitlab-pipeline-events`.
+Validate the configuration on the intended instance before adopting it.

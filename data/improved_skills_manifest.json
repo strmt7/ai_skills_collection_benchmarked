@@ -1992,6 +1992,28 @@
       "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
       "source_file_sha256": "100909ad619a27c61e8f93d6c6da669a113ea113b143e504972019c1c3aa5158",
       "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-eventgrid-py/SKILL.md"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "original_path": "included/improved/skills/gitlab-pipeline-events/provenance/original.SKILL.md",
+      "original_raw_sha256": "5933f0ba4ba588c832a1ec0ec7c9db58f95c95c770940e909240bd5cbdb92509",
+      "overlay_path": "included/improved/skills/gitlab-pipeline-events",
+      "overlay_sha256": "96bf3bf54c09abc453a2b8d6bf7ed93a3e8409bb5826d0ab8887fb376c9fbc38",
+      "package_file_sha256": {
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.md": "b27487eb6e454bca232cbeac43e04a4ff1c8a3e144b00202d9b5a5b87bfa6f32",
+        "SKILL.md": "96bf3bf54c09abc453a2b8d6bf7ed93a3e8409bb5826d0ab8887fb376c9fbc38",
+        "pipeline-needs.yml": "f2e6e651a7d07378baaa81529700ebe168ba0fb7dc31e977392387c16b212d8c",
+        "pipeline-sources.yml": "6c2253d32c8352ed8331a058f82b273f443814d3b077c7b8aede11c72934e68d",
+        "provenance/original.SKILL.md": "5933f0ba4ba588c832a1ec0ec7c9db58f95c95c770940e909240bd5cbdb92509"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md",
+      "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "source_file_sha256": "5933f0ba4ba588c832a1ec0ec7c9db58f95c95c770940e909240bd5cbdb92509",
+      "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/gitlab-ci-generator/SKILL.md"
     }
   ]
 }

@@ -747,8 +747,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-03/gitlab-pipeline-events/reproduce.rb",
-        "docs/research-gitlab-pipeline-events.md",
-        "included/improved/skills/gitlab-pipeline-events/NOTICE.md",
         "included/improved/skills/gitlab-pipeline-events/pipeline-sources.yml"
       ]
     },
@@ -3342,7 +3340,6 @@
         "CONTRIBUTING.md",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md.json",
-        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
         "data/improvement_ledger_reviews/anthropics-skills-skills-webapp-testing-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-angry-customer-playbook-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-auto-tag-skill-md.json",
@@ -4088,7 +4085,6 @@
         "included/improved/skills/e2e-testing-current/SKILL.md",
         "included/improved/skills/explain-pull-request/SKILL.md",
         "included/improved/skills/freshdesk-queue-review/SKILL.md",
-        "included/improved/skills/gitlab-pipeline-events/SKILL.md",
         "included/improved/skills/intercom-conversation-review/SKILL.md",
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "included/improved/skills/paired-api-regression/SKILL.md",
@@ -4158,7 +4154,6 @@
       },
       "sources": [
         "AGENTS.md",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
         "docs/research-secret-scan-coverage.md",
         "docs/security-publication-checkpoint.md",
@@ -4233,7 +4228,24 @@
         "tests/test_windows_baseline.py",
         "tools/qualify_skill_inventory.py"
       ]
+    },
+    {
+      "id": "gitlab-dependency-guide",
+      "review": {
+        "path": "artifacts/research/2026-12-21/gitlab-dependencies/review.json",
+        "sha256": "344f5cd33d51bf0dc4923c062d43df0767573ae93734f59a5a5516471a00bafb"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
+        "docs/research-gitlab-pipeline-events.md",
+        "included/improved/skills/gitlab-pipeline-events/LICENSE",
+        "included/improved/skills/gitlab-pipeline-events/NOTICE.md",
+        "included/improved/skills/gitlab-pipeline-events/SKILL.md",
+        "included/improved/skills/gitlab-pipeline-events/pipeline-needs.yml",
+        "included/improved/skills/gitlab-pipeline-events/provenance/original.SKILL.md"
+      ]
     }
   ],
-  "history_sha256": "ce183763f20958979d5e9dfba8e04901259bfb376453cca3a643050d6dfd880b"
+  "history_sha256": "979b93ce57f2ad53cd25023af45f769afbea18690965aae6904f6050d8ccb693"
 }
