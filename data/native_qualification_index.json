@@ -4213,21 +4213,6 @@
       ]
     },
     {
-      "id": "worker-preflight",
-      "review": {
-        "path": "artifacts/research/2026-12-21/worker-preflight/review.json",
-        "sha256": "091ebb0fd0b77e6197ebe2e9ade3ae568e7f003d942555b83932e0ad1faa963f"
-      },
-      "sources": [
-        ".github/workflows/windows-baseline.yml",
-        "docs/native-benchmark-controller.md",
-        "tests/fixtures/baseline_console.ps1",
-        "tests/test_skill_inventory.py",
-        "tests/test_windows_baseline.py",
-        "tools/qualify_skill_inventory.py"
-      ]
-    },
-    {
       "id": "gitlab-dependency-guide",
       "review": {
         "path": "artifacts/research/2026-12-21/gitlab-dependencies/review.json",
@@ -4267,7 +4252,22 @@
         "tests/test_trial_publication.py",
         "artifacts/agent-trials/development-v2-redaction.json"
       ]
+    },
+    {
+      "id": "restored-inventory",
+      "review": {
+        "path": "artifacts/research/2026-12-21/restored-inventory/review.json",
+        "sha256": "e6d4d2ba740e658090303a3462713fd90db92e0bf5a5ec6b6456b1a8c42c9774"
+      },
+      "sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_skill_inventory.py",
+        "tests/test_windows_baseline.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ],
-  "history_sha256": "c780959f5946ae6bab6a539e38d999c6c77504f090b03efb08c93a26297259b2"
+  "history_sha256": "4d50a414a31680df0f567d95c80f0813814a8a65cd798a2fb8c3c79e79b0275a"
 }

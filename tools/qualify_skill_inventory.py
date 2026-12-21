@@ -544,14 +544,28 @@ def install_fixtures(context: TrialContext, scratch: Path, original: Inventory) 
     return frozen, files
 
 
-def check_discovery(context: TrialContext, scratch: Path, original: Inventory) -> dict[str, Any]:
-    """Require the original inventory to be empty and reproducible without issuing a prompt."""
-    frozen, files = install_fixtures(context, scratch, original)
+def restore_inventory(context: TrialContext, scratch: Path, original: Inventory, files: tuple[Path, ...]) -> None:
+    """Remove only owned guides and require the unmodified discovery state back."""
     for file in files:
         file.unlink()
         file.parent.rmdir()
     if discover(context, scratch) != original:
         raise InventoryChanged("Skill discovery did not return to the original inventory")
+
+
+def restore_baseline(
+    context: TrialContext, scratch: Path, original: Inventory, files: tuple[Path, ...], baseline: str, seen: RequestIds
+) -> None:
+    """Detect residual instructions even when native discovery has returned to its original state."""
+    restore_inventory(context, scratch, original, files)
+    if request(context, scratch / "restored", original, PROMPT, seen) != baseline:
+        raise InventoryChanged("Removing the temporary guides did not restore the baseline request")
+
+
+def check_discovery(context: TrialContext, scratch: Path, original: Inventory) -> dict[str, Any]:
+    """Require the original inventory to be empty and reproducible without issuing a prompt."""
+    frozen, files = install_fixtures(context, scratch, original)
+    restore_inventory(context, scratch, original, files)
     return {
         "mode": "discovery",
         "ok": not original.outside,
@@ -597,7 +611,7 @@ def exercise_requests(context: TrialContext, scratch: Path, original: Inventory)
     for label in ("relocated", "added"):
         if label == "added":
             (profile / "moved").rename(user.parent)
-            put_skill(profile, LATE, MARKERS[2])
+            files = (*files, put_skill(profile, LATE, MARKERS[2]))
         destination = scratch / label
         try:
             request(context, destination, frozen, PROMPT, seen)
@@ -612,6 +626,7 @@ def exercise_requests(context: TrialContext, scratch: Path, original: Inventory)
     updated.require_descriptions({item: fixture_description(item.name) for item in expected})
     if request(context, scratch / "refrozen", updated, PROMPT, seen) != baseline:
         raise ValueError("Updated inventory did not restore the baseline")
+    restore_baseline(context, scratch, original, files, baseline, seen)
     return {
         "mode": "requests",
         "ok": True,
@@ -625,7 +640,7 @@ def exercise_requests(context: TrialContext, scratch: Path, original: Inventory)
         "project_changes_rejected": project_rejected,
         "suppressed_project_changes_rejected": suppressed_rejected,
         "distinct_sessions": sum(key == "session_id" for key, _ in seen),
-        "matched_requests": ["startup", "empty", "baseline", "intervention", "replacement", "refrozen"],
+        "matched_requests": ["startup", "empty", "baseline", "intervention", "replacement", "refrozen", "restored"],
     }
 
 

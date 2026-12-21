@@ -119,6 +119,7 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
         "diagnostic",
         "text-sessions",
         "short-sessions",
+        "missing-restoration",
         "outside-active",
         "duplicate",
         "scalar",
@@ -191,7 +192,7 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
             counts = f"Outside entries {2 * per_scope} (user {per_scope}, repo {per_scope}, enabled {enabled})"
             assert counts.encode() in output, case
             assert b"Temporary guides verified 3" in output and b"Commit synthetic" in output
-            assert (b"18 scripted sessions" in output) == (case == "empty")
+            assert (b"19 scripted sessions" in output) == (case == "empty")
             assert (b"Request controls skipped" in output) == (case != "empty")
         else:
             assert not output

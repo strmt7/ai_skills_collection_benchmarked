@@ -1445,7 +1445,7 @@ guides and restoration of the starting inventory. An outside entry fails
 the job even when disabled. In that case the inventory check sends no requests.
 
 After context qualification and another empty inventory, the job uses scripted local
-responses. The job checks six matched requests within 18 sessions, including
+responses. The job checks seven matched requests within 19 sessions, including
 positive controls, temporary changes in four skill roots and changes to both
 instruction filenames. Missing controls or an ordinary diagnostic run fail the
 job. No model is called. Repeat these checks on the intended trial worker.
@@ -1634,11 +1634,13 @@ before discovery.
   listing. The change must still invalidate the observation.
 
 The client must start a fresh session, turn and context window for each of
-the 18 requests, including positive controls and temporary changes. The
+the 19 requests, including positive controls and temporary changes. The
 controller checks these identifiers before comparing normalized requests.
 The report gives the count as `distinct_sessions` and omits the identifiers.
-Only the six requests in `matched_requests` must have identical normalized
-content.
+The seven requests in `matched_requests` must have identical normalized
+content. After removing all four temporary guides, the controller requires the
+original inventory and repeats the request with its original settings. This
+last comparison catches residual instructions even if discovery looks clean.
 
 A passing run reports four `transient_changes_rejected` and three
 `protected_fixture_entrypoints` in the initial populated fixture.

@@ -6897,6 +6897,20 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/worker-preflight/review.json",
+        "sha256": "091ebb0fd0b77e6197ebe2e9ade3ae568e7f003d942555b83932e0ad1faa963f"
+      },
+      "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_skill_inventory.py",
+        "tests/test_windows_baseline.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ]
 }

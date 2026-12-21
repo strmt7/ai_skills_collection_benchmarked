@@ -224,7 +224,7 @@ jobs:
             }
             $counts = @{
               initial_names=3; updated_names=4; protected_fixture_entrypoints=3
-              outside_enabled_with_controls=0; transient_changes_rejected=4; distinct_sessions=18
+              outside_enabled_with_controls=0; transient_changes_rejected=4; distinct_sessions=19
             }
             foreach ($key in $counts.Keys) {
               if ($report[$key] -isnot [long] -or $report[$key] -ne $counts[$key]) {
@@ -234,7 +234,7 @@ jobs:
             $instructions = @('AGENTS.md','AGENTS.override.md')
             $controls = @{
               drift_rejected_before_launch=@('relocated','added')
-              matched_requests=@('startup','empty','baseline','intervention','replacement','refrozen')
+              matched_requests=@('startup','empty','baseline','intervention','replacement','refrozen','restored')
               global_changes_rejected=$instructions
               project_changes_rejected=$instructions
               suppressed_project_changes_rejected=$instructions
@@ -247,7 +247,7 @@ jobs:
                 if ($actual[$i] -isnot [string] -or $actual[$i] -cne $expected[$i]) { throw 'Unexpected request control' }
               }
             }
-            $result = 'Verified six matched requests across 18 scripted sessions including drift controls.'
+            $result = 'Verified seven matched requests across 19 scripted sessions including drift controls.'
           }
           @(
             "## Windows baseline discovery"

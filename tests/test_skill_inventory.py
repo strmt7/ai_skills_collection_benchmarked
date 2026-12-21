@@ -1299,3 +1299,34 @@ def test_preflight_rejects_runtime_replacement_after_discovery(tmp_path, monkeyp
     monkeypatch.setattr(probe, "_run_inventory", replacement)
     with pytest.raises(ValueError, match="runtime changed"):
         probe._preflight(cli, python, git)
+
+
+@pytest.mark.parametrize("failure", ["none", "stale-listing", "stale-request"])
+def test_final_request_uses_restored_inventory(tmp_path, monkeypatch, failure):
+    context = TrialContext(tmp_path / "ctrl", tmp_path / "work", tmp_path / "cli", tmp_path / "python", (), {}, {})
+    original = probe.Inventory((), "empty", 0)
+    files = tuple(probe.put_skill(tmp_path / str(i), f"test-{i}", "fixture") for i in range(4))
+    calls = []
+
+    def reload(ctx, parent):
+        assert ctx is context and parent == tmp_path
+        assert all(not path.parent.exists() for path in files)
+        calls.append("listing")
+        return probe.Inventory((), "different", 0) if failure == "stale-listing" else original
+
+    seen: probe.RequestIds = set()
+
+    def replay(ctx, dest, inventory, prompt, ids):
+        assert ctx is context and dest == tmp_path / "restored"
+        assert inventory is original and prompt == probe.PROMPT and ids is seen
+        calls.append("request")
+        return "unexpected" if failure == "stale-request" else "baseline"
+
+    monkeypatch.setattr(probe, "discover", reload)
+    monkeypatch.setattr(probe, "request", replay)
+    if failure == "none":
+        probe.restore_baseline(context, tmp_path, original, files, "baseline", seen)
+    else:
+        with pytest.raises(probe.InventoryChanged):
+            probe.restore_baseline(context, tmp_path, original, files, "baseline", seen)
+    assert calls == (["listing"] if failure == "stale-listing" else ["listing", "request"])

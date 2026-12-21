@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/windows-baseline.yml",
+      "sha256": "afe17ff98077b20e531f5bc1fb8a7b2ebe4faf5f6722a388b8853e56b0d8fcb2"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "e3cc74a2edd1b5646af5ebf76c0556fda561096b4a67074fb2bf2aba090fccaa"
+    },
+    {
+      "path": "tests/fixtures/baseline_console.ps1",
+      "sha256": "3337b5577dd81162c190ff7f71102abd2d5a0f9df4543f7a83dc86ee73a5eb54"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "sha256": "31406c9e3b7240eef2b9bb207f2c18637ca9ff9fa2c4ac5522ed2cab957d284a"
+    },
+    {
+      "path": "tests/test_windows_baseline.py",
+      "sha256": "f65f8df4d11f532dc5a484163801f7a966b6e9984d286fecb7d470868b98544c"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "sha256": "ed6a25a4975a4cbc295f87dd4648c5f88634eb207fe41100ff5df529bfdf1f93"
+    }
+  ],
+  "artifacts": {},
+  "windows": {
+    "passed": 323,
+    "tests": [
+      "tests/test_qualify_trial_context.py",
+      "tests/test_skill_inventory.py",
+      "tests/test_trial_rpc.py",
+      "tests/test_trial_context.py",
+      "tests/test_windows_baseline.py"
+    ],
+    "cli_version": "0.179.0",
+    "cli_sha256": "a6820f2e507da17ca63f7d27b0ab1dae8481895f99f8f3192924c6c0fddd2213",
+    "initial_discovery_empty": false,
+    "diagnostic_only": true,
+    "distinct_sessions_before": 18,
+    "distinct_sessions_after": 19,
+    "matched_requests": [
+      "startup",
+      "empty",
+      "baseline",
+      "intervention",
+      "replacement",
+      "refrozen",
+      "restored"
+    ],
+    "model_inferences": 0
+  },
+  "scope": "After cleanup, the original inventory and normalized request returned. Outside skills made this worker ineligible for a baseline. No hosted execution, account access or comparative result is inferred."
+}

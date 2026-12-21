@@ -84,9 +84,9 @@ $out=$args[[array]::IndexOf($args, '--qualification')+1]
 $report=@{
     ok=$true; mode='requests'; empty_discovery_required=$true; model_inferences=0
     initial_names=3; updated_names=4; protected_fixture_entrypoints=3
-    outside_enabled_with_controls=0; transient_changes_rejected=4; distinct_sessions=18
+    outside_enabled_with_controls=0; transient_changes_rejected=4; distinct_sessions=19
     drift_rejected_before_launch=@('relocated','added')
-    matched_requests=@('startup','empty','baseline','intervention','replacement','refrozen')
+    matched_requests=@('startup','empty','baseline','intervention','replacement','refrozen','restored')
     global_changes_rejected=@('AGENTS.md','AGENTS.override.md')
     project_changes_rejected=@('AGENTS.md','AGENTS.override.md')
     suppressed_project_changes_rejected=@('AGENTS.md','AGENTS.override.md')
@@ -140,8 +140,9 @@ switch ($env:CASE) {
     'hidden-session' {$report.distinct_sessions=1}
     'discovery-only' {$report.mode='discovery'; $report.prompt_requests=0}
     'diagnostic' {$report.empty_discovery_required=$false}
-    'text-sessions' {$report.distinct_sessions='18'}
+    'text-sessions' {$report.distinct_sessions='19'}
     'short-sessions' {$report.distinct_sessions--}
+    'missing-restoration' {$report.matched_requests=$report.matched_requests[0..5]}
     'outside-active' {$report.outside_enabled_with_controls=1}
     'duplicate' {$report.matched_requests[2]='empty'}
     'scalar' {$report.drift_rejected_before_launch='relocated'}
