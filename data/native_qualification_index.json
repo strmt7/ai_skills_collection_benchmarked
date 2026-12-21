@@ -4724,9 +4724,7 @@
         ".github/workflows/offline-validation.yml",
         "artifacts/research/2026-12-21/ansible-convergence/ansible-generator.json",
         "artifacts/research/2026-12-21/ansible-convergence/ansible-validator.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-generator-skill-md.json",
-        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md.json",
         "docs/development.md",
         "included/improved/skills/ansible-generator-current/LICENSE",
         "included/improved/skills/ansible-generator-current/NOTICE.md",
@@ -4737,21 +4735,8 @@
         "included/improved/skills/ansible-generator-current/references/validation.md",
         "included/improved/skills/ansible-validator-current/LICENSE",
         "included/improved/skills/ansible-validator-current/NOTICE.md",
-        "included/improved/skills/ansible-validator-current/SKILL.md",
-        "included/improved/skills/ansible-validator-current/examples/site.yml",
         "included/improved/skills/ansible-validator-current/provenance/original-SKILL.md",
-        "included/improved/skills/ansible-validator-current/references/validation.md",
         "tests/fixtures/ansible.lock"
-      ]
-    },
-    {
-      "id": "ansible-drift",
-      "review": {
-        "path": "artifacts/research/2026-12-21/ansible-drift/review.json",
-        "sha256": "6fc87b1ed667c180b4cba6a5c11ede1d20a8035141abb000d68ba0fe8a9c6b6f"
-      },
-      "sources": [
-        "tests/skill_sdk_replay.py"
       ]
     },
     {
@@ -4810,7 +4795,22 @@
       "sources": [
         "tests/test_published_evidence_paths.py"
       ]
+    },
+    {
+      "id": "ansible-duplicate-policy",
+      "review": {
+        "path": "artifacts/research/2026-12-21/ansible-duplicate-policy/review.json",
+        "sha256": "00e86d9f7435cf798e2c3009555892fe70b7ed6529d4ce9420cc2ac3fc2654ce"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md.json",
+        "included/improved/skills/ansible-validator-current/SKILL.md",
+        "included/improved/skills/ansible-validator-current/examples/site.yml",
+        "included/improved/skills/ansible-validator-current/references/validation.md",
+        "tests/skill_sdk_replay.py"
+      ]
     }
   ],
-  "history_sha256": "750c57a6b0eac3e51ad12db9ca03bd1cf87436932f25142681c43a0f53097557"
+  "history_sha256": "70a0f9654f7e8a5c85d84bee4aba315ea374639270237626a38a494cf890119d"
 }

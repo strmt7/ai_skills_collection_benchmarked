@@ -350,15 +350,15 @@
       "evidence": [
         {
           "path": "included/improved/skills/ansible-validator-current/SKILL.md",
-          "sha256": "e06b5c6a6b77eb2a25f50ca082001966094fb096c6d674f19de24829f068c9bd"
+          "sha256": "4a95d69bf4a0d95c0e806b0640f370b6e91c2bf84f2ec73836125587898a113d"
         },
         {
           "path": "included/improved/skills/ansible-validator-current/references/validation.md",
-          "sha256": "bd79af08b2119031e18dba3ce435294f43a31cb2b981c02e0a40930f8a829f9b"
+          "sha256": "cc8ffbad12e0d9e9d5e932c1380baa72e54360b61ee51551d99b534448a0a751"
         },
         {
           "path": "included/improved/skills/ansible-validator-current/examples/site.yml",
-          "sha256": "a4d30d1d2d94a392b69c365694793b5a6121cde9e9b7651aa29fff381a94e81e"
+          "sha256": "d5936458fc4aa891252475d2565e49244acb46c704bc5aea97daadef1a1a589a"
         }
       ],
       "open_work": [

@@ -208,6 +208,8 @@ def test_ansible_examples(sdk: Path, tmp_path: Path, kind: str) -> None:
             timeout=30,
         )
         assert result.returncode == (2 if failed else 0)
+        if failed and kind == "validator":
+            assert b"Resolve duplicate queue_size assignments" in result.stdout
         _, marker, summary = result.stdout.rpartition(b"PLAY RECAP")
         assert marker
         recap = summary.splitlines()
@@ -271,3 +273,16 @@ def test_ansible_examples(sdk: Path, tmp_path: Path, kind: str) -> None:
     # A permission-only change must be repaired even when every byte already matches.
     target.chmod(0o640)
     converge()
+    if kind == "validator":
+        target.write_bytes(b"other=keep\n")
+        converge()
+        for state in (b"queue_size=1\nqueue_size=8\n", b"queue_size=8\n  queue_size = 8\n"):
+            target.write_bytes(state)
+            target.chmod(0o640)
+            before = snapshot()
+            for flags in (("--check",), ()):
+                apply(play, *flags, failed=True)
+                assert snapshot() == before
+        target.write_bytes(b"# queue_size=5\nother=keep\n  queue_size = 1\n")
+        expected = b"# queue_size=5\nother=keep\nqueue_size=8\n"
+        converge()

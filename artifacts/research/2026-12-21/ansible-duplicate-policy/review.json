@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "288fb39b5a88a9bfeaa394d590a9fa5543c2691b00544ac983da503fa104327f"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md.json",
+      "sha256": "62734dc9a3379b9b62468adbd47804ba4f424dcd993857caac85510fe9f71b1e"
+    },
+    {
+      "path": "included/improved/skills/ansible-validator-current/SKILL.md",
+      "sha256": "4a95d69bf4a0d95c0e806b0640f370b6e91c2bf84f2ec73836125587898a113d"
+    },
+    {
+      "path": "included/improved/skills/ansible-validator-current/examples/site.yml",
+      "sha256": "d5936458fc4aa891252475d2565e49244acb46c704bc5aea97daadef1a1a589a"
+    },
+    {
+      "path": "included/improved/skills/ansible-validator-current/references/validation.md",
+      "sha256": "cc8ffbad12e0d9e9d5e932c1380baa72e54360b61ee51551d99b534448a0a751"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "bedfd5b2cc49163a5e6ad4e737a8faf49ae3552cae520fcb01ab97a3f5e561c7"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "43b25db79175eecaeee5855b74b0f55aa1988909",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced a conflicting pair of queue settings accepted by the previous play in check mode. The revised example rejects equal and conflicting duplicates in both preview and apply, preserving the original file and permissions.",
+    "All 28 Linux SDK and Ansible replay tests passed. Checked insertion into a file containing another key, whitespace normalization, comment preservation and repeat application. Ran the guide directly and verified the expected assertion in each of the two failed plays separately.",
+    "Validated the manifest and ledger, both Ansible package layouts and direct preflight for 125 portable skills. Ruff and mypy passed on the updated replay module."
+  ],
+  "scope": "Local controller with small disposable files. No concurrent writers, remote inventory, multi-host validation or independent model comparison."
+}

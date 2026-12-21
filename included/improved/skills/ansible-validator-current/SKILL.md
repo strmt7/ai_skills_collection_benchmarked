@@ -39,7 +39,11 @@ notifications together. Suppressing a change can prevent a required reload.
 
 Introduce a known deviation. Verify that the play repairs it and preserves
 unrelated state. For line edits, try an existing wrong value as well as a
-missing key. Check how duplicate keys are handled before claiming uniqueness.
+missing key. Test conflicting assignments with the intended value last.
+A zero change count can leave an earlier value active for a first-match
+reader. Follow the consuming program's rules for whitespace, comments and
+sections. If duplicates are ambiguous, reject them before any write and
+verify that both preview and apply preserve the original bytes and mode.
 
 Report the first divergence, evidence, minimal correction and retest result.
 Keep syntax, convergence and rollout evidence separate. The [local drift

@@ -7514,6 +7514,11 @@
         "sha256": "288a9a292909f70acf2d4d75c49875504d6b3b45c47082d4a7bdeb385fc2a10a"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md.json",
+        "included/improved/skills/ansible-validator-current/SKILL.md",
+        "included/improved/skills/ansible-validator-current/examples/site.yml",
+        "included/improved/skills/ansible-validator-current/references/validation.md",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -7570,6 +7575,15 @@
       },
       "superseded_sources": [
         "tests/test_published_evidence_paths.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/ansible-drift/review.json",
+        "sha256": "6fc87b1ed667c180b4cba6a5c11ede1d20a8035141abb000d68ba0fe8a9c6b6f"
+      },
+      "superseded_sources": [
+        "tests/skill_sdk_replay.py"
       ]
     }
   ]

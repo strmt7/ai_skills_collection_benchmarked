@@ -5,11 +5,36 @@
   gather_facts: false
   vars:
     ansible_python_interpreter: "{{ ansible_playbook_python }}"
+    queue_file: "{{ playbook_dir }}/queue.conf"
+    queue_key: '^[ \t]*queue_size[ \t]*='
   tasks:
+    - name: Check whether the local fixture exists
+      ansible.builtin.stat:
+        path: "{{ queue_file }}"
+        get_checksum: false
+        get_mime: false
+        get_attributes: false
+      register: queue_stat
+
+    - name: Check existing settings before changing content or permissions
+      when: queue_stat.stat.exists
+      block:
+        - name: Read the small fixture
+          ansible.builtin.slurp:
+            src: "{{ queue_file }}"
+          register: queue_source
+          no_log: true
+
+        - name: Reject ambiguous settings even if the final value is correct
+          ansible.builtin.assert:
+            that:
+              - (queue_source.content | b64decode).splitlines() | select('match', queue_key) | list | length <= 1
+            fail_msg: Resolve duplicate queue_size assignments before applying this play.
+
     - name: Set the queue size while preserving unrelated lines
       ansible.builtin.lineinfile:
-        path: "{{ playbook_dir }}/queue.conf"
-        regexp: '^queue_size='
+        path: "{{ queue_file }}"
+        regexp: "{{ queue_key }}"
         line: queue_size=8
         create: true
         mode: "0600"
