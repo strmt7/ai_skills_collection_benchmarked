@@ -1,0 +1,56 @@
+{
+  "upstream_commit": "4cb7acb98ae5a8cc1b7445f3c3d070281bb285f7",
+  "platform": "Windows x64",
+  "python": "3.14.10",
+  "runs": 2,
+  "packages": {
+    "playwright": "1.66.1",
+    "Pillow": "13.0.0",
+    "greenlet": "3.5.6"
+  },
+  "observations": {
+    "stylesheet_after_strip": true,
+    "chromium": "161.0.8219.4",
+    "single": {
+      "check": 0,
+      "rules": [],
+      "export": 0,
+      "warning": false,
+      "pixels": [
+        640,
+        360
+      ],
+      "first_background": true
+    },
+    "missing_asset": {
+      "check": 1,
+      "rules": [
+        "asset-failed",
+        "broken-image",
+        "page-error"
+      ],
+      "export": 0,
+      "warning": true,
+      "pixels": [
+        640,
+        360
+      ],
+      "first_background": true
+    },
+    "multiple": {
+      "check": 0,
+      "rules": [],
+      "export": 0,
+      "warning": false,
+      "pixels": [
+        640,
+        360
+      ],
+      "first_background": true
+    },
+    "missing_canvas": {
+      "exit": 1,
+      "stale_png_remains": true
+    }
+  }
+}

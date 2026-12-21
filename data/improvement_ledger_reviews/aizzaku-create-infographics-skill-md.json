@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "5c8c8821026e7ee5998c886780237e64193e54c3",
+    "skill_dir_sha256": "cddbce12d869cb889b7c55df6e7eb43d9055ea299820af8bd236099ee547ba64",
+    "skill_file_sha256": "49b5d025a1be5f04845b521e64505a23cb31e371dc336961f197f0832217751c"
+  },
+  "base_phases_sha256": "9ecfaa5327e709f108a030b948656775c21c1d7b2aa2fc225f8848968959e530",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-infographic-export.md",
+          "scope": "Source-bound Windows export controls without an SVG converter; no SVG conversion or agent performance test.",
+          "sha256": "d05af91e44ef92ef3875141013be6921c72e228917114166a06fc0143c162fef"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/infographic-export/reproduce.py",
+          "scope": "Source-bound Windows export controls without an SVG converter; no SVG conversion or agent performance test.",
+          "sha256": "41ad54998a1ca1d57030b61ce1ff9f33a7545bd2dc58765fa6d45caf0237fc51"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/infographic-export/source-evidence.json",
+          "scope": "Source-bound Windows export controls without an SVG converter; no SVG conversion or agent performance test.",
+          "sha256": "49b7cc8fb257aa02d893fbda36f2a9a323bbc9c74bf4e68a8f55d9408bdd0b1d"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/infographic-export/windows-result.json",
+          "scope": "Source-bound Windows export controls without an SVG converter; no SVG conversion or agent performance test.",
+          "sha256": "901eb6c1ad24472af195bf01e29fa74d211305035adcaf978773478dbe55cd7c"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/infographic-export/windows-latest-result.json",
+          "scope": "Source-bound Windows export controls without an SVG converter; no SVG conversion or agent performance test.",
+          "sha256": "7d41da82c822f77b243ad29070e0b932a4fc87dff26a93fd12dc186b94e01a64"
+        },
+        {
+          "path": "artifacts/research/2026-10-30/infographic-export/current-help.txt",
+          "scope": "Source-bound Windows export controls without an SVG converter; no SVG conversion or agent performance test.",
+          "sha256": "b5826e6a4a79d28bc0d2afe17ac855e98a28f581777e1233bc78bd0e07ec9154"
+        },
+        {
+          "path": "artifacts/research/2026-11-02/nonsecurity-upstream-v1/manifest.json",
+          "sha256": "7c897dc02abd823703f7acb2468f3c8021d7c2f3ccf2e64db82897ad8b8450ea"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/infographic/README.md",
+          "sha256": "5e9ee0eb860e103f52d86eb76dd6d75b0f7659a05630ea367e7c93701d6f9de0",
+          "scope": "Static card export instructions and release-specific behavior. No model evaluation."
+        },
+        {
+          "path": "artifacts/research/2026-12-21/infographic/results.json",
+          "sha256": "ed44f4c30c012d0cbc0c81d8e564e9d1cf2079af9ee6780372367d72df7ed283",
+          "scope": "Two matching Windows replays of the published release. The mirror was not changed."
+        },
+        {
+          "path": "artifacts/research/2026-12-21/infographic/probe.py",
+          "sha256": "4a37b0d65cd1ac81048d68d47918b43f48ed6b62131be9f5bddbc9427086029a",
+          "scope": "Verify release helpers and observe missing assets, ambiguous selectors, injection and stale output."
+        },
+        {
+          "path": "artifacts/research/2026-12-21/infographic/export_card.py",
+          "sha256": "b5f13bccf1ccbb5d043ce6c9b77b2dfc9a50c299571500cb094e10b244d9df42",
+          "scope": "Independent example for one self-contained static HTML card with a new PNG destination."
+        },
+        {
+          "path": "artifacts/research/2026-12-21/infographic/test_card.py",
+          "sha256": "45149ac6c0ed43f18037d1506323eb94b9bc22c55a1f14ffb40bd0d62f4ad590",
+          "scope": "Check decoded bar areas, invalid inputs, competing writers and temporary file cleanup."
+        },
+        {
+          "path": "artifacts/research/2026-12-21/infographic/card.html",
+          "sha256": "f42ce13aaf81017c5faae1766072effd9f5d172362f62d4f9b00d9ed619255ca",
+          "scope": "Synthetic data with known fractions and pixel dimensions."
+        }
+      ],
+      "status": "in_progress"
+    }
+  }
+}
