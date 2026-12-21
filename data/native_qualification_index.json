@@ -3323,7 +3323,6 @@
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md.json",
-        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-explain-this-pr-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-show-hn-writer-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md.json",
@@ -4015,7 +4014,6 @@
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "included/improved/skills/backend-patterns-current/SKILL.md",
         "included/improved/skills/clarify-when-needed/SKILL.md",
-        "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/context-budget-current/SKILL.md",
         "included/improved/skills/cover-image-workflow-current/SKILL.md",
         "included/improved/skills/e2e-testing-current/SKILL.md",
@@ -4481,7 +4479,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/pr-writing/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-pr-description-writer-skill-md.json",
         "included/improved/skills/pr-description-writer-current/LICENSE",
         "included/improved/skills/pr-description-writer-current/SKILL.md",
@@ -4489,7 +4486,25 @@
         "included/improved/skills/pr-description-writer-current/references/comparison.md",
         "included/improved/skills/pr-description-writer-current/scripts/scope.py"
       ]
+    },
+    {
+      "id": "project-instructions",
+      "review": {
+        "path": "artifacts/research/2026-12-21/project-instructions/review.json",
+        "sha256": "153a7be64b9b4ec0a26fad0e10892180f0794fbcf65ad1df6dc187ba9408ca42"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/project-instructions/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
+        "included/improved/skills/claude-md-generator-current/LICENSE",
+        "included/improved/skills/claude-md-generator-current/NOTICE.md",
+        "included/improved/skills/claude-md-generator-current/SKILL.md",
+        "included/improved/skills/claude-md-generator-current/provenance/original-SKILL.md",
+        "included/improved/skills/claude-md-generator-current/references/workspace.md",
+        "included/improved/skills/claude-md-generator-current/scripts/check_scripts.py"
+      ]
     }
   ],
-  "history_sha256": "f2bd9fbfa537163a87299c92905e56fbf619d7efe5fab18c004f69d87199d8c5"
+  "history_sha256": "b785746090a728dd96f0353116d4462523cb4ad45c964a4ebd103971e57d6263"
 }

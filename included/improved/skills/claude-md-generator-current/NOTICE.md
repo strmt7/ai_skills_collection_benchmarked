@@ -1,13 +1,13 @@
-# Scope and source
+# Source and scope
 
-This experimental guide addresses the same task as OpenDirectory's pinned
-[`claude-md-generator`](../../../skills/by-category/coding-refactoring-repository-automation/reddit-verified-gtm-registry/claude-md-generator/SKILL.md).
-It uses the official Claude Code documentation and the current agent instead of
-requiring the source's hardcoded external model. The original mirror remains
-the catalog baseline. The source package's README declares MIT, but its pinned
-tree does not contain a license file at the repository, package, skills, or
-skill root; this observation is not a legal determination.
+This experimental adaptation builds on the
+[pinned OpenDirectory guide](https://github.com/Varnan-Tech/opendirectory/blob/bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4/packages/cli/skills/claude-md-generator/SKILL.md).
+The [pinned README](https://github.com/Varnan-Tech/opendirectory/blob/bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4/packages/cli/skills/claude-md-generator/README.md#license)
+declares MIT. The included [license](LICENSE) reproduces the
+[repository notice at the compared revision](https://github.com/Varnan-Tech/opendirectory/blob/caac7cda5621e289591e4e74b400e66ac72ad25b/LICENSE).
 
-The [research note](../../../../docs/research-claude-md-generator.md) records
-the source identities, documentation capture and limits. No independent agent
-trial or performance improvement has been established.
+The [preserved instructions](provenance/original-SKILL.md) use the
+catalog's normalized text. They are historical source material. The
+maintained guide uses the active agent and requires no separate model
+service. The optional helper checks script declarations only. Its output
+does not establish that a command works or that a client loaded the guide.

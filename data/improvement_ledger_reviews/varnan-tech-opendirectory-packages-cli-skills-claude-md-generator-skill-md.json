@@ -51,12 +51,15 @@
         {
           "path": "artifacts/research/2026-12-02/claude-md-shared-instructions/review.json",
           "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/project-instructions/source.json",
+          "sha256": "a67e7a63f7bb480d815720748ad9439c743ae4bd44c26b9b99420f3d659df748"
         }
       ],
       "open_work": [
-        "Review remaining source examples and supporting resources; security-related review is deferred under the owner instruction.",
-        "Independently validate the experimental instructions and agent effectiveness on source-independent tasks.",
-        "Resolve the source license notice question before treating the experimental alternative as release-qualified."
+        "Verify client loading behavior and evaluate instruction quality independently.",
+        "Review distribution rights before release. Security-related review remains deferred."
       ],
       "resource_hash_policy": "catalog-canonical-v1",
       "resources": {
@@ -93,16 +96,24 @@
         {
           "path": "included/improved/skills/claude-md-generator-current/SKILL.md",
           "scope": "Experimental maintained alternative; not a runtime-readiness repair or an agent efficacy result.",
-          "sha256": "581be8dd89ec31bf6709b6de7f8c5f93f483f54333015ac07d48b3aac6f9fcc9"
+          "sha256": "b443ea4353471998e59a01efb31495c2c41d7ce8e93cf50beb8bf8ba7453819e"
         },
         {
           "path": "included/improved/skills/claude-md-generator-current/NOTICE.md",
           "scope": "Attribution and scope of the experimental alternative.",
-          "sha256": "a474c2c25336b781dbddc9e964c2b3bfae3b4c15e394fe4fd6e4cc81f22c93a5"
+          "sha256": "20edc628575962c38fd2003962d7df70e6361c42594e0e38e0bc2ff00aa64ff6"
         },
         {
           "path": "artifacts/research/2026-12-02/claude-md-shared-instructions/review.json",
           "sha256": "a3622d2176cab41897bd948b3669cae261a09613504c02cf9d4695c587536a9e"
+        },
+        {
+          "path": "included/improved/skills/claude-md-generator-current/references/workspace.md",
+          "sha256": "5cedaca253ccbf96a498d73f40bb953836e3bd2e1d5ce0aa852c94f510b96d76"
+        },
+        {
+          "path": "included/improved/skills/claude-md-generator-current/scripts/check_scripts.py",
+          "sha256": "90439c46d0dd37d4fee29ab73f10691a2f6702ef777c3d9311c57ae47821851d"
         }
       ],
       "status": "in_progress"

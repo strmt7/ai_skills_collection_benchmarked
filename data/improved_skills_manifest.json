@@ -2341,6 +2341,28 @@
       "source_commit": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
       "source_file_sha256": "6a98470db309254d3a3f65f40794fd951b96615edcdb2beb3aad5bb3df11922f",
       "source_url": "https://github.com/Varnan-Tech/opendirectory/blob/bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4/packages/cli/skills/pr-description-writer/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "14c562ebbaab1db479665cc884db539bd8554079e5cdbc08a7deb328616abc6e",
+      "license_source_sha": "680d3188772d0883d47056b4f66b207b3f1f4c65",
+      "original_path": "included/improved/skills/claude-md-generator-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "73f8d92940af2bbd5aae9777d692c9cd1ac7eba11d9bb585d241c52ad6397ff5",
+      "overlay_path": "included/improved/skills/claude-md-generator-current",
+      "overlay_sha256": "b443ea4353471998e59a01efb31495c2c41d7ce8e93cf50beb8bf8ba7453819e",
+      "package_file_sha256": {
+        "LICENSE": "14c562ebbaab1db479665cc884db539bd8554079e5cdbc08a7deb328616abc6e",
+        "NOTICE.md": "20edc628575962c38fd2003962d7df70e6361c42594e0e38e0bc2ff00aa64ff6",
+        "provenance/original-SKILL.md": "73f8d92940af2bbd5aae9777d692c9cd1ac7eba11d9bb585d241c52ad6397ff5",
+        "references/workspace.md": "5cedaca253ccbf96a498d73f40bb953836e3bd2e1d5ce0aa852c94f510b96d76",
+        "scripts/check_scripts.py": "90439c46d0dd37d4fee29ab73f10691a2f6702ef777c3d9311c57ae47821851d",
+        "SKILL.md": "b443ea4353471998e59a01efb31495c2c41d7ce8e93cf50beb8bf8ba7453819e"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md",
+      "source_commit": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+      "source_file_sha256": "73f8d92940af2bbd5aae9777d692c9cd1ac7eba11d9bb585d241c52ad6397ff5",
+      "source_url": "https://github.com/Varnan-Tech/opendirectory/blob/bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4/packages/cli/skills/claude-md-generator/SKILL.md"
     }
   ]
 }

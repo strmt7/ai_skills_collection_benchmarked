@@ -6902,9 +6902,11 @@
         "AGENTS.md",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
         "docs/agent-trial-protocol.md",
         "docs/improvement-plan.md",
         "docs/installation.md",
+        "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
         "tests/test_improvement_ledger.py",
         "tests/test_package_skills.py",
@@ -7205,6 +7207,15 @@
       "review": {
         "path": "artifacts/research/2026-12-21/api-responses/review.json",
         "sha256": "a374cfb2c2a07642309916a13129a4b83541bf3dd526d1b525b82ae6143f7a31"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/pr-writing/review.json",
+        "sha256": "7b015f104eba0f80cf660b7d2a66e637de9cec32c3a4c3b1e1b399009a087f18"
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json"

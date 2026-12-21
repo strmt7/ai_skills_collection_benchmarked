@@ -1,0 +1,21 @@
+{
+  "repository": "Varnan-Tech/opendirectory",
+  "pin": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+  "compared_revision": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+  "pinned_blobs": {
+    "packages/cli/skills/claude-md-generator/.env.example": "8a80a1e58466944ba8120cf1e50d726c6bb07a5b",
+    "packages/cli/skills/claude-md-generator/README.md": "3914c0a6a81dd5102705f0f77c5d4b113fd33706",
+    "packages/cli/skills/claude-md-generator/SKILL.md": "24b34c2513f3988736d654f3c770774ef20eacc3",
+    "packages/cli/skills/claude-md-generator/evals/evals.json": "99d378d852e08e3eab9f9514b67a22f831a00a45",
+    "packages/cli/skills/claude-md-generator/references/section-guide.md": "aa4499429658898b9b06d2187feae04be44739e1"
+  },
+  "compared_blobs": {
+    "skills/claude-md-generator/.env.example": "8a80a1e58466944ba8120cf1e50d726c6bb07a5b",
+    "skills/claude-md-generator/README.md": "f494158f81731d6a89f20ae72d6c4c47836f9f0e",
+    "skills/claude-md-generator/SKILL.md": "ebbd8ac03fcf88e8ef60f1dd8fc62c6445837f8b",
+    "skills/claude-md-generator/evals/evals.json": "99d378d852e08e3eab9f9514b67a22f831a00a45",
+    "skills/claude-md-generator/references/section-guide.md": "aa4499429658898b9b06d2187feae04be44739e1",
+    "LICENSE": "680d3188772d0883d47056b4f66b207b3f1f4c65"
+  },
+  "scope": "The compared top-level skill fills the empty description and removes compatibility metadata. The instruction body is unchanged and still delegates drafting to an external provider. The pinned README declares MIT. The packaged license notice is from the compared root. The preserved instruction file uses catalog normalization."
+}

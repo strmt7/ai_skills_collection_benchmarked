@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/project-instructions/source.json",
+      "sha256": "a67e7a63f7bb480d815720748ad9439c743ae4bd44c26b9b99420f3d659df748"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "fed25fc48dd467a4375cfcdd525601e30405a8220e97cf562bf721d655d2b1f0"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
+      "sha256": "78472bbf84df9380e78927f6d628bc15ca0c82d8770375c8e1d5019befb52adb"
+    },
+    {
+      "path": "included/improved/skills/claude-md-generator-current/LICENSE",
+      "sha256": "14c562ebbaab1db479665cc884db539bd8554079e5cdbc08a7deb328616abc6e"
+    },
+    {
+      "path": "included/improved/skills/claude-md-generator-current/NOTICE.md",
+      "sha256": "20edc628575962c38fd2003962d7df70e6361c42594e0e38e0bc2ff00aa64ff6"
+    },
+    {
+      "path": "included/improved/skills/claude-md-generator-current/SKILL.md",
+      "sha256": "b443ea4353471998e59a01efb31495c2c41d7ce8e93cf50beb8bf8ba7453819e"
+    },
+    {
+      "path": "included/improved/skills/claude-md-generator-current/provenance/original-SKILL.md",
+      "sha256": "73f8d92940af2bbd5aae9777d692c9cd1ac7eba11d9bb585d241c52ad6397ff5"
+    },
+    {
+      "path": "included/improved/skills/claude-md-generator-current/references/workspace.md",
+      "sha256": "5cedaca253ccbf96a498d73f40bb953836e3bd2e1d5ce0aa852c94f510b96d76"
+    },
+    {
+      "path": "included/improved/skills/claude-md-generator-current/scripts/check_scripts.py",
+      "sha256": "90439c46d0dd37d4fee29ab73f10691a2f6702ef777c3d9311c57ae47821851d"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "6931e36632df35b9ffdf57cc159d2c2af741199c",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 112,
+    "files": 717,
+    "queries": [
+      {
+        "query": "Generate CLAUDE.md for this repo",
+        "first_three": [
+          "claude-md-generator-current",
+          "claude-api-current",
+          "cover-image-workflow-current"
+        ]
+      },
+      {
+        "query": "Audit AGENTS.md instructions",
+        "first_three": [
+          "claude-md-generator-current",
+          "nextjs-turbopack-cache",
+          "pytest-split-coverage"
+        ]
+      },
+      {
+        "query": "Create project instructions for Claude Code",
+        "first_three": [
+          "claude-md-generator-current",
+          "nextjs-turbopack-cache",
+          "bun-runtime-current"
+        ]
+      },
+      {
+        "query": "Check build and test commands in a workspace guide",
+        "first_three": [
+          "claude-md-generator-current",
+          "makefile-generator-cpp",
+          "nextjs-turbopack-cache"
+        ]
+      },
+      {
+        "query": "Review nested repository rules",
+        "first_three": [
+          "claude-md-generator-current",
+          "repository-conventions-current",
+          "gitlab-pipeline-events"
+        ]
+      }
+    ]
+  },
+  "checks": [
+    "Verified the pinned instruction blob with the catalog transformation. Compared the instruction body with the current top-level version at the recorded revision. Checked the pinned README declaration and the compared repository license blob.",
+    "Verified the documented root and client examples against synthetic manifests. Checked exact name matching, repeated requests, non-string and blank values, missing names and UTF-8 input with a byte order mark.",
+    "Checked missing files, the byte limit and one byte over, malformed UTF-8, nested duplicate keys, duplicate scripts objects, malformed JSON, non-object input, non-object script maps, excessive nesting and a nonfinite number. No script marker was created and the private fixture label was absent from output.",
+    "Checked direct and library preflight and all portable packages together. The five exploratory searches were designed after reading the guide."
+  ],
+  "scope": "Windows offline declaration checks. No external model request, project script execution, client loading test or independent evaluation of agent performance."
+}
