@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/allocation-validation/source.json",
+      "sha256": "c24bc9e0e8a77b43ef39ac5443f75e26073635395a0e70ec17494355c85b9caf"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "16c9dcf3dae1fd8c1167931b0b0a7f98df93e51b28322efc7bacbee29580410b"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-terraform-validator-skill-md.json",
+      "sha256": "758bb505da911986f18e670c03f20ae9ba8657983afc39d516bf40d1daa0d144"
+    },
+    {
+      "path": "docs/development.md",
+      "sha256": "86f9095106693e0021ae050438605afd04ed591b6b09a93c314550a7f57d3f75"
+    },
+    {
+      "path": "included/improved/skills/terraform-validator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/terraform-validator-current/NOTICE.md",
+      "sha256": "513cdda61d816d0748c20f755327bb196354969f2352a94db2edeb387622d3de"
+    },
+    {
+      "path": "included/improved/skills/terraform-validator-current/SKILL.md",
+      "sha256": "9e840b8916fb4eb9fa2ccceed3eb53646ffd49b4a8e7038b5fab6f8cc63ee563"
+    },
+    {
+      "path": "included/improved/skills/terraform-validator-current/provenance/original-SKILL.md",
+      "sha256": "654761796a39ff234f70321bf96478a98cfa246adee94392ff9019d6652a436a"
+    },
+    {
+      "path": "included/improved/skills/terraform-validator-current/references/sample/example.tfvars.json",
+      "sha256": "246b8c3d2faf49b90ea23ee1323ade8aa4c029020b7f92972cce64c2fcbda079"
+    },
+    {
+      "path": "included/improved/skills/terraform-validator-current/references/sample/main.tf",
+      "sha256": "3c144e99f9086548dd8e1ee310450c18940dd5df053ec631a2f25e23fad7c88a"
+    },
+    {
+      "path": "included/improved/skills/terraform-validator-current/references/validation.md",
+      "sha256": "552dbb843ceacd3b29cf5f208a3ba73460a3fbbfa45b7e946441a65ffe048e65"
+    },
+    {
+      "path": "tests/skill_cli_replay.py",
+      "sha256": "d336a249786f4991c020bed1560a3d6acd86f6036070bf69e07c2d92d8bf47a2"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "c4ad7b3c8548840138066c4e7b41480226ba32e2",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 120,
+    "files": 781,
+    "queries": [
+      {
+        "query": "Validate a Terraform module",
+        "first_three": [
+          "terraform-validator-current",
+          "terraform-generator-current",
+          "workflow-call-inputs"
+        ]
+      },
+      {
+        "query": "Diagnose OpenTofu plan errors",
+        "first_three": [
+          "terraform-validator-current",
+          "terraform-generator-current",
+          "promql-validator-current"
+        ]
+      },
+      {
+        "query": "Review Terraform warnings",
+        "first_three": [
+          "terraform-validator-current",
+          "terraform-generator-current",
+          "promql-generator-current"
+        ]
+      },
+      {
+        "query": "Explain detailed exit codes",
+        "first_three": [
+          "terraform-validator-current",
+          "explain-pull-request",
+          "fastapi-router-contracts"
+        ]
+      },
+      {
+        "query": "Check HCL preconditions",
+        "first_three": [
+          "terraform-validator-current",
+          "support-account-priority",
+          "property-testing-current"
+        ]
+      }
+    ]
+  },
+  "linux_amd64_archive_sha256": {
+    "terraform_1.17.3": "c020da3e2b9e6ab1484119034bfe4233aa2b1669fc10e2455edded020ccd0510",
+    "opentofu_1.13.12": "8b3aaaedb04ee0744419d9af85b19f86f7c2e9573c1624bb6cadd3d7ed4634db"
+  },
+  "checks": [
+    "Verified the thirteen pinned resource identities and compared with the current source revision. Excluded upstream regression examples and scanner workflows from this functional study.",
+    "Terraform 1.17.3 and OpenTofu 1.13.12 passed the Linux infrastructure replay including the new output-only module. Verified empty, failed and changed plan codes, advisory warnings, input rules, preconditions and invalid reference diagnostics.",
+    "Ran the guide commands in disposable directories. Changed the blocking boundary and then the reserve predicate independently. The replay caught both mutations at exact capacity on each engine, including a failed plan with a simultaneous warning.",
+    "Checked manifest, ledger, both package layouts and the full portable preflight. Five exploratory searches ranked this guide first. Queries were written after the guide."
+  ],
+  "scope": "Local module with no cloud resources. No deployment, external provider qualification, live state comparison or independent model performance measurement."
+}

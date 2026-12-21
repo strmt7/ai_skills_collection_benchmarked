@@ -2524,6 +2524,29 @@
       "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
       "source_file_sha256": "ef8e6ece056ac4f2fab9f1be4e935d7caa235226990d2c29ffda4cc6f8f042f0",
       "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/promql-validator/SKILL.md"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "original_path": "included/improved/skills/terraform-validator-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "654761796a39ff234f70321bf96478a98cfa246adee94392ff9019d6652a436a",
+      "overlay_path": "included/improved/skills/terraform-validator-current",
+      "overlay_sha256": "9e840b8916fb4eb9fa2ccceed3eb53646ffd49b4a8e7038b5fab6f8cc63ee563",
+      "package_file_sha256": {
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.md": "513cdda61d816d0748c20f755327bb196354969f2352a94db2edeb387622d3de",
+        "provenance/original-SKILL.md": "654761796a39ff234f70321bf96478a98cfa246adee94392ff9019d6652a436a",
+        "references/sample/example.tfvars.json": "246b8c3d2faf49b90ea23ee1323ade8aa4c029020b7f92972cce64c2fcbda079",
+        "references/sample/main.tf": "3c144e99f9086548dd8e1ee310450c18940dd5df053ec631a2f25e23fad7c88a",
+        "references/validation.md": "552dbb843ceacd3b29cf5f208a3ba73460a3fbbfa45b7e946441a65ffe048e65",
+        "SKILL.md": "9e840b8916fb4eb9fa2ccceed3eb53646ffd49b4a8e7038b5fab6f8cc63ee563"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-terraform-validator-skill-md",
+      "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "source_file_sha256": "654761796a39ff234f70321bf96478a98cfa246adee94392ff9019d6652a436a",
+      "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/terraform-validator/SKILL.md"
     }
   ]
 }

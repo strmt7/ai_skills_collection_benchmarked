@@ -4624,8 +4624,7 @@
         "sha256": "2e3be3c8dc12cc7133207663887cc9275a99ecf7448741f7c98690fd733be1b1"
       },
       "sources": [
-        ".github/workflows/offline-validation.yml",
-        "docs/development.md"
+        ".github/workflows/offline-validation.yml"
       ]
     },
     {
@@ -4658,15 +4657,13 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/promql-matching/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-promql-validator-skill-md.json",
         "included/improved/skills/promql-validator-current/LICENSE",
         "included/improved/skills/promql-validator-current/NOTICE.md",
         "included/improved/skills/promql-validator-current/SKILL.md",
         "included/improved/skills/promql-validator-current/provenance/original-SKILL.md",
         "included/improved/skills/promql-validator-current/references/join.md",
-        "included/improved/skills/promql-validator-current/references/sample/join.yml",
-        "tests/skill_cli_replay.py"
+        "included/improved/skills/promql-validator-current/references/sample/join.yml"
       ]
     },
     {
@@ -4681,7 +4678,28 @@
         "tools/_trial_report_cli.py",
         "tools/summarize_multi_task_trials.py"
       ]
+    },
+    {
+      "id": "allocation-validation",
+      "review": {
+        "path": "artifacts/research/2026-12-21/allocation-validation/review.json",
+        "sha256": "d73692c68a2858459585c798ed83c33ca37a197c3a9148365ebd08a5bcf435d3"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/allocation-validation/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-terraform-validator-skill-md.json",
+        "docs/development.md",
+        "included/improved/skills/terraform-validator-current/LICENSE",
+        "included/improved/skills/terraform-validator-current/NOTICE.md",
+        "included/improved/skills/terraform-validator-current/SKILL.md",
+        "included/improved/skills/terraform-validator-current/provenance/original-SKILL.md",
+        "included/improved/skills/terraform-validator-current/references/sample/example.tfvars.json",
+        "included/improved/skills/terraform-validator-current/references/sample/main.tf",
+        "included/improved/skills/terraform-validator-current/references/validation.md",
+        "tests/skill_cli_replay.py"
+      ]
     }
   ],
-  "history_sha256": "522956c5c4b982c03d252fc303ae99b3ab93dd68c44947916aa18a624949b282"
+  "history_sha256": "11305ed3e00b13ad76ff188251dda5fa5ace001c9683041f51cfb7107c6ea5c1"
 }

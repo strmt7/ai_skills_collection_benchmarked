@@ -123,6 +123,70 @@ class InfrastructureExample(Replay):
             "8b3aaaedb04ee0744419d9af85b19f86f7c2e9573c1624bb6cadd3d7ed4634db",
         )
 
+    def check_validation(self) -> None:
+        sample = SKILLS / "terraform-validator-current/references/sample"
+        with tempfile.TemporaryDirectory(dir=self.root) as temp:
+            folder = Path(temp)
+            prefix = (self.tool, f"-chdir={folder}")
+            config = folder / "main.tf"
+            config.write_text("terraform {}\n", encoding="utf-8")
+            self.invoke(*prefix, "init", "-backend=false", "-input=false")
+            self.invoke(*prefix, "plan", "-input=false", "-detailed-exitcode")
+            shutil.copyfile(sample / "main.tf", config)
+            self.invoke(*prefix, "fmt", "-check")
+            self.assertTrue(json.loads(self.invoke(*prefix, "validate", "-json"))["valid"])
+            allocation = json.loads((sample / "example.tfvars.json").read_bytes())["allocation"]
+            self.assertEqual(allocation, {"capacity": 10, "replicas": 3, "per_pod": 2})
+            whole = "Use nonnegative whole numbers for every allocation field."
+            cases: list[tuple[float | None, int, int | None, str | None]] = [
+                (3, 2, 4, None),
+                (0, 2, 10, None),
+                (5, 2, 0, "No spare capacity remains."),
+                (6, 2, None, "Requested units exceed capacity."),
+                (1.5, 2, None, whole),
+                (None, 2, None, whole),
+                (3, 0, None, "Each pod must reserve at least one unit."),
+            ]
+            for index, (replicas, units, remaining, message) in enumerate(cases):
+                with self.subTest(replicas=replicas, per_pod=units):
+                    values = dict(allocation, replicas=replicas, per_pod=units)
+                    self.check_allocation(folder / f"case-{index}.plan", values, remaining, message)
+            self.assertFalse((folder / "terraform.tfstate").exists())
+            config.write_text('output "bad" { value = var.undeclared }\n', encoding="utf-8")
+            invalid = json.loads(self.invoke(*prefix, "validate", "-json", status=1))
+            self.assertFalse(invalid["valid"])
+            self.assertGreater(invalid["error_count"], 0)
+
+    def check_allocation(
+        self, plan: Path, allocation: dict[str, float | None], remaining: int | None, message: str | None
+    ) -> None:
+        folder = plan.parent
+        inputs = folder / "case.tfvars.json"
+        inputs.write_text(json.dumps({"allocation": allocation}), encoding="utf-8")
+        status = 1 if remaining is None else 2
+        prefix = (self.tool, f"-chdir={folder}")
+        stream = self.invoke(
+            *prefix,
+            "plan",
+            "-input=false",
+            "-json",
+            "-detailed-exitcode",
+            f"-var-file={inputs.name}",
+            f"-out={plan.name}",
+            status=status,
+        )
+        events = [json.loads(line) for line in stream.splitlines()]
+        diagnostics = [event["diagnostic"] for event in events if event["type"] == "diagnostic"]
+        if message is None:
+            self.assertEqual(diagnostics, [])
+        else:
+            self.assertEqual([item["severity"] for item in diagnostics], ["error" if status == 1 else "warning"])
+            self.assertEqual(diagnostics[0]["detail"].splitlines()[0], message)
+        if status == 2:
+            values = json.loads(self.invoke(*prefix, "show", "-json", plan.name))["planned_values"]
+            self.assertEqual(values["outputs"]["remaining"]["value"], remaining)
+            self.assertFalse(values.get("root_module", {}).get("resources"))
+
     def seed_state(self) -> None:
         # Only this fixed fixture is applied. No project files are present yet.
         seed = self.root / "seed.tf"
@@ -161,6 +225,7 @@ class InfrastructureExample(Replay):
     def replay(self, member: str, url: str, digest: str) -> None:
         self.tool = install(self.root, url, digest, member)
         self.env.update(CHECKPOINT_DISABLE="1", TF_IN_AUTOMATION="1")
+        self.check_validation()
         self.seed_state()
         refs = SKILLS / "terraform-generator-current/references"
         sample = refs / "sample"

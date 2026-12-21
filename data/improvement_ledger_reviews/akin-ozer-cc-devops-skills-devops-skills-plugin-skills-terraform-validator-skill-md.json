@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "5dbb1bec3e26a55dc45aa6b0bec00024efaa07f4d27906c7bd6cb42c415e173c",
+    "skill_file_sha256": "654761796a39ff234f70321bf96478a98cfa246adee94392ff9019d6652a436a"
+  },
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-21/allocation-validation/source.json",
+          "sha256": "c24bc9e0e8a77b43ef39ac5443f75e26073635395a0e70ec17494355c85b9caf"
+        }
+      ],
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        ".gitignore": {
+          "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
+          "status": "reviewed",
+          "review_scope": "Compared the ignored Python cache patterns and upstream tree. Keep generated caches outside the guide."
+        },
+        "SKILL.md": {
+          "sha256": "654761796a39ff234f70321bf96478a98cfa246adee94392ff9019d6652a436a",
+          "status": "reviewed",
+          "review_scope": "Reviewed the required initialization and validation workflow. Distinguish configuration, representative input and real state checks."
+        },
+        "references/advanced_features.md": {
+          "sha256": "ea55e2c41c0c8372152b842969fe807e60c1b18d3f893c398b698a237ec1b94f",
+          "status": "reviewed",
+          "review_scope": "Reviewed the feature matrix. Qualify engine and version combinations separately before relying on newer syntax."
+        },
+        "references/best_practices.md": {
+          "sha256": "01b69fcf3cc7e607994866873bf686eb157a73308e1531947fea2933c6268b78",
+          "status": "reviewed",
+          "review_scope": "Reviewed variable, lock file and test workflows. Test omission, explicit null, zero and fractional allocation values independently."
+        },
+        "references/common_errors.md": {
+          "sha256": "1ef194d94aecabc72130d36ca7353d30ce94bb6d18765e94a1ff16253dc60300",
+          "status": "reviewed",
+          "review_scope": "Reviewed initialization and validation remedies. Isolate diagnostic checks from dependency upgrades and state migration."
+        },
+        "references/security_checklist.md": {
+          "sha256": "e1743100cca1c8b4a1f024a8283787fd252d4d5f3ed9b9d3584cd0dccd0f18cb",
+          "status": "reviewed",
+          "review_scope": "Verified pinned identity only. Scanner and security review excluded from this functional study."
+        },
+        "scripts/extract_tf_info.py": {
+          "sha256": "1b3a171230613ba810f888d7c6ccb240b98cc7a927875c392177d649fc988957",
+          "status": "reviewed",
+          "review_scope": "Reviewed parser dependencies and provider inference. Extracted structure alone cannot demonstrate valid plans or input constraints."
+        },
+        "scripts/extract_tf_info_wrapper.sh": {
+          "sha256": "19b130bb9c9dc38648c6d7766952096613a06b5476aefce0f54e0439fafce749",
+          "status": "reviewed",
+          "review_scope": "Reviewed interpreter and environment selection. The functional example needs neither a Python parser nor a managed cache."
+        },
+        "scripts/install_checkov.sh": {
+          "sha256": "44b43ab096660ca811aa393a93543ba5c0e12a3f649de4064a3cd7b6380785fd",
+          "status": "reviewed",
+          "review_scope": "Verified installer provenance only. No scanner installation or qualification."
+        },
+        "scripts/run_checkov.sh": {
+          "sha256": "0c047148d00f7821a9d5d190af239f713ac4804cbfda6befa1923406769efad0",
+          "status": "reviewed",
+          "review_scope": "Verified wrapper provenance only. No scanner invocation or findings assessment."
+        },
+        "tests/.terraform.lock.hcl": {
+          "sha256": "63d5e7af0532fd44a985d16eca8b7ea10d5d0af08bb7d441fc9e9dd6f1b47a98",
+          "status": "reviewed",
+          "review_scope": "Verified the upstream test lock identity only. No provider dependency is needed by the new example."
+        },
+        "tests/sample.tf": {
+          "sha256": "a178d74bb4a3b7301fefd21d36ed01d68aeeeee86b748b3ffd3cbe787be95cef",
+          "status": "reviewed",
+          "review_scope": "Verified the upstream sample identity only. Authored separate local allocation inputs."
+        },
+        "tests/test_regression.sh": {
+          "sha256": "89bf4d6661245383f915678640af79672c45c9985837f9e1dafc8dc51823361a",
+          "status": "reviewed",
+          "review_scope": "Verified the upstream test script identity only. Excluded upstream regression expectations from fixture design."
+        }
+      },
+      "scope": "Compared thirteen catalog resources with the recorded revision. Tested input validation, advisory checks and blocking preconditions on both engines. Scanner workflows are outside this review. No independent agent outcome."
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/terraform-validator-current/SKILL.md",
+          "sha256": "9e840b8916fb4eb9fa2ccceed3eb53646ffd49b4a8e7038b5fab6f8cc63ee563"
+        },
+        {
+          "path": "included/improved/skills/terraform-validator-current/references/validation.md",
+          "sha256": "552dbb843ceacd3b29cf5f208a3ba73460a3fbbfa45b7e946441a65ffe048e65"
+        },
+        {
+          "path": "included/improved/skills/terraform-validator-current/references/sample/example.tfvars.json",
+          "sha256": "246b8c3d2faf49b90ea23ee1323ade8aa4c029020b7f92972cce64c2fcbda079"
+        },
+        {
+          "path": "included/improved/skills/terraform-validator-current/references/sample/main.tf",
+          "sha256": "3c144e99f9086548dd8e1ee310450c18940dd5df053ec631a2f25e23fad7c88a"
+        }
+      ],
+      "open_work": [
+        "Evaluate validation and diagnostic accuracy on independent modules and state-backed projects."
+      ]
+    }
+  }
+}

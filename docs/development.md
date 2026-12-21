@@ -143,7 +143,9 @@ Terraform and OpenTofu separately from the monitoring examples. Each tool
 applies a fixed fixture using the built-in `terraform_data` resource in a
 temporary directory. The replay then copies the guide's sample and runs it
 in plan mode only. It checks defaults, insertion, disabling a service and
-renaming a key with and without a `moved` block. No cloud account is needed.
+renaming a key with and without a `moved` block. A separate local module
+tests how both engines report invalid configurations, rejected inputs,
+warnings and output changes. No cloud account is needed.
 
 Passing these examples does not measure model performance.
 

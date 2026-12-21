@@ -7390,6 +7390,7 @@
         "sha256": "2e3be3c8dc12cc7133207663887cc9275a99ecf7448741f7c98690fd733be1b1"
       },
       "superseded_sources": [
+        "docs/development.md",
         "tests/skill_cli_replay.py"
       ]
     },
@@ -7402,6 +7403,16 @@
         "docs/agent-trial-protocol.md",
         "tools/_trial_report_cli.py",
         "tools/summarize_multi_task_trials.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/promql-matching/review.json",
+        "sha256": "532fdb81f6ceb2e4ea0f8e8f3389503ad10ae658ef99753ad5be790069f8f026"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "tests/skill_cli_replay.py"
       ]
     }
   ]

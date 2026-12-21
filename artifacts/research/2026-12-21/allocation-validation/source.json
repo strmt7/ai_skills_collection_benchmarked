@@ -1,0 +1,22 @@
+{
+  "repository": "akin-ozer/cc-devops-skills",
+  "pin": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+  "compared_revision": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+  "pinned_blobs": {
+    "LICENSE": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "devops-skills-plugin/skills/terraform-validator/.gitignore": "7a60b85e148f80966a550e5ab6a762a907c69ca6",
+    "devops-skills-plugin/skills/terraform-validator/SKILL.md": "fcb58d229238bbe09278f171099d94cddd89abb4",
+    "devops-skills-plugin/skills/terraform-validator/references/advanced_features.md": "386d33e87abf0ba49e45d5c76a347f37af4ddde0",
+    "devops-skills-plugin/skills/terraform-validator/references/best_practices.md": "8c149c877b8ed0dee1731f568422090284cb62c4",
+    "devops-skills-plugin/skills/terraform-validator/references/common_errors.md": "f0c8c92ab78baa119ea188b15ec0876c6608ac68",
+    "devops-skills-plugin/skills/terraform-validator/references/security_checklist.md": "73a04bf1ffeed3bec1d210f4ca9b285e63a0786b",
+    "devops-skills-plugin/skills/terraform-validator/scripts/extract_tf_info.py": "e7ea57c99cf869a65bf708e9cded3086348bf8ec",
+    "devops-skills-plugin/skills/terraform-validator/scripts/extract_tf_info_wrapper.sh": "6943b252be17e5e9e20d3b893f5f9e5bb0f36c3f",
+    "devops-skills-plugin/skills/terraform-validator/scripts/install_checkov.sh": "e9d11cec5b150ccd1a709dd6ea541d07df0f37d0",
+    "devops-skills-plugin/skills/terraform-validator/scripts/run_checkov.sh": "1e41c34542fac8219990a24302046048459d8b3c",
+    "devops-skills-plugin/skills/terraform-validator/tests/.terraform.lock.hcl": "859e63675394bd24635dd2a4c1f41ca664920124",
+    "devops-skills-plugin/skills/terraform-validator/tests/sample.tf": "8f026eb2e93e0c1637f9accbd1b4234503042452",
+    "devops-skills-plugin/skills/terraform-validator/tests/test_regression.sh": "ac895b61704eee62ef273204d7efed7538053922"
+  },
+  "scope": "Twelve of thirteen mirrored resources and the root license are identical at both revisions. The newer tree drops the skill ignore file and one unmirrored Python cache file."
+}
