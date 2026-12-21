@@ -1680,11 +1680,11 @@
         "evidence": [
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/source-review.json",
-            "sha256": "01d44e982f350aefb0ede44d5bea0e7dd461087774b8638384293bbac6650f38"
+            "sha256": "2df945c942f33123d252c4aeb825d9a0b935da8f5adda3cbaa2150cd3d458600"
           },
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
-            "sha256": "ab31f70344ab04db5d56feb038742151d0fe57d397f60e5dfe08dfa1ebbac6c3"
+            "sha256": "f965e439b93c3ce796388e2c8ad1c629fc7c83e404a72535e7a800a26bf87663"
           },
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/report.json",
@@ -20890,11 +20890,11 @@
         "evidence": [
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/source-review.json",
-            "sha256": "01d44e982f350aefb0ede44d5bea0e7dd461087774b8638384293bbac6650f38"
+            "sha256": "2df945c942f33123d252c4aeb825d9a0b935da8f5adda3cbaa2150cd3d458600"
           },
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
-            "sha256": "ab31f70344ab04db5d56feb038742151d0fe57d397f60e5dfe08dfa1ebbac6c3"
+            "sha256": "f965e439b93c3ce796388e2c8ad1c629fc7c83e404a72535e7a800a26bf87663"
           },
           {
             "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/report.json",

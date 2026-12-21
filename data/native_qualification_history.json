@@ -6796,7 +6796,7 @@
     {
       "review": {
         "path": "artifacts/research/2026-12-21/optional-agent-tools/review.json",
-        "sha256": "602541a21f909d5333658667bcb0a1570c4b662fac5ca0b9a52efdbcfcd75267"
+        "sha256": "12215cd2df3d5266a058554ae05cfcbe1dba37c38c787d75e6d13404c1069cd2"
       },
       "superseded_sources": [
         "AGENTS.md",

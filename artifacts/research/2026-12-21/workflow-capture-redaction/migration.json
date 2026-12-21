@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "path": "artifacts/research/2026-10-08/workflow-evaluator-controls/bundle.json",
+  "parent_commit": "61c82c9301c7f6290ed8b9c38dc90dfaaaf87a91",
+  "previous_sha256": "ab31f70344ab04db5d56feb038742151d0fe57d397f60e5dfe08dfa1ebbac6c3",
+  "published_sha256": "f965e439b93c3ce796388e2c8ad1c629fc7c83e404a72535e7a800a26bf87663",
+  "report_sha256": "729944944d23862caf802c459f199490cf6c8a55888250eafa320e6d2de23a48",
+  "scope": "The earlier migration redacted paths in nested UTF-8 captures but retained stale lengths and hashes. Rebound 24 output streams and two execution records. All 82 captures verify. Both revisions reproduce the pre-redaction report without changing any measured result or running a workflow fixture."
+}
