@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 from collections import Counter
+from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 from pathlib import Path
@@ -349,6 +350,21 @@ def _joint_outcomes(tasks: list[_MatchedTask], conditions: list[str]) -> list[di
     ]
 
 
+@dataclass(frozen=True)
+class _PairDecision:
+    gain: Fraction
+    p_value: Fraction
+    adjusted: Fraction
+    lower: Fraction
+    upper: Fraction
+    favorable: bool
+    exceeds_margin: bool
+
+    @property
+    def combined(self) -> bool:
+        return self.favorable and self.exceeds_margin
+
+
 def _comparison(
     tasks: list[_MatchedTask],
     plan: dict[str, Any],
@@ -362,6 +378,7 @@ def _comparison(
     outcomes: Counter[str] = Counter()
     snapshots: Counter[str] = Counter()
     net_by_snapshot: Counter[str] = Counter()
+    matched_wins = 0
     identifiers: set[str] = set()
     for task in tasks:
         first_pass, first_snapshot = task[baseline]
@@ -379,30 +396,38 @@ def _comparison(
         identifiers.update(value for value in (first_snapshot, second_snapshot) if value is not None)
         category = _snapshot_group(first_snapshot, second_snapshot)
         snapshots[category] += 1
+        if category == "same" and second_pass and not first_pass:
+            matched_wins += 1
         net_by_snapshot[category] += int(second_pass) - int(first_pass)
     uncertain = snapshots["different"] + snapshots["incomplete"]
     matched_net = net_by_snapshot["same"]
     wins, losses = outcomes["candidate_only_passed"], outcomes["baseline_only_passed"]
-    gain = Fraction(wins - losses, len(tasks))
-    p_value = exact_p_value(wins, losses, plan["alternative"])
-    adjusted = min(Fraction(1), p_value * plan["family_comparisons"])
-    lower, upper = paired_difference_interval(wins, losses, len(tasks), alpha, plan["family_comparisons"])
+
+    def decide(win_count: int, loss_count: int) -> _PairDecision:
+        gain = Fraction(win_count - loss_count, len(tasks))
+        p_value = exact_p_value(win_count, loss_count, plan["alternative"])
+        adjusted = min(Fraction(1), p_value * plan["family_comparisons"])
+        lower, upper = paired_difference_interval(win_count, loss_count, len(tasks), alpha, plan["family_comparisons"])
+        favorable = minimum is not None and adjusted <= alpha and gain > 0 and gain >= minimum
+        return _PairDecision(gain, p_value, adjusted, lower, upper, favorable, margin is not None and lower > margin)
+
+    observed = decide(wins, losses)
     result: dict[str, Any] = {
         "baseline": baseline,
         "outcomes": {
             name: outcomes[name]
             for name in ("both_passed", "baseline_only_passed", "candidate_only_passed", "neither_passed")
         },
-        "candidate_minus_baseline_pass_rate": fraction(gain),
+        "candidate_minus_baseline_pass_rate": fraction(observed.gain),
         "familywise_candidate_minus_baseline_interval": {
-            "lower": fraction(lower),
-            "upper": fraction(upper),
+            "lower": fraction(observed.lower),
+            "upper": fraction(observed.upper),
             "confidence_level": fraction(1 - alpha),
             "method": "Bonferroni combination of outward-rounded exact binomial bounds",
         },
-        "exact_conditional_p_value": fraction(p_value),
-        "bonferroni_adjusted_p_value": fraction(adjusted),
-        "reject_equal_discordance_under_assumptions": adjusted <= alpha,
+        "exact_conditional_p_value": fraction(observed.p_value),
+        "bonferroni_adjusted_p_value": fraction(observed.adjusted),
+        "reject_equal_discordance_under_assumptions": observed.adjusted <= alpha,
         "reported_snapshot_pairs": {key: snapshots[key] for key in _SNAPSHOT_GROUPS},
         "snapshot_sensitivity": {
             "net_wins_by_snapshot_pair": {key: net_by_snapshot[key] for key in _SNAPSHOT_GROUPS},
@@ -413,11 +438,24 @@ def _comparison(
         "distinct_reported_snapshot_identifiers": len(identifiers),
     }
     if margin is not None:
-        result["familywise_lower_bound_exceeds_margin"] = lower > margin
+        result["familywise_lower_bound_exceeds_margin"] = observed.exceeds_margin
         if minimum is not None:
-            favorable = adjusted <= alpha and gain > 0 and gain >= minimum
-            result["favorable_rejection"] = favorable
-            result["favorable_and_margin"] = favorable and lower > margin
+            result["favorable_rejection"] = observed.favorable
+            result["favorable_and_margin"] = observed.combined
+            # Replacing a loss with a tie or a tie with a win can only help the
+            # gain and lower endpoint. For a positive gain, neither exact
+            # p-value can increase. Only the opposite extreme needs checking.
+            stability = "always" if observed.combined else "never"
+            if uncertain:
+                matched_losses = matched_wins - matched_net
+                extreme = (
+                    decide(matched_wins, matched_losses + uncertain)
+                    if observed.combined
+                    else decide(matched_wins + uncertain, matched_losses)
+                )
+                if extreme.combined != observed.combined:
+                    stability = "sometimes"
+            result["snapshot_sensitivity"]["combined_decision_stability"] = stability
     return result
 
 

@@ -256,6 +256,7 @@ def test_snapshot_sensitivity_matches_all_binary_replacements():
                 attempt["provider_model_snapshot"] = snapshot
         result = target.analyze(report, analysis_plan())
         bounds = result["snapshot_sensitivity"]
+        assert "combined_decision_stability" not in bounds
         replacements = []
         for left, right in itertools.product(pairs, repeat=2):
             net = sum((b == "task_passed") - (a == "task_passed") for a, b in (roster[0], left, right))
@@ -286,6 +287,8 @@ def test_snapshot_sensitivity_keeps_control_specific_disagreement_visible():
     result = target.analyze(report, plan)
     assert result["both_favorable_and_margin"] is True
     first, second = result["comparisons"]
+    assert first["snapshot_sensitivity"]["combined_decision_stability"] == "always"
+    assert second["snapshot_sensitivity"]["combined_decision_stability"] == "sometimes"
     assert first["distinct_reported_snapshot_identifiers"] == 2
     assert first["snapshot_sensitivity"]["lower"] == first["candidate_minus_baseline_pass_rate"]
     assert second["snapshot_sensitivity"]["lower"] == {"numerator": 0, "denominator": 1}
@@ -682,3 +685,43 @@ def test_joint_cells_preserve_snapshot_overlap_and_reconstruct_both_pairs():
                 if (pair["baseline"] in cell["passed"]) == first and ("candidate" in cell["passed"]) == second
             )
     assert "joint_outcomes" not in target.analyze(report, analysis_plan())
+
+
+@pytest.mark.parametrize("direction", ["greater", "two-sided"])
+@pytest.mark.parametrize("wins, losses", [(0, 18), (8, 0), (10, 0), (13, 1), (18, 0)])
+def test_snapshot_decision_matches_every_replacement(direction: str, wins: int, losses: int) -> None:
+    passed, failed = "task_passed", "task_failed"
+    fixed = [(failed, passed)] * wins + [(passed, failed)] * losses + [(passed, passed)] * (18 - wins - losses)
+    plan = analysis_plan(
+        schema_version=3,
+        minimum_population_gain=".1",
+        minimum_observed_gain=".5",
+        family_alpha=".4",
+        alternative=direction,
+    )
+    outcomes = list(itertools.product((failed, passed), repeat=2))
+    decisions = set()
+    labels = set()
+    for left, right in itertools.product(outcomes, repeat=2):
+        report = task_report([*fixed, left, right])
+        for task in report["tasks"][:-1]:
+            for attempt in task["attempts"]:
+                attempt["provider_model_snapshot"] = "same"
+        report["tasks"][-2]["attempts"][0]["provider_model_snapshot"] = "other"
+        result = target.analyze(report, plan)
+        decisions.add(result["favorable_and_margin"])
+        labels.add(result["snapshot_sensitivity"]["combined_decision_stability"])
+    expected = "sometimes" if len(decisions) == 2 else "always" if True in decisions else "never"
+    assert labels == {expected}
+
+
+def test_missing_snapshots_do_not_turn_a_positive_gain_into_a_robust_decision():
+    plan = analysis_plan(schema_version=3, minimum_population_gain=".1", minimum_observed_gain=".5")
+    report = task_report([("task_failed", "task_passed")] * 40)
+    for task in report["tasks"][:29]:
+        for attempt in task["attempts"]:
+            attempt["provider_model_snapshot"] = "same"
+    result = target.analyze(report, plan)
+    assert result["favorable_and_margin"] is True
+    assert result["snapshot_sensitivity"]["lower"] == {"numerator": 9, "denominator": 20}
+    assert result["snapshot_sensitivity"]["combined_decision_stability"] == "sometimes"

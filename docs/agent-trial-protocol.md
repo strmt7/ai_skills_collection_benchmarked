@@ -762,6 +762,23 @@ even when both runs of each task report the same identifier. Check
 ranges apply to individual comparisons. Do not treat their endpoints as a
 joint confidence statement.
 
+For a version 3 plan, read `snapshot_sensitivity.combined_decision_stability`
+alongside the observed decision. It reports whether the candidate meets
+all three requirements (adjusted test, positive gain at least as large as
+the observed threshold, and lower endpoint strictly above the population
+margin) after replacing uncertain pairs.
+
+| Value | Interpretation for this baseline |
+| --- | --- |
+| `always` | The decision holds even if every uncertain pair becomes a loss. |
+| `sometimes` | At least one replacement passes and another fails. |
+| `never` | Even treating every uncertain pair as a win falls short. |
+
+The full task count and family adjustment stay fixed. With no uncertain
+pairs the observed result determines `always` or `never`. These labels give
+no probabilities. A `sometimes` result against each baseline does not show
+that a single assignment of shared candidate outcomes passes both.
+
 The exact conditional calculation follows the binomial form of
 [McNemar's test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html).
 It assumes independent task pairs, appropriate sampling and equal discordant
