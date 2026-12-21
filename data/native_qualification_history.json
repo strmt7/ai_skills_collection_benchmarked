@@ -7822,6 +7822,15 @@
         "data/improved_skills_manifest.json",
         "tests/skill_sdk_replay.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/environment-record-privacy/review.json",
+        "sha256": "b95db6532d397e56d4380b06734906287d786dd79963bb0fd22e4256afbe5cb0"
+      },
+      "superseded_sources": [
+        "tests/test_published_evidence_paths.py"
+      ]
     }
   ]
 }

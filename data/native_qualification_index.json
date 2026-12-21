@@ -4675,16 +4675,6 @@
       ]
     },
     {
-      "id": "environment-record-privacy",
-      "review": {
-        "path": "artifacts/research/2026-12-21/environment-record-privacy/review.json",
-        "sha256": "b95db6532d397e56d4380b06734906287d786dd79963bb0fd22e4256afbe5cb0"
-      },
-      "sources": [
-        "tests/test_published_evidence_paths.py"
-      ]
-    },
-    {
       "id": "ansible-duplicate-policy",
       "review": {
         "path": "artifacts/research/2026-12-21/ansible-duplicate-policy/review.json",
@@ -4866,7 +4856,17 @@
         "tests/test_package_ranking.py",
         "tools/report_retrieval_depth.py"
       ]
+    },
+    {
+      "id": "structured-environment-evidence",
+      "review": {
+        "path": "artifacts/research/2026-12-21/structured-environment-evidence/review.json",
+        "sha256": "1348b8b34e0bddf55c0f1179c94a25ce365049843c85eec3bdfcfc88e36960c4"
+      },
+      "sources": [
+        "tests/test_published_evidence_paths.py"
+      ]
     }
   ],
-  "history_sha256": "ced940ef97a2b0a8409fa5af3894c0fbdc41effd3af5473d1ad937c64e95ba5b"
+  "history_sha256": "b316bb051e1be226d5c074d50ef06b6b3cd6bbab03a7c17cb097c8714dcd4116"
 }

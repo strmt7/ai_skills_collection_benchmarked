@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "tests/test_published_evidence_paths.py",
+      "sha256": "77443a86cd0e09e633d68eb1b5184b7d19657ec8f97147d464c6126f70c73529"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "42dbc35988bbf809610f3a4216821e98d3d36547",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced eight missed environment captures in nested compressed evidence before the change. Verified environment arrays, paired fields, duplicate keys, escaped keys, numeric values and JSON Lines.",
+    "All 137 published evidence checks passed on Linux with Python 3.14.11, including controls for empty values, separate objects and ordinary labels."
+  ],
+  "scope": "Tracked artifacts and benchmarks. These checks cover known formats and fields. They do not certify repository history, hosted logs or arbitrary personal data."
+}

@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import gzip
 import io
+import json
 import re
 import subprocess
 import zipfile
@@ -35,14 +36,16 @@ MAKE_ENVIRONMENT = re.compile(rb"# environment(?: under -e)?[ \t]*(?:\r?\n|(?:\\
 # Match environment records, including shell output embedded in JSON.
 # A bare key must start a record. In the middle of a line, hostname and
 # username are also common XML attributes and program expressions.
-HOST_ASSIGNMENT = re.compile(
-    rb"""(?:(?:^|[\r\n\x00]|\\[nrt])[ \t]*(?:(?:set|export)[ \t]+|\$env:)?|[{,][ \t]*(?=\\*["']))"""
-    rb"""(?:\\*["'])?"""
+HOST_FIELD = (
     rb"(?:(?-i:USER|LOGNAME|SUDO_USER|HOMEDRIVE|HOMEPATH)|"
     rb"HOSTNAME|USERNAME|COMPUTERNAME|USERDOMAIN(?:_ROAMINGPROFILE)?|LOGONSERVER|CLIENTNAME|"
     rb"SSH_(?:CLIENT|CONNECTION|TTY)|XDG_RUNTIME_DIR|DBUS_SESSION_BUS_ADDRESS|"
     rb"WSL_DISTRO_NAME|PROCESSOR_IDENTIFIER|SESSIONNAME)"
-    rb"""(?:\\*["'][ \t]*:|[ \t]*=|[ \t]+:)[ \t]*(?:\\*["'])?"""
+)
+ENV_KEY = re.compile(HOST_FIELD + rb"|HOME|USERPROFILE", re.IGNORECASE)
+HOST_ASSIGNMENT = re.compile(
+    rb"""(?:(?:^|[\r\n\x00]|\\[nrt])[ \t]*(?:(?:set|export)[ \t]+|\$env:)?|[{,][ \t]*(?=\\*["']))"""
+    rb"""(?:\\*["'])?""" + HOST_FIELD + rb"""(?:\\*["'][ \t]*:|[ \t]*=|[ \t]+:)[ \t]*(?:\\*["'])?"""
     rb"""(?![a-z_]\w*\()(?=[^\s"'\\,}\]=]|\\{2,}[^\s"'\\])""",
     re.IGNORECASE,
 )
@@ -96,11 +99,63 @@ def private_records(text: bytes) -> bool:
     )
 
 
+class JsonFields(list[tuple[str, object]]):
+    """Keep duplicate keys and distinguish objects from environment arrays."""
+
+
+def captured_environment(value: object) -> bool:
+    def sensitive(key: str) -> bool:
+        return ENV_KEY.fullmatch(key.upper().encode("utf-8", "surrogatepass")) is not None
+
+    if isinstance(value, JsonFields):
+        return any(sensitive(key) and item is not None and item != "" for key, item in value)
+    if isinstance(value, list):
+        for entry in value:
+            if isinstance(entry, str):
+                key, _, content = entry.partition("=")
+                if content and sensitive(key):
+                    return True
+            elif (
+                isinstance(entry, JsonFields)
+                and any(k == "name" and isinstance(v, str) and sensitive(v) for k, v in entry)
+                and any(k == "value" and v is not None and v != "" for k, v in entry)
+            ):
+                return True
+    return False
+
+
+def structured_capture(raw: bytes) -> bool:
+    if not (b'"env' in raw.lower() or b"\\u" in raw):
+        return False
+
+    found = False
+
+    def inspect(fields: list[tuple[str, object]]) -> JsonFields:
+        nonlocal found
+        if any(key.lower() in {"env", "environment"} and captured_environment(value) for key, value in fields):
+            found = True
+        return JsonFields(fields)
+
+    try:
+        json.loads(raw, object_pairs_hook=inspect)
+    except ValueError:
+        # A capture may be JSON Lines or interleaved with ordinary logs.
+        for line in io.BytesIO(raw):
+            if found:
+                break
+            if line != raw and (b'"env' in line.lower() or b"\\u" in line):
+                try:
+                    json.loads(line, object_pairs_hook=inspect)
+                except ValueError:
+                    continue
+    return found
+
+
 def contains_private_data(data: bytes) -> bool:
     # Scan delimited records before flattening Unicode padding, which joins
     # adjacent environment entries. Escaped separators count as boundaries too.
     records = decoded_text(data, preserve_records=True).removeprefix(b"\xef\xbb\xbf")
-    if private_records(records):
+    if private_records(records) or structured_capture(data) or (records != data and structured_capture(records)):
         return True
     if b"\0" not in records:
         return False
@@ -123,7 +178,7 @@ def contains_private_data(data: bytes) -> bool:
             text = data.decode(codec).encode()
         except UnicodeError:
             continue
-        if private_records(decoded_text(text, preserve_records=True)):
+        if private_records(decoded_text(text, preserve_records=True)) or structured_capture(text):
             return True
     return False
 
@@ -464,3 +519,36 @@ def test_partial_environment_names_and_empty_values(record: bytes) -> None:
 )
 def test_account_fields_outside_environment_records(source: bytes) -> None:
     assert not contains_private_data(source)
+
+
+@pytest.mark.parametrize(
+    "record",
+    [
+        b'{"Env":["LANG=C","USERPROFILE=fixture"]}',
+        b'{"environment":["HOSTNAME=fixture"]}',
+        b'{"env":[{"name":"LOGNAME","value":"fixture"}]}',
+        b'{"env":[{"value":"fixture","name":"COMPUTERNAME"}]}',
+        b'{"env":{"other":{},"HOME":"fixture"}}',
+        b'{"env":[{"name":"USER","value":0}]}',
+        b'{"env":["USERNAME=fixture"],"env":[]}',
+        b'{"env":["USER\\u004eAME=fixture"]}',
+        b'{"\\u0065nv":["USER=fixture"]}',
+        b'{"env":[]}\n{"env":["SSH_TTY=fixture"]}',
+    ],
+)
+def test_structured_environment_captures(record: bytes) -> None:
+    assert evidence_contains_private_data(packed(gzip.compress(record), "records.json.gz"))
+
+
+@pytest.mark.parametrize(
+    "record",
+    [
+        b'{"labels":["USERNAME=example"]}',
+        b'{"env":["OTHER_USERNAME=example","USERNAME="]}',
+        b'{"env":[{"name":"USERNAME","value":""}]}',
+        b'{"env":[{"name":"USERNAME"},{"value":"fixture"}]}',
+        b'{"env":[{"name":"LANG","value":"C"}]}',
+    ],
+)
+def test_structured_environment_boundaries(record: bytes) -> None:
+    assert not contains_private_data(record)
