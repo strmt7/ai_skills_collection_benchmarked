@@ -65,15 +65,15 @@
       "evidence": [
         {
           "path": "included/improved/skills/makefile-validator-current/SKILL.md",
-          "sha256": "a70f339cdb459bd1969a0107a5f62cea151ca3ac2d51ccfc5ac45af229ca62d0"
+          "sha256": "08ca06317a565390a41d5a21e10a12b083c0ed0b9081557cba9e102d4f5e0c38"
         },
         {
           "path": "included/improved/skills/makefile-validator-current/references/validation.md",
-          "sha256": "e86d9d19892831df354c0884bf59c28184dda6352a332fbbb5006b3464cd8742"
+          "sha256": "e0f407989af5bfd726f8d6430ef512f07276f669c7510245309d6dd466cd6419"
         },
         {
           "path": "included/improved/skills/makefile-validator-current/examples/Makefile",
-          "sha256": "5ce45306575c2bb95dc1e42a9d16c99389228e92a478a313ddc7e47117abd465"
+          "sha256": "c83681b0d889797c5a4e03014d7ba0c3c2ac67345555453079fcc74070839288"
         }
       ],
       "open_work": [

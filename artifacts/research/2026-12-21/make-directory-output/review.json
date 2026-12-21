@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "6a69f16014a427dfe41fb5d0281ef24b49d6831db34f1400683611f8f7e79914"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
+      "sha256": "a1f56195b1905c9460859ef1d6959fdade2fe9ffc3f8745e91f16fe913f5b87d"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "621367b81d7ca509120058e5622dabb0cd250f24a150ae446db70c640879b5d5"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/SKILL.md",
+      "sha256": "08ca06317a565390a41d5a21e10a12b083c0ed0b9081557cba9e102d4f5e0c38"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/examples/Makefile",
+      "sha256": "c83681b0d889797c5a4e03014d7ba0c3c2ac67345555453079fcc74070839288"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/references/validation.md",
+      "sha256": "e0f407989af5bfd726f8d6430ef512f07276f669c7510245309d6dd466cd6419"
+    },
+    {
+      "path": "tests/skill_cli_replay.py",
+      "sha256": "d2d0dbc4e188f8fd7d2e867e90db5b8ab1f74c57800c0e01ca0b2400584d5c05"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "1a6dbfd7fb14d54651bb9bc080052d215126dd30e4f2392667c23e70395eece9"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "ca131558d7ea6662376222065794001339491ef7",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced three false successes with the previous Makefile. A directory older than the input, one newer than the input and one created immediately before publication all produced success instead of failing.",
+    "Passed five Bash and Make checks on Linux with GNU Make 4.3. Verified query and build failures, unchanged directory contents, independent named output, recovery and temporary file cleanup. Executed the documented shell exercise.",
+    "Copied the three candidate skill directories into a temporary layout and exercised the installed runner. Removing the target check or allowing mv to treat the destination as a directory caused the respective regression check to fail.",
+    "Ruff and mypy passed on the two replay drivers. Verified the manifest, ledger, both Makefile package layouts and direct preflight for 125 portable skills."
+  ],
+  "scope": "Local Linux execution and preflight before publication. No concurrent independent builds, forced termination guarantee or model comparison."
+}

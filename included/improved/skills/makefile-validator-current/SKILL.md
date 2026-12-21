@@ -45,6 +45,13 @@ Force a failure after writing starts and retry without cleaning. Check
 whether consumers see a partial result. `.DELETE_ON_ERROR` can remove a
 changed failed target but cannot restore its previous bytes.
 
+Check the type of the output as well as its timestamp. Replace a target
+file with a directory containing a marker. Try a newer directory and an
+older one. Neither a freshness query nor a rebuild should treat it as a
+valid file. Confirm that the marker survives and that no temporary output
+lands inside the directory. Test publication separately by creating the
+directory just before the final rename.
+
 Report the smallest reproducer, the missing or incorrect edge, the repair
 and the checks that ran. Keep formatter and linter results separate from
 build behavior. If execution is unavailable, state which claims remain open.

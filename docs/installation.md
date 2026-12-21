@@ -206,6 +206,7 @@ again after running the examples, then removes the temporary installations.
 | Azure Blob Storage, Data Lake, Files and Queues | Download, append, listing and message processing |
 | Azure Tables | Conditional update method, fields and version header |
 | Event Grid, Event Hubs and Service Bus | Publishing, batch handling and delivery behavior |
+| Bash generator and validator, Makefile validator on Linux | Literal searches, compressed record handling, incremental builds and failed publication |
 | Ansible generator and validator on Linux | Preview, application, repeat runs, drift and rejected inputs |
 
 The Azure examples use local test doubles. These checks cover selected

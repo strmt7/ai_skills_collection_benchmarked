@@ -4663,14 +4663,9 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/make-rebuilds/source.json",
-        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
         "included/improved/skills/makefile-validator-current/LICENSE",
         "included/improved/skills/makefile-validator-current/NOTICE.md",
-        "included/improved/skills/makefile-validator-current/SKILL.md",
-        "included/improved/skills/makefile-validator-current/examples/Makefile",
-        "included/improved/skills/makefile-validator-current/provenance/original-SKILL.md",
-        "included/improved/skills/makefile-validator-current/references/validation.md",
-        "tests/skill_cli_replay.py"
+        "included/improved/skills/makefile-validator-current/provenance/original-SKILL.md"
       ]
     },
     {
@@ -4811,7 +4806,6 @@
         "sha256": "99b09658b1d73b885a51edc437f171303aa0e31a7b8b53b48b603fdf2162ff30"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "included/improved/skills/pydantic-partial-updates/SKILL.md",
         "included/improved/skills/pydantic-partial-updates/examples/bounds.py"
       ]
@@ -4828,16 +4822,22 @@
       ]
     },
     {
-      "id": "installed-sdk-contracts",
+      "id": "make-directory-output",
       "review": {
-        "path": "artifacts/research/2026-12-21/installed-sdk-contracts/review.json",
-        "sha256": "24a1875e68934678328b909e82103ca09c1d5cc9b45907f31f56744d90e14a57"
+        "path": "artifacts/research/2026-12-21/make-directory-output/review.json",
+        "sha256": "d6ea1190e1558e04a8e84208cf96370162d3329fe4bc955ed300657d4244ad63"
       },
       "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
         "docs/installation.md",
+        "included/improved/skills/makefile-validator-current/SKILL.md",
+        "included/improved/skills/makefile-validator-current/examples/Makefile",
+        "included/improved/skills/makefile-validator-current/references/validation.md",
+        "tests/skill_cli_replay.py",
         "tests/skill_sdk_replay.py"
       ]
     }
   ],
-  "history_sha256": "71e7ea48da2a2bbb721fdc5da4d98ad0ba8d15964c1fd3ff381406840c94d62b"
+  "history_sha256": "c420f1e122b67f9a656f7afba7bbffb7fe500265ed9da9b3c99dce725d6c8e32"
 }

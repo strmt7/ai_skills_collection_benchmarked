@@ -7523,7 +7523,12 @@
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
         "data/improved_skills_manifest.json",
-        "docs/development.md"
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
+        "docs/development.md",
+        "included/improved/skills/makefile-validator-current/SKILL.md",
+        "included/improved/skills/makefile-validator-current/examples/Makefile",
+        "included/improved/skills/makefile-validator-current/references/validation.md",
+        "tests/skill_cli_replay.py"
       ]
     },
     {
@@ -7650,6 +7655,7 @@
         "sha256": "99b09658b1d73b885a51edc437f171303aa0e31a7b8b53b48b603fdf2162ff30"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
         "tests/fixtures/check_interval_state.py",
         "tests/skill_sdk_replay.py"
@@ -7659,6 +7665,16 @@
       "review": {
         "path": "artifacts/research/2026-12-21/installed-payload-replay/review.json",
         "sha256": "9f1c7f03f73bdfa9e13b457dacf75f50b82b821e2818caabc889b01e453cf62d"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/installed-sdk-contracts/review.json",
+        "sha256": "24a1875e68934678328b909e82103ca09c1d5cc9b45907f31f56744d90e14a57"
       },
       "superseded_sources": [
         "docs/installation.md",

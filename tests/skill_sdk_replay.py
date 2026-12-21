@@ -247,6 +247,17 @@ def install_portable(tmp_path: Path, layout: str, revision: str) -> Path:
     return install
 
 
+@pytest.mark.skipif(sys.platform != "linux", reason="The Bash and GNU Make fixtures require Linux")
+def test_installed_cli(installed: Path) -> None:
+    script = ROOT / "tests/skill_cli_replay.py"
+    subprocess.run(
+        [sys.executable, "-I", "-B", script, "--installed", installed, "BashExample", "MakeExample"],
+        cwd=installed,
+        check=True,
+        timeout=120,
+    )
+
+
 def test_installed_storage(sdk: Path, installed: Path) -> None:
     script = RESEARCH / "storage-examples/check_examples.py"
     replay(sdk, script, recording(script), installed / SKILL_ROOT, cwd=installed)

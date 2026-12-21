@@ -10,6 +10,7 @@ import platform
 import re
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -92,6 +93,50 @@ class Replay(unittest.TestCase):
 
 
 class MakeExample(Replay):
+    def test_directory_is_never_a_report(self) -> None:
+        makefile = SKILLS / "makefile-validator-current/examples/Makefile"
+        command = ("make", "-rR", "-f", makefile, "-j2", "out/east.txt")
+        inputs = (self.root / "heading", self.root / "east.data")
+        for path, data in zip(inputs, (b"count\n", b"42\n"), strict=True):
+            path.write_bytes(data)
+            os.utime(path, (978307200, 978307200))
+        target = self.root / "out/east.txt"
+        target.mkdir(parents=True)
+        marker = target / "keep"
+        marker.write_bytes(b"untouched")
+        for timestamp in (946684800, 1009843200):
+            with self.subTest(timestamp=timestamp):
+                os.utime(target, (timestamp, timestamp))
+                self.invoke(*command, "-q", status=2)
+                self.invoke(*command, status=2)
+                self.assertEqual(list(target.iterdir()), [marker])
+                self.assertEqual(marker.read_bytes(), b"untouched")
+        (self.root / "north.data").write_bytes(b"17\n")
+        self.invoke(*command[:-1], "out/north.txt")
+        self.assertEqual((self.root / "out/north.txt").read_bytes(), b"count\n17\n")
+        marker.unlink()
+        target.rmdir()
+        self.invoke(*command)
+        self.assertEqual(target.read_bytes(), b"count\n42\n")
+
+    def test_directory_appears_at_publication(self) -> None:
+        makefile = SKILLS / "makefile-validator-current/examples/Makefile"
+        (self.root / "heading").write_bytes(b"count\n")
+        (self.root / "east.data").write_bytes(b"42\n")
+        # Reproduce the race at the rename boundary without relying on timing.
+        wrapper = self.root / "mv"
+        wrapper.write_text(
+            '#!/bin/sh\nmkdir out/east.txt || exit 3\nPATH="$ORIGINAL_PATH" exec mv "$@"\n', encoding="utf-8"
+        )
+        wrapper.chmod(0o700)
+        self.env["ORIGINAL_PATH"] = self.env["PATH"]
+        self.env["PATH"] = str(self.root) + os.pathsep + self.env["PATH"]
+        self.invoke("make", "-rR", "-f", makefile, "out/east.txt", status=2)
+        output = self.root / "out"
+        target = output / "east.txt"
+        self.assertEqual(list(output.iterdir()), [target])
+        self.assertEqual(list(target.iterdir()), [])
+
     def test_incremental_reports(self) -> None:
         makefile = SKILLS / "makefile-validator-current/examples/Makefile"
         command = ("make", "-rR", "-f", makefile, "-j2")
@@ -490,4 +535,7 @@ class NativeExamples(Replay):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--installed":
+        SKILLS = Path(sys.argv[2]).resolve(strict=True) / "included/improved/skills"
+        del sys.argv[1:3]
     unittest.main()
