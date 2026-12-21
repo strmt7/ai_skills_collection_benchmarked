@@ -15,7 +15,8 @@ SOURCE = ROOT / "included/skills" / BASE / "azure-pipelines-validator"
 OVERLAY = ROOT / "included/repaired/skills" / BASE / "azure-pipelines-sequence-preflight"
 HISTORY = ROOT / "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v1"
 HOOKS = HISTORY.with_name("azure-pipeline-sequence-preflight-v2")
-EVIDENCE = HISTORY.with_name("azure-pipeline-sequence-preflight-v3")
+INSERTIONS = HISTORY.with_name("azure-pipeline-sequence-preflight-v3")
+EVIDENCE = HISTORY.with_name("azure-pipeline-sequence-preflight-v4")
 PREFLIGHT = OVERLAY / "preflight.py"
 
 
@@ -43,7 +44,7 @@ def test_manifest_and_observed_source_bindings():
         } == manifest[key]
     assert manifest["historical_evidence_sha256"] == {
         base.name: {p.relative_to(base).as_posix(): digest(p) for p in base.rglob("*") if p.is_file()}
-        for base in (HISTORY, HOOKS)
+        for base in (HISTORY, HOOKS, INSERTIONS)
     }
     lock = (OVERLAY / "requirements.txt").read_bytes()
     assert lock.startswith(b"pyyaml==") and lock in (ROOT / "requirements-dev-lock.txt").read_bytes()
@@ -54,9 +55,9 @@ def test_manifest_and_observed_source_bindings():
     assert summary["requirements_sha256"] == digest(OVERLAY / "requirements.txt")
     assert not summary["azure_service_run"] and not summary["agent_performance_tested"]
 
-    for runner in ("baseline_runner", "hook_runner", "insertion_runner"):
+    for runner in ("baseline_runner", "hook_runner", "insertion_runner", "input_runner"):
         assert digest(ROOT / summary[runner]) == summary[runner + "_sha256"]
-    assert summary["paired_cases_per_platform"] == 9 + 36 + 24
+    assert summary["paired_cases_per_platform"] == 9 + 36 + 24 + 8
 
 
 @pytest.mark.parametrize("platform_name", ["windows", "linux"])
@@ -65,7 +66,7 @@ def test_recorded_insertions(platform_name):
     assert result["platform"].lower() == platform_name
     assert result["sha256"] == {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in (PREFLIGHT, OVERLAY / "provenance/original.validate_syntax.py", EVIDENCE / "compare_insertions.py")
+        for p in (PREFLIGHT, OVERLAY / "provenance/original.validate_syntax.py", INSERTIONS / "compare_insertions.py")
     }
     assert (OVERLAY / "requirements.txt").read_text(encoding="utf-8").split()[0] == "pyyaml==" + result["pyyaml"]
     assert result["cases"] == [
@@ -382,3 +383,164 @@ def test_repeated_insertions_preserve_first_issue_and_terminate(tmp_path):
     [issue] = payload["issues"]
     assert issue["line"] == 3
     assert len([item for item in payload["deferred"] if "alias" in item["message"]]) == 2
+
+
+def check_manifests(tmp_path, text, *manifests):
+    pipeline = tmp_path / "pipeline.yml"
+    pipeline.write_text(text, encoding="utf-8")
+    args = [sys.executable, "-I", str(PREFLIGHT), str(pipeline), "--json"]
+    for index, data in enumerate(manifests):
+        path = tmp_path / f"private-manifest-{index}.json"
+        path.write_text(json.dumps(data), encoding="utf-8-sig")
+        args.extend(("--task-manifest", str(path)))
+    result = subprocess.run(args, capture_output=True, timeout=15)
+    assert not result.stderr and b"private-" not in result.stdout
+    payload = json.loads(result.stdout)
+    assert payload["azure_schema_validated"] is False
+    return result.returncode, payload
+
+
+def task_definition(major, *inputs):
+    return {"name": "Fixture", "version": {"Major": major}, "inputs": list(inputs)}
+
+
+def test_task_keys_use_the_selected_major_and_its_aliases(tmp_path):
+    old = task_definition(1, {"name": "old"})
+    current = task_definition(2, {"name": "new", "aliases": ["legacy"]})
+    code, result = check_manifests(
+        tmp_path,
+        """steps:
+- task: Fixture@1
+  inputs: {old: ok}
+- task: Fixture@2
+  inputs: {LEGACY: ok}
+- task: fixture@2
+  inputs:
+    old: private-value
+""",
+        old,
+        current,
+    )
+    assert code == 1 and result["tasks_checked"] == 3 and not result["deferred"]
+    [issue] = result["issues"]
+    assert (issue["path"], issue["line"], issue["column"]) == ("$root.steps[2].inputs", 8, 5)
+
+
+@pytest.mark.parametrize("body", ["unknown: x", "new: x, legacy: y", "new: x, NEW: y", "new: x, new: y"])
+def test_unknown_or_ambiguous_input_keys(tmp_path, body):
+    task = task_definition(2, {"name": "new", "aliases": ["legacy"]})
+    code, result = check_manifests(tmp_path, "steps:\n- task: Fixture@2\n  inputs: {" + body + "}\n", task)
+    assert code == 1 and len(result["issues"]) == 1
+
+
+def test_dynamic_tasks_and_inputs_are_deferred_without_echoing_data(tmp_path):
+    task = task_definition(2, {"name": "new"})
+    code, result = check_manifests(
+        tmp_path,
+        """steps:
+- task: private-extension@3
+- task: Fixture@1
+- task: ${{ parameters.task }}
+- task: Fixture@2
+  inputs: ${{ parameters.inputs }}
+- task: Fixture@2
+  inputs:
+    ${{ if parameters.use }}:
+      new: private-value
+""",
+        task,
+    )
+    assert code == 2 and len(result["deferred"]) == 5 and not result["issues"]
+
+
+def test_task_checks_follow_deployment_insertions_and_ignore_script_data(tmp_path):
+    code, result = check_manifests(
+        tmp_path,
+        """jobs:
+- deployment: Ship
+  strategy:
+    runOnce:
+      on:
+        failure:
+          steps:
+          - ${{ if parameters.debug }}:
+            - task: Fixture@1
+              inputs: {private-wrong: private-value}
+            - bash: |
+                task: Fixture@1
+""",
+        task_definition(1),
+    )
+    assert code == 1 and result["tasks_checked"] == 1 and result["deferred"]
+    [issue] = result["issues"]
+    assert issue["path"].endswith(".on.failure.steps[0].insertion[0].inputs")
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        None,
+        {},
+        task_definition(True),
+        task_definition(-1),
+        task_definition(1, {}),
+        task_definition(1, {"name": "a", "aliases": "abc"}),
+        task_definition(1, {"name": "a"}, {"name": "A"}),
+        task_definition(1, {"name": "a", "aliases": ["B"]}, {"name": "b"}),
+    ],
+)
+def test_bad_definition_is_invalid_input(tmp_path, bad):
+    code, result = check_manifests(tmp_path, "steps: []", bad)
+    assert code == 3 and result["status"] == "invalid_input" and result["error"]
+
+
+def test_conflicting_manifests_fail_before_reporting_a_result(tmp_path):
+    code, result = check_manifests(tmp_path, "steps: []", task_definition(1), task_definition(1, {"name": "new"}))
+    assert code == 3 and result["status"] == "invalid_input"
+
+
+def test_alias_equal_to_its_own_name_is_allowed(tmp_path):
+    task = task_definition(0, {"name": "Build", "aliases": ["build"]})
+    code, result = check_manifests(tmp_path, "steps: [{task: Fixture@0, inputs: {Build: now}}]", task)
+    assert code == 0 and result["tasks_checked"] == 1 and not result["issues"]
+
+
+def test_literal_inputs_require_a_mapping(tmp_path):
+    code, result = check_manifests(tmp_path, "steps: [{task: Fixture@1, inputs: [value]}]", task_definition(1))
+    assert code == 1 and result["issues"][0]["path"] == "$root.steps[0].inputs"
+
+
+def test_invalid_manifest_omits_contents_and_local_paths(tmp_path):
+    path = tmp_path / "private-bad.json"
+    path.write_text('{"private-example":', encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, "-I", str(PREFLIGHT), str(path), "--task-manifest", str(path), "--json"],
+        capture_output=True,
+        timeout=15,
+    )
+    assert result.returncode == 3 and not result.stderr and b"private" not in result.stdout
+    assert "manifest" in json.loads(result.stdout)["error"]
+
+
+@pytest.mark.parametrize("platform_name", ["windows", "linux"])
+def test_recorded_task_manifests(platform_name):
+    result = json.loads((EVIDENCE / f"{platform_name}-inputs.json").read_bytes())
+    assert result["platform"].lower() == platform_name
+    assert result["sha256"] == {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in (PREFLIGHT, OVERLAY / "provenance/original.validate_syntax.py", EVIDENCE / "compare_inputs.py")
+    }
+    assert (OVERLAY / "requirements.txt").read_text(encoding="utf-8").split()[0] == "pyyaml==" + result["pyyaml"]
+    reference = json.loads((ROOT / "artifacts/research/2026-12-21/azure-task-inputs/inputs.json").read_bytes())
+    for name in ("PublishCodeCoverageResults@2", "UseNode@1"):
+        assert result["manifest_sha256"][name] == reference[name]["sha256"]
+    assert result["cases"] == [
+        [task, key, 0, index]
+        for task, keys in (
+            ("PublishCodeCoverageResults@1", ("codeCoverageTool", "publishHtmlReport")),
+            ("PublishCodeCoverageResults@2", ("publishHtmlReport", "codeCoverageTool")),
+            ("NodeTool@0", ("versionSpec", "version")),
+            ("UseNode@1", ("version", "versionSpec")),
+        )
+        for index, key in enumerate(keys)
+    ]

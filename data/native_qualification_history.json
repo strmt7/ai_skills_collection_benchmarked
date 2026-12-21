@@ -7986,6 +7986,20 @@
         "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/repair.json",
         "tests/test_azure_pipeline_sequence_preflight.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/azure-template-insertions/review.json",
+        "sha256": "f10677f0f20b3ad9a73dc5ff7055fcddf327c19971714662d1749fdf19b5a278"
+      },
+      "superseded_sources": [
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-validator-skill-md.json",
+        "docs/research-azure-pipelines-syntax.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/SKILL.md",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/preflight.py",
+        "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/repair.json",
+        "tests/test_azure_pipeline_sequence_preflight.py"
+      ]
     }
   ]
 }

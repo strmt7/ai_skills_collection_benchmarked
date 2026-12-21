@@ -1,6 +1,6 @@
 ---
 name: azure-pipelines-sequence-preflight
-description: Locate malformed Azure Pipelines stage, job and step lists, including deployment hooks, before service validation.
+description: Check Azure Pipelines stage, job and step lists, deployment hooks and optional task manifest input names.
 license: Apache-2.0
 ---
 
@@ -41,8 +41,29 @@ can occur in a branch the current run skips. Preview each relevant parameter
 combination before promotion. Repeated YAML aliases are deferred after the
 first visit in each list context.
 
-The check cannot verify task versions, expressions, rollout settings or
-service behavior. For example, a missing task version can pass here and fail
+## Check task input names
+
+To check literal inputs, supply a local task.json from the publisher for
+each task and major version. Repeat `--task-manifest` for additional files.
+The tool reads the declarations offline. For example, from this directory
+with a checkout of [Microsoft's tasks](https://github.com/microsoft/azure-pipelines-tasks)
+beside it, run the following command.
+
+```sh
+python preflight.py pipeline.yml --json --task-manifest ../azure-pipelines-tasks/Tasks/PublishCodeCoverageResultsV2/task.json
+```
+
+Check the exact task version available to the target organization. For
+example, PublishCodeCoverageResults@1 accepts codeCoverageTool. Version
+2 omits that input. Use summaryFileLocation to select the actual report.
+An unknown name or a name supplied twice through aliases produces an issue.
+Compare the reported line with the publisher's declaration before editing.
+
+With manifests, `tasks_checked` counts matched task steps. An unmatched
+task, a computed reference or a dynamic input key remains deferred. Without
+manifests, the tool checks sequence shapes only. It never validates input
+values, required inputs, expressions, rollout settings or
+service behavior. Without manifests, a missing task version can pass here and fail
 the original syntax validator. Preview the expanded plan in Azure DevOps
 and test it with disposable targets. The JSON field `azure_schema_validated`
 is always false. Diagnostics omit local filenames and document excerpts.

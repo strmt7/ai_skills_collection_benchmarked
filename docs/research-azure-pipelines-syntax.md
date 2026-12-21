@@ -86,3 +86,30 @@ returned the expected mapped steps across these 24 inputs and omitted the
 bare entries. Its enumeration alone cannot establish that the input was
 well formed. The three upstream template examples remained indeterminate in
 the preflight because their expansion or includes depend on Azure.
+
+## Offline task input checks
+
+The [fourth revision](../artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v4/qualification.json)
+adds an optional task manifest check. The pinned basic and multi-platform
+examples both supply codeCoverageTool to PublishCodeCoverageResults@2.
+That key appears in the [v1 declaration](https://github.com/microsoft/azure-pipelines-tasks/blob/cb06f28c1c42e5b8649e3d05393d72432f6ee737/Tasks/PublishCodeCoverageResultsV1/task.json)
+and is absent from [v2](https://github.com/microsoft/azure-pipelines-tasks/blob/cb06f28c1c42e5b8649e3d05393d72432f6ee737/Tasks/PublishCodeCoverageResultsV2/task.json).
+The newer upstream basic example at 276af751e659315aaf56d3ad13d7c26f4e72e28a
+adds NuGet caching and still uses that key. The preflight reported it in
+all three inputs. The multi-platform job also requires Azure matrix expansion.
+
+To reproduce the eight new comparisons, use a checkout of Microsoft's
+azure-pipelines-tasks at the linked revision with unmodified file bytes.
+From this repository root, run the command below with its Tasks directory.
+
+```sh
+python artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v4/compare_inputs.py ../azure-pipelines-tasks/Tasks
+```
+
+Each of four task versions received one declared key and one taken from
+a different version or task. The source syntax component accepted all eight.
+The manifest check accepted four declared keys and reported the other four
+on Windows and Linux. Both platforms also replayed the previous 69 cases.
+These are key membership checks. The placeholder values are never executed.
+The results say nothing about required inputs, value compatibility or the
+versions installed in an Azure organization.

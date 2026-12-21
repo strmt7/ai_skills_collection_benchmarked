@@ -61,10 +61,47 @@ def _insertion(item: MappingNode) -> SequenceNode | None:
     return None
 
 
+TaskInputs = dict[str, dict[str, str]]
+
+
+def _identifier(value: object) -> str:
+    if not isinstance(value, str) or not value.strip() or value != value.strip():
+        raise ValueError
+    return value.casefold()
+
+
+def _task_inputs(paths: list[Path]) -> TaskInputs:
+    """Map each task major to its canonical input names and aliases."""
+    tasks: TaskInputs = {}
+    for path in paths:
+        data = json.loads(path.read_text(encoding="utf-8-sig"))
+        name = _identifier(data["name"])
+        major = data["version"]["Major"]
+        if type(major) is not int or major < 0 or not isinstance(data["inputs"], list):
+            raise ValueError
+        task = f"{name}@{major}"
+        if task in tasks:
+            raise ValueError
+        names: dict[str, str] = {}
+        for field in data["inputs"]:
+            canonical = _identifier(field["name"])
+            aliases = field.get("aliases", [])
+            if canonical in names or not isinstance(aliases, list):
+                raise ValueError
+            names[canonical] = canonical
+            for alias in aliases:
+                if names.setdefault(_identifier(alias), canonical) != canonical:
+                    raise ValueError
+        tasks[task] = names
+    return tasks
+
+
 class ShapeScan:
     """Inspect only statically visible stage, job and step sequence entries."""
 
-    def __init__(self) -> None:
+    def __init__(self, tasks: TaskInputs | None = None) -> None:
+        self.tasks = tasks or {}
+        self.tasks_checked = 0
         self.issues: list[dict[str, Any]] = []
         self.deferred: list[dict[str, Any]] = []
         self.sequences_checked = 0
@@ -88,6 +125,36 @@ class ShapeScan:
             else:
                 result[key.value] = value
         return result
+
+    def task_inputs(self, fields: dict[str, Node], path: str) -> None:
+        task = fields["task"]
+        names = self.tasks.get(task.value.casefold()) if isinstance(task, ScalarNode) else None
+        if names is None:
+            self.note(self.deferred, task, f"{path}.task", "No matching task manifest for this reference")
+            return
+        self.tasks_checked += 1
+        inputs = fields.get("inputs")
+        if inputs is None:
+            return
+        path = f"{path}.inputs"
+        if not isinstance(inputs, MappingNode):
+            if isinstance(inputs, ScalarNode) and _expression(inputs.value):
+                self.note(self.deferred, inputs, path, "Task inputs require Azure expansion")
+            else:
+                self.note(self.issues, inputs, path, "Literal task inputs must be a mapping")
+            return
+        seen: set[str] = set()
+        for key, _ in inputs.value:
+            if not isinstance(key, ScalarNode) or "${{" in key.value or key.value == "<<":
+                self.note(self.deferred, key, path, "An input key requires Azure expansion")
+                continue
+            canonical = names.get(key.value.casefold())
+            if canonical is None:
+                self.note(self.issues, key, path, "The selected task manifest does not declare this input")
+            elif canonical in seen:
+                self.note(self.issues, key, path, "This task input was already supplied by name or alias")
+            else:
+                seen.add(canonical)
 
     def deployment(self, node: Node, path: str, level: str = "strategy") -> None:
         """Walk named deployment hooks without evaluating the rollout plan."""
@@ -146,6 +213,8 @@ class ShapeScan:
                 matches = STEP_TYPES.intersection(fields)
                 if len(matches) != 1:
                     self.note(self.deferred, item, child, "The step type requires Azure validation")
+                elif "task" in fields and self.tasks:
+                    self.task_inputs(fields, child)
             elif kind == "jobs":
                 if "deployment" in fields and "strategy" in fields:
                     self.deployment(fields["strategy"], f"{child}.strategy")
@@ -186,6 +255,7 @@ class ShapeScan:
             "status": status,
             "sequences_checked": self.sequences_checked,
             "entries_checked": self.entries_checked,
+            **({"tasks_checked": self.tasks_checked} if self.tasks else {}),
             "issues": self.issues,
             "deferred": self.deferred,
         }
@@ -194,6 +264,13 @@ class ShapeScan:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path)
+    parser.add_argument(
+        "--task-manifest",
+        type=Path,
+        action="append",
+        default=[],
+        help="Local task.json to check input names against. Repeat for other tasks or majors.",
+    )
     parser.add_argument("--json", action="store_true", help="Emit structured JSON")
     return parser
 
@@ -201,8 +278,18 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
+        tasks = _task_inputs(args.task_manifest)
+    except (OSError, ValueError, RecursionError, KeyError, TypeError):
+        return emit(
+            {
+                "status": "invalid_input",
+                "error": "Cannot load task manifests. Check files, names, versions and aliases.",
+            },
+            args.json,
+        )
+    try:
         text = args.path.read_text(encoding="utf-8-sig")
-        result = ShapeScan().scan(yaml.compose(text, Loader=yaml.SafeLoader))
+        result = ShapeScan(tasks).scan(yaml.compose(text, Loader=yaml.SafeLoader))
     except OSError:
         result = {"status": "invalid_input", "error": "Cannot read the pipeline file"}
     except UnicodeError:
@@ -214,8 +301,12 @@ def main(argv: list[str] | None = None) -> int:
         mark = getattr(exc, "problem_mark", None)
         if mark is not None:
             result.update(line=mark.line + 1, column=mark.column + 1)
+    return emit(result, args.json)
+
+
+def emit(result: dict[str, Any], as_json: bool) -> int:
     result = {"kind": "azure_pipeline_sequence_shape_preflight", "azure_schema_validated": False, **result}
-    if args.json:
+    if as_json:
         print(json.dumps(result, ensure_ascii=True, sort_keys=True))
     else:
         print(f"Sequence-shape preflight: {result['status']}. This is not Azure schema validation.")

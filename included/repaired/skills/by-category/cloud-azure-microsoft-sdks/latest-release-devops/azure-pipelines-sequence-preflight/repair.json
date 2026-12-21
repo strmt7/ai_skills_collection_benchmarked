@@ -8,27 +8,29 @@
   "original_syntax_sha256": "195074a331b54a7c3f1dfcea48fef90db41c549abbb32f80eea9eb142a5fa534",
   "license_file": "LICENSE",
   "license_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
-  "scope": "Optional literal sequence-shape preflight only; not full validator, Azure service or agent evaluation.",
+  "scope": "Literal sequence shapes and optional offline checks of task input names. No service or model evaluation.",
   "azure_service_run": false,
   "model_performance_claim": false,
-  "readiness_evidence": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v3/qualification.json",
+  "readiness_evidence": "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v4/qualification.json",
   "overlay_sha256": {
     "LICENSE": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
-    "preflight.py": "5addd6394eefb2c48f6fdabf56862c1a69c9314aa9072d41b1c4a57552ec9442",
+    "preflight.py": "aa306278609f73be8ec981eb6d9a95d5991c8889ac849a73a3f098be2319a62d",
     "provenance/original.SKILL.md": "6f2971f08868e27feab7593c9487841a3d483c1c1cea2cd3b9e7dc63a77b1f6e",
     "provenance/original.validate_syntax.py": "195074a331b54a7c3f1dfcea48fef90db41c549abbb32f80eea9eb142a5fa534",
     "requirements.txt": "3cbb7d1709a71dd460cf25aa66eed04a95ddd882553d4d0803aa0d27b3339ea9",
-    "SKILL.md": "9086d3873d3fd7d582f15f3e21dbe88b161c8c928e07d348e8ebeba04ac9f982"
+    "SKILL.md": "ea9b05c7c1a33668398d8892f3e9b0d0946754dd3507ca666500f5fb7feedcd7"
   },
   "evidence_sha256": {
-    "compare_insertions.py": "f80326e0533a59a790fd2d1134005496347857ef511ca8f2a7c68dbe5872b6bd",
-    "linux-hooks.json": "6c691b4155f67dd1d1c1a97d035201c66c88f141dd184f394eaa97f663dcb93d",
-    "linux-insertions.json": "449cc7e4b8ccf9a28baeb40359bd50bc0c819746798efd8427c19c7b77514120",
-    "linux.json": "a4cc371ca8db2a92f99a631bd501cd9776106949b9316ff3f5a20ec5edad511e",
-    "qualification.json": "af41f9b2b91e39ac6e4f256e97b0355376e3baf80e2330273174e9e632abf7d0",
-    "windows-hooks.json": "e3c3d60276959e00b4a3cea83bf9c81ecb17567b579f8330ac3a4eaf3c40b91b",
-    "windows-insertions.json": "ca80d74001cf56ab7af1f4ac4a1b8c6ca6a798937542d564042455de73b756d5",
-    "windows.json": "1f2d91f30d7deaf4f2962628ed2e3ff3752a463a3f26de64aa98d16aeae2377b"
+    "compare_inputs.py": "2290b3bec996287667b278ab3123d3e66c75f0a3f70741ac0acebf4b6e78e9ce",
+    "linux-hooks.json": "f451c6bfee1fbcdb8f8b65ba34432fb65f690ce74c8dd45004c50c989d5db261",
+    "linux-inputs.json": "a0c4a374fd13323e3b77b1235db40fe18cac5206e15965598346500b126d5aa5",
+    "linux-insertions.json": "fc0d5474f813c972aae1921a85d7284bf16812673da9ae89084d41fc7d02c068",
+    "linux.json": "06ee7afe94ed39367a4dee07f4e9aa3cfe40340e1e5d9e8bd54ab0633ff7a22b",
+    "qualification.json": "724b51bb2c01a1b8c3cde108fbc01528a2e0aca831ad82c83a3473e5c3ec388a",
+    "windows-hooks.json": "9036b191b1683c2453d825c0a6600231b290b774bbc0f4f438d5aee1b41d0a46",
+    "windows-inputs.json": "8389e8b5dbff544b836e2c0c803e977702d8b64e7204bf8cdd9c8008d2b19b77",
+    "windows-insertions.json": "896f5dfb879e4a9f6151cb855523df2f73f8001edfdf881f6491c8140d7074f9",
+    "windows.json": "4e3fe24dbdc428ba3cb55e560a81da955f522d4e262e2dcfb4f2d464211c23f3"
   },
   "historical_evidence_sha256": {
     "azure-pipeline-sequence-preflight-v1": {
@@ -46,6 +48,16 @@
       "qualification.json": "8e909a946585ae29ccfc9d13c69ace56cd3d967ac1e494428a6cff7c360cdbb9",
       "windows-hooks.json": "d216298ea222b8a8237bb8cdfc801f617bdad0f75078875cbdb5339fbc55c98f",
       "windows.json": "58f28a4bfe4c55da98d30574ecc092dcfbe44d07adcdf0780b29d1a45ea7b8e6"
+    },
+    "azure-pipeline-sequence-preflight-v3": {
+      "compare_insertions.py": "f80326e0533a59a790fd2d1134005496347857ef511ca8f2a7c68dbe5872b6bd",
+      "linux-hooks.json": "6c691b4155f67dd1d1c1a97d035201c66c88f141dd184f394eaa97f663dcb93d",
+      "linux-insertions.json": "449cc7e4b8ccf9a28baeb40359bd50bc0c819746798efd8427c19c7b77514120",
+      "linux.json": "a4cc371ca8db2a92f99a631bd501cd9776106949b9316ff3f5a20ec5edad511e",
+      "qualification.json": "af41f9b2b91e39ac6e4f256e97b0355376e3baf80e2330273174e9e632abf7d0",
+      "windows-hooks.json": "e3c3d60276959e00b4a3cea83bf9c81ecb17567b579f8330ac3a4eaf3c40b91b",
+      "windows-insertions.json": "ca80d74001cf56ab7af1f4ac4a1b8c6ca6a798937542d564042455de73b756d5",
+      "windows.json": "1f2d91f30d7deaf4f2962628ed2e3ff3752a463a3f26de64aa98d16aeae2377b"
     }
   }
 }
