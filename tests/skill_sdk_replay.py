@@ -69,7 +69,7 @@ def replay(python: Path, script: Path, expected: object, *args: Path, cwd: Path 
 STORAGE_CHECKS = (("check_blob_publication.py", 10), ("check_lake_recovery.py", 7), ("check_files_resume.py", 15))
 TABLE_CHECKS = ("check_table_writes.py", 5)
 WEB_CHECKS = (("check_web_numbers.py", 3), ("check_book_media.py", 10), ("check_interval_state.py", 13))
-QUEUE_CHECKS = (ROOT / "tests/fixtures/check_queue_publication.py", 7)
+QUEUE_CHECKS = (("check_queue_publication.py", 8), ("check_async_queue.py", 8))
 
 
 def check_fixture(sdk: Path, root: Path, script: str | Path, count: int) -> None:
@@ -123,7 +123,7 @@ STORAGE_REGRESSIONS: tuple[tuple[Path, str, Path | None], ...] = (
     (
         RESEARCH.parent / "2026-12-20/queue-receipts/check_receipt.py",
         "azure-queue-processing/examples/process.py",
-        None,
+        RESEARCH.parent / "2026-12-21/queue-visibility/observed.json",
     ),
     (
         RESEARCH / "blob-completion/check_download.py",
@@ -306,11 +306,11 @@ DELIVERY = RESEARCH.parent / "2026-12-17/messaging-replay/check_delivery.py"
     ("script", "expected"),
     [
         *((SKILLS / name, count) for name, count in MESSAGING_EXAMPLES),
-        QUEUE_CHECKS,
+        *QUEUE_CHECKS,
         (DELIVERY, 4),
     ],
 )
-def test_messaging_examples(sdk: Path, script: Path, expected: int) -> None:
+def test_messaging_examples(sdk: Path, script: str | Path, expected: int) -> None:
     check_fixture(sdk, ROOT, script, expected)
 
 
@@ -319,7 +319,8 @@ def test_installed_messaging(sdk: Path, installed: Path) -> None:
     for name, count in MESSAGING_EXAMPLES:
         check_fixture(sdk, installed, installed / SKILL_ROOT / name, count)
     check_fixture(sdk, installed, DELIVERY, 4)
-    check_fixture(sdk, installed, *QUEUE_CHECKS)
+    for script, count in QUEUE_CHECKS:
+        check_fixture(sdk, installed, script, count)
 
 
 @pytest.mark.skipif(sys.platform != "linux", reason="Ansible local controller replay requires Linux")

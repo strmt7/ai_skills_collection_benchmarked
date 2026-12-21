@@ -18,8 +18,8 @@ def process_received(
     queue: QueueClient, message: QueueMessage, commit: Callable[[QueueMessage], None], *, visibility_seconds: int
 ) -> None:
     """The callback must return None after durable, idempotent work or raise."""
-    if visibility_seconds <= 0:
-        raise ValueError("Expected a positive visibility timeout in seconds")
+    if type(visibility_seconds) is not int or visibility_seconds <= 0:
+        raise ValueError("Expected a positive whole number of seconds")
     current = queue.update_message(message, visibility_timeout=visibility_seconds)
     # Keep acknowledgement independent of the mutable object passed to the callback.
     message_id, receipt = current.id, current.pop_receipt

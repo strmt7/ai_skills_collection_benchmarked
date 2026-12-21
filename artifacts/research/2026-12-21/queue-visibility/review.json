@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/queue-visibility/README.md",
+      "sha256": "dcda0574c73809f6ae3b021600a76a1ed19d6db9eb978bad74fbe127f2006852"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/queue-visibility/observed.json",
+      "sha256": "b3ccb7503a07b8e5c0a8666d339e6c65f4939ec7a5630411a6b7c2c4ab3f8326"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "b6459a7a61020efe2e7b811617adc13650ac0cba9304b06bc4a9ce2465c977a5"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json",
+      "sha256": "b43892dd554633ec5ae148a8bcd34924bc1400af0b1ffd7e893f84cc725b2887"
+    },
+    {
+      "path": "included/improved/skills/azure-queue-processing/SKILL.md",
+      "sha256": "93feb75cade3c34eccba0c11e87e6207df3cc24127442094373aff70c705f685"
+    },
+    {
+      "path": "included/improved/skills/azure-queue-processing/examples/process.py",
+      "sha256": "8a3edd28138c7390874b16c8376044845056c541a50ea77c8de4cd4bf5fcd252"
+    },
+    {
+      "path": "included/improved/skills/azure-queue-processing/examples/process_async.py",
+      "sha256": "48bcac4ef0d3301e72dee50ec47ebf7bfb5ad3daa7850d46e648fe331e7e8e43"
+    },
+    {
+      "path": "tests/fixtures/check_async_queue.py",
+      "sha256": "4ecd3d42938f57c17866dd9a2c80c7faa5cdca72d44e409c6b70983e548a3436"
+    },
+    {
+      "path": "tests/fixtures/check_queue_publication.py",
+      "sha256": "462d35575f4441329ee5e60b0ff8f9d0eabaaf679b0e66cc4bb60be5b4235ab5"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "3896b64b6111c0e64f47061f80ac9efe1d6285b475bd56a185fff7d1f21ce671"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "a5a633227527901708ec8242c201e48853ca11e2",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the upstream source inventories against the pinned and current Microsoft commits. Checked 33 original Python examples and counterexamples and 17 current examples for syntax. PyPI listed azure-storage-queue 12.18.2.",
+    "Reproduced fractional and boolean visibility conversion before the change. Eight sync and eight async checks passed with pinned dependencies on Windows Python 3.11.18, 3.12.16, 3.13.18 and 3.14.11. Replayed the receipt controls on all four versions.",
+    "Rejected five temporary async variants using the original receipt, reading a mutated receipt, accepting fractional timeouts, omitting deletion or deleting before the callback completed. Eleven Linux messaging and storage cases passed.",
+    "Verified the manifest, ledger and preflight for 125 portable skills. Queue Storage visibility renewal, Event Hubs partition checkpointing and Service Bus dead-letter settlement queries each ranked the corresponding package first."
+  ],
+  "scope": "Queue consumption with one renewal and offline transports. No cloud account, service limits, model activation or comparative agent outcomes were qualified."
+}

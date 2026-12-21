@@ -16,7 +16,26 @@ In azure-storage-queue 12.18.2, `update_message` returns a new message. Keep the
 
 Keep renewal and deletion in the handler. Before calling application code, check that the renewed message has an ID and a pop receipt. Save both values for deletion because the callback can modify the message object. If either value is missing, stop before doing the work.
 
-For asynchronous processing, await both the write and the acknowledgement in an async handler. For longer jobs, coordinate renewals and deletion so a late renewal cannot invalidate the receipt used for acknowledgement.
+Use positive whole seconds for both handlers. In a request recorded with
+the pinned SDK, a visibility timeout of 0.5 became 0. Reject fractions and
+booleans before renewal. Check the service limits and remaining lifetime
+separately. For longer work, coordinate renewal and deletion so a late
+renewal cannot invalidate the receipt.
+
+## Use the async client consistently
+
+Use [the asynchronous handler](examples/process_async.py) with
+`azure.storage.queue.aio.QueueClient` and an async transport such as
+`aiohttp`. Manage the client and any async credential with their own
+`async with` blocks. Iterate over `client.receive_messages()` with
+`async for`. Await `process_received(client, message, commit, visibility_seconds=60)`
+for each received message.
+
+The callback must await its durable work and return `None`. Do not launch
+background work or swallow cancellation. A cancellation during the write
+propagates without starting deletion. Cancellation during deletion can leave
+the outcome unknown. Reconcile the business operation on redelivery.
+Keep blocking SQLite work out of the event loop.
 
 ## Plan for redelivery
 

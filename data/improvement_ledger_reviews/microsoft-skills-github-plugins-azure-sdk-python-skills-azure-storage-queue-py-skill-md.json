@@ -22,22 +22,38 @@
         {
           "path": "artifacts/research/2026-12-18/storage-contracts/upstream.json",
           "sha256": "70f2f079f1d28a77b609009417ae2b1c4dfafc4642b51fa51603fc2205de2f85"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/queue-visibility/README.md",
+          "sha256": "dcda0574c73809f6ae3b021600a76a1ed19d6db9eb978bad74fbe127f2006852"
+        },
+        {
+          "path": "tests/fixtures/check_async_queue.py",
+          "sha256": "4ecd3d42938f57c17866dd9a2c80c7faa5cdca72d44e409c6b70983e548a3436"
+        },
+        {
+          "path": "tests/fixtures/check_queue_publication.py",
+          "sha256": "462d35575f4441329ee5e60b0ff8f9d0eabaaf679b0e66cc4bb60be5b4235ab5"
+        },
+        {
+          "path": "tests/fixtures/messaging.lock",
+          "sha256": "d81761b7c43baa51a829547beda429c24d2b5ea24ca653dd1de18e2d85ceb17a"
         }
       ],
       "resource_hash_policy": "catalog-canonical-v1",
       "resources": {
         "SKILL.md": {
-          "review_scope": "Reproduced receipt reuse across consecutive updates.",
+          "review_scope": "Reviewed all sections and 11 Python blocks. Verified callback ordering, receipt replacement and failure propagation for bounded consumers. Administration and publishing are outside the maintained scope.",
           "sha256": "0a112cd53b476e107bcf7266ba26c84c648e4ea96bcb8f70c85356a7c3b47439",
           "status": "reviewed"
         },
         "references/acceptance-criteria.md": {
-          "review_scope": "Checked the visibility extension and deletion examples against returned receipt behavior.",
+          "review_scope": "Reviewed 22 Python examples and counterexamples. Checked SDK call signatures, visibility units, async iteration and the distinction between an update and subsequent deletion.",
           "sha256": "e91b505e76368cb2c369791081e11f3e43bef53a4452f9deea083de580884287",
           "status": "reviewed"
         }
       },
-      "status": "in_progress"
+      "status": "complete"
     },
     "revision": {
       "evidence": [
@@ -47,11 +63,11 @@
         },
         {
           "path": "included/improved/skills/azure-queue-processing/SKILL.md",
-          "sha256": "7ab5864af4e81a890e85493abd39be7d3b1f9d4df39a18232f3ed6b7cabf5bdc"
+          "sha256": "93feb75cade3c34eccba0c11e87e6207df3cc24127442094373aff70c705f685"
         },
         {
           "path": "included/improved/skills/azure-queue-processing/examples/process.py",
-          "sha256": "82471d9a77a4a506c68253ecd31989c06da595f14884aea5254993a884af2942"
+          "sha256": "8a3edd28138c7390874b16c8376044845056c541a50ea77c8de4cd4bf5fcd252"
         },
         {
           "path": "included/improved/skills/azure-queue-processing/provenance/original-SKILL.md",
@@ -95,7 +111,23 @@
         },
         {
           "path": "tests/fixtures/check_queue_publication.py",
-          "sha256": "301f02e276a92bacfefacebf2600c47c0118c4534f2145ce2d5079934ab3302a"
+          "sha256": "462d35575f4441329ee5e60b0ff8f9d0eabaaf679b0e66cc4bb60be5b4235ab5"
+        },
+        {
+          "path": "included/improved/skills/azure-queue-processing/examples/process_async.py",
+          "sha256": "48bcac4ef0d3301e72dee50ec47ebf7bfb5ad3daa7850d46e648fe331e7e8e43"
+        },
+        {
+          "path": "tests/fixtures/check_async_queue.py",
+          "sha256": "4ecd3d42938f57c17866dd9a2c80c7faa5cdca72d44e409c6b70983e548a3436"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/queue-visibility/observed.json",
+          "sha256": "b3ccb7503a07b8e5c0a8666d339e6c65f4939ec7a5630411a6b7c2c4ab3f8326"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/queue-visibility/README.md",
+          "sha256": "dcda0574c73809f6ae3b021600a76a1ed19d6db9eb978bad74fbe127f2006852"
         }
       ],
       "status": "in_progress"

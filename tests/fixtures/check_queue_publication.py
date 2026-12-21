@@ -194,3 +194,10 @@ class QueuePublication(unittest.TestCase):
             self.restock('{"operation":"a","sku":"tea","quantity":9223372036854775807}')
         self.assertEqual(self.snapshot(), ([("tea", 4)], []))
         self.assertEqual(self.calls, ["PUT"] * 9)
+
+    def test_require_whole_seconds_before_renewal(self):
+        message = QueueMessage(content="work", id="message-1", pop_receipt="received-0")
+        for value in (True, False, 0, -1, 0.5, 1.7):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                process_received(self.queue, message, self.publish, visibility_seconds=value)
+        self.assertEqual(self.calls, [])

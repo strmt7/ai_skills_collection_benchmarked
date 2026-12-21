@@ -1,0 +1,44 @@
+{
+  "current": {
+    "deferred": [
+      "PUT",
+      "rejected",
+      "CORO_CLOSED"
+    ],
+    "durable": [
+      "PUT",
+      "effect",
+      "DELETE"
+    ],
+    "false": [
+      "PUT",
+      "rejected"
+    ],
+    "missing": [
+      "PUT",
+      "rejected"
+    ],
+    "mutated": [
+      "PUT",
+      "effect",
+      "DELETE",
+      "task",
+      "renewed"
+    ],
+    "original": [
+      "PUT",
+      "effect",
+      "DELETE",
+      "task",
+      "renewed"
+    ]
+  },
+  "current_example_sha256": "8a3edd28138c7390874b16c8376044845056c541a50ea77c8de4cd4bf5fcd252",
+  "fixture_sha256": "712590aff86d129bb88805240c24ddf3a99870ebd540a5b9d17c3f4fc3b52fa6",
+  "versions": [
+    "3.11.18",
+    "3.12.16",
+    "3.13.18",
+    "3.14.11"
+  ]
+}

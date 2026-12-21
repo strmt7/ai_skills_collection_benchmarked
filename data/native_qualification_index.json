@@ -2484,8 +2484,7 @@
       },
       "sources": [
         "artifacts/research/2026-12-20/queue-receipts/check_receipt.py",
-        "artifacts/research/2026-12-20/queue-receipts/observed.json",
-        "included/improved/skills/azure-queue-processing/examples/process.py"
+        "artifacts/research/2026-12-20/queue-receipts/observed.json"
       ]
     },
     {
@@ -4891,14 +4890,28 @@
         "sha256": "906fa3b4759321273fffa041ecf17027dd929bf150d32d90b8a748e59ca18e5b"
       },
       "sources": [
+        "included/improved/skills/azure-queue-processing/examples/restock.py"
+      ]
+    },
+    {
+      "id": "queue-visibility",
+      "review": {
+        "path": "artifacts/research/2026-12-21/queue-visibility/review.json",
+        "sha256": "a62c6bc0979a8eaa3500a606a98fd5fa5590aa2c603c66f72723cafe5702b576"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/queue-visibility/README.md",
+        "artifacts/research/2026-12-21/queue-visibility/observed.json",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json",
         "included/improved/skills/azure-queue-processing/SKILL.md",
-        "included/improved/skills/azure-queue-processing/examples/restock.py",
+        "included/improved/skills/azure-queue-processing/examples/process.py",
+        "included/improved/skills/azure-queue-processing/examples/process_async.py",
+        "tests/fixtures/check_async_queue.py",
         "tests/fixtures/check_queue_publication.py",
         "tests/skill_sdk_replay.py"
       ]
     }
   ],
-  "history_sha256": "577e3e3b940a3849c80ebb16162597a3b618ce49fce0882fe7907ccc225b9ebd"
+  "history_sha256": "d1d49cf0346b14ebfacd064f3afefaf05ab0bf17163d317e47ee59edad101e9f"
 }
