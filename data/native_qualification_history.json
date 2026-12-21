@@ -6296,7 +6296,9 @@
         "sha256": "1b5bbcbd335b99e2b9edb81980980e8eae5c8f2aee974196c2db82cdef6fd6c8"
       },
       "superseded_sources": [
-        "docs/agent-trial-protocol.md"
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tools/analyze_paired_task_outcomes.py"
       ]
     },
     {
@@ -6426,6 +6428,7 @@
       },
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
@@ -6437,6 +6440,7 @@
       },
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
@@ -6448,6 +6452,7 @@
       },
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
@@ -6593,6 +6598,7 @@
       },
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/summarize_multi_task_trials.py"
       ]
@@ -6786,7 +6792,8 @@
         "sha256": "049248259cd8652f895e080fefec0301fe5618ae39de01e75b1b5338a34b2733"
       },
       "superseded_sources": [
-        "docs/agent-trial-protocol.md"
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py"
       ]
     },
     {
@@ -7018,6 +7025,15 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/public-trial-replay/review.json",
+        "sha256": "f9b537f8a2ddb69c29a490334542af7da2b2b5109488d40890202b5d22a83c17"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md"
       ]
     }
   ]

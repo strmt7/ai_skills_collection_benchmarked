@@ -12,6 +12,7 @@ import hashlib
 import json
 from collections import Counter
 from fractions import Fraction
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -282,10 +283,13 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
         result["minimum_population_gain"] = fraction(margin)
     if minimum is not None:
         result["minimum_observed_gain"] = fraction(minimum)
-    pairs = [_comparison(tasks, plan, baseline, alpha, margin, minimum) for baseline in baselines]
+    conditions = [plan["candidate"], *baselines]
+    matched = [_matched_task(task["attempts"], conditions) for task in tasks]
+    pairs = [_comparison(matched, plan, baseline, alpha, margin, minimum) for baseline in baselines]
     if len(pairs) == 1:
         result.update(pairs[0])
     else:
+        result["joint_outcomes"] = _joint_outcomes(matched, conditions)
         result["comparisons"] = pairs
         result["both_lower_bounds_exceed_margin"] = all(pair["familywise_lower_bound_exceeds_margin"] for pair in pairs)
         if minimum is not None:
@@ -293,8 +297,60 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+_MatchedTask = dict[str, tuple[bool, str | None]]
+_SNAPSHOT_GROUPS = ("same", "different", "incomplete")
+
+
+def _matched_task(attempts: list[dict[str, Any]], conditions: list[str]) -> _MatchedTask:
+    """Bind all selected conditions to a single scored repetition before counting."""
+    matched: _MatchedTask = {}
+    repetition = None
+    for attempt in attempts:
+        name = attempt["condition"]
+        if name not in conditions:
+            continue
+        index = attempt["repetition"]
+        if name in matched or type(index) is not int or (repetition is not None and index != repetition):
+            raise ValueError("Each task requires exactly one matched attempt per compared condition")
+        repetition = index
+        if attempt["status"] not in {"task_passed", "task_failed"}:
+            raise ValueError("Unscored attempts cannot enter this analysis")
+        snapshot = attempt.get("provider_model_snapshot")
+        if snapshot is not None and (not isinstance(snapshot, str) or not snapshot.strip()):
+            raise ValueError("Invalid reported snapshot identifier")
+        matched[name] = (attempt["status"] == "task_passed", snapshot)
+    if len(matched) != len(conditions):
+        raise ValueError("Each task requires exactly one matched attempt per compared condition")
+    return matched
+
+
+def _snapshot_group(*identifiers: str | None) -> str:
+    if None in identifiers:
+        return "incomplete"
+    return "same" if len(set(identifiers)) == 1 else "different"
+
+
+def _joint_outcomes(tasks: list[_MatchedTask], conditions: list[str]) -> list[dict[str, Any]]:
+    """Partition the shared roster by passing conditions without exposing task identifiers."""
+    counts: dict[tuple[str, ...], Counter[str]] = {
+        group: Counter() for size in range(len(conditions) + 1) for group in combinations(conditions, size)
+    }
+    for task in tasks:
+        passed = tuple(name for name in conditions if task[name][0])
+        group = _snapshot_group(*(snapshot for _, snapshot in task.values()))
+        counts[passed][group] += 1
+    return [
+        {
+            "passed": list(names),
+            "tasks": groups.total(),
+            "reported_snapshots": {key: groups[key] for key in _SNAPSHOT_GROUPS},
+        }
+        for names, groups in counts.items()
+    ]
+
+
 def _comparison(
-    tasks: list[dict[str, Any]],
+    tasks: list[_MatchedTask],
     plan: dict[str, Any],
     baseline: str,
     alpha: Fraction,
@@ -308,25 +364,8 @@ def _comparison(
     net_by_snapshot: Counter[str] = Counter()
     identifiers: set[str] = set()
     for task in tasks:
-        attempts = task["attempts"]
-        left = [row for row in attempts if row["condition"] == baseline]
-        right = [row for row in attempts if row["condition"] == candidate]
-        if (
-            len(left) != 1
-            or len(right) != 1
-            or type(left[0]["repetition"]) is not int
-            or type(right[0]["repetition"]) is not int
-            or left[0]["repetition"] != right[0]["repetition"]
-        ):
-            raise ValueError("Each task requires exactly one matched attempt per compared condition")
-        first, second = left[0], right[0]
-        if first["status"] not in {"task_passed", "task_failed"} or second["status"] not in {
-            "task_passed",
-            "task_failed",
-        }:
-            raise ValueError("Unscored attempts cannot enter this analysis")
-        first_pass = first["status"] == "task_passed"
-        second_pass = second["status"] == "task_passed"
+        first_pass, first_snapshot = task[baseline]
+        second_pass, second_snapshot = task[candidate]
         outcome = (
             "both_passed"
             if first_pass and second_pass
@@ -337,21 +376,8 @@ def _comparison(
             else "neither_passed"
         )
         outcomes[outcome] += 1
-        first_snapshot = first.get("provider_model_snapshot")
-        second_snapshot = second.get("provider_model_snapshot")
-        if any(
-            value is not None and (not isinstance(value, str) or not value.strip())
-            for value in (first_snapshot, second_snapshot)
-        ):
-            raise ValueError("Invalid reported snapshot identifier")
         identifiers.update(value for value in (first_snapshot, second_snapshot) if value is not None)
-        category = (
-            "incomplete"
-            if first_snapshot is None or second_snapshot is None
-            else "same"
-            if first_snapshot == second_snapshot
-            else "different"
-        )
+        category = _snapshot_group(first_snapshot, second_snapshot)
         snapshots[category] += 1
         net_by_snapshot[category] += int(second_pass) - int(first_pass)
     uncertain = snapshots["different"] + snapshots["incomplete"]
@@ -377,9 +403,9 @@ def _comparison(
         "exact_conditional_p_value": fraction(p_value),
         "bonferroni_adjusted_p_value": fraction(adjusted),
         "reject_equal_discordance_under_assumptions": adjusted <= alpha,
-        "reported_snapshot_pairs": {key: snapshots[key] for key in ("same", "different", "incomplete")},
+        "reported_snapshot_pairs": {key: snapshots[key] for key in _SNAPSHOT_GROUPS},
         "snapshot_sensitivity": {
-            "net_wins_by_snapshot_pair": {key: net_by_snapshot[key] for key in ("same", "different", "incomplete")},
+            "net_wins_by_snapshot_pair": {key: net_by_snapshot[key] for key in _SNAPSHOT_GROUPS},
             "uncertain_pairs": uncertain,
             "lower": fraction(Fraction(matched_net - uncertain, len(tasks))),
             "upper": fraction(Fraction(matched_net + uncertain, len(tasks))),

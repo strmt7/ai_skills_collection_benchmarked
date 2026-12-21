@@ -356,6 +356,9 @@ def test_cli_revalidates_real_report_fixture_and_binds_the_plan(matched, version
         assert "both_favorable_and_margin" not in result
     if version >= 2:
         assert result["both_lower_bounds_exceed_margin"] is False
+        assert [cell["passed"] for cell in result["joint_outcomes"] if cell["tasks"]] == [
+            ["improved", "default", "karpathy"]
+        ]
         assert [pair["outcomes"]["both_passed"] for pair in result["comparisons"]] == [1, 1]
     else:
         assert result["outcomes"]["both_passed"] == 1
@@ -611,3 +614,71 @@ def test_analysis_rejects_whitespace_only_identities():
     report["tasks"][0]["attempts"][0]["provider_model_snapshot"] = " "
     with pytest.raises(ValueError, match="snapshot identifier"):
         target.analyze(report, analysis_plan())
+
+
+def three_arm_report(rows):
+    def status(passed):
+        return "task_passed" if passed else "task_failed"
+
+    report = task_report([(status(first), status(candidate)) for candidate, first, _ in rows])
+    report["condition_definitions"]["karpathy"] = {}
+    for task, (_, _, second) in zip(report["tasks"], rows, strict=True):
+        task["attempts"].append({"condition": "karpathy", "repetition": 1, "status": status(second)})
+    return report
+
+
+def test_identical_pairwise_scores_can_hide_different_shared_outcomes():
+    plan = analysis_plan(schema_version=2, minimum_population_gain=".05", second_baseline="karpathy")
+    together = [(candidate, passed, passed) for candidate, passed in itertools.product((False, True), repeat=2)]
+    apart = [(candidate, first, not second) for candidate, first, second in together]
+    shared, split = [target.analyze(three_arm_report(rows), plan) for rows in (together, apart)]
+    assert shared["comparisons"] == split["comparisons"]
+    for result, expected in [(shared, 1), (split, 0)]:
+        cells = result["joint_outcomes"]
+        assert len(cells) == 8
+        assert sum(cell["tasks"] for cell in cells) == 4
+        counts = {tuple(cell["passed"]): cell["tasks"] for cell in cells}
+        assert counts[("candidate",)] == counts[("default", "karpathy")] == expected
+        assert counts[()] == counts[("candidate", "default", "karpathy")] == expected
+        assert result["quality_superiority_established"] is False
+
+
+def test_joint_cells_preserve_snapshot_overlap_and_reconstruct_both_pairs():
+    plan = analysis_plan(
+        schema_version=3, minimum_population_gain=".1", minimum_observed_gain=".2", second_baseline="karpathy"
+    )
+    rows = [row for count, row in enumerate(itertools.product((False, True), repeat=3), 1) for _ in range(count)]
+    report = three_arm_report(rows)
+    for index, task in enumerate(report["tasks"]):
+        for attempt, snapshot in zip(
+            task["attempts"], [("a", "a", "a"), ("a", "b", "a"), (None, "b", "a")][index % 3], strict=True
+        ):
+            attempt["provider_model_snapshot"] = snapshot
+        task["attempts"].reverse()
+    result = target.analyze(report, plan)
+    cells = result["joint_outcomes"]
+    assert sum(cell["tasks"] for cell in cells) == len(rows)
+    for cell in cells:
+        groups = cell["reported_snapshots"]
+        assert sum(groups.values()) == cell["tasks"]
+        indices = [
+            i
+            for i, row in enumerate(rows)
+            if list(itertools.compress(["candidate", "default", "karpathy"], row)) == cell["passed"]
+        ]
+        assert groups == {
+            name: sum(i % 3 == k for i in indices) for k, name in enumerate(("same", "different", "incomplete"))
+        }
+    for pair in result["comparisons"]:
+        for label, (first, second) in {
+            "both_passed": (True, True),
+            "baseline_only_passed": (True, False),
+            "candidate_only_passed": (False, True),
+            "neither_passed": (False, False),
+        }.items():
+            assert pair["outcomes"][label] == sum(
+                cell["tasks"]
+                for cell in cells
+                if (pair["baseline"] in cell["passed"]) == first and ("candidate" in cell["passed"]) == second
+            )
+    assert "joint_outcomes" not in target.analyze(report, analysis_plan())

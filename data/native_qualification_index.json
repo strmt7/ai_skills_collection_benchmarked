@@ -2917,17 +2917,6 @@
       ]
     },
     {
-      "id": "snapshot-sensitivity",
-      "review": {
-        "path": "artifacts/research/2026-12-20/snapshot-sensitivity/review.json",
-        "sha256": "1b5bbcbd335b99e2b9edb81980980e8eae5c8f2aee974196c2db82cdef6fd6c8"
-      },
-      "sources": [
-        "tests/test_analyze_paired_task_outcomes.py",
-        "tools/analyze_paired_task_outcomes.py"
-      ]
-    },
-    {
       "id": "book-wire-encoding",
       "review": {
         "path": "artifacts/research/2026-12-20/book-wire-encoding/review.json",
@@ -4228,7 +4217,6 @@
         "sha256": "f9b537f8a2ddb69c29a490334542af7da2b2b5109488d40890202b5d22a83c17"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
         "tests/test_trial_publication.py",
         "artifacts/agent-trials/development-v2-redaction.json"
       ]
@@ -4310,7 +4298,19 @@
         "tools/grade_swe_skills_submission.py",
         "tools/qualify_native_trial_boundary.py"
       ]
+    },
+    {
+      "id": "paired-overlap",
+      "review": {
+        "path": "artifacts/research/2026-12-21/paired-overlap/review.json",
+        "sha256": "2a28a8eaf220a7d17287e29a6755d585b8f47126c9869ebc2e438b4c934442d2"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tools/analyze_paired_task_outcomes.py"
+      ]
     }
   ],
-  "history_sha256": "f7d8118370f987cacfd2ebf86e57ab35ccb1e49d956dacfb7473fe52c052e075"
+  "history_sha256": "3ebe8b3fd918fa9b27a0795c1484617b2db34a66310f8fa70c6ae62013ca1cce"
 }

@@ -713,6 +713,20 @@ control invalidates the analysis. Check `both_lower_bounds_exceed_margin`
 for the joint criterion. Exit zero means the analysis ran successfully,
 including when the criterion is false.
 
+Use `joint_outcomes` to see where the two comparisons overlap. Each task
+appears once in one of eight rows. The `passed` list names every condition
+that succeeded. An empty list means all three failed. A candidate alone
+means it solved a task both controls missed. Both controls without the
+candidate identify a regression against both. Two controls can each miss
+half the tasks yet miss completely different halves, so read these counts
+directly instead of adding the two pairwise win counts.
+
+Within each row, `reported_snapshots` counts tasks with three matching
+identifiers (`same`), three present identifiers with at least one difference (`different`),
+or any missing identifier (`incomplete`). These descriptive counts preserve
+the entire roster. They neither authenticate model identity nor add
+statistical tests or change the decision thresholds.
+
 To require the combined rule from the power planner, set
 `"schema_version": 3`, keep `minimum_population_gain` and add
 `"minimum_observed_gain": "0.15"` before collecting results. Use the same

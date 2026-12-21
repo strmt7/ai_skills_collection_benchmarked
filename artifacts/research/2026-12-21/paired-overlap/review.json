@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "59c1ea9a14af4fc209a7ea739f9ed632c3b8e39a9b194290c6a8cf29f9cf789f"
+    },
+    {
+      "path": "tests/test_analyze_paired_task_outcomes.py",
+      "sha256": "8079a63c68fc2248c1f5a2dcbb3610ef2629b0b91378f3b7399a02d8d15902a1"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "sha256": "0008a875759fecfe8ef77ff072523d61165f820a359aa463064e3cdeb0820749"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "463a51a82fa64efd50f2c32d86d7eb1c2838a90b",
+  "model_invocations": 0,
+  "tests": [
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_summarize_multi_task_trials.py",
+    "tests/test_summarize_agent_trials.py"
+  ],
+  "windows": {
+    "passed": 440
+  },
+  "linux": {
+    "passed": 439,
+    "skipped": 1
+  },
+  "scope": "The two-control summary partitions scored tasks into all eight pass combinations. For every unordered multiset of one through four tasks drawn from these combinations, both test directions preserved all previous fields after removing joint_outcomes (988 synthetic comparisons). The new cells recover the original paired counts. These checks do not measure skill efficacy."
+}
