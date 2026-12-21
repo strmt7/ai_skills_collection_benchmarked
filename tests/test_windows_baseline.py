@@ -75,6 +75,13 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
     for case in (
         "empty",
         *malformed,
+        "early-outside",
+        "early-prompt",
+        "early-drift",
+        "early-mixed",
+        "early-status",
+        "early-missing",
+        "early-error",
         "capture-native",
         "capture-rpc",
         "capture-rpc-denied",
@@ -145,6 +152,12 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
         output = summary.read_bytes() if summary.is_file() else b""
         assert b"private-host" not in process.stdout + process.stderr + output
         assert process.returncode == int(case != "empty"), case
+        if case.startswith("early-"):
+            assert (tmp_path / f"early-{case}").is_file()
+            assert not (tmp_path / f"captured-{case}").exists()
+            assert not (tmp_path / f"discovered-{case}").exists()
+            if case == "early-outside":
+                assert b"Outside skills detected before context capture" in process.stderr
         if case in malformed:
             assert b"Malformed anonymous evidence" in process.stderr, case
             assert (tmp_path / f"discovered-{case}").is_file()
@@ -157,7 +170,7 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
         }:
             assert not (tmp_path / f"discovered-{case}").exists()
         if case == "capture-native":
-            assert b"Native command exit 0xC0000142" in output and b"Discovery was not run" in output
+            assert b"Native command exit 0xC0000142" in output and b"Request qualification was not run" in output
         elif case in {"capture-rpc", "capture-rpc-denied", "capture-rpc-unknown"}:
             category = {
                 "capture-rpc": b"internal error",
@@ -165,7 +178,9 @@ def test_discovery_step_rejects_bad_evidence_without_printing_private_data(tmp_p
                 "capture-rpc-unknown": b"unclassified",
             }[case]
             diagnostic = b"Native command RPC failure (" + category + b")"
-            assert diagnostic in output and diagnostic in process.stdout and b"Discovery was not run" in output
+            assert (
+                diagnostic in output and diagnostic in process.stdout and b"Request qualification was not run" in output
+            )
             assert b"4294967295" not in process.stdout + process.stderr + output
         elif case == "capture-other":
             assert b"Failed context checks 1" in output and b"Native command exit" not in output

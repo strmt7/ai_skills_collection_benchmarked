@@ -2515,10 +2515,7 @@
         "sha256": "749e9a44a65a71cb3b72c172b38e520178aebe4147c02216909f51c47fcd4f16"
       },
       "sources": [
-        ".github/workflows/windows-baseline.yml",
-        "tests/fixtures/baseline_console.ps1",
         "tests/test_gitleaks_history_gate.py",
-        "tests/test_windows_baseline.py",
         "tools/check_gitleaks_history.py"
       ]
     },
@@ -4154,17 +4151,6 @@
       ]
     },
     {
-      "id": "activation-messages",
-      "review": {
-        "path": "artifacts/research/2026-12-21/activation-messages/review.json",
-        "sha256": "aa1789ca3c62228dd458083d46d5061ff8d27fb42564ae7fb86233a9741f0805"
-      },
-      "sources": [
-        "tests/test_skill_inventory.py",
-        "tools/qualify_skill_inventory.py"
-      ]
-    },
-    {
       "id": "files-namespace",
       "review": {
         "path": "artifacts/research/2026-12-21/files-namespace/review.json",
@@ -4228,12 +4214,26 @@
         "sha256": "2cf6351667f2539215110bf046acec1ddf7051d21df421fa196232e6412419c5"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "tools/_trial_rpc.py",
         "tools/qualify_trial_context.py",
         "tests/test_qualify_trial_context.py"
       ]
+    },
+    {
+      "id": "worker-preflight",
+      "review": {
+        "path": "artifacts/research/2026-12-21/worker-preflight/review.json",
+        "sha256": "091ebb0fd0b77e6197ebe2e9ade3ae568e7f003d942555b83932e0ad1faa963f"
+      },
+      "sources": [
+        ".github/workflows/windows-baseline.yml",
+        "docs/native-benchmark-controller.md",
+        "tests/fixtures/baseline_console.ps1",
+        "tests/test_skill_inventory.py",
+        "tests/test_windows_baseline.py",
+        "tools/qualify_skill_inventory.py"
+      ]
     }
   ],
-  "history_sha256": "3b70ad2b942e703cb0af95f513e8469eae87086021be78ab5b3f42f87edf7528"
+  "history_sha256": "ce183763f20958979d5e9dfba8e04901259bfb376453cca3a643050d6dfd880b"
 }

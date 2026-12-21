@@ -6841,7 +6841,29 @@
       "superseded_sources": [
         ".github/workflows/windows-baseline.yml",
         "docs/native-benchmark-controller.md",
+        "tests/test_skill_inventory.py",
+        "tests/test_windows_baseline.py",
+        "tools/qualify_skill_inventory.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/private-workflow-diagnostics/review.json",
+        "sha256": "749e9a44a65a71cb3b72c172b38e520178aebe4147c02216909f51c47fcd4f16"
+      },
+      "superseded_sources": [
+        ".github/workflows/windows-baseline.yml",
+        "tests/fixtures/baseline_console.ps1",
         "tests/test_windows_baseline.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/control-stream/review.json",
+        "sha256": "2cf6351667f2539215110bf046acec1ddf7051d21df421fa196232e6412419c5"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md"
       ]
     }
   ]

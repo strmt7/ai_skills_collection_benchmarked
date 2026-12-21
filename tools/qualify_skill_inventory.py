@@ -659,6 +659,19 @@ def qualify(qualification: Path, *, discovery_only: bool = False, require_empty:
             raise ContextSourcesChanged("Recapture the anonymous context with the current tools")
         raise ValueError("Native context qualification did not pass")
     cli, python, git = (Path(admission[key]).resolve(strict=True) for key in ("cli", "python", "git"))
+    report = _run_inventory(cli, python, git, discovery_only=discovery_only, require_empty=require_empty)
+    if digest(record) != initial or digest(Path(__file__)) != controller or not check(qualification)["ok"]:
+        raise ValueError("Runtime evidence changed")
+    return {
+        **report,
+        "cli_sha256": admission["cli_sha256"],
+        "context_sha256": initial,
+        "controller_sha256": controller,
+    }
+
+
+def _run_inventory(cli: Path, python: Path, git: Path, *, discovery_only: bool, require_empty: bool) -> dict[str, Any]:
+    """Run the same private discovery transaction before and after context qualification."""
     with tempfile.TemporaryDirectory(prefix="skill-inventory-") as raw:
         scratch = Path(raw).resolve(strict=True)
         workspace = scratch / "Fixture Ω"
@@ -685,13 +698,8 @@ def qualify(qualification: Path, *, discovery_only: bool = False, require_empty:
         else:
             report = exercise_requests(context, scratch, original)
         report["empty_discovery_required"] = discovery_only or require_empty
-    if (
-        scratch.exists()
-        or digest(record) != initial
-        or digest(Path(__file__)) != controller
-        or not check(qualification)["ok"]
-    ):
-        raise ValueError("Runtime evidence changed or fixture cleanup failed")
+    if scratch.exists():
+        raise ValueError("Inventory fixture cleanup failed")
     return {
         **report,
         "initial_discovery_empty": not original.outside,
@@ -700,10 +708,26 @@ def qualify(qualification: Path, *, discovery_only: bool = False, require_empty:
         "discovered_outside_watched_trees": len(original.outside),
         "outside_by_scope": original.outside_counts(),
         "outside_enabled_before_controls": len(original.outside_enabled),
-        "cli_sha256": admission["cli_sha256"],
-        "context_sha256": initial,
-        "controller_sha256": controller,
     }
+
+
+def _pinned_cli_digest() -> str:
+    pin = strict_json((Path(__file__).resolve().parents[1] / "toolchains/bootstrap/codex.json").read_bytes())
+    return pin["files"][pin["executable"]]["sha256"]
+
+
+def _preflight(cli: Path, python: Path, git: Path) -> dict[str, Any]:
+    """Reject contaminated workers before running any prompt or command controls."""
+    inputs = (cli, python, git, Path(__file__))
+    if any(not item.is_absolute() or not item.is_file() for item in inputs):
+        raise ValueError("Preflight requires absolute runtime file paths")
+    identities = tuple(map(digest, inputs))
+    if identities[0] != _pinned_cli_digest():
+        raise ValueError("Unexpected preflight client")
+    report = _run_inventory(cli, python, git, discovery_only=True, require_empty=False)
+    if tuple(map(digest, inputs)) != identities:
+        raise ValueError("Preflight runtime changed")
+    return {**report, "mode": "preflight", "cli_sha256": identities[0], "controller_sha256": identities[-1]}
 
 
 def signin_home_observations(home: Path) -> list[str]:
@@ -723,7 +747,15 @@ def build_parser() -> argparse.ArgumentParser:
         Parser for this local control.
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--qualification", required=True, type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--qualification", type=Path)
+    source.add_argument(
+        "--preflight",
+        type=Path,
+        nargs=3,
+        metavar=("CLI", "PYTHON", "GIT"),
+        help="Screen a worker with absolute executable paths and no prompts. Cannot qualify a baseline.",
+    )
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument(
         "--check-discovery",
@@ -764,15 +796,20 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.preflight and (args.signin_home or args.require_empty or args.check_discovery or args.diagnose_suppression):
+        parser.error("--preflight cannot be combined with qualification or profile checks")
     if args.signin_home and not args.check_discovery:
         parser.error("--signin-home requires --check-discovery")
     try:
         before = signin_home_observations(args.signin_home) if args.signin_home else None
-        report = qualify(
-            args.qualification.resolve(strict=True),
-            discovery_only=args.check_discovery,
-            require_empty=not (args.check_discovery or args.diagnose_suppression),
-        )
+        if args.preflight:
+            report = _preflight(*args.preflight)
+        else:
+            report = qualify(
+                args.qualification.resolve(strict=True),
+                discovery_only=args.check_discovery,
+                require_empty=not (args.check_discovery or args.diagnose_suppression),
+            )
         if before is not None:
             if signin_home_observations(args.signin_home) != before:
                 raise InventoryChanged("Profile observations changed during discovery")
@@ -787,6 +824,8 @@ def main(argv: list[str] | None = None) -> int:
         }
     if report["ok"]:
         message = "Discovery empty" if args.check_discovery else "Skill inventory controls passed"
+        if args.preflight:
+            message = "Preflight empty. Full context and request checks remain required."
         if args.diagnose_suppression:
             message = "Suppression diagnostic passed. Baseline eligibility remains unverified."
         status = 0

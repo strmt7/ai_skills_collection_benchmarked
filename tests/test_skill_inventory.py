@@ -919,9 +919,10 @@ def test_suppression_error_keeps_private_paths_out_of_reports(tmp_path, monkeypa
 
 
 @pytest.mark.parametrize("case", ["empty", "enabled", "disabled", "missed", "drift", "error", "collision"])
-@pytest.mark.parametrize("mode", [[], ["--check-discovery"], ["--require-empty"]])
+@pytest.mark.parametrize("mode", [[], ["--check-discovery"], ["--require-empty"], ["--preflight"]])
 def test_discovery_checks_three_native_listings_before_requests(tmp_path, monkeypatch, capsys, case, mode):
-    strict = "--check-discovery" not in mode
+    early = "--preflight" in mode
+    strict = not early and "--check-discovery" not in mode
     private = "private-external-skill"
     qualification = {k: str(tmp_path) for k in ("cli", "python", "git")}
     qualification["cli_sha256"] = "a" * 64
@@ -967,7 +968,14 @@ def test_discovery_checks_three_native_listings_before_requests(tmp_path, monkey
         return {"mode": "requests", "ok": True}
 
     monkeypatch.setattr(probe, "exercise_requests", requests)
-    code = probe.main(["--qualification", str(tmp_path), *mode, "--json"])
+    if early:
+        fake = tmp_path / "fake"
+        fake.write_bytes(b"fixture")
+        monkeypatch.setattr(probe, "_pinned_cli_digest", lambda: probe.digest(fake))
+        monkeypatch.setattr(probe, "check", lambda *_: pytest.fail("Preflight needs no context record"))
+        code = probe.main(["--preflight", str(fake), str(fake), str(fake), "--json"])
+    else:
+        code = probe.main(["--qualification", str(tmp_path), *mode, "--json"])
     output = capsys.readouterr().out
     assert private not in output and str(tmp_path.name) not in output
     report = json.loads(output)
@@ -980,7 +988,11 @@ def test_discovery_checks_three_native_listings_before_requests(tmp_path, monkey
         assert code == (0 if case == "empty" else 3)
         assert report["empty_discovery_required"] is True
         assert report["initial_discovery_empty"] is (case == "empty")
-        if strict and case == "empty":
+        if early:
+            assert report["mode"] == "preflight"
+            assert report["prompt_requests"] == 0
+            assert "context_sha256" not in report and "matched_requests" not in report
+        elif strict and case == "empty":
             assert report["mode"] == "requests"
             assert report["observed_fixture_entrypoints"] == 3 and "prompt_requests" not in report
         else:
@@ -1248,3 +1260,42 @@ def test_discovery_checks_each_fixture_description(tmp_path, monkeypatch, change
     monkeypatch.setattr(probe, "skill_inventory_control", reload)
     with pytest.raises(probe.InventoryChanged, match="description") if change != "none" else nullcontext():
         probe.install_fixtures(ctx, tmp_path, original)
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        ["--qualification", "missing"],
+        ["--check-discovery"],
+        ["--require-empty"],
+        ["--diagnose-suppression"],
+        ["--signin-home", "unused"],
+    ],
+)
+def test_preflight_cannot_claim_qualification_or_open_signin(extra):
+    with pytest.raises(SystemExit) as exc:
+        probe.main(["--preflight", "cli", "python", "git", *extra])
+    assert exc.value.code == 2
+
+
+def test_preflight_stops_before_launch_on_unpinned_client(tmp_path, monkeypatch, capsys):
+    fake = tmp_path / "fake"
+    fake.write_bytes(b"fixture")
+    monkeypatch.setattr(probe, "initialize_fixture", lambda *_: pytest.fail("Unexpected launch"))
+    assert probe.main(["--preflight", str(fake), str(fake), str(fake), "--json"]) == 1
+    assert json.loads(capsys.readouterr().out)["error"] == "ValueError"
+
+
+def test_preflight_rejects_runtime_replacement_after_discovery(tmp_path, monkeypatch):
+    cli, python, git = (tmp_path / name for name in ("cli", "python", "git"))
+    for path in (cli, python, git):
+        path.write_bytes(b"fixture")
+    monkeypatch.setattr(probe, "_pinned_cli_digest", lambda: probe.digest(cli))
+
+    def replacement(*args, **kwargs):
+        git.write_bytes(b"changed")
+        return {"ok": True}
+
+    monkeypatch.setattr(probe, "_run_inventory", replacement)
+    with pytest.raises(ValueError, match="runtime changed"):
+        probe._preflight(cli, python, git)

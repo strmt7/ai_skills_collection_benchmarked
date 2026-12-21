@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/windows-baseline.yml",
+      "sha256": "9ddbc3a52cb2a242271e0b2ca042593c031ef2635abb3b9db2a5bc98fbb43eb7"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "924365b20d5195108b8959e3f0935fd272e82221b8810400eac444e3b004f228"
+    },
+    {
+      "path": "tests/fixtures/baseline_console.ps1",
+      "sha256": "0c04fea3149cb105714ef152fa1d67124cf4bbfd3de167a196d60b31f1e74278"
+    },
+    {
+      "path": "tests/test_skill_inventory.py",
+      "sha256": "ea0cfb5d15927de415b84623200aa66d8eba5b4784da872a9adfc461007e23ba"
+    },
+    {
+      "path": "tests/test_windows_baseline.py",
+      "sha256": "9980bf39d344da7c53094673afc2d920165e476cea6b3c6d8473711d3b1c95fe"
+    },
+    {
+      "path": "tools/qualify_skill_inventory.py",
+      "sha256": "6584b22e23380252006089cb5630184808e8166c355698db1724aadae42ad5d1"
+    }
+  ],
+  "artifacts": {},
+  "windows": {
+    "passed": 320,
+    "tests": [
+      "tests/test_qualify_trial_context.py",
+      "tests/test_skill_inventory.py",
+      "tests/test_trial_rpc.py",
+      "tests/test_trial_context.py",
+      "tests/test_windows_baseline.py"
+    ],
+    "cli_version": "0.179.0",
+    "preflight_exit": 3,
+    "qualified_discovery_exit": 3,
+    "fixture_entrypoints": 3,
+    "initial_discovery_empty": false,
+    "prompt_requests": 0,
+    "model_inferences": 0
+  },
+  "linux": {
+    "passed": 289,
+    "skipped": 28,
+    "tests": [
+      "tests/test_qualify_trial_context.py",
+      "tests/test_skill_inventory.py",
+      "tests/test_trial_rpc.py",
+      "tests/test_trial_context.py"
+    ]
+  },
+  "scope": "The documented launcher and the pinned client rejected outside skills before prompts. Context-bound discovery independently agreed. The synthetic workflow tested clean and failing paths. No hosted outcome, authenticated run or model gain is inferred."
+}

@@ -1390,7 +1390,39 @@ captures a model-free context and checks discovery without a sign-in.
 The summary reports the revision, digests and counts. Raw requests
 stay on the disposable runner.
 
-If the anonymous context fails, discovery does not run. The job reports the
+#### Screen a worker before context capture
+
+Check worker suitability before preparing any benchmark tasks. Use the same
+verified runtimes as the context capture. This example obtains their absolute
+paths from the development launcher.
+
+```powershell
+$client = ./dev.ps1 codex | ConvertFrom-Json
+if ($LASTEXITCODE -or !$client.ready) { throw "Codex setup failed" }
+$lookup = 'import json,os,sys; print(json.dumps([sys._base_executable,os.environ["AI_SKILLS_GIT"]]))'
+$python, $git = ./dev.ps1 python -c $lookup | ConvertFrom-Json
+if ($LASTEXITCODE) { throw "Runtime lookup failed" }
+./dev.ps1 python tools/qualify_skill_inventory.py --preflight $client.cli $python $git --json
+if ($LASTEXITCODE -eq 3) { throw "Use a clean Windows worker. Leave personal files intact." }
+if ($LASTEXITCODE) { throw "Worker discovery could not be verified." }
+```
+
+Preflight runs three anonymous listings, with temporary guides present only
+during the middle listing. It checks the CLI pin and executable digests,
+sends no prompts and produces no context or admission record. A clean
+preflight permits the next check only. The workflow still requires a fresh
+context and repeats discovery before its request controls.
+
+#### Interpret context failures
+
+The [pinned Codex client](https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/mxc-sandbox/src/availability.rs)
+probes the Windows process container API. The [corresponding SDK support table](https://github.com/microsoft/mxc/blob/c66201839d63cae2239db5e92f1f1d6076cf5181/docs/backends/process-container/os-version-support.md)
+lists Windows 11 builds. The [hosted run](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/50770392356)
+used Windows Server 2025 and failed at native command execution. The table
+alone cannot diagnose that failure. For local trials, verify both discovery
+and execution on the intended Windows x64 worker.
+
+If the anonymous context fails, request qualification stops. The job reports the
 number of failed checks. A failed native command with a process result can
 report a Windows exit code. An RPC failure can occur before a process returns
 a status. In that case the job reports a fixed category. An internal error
@@ -1412,7 +1444,7 @@ A pass requires an empty starting inventory, discovery of three temporary
 guides and restoration of the starting inventory. An outside entry fails
 the job even when disabled. In that case the inventory check sends no requests.
 
-On an empty worker, the same temporary context continues with scripted local
+After context qualification and another empty inventory, the job uses scripted local
 responses. The job checks six matched requests within 18 sessions, including
 positive controls, temporary changes in four skill roots and changes to both
 instruction filenames. Missing controls or an ordinary diagnostic run fail the

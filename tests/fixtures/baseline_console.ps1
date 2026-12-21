@@ -9,7 +9,38 @@ if ($args[1] -eq '-c') {
     '["python","root","git"]'
     exit 0
 }
+if ($args[1] -eq 'tools/qualify_skill_inventory.py' -and $args -contains '--preflight') {
+    if (($args -join ' ') -cne 'python tools/qualify_skill_inventory.py --preflight cli python git --json') {
+        throw 'Unexpected preflight arguments'
+    }
+    New-Item -ItemType File -Path "early-$env:CASE" | Out-Null
+    $initial = @{
+        ok=$true; mode='preflight'; empty_discovery_required=$true; model_inferences=0
+        complete_trial_boundary_qualified=$false; prompt_requests=0; observed_fixture_entrypoints=3
+        initial_discovery_empty=$true; discovered_outside_watched_trees=0; cli_sha256=$cli
+        controller_sha256=(Get-FileHash tools/qualify_skill_inventory.py).Hash.ToLowerInvariant()
+        outside_by_scope=@{user=0;repo=0}; outside_enabled_before_controls=0
+        private='private-host'
+    }
+    $status = 0
+    switch ($env:CASE) {
+        'early-outside' {
+            $initial.ok=$false; $initial.initial_discovery_empty=$false
+            $initial.discovered_outside_watched_trees=1; $initial.outside_by_scope.user=1; $status=3
+        }
+        'early-prompt' { $initial.prompt_requests=1 }
+        'early-drift' { $initial.controller_sha256='private-host' }
+        'early-mixed' { $initial.context_sha256='private-host' }
+        'early-status' { $status=3 }
+        'early-missing' { $initial.observed_fixture_entrypoints=2 }
+        'early-error' { $status=1 }
+    }
+    $initial | ConvertTo-Json
+    exit $status
+}
 if ($args[1] -eq 'tools/qualify_trial_context.py') {
+    if (!(Test-Path "early-$env:CASE")) { throw 'Missing preflight' }
+    New-Item -ItemType File -Path "captured-$env:CASE" | Out-Null
     $out = $args[[array]::IndexOf($args, '--output')+1]
     New-Item -ItemType Directory -Path $out | Out-Null
     'synthetic-context' | Set-Content (Join-Path $out 'qualification.json')

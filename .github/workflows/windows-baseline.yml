@@ -136,6 +136,45 @@ jobs:
           if ($LASTEXITCODE) { throw 'Runtime lookup failed' }
           try { $python, $pythonRoot, $git = $paths | ConvertFrom-Json }
           catch { throw 'Malformed runtime lookup' }
+          function Assert-Discovery($report, $status) {
+            Assert-AnonymousEvidence $report
+            if ($report.mode -isnot [string] -or $report.empty_discovery_required -isnot [bool] -or
+                !$report.empty_discovery_required -or
+                $report.controller_sha256 -isnot [string] -or $report.controller_sha256 -cne $controllerHash -or
+                $report.initial_discovery_empty -isnot [bool] -or $report.observed_fixture_entrypoints -isnot [long] -or
+                $report.observed_fixture_entrypoints -ne 3 -or $report.discovered_outside_watched_trees -isnot [long] -or
+                $report.discovered_outside_watched_trees -lt 0) {
+              throw 'Invalid discovery evidence'
+            }
+            $scope = $report.outside_by_scope
+            $total = $report.discovered_outside_watched_trees
+            $enabled = $report.outside_enabled_before_controls
+            if ($scope -isnot [System.Collections.IDictionary] -or $scope.Count -ne 2 -or
+                $scope.user -isnot [long] -or $scope.repo -isnot [long] -or
+                $scope.user -lt 0 -or $scope.repo -lt 0 -or $scope.user -gt $total -or
+                $scope.repo -ne ($total - $scope.user) -or
+                $enabled -isnot [long] -or $enabled -lt 0 -or $enabled -gt $total) {
+              throw 'Inconsistent outside skill counts'
+            }
+            # Disabled entries still invalidate the baseline.
+            $empty = $total -eq 0
+            if ($empty -ne $report.initial_discovery_empty -or $empty -ne $report.ok -or $empty -ne ($status -eq 0)) {
+              throw 'Inconsistent discovery evidence'
+            }
+          }
+          $controllerHash = (Get-FileHash tools/qualify_skill_inventory.py).Hash.ToLowerInvariant()
+          $early = ./dev.ps1 python tools/qualify_skill_inventory.py --preflight $cli.cli $python $git --json
+          $earlyStatus = $LASTEXITCODE
+          if ($earlyStatus -notin 0,3) { throw 'Worker discovery preflight failed' }
+          $initial = Read-EvidenceObject $early
+          Assert-Discovery $initial $earlyStatus
+          if ($initial.mode -cne 'preflight' -or $initial.prompt_requests -isnot [long] -or
+              $initial.prompt_requests -ne 0 -or $initial.Contains('context_sha256') -or
+              $initial.Contains('matched_requests') -or $initial.Contains('distinct_sessions')) {
+            throw 'Invalid preflight evidence'
+          }
+          if (!$initial.ok) { throw 'Outside skills detected before context capture' }
+          Write-Host 'Preflight verified three temporary guides and an empty starting inventory. No prompts sent.'
           $capture = ./dev.ps1 python tools/qualify_trial_context.py --cli $cli.cli --python $python --git $git `
             --readable-root $cli.readable_root --readable-root $pythonRoot --output $output --json
           $captureStatus = $LASTEXITCODE
@@ -153,7 +192,7 @@ jobs:
             throw 'Contradictory context controls'
           }
           if ($failed) {
-            $summary = @("## Windows baseline stopped", "Failed context checks $failed. Discovery was not run.")
+            $summary = @("## Windows baseline stopped", "Failed context checks $failed. Request qualification was not run.")
             if (!$context.checks.native_command) { $summary += Get-NativeDiagnostic $context }
             Write-Host ($summary[1..($summary.Count - 1)] -join " ")
             $summary -join "`n`n" | Add-Content -LiteralPath $env:GITHUB_STEP_SUMMARY
@@ -164,32 +203,14 @@ jobs:
           if ($status -notin 0,3) { throw 'Anonymous inventory or request controls failed' }
           $report = Read-EvidenceObject $screen
           $contextHash = (Get-FileHash (Join-Path $output 'qualification.json')).Hash.ToLowerInvariant()
-          $controllerHash = (Get-FileHash tools/qualify_skill_inventory.py).Hash.ToLowerInvariant()
-          Assert-AnonymousEvidence $report
-          if ($report.mode -isnot [string] -or $report.empty_discovery_required -isnot [bool] -or
-              !$report.empty_discovery_required -or
-              $report.context_sha256 -isnot [string] -or $report.context_sha256 -cne $contextHash -or
-              $report.controller_sha256 -isnot [string] -or $report.controller_sha256 -cne $controllerHash -or
-              $report.initial_discovery_empty -isnot [bool] -or $report.observed_fixture_entrypoints -isnot [long] -or
-              $report.observed_fixture_entrypoints -ne 3 -or $report.discovered_outside_watched_trees -isnot [long] -or
-              $report.discovered_outside_watched_trees -lt 0) {
-            throw 'Invalid discovery evidence'
+          Assert-Discovery $report $status
+          if ($report.context_sha256 -isnot [string] -or $report.context_sha256 -cne $contextHash) {
+            throw 'Unexpected context digest'
           }
           $scope = $report.outside_by_scope
           $total = $report.discovered_outside_watched_trees
           $enabled = $report.outside_enabled_before_controls
-          if ($scope -isnot [System.Collections.IDictionary] -or $scope.Count -ne 2 -or
-              $scope.user -isnot [long] -or $scope.repo -isnot [long] -or
-              $scope.user -lt 0 -or $scope.repo -lt 0 -or $scope.user -gt $total -or
-              $scope.repo -ne ($total - $scope.user) -or
-              $enabled -isnot [long] -or $enabled -lt 0 -or $enabled -gt $total) {
-            throw 'Inconsistent outside skill counts'
-          }
-          # Disabled entries still invalidate the baseline.
-          $empty = $total -eq 0
-          if ($empty -ne $report.initial_discovery_empty -or $empty -ne $report.ok -or $empty -ne ($status -eq 0)) {
-            throw 'Inconsistent discovery evidence'
-          }
+          $empty = $report.initial_discovery_empty
           if (!$empty) {
             if ($report.mode -cne 'discovery' -or $report.prompt_requests -isnot [long] -or
                 $report.prompt_requests -ne 0 -or $report.Contains('matched_requests') -or
