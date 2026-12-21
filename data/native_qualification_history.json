@@ -7449,6 +7449,16 @@
         "docs/development.md",
         "tests/skill_cli_replay.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/portable-preflight/review.json",
+        "sha256": "f3bccf89729404b9bcbbc6cf1e9ce65c8425b86c8d9c409d1f8dfc8fa227ca80"
+      },
+      "superseded_sources": [
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ]
 }

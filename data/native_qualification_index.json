@@ -4426,17 +4426,6 @@
       ]
     },
     {
-      "id": "portable-preflight",
-      "review": {
-        "path": "artifacts/research/2026-12-21/portable-preflight/review.json",
-        "sha256": "f3bccf89729404b9bcbbc6cf1e9ce65c8425b86c8d9c409d1f8dfc8fa227ca80"
-      },
-      "sources": [
-        "tests/test_package_skills.py",
-        "tools/package_skills.py"
-      ]
-    },
-    {
       "id": "pr-writing",
       "review": {
         "path": "artifacts/research/2026-12-21/pr-writing/review.json",
@@ -4739,7 +4728,18 @@
         "included/improved/skills/bash-script-validator-current/scripts/has-record.sh",
         "tests/skill_cli_replay.py"
       ]
+    },
+    {
+      "id": "package-resource-batches",
+      "review": {
+        "path": "artifacts/research/2026-12-21/package-resource-batches/review.json",
+        "sha256": "0c79446cea9a34a0a053a89b3a44a7b1f92747440014120b694174190fcd348e"
+      },
+      "sources": [
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "caba1f3d0201e3feb3804dc54a4ace7ecfe7aba029589479955442fec0e887a1"
+  "history_sha256": "84cdfd42e089cb6a3b5ecea90d4d4cbd0e47b8e19f1e4cf45df49c3f0a58ac0e"
 }

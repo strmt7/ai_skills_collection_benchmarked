@@ -626,6 +626,36 @@ def test_portable_selection_refuses_duplicate_ids_even_across_roots():
         package_skills._portable_selection({"manifest_version": 1, "skills": rows})
 
 
+@pytest.mark.parametrize("maintained", [False, True])
+def test_export_batches_runtime_with_skills_without_changing_archive(
+    published_source, tmp_path, monkeypatch, maintained
+):
+    if maintained:
+        _maintained_fixture(published_source)
+    calls = []
+    snapshot = package_skills.snapshot
+
+    def observe(root, revision, *paths, **kwargs):
+        calls.append(paths)
+        yield from snapshot(root, revision, *paths, **kwargs)
+
+    monkeypatch.setattr(package_skills, "snapshot", observe)
+    combined = tmp_path / "combined.zip"
+    split = tmp_path / "split.zip"
+    options = dict(maintained=maintained, library=True, linux_cocoindex=True)
+    package_skills.export(published_source, [ENTRY["id"]], combined, **options)
+    runtime = sorted(
+        (*package_skills.RUNTIME_PATHS, *package_skills.LINUX_COCOINDEX_PATHS, *library_layout.SEARCH_FILES)
+    )
+    skills = [OVERLAY] if maintained else [ENTRY["mirrored_path"], ENTRY["agent_ready_path"]]
+    assert tuple(runtime + skills) in calls
+    calls.clear()
+    monkeypatch.setattr(package_skills, "MAX_GIT_PATH_BYTES", sum(len(path.encode()) + 3 for path in runtime))
+    package_skills.export(published_source, [ENTRY["id"]], split, **options)
+    assert tuple(runtime) in calls and tuple(skills) in calls
+    assert split.read_bytes() == combined.read_bytes()
+
+
 def test_layout_preflight_finds_missing_runtime_in_index_only(published_source):
     _maintained_fixture(published_source)
     ids = [ENTRY["id"]]

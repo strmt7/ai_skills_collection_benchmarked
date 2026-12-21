@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "2f8e724413ef5db82afe7a712621d0796569cc1db7a786f2f24d18ce65a3c75d"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "465f48b15e67fbf01b7f27da132d3ef3177ce4969779416434a122e5685107b4"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "c6207ceb7fa2cf3a5c06f52be13afcfe0bb151e5",
+  "model_invocations": 0,
+  "checks": [
+    "Windows passed 229 packaging tests with one POSIX-only skip. Linux passed all 230 under Python 3.14. Ruff and mypy passed on the changed modules.",
+    "Forced separate runtime and skill reads at the Git argument boundary for both original and maintained libraries with Linux support. Each ZIP matched the combined read byte for byte.",
+    "Compared the first two portable catalog IDs in five exports against the previous revision on the same committed inputs. Direct and Linux library exports matched for both variants, as did the inline maintained export. Each comparison matched the full report and ZIP SHA-256. Git invocations fell from 13 to 11 for originals and from 12 to 10 for maintained exports."
+  ],
+  "scope": "Packaging correctness and Git process counts for the tested selections. No model evaluation or general timing claim."
+}

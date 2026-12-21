@@ -17,7 +17,7 @@ import zipfile
 from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager, nullcontext
 from io import BufferedReader
-from itertools import islice
+from itertools import chain, islice
 from pathlib import Path, PurePosixPath
 from typing import Any
 
@@ -403,8 +403,16 @@ def _mirror_path(entry: dict[str, Any]) -> str:
     return mirror
 
 
+def _resource_stream(
+    root: Path, revision: str, runtime: tuple[str, ...], groups: Iterable[tuple[str, ...]]
+) -> Iterator[tuple[str, str, str, bytes]]:
+    """Share the first Git batch with runtime files while preserving ZIP order and path budgets."""
+    for paths in _path_batches(chain(((name,) for name in runtime), groups)):
+        yield from snapshot(root, revision, *paths, ordered=True)
+
+
 def _mirror_stream(
-    root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
+    root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]], runtime: tuple[str, ...] = ()
 ) -> Iterator[tuple[str, str, str, bytes]]:
     """Read each mirror followed by its wrapper in bounded Git argument groups."""
     groups = []
@@ -414,8 +422,7 @@ def _mirror_stream(
         if entry["agent_ready_path"] != wrapper:
             raise ValueError(f"Agent-ready path differs from the canonical catalog route: {entry['id']}")
         groups.append((mirror, wrapper))
-    for paths in _path_batches(groups):
-        yield from snapshot(root, revision, *paths, ordered=True)
+    return _resource_stream(root, revision, runtime, groups)
 
 
 def selected_rows(
@@ -906,11 +913,10 @@ def _maintained_wrapper(
 
 
 def _overlay_stream(
-    root: Path, revision: str, items: Iterable[dict[str, Any]]
+    root: Path, revision: str, items: Iterable[dict[str, Any]], runtime: tuple[str, ...] = ()
 ) -> Iterator[tuple[str, str, str, bytes]]:
     """Read disjoint overlays in selection order within the existing path and blob budgets."""
-    for paths in _path_batches((item["overlay_path"],) for item in items):
-        yield from snapshot(root, revision, *paths, ordered=True)
+    return _resource_stream(root, revision, runtime, ((item["overlay_path"],) for item in items))
 
 
 def _overlay_members(
@@ -1415,10 +1421,18 @@ def _render_layout(
                 files[name]["git_blob"] = git_blob
 
         runtime = (*RUNTIME_PATHS, *LINUX_COCOINDEX_PATHS) if linux_cocoindex else RUNTIME_PATHS
-        # Keep the original ZIP order while loading the two search files with the runtime.
         search = library_layout.SEARCH_FILES if library else {}
+        # Git lists these individual files in byte order in the original ZIP layout.
+        inputs = tuple(sorted((*runtime, *search)))
+        resources = (
+            _overlay_stream(root, revision, (item for item, _ in overlays.values()), inputs)
+            if maintained
+            else _mirror_stream(root, revision, rows, inputs)
+        )
         programs = []
-        for name, mode, oid, data in snapshot(root, revision, *runtime, *search):
+        for expected, (name, mode, oid, data) in zip(inputs, islice(resources, len(inputs)), strict=True):
+            if name != expected:
+                raise ValueError("Package runtime differs from the required file list")
             if name in search:
                 programs.append((search[name][0], mode, oid, data))
                 continue
@@ -1448,11 +1462,6 @@ def _render_layout(
 
         notices: dict[str, str] = {}
         checkout_targets: set[str] = set()
-        resources = (
-            _overlay_stream(root, revision, (item for item, _ in overlays.values()))
-            if maintained
-            else _mirror_stream(root, revision, rows)
-        )
         for entry, source in rows:
             if maintained:
                 item, details = overlays[entry["id"]]
