@@ -3368,7 +3368,6 @@
         "docs/benchmark-subject-policy.md",
         "docs/development-handoff.md",
         "docs/development-implementation-guide.md",
-        "docs/installation.md",
         "docs/toolchain-maintenance.md",
         "included/agent-ready/README.md",
         "included/agent-ready/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/SKILL.md",
@@ -4107,12 +4106,10 @@
         "included/repaired/skills/fuzzing-dictionary-current/SKILL.md",
         "tests/test_agent_ready_portability.py",
         "tests/test_agent_tool_policy.py",
-        "tests/test_package_skills.py",
         "tests/test_worker_requests.py",
         "toolchains/crawl4ai/README.md",
         "tools/_package_library.py",
         "tools/build_catalog.py",
-        "tools/package_skills.py",
         "tools/validate_agent_tool_policy.py"
       ]
     },
@@ -4123,7 +4120,6 @@
         "sha256": "0856883ee80487a7d465bde892453386084cc2d4ae9c27a12e884e6973ac5f01"
       },
       "sources": [
-        "AGENTS.md",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
         "docs/research-secret-scan-coverage.md",
         "docs/security-publication-checkpoint.md",
@@ -4310,7 +4306,20 @@
         "tests/test_analyze_paired_task_outcomes.py",
         "tools/analyze_paired_task_outcomes.py"
       ]
+    },
+    {
+      "id": "compact-package-lookup",
+      "review": {
+        "path": "artifacts/research/2026-12-21/compact-package-lookup/review.json",
+        "sha256": "16dc7e45a6c424ee2e1e4862c8b4947253fc8687c60325480b094ebc13e359e8"
+      },
+      "sources": [
+        "AGENTS.md",
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "3ebe8b3fd918fa9b27a0795c1484617b2db34a66310f8fa70c6ae62013ca1cce"
+  "history_sha256": "2814e257bf18e22dbc3d3410b120a4048ae60306017a1536c638cfc48124565c"
 }

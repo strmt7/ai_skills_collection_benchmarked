@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "2bc6a76bd46f3c33862c039cb406da80c19b7410a29efc5a7cc58646c1f212c5"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "7b0ee911c195150189e11d595c4ee889d2b5b85168875a3de875da861c44b0c4"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "8c27b7be3fbc8b3fb69ab19b4ed9dbbcb60a6b4539cd7209eeebad441d6abe68"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "bd57c60660e916af8f774e72da6539e0d8e4612f3a388b17bf9244574bb50f14"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "tests": [
+    "tests/test_package_skills.py",
+    "tests/test_package_search.py",
+    "tests/test_package_ranking.py"
+  ],
+  "windows": {
+    "passed": 276,
+    "skipped": 1
+  },
+  "linux": {
+    "passed": 277
+  },
+  "measurement": {
+    "commit": "4b6f93a1da91e90893ec6bfe79a4950e44bdc8ef",
+    "portable": {
+      "rows": 96,
+      "full_bytes": 104014,
+      "compact_bytes": 37826
+    },
+    "tasks": [
+      {
+        "arguments": [
+          "--task",
+          "Test a parser with generated inputs and round-trip properties",
+          "--maintained"
+        ],
+        "rows": 5,
+        "full_bytes": 6090,
+        "compact_bytes": 2319
+      },
+      {
+        "arguments": [
+          "--task",
+          "Edit a workbook and preserve formulas",
+          "--distinct"
+        ],
+        "rows": 5,
+        "full_bytes": 4902,
+        "compact_bytes": 2854
+      },
+      {
+        "arguments": [
+          "--task",
+          "Check API behavior in the installed version",
+          "--maintained",
+          "--limit",
+          "3"
+        ],
+        "rows": 3,
+        "full_bytes": 3667,
+        "compact_bytes": 1324
+      }
+    ]
+  },
+  "scope": "Run the reviewed package_skills.py find command against the recorded catalog commit, with and without --compact. Count stdout bytes after LF normalization. For portable browsing use --maintained --limit 25 and follow next_offset to exhaustion. Verify identical ordering, IDs, pagination, revision, selected names and descriptions, original risk, applicable warnings, performance status and grouped IDs. Output size alone cannot establish model token savings or task performance."
+}

@@ -6843,7 +6843,10 @@
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
         "docs/agent-trial-protocol.md",
         "docs/improvement-plan.md",
-        "included/improved/skills/gitlab-pipeline-events/SKILL.md"
+        "docs/installation.md",
+        "included/improved/skills/gitlab-pipeline-events/SKILL.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -6916,6 +6919,7 @@
         "sha256": "0856883ee80487a7d465bde892453386084cc2d4ae9c27a12e884e6973ac5f01"
       },
       "superseded_sources": [
+        "AGENTS.md",
         "data/improved_skills_manifest.json"
       ]
     },

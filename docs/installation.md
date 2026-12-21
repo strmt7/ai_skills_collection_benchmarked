@@ -96,6 +96,24 @@ the original metadata. Use `--task` to rank by instruction text as well.
 .\dev.ps1 python tools/package_skills.py find "property testing"
 ```
 
+### Shortlist skills with less output
+
+Add `--compact` for one line of JSON. For example, to see the first three
+maintained suggestions without printing descriptions of their upstream versions,
+run the following command.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py find --maintained --compact --limit 3 --task "Check API behavior in the installed version"
+```
+
+The page's `variant` determines which `install_name` and `description` you see.
+`mirror_risk` always describes the original. Maintained rows include
+`performance_status`. Original rows retain any compatibility notes.
+Ranking, pagination, grouped IDs and the revision are unchanged. Keyword
+matches can still come from original metadata. Look up the selected `id`
+without `--compact` to check provenance and paths before exporting. Use the
+same `--maintained` setting and verify that the revision still matches.
+
 ### Read the results
 
 - Read `description` and `mirror_risk` before choosing. Both describe the

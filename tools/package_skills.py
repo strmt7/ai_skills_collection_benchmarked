@@ -1154,6 +1154,26 @@ def _distinct_instructions(matches: list[dict[str, Any]], digests: dict[str, str
     return list(groups.values())
 
 
+def _compact_lookup(page: dict[str, Any], maintained: bool) -> dict[str, Any]:
+    """Project a verified page onto the selected install variant without changing ranking."""
+    matches = []
+    for row in page["matches"]:
+        selected = row["maintained"] if maintained else row
+        item = {
+            "id": row["id"],
+            "install_name": selected["install_name"],
+            "description": selected["description"],
+            "mirror_risk": row["mirror_risk"],
+        }
+        if maintained:
+            item["performance_status"] = selected["performance_status"]
+        for field in ("compatibility", "same_instruction_ids"):
+            if field in row:
+                item[field] = row[field]
+        matches.append(item)
+    return {**page, "variant": "maintained" if maintained else "original", "matches": matches}
+
+
 def find(
     root: Path,
     query: str,
@@ -2207,6 +2227,9 @@ def build_parser() -> argparse.ArgumentParser:
     lookup.add_argument(
         "--distinct", action="store_true", help="Group --task matches with identical SKILL.md bytes before paging"
     )
+    lookup.add_argument(
+        "--compact", action="store_true", help="Return one-line JSON with the selected variant, export IDs and warnings"
+    )
     lookup.add_argument("--limit", type=int, default=5, help="Results per page, 1 to 25 (default 5)")
     lookup.add_argument("--offset", type=int, default=0, help="Skip this many matches")
     builder = operation.add_parser("export", help="Export selected published skills into a new ZIP")
@@ -2272,6 +2295,9 @@ def main(argv: list[str] | None = None) -> int:
                 distinct=args.distinct,
                 tree=args.tree,
             )
+            if args.compact:
+                print(json.dumps(_compact_lookup(result, args.maintained), separators=(",", ":")))
+                return 0
         elif args.operation == "preflight":
             if args.original and args.all_portable:
                 raise ValueError("--original requires explicit --skill IDs, not --all-portable")
@@ -2309,6 +2335,16 @@ def main(argv: list[str] | None = None) -> int:
             result = extract(args.package, args.destination)
         else:
             result = verify(args.package, rebuild_from=ROOT if args.rebuild else None)
+    except subprocess.SubprocessError as error:
+        # Git command arguments include the absolute checkout path.
+        if isinstance(error, subprocess.CalledProcessError):
+            reason = f"exited with status {error.returncode}"
+        elif isinstance(error, subprocess.TimeoutExpired):
+            reason = "timed out"
+        else:
+            reason = "failed"
+        print(f"Package error: Git {reason}. Check the checkout and required revision objects.", file=sys.stderr)
+        return 1
     except (
         OSError,
         ValueError,
@@ -2316,7 +2352,6 @@ def main(argv: list[str] | None = None) -> int:
         TypeError,
         NotImplementedError,
         zipfile.BadZipFile,
-        subprocess.SubprocessError,
     ) as error:
         print(f"Package error: {error}", file=sys.stderr)
         for note in getattr(error, "__notes__", ()):

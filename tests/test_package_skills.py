@@ -2106,6 +2106,78 @@ def test_task_lookup_reads_only_committed_variant_and_reports_the_original_audit
     assert package_skills.find(published_source, "portable", task=True, offset=1)["matches"] == []
 
 
+@pytest.mark.parametrize("maintained", [False, True])
+@pytest.mark.parametrize("task", [False, True])
+def test_compact_lookup_preserves_selection_and_variant_warnings(
+    published_source, monkeypatch, capsys, maintained, task
+):
+    note = _compatibility_fixture(published_source)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    args = ["find", "--limit", "1"]
+    if maintained:
+        args.append("--maintained")
+    if task:
+        args.extend(["--task", "--distinct", "fixture" if maintained else "portable"])
+    else:
+        args.append(ENTRY["id"])
+    assert package_skills.main(args) == 0
+    full = capsys.readouterr().out
+    page = json.loads(full)
+    (original,) = page.pop("matches")
+    assert package_skills.main([*args, "--compact"]) == 0
+    short = capsys.readouterr().out
+    assert len(short.splitlines()) == 1
+    assert len(short) < len(full)
+    compact = json.loads(short)
+    (selected,) = compact.pop("matches")
+    assert compact == {**page, "variant": "maintained" if maintained else "original"}
+    expected = {"id": original["id"], "mirror_risk": original["mirror_risk"]}
+    if task:
+        expected["same_instruction_ids"] = original["same_instruction_ids"]
+    if maintained:
+        expected.update(
+            install_name="example-maintained",
+            description="Check maintained instructions.",
+            performance_status="unbenchmarked",
+        )
+    else:
+        expected.update(install_name="example-skill", description=ENTRY["description"], compatibility=note)
+    assert selected == expected
+
+
+@pytest.mark.parametrize("args", [[], ["--compact"]])
+@pytest.mark.parametrize(
+    ("error", "reason"),
+    [
+        (subprocess.CalledProcessError(128, ["git", "-C", "private-checkout"]), "exited with status 128"),
+        (subprocess.TimeoutExpired(["git", "-C", "private-checkout"], 1), "timed out"),
+    ],
+)
+def test_lookup_omits_local_command_arguments_on_git_failure(monkeypatch, capsys, args, error, reason):
+    def fail(*_args):
+        raise error
+
+    monkeypatch.setattr(package_skills, "git_bytes", fail)
+    assert package_skills.main(["find", *args]) == 1
+    streams = capsys.readouterr()
+    assert not streams.out
+    assert reason in streams.err and "private-checkout" not in streams.err
+
+
+def test_compact_tree_lookup_never_supplies_a_commit_for_export(published_source, monkeypatch, capsys):
+    _maintained_fixture(published_source)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=published_source, text=True).strip()
+    assert package_skills.main(["find", "--tree", tree, "--compact", "--offset", "1"]) == 0
+    assert json.loads(capsys.readouterr().out) == {
+        "collection_tree": tree,
+        "variant": "original",
+        "total": 1,
+        "next_offset": None,
+        "matches": [],
+    }
+
+
 def test_keyword_lookup_uses_the_same_maintained_description_as_task_search(published_source):
     _maintained_fixture(published_source)
     (published_source / OVERLAY / "SKILL.md").write_bytes(b"Unpublished changes")
