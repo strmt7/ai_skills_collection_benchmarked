@@ -7296,6 +7296,7 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_summarize_multi_task_trials.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/summarize_multi_task_trials.py"
       ]
@@ -7390,6 +7391,17 @@
       },
       "superseded_sources": [
         "tests/skill_cli_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/trial-report-privacy/review.json",
+        "sha256": "64875e6a636bfc2d572d838b28a47ca1be7821ca29b7d98c56b8d219a7b142c8"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tools/_trial_report_cli.py",
+        "tools/summarize_multi_task_trials.py"
       ]
     }
   ]

@@ -413,6 +413,69 @@ def _cache_breakdown(tasks: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _budget_status(attempt: dict[str, Any], limit: int) -> str:
+    """Classify the conjunction of a scored pass and usage within the inclusive limit."""
+    if attempt["status"] == "task_failed":
+        return "failed"
+    usage = attempt["usage"]
+    if usage is not None and sum(usage[key] for key in TOKEN_KEYS) > limit:
+        return "over_limit"
+    if attempt["status"] != "task_passed" or usage is None:
+        return "unknown"
+    return "passed"
+
+
+def _pass_within_tokens(tasks: list[dict[str, Any]], limit: int) -> dict[str, Any]:
+    """Bound observed success under a common token threshold on verified repetition blocks."""
+    names = sorted({row["condition"] for row in tasks[0]["attempts"]})
+    counts = {name: dict.fromkeys(("passed", "failed", "over_limit", "unknown"), 0) for name in names}
+    rates = {name: [Fraction(), Fraction()] for name in names}
+    pairs = {(base, name): [Fraction(), Fraction()] for base in names for name in names if name != base}
+    for task in tasks:
+        scores: dict[str, dict[int, str]] = {name: {} for name in names}
+        for attempt in task["attempts"]:
+            name = attempt["condition"]
+            status = _budget_status(attempt, limit)
+            counts[name][status] += 1
+            scores[name][attempt["repetition"]] = status
+        denominator = len(tasks) * len(scores["default"])
+        passed = {name: {r for r, status in rows.items() if status == "passed"} for name, rows in scores.items()}
+        possible = {
+            name: passed[name] | {r for r, status in rows.items() if status == "unknown"}
+            for name, rows in scores.items()
+        }
+        for name in names:
+            rates[name][0] += Fraction(len(passed[name]), denominator)
+            rates[name][1] += Fraction(len(possible[name]), denominator)
+        for (base, name), wins in pairs.items():
+            # Match by repetition. The lower endpoint excludes even a possible baseline pass.
+            wins[0] += Fraction(len(passed[name] - possible[base]), denominator)
+            wins[1] += Fraction(len(possible[name] - passed[base]), denominator)
+
+    def interval(low: Fraction, high: Fraction) -> dict[str, Any]:
+        return {"lower": fraction(low), "upper": fraction(high)}
+
+    comparisons: dict[str, dict[str, Any]] = {}
+    for (base, name), wins in pairs.items():
+        if name == "default":
+            continue
+        low = rates[name][0] - rates[base][1]
+        high = rates[name][1] - rates[base][0]
+        comparisons.setdefault(base, {})[name] = {
+            "difference": interval(low, high),
+            "candidate_only": interval(wins[0], wins[1]),
+            "baseline_only": interval(*pairs[name, base]),
+        }
+    return {
+        "limit": limit,
+        "task_count": len(tasks),
+        "counts": counts,
+        "equal_task_rates": {name: interval(lo, hi) for name, (lo, hi) in rates.items()},
+        "comparisons": comparisons,
+        "scope": "Observed passes within input plus output tokens. Bounds include unknowns. No enforced stopping rule.",
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the offline multi-task plan replay interface.
 
@@ -434,6 +497,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=int,
         metavar="BPS",
         help="Fewest tasks or whole workspaces whose omission leaves a candidate lead at or below BPS (0 to 10000)",
+    )
+    parser.add_argument(
+        "--pass-within-tokens",
+        type=int,
+        metavar="N",
+        help="Bound pass rates and matched differences within N input plus output tokens per attempt",
     )
     parser.add_argument(
         "--cache-breakdown",
@@ -466,12 +535,17 @@ def main(argv: list[str] | None = None) -> int:
     """
     args = build_parser().parse_args(argv)
     try:
+        limit = args.pass_within_tokens
+        if limit is not None and limit < 1:
+            raise ValueError("Token limit must be a positive integer")
         k = args.attempt_subset_size
         if k is not None and k < 1:
             raise ValueError("Attempt subset size must be a positive integer")
         result = run_plan(
             args.plan, omission_margin_bps=args.omission_margin_bps, expected_sha256=args.expect_plan_sha256
         )
+        if limit is not None:
+            result["pass_within_tokens"] = _pass_within_tokens(result["tasks"], limit)
         if args.cache_breakdown:
             result["cache_breakdown"] = _cache_breakdown(result["tasks"])
         if k is not None:

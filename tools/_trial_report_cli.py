@@ -31,6 +31,7 @@ class ReportParser(argparse.ArgumentParser):
 
 # Only fixed diagnostics about public command contracts may reach the console.
 _PUBLIC_ERRORS = (
+    "Token limit must be a positive integer",
     "Attempt subset size must be a positive integer",
     "Omission margin must be an integer from 0 to 10000 basis points",
     "Multi-task plan differs from the expected SHA-256",

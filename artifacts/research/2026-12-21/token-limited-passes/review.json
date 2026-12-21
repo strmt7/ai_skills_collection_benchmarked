@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "40557ebf714159332da52ae5172b3c8ed5ba52ff9c362a8a7ddab6b72e1382b6"
+    },
+    {
+      "path": "tests/test_summarize_multi_task_trials.py",
+      "sha256": "33c60ee2a81c98ddc3b86148b346f7c7c2d2baa1c91fce8226815f895fa7e690"
+    },
+    {
+      "path": "tools/_trial_report_cli.py",
+      "sha256": "2beb100cecd9f15077f9429cad4262ff8460417fe739314fcefb8c9910933476"
+    },
+    {
+      "path": "tools/summarize_multi_task_trials.py",
+      "sha256": "ee69f4a2e3b478b7e0050ade61857637354d4a2b6513fb9e1f5822c2b5e18135"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "80086019b7e2f290c303fcd7f54405dfc3ca5ee6",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the bounds for rates, paired differences and both exclusive outcomes against binary completions of 400 pairs of status and usage combinations. Checked unequal task sizes, shuffled repetitions, direct non-default comparisons and compact verification output.",
+    "Replayed the single-task historical example across 29 thresholds including each observed token total and its adjacent values. Independently recomputed all three condition rate intervals and checked that removing the optional field recovered the original report.",
+    "Passed 284 reporting, chart and diagnostic privacy tests plus three subtests. Ruff and mypy passed on the changed Python files."
+  ],
+  "historical_plan_sha256": "a992c45967171b21080306df53a0f997d9957d11c3175c5862785adb6030c1e5",
+  "scope": "Descriptive analysis of recorded attempts. No new model trials or evidence of improved agent performance, savings or behavior under enforced limits."
+}

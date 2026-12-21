@@ -1159,6 +1159,34 @@ different outcome mixes. It is not a success-matched comparison, a priced-cost
 calculation, or proof of efficiency. Cached input is already included in input;
 reported reasoning output is already included in output.
 
+### Compare passes within a token allowance
+
+Choose the allowance before reviewing results. For example, append
+`--pass-within-tokens 10000` to the multi-task report command to count
+attempts that passed using at most 10,000 input plus output tokens.
+Cached input and reasoning output are already included in their respective
+totals. Use comparable token accounting across all conditions.
+
+Read `pass_within_tokens.counts` as a breakdown of every planned attempt.
+A scored failure counts as `failed` regardless of usage. Among the rest,
+known usage above the allowance counts as `over_limit`. A scored pass
+with known usage within the allowance counts as `passed`. Remaining
+attempts are `unknown`, including a pass without a token report.
+
+`equal_task_rates` gives each task equal weight, even when repetition
+counts differ. In `comparisons`, select the baseline and then the candidate.
+`difference` subtracts the baseline rate from the candidate rate.
+`candidate_only` and `baseline_only` show how often exactly one side met
+both requirements in the same repetition. These can reveal offsetting gains
+and losses behind a small average difference. Each interval spans the
+possible assignments of unknown outcomes. Its endpoints describe missing
+data, not sampling uncertainty.
+
+Always check the original pass rates alongside this measure. A faster
+failure can never earn credit. The report evaluates recorded attempts.
+It cannot predict how an agent would adapt to an enforced stopping limit
+or establish monetary savings.
+
 ### Separate cached and uncached input
 
 Run `python tools/summarize_multi_task_trials.py --plan <plan.json> --cache-breakdown`.

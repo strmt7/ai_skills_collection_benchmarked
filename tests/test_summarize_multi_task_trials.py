@@ -1436,3 +1436,76 @@ def test_expected_digest_preserves_historical_report():
         / "benchmarks/agent-effectiveness/development/multi-task-historical-example.json"
     )
     assert target.run_plan(plan, expected_sha256=single.sha256(plan)) == target.run_plan(plan)
+
+
+def _budget_row(status, total):
+    usage = None if total is None else {"input_tokens": total - 2, "cached_input_tokens": 5, "output_tokens": 2}
+    return {"status": status, "usage": usage}
+
+
+def test_budget_comparison_matches_all_completions():
+    def possible(status, total):
+        results = {"task_passed": [True], "task_failed": [False]}.get(status, [False, True])
+        costs = [10, 11] if total is None else [total]
+        return {int(passed and used <= 10) for passed in results for used in costs}
+
+    def bounds(values):
+        return {
+            "lower": summary_core.fraction(Fraction(min(values))),
+            "upper": summary_core.fraction(Fraction(max(values))),
+        }
+
+    cases = itertools.product(sorted(summary_core.STATUSES), [9, 10, 11, None])
+    for left, right in itertools.product(cases, repeat=2):
+        task = report("a", [left[0]], [right[0]])
+        for attempt, pair in zip(task["attempts"], (left, right), strict=True):
+            attempt.update(_budget_row(*pair))
+        outcome = target._pass_within_tokens([task], 10)
+        completions = list(itertools.product(possible(*left), possible(*right)))
+        result = outcome["comparisons"]["default"]["candidate"]
+        assert outcome["equal_task_rates"]["candidate"] == bounds(possible(*right))
+        assert result["difference"] == bounds([b - a for a, b in completions])
+        assert result["candidate_only"] == bounds([int(b > a) for a, b in completions])
+        assert result["baseline_only"] == bounds([int(a > b) for a, b in completions])
+
+
+def test_budget_comparison_matches_by_repetition_and_weights_tasks_equally():
+    passed, failed = "task_passed", "task_failed"
+    a, _ = three_condition_report("a", [passed, failed], [failed, passed], [passed, passed])
+    b, _ = three_condition_report("b", [failed], [passed], [passed])
+    for task in [a, b]:
+        for row in task["attempts"]:
+            row.update(_budget_row(row["status"], 11 if row["condition"] == "karpathy" else 10))
+    a["attempts"][2:4] = reversed(a["attempts"][2:4])
+    result = target._pass_within_tokens([a, b], 10)
+    pair = result["comparisons"]["default"]["candidate"]
+    assert pair["candidate_only"]["lower"] == summary_core.fraction(Fraction(3, 4))
+    assert pair["baseline_only"]["upper"] == summary_core.fraction(Fraction(1, 4))
+    assert pair["difference"]["lower"] == summary_core.fraction(Fraction(1, 2))
+    assert result["comparisons"]["karpathy"]["candidate"]["difference"]["lower"] == summary_core.fraction(
+        Fraction(3, 4)
+    )
+    assert result["counts"]["karpathy"]["over_limit"] == 3
+    assert result["counts"]["default"]["failed"] == 2
+
+
+def test_budget_cli_is_additive_and_rejects_nonpositive_limits(capsys):
+    plan = (
+        Path(__file__).resolve().parents[1]
+        / "benchmarks/agent-effectiveness/development/multi-task-historical-example.json"
+    )
+    args = ["--plan", str(plan), "--cache-breakdown"]
+    assert target.main(args) == 0
+    before = json.loads(capsys.readouterr().out)
+    assert "pass_within_tokens" not in before
+    for limit in ("0", "-1"):
+        assert target.main([*args, "--pass-within-tokens", limit]) == 1
+        assert json.loads(capsys.readouterr().out)["ok"] is False
+    assert target.main([*args, "--pass-within-tokens", "10000"]) == 0
+    after = json.loads(capsys.readouterr().out)
+    section = after.pop("pass_within_tokens")
+    assert before == after
+    assert section["limit"] == 10000
+    assert section["task_count"] == len(before["tasks"])
+    assert target.main([*args, "--pass-within-tokens", "10000", "--verify-only"]) == 0
+    assert set(json.loads(capsys.readouterr().out)) == {"ok", "plan_sha256"}

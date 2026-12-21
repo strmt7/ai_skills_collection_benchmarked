@@ -4507,7 +4507,6 @@
       },
       "sources": [
         "tests/test_audit_trial_partitions.py",
-        "tests/test_summarize_multi_task_trials.py",
         "tools/_trial_plan.py",
         "tools/audit_trial_partitions.py"
       ]
@@ -4519,13 +4518,10 @@
         "sha256": "64875e6a636bfc2d572d838b28a47ca1be7821ca29b7d98c56b8d219a7b142c8"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_trial_report_privacy.py",
-        "tools/_trial_report_cli.py",
         "tools/analyze_paired_task_outcomes.py",
-        "tools/summarize_agent_trials.py",
-        "tools/summarize_multi_task_trials.py"
+        "tools/summarize_agent_trials.py"
       ]
     },
     {
@@ -4672,7 +4668,20 @@
         "included/improved/skills/promql-validator-current/references/sample/join.yml",
         "tests/skill_cli_replay.py"
       ]
+    },
+    {
+      "id": "token-limited-passes",
+      "review": {
+        "path": "artifacts/research/2026-12-21/token-limited-passes/review.json",
+        "sha256": "3c76384acc419bf30e6b50dc1259dc6cb4c4dee7452db4810c495941d77dd2f2"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_summarize_multi_task_trials.py",
+        "tools/_trial_report_cli.py",
+        "tools/summarize_multi_task_trials.py"
+      ]
     }
   ],
-  "history_sha256": "974fb98d471cd46e6cbc1b14b76cfdcc9ef31c88abde32f464b5c42e19559d00"
+  "history_sha256": "522956c5c4b982c03d252fc303ae99b3ab93dd68c44947916aa18a624949b282"
 }
