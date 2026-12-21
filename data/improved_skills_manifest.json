@@ -1979,12 +1979,12 @@
       "original_path": "included/improved/skills/azure-eventgrid-python/provenance/original-SKILL.md",
       "original_raw_sha256": "0ba958b1e571459e7ca0d38572b725b089430106307e68fff59f4165fb1a6e42",
       "overlay_path": "included/improved/skills/azure-eventgrid-python",
-      "overlay_sha256": "6eb647ae987b11686f134a171b705f92b0118d600fcb20a9efcf0ce73d0639d8",
+      "overlay_sha256": "ceb5c22893d4e9ff56ec2e53c97b47cb323f582055a80312d6efb6723941115d",
       "package_file_sha256": {
         "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-        "SKILL.md": "6eb647ae987b11686f134a171b705f92b0118d600fcb20a9efcf0ce73d0639d8",
-        "examples/publish.py": "02ffb4a1771e1564eaea8d8ea72d1e633045387b04604f6c195a50fcca9af5bd",
-        "examples/test_publish.py": "9b3d42febbb4e791ead55ce4ea8635c015cf3b6c8ddf82abab6f6b04977c332e",
+        "SKILL.md": "ceb5c22893d4e9ff56ec2e53c97b47cb323f582055a80312d6efb6723941115d",
+        "examples/publish.py": "e6772cae86180606b7f60a5bb08a80e44cae07633079f448696a25e2a8c053b9",
+        "examples/test_publish.py": "8a025fb53b92eb6a45b3eea37a064e568fb51bf9f180c5bfaf040799544b3d57",
         "provenance/original-SKILL.md": "100909ad619a27c61e8f93d6c6da669a113ea113b143e504972019c1c3aa5158"
       },
       "performance_status": "unbenchmarked",

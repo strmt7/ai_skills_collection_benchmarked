@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "83764ce4dc570cad51e83ec8458f61bf0a691f7b6d91ae0afe27ca621b364b01"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
+      "sha256": "6bd10695fc64b29ff118412729ce1f8f989aaac9a7a9e8e38d4429359bdf2e66"
+    },
+    {
+      "path": "included/improved/skills/azure-eventgrid-python/SKILL.md",
+      "sha256": "ceb5c22893d4e9ff56ec2e53c97b47cb323f582055a80312d6efb6723941115d"
+    },
+    {
+      "path": "included/improved/skills/azure-eventgrid-python/examples/publish.py",
+      "sha256": "e6772cae86180606b7f60a5bb08a80e44cae07633079f448696a25e2a8c053b9"
+    },
+    {
+      "path": "included/improved/skills/azure-eventgrid-python/examples/test_publish.py",
+      "sha256": "8a025fb53b92eb6a45b3eea37a064e568fb51bf9f180c5bfaf040799544b3d57"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "1a6f761b13f48588620115d13f6a34ab9dde0b1de550c9bb194de35db2fc3ac3"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "936a087b9fec151a4d0bcac4e58578095759e362",
+  "model_invocations": 0,
+  "checks": [
+    "Observed the pinned SDK serializing mixed integer and string keys differently across routes. A custom topic lost a value and a namespace emitted duplicate JSON keys. A nested tuple became a string or an array depending on the route.",
+    "Verified ten invalid second payloads on both publishing routes without an HTTP send. Confirmed nested values, types and empty objects on valid requests. Changed a nested outbox item and cleared its list immediately before the real SDK serialized the event. The request retained the original value.",
+    "Passed seven Event Grid checks and three queue publication checks on Windows Python 3.11.18, 3.12.16, 3.13.18 and 3.14.11 with the locked messaging dependencies. Validated the improvement ledger and manifest. Staged preflight covered all 125 portable skills and the direct and library layouts for this skill."
+  ],
+  "scope": "Local HTTP interception and synthetic events. No live Azure delivery, concurrent mutation during snapshot construction, asynchronous transport or independent model comparison."
+}

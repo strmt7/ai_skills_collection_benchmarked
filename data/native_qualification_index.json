@@ -3132,8 +3132,6 @@
       },
       "sources": [
         "included/improved/skills/azure-eventgrid-python/LICENSE",
-        "included/improved/skills/azure-eventgrid-python/examples/publish.py",
-        "included/improved/skills/azure-eventgrid-python/examples/test_publish.py",
         "included/improved/skills/azure-eventgrid-python/provenance/original-SKILL.md"
       ]
     },
@@ -3249,7 +3247,6 @@
         "data/improvement_ledger_reviews/composio-community-support-skills-whatsapp-support-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-zendesk-triage-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-zoho-desk-triage-skill-md.json",
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md.json",
@@ -3941,7 +3938,6 @@
         "included/agent-ready/by-category/testing-qa-benchmarking/support-reference/qa-response/SKILL.md",
         "included/improved/skills/api-design-current/SKILL.md",
         "included/improved/skills/azure-cosmos-container/SKILL.md",
-        "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "included/improved/skills/backend-patterns-current/SKILL.md",
         "included/improved/skills/clarify-when-needed/SKILL.md",
         "included/improved/skills/context-budget-current/SKILL.md",
@@ -4826,7 +4822,6 @@
         "sha256": "20ca6572fe9af41898c70654274bd4e522caa380d3631c81c993807f4acc0497"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
@@ -4834,10 +4829,24 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
         "included/improved/skills/fastapi-router-contracts/SKILL.md",
         "included/improved/skills/fastapi-router-contracts/examples/books.py",
-        "tests/fixtures/check_book_media.py",
+        "tests/fixtures/check_book_media.py"
+      ]
+    },
+    {
+      "id": "event-grid-json",
+      "review": {
+        "path": "artifacts/research/2026-12-21/event-grid-json/review.json",
+        "sha256": "3f553026a54956605a1e49d17176cd1876588b6988ec19352cd702e5d2caeeb3"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
+        "included/improved/skills/azure-eventgrid-python/SKILL.md",
+        "included/improved/skills/azure-eventgrid-python/examples/publish.py",
+        "included/improved/skills/azure-eventgrid-python/examples/test_publish.py",
         "tests/skill_sdk_replay.py"
       ]
     }
   ],
-  "history_sha256": "04e85ad3d750bbc1d9cd56cfe45d1e7faf76d6de98060d717c9715744480203c"
+  "history_sha256": "c7d4f10b369baf7f9a1ba49bafd4fe3b431707f26dc1ccfe7137867392032a96"
 }

@@ -6709,6 +6709,8 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
+        "included/improved/skills/azure-eventgrid-python/examples/publish.py",
+        "included/improved/skills/azure-eventgrid-python/examples/test_publish.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
@@ -6723,6 +6725,8 @@
       },
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
+        "included/improved/skills/azure-eventgrid-python/examples/publish.py",
+        "included/improved/skills/azure-eventgrid-python/examples/test_publish.py",
         "tests/fixtures/check_queue_publication.py",
         "tests/skill_sdk_replay.py"
       ]
@@ -6948,10 +6952,12 @@
         "AGENTS.md",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
         "docs/agent-trial-protocol.md",
         "docs/improvement-plan.md",
         "docs/installation.md",
+        "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
         "tests/test_improvement_ledger.py",
@@ -7757,6 +7763,16 @@
         "sha256": "8154880203d8942780a84c0f5397428845d4a479de3608a04d42fdb697a3421c"
       },
       "superseded_sources": [
+        "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/book-path-identity/review.json",
+        "sha256": "20ca6572fe9af41898c70654274bd4e522caa380d3631c81c993807f4acc0497"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "tests/skill_sdk_replay.py"
       ]
     }

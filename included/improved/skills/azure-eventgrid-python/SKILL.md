@@ -34,7 +34,23 @@ See [publish.py](examples/publish.py) for a synchronous batch. Persist the
 source, event ID, event type, occurrence time and JSON payload together with
 the business change. Read one bounded batch from that outbox. Check the
 serialized size against the destination's current limits before calling the
-example. Keep its input records and nested data unchanged during a send.
+example. Keep the records stable while the publisher takes its snapshot.
+
+## Check the JSON contract before sending
+
+Use plain dictionaries with string keys, lists, UTF-8 text, finite numbers,
+booleans and null. Convert application types such as timestamps to the
+agreed wire format when writing the outbox. The example copies nested
+containers and rejects a bad record before sending any part of the batch.
+
+Check the actual request body on each route. In the pinned SDK, a nested map
+with keys `1` and `"1"` lost a value on the custom topic route and produced
+duplicate JSON names on the namespace route. A tuple became a string on one
+route and an array on the other. When reading raw JSON, detect repeated
+names during decoding. Once a dictionary has discarded a value, validation
+cannot recover it.
+
+## Reconcile a send
 
 Acknowledge the batch in the outbox only after a successful return. A timeout
 or crash can leave publication uncertain. Reconcile or retry with the original

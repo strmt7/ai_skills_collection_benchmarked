@@ -294,7 +294,7 @@ def test_web_boundaries(sdk: Path, script: str, count: int) -> None:
 
 
 MESSAGING_EXAMPLES = (
-    ("azure-eventgrid-python/examples/test_publish.py", 4),
+    ("azure-eventgrid-python/examples/test_publish.py", 7),
     ("azure-eventhub-python/examples/check_offline.py", 7),
     ("azure-servicebus-python/examples/check_offline.py", 5),
 )

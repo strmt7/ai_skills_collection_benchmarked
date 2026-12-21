@@ -27,7 +27,15 @@
       "evidence": [
         {
           "path": "included/improved/skills/azure-eventgrid-python/SKILL.md",
-          "sha256": "6eb647ae987b11686f134a171b705f92b0118d600fcb20a9efcf0ce73d0639d8"
+          "sha256": "ceb5c22893d4e9ff56ec2e53c97b47cb323f582055a80312d6efb6723941115d"
+        },
+        {
+          "path": "included/improved/skills/azure-eventgrid-python/examples/publish.py",
+          "sha256": "e6772cae86180606b7f60a5bb08a80e44cae07633079f448696a25e2a8c053b9"
+        },
+        {
+          "path": "included/improved/skills/azure-eventgrid-python/examples/test_publish.py",
+          "sha256": "8a025fb53b92eb6a45b3eea37a064e568fb51bf9f180c5bfaf040799544b3d57"
         }
       ],
       "status": "complete"

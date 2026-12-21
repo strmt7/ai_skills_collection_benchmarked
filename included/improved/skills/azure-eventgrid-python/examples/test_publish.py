@@ -2,6 +2,7 @@
 
 import json
 import unittest
+from dataclasses import replace
 from datetime import datetime
 from io import BytesIO
 from unittest.mock import patch
@@ -9,6 +10,7 @@ from urllib.parse import urlsplit
 
 from azure.core.credentials import AccessToken
 from azure.core.exceptions import HttpResponseError
+from azure.eventgrid import EventGridPublisherClient
 from publish import Record, publish_batch
 from requests import PreparedRequest, Response, Session
 
@@ -75,6 +77,65 @@ class PublishingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 publish_batch(self.endpoint, self.credential, [self.row, invalid])
         self.assertFalse(self.sent)
+
+    def test_preserve_json_types_on_both_routes(self):
+        data = {"nested": [{"item": "茶", "quantity": 0, "paid": False, "fee": 0.25, "note": None}], "empty": {}}
+        expected = json.dumps(data, sort_keys=True, allow_nan=False)
+        row = replace(self.row, data=data)
+        for topic in (None, "orders"):
+            with self.subTest(topic=topic):
+                endpoint = self.endpoint if topic else self.endpoint + "/api/events"
+                publish_batch(endpoint, self.credential, [row], namespace_topic=topic)
+                (request,) = self.sent
+                self.sent.clear()
+                if not isinstance(request.body, (bytes, str)):
+                    self.fail("Expected serialized JSON")
+                (event,) = json.loads(request.body)
+                self.assertEqual(json.dumps(event["data"], sort_keys=True, allow_nan=False), expected)
+
+    def test_snapshot_is_independent_of_nested_outbox_objects(self):
+        send = EventGridPublisherClient.send
+        items = [{"quantity": 2}]
+        row = replace(self.row, data={"items": items})
+
+        def mutate_before_send(client, events):
+            items[0]["quantity"] = 0
+            items.clear()
+            return send(client, events)
+
+        with patch.object(EventGridPublisherClient, "send", mutate_before_send):
+            publish_batch(self.endpoint, self.credential, [row], namespace_topic="orders")
+        (request,) = self.sent
+        if not isinstance(request.body, (bytes, str)):
+            self.fail("Expected serialized JSON")
+        (event,) = json.loads(request.body)
+        self.assertEqual(event["data"], {"items": [{"quantity": 2}]})
+        self.assertEqual(items, [])
+
+    def test_invalid_second_payload_prevents_publication(self):
+        cycle = []
+        cycle.append(cycle)
+        for topic in (None, "orders"):
+            endpoint = self.endpoint if topic else self.endpoint + "/api/events"
+            for index, value in enumerate(
+                (
+                    {1: "first", "1": "second"},
+                    ("a", "b"),
+                    self.when,
+                    b"bytes",
+                    float("nan"),
+                    float("inf"),
+                    float("-inf"),
+                    "\ud800",
+                    {"\udfff": 1},
+                    cycle,
+                )
+            ):
+                with self.subTest(topic=topic, case=index):
+                    row = replace(self.row, event_id="43", data={"items": [value]})
+                    with self.assertRaises(ValueError):
+                        publish_batch(endpoint, self.credential, [self.row, row], namespace_topic=topic)
+                    self.assertFalse(self.sent)
 
     def test_rejection_reaches_caller(self):
         self.status = 400
