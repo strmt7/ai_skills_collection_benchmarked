@@ -7710,6 +7710,26 @@
       "superseded_sources": [
         "docs/installation.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/package-resource-batches/review.json",
+        "sha256": "0c79446cea9a34a0a053a89b3a44a7b1f92747440014120b694174190fcd348e"
+      },
+      "superseded_sources": [
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/installed-sdk-boundaries/review.json",
+        "sha256": "dda0c1895050c2f82aa3173d9c5587c41ae2c63402c2eb7ef380d0c7af57312c"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/skill_sdk_replay.py"
+      ]
     }
   ]
 }

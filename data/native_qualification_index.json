@@ -4630,17 +4630,6 @@
       ]
     },
     {
-      "id": "package-resource-batches",
-      "review": {
-        "path": "artifacts/research/2026-12-21/package-resource-batches/review.json",
-        "sha256": "0c79446cea9a34a0a053a89b3a44a7b1f92747440014120b694174190fcd348e"
-      },
-      "sources": [
-        "tests/test_package_skills.py",
-        "tools/package_skills.py"
-      ]
-    },
-    {
       "id": "make-rebuilds",
       "review": {
         "path": "artifacts/research/2026-12-21/make-rebuilds/review.json",
@@ -4835,8 +4824,6 @@
         "sha256": "dda0c1895050c2f82aa3173d9c5587c41ae2c63402c2eb7ef380d0c7af57312c"
       },
       "sources": [
-        "docs/installation.md",
-        "tests/skill_sdk_replay.py",
         "tests/fixtures/check_blob_publication.py",
         "tests/fixtures/check_lake_recovery.py",
         "tests/fixtures/check_files_resume.py",
@@ -4846,7 +4833,20 @@
         "tests/fixtures/check_interval_state.py",
         "tests/fixtures/check_queue_publication.py"
       ]
+    },
+    {
+      "id": "installation-verification",
+      "review": {
+        "path": "artifacts/research/2026-12-21/installation-verification/review.json",
+        "sha256": "8154880203d8942780a84c0f5397428845d4a479de3608a04d42fdb697a3421c"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/skill_sdk_replay.py",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "ab4ae04ccbef5bae68d5d38688795cfbe1fbf9574afa0343237bb2f3d3be3688"
+  "history_sha256": "f64cbe048d2a16e67dbd3ec126a21f1635ff785714c20e1d803bd06b9f5e4cb0"
 }

@@ -8,6 +8,7 @@ import json
 import os
 import posixpath
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -1803,11 +1804,46 @@ def _verify_wrapper(archive: zipfile.ZipFile, skill: dict[str, Any], maintained:
         raise ValueError(f"Package wrapper differs from its declared instructions: {entry}") from exc
 
 
+def _check_installation(root: Path, entries: list[zipfile.ZipInfo], digests: dict[str, str]) -> None:
+    """Compare a quiescent installation with the verified archive, including implicit directories."""
+    pending = {entry.filename: entry for entry in entries}
+    directories = {parent.as_posix() for name in pending for parent in PurePosixPath(name).parents}
+    stack = [root]
+    while stack:
+        path = stack.pop()
+        name = path.relative_to(root).as_posix()
+        info = path.lstat()
+        if getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+            raise ValueError("Installation contains a reparse point")
+        if name in directories:
+            if not stat.S_ISDIR(info.st_mode):
+                raise ValueError("Expected an installation directory")
+            with os.scandir(path) as children:
+                for child in children:
+                    item = path / child.name
+                    relative = item.relative_to(root).as_posix()
+                    if relative not in directories and relative not in pending:
+                        raise ValueError("Unexpected installation entry")
+                    stack.append(item)
+            continue
+        entry = pending.pop(name)
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_size != entry.file_size:
+            raise ValueError(f"Installed file type, link count or size differs: {name}")
+        if os.name == "posix" and stat.S_IMODE(info.st_mode) != (entry.external_attr >> 16) & 0o777:
+            raise ValueError(f"Installed file permissions differ: {name}")
+        with path.open("rb") as source:
+            if hashlib.file_digest(source, "sha256").hexdigest() != digests[name]:
+                raise ValueError(f"Installed file digest differs: {name}")
+    if pending:
+        raise ValueError(f"Missing installed file: {min(pending)}")
+
+
 def _verify_package(
     path: Path,
     destination: Path | None = None,
     *,
     rebuild_from: Path | None = None,
+    installed: Path | None = None,
     recovery: tuple[str, Path] | None = None,
 ) -> dict[str, Any]:
     """Validate an archive and optionally write verified members to staging.
@@ -1820,6 +1856,8 @@ def _verify_package(
         Private staging directory. None skips installation.
     rebuild_from : Path or None
         Optional local checkout for reproducing the manifest from its recorded commit.
+    installed : Path or None
+        Existing installation to compare without modifying it.
     recovery : tuple[str, Path] or None
         Selected catalog ID and staging path for one reviewed upstream Markdown file.
 
@@ -2032,6 +2070,14 @@ def _verify_package(
                     if expected.read(MANIFEST) != manifest_bytes:
                         raise ValueError("Package manifest differs from the recorded commit rebuild")
             report["manifest_reproduced"] = True
+        if installed is not None:
+            digests = {name: row["sha256"] for name, row in files.items()}
+            digests[MANIFEST] = hashlib.sha256(manifest_bytes).hexdigest()
+            try:
+                _check_installation(installed, entries, digests)
+            except OSError as error:
+                raise ValueError(f"Cannot read installation ({type(error).__name__})") from error
+            report["installation_verified"] = True
         if recovery is not None:
             if not maintained:
                 raise ValueError("Source recovery requires a maintained package")
@@ -2041,7 +2087,7 @@ def _verify_package(
         return report
 
 
-def verify(path: Path, *, rebuild_from: Path | None = None) -> dict[str, Any]:
+def verify(path: Path, *, rebuild_from: Path | None = None, installed: Path | None = None) -> dict[str, Any]:
     """Verify a skill ZIP and report its content identity.
 
     Parameters
@@ -2051,13 +2097,16 @@ def verify(path: Path, *, rebuild_from: Path | None = None) -> dict[str, Any]:
     rebuild_from : Path or None
         Rebuild from this checkout and compare the manifest after checking all members.
         None performs standalone verification without Git.
+    installed : Path or None
+        Check an existing, idle installation against every verified ZIP member.
 
     Returns
     -------
     dict
         Collection commit, selected skill and file counts, ZIP SHA-256 and
         any selected package variant or Linux runtime flag. A successful
-        rebuild adds manifest_reproduced with the value True.
+        rebuild adds manifest_reproduced with the value True. A matching
+        installation adds installation_verified with the value True.
 
     Raises
     ------
@@ -2072,7 +2121,7 @@ def verify(path: Path, *, rebuild_from: Path | None = None) -> dict[str, Any]:
     NotImplementedError
         If this Python runtime cannot read a required ZIP version or feature.
     """
-    return _verify_package(path, rebuild_from=rebuild_from)
+    return _verify_package(path, rebuild_from=rebuild_from, installed=installed)
 
 
 def _stage_beside(destination: Path, prefix: str) -> tempfile.TemporaryDirectory[str]:
@@ -2291,6 +2340,7 @@ def build_parser() -> argparse.ArgumentParser:
     verifier.add_argument(
         "--rebuild", action="store_true", help="Reproduce the verified manifest from its commit in this checkout"
     )
+    verifier.add_argument("--installed", type=Path, help="Compare an existing installation with the verified ZIP")
     recovery = operation.add_parser("recover", help="Recover one reviewed upstream Markdown file from a maintained ZIP")
     recovery.add_argument("package", type=Path)
     recovery.add_argument("--skill", required=True, help="Exact catalog ID")
@@ -2365,7 +2415,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.operation == "extract":
             result = extract(args.package, args.destination)
         else:
-            result = verify(args.package, rebuild_from=ROOT if args.rebuild else None)
+            result = verify(args.package, rebuild_from=ROOT if args.rebuild else None, installed=args.installed)
     except subprocess.SubprocessError as error:
         # Git command arguments include the absolute checkout path.
         if isinstance(error, subprocess.CalledProcessError):

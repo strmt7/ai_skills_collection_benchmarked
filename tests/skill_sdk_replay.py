@@ -174,23 +174,17 @@ def installations() -> Iterator[dict[str, Path]]:
         root = Path(directory)
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, timeout=30).decode().strip()
         packages = {layout: install_portable(root, layout, revision) for layout in LAYOUTS}
-        originals = {layout: (path / "package-manifest.json").read_bytes() for layout, path in packages.items()}
+        original_digests = {layout: digest(root / f"{layout}.zip") for layout in packages}
         yield packages
         for layout, path in packages.items():
-            check_installed_files(path, originals[layout])
+            report = package_skills.verify(root / f"{layout}.zip", installed=path)
+            assert report["sha256"] == original_digests[layout]
+            assert report["installation_verified"] is True
 
 
-def check_installed_files(root: Path, manifest: bytes) -> None:
-    """Catch persistent changes or leftovers from any replay before removing the installation."""
-    assert (root / "package-manifest.json").read_bytes() == manifest
-    files = strict_json(manifest)["files"]
-    actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
-    assert actual == set(files) | {"package-manifest.json"}
-    for name, metadata in files.items():
-        path = root / name
-        assert not path.is_symlink() and hashlib.sha256(path.read_bytes()).hexdigest() == metadata["sha256"], name
-        if os.name == "posix":
-            assert bool(path.stat().st_mode & stat.S_IXUSR) == (metadata["mode"] == "100755"), name
+def digest(path: Path) -> str:
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
 
 
 @pytest.fixture(params=LAYOUTS)

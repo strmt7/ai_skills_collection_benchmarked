@@ -196,9 +196,9 @@ This downloads locked test dependencies. It exports all portable maintained
 skills from the current commit in direct, inline and library layouts. Each
 archive is verified against a rebuild, then extracted to a temporary directory.
 The check compares each skill's installed files with the Git bytes, including
-the original copies of documents with adjusted links. On POSIX it also checks
-the owner executable bit. It checks the installed file list and content
-again after running the examples, then removes the temporary installations.
+the original copies of documents with adjusted links. After running the examples,
+the replay verifies each installation against the original ZIP, including
+POSIX file permissions, then removes the temporary installations.
 
 | Installed examples | What the replay checks |
 | --- | --- |
@@ -500,6 +500,7 @@ $installation = Join-Path $work 'installation'
 .\dev.ps1 python tools/package_skills.py export --skill $catalogId --output $package
 .\dev.ps1 python tools/package_skills.py verify $package
 .\dev.ps1 python tools/package_skills.py extract $package --destination $installation
+.\dev.ps1 python tools/package_skills.py verify $package --installed $installation
 ```
 
 ### Linux x86_64
@@ -516,6 +517,8 @@ python3 tools/package_skills.py export --linux-cocoindex \
 python3 tools/package_skills.py verify "$work/ai-skills-package.zip"
 python3 tools/package_skills.py extract "$work/ai-skills-package.zip" \
   --destination "$work/installation"
+python3 tools/package_skills.py verify "$work/ai-skills-package.zip" \
+  --installed "$work/installation"
 ```
 
 ### Read the result and open the installation
@@ -532,7 +535,15 @@ for an exact match. Each wrapper and each maintained frontmatter block,
 including its closing line, must fit in 1 MiB. If verification fails, export
 again from the intended revision and compare the two manifests.
 
-Path comparisons treat case differences and
+Use `verify --installed` on an idle installation before opening it in an
+agent. Look for `"installation_verified": true`. The check compares the
+entire directory with the ZIP, including the manifest, exact path spellings,
+file contents and POSIX file permissions. It rejects links and extra entries,
+including empty directories. Logs, caches and local edits also count as
+changes. The check leaves the installation untouched. To keep local changes,
+extract the original ZIP into a new directory and compare the two copies.
+
+ZIP collision checks treat case differences and
 equivalent Unicode spellings as the same path. ZIP entries keep their original
 spelling. The 512 MiB uncompressed package limit includes
 the manifest. The CLI reports verification errors, including ZIP versions

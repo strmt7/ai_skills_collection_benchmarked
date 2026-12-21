@@ -922,6 +922,71 @@ def test_archive_writes_during_verification_invalidate_the_result(
     assert not destination.exists() and not list(tmp_path.glob(".skill-install-*"))
 
 
+def test_verify_installed(published_source: Path, tmp_path: Path, monkeypatch, capsys) -> None:
+    package = tmp_path / "skills.zip"
+    root = tmp_path / "installed skills"
+    report = package_skills.export(published_source, ["example-skill"], package)
+    package_skills.extract(package, root)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    args = ["verify", str(package), "--installed", str(root)]
+    missing = tmp_path / "private-directory-name"
+    assert package_skills.main([*args[:-1], str(missing)]) == 1
+    failure = capsys.readouterr()
+    assert "Cannot read installation" in failure.err and missing.name not in failure.err
+    assert not missing.exists()
+    assert package_skills.main([*args, "--rebuild"]) == 0
+    assert json.loads(capsys.readouterr().out) == {**report, "manifest_reproduced": True, "installation_verified": True}
+
+    for target in (root / "AGENTS.md", root / "package-manifest.json"):
+        original = target.read_bytes()
+        modified = bytes([original[0] ^ 1]) + original[1:]
+        target.write_bytes(modified)
+        assert package_skills.main(args) == 1
+        failure = capsys.readouterr()
+        assert "digest differs" in failure.err and not failure.out
+        assert target.read_bytes() == modified
+        target.write_bytes(original)
+
+    extra = root / "unrelated-private-name"
+    extra.mkdir()
+    assert package_skills.main(args) == 1
+    failure = capsys.readouterr()
+    assert "Unexpected installation entry" in failure.err and extra.name not in failure.err
+    assert extra.is_dir()
+    extra.rmdir()
+    (root / "AGENTS.md").unlink()
+    with pytest.raises(ValueError, match="Missing installed file"):
+        package_skills.verify(package, installed=root)
+    assert package_skills.verify(package) == report
+
+
+def test_installed_file_identity(published_source: Path, tmp_path: Path) -> None:
+    if sys.platform == "win32":
+        pytest.skip("POSIX links, permissions and special files")
+    package = tmp_path / "skills.zip"
+    root = tmp_path / "installed"
+    package_skills.export(published_source, ["example-skill"], package)
+    package_skills.extract(package, root)
+    target = root / "AGENTS.md"
+    target.chmod(0o600)
+    with pytest.raises(ValueError, match="permissions"):
+        package_skills.verify(package, installed=root)
+    target.chmod(0o644)
+    copy = tmp_path / "original"
+    target.rename(copy)
+    for create in (lambda: target.symlink_to(copy), lambda: target.hardlink_to(copy), lambda: os.mkfifo(target)):
+        create()
+        with pytest.raises(ValueError, match="file type"):
+            package_skills.verify(package, installed=root)
+        target.unlink()
+    copy.rename(target)
+    alias = tmp_path / "alias"
+    alias.symlink_to(root, target_is_directory=True)
+    with pytest.raises(ValueError, match="directory"):
+        package_skills.verify(package, installed=alias)
+    assert package_skills.verify(package, installed=root)["installation_verified"] is True
+
+
 def test_extract_does_not_replace_an_existing_installation(published_source: Path, tmp_path: Path) -> None:
     path = tmp_path / "skills.zip"
     destination = tmp_path / "installation"

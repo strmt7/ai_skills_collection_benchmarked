@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "48fabcbc6e123126ffd405e3482e4a78d61723e657a3e5ce19450340fec5f348"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "2fcdac2e4e46e69bf166061765c224a8831bcb744294b52c2980541ef7be3d13"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "038bc83c65cc76d2ea6728b1d2dea90a7d216395dfd1c936e076febb5fc07362"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "ae65507a24afd10892dfc969efe8c80d811845be206a4e27970a4f05d95c49e5"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "239994c044620647b8e8eb5a101a6348232da049",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the installed directory together with a commit rebuild. Rejected equal-length edits to the project guide and manifest, a missing member and an extra empty directory without repairing or deleting the changed files.",
+    "On Linux rejected permission changes, a symbolic link, a hard link, a named pipe and a linked installation root. Rechecked direct, inline and library installations against their ZIPs after replay.",
+    "Windows passed 268 tests and skipped 13 platform-specific cases. Linux passed all 281 tests. Focused verification checks passed after replacing local filesystem paths in installation read errors with error categories. Ruff and mypy passed."
+  ],
+  "scope": "Local extraction and comparison of idle directories. No live cloud services, independent model trials or guarantee against concurrent writers."
+}
