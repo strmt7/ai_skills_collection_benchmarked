@@ -2356,8 +2356,7 @@
       },
       "sources": [
         "tests/test_native_trial_plan.py",
-        "tools/_native_trial_plan.py",
-        "tools/run_swe_skills_trial.py"
+        "tools/_native_trial_plan.py"
       ]
     },
     {
@@ -2602,7 +2601,6 @@
         "sha256": "fd54dfaee39840d886b99e105128ca00f1c0b3929627ca68c49f092786f9ae57"
       },
       "sources": [
-        "tests/test_native_trial_runner.py",
         "tests/test_trial_signin.py",
         "tools/_trial_provider.py",
         "tools/_windows_trial_profile.py"
@@ -4649,17 +4647,6 @@
       ]
     },
     {
-      "id": "native-trial-paths",
-      "review": {
-        "path": "artifacts/research/2026-12-21/native-trial-paths/review.json",
-        "sha256": "32dc3ca737648fc1d5c2ff66e9c942edf321f8b328616d27f5d33571df7b3beb"
-      },
-      "sources": [
-        "tests/test_trial_context.py",
-        "tools/_trial_context.py"
-      ]
-    },
-    {
       "id": "matched-shell-control",
       "review": {
         "path": "artifacts/research/2026-12-21/matched-shell-control/review.json",
@@ -4764,7 +4751,6 @@
         "sha256": "c27acf0992f9c3fc1ffa50d2928e27a20a25e779282fe87e3c35ef4c67dbe922"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
         "tests/test_plan_paired_task_power.py",
         "tools/plan_paired_task_power.py"
       ]
@@ -4879,7 +4865,21 @@
         "tests/fixtures/check_interval_state.py",
         "tests/skill_sdk_replay.py"
       ]
+    },
+    {
+      "id": "trial-workspace-disposal",
+      "review": {
+        "path": "artifacts/research/2026-12-21/trial-workspace-disposal/review.json",
+        "sha256": "355629761e6c9b61319fe4302c4d6d518a68e5c13074044a27833dfbad2db81f"
+      },
+      "sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_native_trial_runner.py",
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py",
+        "tools/run_swe_skills_trial.py"
+      ]
     }
   ],
-  "history_sha256": "c4890f7dd30b06a045a2da826e981cef3fa70247f95c3d26cc507073799d3d25"
+  "history_sha256": "24e14299406934e824663ab9355a150d30cf4660276adbe39791cf9008c489ae"
 }

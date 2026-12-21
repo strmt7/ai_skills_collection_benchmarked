@@ -350,6 +350,25 @@ succeeded under the same sandbox permissions. Those failures remain recorded.
 Passing shell-route controls does not qualify direct non-system image launches
 or the complete model execution boundary.
 
+### Check workspace disposal
+
+The [SWE-Skills runner](../tools/run_swe_skills_trial.py) prints only the
+status, stage, score and available disposal decision. Keep detailed attempt
+files private. They can include local paths, command arguments and provider
+metadata.
+
+After reserving a workspace, expect `workspace_disposal` to move from
+`pending` to `verified` when the disposable root is absent on inspection.
+A retained entry, a failed inspection or a cleanup error withholds the score.
+Stop before the next condition if disposal is unconfirmed. An interrupt
+during subject execution preserves the phase and cleanup outcome in
+`attempt.json` without creating a completed result. Forced termination can
+leave a pending record. Check the owned workspace before resuming.
+This check covers the temporary directory entry. Verify process shutdown
+and the benchmark's isolation requirements separately.
+
+### Attempt lifecycle
+
 After qualification and protocol validation, the runner reserves each attempt
 directory before preparing its workspace. `attempt.json` records the controller
 phase. The subject workspace and the temporary controller profile share a

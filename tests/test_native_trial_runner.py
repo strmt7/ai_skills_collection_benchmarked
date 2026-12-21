@@ -214,6 +214,7 @@ def test_native_cleanup_failure_withholds_a_completed_grade(attempt, monkeypatch
     _, output, state = attempt
     result = invoke(attempt)
     assert state["grade_calls"] == 1
+    assert result["workspace_disposal"] == "unconfirmed"
     assert result["stage"] == "cleanup"
     assert result["status"] == "harness_error" and result["score"] is None
     assert (output / "grading/result.json").is_file()
@@ -237,6 +238,7 @@ def test_cleanup_failure_retains_the_original_failed_attempt(attempt, monkeypatc
     result = invoke(attempt)
     assert result["status"] == "harness_error" and result["score"] is None
     assert result["stage"] == "grading" and result["error_type"] == "ValueError"
+    assert result["workspace_disposal"] == "unconfirmed"
     assert result["cleanup_error"] == {"error_type": "OSError", "errno": 5, "winerror": None}
     assert (output / "attempt.json").read_bytes() == (output / "result.json").read_bytes()
     assert result["evidence_sha256"]["collection/result.json"] == sha256(
@@ -376,7 +378,10 @@ def test_cancellation_releases_credentials_without_a_completed_result(attempt):
         invoke(attempt)
     assert "NATIVE_FIXTURE" not in attempt[2]["context"].controller_environment
     assert not (attempt[1] / "result.json").exists()
-    assert json.loads((attempt[1] / "attempt.json").read_bytes())["stage"] == "agent"
+    receipt = json.loads((attempt[1] / "attempt.json").read_bytes())
+    assert receipt["stage"] == "agent"
+    assert receipt["workspace_disposal"] == "verified"
+    assert receipt["status"] == "interrupted"
 
 
 def test_public_native_runner_keeps_the_model_gate_closed(tmp_path):
@@ -740,3 +745,52 @@ def test_public_route_requires_scoped_admission_and_exact_resource_budgets(tmp_p
     monkeypatch.setattr(trials, "_run_controller", controller)
     trials.run(plan, tmp_path / "output", qualification=receipt)
     assert calls == [{"require_resource_budgets": True, "qualification": qualification}]
+
+
+def test_verified_disposal_is_recorded_before_counting_the_grade(attempt):
+    result = invoke(attempt)
+    assert result["workspace_disposal"] == "verified"
+    assert result["score"] == 0.5
+    assert json.loads((attempt[1] / "result.json").read_bytes()) == result
+
+
+def test_interrupted_attempt_retains_cleanup_failure_without_a_score(attempt, monkeypatch):
+    reserve = trials.temporary_trial_paths
+
+    @contextmanager
+    def failed_release():
+        with reserve() as paths:
+            yield paths
+        raise OSError(5, "private fixture detail")
+
+    monkeypatch.setattr(trials, "temporary_trial_paths", failed_release)
+    attempt[2]["cancel"] = True
+    with pytest.raises(KeyboardInterrupt):
+        invoke(attempt)
+    receipt = json.loads((attempt[1] / "attempt.json").read_bytes())
+    assert receipt["workspace_disposal"] == "unconfirmed"
+    assert receipt["cleanup_error"]["errno"] == 5
+    assert receipt["status"] == "interrupted" and receipt["score"] is None
+    assert "private fixture detail" not in json.dumps(receipt)
+    assert not (attempt[1] / "result.json").exists()
+
+
+@pytest.mark.parametrize(("status", "code"), [("task_passed", 0), ("task_failed", 1), ("harness_error", 2)])
+def test_cli_keeps_private_attempt_details_out_of_console_output(monkeypatch, capsys, status, code):
+    decision = {
+        "status": status,
+        "stage": "complete",
+        "score": None if code == 2 else 1 - code,
+        "workspace_disposal": "verified",
+    }
+    local = {
+        **decision,
+        "workspace": "private-path",
+        "discovery_before": {"source": "local"},
+        "usage": {"detail": "private"},
+    }
+    monkeypatch.setattr(trials, "run", lambda *args, **kwargs: local)
+    assert trials.main(["--plan", "plan.json", "--output", "output"]) == code
+    captured = capsys.readouterr()
+    assert json.loads(captured.out) == decision and not captured.err
+    assert local["workspace"] == "private-path"

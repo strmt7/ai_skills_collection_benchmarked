@@ -313,3 +313,38 @@ def test_launch_command_survives_sorted_json_environment_round_trip(paths):
     assert context.command(restored, "fixture-model", "high") == original_command
     changed = replace(restored, tool_environment={**restored.tool_environment, "PATH": "different-runtime"})
     assert context.command(changed, "fixture-model", "high") != original_command
+
+
+@pytest.mark.parametrize("residue", ["directory", "file", "unreadable"])
+def test_cleanup_requires_observed_absence(tmp_path, monkeypatch, residue):
+    directory = context.tempfile.TemporaryDirectory(dir=tmp_path)
+    root = Path(directory.name)
+    remove = directory.cleanup
+    original = Path.lstat
+
+    def incomplete():
+        if residue == "file":
+            remove()
+            root.write_bytes(b"replacement")
+        elif residue == "unreadable":
+
+            def deny(path):
+                if path == root:
+                    raise PermissionError("inspection denied")
+                return original(path)
+
+            monkeypatch.setattr(Path, "lstat", deny)
+
+    try:
+        monkeypatch.setattr(directory, "cleanup", incomplete)
+        monkeypatch.setattr(context.tempfile, "TemporaryDirectory", lambda **options: directory)
+        with pytest.raises(OSError), context.temporary_trial_paths() as (workspace, controller):
+            workspace.mkdir()
+            controller.mkdir()
+        if residue == "file":
+            assert root.read_bytes() == b"replacement"
+    finally:
+        if root.is_file():
+            root.unlink()
+        else:
+            remove()

@@ -5188,7 +5188,8 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
-        "tests/test_native_trial_runner.py"
+        "tests/test_native_trial_runner.py",
+        "tools/run_swe_skills_trial.py"
       ]
     },
     {
@@ -5752,7 +5753,8 @@
         "tests/test_trial_signin.py",
         "tools/_trial_provider.py",
         "tools/_trial_signin.py",
-        "tools/run_agent_trial.py"
+        "tools/run_agent_trial.py",
+        "tools/run_swe_skills_trial.py"
       ]
     },
     {
@@ -5770,7 +5772,8 @@
         "tools/_trial_provider.py",
         "tools/_trial_signin.py",
         "tools/_windows_trial_profile.py",
-        "tools/qualify_trial_context.py"
+        "tools/qualify_trial_context.py",
+        "tools/run_swe_skills_trial.py"
       ]
     },
     {
@@ -5886,7 +5889,8 @@
         "tests/test_trial_context.py",
         "tests/test_trial_signin.py",
         "tools/_trial_context.py",
-        "tools/_trial_signin.py"
+        "tools/_trial_signin.py",
+        "tools/run_swe_skills_trial.py"
       ]
     },
     {
@@ -5937,6 +5941,7 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_context.py",
         "tools/_trial_context.py",
@@ -6950,6 +6955,7 @@
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
         "tests/test_native_readiness_command.py",
+        "tests/test_native_trial_runner.py",
         "tools/_trial_context.py",
         "tools/check_native_trial_readiness.py"
       ]
@@ -6960,6 +6966,7 @@
         "sha256": "784532caae2064680e2a14506b482828d58dcc63f92ff01290d1177a4d12db1f"
       },
       "superseded_sources": [
+        "tests/test_native_trial_runner.py",
         "tests/test_skill_inventory.py",
         "tests/test_trial_context.py",
         "tools/_trial_context.py",
@@ -7032,6 +7039,7 @@
       "superseded_sources": [
         ".github/workflows/windows-baseline.yml",
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_runner.py",
         "tests/test_skill_inventory.py",
         "tests/test_trial_context.py",
         "tests/test_windows_baseline.py",
@@ -7854,6 +7862,25 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "tests/skill_sdk_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/native-trial-paths/review.json",
+        "sha256": "32dc3ca737648fc1d5c2ff66e9c942edf321f8b328616d27f5d33571df7b3beb"
+      },
+      "superseded_sources": [
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/paired-decision-table/review.json",
+        "sha256": "c27acf0992f9c3fc1ffa50d2928e27a20a25e779282fe87e3c35ef4c67dbe922"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md"
       ]
     }
   ]

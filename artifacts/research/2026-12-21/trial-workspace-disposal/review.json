@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "a80ce70c74aad8d1cdc002ad420eaa432eda0c480cc4df1f2ef6bad69a78895a"
+    },
+    {
+      "path": "tests/test_native_trial_runner.py",
+      "sha256": "7e1d35c159c6f7c2d6b70babb6472efe7b0a5a3b9d885ed2264def732cf70708"
+    },
+    {
+      "path": "tests/test_trial_context.py",
+      "sha256": "58bcbcaadf4c08c1e3ac084353f3addc7b984123b198be67fca57c79e2d53e2f"
+    },
+    {
+      "path": "tools/_trial_context.py",
+      "sha256": "293fe6be37f2cb517112573111b73e624e9cbae5e2c4757c2c4456597577504e"
+    },
+    {
+      "path": "tools/run_swe_skills_trial.py",
+      "sha256": "237d624a3c99b71dcfe1bb31d800fc97093cba8ed4b005b74e4f2b05d4b6e9a8"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "f9d7cd960706c12ada3a03c902279eee1fb42494",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced cleanup returning without removing a directory or a replacement file. Confirmed that uninspectable entries also prevent a verified disposal decision.",
+    "Exercised three consecutive temporary roots on Windows with both workspace and controller files. Interrupted the second reservation and verified absence of every previous root before reuse.",
+    "Verified withheld scores on cleanup errors, retained grading failures, interrupted attempt records and console field selection for all three exit codes. The focused Windows suite passed 537 checks."
+  ],
+  "scope": "Temporary directory disposal and synthetic controller accounting. No model invocation, authenticated context qualification or full publisher task."
+}

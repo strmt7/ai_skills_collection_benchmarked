@@ -112,6 +112,7 @@ def _run_controller(
     write_json(output / "attempt.json", report)
     setup_space: SpaceBudget | None = None
     scratch = ExitStack()
+    completed: dict[str, Any] | None = None
     try:
         if qualification is not None:
             report["discovery_before"] = verify_binding(qualification)
@@ -128,6 +129,7 @@ def _run_controller(
         report["stage"] = "workspace"
         write_json(output / "attempt.json", report)
         workspace, controller_home = scratch.enter_context(temporary_trial_paths())
+        report["workspace_disposal"] = "pending"
         storage_limits = StorageLimits.from_record(plan["storage_limits"]) if plan.get("schema_version") == 3 else None
         if storage_limits is not None:
             setup_space = SpaceBudget(storage_limits, (output, workspace.parent))
@@ -330,23 +332,34 @@ def _run_controller(
             report["discovery_after"] = verify_binding(qualification)
         report["stage"] = "cleanup"
         write_json(output / "attempt.json", report)
-        scratch.close()
-        report.update(
-            status=graded["status"],
-            score=graded["score"],
-            native_counts=graded.get("native_counts"),
-            native_stage=graded.get("stage"),
-            stage="complete",
-        )
-        report["grading_result_sha256"] = sha256((output / "grading/result.json").read_bytes())
+        completed = {
+            "status": graded["status"],
+            "score": graded["score"],
+            "native_counts": graded.get("native_counts"),
+            "native_stage": graded.get("stage"),
+            "stage": "complete",
+            "grading_result_sha256": sha256((output / "grading/result.json").read_bytes()),
+        }
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
         report.update(status="harness_error", score=None, **exception_metadata(error))
+    except (KeyboardInterrupt, SystemExit):
+        report.update(status="interrupted", score=None)
+        raise
     finally:
         try:
             scratch.close()
         except OSError as error:
-            report.update(status="harness_error", score=None, cleanup_error=exception_metadata(error))
+            report.update(workspace_disposal="unconfirmed", cleanup_error=exception_metadata(error))
+            if completed is not None:
+                report.update(exception_metadata(error))
+        else:
+            if "workspace_disposal" in report:
+                report["workspace_disposal"] = "verified"
+            if completed is not None:
+                report.update(completed)
         finally:
+            if report["status"] == "interrupted":
+                write_json(output / "attempt.json", report)
             if setup_space is not None:
                 write_json(output / "setup-space.json", setup_space.record())
     names = [
@@ -383,7 +396,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     result = run(args.plan, args.output, qualification=args.qualification)
-    print(json.dumps(result, sort_keys=True))
+    # The retained attempt includes machine paths and provider metadata.
+    fields = ("status", "stage", "score", "workspace_disposal")
+    print(json.dumps({key: result[key] for key in fields if key in result}, sort_keys=True))
     return {"task_passed": 0, "task_failed": 1, "harness_error": 2}[result["status"]]
 
 

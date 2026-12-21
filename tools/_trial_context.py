@@ -98,8 +98,16 @@ def _cleanup_trial_directory(directory: tempfile.TemporaryDirectory[str]) -> Non
                 raise
             sleep(delay)
         else:
-            return
-    directory.cleanup()
+            break
+    else:
+        directory.cleanup()
+
+    # A missing target behind a dangling link does not prove the entry is gone.
+    try:
+        Path(directory.name).lstat()
+    except FileNotFoundError:
+        return
+    raise OSError("Trial directory still present after cleanup")
 
 
 @contextmanager
