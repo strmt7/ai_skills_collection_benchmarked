@@ -37,6 +37,19 @@ the first rejected values in request, response and path schemas. For a
 wider ID space, consider decimal strings and plan compatibility for existing
 clients before changing their contract.
 
+Test the spelling of an ID before converting the path parameter to an
+integer. Some parsers accept `1_0` as `10` or `1.0` as `1`. With both
+records present, a malformed DELETE can remove a real record. The example
+uses the decimal form of the returned ID after URL decoding. It accepts
+`0` and `-10` and rejects `-0`, `+1`, leading zeros and whitespace with 422.
+All three item routes share this rule. The integer range check still
+applies after parsing.
+
+For an existing API, first check whether clients depend on alternate
+spellings. Keep opaque identifiers as strings when leading zeros carry
+meaning. For each rejected write, verify the original record and revision
+as well as the response.
+
 ## Connect the route to the operation
 
 - Apply each prefix once. Check route order if a fixed path such as `/books/latest` could match a parameter. Exercise the mounted app, including dependencies and lifespan.

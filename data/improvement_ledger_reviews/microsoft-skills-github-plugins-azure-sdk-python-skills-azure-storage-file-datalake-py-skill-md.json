@@ -91,7 +91,7 @@
         },
         {
           "path": "tests/fixtures/check_lake_recovery.py",
-          "sha256": "6b3297b48c5c84d3ea50ace825de1b9d3157614a5ea8b1da0d146029de84bae1"
+          "sha256": "c640582337b0ae4a2e2cae1ebfe16402d21dbd7ed9736b2437d54c0413a02ce5"
         }
       ],
       "status": "complete"

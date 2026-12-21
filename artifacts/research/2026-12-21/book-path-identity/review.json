@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "1d370e4e7cd0267033cd94896988cb9fa227b5ca79ba3658a57ead47c9fb70b6"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md.json",
+      "sha256": "770cfcd17b6925e3c9735c591c143953db36479033c8ae75426c857ba551a959"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md.json",
+      "sha256": "7a17116d0417470405ae2c2d33598853de14324cf39ad3fe5694bc2a1d360a3c"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
+      "sha256": "753ccfdca5cbf08fe94d3d221624185668399956bb6dab39a4f74cb7dee8f4dc"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
+      "sha256": "6c0fe67de3ce8c43430fd67e51894c01b498203850fa6cc169473b19e3bf8711"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+      "sha256": "a323f48f2c6630b5e7ced0bb8569202115129f90cb1afb2e18653d05ac4f8208"
+    },
+    {
+      "path": "included/improved/skills/fastapi-router-contracts/SKILL.md",
+      "sha256": "826024d62ca247fef95efc8c0faf98a36f0ac165e181f5db5832645c217c932a"
+    },
+    {
+      "path": "included/improved/skills/fastapi-router-contracts/examples/books.py",
+      "sha256": "f4ef5d7f5649606653d7eca7f61d5645a32ff7cd56fc28470c583377465d6168"
+    },
+    {
+      "path": "tests/fixtures/check_book_media.py",
+      "sha256": "0b44b3eb5233a8ad364375037cd99e5ec8f4e8eb2c5bf53cfa55e346c0193dbb"
+    },
+    {
+      "path": "tests/skill_sdk_replay.py",
+      "sha256": "99a28b568f9b2539cbacd73913b208299b412d27761dcf7d5aa3d40c098d90b0"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "df81fec0649231d68116155ab21d4ec858e7b341",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced DELETE /v1/books/1_0 removing the record with ID 10. After the change the request returned 422 and the canonical read returned 200. Checked nine noncanonical spellings on GET, PATCH and DELETE against four records with their revisions.",
+    "Ran the example and 13 media and numeric checks with locked dependencies on Windows Python 3.11.18, 3.12.16, 3.13.18 and 3.14.11. The path schemas retained integer bounds and invalid paths retained the public integer parsing error.",
+    "Verified the earlier fixture root changes against five review records. Passed twelve checkout replay cases for web and storage, refreshed the fixture references and validated the skill manifest and ledger. Staged preflight covered all 125 portable skills and the direct and library layouts for this skill."
+  ],
+  "scope": "Mounted in-memory application, local SDK doubles and package preflight. Existing clients relying on alternate ID spellings need migration. No model outcomes or live services."
+}

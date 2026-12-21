@@ -91,7 +91,7 @@
         },
         {
           "path": "tests/fixtures/check_files_resume.py",
-          "sha256": "e774f87e8441e634474f3b81646cd053a33a7d8b65f5718ee104ea64d8e9a55f"
+          "sha256": "8a8db13fbecb35c8936b5f8f80937ef46053c3b0d2a3e7ff0cedbc771401c862"
         }
       ],
       "status": "complete"

@@ -91,7 +91,7 @@
         },
         {
           "path": "tests/fixtures/check_blob_publication.py",
-          "sha256": "be31537cb4a7130a56b61b6a1985f788e1bbf28ba5e6a9295f8e4c44038f724e"
+          "sha256": "1f74535b563ee6da3ce08f65a880d8d6e3bce2fe548b36c5b5303945af02ceba"
         },
         {
           "path": "artifacts/research/2026-12-21/blob-version/observed.json",

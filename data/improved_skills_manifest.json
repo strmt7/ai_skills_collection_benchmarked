@@ -974,11 +974,11 @@
       "original_path": "included/improved/skills/fastapi-router-contracts/provenance/original-SKILL.md",
       "original_raw_sha256": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742",
       "overlay_path": "included/improved/skills/fastapi-router-contracts",
-      "overlay_sha256": "48485993dd0049641a6a3181d9411a77162a1c0df3c7cb4e4e3f9376ab5e73c7",
+      "overlay_sha256": "826024d62ca247fef95efc8c0faf98a36f0ac165e181f5db5832645c217c932a",
       "package_file_sha256": {
         "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-        "SKILL.md": "48485993dd0049641a6a3181d9411a77162a1c0df3c7cb4e4e3f9376ab5e73c7",
-        "examples/books.py": "4dcdbecb8fc7563562549f0e2eed0d575ea534fb7f5c3db7a27f716603b94a2f",
+        "SKILL.md": "826024d62ca247fef95efc8c0faf98a36f0ac165e181f5db5832645c217c932a",
+        "examples/books.py": "f4ef5d7f5649606653d7eca7f61d5645a32ff7cd56fc28470c583377465d6168",
         "provenance/original-SKILL.md": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742"
       },
       "performance_status": "unbenchmarked",

@@ -1,6 +1,7 @@
 """A local FastAPI example with an app-scoped, in-memory store. No server needed."""
 
 import json
+import re
 from collections.abc import Awaitable, Callable
 from math import isfinite
 from threading import Lock
@@ -10,11 +11,22 @@ from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request, Respons
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.routing import APIRoute
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field
+from pydantic_core import PydanticKnownError
 
 Stars = Annotated[int, Field(ge=0, le=5)]
 MAX_SAFE_ID = 2**53 - 1
 BookId = Annotated[int, Field(ge=-MAX_SAFE_ID, le=MAX_SAFE_ID)]
+
+
+def parse_book_id(value: object) -> str:
+    """Accept only the decimal representation produced by str(book.id)."""
+    if not isinstance(value, str) or not re.fullmatch(r"0|-?[1-9][0-9]*", value):
+        raise PydanticKnownError("int_parsing")
+    return value
+
+
+PathBookId = Annotated[BookId, BeforeValidator(parse_book_id)]
 
 
 class RatingPatch(BaseModel):
@@ -202,7 +214,7 @@ def add_book(book: NewBook, shelf: Library) -> StoredBook:
 
 
 @router.get("/{book_id}", response_model=BookView, responses={404: NOT_FOUND})
-def get_book(book_id: BookId, shelf: Library) -> StoredBook:
+def get_book(book_id: PathBookId, shelf: Library) -> StoredBook:
     with shelf.lock:
         return shelf.require(book_id)
 
@@ -212,7 +224,7 @@ def get_book(book_id: BookId, shelf: Library) -> StoredBook:
     response_model=BookView,
     responses={400: BAD_DOCUMENT, 404: NOT_FOUND, 415: UNSUPPORTED_MEDIA},
 )
-def rate_book(book_id: BookId, patch: RatingPatch, shelf: Library) -> StoredBook:
+def rate_book(book_id: PathBookId, patch: RatingPatch, shelf: Library) -> StoredBook:
     changes = patch.model_dump(exclude_unset=True)
     with shelf.lock:
         current = shelf.require(book_id)
@@ -226,7 +238,7 @@ def rate_book(book_id: BookId, patch: RatingPatch, shelf: Library) -> StoredBook
 
 
 @router.delete("/{book_id}", status_code=status.HTTP_204_NO_CONTENT, responses={404: NOT_FOUND})
-def delete_book(book_id: BookId, shelf: Library) -> Response:
+def delete_book(book_id: PathBookId, shelf: Library) -> Response:
     with shelf.lock:
         if shelf.books.pop(book_id, None) is None:
             raise HTTPException(404, "Book not found")

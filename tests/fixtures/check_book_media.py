@@ -18,6 +18,25 @@ class BookMedia(unittest.TestCase):
         self.app = runpy.run_path(str(EXAMPLE))["create_app"]()
         self.client = self.enterContext(TestClient(self.app))
 
+    def test_path_aliases_cannot_select_or_modify_a_book(self):
+        for number in (0, 1, -1, 10):
+            book = {**BOOK, "id": number}
+            self.assertEqual(self.client.post(COLLECTION, json=book).status_code, 201)
+            self.assertEqual(self.client.get(f"{COLLECTION}/{number}").json(), book)
+        shelf = self.app.state.shelf
+        original = {key: value.model_dump() for key, value in shelf.books.items()}
+        for alias in ("1_0", "1.0", "01", "-01", "+1", "-0", "%201", "1%20", "1e0"):
+            for method in ("GET", "PATCH", "DELETE"):
+                with self.subTest(alias=alias, method=method):
+                    body = {"stars": 0} if method == "PATCH" else None
+                    response = self.client.request(method, f"{COLLECTION}/{alias}", json=body)
+                    self.assertEqual(response.status_code, 422)
+                    self.assertEqual(
+                        response.json()["detail"],
+                        [{"loc": ["path", "book_id"], "type": "int_parsing", "msg": "Expected an integer"}],
+                    )
+                    self.assertEqual({key: value.model_dump() for key, value in shelf.books.items()}, original)
+
     def test_published_formats_and_error_models(self):
         paths = self.client.get("/openapi.json").json()["paths"]
         for path, method in [(COLLECTION, "post"), (f"{COLLECTION}/{{book_id}}", "patch")]:

@@ -6771,6 +6771,7 @@
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md.json",
         "tests/fixtures/check_blob_publication.py",
         "tests/skill_sdk_replay.py",
         "tests/test_improvement_ledger.py"
@@ -6784,6 +6785,7 @@
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md.json",
         "tests/fixtures/check_lake_recovery.py",
         "tests/skill_sdk_replay.py",
         "tests/test_improvement_ledger.py"
@@ -7034,6 +7036,7 @@
       "superseded_sources": [
         "AGENTS.md",
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
         "docs/security-publication-checkpoint.md",
         "tests/fixtures/check_files_resume.py",
         "tests/skill_sdk_replay.py",
@@ -7656,6 +7659,9 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py",
         "tests/fixtures/check_book_media.py",
         "tests/skill_sdk_replay.py"
       ]
@@ -7678,6 +7684,7 @@
         "sha256": "9f1c7f03f73bdfa9e13b457dacf75f50b82b821e2818caabc889b01e453cf62d"
       },
       "superseded_sources": [
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
         "docs/installation.md",
         "tests/fixtures/check_interval_state.py",
         "tests/skill_sdk_replay.py"
@@ -7699,6 +7706,7 @@
         "sha256": "d6ea1190e1558e04a8e84208cf96370162d3329fe4bc955ed300657d4244ad63"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/installation.md",
         "tests/skill_cli_replay.py",
         "tests/skill_sdk_replay.py"
@@ -7730,6 +7738,7 @@
       },
       "superseded_sources": [
         "docs/installation.md",
+        "tests/fixtures/check_book_media.py",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -7740,6 +7749,15 @@
       },
       "superseded_sources": [
         "docs/agent-trial-protocol.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/installation-verification/review.json",
+        "sha256": "8154880203d8942780a84c0f5397428845d4a479de3608a04d42fdb697a3421c"
+      },
+      "superseded_sources": [
+        "tests/skill_sdk_replay.py"
       ]
     }
   ]

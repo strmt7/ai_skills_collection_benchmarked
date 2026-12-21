@@ -3180,7 +3180,6 @@
         "sha256": "a357582d001640cf7f4dfa7a178733eb451b2abe1ecd4a7a0d53e62ac9ea45ea"
       },
       "sources": [
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md.json",
         "included/improved/skills/azure-blob-download/SKILL.md",
         "included/improved/skills/azure-blob-download/examples/download.py"
       ]
@@ -3192,7 +3191,6 @@
         "sha256": "2b7bf74e24d47be3a21f37bb6e5dddde715f63104be00a2cb74c2ebd540d025c"
       },
       "sources": [
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md.json",
         "included/improved/skills/azure-datalake-append/SKILL.md",
         "included/improved/skills/azure-datalake-append/examples/verify_tail.py"
       ]
@@ -4017,7 +4015,6 @@
         "sha256": "0856883ee80487a7d465bde892453386084cc2d4ae9c27a12e884e6973ac5f01"
       },
       "sources": [
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
         "docs/research-secret-scan-coverage.md",
         "included/improved/skills/azure-files-directory/SKILL.md",
         "included/improved/skills/azure-files-directory/examples/inventory.py"
@@ -4749,18 +4746,6 @@
       ]
     },
     {
-      "id": "book-validation-responses",
-      "review": {
-        "path": "artifacts/research/2026-12-21/book-validation-responses/review.json",
-        "sha256": "2b6d3c18bbe3bd0a4589ed8df2a4add7e91ecb56cce6cdc97557e888b273f7ca"
-      },
-      "sources": [
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
-        "included/improved/skills/fastapi-router-contracts/SKILL.md",
-        "included/improved/skills/fastapi-router-contracts/examples/books.py"
-      ]
-    },
-    {
       "id": "interval-sparse-replacement",
       "review": {
         "path": "artifacts/research/2026-12-21/interval-sparse-replacement/review.json",
@@ -4772,23 +4757,12 @@
       ]
     },
     {
-      "id": "installed-payload-replay",
-      "review": {
-        "path": "artifacts/research/2026-12-21/installed-payload-replay/review.json",
-        "sha256": "9f1c7f03f73bdfa9e13b457dacf75f50b82b821e2818caabc889b01e453cf62d"
-      },
-      "sources": [
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json"
-      ]
-    },
-    {
       "id": "make-directory-output",
       "review": {
         "path": "artifacts/research/2026-12-21/make-directory-output/review.json",
         "sha256": "d6ea1190e1558e04a8e84208cf96370162d3329fe4bc955ed300657d4244ad63"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
         "included/improved/skills/makefile-validator-current/SKILL.md",
         "included/improved/skills/makefile-validator-current/examples/Makefile",
@@ -4817,7 +4791,6 @@
         "tests/fixtures/check_files_resume.py",
         "tests/fixtures/check_table_writes.py",
         "tests/fixtures/check_web_numbers.py",
-        "tests/fixtures/check_book_media.py",
         "tests/fixtures/check_interval_state.py",
         "tests/fixtures/check_queue_publication.py"
       ]
@@ -4830,7 +4803,6 @@
       },
       "sources": [
         "docs/installation.md",
-        "tests/skill_sdk_replay.py",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
@@ -4846,7 +4818,26 @@
         "tests/test_plan_paired_task_power.py",
         "tools/plan_paired_task_power.py"
       ]
+    },
+    {
+      "id": "book-path-identity",
+      "review": {
+        "path": "artifacts/research/2026-12-21/book-path-identity/review.json",
+        "sha256": "20ca6572fe9af41898c70654274bd4e522caa380d3631c81c993807f4acc0497"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-share-py-skill-md.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
+        "included/improved/skills/fastapi-router-contracts/examples/books.py",
+        "tests/fixtures/check_book_media.py",
+        "tests/skill_sdk_replay.py"
+      ]
     }
   ],
-  "history_sha256": "d1a53cfc0d68949ca0e9b92981b6ccb5624dcb5e5b1985f05a55a79cf142bcdd"
+  "history_sha256": "04e85ad3d750bbc1d9cd56cfe45d1e7faf76d6de98060d717c9715744480203c"
 }
