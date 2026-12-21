@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "e8d187bcce954c556c3852c2c01b70dd93664d837e88b9cf7586e38f7232881d"
+    },
+    {
+      "path": "tests/test_native_trial_runner.py",
+      "sha256": "7eb83074e93f4f12c74639134bb6d2f192d31d89818986c1fbe0413e43a0800d"
+    },
+    {
+      "path": "tools/grade_swe_skills_submission.py",
+      "sha256": "c5e3363984f49799f989374d2a45f40e09ea1dbce8a96ed75c7755e334cbddf1"
+    },
+    {
+      "path": "tools/run_swe_skills_trial.py",
+      "sha256": "9b1de930fb4035434c386b825693248b62a3bb5dece29448941d682ad73a0c56"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "97e53b44a48e3940b961114a1283cb26229b5cfc",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced acceptance of mismatched task, baseline and submission receipts, divergent returned grades and changed or missing evidence. The revised controller withheld scores for these cases.",
+    "Checked the threshold boundary, boolean and out-of-range scores, missing and unreadable records, and changed native counts or digests with an updated admission hash. Replayed passing and failing two-case verifier fixtures through the decision check.",
+    "All 440 focused Windows tests passed. Ruff and mypy passed on the changed Python sources."
+  ],
+  "scope": "Controller and grader evidence checks using synthetic attempts and native verifier fixtures. No live model or full publisher task was executed."
+}

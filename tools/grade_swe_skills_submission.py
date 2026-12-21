@@ -194,6 +194,11 @@ def asset(entry: Any) -> bytes:
     return data
 
 
+def task_digest(task: dict[str, Any]) -> str:
+    """Identify the admitted task independently of the input file's formatting."""
+    return sha256((json.dumps(task, sort_keys=True, allow_nan=False) + "\n").encode())
+
+
 def validate_task(task: Any) -> dict[str, Any]:
     fields = {
         "schema_version",
@@ -684,7 +689,9 @@ def grade(task: dict[str, Any], runtime: Path, baseline: Path, collection: Path,
             score=result["score"],
             stage="complete",
             native_counts={key: result[key] for key in ("passed", "failed", "skipped", "errors", "total")},
-            task_sha256=sha256((json.dumps(task, sort_keys=True) + "\n").encode()),
+            admission_sha256=sha256((json.dumps(result, indent=2) + "\n").encode()),
+            publisher_sha256=sha256(publisher),
+            task_sha256=task_digest(task),
             baseline_manifest_sha256=sha256(before),
             submission_manifest_sha256=sha256(after),
             archive_sha256=sealed["archive_sha256"],

@@ -36,7 +36,12 @@ def attempt(tmp_path, monkeypatch):
         "subject_runtime": {},
         "grader_runtime": {},
     }
-    task = {"id": "original-author-task", "image_reference": "frozen-image", "collection_policy": {}}
+    task = {
+        "id": "original-author-task",
+        "min_pass_rate": 0.75,
+        "image_reference": "frozen-image",
+        "collection_policy": {},
+    }
     scratch = tmp_path / "scratch"
     scratch.mkdir()
     state: dict[str, Any] = {
@@ -137,18 +142,39 @@ def attempt(tmp_path, monkeypatch):
         assert "NATIVE_FIXTURE" not in state["context"].controller_environment
         state["collection_calls"] += 1
         observations.mkdir()
-        trials.write_json(observations / "result.json", {"status": "collected"})
-        return {"status": "collected"}
+        from _trial_collection import write_json
+
+        record = {"status": "collected", "files": {"café.txt": {}}}
+        write_json(observations / "result.json", record)
+        return record
 
     def grade(task, runtime, baseline, collection, output):
         state["grade_calls"] += 1
         output.mkdir()
-        result = {
+        result: dict[str, Any] = {
             "status": "task_failed",
             "score": 0.5,
-            "native_counts": {"passed": 2, "total": 4},
+            "task_sha256": sha256((json.dumps(task, sort_keys=True) + "\n").encode()),
+            "baseline_manifest_sha256": sha256(b"manifest"),
+            "submission_manifest_sha256": sha256((collection / "result.json").read_bytes()),
+            "native_counts": {"passed": 2, "failed": 2, "skipped": 0, "errors": 0, "total": 4},
             "stage": "complete",
         }
+        trials.write_json(output / "publisher-result.json", {"score": result["score"]})
+        trials.write_json(
+            output / "admission.json",
+            {
+                "status": "native_pytest_result_verified",
+                "score": result["score"],
+                **result["native_counts"],
+                "sha256": {
+                    "publisher": sha256((output / "publisher-result.json").read_bytes()),
+                    "submission_manifest": result["submission_manifest_sha256"],
+                },
+            },
+        )
+        result["admission_sha256"] = sha256((output / "admission.json").read_bytes())
+        result["publisher_sha256"] = sha256((output / "publisher-result.json").read_bytes())
         trials.write_json(output / "result.json", result)
         return result
 
@@ -280,7 +306,7 @@ def test_changed_signed_in_profile_stops_before_collection(attempt, tmp_path, mo
 def test_native_fraction_and_denominator_are_preserved(attempt):
     result = invoke(attempt)
     assert result["status"] == "task_failed" and result["score"] == 0.5
-    assert result["native_counts"] == {"passed": 2, "total": 4}
+    assert result["native_counts"] == {"passed": 2, "failed": 2, "skipped": 0, "errors": 0, "total": 4}
     assert attempt[2]["grade_calls"] == 1
     assert "NATIVE_FIXTURE" not in attempt[2]["context"].controller_environment
     assert "owned fixture credential" not in json.dumps(result)
@@ -794,3 +820,180 @@ def test_cli_keeps_private_attempt_details_out_of_console_output(monkeypatch, ca
     captured = capsys.readouterr()
     assert json.loads(captured.out) == decision and not captured.err
     assert local["workspace"] == "private-path"
+
+
+@pytest.mark.parametrize("field", ["task_sha256", "baseline_manifest_sha256", "submission_manifest_sha256"])
+@pytest.mark.parametrize("missing", [False, True])
+def test_native_grade_must_identify_this_attempt(attempt, monkeypatch, field, missing):
+    grade = trials.grade
+
+    def substitute(task, runtime, baseline, collection, output):
+        result = grade(task, runtime, baseline, collection, output)
+        if missing:
+            del result[field]
+        else:
+            result[field] = "0" * 64
+        trials.write_json(output / "result.json", result)
+        return result
+
+    monkeypatch.setattr(trials, "grade", substitute)
+    result = invoke(attempt)
+    assert result["status"] == "harness_error" and result["score"] is None
+    assert "native_counts" not in result
+    assert result["workspace_disposal"] == "verified"
+
+
+def test_replaced_capture_before_grading_never_reaches_grader(attempt, monkeypatch):
+    capture = trials.capture_owned
+
+    def changed(workspace, submission, observations, python, policy):
+        record = capture(workspace, submission, observations, python, policy)
+        trials.write_json(observations / "result.json", {**record, "files": {}})
+        return record
+
+    monkeypatch.setattr(trials, "capture_owned", changed)
+    result = invoke(attempt)
+    assert attempt[2]["grade_calls"] == 0
+    assert result["status"] == "harness_error" and result["score"] is None
+
+
+@pytest.mark.parametrize(
+    "file", ["collection/result.json", "grading/result.json", "grading/admission.json", "grading/publisher-result.json"]
+)
+@pytest.mark.parametrize("remove", [False, True])
+def test_evidence_drift_during_cleanup_withholds_score(attempt, monkeypatch, file, remove):
+    reserve = trials.temporary_trial_paths
+    path = attempt[1] / file
+
+    @contextmanager
+    def changed():
+        with reserve() as paths:
+            yield paths
+        if remove:
+            path.unlink()
+        else:
+            path.write_bytes(path.read_bytes() + b" ")
+
+    monkeypatch.setattr(trials, "temporary_trial_paths", changed)
+    result = invoke(attempt)
+    assert attempt[2]["grade_calls"] == 1
+    assert result["workspace_disposal"] == "verified"
+    assert result["status"] == "harness_error" and result["score"] is None
+    assert result["stage"] == "evidence" and "native_counts" not in result
+    assert (file in result["evidence_sha256"]) is not remove
+
+
+def test_returned_score_must_match_native_grade_file(attempt, monkeypatch):
+    grade = trials.grade
+
+    def altered(*args):
+        return {**grade(*args), "score": 1.0, "status": "task_passed"}
+
+    monkeypatch.setattr(trials, "grade", altered)
+    result = invoke(attempt)
+    assert result["status"] == "harness_error" and result["score"] is None
+
+
+def test_unscored_grader_error_remains_an_unscored_attempt(attempt, monkeypatch):
+    def failed(task, runtime, baseline, collection, output):
+        output.mkdir()
+        record = {"status": "harness_error", "stage": "restore", "score": None}
+        trials.write_json(output / "result.json", record)
+        return record
+
+    monkeypatch.setattr(trials, "grade", failed)
+    result = invoke(attempt)
+    assert result["status"] == "harness_error" and result["score"] is None
+    assert result["native_stage"] == "restore"
+    assert result["grading_result_sha256"] == result["evidence_sha256"]["grading/result.json"]
+
+
+@pytest.mark.parametrize(
+    ("status", "score", "accepted"),
+    [
+        ("task_failed", 0.5, True),
+        ("task_failed", 0.75, False),
+        ("task_passed", 0.5, False),
+        ("task_passed", 0.75, False),
+        ("task_passed", True, False),
+        ("task_failed", -1, False),
+        ("task_passed", 1.01, False),
+        ("harness_error", 0.5, False),
+    ],
+)
+def test_native_decision_matches_frozen_threshold(attempt, monkeypatch, status, score, accepted):
+    grade = trials.grade
+
+    def changed(task, runtime, baseline, collection, output):
+        result = grade(task, runtime, baseline, collection, output)
+        result.update(status=status, score=score)
+        trials.write_json(output / "result.json", result)
+        return result
+
+    monkeypatch.setattr(trials, "grade", changed)
+    result = invoke(attempt)
+    assert result["status"] == (status if accepted else "harness_error")
+    assert result["score"] == (score if accepted else None)
+
+
+def test_native_grade_at_exact_threshold_passes(attempt, monkeypatch):
+    admitted = trials.load_plan(attempt[0])
+    admitted["task"]["min_pass_rate"] = 0.5
+    grade = trials.grade
+
+    def changed(task, runtime, baseline, collection, output):
+        result = grade(task, runtime, baseline, collection, output)
+        result["status"] = "task_passed"
+        trials.write_json(output / "result.json", result)
+        return result
+
+    monkeypatch.setattr(trials, "grade", changed)
+    result = invoke(attempt)
+    assert result["status"] == "task_passed" and result["score"] == 0.5
+
+
+@pytest.mark.parametrize("field", ["passed", "publisher", "submission_manifest"])
+def test_substituted_admission_with_updated_digest_is_still_rejected(attempt, monkeypatch, field):
+    grade = trials.grade
+
+    def substitute(task, runtime, baseline, collection, output):
+        result = grade(task, runtime, baseline, collection, output)
+        path = output / "admission.json"
+        admission = json.loads(path.read_bytes())
+        if field == "passed":
+            admission[field] = 3
+        else:
+            admission["sha256"][field] = "a" * 64
+        trials.write_json(path, admission)
+        result["admission_sha256"] = sha256(path.read_bytes())
+        trials.write_json(output / "result.json", result)
+        return result
+
+    monkeypatch.setattr(trials, "grade", substitute)
+    result = invoke(attempt)
+    assert result["status"] == "harness_error" and result["score"] is None
+
+
+def test_unreadable_final_receipt_preserves_other_evidence(attempt, monkeypatch):
+    reserve = trials.temporary_trial_paths
+    original = Path.read_bytes
+    unreadable = attempt[1] / "grading/admission.json"
+
+    @contextmanager
+    def deny_read():
+        with reserve() as paths:
+            yield paths
+
+        def read(path):
+            if path == unreadable:
+                raise PermissionError("private diagnostic")
+            return original(path)
+
+        monkeypatch.setattr(Path, "read_bytes", read)
+
+    monkeypatch.setattr(trials, "temporary_trial_paths", deny_read)
+    result = invoke(attempt)
+    assert result["status"] == "harness_error" and result["score"] is None
+    assert result["evidence_error"]["error_type"] == "PermissionError"
+    assert "private diagnostic" not in json.dumps(result)
+    assert "grading/result.json" in result["evidence_sha256"]

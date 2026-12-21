@@ -12,6 +12,7 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
+from _lib_b.io_utils import dumps_deterministic
 from _native_benchmark_runtime import DockerClient, sha256, write_json
 from _native_trial_plan import (
     ROOT,
@@ -38,7 +39,7 @@ from _windows_storage_budget import (
     verify_workspace_measurement,
 )
 from _windows_trial_process import ProcessBudgetOptions, verify_active_process_limit_observation, verify_write_io_budget
-from grade_swe_skills_submission import asset, grade
+from grade_swe_skills_submission import asset, grade, task_digest
 from prepare_subject_dependencies import prepare as prepare_dependencies
 from prepare_subject_dependencies import python_import_path
 from prepare_subject_dependencies import verify as verify_dependencies
@@ -86,6 +87,52 @@ def record_workspace_storage(workspace: Path, output: Path, limits: StorageLimit
     verify_workspace_measurement(observation, limits)
 
 
+def checked_grade(path: Path, graded: dict[str, Any], expected: dict[str, str], threshold: float) -> dict[str, Any]:
+    """Bind the grader response to the retained verdict and the original attempt inputs."""
+    raw = path.read_bytes()
+    if dumps_deterministic(strict_json(raw.decode("utf-8"))) != dumps_deterministic(graded):
+        raise ValueError("Grader response differs from the retained verdict")
+    score = graded["score"]
+    if graded["status"] == "harness_error":
+        if score is not None:
+            raise ValueError("An incomplete grade cannot carry a score")
+    else:
+        if any(graded.get(key) != digest for key, digest in expected.items()):
+            raise ValueError("Grader inputs differ from the frozen task or collected submission")
+        if type(score) not in (int, float) or not 0 <= score <= 1:
+            raise ValueError("Invalid native score")
+        if graded["stage"] != "complete" or graded["status"] != (
+            "task_passed" if score >= threshold else "task_failed"
+        ):
+            raise ValueError("Grader decision disagrees with the frozen threshold")
+        admission = (path.parent / "admission.json").read_bytes()
+        if sha256(admission) != graded["admission_sha256"]:
+            raise ValueError("Native admission changed")
+        verified = strict_json(admission.decode("utf-8"))
+        counts = {key: verified[key] for key in ("passed", "failed", "skipped", "errors", "total")}
+        digests = verified["sha256"]
+        if (
+            verified["status"] != "native_pytest_result_verified"
+            or type(verified["score"]) not in (int, float)
+            or verified["score"] != score
+            or dumps_deterministic(counts) != dumps_deterministic(graded["native_counts"])
+            or digests["publisher"] != graded["publisher_sha256"]
+            or (
+                "submission_manifest" in digests
+                and digests["submission_manifest"] != expected["submission_manifest_sha256"]
+            )
+        ):
+            raise ValueError("Native admission and grader report disagree")
+    return {
+        "status": graded["status"],
+        "score": score,
+        "native_counts": graded.get("native_counts"),
+        "native_stage": graded.get("stage"),
+        "stage": "complete",
+        "grading_result_sha256": sha256(raw),
+    }
+
+
 def _run_controller(
     plan_path: Path,
     output: Path,
@@ -124,6 +171,8 @@ def _run_controller(
             }
         (output / "plan.json").write_bytes(admitted["plan_raw"])
         plan, task, runtime = (admitted[name] for name in ("plan", "task", "runtime"))
+        frozen_task = task_digest(task)
+        threshold = task["min_pass_rate"]
         if require_resource_budgets and plan.get("schema_version") != 3:
             raise ValueError("Public model execution requires schema-3 explicit write and storage budgets")
         report["stage"] = "workspace"
@@ -289,7 +338,11 @@ def _run_controller(
         )
         if captured["status"] != "collected":
             raise ValueError("Subject collection did not complete")
-        report["collection_result_sha256"] = sha256((output / "collection/result.json").read_bytes())
+        submission_digest = sha256(dumps_deterministic(captured).encode())
+        if sha256((output / "collection/result.json").read_bytes()) != submission_digest:
+            raise ValueError("Retained submission differs from the collector response")
+        report["collection_result_sha256"] = submission_digest
+        del captured
         events = parse_events(
             (output / "transcript.jsonl").read_bytes(),
             allow_truncated_final=exit_code != 0 or timed_out or termination_reason is not None,
@@ -312,6 +365,11 @@ def _run_controller(
         asset(plan["grader_runtime"])
         if setup_space is not None:
             setup_space.require_available()
+        expected = {
+            "task_sha256": frozen_task,
+            "baseline_manifest_sha256": sha256(admitted["before"]),
+            "submission_manifest_sha256": submission_digest,
+        }
         graded = grade(
             task, admitted["grader_runtime"], admitted["baseline"], output / "collection", output / "grading"
         )
@@ -330,16 +388,17 @@ def _run_controller(
             raise ValueError("Frozen native attempt inputs changed during execution")
         if qualification is not None:
             report["discovery_after"] = verify_binding(qualification)
+        decision = checked_grade(output / "grading/result.json", graded, expected, threshold)
+        receipts = {
+            "collection/result.json": submission_digest,
+            "grading/result.json": decision["grading_result_sha256"],
+        }
+        if decision["status"] != "harness_error":
+            receipts["grading/admission.json"] = graded["admission_sha256"]
+            receipts["grading/publisher-result.json"] = graded["publisher_sha256"]
         report["stage"] = "cleanup"
         write_json(output / "attempt.json", report)
-        completed = {
-            "status": graded["status"],
-            "score": graded["score"],
-            "native_counts": graded.get("native_counts"),
-            "native_stage": graded.get("stage"),
-            "stage": "complete",
-            "grading_result_sha256": sha256((output / "grading/result.json").read_bytes()),
-        }
+        completed = decision
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
         report.update(status="harness_error", score=None, **exception_metadata(error))
     except (KeyboardInterrupt, SystemExit):
@@ -355,8 +414,6 @@ def _run_controller(
         else:
             if "workspace_disposal" in report:
                 report["workspace_disposal"] = "verified"
-            if completed is not None:
-                report.update(completed)
         finally:
             if report["status"] == "interrupted":
                 write_json(output / "attempt.json", report)
@@ -373,13 +430,26 @@ def _run_controller(
         "collection/result.json",
         "initial-collection/result.json",
         "grading/result.json",
+        "grading/admission.json",
+        "grading/publisher-result.json",
         "initial-storage.json",
         "final-storage.json",
         "setup-space.json",
     ]
-    report["evidence_sha256"] = {
-        name: sha256((output / name).read_bytes()) for name in names if (output / name).is_file()
-    }
+    evidence: dict[str, str] = {}
+    report["evidence_sha256"] = evidence
+    for name in names:
+        try:
+            evidence[name] = sha256((output / name).read_bytes())
+        except FileNotFoundError:
+            continue
+        except OSError as error:
+            report["evidence_error"] = exception_metadata(error)
+    if completed is not None and report["workspace_disposal"] == "verified":
+        if "evidence_error" in report or any(evidence.get(name) != digest for name, digest in receipts.items()):
+            report.update(stage="evidence", error_type="ReceiptMismatch")
+        else:
+            report.update(completed)
     write_json(output / "attempt.json", report)
     write_json(output / "result.json", report)
     return report

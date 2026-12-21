@@ -350,6 +350,16 @@ succeeded under the same sandbox permissions. Those failures remain recorded.
 Passing shell-route controls does not qualify direct non-system image launches
 or the complete model execution boundary.
 
+### Verify the scored submission
+
+For SWE-Skills, compare the collected manifest with the grader's recorded
+submission, baseline and task digests. The runner checks the returned verdict
+against the saved report, the native test counts and the frozen pass threshold.
+It checks the publisher result and admission files again after workspace
+cleanup. Missing or changed evidence leaves the attempt unscored. Retain the
+original attempt when diagnosing a mismatch. A matching digest confirms
+which bytes were used and cannot establish the quality of the task itself.
+
 ### Check workspace disposal
 
 The [SWE-Skills runner](../tools/run_swe_skills_trial.py) prints only the

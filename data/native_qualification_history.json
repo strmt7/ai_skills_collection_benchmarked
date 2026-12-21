@@ -7206,7 +7206,8 @@
         "sha256": "38e6980e96587f51bd4050aeee565c88940a5ffe515362ea476ff40fe49b6362"
       },
       "superseded_sources": [
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "tools/grade_swe_skills_submission.py"
       ]
     },
     {
@@ -7881,6 +7882,17 @@
       },
       "superseded_sources": [
         "docs/agent-trial-protocol.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/trial-workspace-disposal/review.json",
+        "sha256": "355629761e6c9b61319fe4302c4d6d518a68e5c13074044a27833dfbad2db81f"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md",
+        "tests/test_native_trial_runner.py",
+        "tools/run_swe_skills_trial.py"
       ]
     }
   ]

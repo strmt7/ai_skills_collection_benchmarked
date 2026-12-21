@@ -4144,7 +4144,6 @@
         "included/improved/skills/verify-versioned-documentation/SKILL.md",
         "included/improved/skills/verify-versioned-documentation/examples/path_uri.py",
         "included/improved/skills/verify-versioned-documentation/provenance/original-SKILL.md",
-        "tools/grade_swe_skills_submission.py",
         "tools/qualify_native_trial_boundary.py"
       ]
     },
@@ -4873,13 +4872,23 @@
         "sha256": "355629761e6c9b61319fe4302c4d6d518a68e5c13074044a27833dfbad2db81f"
       },
       "sources": [
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py"
+      ]
+    },
+    {
+      "id": "native-grade-binding",
+      "review": {
+        "path": "artifacts/research/2026-12-21/native-grade-binding/review.json",
+        "sha256": "3413acf55ffe0d525191eb605f982772ad37898e96db54afb4aaf74facca0514"
+      },
+      "sources": [
         "docs/agent-trial-protocol.md",
         "tests/test_native_trial_runner.py",
-        "tests/test_trial_context.py",
-        "tools/_trial_context.py",
+        "tools/grade_swe_skills_submission.py",
         "tools/run_swe_skills_trial.py"
       ]
     }
   ],
-  "history_sha256": "24e14299406934e824663ab9355a150d30cf4660276adbe39791cf9008c489ae"
+  "history_sha256": "fcd324847ae6bfcf7a7aa6928a1739f5d6c3c5e6e3e07e2103dadd0274756ed3"
 }
