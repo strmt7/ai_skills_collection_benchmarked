@@ -2227,14 +2227,8 @@
       },
       "sources": [
         "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
-        "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
         "included/improved/skills/azure-pipelines-generator/docs/yaml-schema.md",
-        "included/improved/skills/azure-pipelines-generator/examples/dotnet-cicd.yml",
-        "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml",
-        "included/improved/skills/azure-pipelines-generator/examples/template-usage.yml",
-        "included/improved/skills/azure-pipelines-generator/examples/templates/check-health.yml",
-        "included/improved/skills/azure-pipelines-generator/examples/templates/deploy-template.yml",
-        "tests/test_azure_pipeline_examples.py"
+        "included/improved/skills/azure-pipelines-generator/examples/templates/check-health.yml"
       ]
     },
     {
@@ -4914,16 +4908,32 @@
       "sources": [
         "artifacts/research/2026-12-21/azure-task-inputs/README.md",
         "artifacts/research/2026-12-21/azure-task-inputs/inputs.json",
-        "data/improved_skills_manifest.json",
-        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
-        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
-        "included/improved/skills/azure-pipelines-generator/SKILL.md",
         "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
         "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml",
         "included/improved/skills/azure-pipelines-generator/examples/kubernetes-deploy.yml",
         "tests/test_azure_task_inputs.py"
       ]
+    },
+    {
+      "id": "azure-web-app-targets",
+      "review": {
+        "path": "artifacts/research/2026-12-21/azure-web-app-targets/review.json",
+        "sha256": "647ded1a9052d9758670887f36ba9b3d3765638b68c4a2ad0e22f7aad236c499"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/azure-web-app-targets/README.md",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "included/improved/skills/azure-pipelines-generator/SKILL.md",
+        "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+        "included/improved/skills/azure-pipelines-generator/examples/dotnet-cicd.yml",
+        "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml",
+        "included/improved/skills/azure-pipelines-generator/examples/template-usage.yml",
+        "included/improved/skills/azure-pipelines-generator/examples/templates/deploy-template.yml",
+        "tests/test_azure_pipeline_examples.py"
+      ]
     }
   ],
-  "history_sha256": "46f168b255350a69f855b239e3e0f6f2c40e6335da721e0f66add7a4327bdb53"
+  "history_sha256": "10b04c1e77797e79f2e142635f243e9c5948a51e3449fcde4dd67aa934ab243c"
 }

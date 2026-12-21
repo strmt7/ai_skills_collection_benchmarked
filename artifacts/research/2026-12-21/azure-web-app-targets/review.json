@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/azure-web-app-targets/README.md",
+      "sha256": "6d5755002c2fce5c5e074c8c86f10c8877edd218a7587871ea6abb3f804ac1ca"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "137eb76ea6d904a0b5cffe21654c3762a64ffe96720ee377932dbb624e780a35"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+      "sha256": "bcbdb7dd1a02dc0c075f003b556d3ab53a4f89671da526218329f7800e1532fa"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+      "sha256": "2f2671c2f398026aff6f1b428a0ed2638e26dcc7465e698cedaaca17b559f1ef"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/SKILL.md",
+      "sha256": "7e7f7ae2047afa6a788f42c16ee2e32dcbeb0de48d58588d08f9e51c1c6600c8"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+      "sha256": "7a37e667511fd2a47d2c8bcbe4376d334c5c740efe87fa76a5194cc22c74fd74"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/examples/dotnet-cicd.yml",
+      "sha256": "7a15bc3c5472168d760629ed224ba25391f13abef24602a31a9a5f76780d80a9"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml",
+      "sha256": "0dc45174ac3ecc8a56a3e6c54f4f29d8d141cd14fbe501fbf236bdad295d72a9"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/examples/template-usage.yml",
+      "sha256": "c4d6929b863672278306c08c317864996d6da66eccffff2a695c0e41de2ef0ca"
+    },
+    {
+      "path": "included/improved/skills/azure-pipelines-generator/examples/templates/deploy-template.yml",
+      "sha256": "6a45d4080474ccfa3e41ce79e1a2afc2bb4eb0916c13d934f0fdee2c63d899aa"
+    },
+    {
+      "path": "tests/test_azure_pipeline_examples.py",
+      "sha256": "af9948ee9de8512498fe4d2e259906e4bea23eb6c329d97bf0a6c7fff55cabd4"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "28de65fc992ff5991a6a2822563fbbe641679643",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the upstream template guide against the pinned source and subsequent repository head. Parsed the App Service API specification for hostname properties.",
+    "Seven focused checks failed before the revision. All eight passed after it. Five isolated mutations of the staging or production host bindings failed as expected.",
+    "Passed 84 Azure Pipelines tests on Linux. Ruff and mypy passed for the changed test module.",
+    "Validated the maintained manifest and improvement ledger. Preflight passed for 125 portable packages and both layouts of the generator."
+  ],
+  "scope": "Azure Web App example wiring and local HTTP response handling. No live routing, deployment or comparative model performance was measured."
+}

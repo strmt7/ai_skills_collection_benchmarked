@@ -9,7 +9,11 @@ trigger:
 
 variables:
   azureSubscription: 'AzureServiceConnection'
-  appNameBase: 'myapp'
+  # Copy each deployed app's hostname without the scheme or path.
+  stagingApp: 'REPLACE_WITH_STAGING_APP'
+  stagingHost: 'staging.example.invalid'
+  productionApp: 'REPLACE_WITH_PRODUCTION_APP'
+  productionHost: 'production.example.invalid'
 
 stages:
   # Build stage using template
@@ -36,7 +40,8 @@ stages:
       environment: 'staging'
       stageCondition: "in(variables['Build.SourceBranch'], 'refs/heads/main', 'refs/heads/develop')"
       azureSubscription: $(azureSubscription)
-      appName: '$(appNameBase)-staging'
+      appName: $(stagingApp)
+      healthHost: $(stagingHost)
       appType: 'webAppLinux'
       artifactName: 'webapp'
       approvalReminder: false
@@ -49,7 +54,8 @@ stages:
         - Deploy_staging
       stageCondition: "eq(variables['Build.SourceBranch'], 'refs/heads/main')"
       azureSubscription: $(azureSubscription)
-      appName: '$(appNameBase)-prod'
+      appName: $(productionApp)
+      healthHost: $(productionHost)
       appType: 'webAppLinux'
       artifactName: 'webapp'
       approvalReminder: true

@@ -91,6 +91,8 @@ parameters:
   type: object
 - name: appName
   type: string
+- name: healthHost
+  type: string
 - name: serviceConnection
   type: string
 - name: branch
@@ -122,12 +124,18 @@ stages:
           steps:
           - template: check-health.yml
             parameters:
-              url: 'https://${{ parameters.appName }}.azurewebsites.net/health'
+              url: 'https://${{ parameters.healthHost }}/health'
 ```
 
 In the root file, supply an authorized service connection and two distinct
 Linux Web Apps. Each must serve the unpacked webapp directory and respond
 directly with HTTP 2xx at /health. Both stages below run only on main.
+
+Replace each example host with that app's defaultHostName or its configured
+custom domain. Pass only the hostname, without https:// or a path. Copy it
+from the deployed resource. A generated hostname can include a unique suffix.
+Confirm that the two hosts route to the intended environments before promotion.
+If you already use deploy-template.yml, add healthHost to every caller.
 
 ```yaml
 trigger: [main]
@@ -146,6 +154,7 @@ stages:
     dependsOn: [Build]
     serviceConnection: REPLACE_WITH_SERVICE_CONNECTION
     appName: REPLACE_WITH_STAGING_APP
+    healthHost: staging.example.invalid
 - template: templates/deploy-stage.yml
   parameters:
     stageName: Deploy_production
@@ -153,6 +162,7 @@ stages:
     dependsOn: [Deploy_staging]
     serviceConnection: REPLACE_WITH_SERVICE_CONNECTION
     appName: REPLACE_WITH_PRODUCTION_APP
+    healthHost: production.example.invalid
 ```
 
 ### 4. Variable Templates

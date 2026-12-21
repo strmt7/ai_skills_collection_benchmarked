@@ -84,6 +84,14 @@
         {
           "path": "tests/test_azure_task_inputs.py",
           "sha256": "b0a925ea73d86297b5cd8582b2f25ccdd7e79c4a6dd0dcdf0b93ac8f3e488cc5"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/azure-web-app-targets/README.md",
+          "sha256": "6d5755002c2fce5c5e074c8c86f10c8877edd218a7587871ea6abb3f804ac1ca"
+        },
+        {
+          "path": "tests/test_azure_pipeline_examples.py",
+          "sha256": "af9948ee9de8512498fe4d2e259906e4bea23eb6c329d97bf0a6c7fff55cabd4"
         }
       ],
       "status": "in_progress",
@@ -110,7 +118,8 @@
         },
         "docs/templates-guide.md": {
           "sha256": "7d9e680f925e80223311a67484ed7c5ca0ab160d7de39cbcdb45b9e99bdf047a",
-          "status": "pending"
+          "status": "reviewed",
+          "review_scope": "Reviewed the 30 original YAML blocks, matrix names, template composition and deployment inputs. Verified maintained target bindings and local health checks. Azure expansion and deployment remain unqualified."
         },
         "docs/yaml-schema.md": {
           "sha256": "6ee93b930e9c49a4fce5c3477d3185ad140cc975fa0fb9e5a4efeb6377fe904f",
@@ -229,6 +238,14 @@
         {
           "path": "artifacts/research/2026-12-21/azure-task-inputs/README.md",
           "sha256": "4674dbe0b101e65b116a35ebfbe0e0d6a85b04c8301e9aaada96c52232496644"
+        },
+        {
+          "path": "tests/test_azure_pipeline_examples.py",
+          "sha256": "af9948ee9de8512498fe4d2e259906e4bea23eb6c329d97bf0a6c7fff55cabd4"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/azure-web-app-targets/README.md",
+          "sha256": "6d5755002c2fce5c5e074c8c86f10c8877edd218a7587871ea6abb3f804ac1ca"
         }
       ],
       "status": "in_progress",

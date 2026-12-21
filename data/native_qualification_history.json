@@ -4988,11 +4988,17 @@
         "included/improved/skills/azure-pipelines-generator/NOTICE.md",
         "included/improved/skills/azure-pipelines-generator/SKILL.md",
         "included/improved/skills/azure-pipelines-generator/docs/tasks-reference.md",
+        "included/improved/skills/azure-pipelines-generator/docs/templates-guide.md",
+        "included/improved/skills/azure-pipelines-generator/examples/dotnet-cicd.yml",
         "included/improved/skills/azure-pipelines-generator/examples/go-cicd.yml",
         "included/improved/skills/azure-pipelines-generator/examples/kubernetes-deploy.yml",
+        "included/improved/skills/azure-pipelines-generator/examples/multi-stage-cicd.yml",
+        "included/improved/skills/azure-pipelines-generator/examples/template-usage.yml",
+        "included/improved/skills/azure-pipelines-generator/examples/templates/deploy-template.yml",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/pytest-split-coverage/SKILL.md",
         "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+        "tests/test_azure_pipeline_examples.py",
         "tests/test_native_trial_boundary.py",
         "tests/test_package_skills.py",
         "tests/test_python_delivery.py",
@@ -7936,6 +7942,18 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/azure-task-inputs/review.json",
+        "sha256": "0f70b0fd0d82e67175ee69c45dca8a729b995402b4e050be807f924e7081c6f4"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+        "included/improved/skills/azure-pipelines-generator/NOTICE.md",
+        "included/improved/skills/azure-pipelines-generator/SKILL.md"
       ]
     }
   ]

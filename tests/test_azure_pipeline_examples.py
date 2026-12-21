@@ -427,7 +427,7 @@ def test_both_environments_promote_the_same_build_and_check_the_deployed_app() -
         assert inputs["package"] == "$(Pipeline.Workspace)/" + download["artifact"]
         assert inputs["appName"] == f"$({environment}App)"
         (check,) = hooks["postRouteTraffic"]["steps"]
-        assert check["parameters"]["url"] == f"https://{inputs['appName']}.azurewebsites.net/health"
+        assert check["parameters"]["url"] == f"https://$({environment}Host)/health"
 
 
 def test_deployment_predicates_cannot_replace_the_success_gate() -> None:
@@ -470,7 +470,12 @@ def test_template_guide_examples_and_stage_inputs() -> None:
     assert deploy["inputs"]["package"] == "$(Pipeline.Workspace)/" + download["artifact"]
     (check,) = hooks["postRouteTraffic"]["steps"]
     assert check["template"] == "check-health.yml"
-    assert check["parameters"]["url"] == "https://" + deploy["inputs"]["appName"] + ".azurewebsites.net/health"
+    assert deploy["inputs"]["appName"] == "${{ parameters.appName }}"
+    assert check["parameters"]["url"] == "https://${{ parameters.healthHost }}/health"
+    assert "healthHost" in required
+    for entry, target in ((staging, "staging"), (production, "production")):
+        assert entry["parameters"]["healthHost"] == f"{target}.example.invalid"
+        assert entry["parameters"]["appName"] == f"REPLACE_WITH_{target.upper()}_APP"
 
 
 def test_dotnet_reports_have_a_single_owner_and_match_the_runner() -> None:
@@ -507,7 +512,9 @@ def test_dotnet_reports_have_a_single_owner_and_match_the_runner() -> None:
         assert task["inputs"]["package"] == "$(Pipeline.Workspace)/" + artifact["artifact"]
         (health,) = hooks["postRouteTraffic"]["steps"]
         assert health["template"] == "templates/check-health.yml"
-        assert health["parameters"]["url"] == "https://" + task["inputs"]["appName"] + ".azurewebsites.net/health"
+        environment = stage["jobs"][0]["environment"]
+        assert task["inputs"]["appName"] == f"$({environment}App)"
+        assert health["parameters"]["url"] == f"https://$({environment}Host)/health"
 
 
 def test_documented_checks_keep_failure_and_use_published_artifacts() -> None:
@@ -524,6 +531,31 @@ def test_documented_checks_keep_failure_and_use_published_artifacts() -> None:
         blocks = re.findall(r"^```yaml\n(.*?)^```", text, re.MULTILINE | re.DOTALL)
         assert blocks and all(yaml.safe_load(block) is not None for block in blocks)
         assert "continueOnError: true" not in text
+
+
+@pytest.mark.parametrize("filename", ["multi-stage-cicd.yml", "dotnet-cicd.yml", "template-usage.yml"])
+def test_web_app_targets_have_separate_resource_and_host_inputs(filename: str) -> None:
+    pipeline = yaml.safe_load((EXAMPLES / filename).read_bytes())
+    for target in ("staging", "production"):
+        assert pipeline["variables"][target + "App"] == f"REPLACE_WITH_{target.upper()}_APP"
+        assert pipeline["variables"][target + "Host"] == f"{target}.example.invalid"
+
+
+def test_reusable_web_app_binds_the_health_host_to_each_environment() -> None:
+    template = yaml.safe_load((EXAMPLES / "templates/deploy-template.yml").read_bytes())
+    (host,) = (param for param in template["parameters"] if param["name"] == "healthHost")
+    assert host["type"] == "string" and "default" not in host
+    hooks = template["stages"][0]["jobs"][0]["strategy"]["runOnce"]
+    assert hooks["deploy"]["steps"][-1]["inputs"]["appName"] == "${{ parameters.appName }}"
+    (check,) = hooks["postRouteTraffic"]["steps"]
+    assert check["parameters"]["url"] == "https://${{ parameters.healthHost }}/health"
+    _, staging, production = yaml.safe_load((EXAMPLES / "template-usage.yml").read_bytes())["stages"]
+    for entry, target in ((staging, "staging"), (production, "production")):
+        assert entry["template"] == "templates/deploy-template.yml"
+        args = entry["parameters"]
+        assert args["environment"] == target
+        assert args["appName"] == f"$({target}App)"
+        assert args["healthHost"] == f"$({target}Host)"
 
 
 def test_web_app_consumes_published_directory() -> None:

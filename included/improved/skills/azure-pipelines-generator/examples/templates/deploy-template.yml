@@ -20,6 +20,10 @@ parameters:
   - name: appName
     type: string
 
+  # Host only, without scheme or path. Use the actual target application's domain.
+  - name: healthHost
+    type: string
+
   - name: appType
     type: string
     default: 'webAppLinux'
@@ -78,7 +82,7 @@ stages:
               steps:
                 - template: check-health.yml
                   parameters:
-                    url: 'https://${{ parameters.appName }}.azurewebsites.net/health'
+                    url: 'https://${{ parameters.healthHost }}/health'
 
             on:
               failure:

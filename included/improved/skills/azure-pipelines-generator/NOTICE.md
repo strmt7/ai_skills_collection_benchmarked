@@ -34,3 +34,6 @@ Linux health check. Failure notifications describe reporting only.
 
 The collection updated task versions and input names against Microsoft's
 v284 manifests. The Kubernetes deployment assumes an existing namespace.
+
+Web App examples now take the health check hostname separately from the
+resource name. Existing deployment template callers must pass healthHost.

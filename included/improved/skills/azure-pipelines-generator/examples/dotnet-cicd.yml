@@ -1,6 +1,6 @@
 # .NET CI/CD Pipeline
 # App.slnx contains one web app and one single-target VSTest project with coverlet.collector.
-# Configure the Web Apps for the target runtime, supply the connection and replace both names.
+# Configure the Web Apps for the target runtime, supply the connection and replace the names and hosts.
 # The build artifact is an unpacked directory. Both apps must expose /health.
 
 trigger:
@@ -10,6 +10,11 @@ trigger:
       - develop
 
 variables:
+  # Copy each deployed app's hostname without the scheme or path.
+  stagingApp: 'REPLACE_WITH_STAGING_APP'
+  stagingHost: 'staging.example.invalid'
+  productionApp: 'REPLACE_WITH_PRODUCTION_APP'
+  productionHost: 'production.example.invalid'
   buildConfiguration: 'Release'
   dotnetVersion: '11.x'
   vmImageName: 'ubuntu-24.04'
@@ -110,13 +115,13 @@ stages:
                   inputs:
                     azureSubscription: 'AzureServiceConnection'
                     appType: 'webAppLinux'
-                    appName: REPLACE_WITH_STAGING_APP
+                    appName: $(stagingApp)
                     package: '$(Pipeline.Workspace)/webapp'
             postRouteTraffic:
               steps:
                 - template: templates/check-health.yml
                   parameters:
-                    url: 'https://REPLACE_WITH_STAGING_APP.azurewebsites.net/health'
+                    url: 'https://$(stagingHost)/health'
 
   - stage: DeployProduction
     displayName: 'Deploy to Production'
@@ -141,10 +146,10 @@ stages:
                   inputs:
                     azureSubscription: 'AzureServiceConnection'
                     appType: 'webAppLinux'
-                    appName: REPLACE_WITH_PROD_APP
+                    appName: $(productionApp)
                     package: '$(Pipeline.Workspace)/webapp'
             postRouteTraffic:
               steps:
                 - template: templates/check-health.yml
                   parameters:
-                    url: 'https://REPLACE_WITH_PROD_APP.azurewebsites.net/health'
+                    url: 'https://$(productionHost)/health'

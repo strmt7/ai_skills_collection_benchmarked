@@ -28,7 +28,7 @@ For a snippet, read the matching section and return the smallest usable YAML. Op
 - Pin a supported agent image and task major versions, name key steps, and set a timeout on long jobs. Match report formats and paths to the repository's test commands. Preserve failing test exits and retain the generated reports. Cache repeat installs when the lockfile identifies the inputs.
 - Use deployment jobs with the declared environment, branch conditions, named service connections, variables, and immutable image tags. Environment approvals are configured in Azure DevOps. Use the deployment template's reminder to point to those settings.
 
-The multi-stage example publishes a deployable dist directory once. Configure separate staging and production Linux Web Apps, a service connection and a direct HTTP 2xx health endpoint on each app. Replace the sample hostnames if the apps use different domains. Check that the release branch can reach staging and that production requires successful staging on that same run. A [custom condition](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions?view=azure-devops) replaces the default success check. Keep succeeded() alongside the branch test. Verify a failed health check blocks promotion in a test environment before enabling production.
+The multi-stage example publishes a deployable dist directory once. Configure separate staging and production Linux Web Apps, a service connection and a direct HTTP 2xx health endpoint on each app. Check that the release branch can reach staging and that production requires successful staging on that same run. A [custom condition](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/conditions?view=azure-devops) replaces the default success check. Keep succeeded() alongside the branch test. Verify a failed health check blocks promotion in a test environment before enabling production.
 
 ## Verify delivery
 
@@ -40,7 +40,12 @@ and test that archive explicitly.
 Use [postRouteTraffic](https://learn.microsoft.com/en-us/azure/devops/pipelines/process/deployment-jobs?view=azure-devops)
 for health checks after routing traffic. Copy the [shared health step](examples/templates/check-health.yml)
 with the .NET, Go, Kubernetes and web app examples. It requires Bash and curl
-on Linux. Set the application's actual URL. It expects a direct HTTP 2xx
+on Linux. For Web Apps, set stagingHost and productionHost
+to each app's actual hostname. Use the defaultHostName returned by Azure or
+a configured custom domain. The reusable template requires healthHost.
+Never construct a hostname from the resource name. Verify the responding
+environment and build identity when a shared route could serve an older build.
+The example checks availability only. It expects a direct HTTP 2xx
 within 20 seconds. A redirect to a sign-in page must fail. If readiness
 requires a particular response body, check that too. A failure message
 does not roll back a deployment.

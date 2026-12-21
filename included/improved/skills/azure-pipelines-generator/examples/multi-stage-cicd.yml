@@ -12,8 +12,11 @@ trigger:
 variables:
   nodeVersion: '26.x'
   azureSubscription: 'REPLACE_WITH_SERVICE_CONNECTION'
+  # Copy each deployed app's hostname without the scheme or path.
   stagingApp: 'REPLACE_WITH_STAGING_APP'
+  stagingHost: 'staging.example.invalid'
   productionApp: 'REPLACE_WITH_PRODUCTION_APP'
+  productionHost: 'production.example.invalid'
 
 stages:
   - stage: Build
@@ -126,7 +129,7 @@ stages:
               steps:
                 - template: templates/check-health.yml
                   parameters:
-                    url: 'https://$(stagingApp).azurewebsites.net/health'
+                    url: 'https://$(stagingHost)/health'
 
   - stage: DeployProduction
     displayName: 'Deploy to Production'
@@ -157,7 +160,7 @@ stages:
               steps:
                 - template: templates/check-health.yml
                   parameters:
-                    url: 'https://$(productionApp).azurewebsites.net/health'
+                    url: 'https://$(productionHost)/health'
 
             on:
               failure:
