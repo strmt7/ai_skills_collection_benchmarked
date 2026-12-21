@@ -5,7 +5,7 @@
     "skill_dir_sha256": "343127ce216a9fc5a07b9e5de144e69f9b7b539ce8cf6bf7921fe44ad44ad204",
     "skill_file_sha256": "3247064b931fdc5b259e9d7786a7e50858cde27cedbf6bef873a5d77827efed8"
   },
-  "base_phases_sha256": "a2de421c42ce893c0746fec2980e1b9f0961f9ea3f53fa2aa1bbe67e8396e476",
+  "base_phases_sha256": "e5fc7c39ab6dc591e748e147a9a4cdecd567f6b41b8dcef6db311a3f1136c243",
   "phases": {
     "revision": {
       "evidence": [

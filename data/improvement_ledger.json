@@ -22160,7 +22160,7 @@
           },
           {
             "path": "artifacts/research/2026-11-10/llvm-toolchain-refresh/review.json",
-            "sha256": "8844166f267f723f96ee8b91bc341686db29f3e41a6720ce2885c921b9adbeca"
+            "sha256": "d8d3ef55c2dca42de17fa1ccec535cd7bf0f7f4b24030dced5e4c60833849eec"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json",
@@ -22186,7 +22186,7 @@
           },
           {
             "path": "artifacts/research/2026-11-10/llvm-toolchain-refresh/review.json",
-            "sha256": "8844166f267f723f96ee8b91bc341686db29f3e41a6720ce2885c921b9adbeca"
+            "sha256": "d8d3ef55c2dca42de17fa1ccec535cd7bf0f7f4b24030dced5e4c60833849eec"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json",
@@ -22428,7 +22428,7 @@
           },
           {
             "path": "artifacts/research/2026-11-10/llvm-toolchain-refresh/review.json",
-            "sha256": "8844166f267f723f96ee8b91bc341686db29f3e41a6720ce2885c921b9adbeca"
+            "sha256": "d8d3ef55c2dca42de17fa1ccec535cd7bf0f7f4b24030dced5e4c60833849eec"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json",
@@ -22454,7 +22454,7 @@
           },
           {
             "path": "artifacts/research/2026-11-10/llvm-toolchain-refresh/review.json",
-            "sha256": "8844166f267f723f96ee8b91bc341686db29f3e41a6720ce2885c921b9adbeca"
+            "sha256": "d8d3ef55c2dca42de17fa1ccec535cd7bf0f7f4b24030dced5e4c60833849eec"
           },
           {
             "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/previous/result.json",
@@ -23379,7 +23379,7 @@
         "evidence": [
           {
             "path": "artifacts/research/2026-11-10/image-dependency-refresh/review.json",
-            "sha256": "fa80901efdb820e47bd16d0218e21e3e2a59a95fb559af7ec082231a6142c31a"
+            "sha256": "6763ba05807fe5acf33848628c0ce04c8953bb7522dbd8baf90ecba07f708b4f"
           }
         ],
         "status": "pending"
@@ -23453,7 +23453,7 @@
           },
           {
             "path": "artifacts/research/2026-11-10/image-dependency-refresh/review.json",
-            "sha256": "fa80901efdb820e47bd16d0218e21e3e2a59a95fb559af7ec082231a6142c31a"
+            "sha256": "6763ba05807fe5acf33848628c0ce04c8953bb7522dbd8baf90ecba07f708b4f"
           },
           {
             "path": "artifacts/research/2026-11-25/dependency-consumer-controls/review.json",
@@ -23630,7 +23630,7 @@
           },
           {
             "path": "artifacts/research/2026-11-10/image-dependency-refresh/review.json",
-            "sha256": "fa80901efdb820e47bd16d0218e21e3e2a59a95fb559af7ec082231a6142c31a"
+            "sha256": "6763ba05807fe5acf33848628c0ce04c8953bb7522dbd8baf90ecba07f708b4f"
           },
           {
             "path": "artifacts/research/2026-11-25/dependency-consumer-controls/review.json",

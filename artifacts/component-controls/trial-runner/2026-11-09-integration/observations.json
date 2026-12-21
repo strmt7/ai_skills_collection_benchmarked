@@ -15,7 +15,7 @@
       "checks_total": 17,
       "control": "known-good",
       "response_member": "grading/known-good/driver-response.json",
-      "response_sha256": "9704115c227b84ac5611eae2e45998ea25d70b049766ef2a208e74a7c7d204a5",
+      "response_sha256": "6a62eb3744947421d3348d6f540938a62ed0fe557178a84c1b1506c590ec2ade",
       "status": "task_passed"
     },
     {
@@ -59,7 +59,7 @@
   "native_archive": {
     "members": 253,
     "path": "native-controls.zip",
-    "sha256": "ec4a8269eaa4a0adcf830c04196defbaf563efccd03d2dac7c4aabb25f37ead1"
+    "sha256": "0b2147a9213ab985d8030555bb18afbda558ec3899ef75d20cdf59da98a77860"
   },
   "schema_version": 1,
   "scope": "Component integration and isolated MXC prototype observations only; full model execution remains disabled",

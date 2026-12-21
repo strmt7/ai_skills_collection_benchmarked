@@ -6,7 +6,7 @@
   "result_sha256": "15bcfd47eccacc0a3bdaacf6eb5a434c784b96428f2500a7d741c7b5bdb94b9f",
   "retained_controls": {
     "path": "native-controls.zip",
-    "sha256": "8727c68b83014b59516665a25176c540248c189ea720deebbb221e2294c39a6f"
+    "sha256": "68cd862fff10e037842827983d92d12c72d02b8013f8bec8b6e908ad08cdb8fd"
   },
   "prior_source_and_result": "previous/",
   "controls": 11,

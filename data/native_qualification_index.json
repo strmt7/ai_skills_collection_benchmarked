@@ -3329,7 +3329,7 @@
       "id": "optional-agent-tools",
       "review": {
         "path": "artifacts/research/2026-12-21/optional-agent-tools/review.json",
-        "sha256": "3bcb667101eb7465cd78f11ce7efaa6dfc025cff150851221e69c3c75a058423"
+        "sha256": "602541a21f909d5333658667bcb0a1570c4b662fac5ca0b9a52efdbcfcd75267"
       },
       "sources": [
         ".agents/skills/caveman/SKILL.md",
@@ -4269,5 +4269,5 @@
       ]
     }
   ],
-  "history_sha256": "8452561b2eb4011ffd19158cedf5861b5ec693373588e28fdbe876f86c2f939d"
+  "history_sha256": "c2fa3ca5a93d3e7cdd67b13774d6fabedef50e6e8368c64707f32803c4176711"
 }

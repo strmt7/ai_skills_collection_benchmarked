@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "source_commit": "27536b0ede71c958d6e6d7c4126481c961af2171",
+  "scope": "These control archives are redacted derivatives. Their public digests identify the published copies. Historical qualifications describe the original observations.",
+  "method": "Replace local directories with fixed-width aliases, omit email fields from npm metadata and refresh dependent digests. Preserve names, member order, outcomes and measurements. The original registry response cannot be reconstructed from this publication.",
+  "archives": [
+    {
+      "path": "artifacts/component-controls/trial-runner/2026-11-09-integration/native-controls.zip",
+      "members": [
+        {
+          "path": "diagnostics/focused.command.json",
+          "original_sha256": "500db7ebaccc66b287821caaf7b762e55a5f1cc657b45c2e6f453dc681f6b06f",
+          "published_sha256": "8a1c84e18272d221993fcf2a875725554d8b93884d6f5213f6281bf21705d0dc"
+        },
+        {
+          "path": "diagnostics/mxc-startup-v2.command.json",
+          "original_sha256": "88f9622b99eb72c171d740f87969328be41bf2f52bf4708e9c502a38add0bfd0",
+          "published_sha256": "0c667711896295f30757b8ee7fa6cc9cccaaa8b3debdcde0e7d6ee2b3ac76934"
+        },
+        {
+          "path": "diagnostics/mxc-startup.command.json",
+          "original_sha256": "4122f53dde5c6311f8ec14f3f04c3d83a1b1aeac12565db6783ba4a2601fc3ca",
+          "published_sha256": "074fe95e25e6a9a79a3f0b16fa4f55d86bc907559ddd558e999343f55c8d77ef"
+        },
+        {
+          "path": "diagnostics/process-controls.command.json",
+          "original_sha256": "dc46df02426c01242a33decf84539d4ab08e7d21069c7038e68301d1c0981836",
+          "published_sha256": "3e3bff240c9071452f5662d641dd6b7898b91e9a78d0211a8226269944c0577c"
+        },
+        {
+          "path": "diagnostics/process-controls.stdout.txt",
+          "original_sha256": "621b95f7064214368d3bcc253feff5b2f479fe7067021f6507b55a63cc286a5b",
+          "published_sha256": "62534670332e8cfdeb1d20f46e6880fcd785eeede6d5e27267e99b0603760ae3"
+        },
+        {
+          "path": "diagnostics/process-recheck.command.json",
+          "original_sha256": "48873c6ed0dd5c141973e370445f39357c3c9a07dd56bf4adf1ff825fb0a6310",
+          "published_sha256": "6495083b5d8a700d3a68389441bd42a8c9f72f7127e7228df7cb09fc9ed72381"
+        },
+        {
+          "path": "grading/known-good/driver-response.json",
+          "original_sha256": "9704115c227b84ac5611eae2e45998ea25d70b049766ef2a208e74a7c7d204a5",
+          "published_sha256": "6a62eb3744947421d3348d6f540938a62ed0fe557178a84c1b1506c590ec2ade"
+        },
+        {
+          "path": "grading/known-good/grading/case-4a6d20be1a634e588647962861234fe5/observations/stdout.native",
+          "original_sha256": "107b35645542ab4c0b720531893681dcaa796710964885b7652384a006d1e855",
+          "published_sha256": "6776671fc9ca668d887c15ced8fa69473817b45fae2307dedf62c8a0a8d1c285"
+        },
+        {
+          "path": "grading/known-good/grading/checks.json",
+          "original_sha256": "27cbacdfc7822d8399cb955563e57716301cb9982c178e96d8d0d5591415587d",
+          "published_sha256": "95df5d324fd771c47651222609db6078e8b00ec7796693cdd4a9ab73aaa2314f"
+        },
+        {
+          "path": "grading/known-good/grading/result.json",
+          "original_sha256": "ee3153221b56e3f053678b76967a93d837be46a7af057f09da9bbdc0e1d2f274",
+          "published_sha256": "92080ae4d995edf0f7a6038e7d63b9bf486ad1824e7a05bbae03297c3b50b7cc"
+        }
+      ],
+      "original_sha256": "ec4a8269eaa4a0adcf830c04196defbaf563efccd03d2dac7c4aabb25f37ead1",
+      "published_sha256": "0b2147a9213ab985d8030555bb18afbda558ec3899ef75d20cdf59da98a77860"
+    },
+    {
+      "path": "artifacts/research/2026-11-10/image-dependency-refresh/native-controls.zip",
+      "members": [
+        {
+          "path": "candidate/acceptance.stdout.native",
+          "original_sha256": "e7be84a36d4d232f3dfea62a3acd899226ed79d31fc80f60994e48f2f2cffa56",
+          "published_sha256": "fadd1e841a8659f4ba2df507a57e0b4b57eb9c3cafb6f33fe88dc848934fc24f"
+        },
+        {
+          "path": "candidate/prepare.stdout.native",
+          "original_sha256": "ebfae4539168c151933ed5eda47d4a42f78c19bb30c7f26789e16a28755b00f7",
+          "published_sha256": "95781dc0abe671dcb8cc61ffacf1d0ce1df586cc9cde412713c5e91caba484eb"
+        },
+        {
+          "path": "inspection/npm-admission.json",
+          "original_sha256": "01635633caa31251b8cfdc66358821fa8c6033ca16512ce1b83e0cd29f7e0883",
+          "published_sha256": "f7ca28f81dddf07b02d4553a4e6fecf955834fb60f960890249e33d8d20c0349"
+        },
+        {
+          "path": "inspection/npm-metadata.native.json",
+          "original_sha256": "8cd696ef921ce55e52f3b268ed94bc3a1374f400fecd0ce773f0e3cf625cc673",
+          "published_sha256": "197013ec4892abb8ee05f768dcdc719c87a72b33d449abaee9c4c6b15a190ac1"
+        }
+      ],
+      "original_sha256": "4f490d9f61f654f33d7cc7ce2f2a87c1e911907ba62aa4414e1371d1addb0e7f",
+      "published_sha256": "c5d0387ead2b27e0b8ea374e14468f96392c8231244ffb55c14ce9203dfe71fa"
+    },
+    {
+      "path": "artifacts/research/2026-11-10/llvm-toolchain-refresh/native-controls.zip",
+      "members": [
+        {
+          "path": "controls/asan-build.stderr.native",
+          "original_sha256": "6f06e51f48c2754281b074d69e0e119c901da64927bac8bf99b789e842de2c50",
+          "published_sha256": "75a74f8adee851012b1b3e18a6cfd069944daed76f3436508a27f543a6248a52"
+        },
+        {
+          "path": "controls/asan-out-of-bounds.stderr.native",
+          "original_sha256": "7d979a3976d44d23e715b79e1c934ed8556a822b883561cab6339100e8eb70a8",
+          "published_sha256": "f0160f3313b884677e2a0b3fe2c8fde57adc27d14fef510119784ca6bd3d0d1c"
+        },
+        {
+          "path": "controls/commands.json",
+          "original_sha256": "437c088040cd9db08c42fa9c8de0d28a7eb449b8548596f33e656f35bc3d9337",
+          "published_sha256": "64754636c2fcea45db7677d3e8953945cab57ccc98e03704307d0225f6084272"
+        },
+        {
+          "path": "controls/compiler-version.stdout.native",
+          "original_sha256": "3d344616acfdb9148260b098f8dd58523dd7ac28cd1d47da70bc135f6ad73290",
+          "published_sha256": "9d46166aa24c2a492069995811dc23e0fe004ebcb42cbe5ecdbc42e4f2016b7f"
+        },
+        {
+          "path": "controls/fuzzer-help.stderr.native",
+          "original_sha256": "db9816d21e1cda5c50b23a714ff1c3fe40e84115d023b11f0aca1fc8c45878f3",
+          "published_sha256": "f3d6eccf01840e110ad26c54197f03ecaab5733d518f51fec3df535848adef55"
+        },
+        {
+          "path": "controls/result.json",
+          "original_sha256": "9883f7a593de510d58e12e9cc9eaf6f09924ad2e7362d3559b84722d8a301d59",
+          "published_sha256": "c498d6061b0a5836be2273b0f69e805166b1e8dcacc58b40196241ded5ce8280"
+        },
+        {
+          "path": "controller/processes.json",
+          "original_sha256": "b244dcb79fc1fa2f66cd6815c77429a8cf8fd62b991e2e16d24a83e9515f44ca",
+          "published_sha256": "8111bb1c3d520678cb3d5f7aaf1c069bd563e18cf1ae1b3ab79b05d90d9eb9dd"
+        },
+        {
+          "path": "controller/qualification.json",
+          "original_sha256": "dd2c3eb43767c984313a7bd552dab59a812d1be364fe4957baa7c890d46c6cd0",
+          "published_sha256": "8ca8edabaca32fad79eaaea599de05398321ad0882b96922f6424d7b31b2774e"
+        }
+      ],
+      "original_sha256": "8727c68b83014b59516665a25176c540248c189ea720deebbb221e2294c39a6f",
+      "published_sha256": "68cd862fff10e037842827983d92d12c72d02b8013f8bec8b6e908ad08cdb8fd"
+    }
+  ]
+}
