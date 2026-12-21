@@ -46,7 +46,7 @@ def transcript(
     return hashlib.sha256(raw).hexdigest()
 
 
-def pair(tmp_path, monkeypatch, change="", guide="😀"):
+def pair(tmp_path, monkeypatch, change="", guide="😀", *, archives=False):
     reports = {}
     installation = str(uuid4())
     layouts = [("direct", "😀"), ("library", "λ")]
@@ -89,24 +89,50 @@ def pair(tmp_path, monkeypatch, change="", guide="😀"):
 
     @contextmanager
     def replay(source, folder, target):
-        assert source == context.discovery.TreePreview(
-            "tree",
-            ("id",),
-            folder.name == "library",
-            folder.name == "inline" or (change == "inline" and folder.name == "direct"),
+        library = folder.name == "library"
+        embedded = folder.name == "inline" or (change == "inline" and folder.name == "direct")
+        assert source == (
+            folder.with_suffix(".zip")
+            if archives
+            else context.discovery.TreePreview("tree", ("id",), library, embedded)
         )
-        assert target == ("skill-library" if source.library else "example")
+        assert target == ("skill-library" if library else "example")
+        if archives:
+            reports[folder]["package"] = identity(source)
+            if library and change == "substitution":
+                reports[folder]["package"]["sha256"] = "changed"
+            data = {"skills": [{"id": "other" if library and change == "selection" else "id"}]}
+            (folder / context.package_skills.MANIFEST).write_text(json.dumps(data), encoding="utf-8")
         path = folder / "included/improved/skills/example/SKILL.md"
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(b"other" if change == "guide" and source.library else guide.encode())
+        path.write_bytes(b"other" if change == "guide" and library else guide.encode())
         yield reports[folder], folder
 
+    def identity(source):
+        library = source.stem == "library"
+        return dict(
+            collection_commit=("b" if library and change == "commit" else "a") * 40,
+            sha256=hashlib.sha256(source.stem.encode()).hexdigest(),
+            library=library and change != "layout",
+            inline=source.stem == "inline",
+            variant="source" if change == "variant" else "maintained",
+            linux_cocoindex=library and change == "runtime",
+        )
+
+    def verify(source, *, rebuild_from):
+        assert rebuild_from == context.discovery.ROOT
+        return {**identity(source), "manifest_reproduced": True}
+
     monkeypatch.setattr(context.discovery, "replay_layout", replay)
+    if archives:
+        monkeypatch.setattr(context.package_skills, "verify", verify)
+    selection = (
+        ["--archives", str(tmp_path / "direct.zip"), str(tmp_path / "library.zip")]
+        if archives
+        else ["--tree", "tree", "--skill", "id"]
+    )
     return [
-        "--tree",
-        "tree",
-        "--skill",
-        "id",
+        *selection,
         "--request-skill",
         "example",
         "--direct",
@@ -230,3 +256,74 @@ def test_disagreement_rejects_pair(tmp_path, monkeypatch, capsys, change):
         path.with_name("02-requests.stdout.native").write_bytes(path.read_bytes())
     assert context.main(args) == 1
     assert json.loads(capsys.readouterr().out)["ok"] is False
+
+
+def test_compare_archives_rechecks_commit_and_omits_host_paths(tmp_path, monkeypatch, capsys):
+    assert context.main(pair(tmp_path, monkeypatch, archives=True)) == 0
+    raw = capsys.readouterr().out
+    assert str(tmp_path.name) not in raw and "private prompt" not in raw
+    report = json.loads(raw)
+    assert report["collection_commit"] == "a" * 40 and "tree" not in report
+    assert report["skills"] == 1 and report["neutral_bytes_saved_by_library"] == 2
+    for name in ("direct", "library"):
+        assert report["layouts"][name]["archive_sha256"] == hashlib.sha256(name.encode()).hexdigest()
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["commit", "selection", "layout", "variant", "runtime", "substitution", "guide", "container", "installation"],
+)
+def test_unmatched_archives_cannot_be_compared(tmp_path, monkeypatch, capsys, change):
+    assert context.main(pair(tmp_path, monkeypatch, change, archives=True)) == 1
+    assert not json.loads(capsys.readouterr().out)["ok"]
+
+
+@pytest.mark.parametrize("as_json", [True, False])
+@pytest.mark.parametrize(
+    "error", [FileNotFoundError("private-path"), ValueError("private-transcript"), context.BadZipFile("private-member")]
+)
+def test_comparison_does_not_repeat_private_verifier_failures(tmp_path, monkeypatch, capsys, error, as_json):
+    args = pair(tmp_path, monkeypatch, archives=True)
+
+    def reject(*args, **kwargs):
+        raise error
+
+    monkeypatch.setattr(context.package_skills, "verify", reject)
+    assert context.main(args if as_json else args[:-1]) == 1
+    output = capsys.readouterr()
+    assert output.out and "private-" not in output.out and not output.err
+    if as_json:
+        assert json.loads(output.out)["ok"] is False
+
+
+@pytest.mark.parametrize("change", ["triple", "triple-drift", "triple-reuse"])
+def test_three_archive_replay(tmp_path, monkeypatch, capsys, change):
+    args = pair(tmp_path, monkeypatch, change, guide="---\nname: example\n---\nguide 😀", archives=True)
+    args.insert(3, str(tmp_path / "inline.zip"))
+    args.extend(["--compare-inline", str(tmp_path / "inline")])
+    assert context.main(args) == int(change != "triple")
+    result = json.loads(capsys.readouterr().out)
+    if change == "triple":
+        assert result["layouts"]["inline"]["activation_delta_vs_linked_bytes"] == 6
+    else:
+        assert result["ok"] is False
+
+
+@pytest.mark.parametrize("change", ["missing", "extra", "mixed", "no-skills"])
+def test_incomplete_or_mixed_sources_refused_before_replay(tmp_path, monkeypatch, capsys, change):
+    args = pair(tmp_path, monkeypatch, archives=change != "no-skills")
+    if change == "missing":
+        del args[2]
+    elif change == "extra":
+        args.insert(3, str(tmp_path / "inline.zip"))
+    elif change == "mixed":
+        args.extend(["--skill", "id"])
+    else:
+        del args[2:4]
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("invalid inputs should not start a replay")
+
+    monkeypatch.setattr(context.discovery, "replay_layout", unexpected)
+    assert context.main(args) == 1
+    assert not json.loads(capsys.readouterr().out)["ok"]

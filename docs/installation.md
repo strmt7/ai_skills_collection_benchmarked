@@ -489,7 +489,9 @@ most 16 skills.
 
 The library reduces the number of shortcuts a client discovers. Browsing
 can require extra reads. For a small set you use often, direct installation
-can be simpler.
+can be simpler. In a [125-guide comparison](native-benchmark-controller.md#first-request-size-for-125-guides)
+with Codex CLI 0.179.0, the library saved 8,453 bytes of initial message
+text including project instructions. That comparison excludes later reads.
 
 ### Check the manifest version
 

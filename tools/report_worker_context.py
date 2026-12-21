@@ -17,17 +17,21 @@ import qualify_worker_discovery as discovery
 from _trial_transcript import strict_json
 
 
+class ComparisonError(ValueError):
+    """Fixed diagnostic safe to include in a portable comparison report."""
+
+
 def _inputs(
     directory: Path, digest: str, seen: native.RequestIds, *, clean: bool
 ) -> tuple[str, dict[str, list[dict[str, Any]]]]:
     """Read the exact replayed transcript. Preserve message text and remove only item IDs."""
     paths = list((directory / "client").glob("*-requests.stdout.native"))
     if len(paths) != 1:
-        raise ValueError("Expected one request transcript per worker")
+        raise ComparisonError("Expected one request transcript per worker")
     with paths[0].open("rb") as stream:
         raw = stream.read(2 * discovery.MIB + 1)
     if hashlib.sha256(raw).hexdigest() != digest:
-        raise ValueError("Request transcript changed after replay")
+        raise ComparisonError("Request transcript changed after replay")
     phases = controls.PHASES[:3] if clean else controls.PHASES
     result = {}
     settings = set()
@@ -37,7 +41,7 @@ def _inputs(
         items = request["input"]
         result[phase] = [{k: v for k, v in item.items() if k != "id"} for item in items]
     if len(settings) != 1:
-        raise ValueError("Worker settings changed")
+        raise ComparisonError("Worker settings changed")
     installation, _ = controls.independent_settings(settings.pop())
     return installation, result
 
@@ -56,15 +60,33 @@ def _activation(messages: dict[str, list[dict[str, Any]]]) -> bytes:
     """Isolate only the extra message sent when the named entrypoint is enabled."""
     active = messages["active"]
     if not active or active[:-1] != messages["installed"]:
-        raise ValueError("Explicit activation did not append exactly one message")
+        raise ComparisonError("Explicit activation did not append exactly one message")
     item = active[-1]
     if item["type"] != "message" or item["role"] != "user" or len(item["content"]) != 1:
-        raise ValueError("Expected one explicit skill message")
+        raise ComparisonError("Expected one explicit skill message")
     return item["content"][0]["text"].encode()
 
 
+def _archive_identity(
+    archive: Path, package: Path, report: dict[str, Any], *, library: bool, inline: bool
+) -> tuple[str, tuple[str, ...], bool]:
+    """Bind the replayed installation to a rebuild from the published commit."""
+    verified = package_skills.verify(archive, rebuild_from=discovery.ROOT)
+    if not verified.pop("manifest_reproduced", False) or not native.same_json(verified, report["package"]):
+        raise ComparisonError("Archive differs from the verified worker package")
+    if (
+        verified.get("variant") != "maintained"
+        or verified.get("library", False) != library
+        or verified.get("inline", False) != inline
+    ):
+        raise ComparisonError("Expected the requested maintained delivery layout")
+    manifest = strict_json((package / package_skills.MANIFEST).read_bytes())
+    selection = tuple(sorted(skill["id"] for skill in manifest["skills"]))
+    return verified["collection_commit"], selection, verified.get("linux_cocoindex", False)
+
+
 def compare(
-    tree: str,
+    tree: str | None,
     skills: tuple[str, ...],
     direct: Path,
     library: Path,
@@ -72,6 +94,7 @@ def compare(
     *,
     inline: bool = False,
     compare_inline: Path | None = None,
+    archives: tuple[Path, ...] = (),
 ) -> dict[str, Any]:
     """Replay both layouts from one selection, then compare their neutral requests."""
     seen: native.RequestIds = set()
@@ -86,23 +109,44 @@ def compare(
     runs = [("direct", direct, request_skill, inline), ("library", library, "skill-library", False)]
     if compare_inline is not None:
         if inline:
-            raise ValueError("The reference direct capture must use linked delivery")
+            raise ComparisonError("The reference direct capture must use linked delivery")
         runs.append(("inline", compare_inline, request_skill, True))
+    if archives:
+        if tree is not None or skills or len(archives) != len(runs):
+            raise ComparisonError("Supply one ZIP per capture and omit tree selection")
+    elif not tree or not skills:
+        raise ComparisonError("Tree replay requires a tree and at least one skill ID")
     reference = None
-    for name, folder, target, embedded in runs:
-        source = discovery.TreePreview(tree, skills, name == "library", embedded)
+    archive_identity = None
+    for index, (name, folder, target, embedded) in enumerate(runs):
+        source: Path | discovery.TreePreview
+        if tree is not None:
+            source = discovery.TreePreview(tree, skills, name == "library", embedded)
+        else:
+            source = archives[index]
         with discovery.replay_layout(source, folder, target) as (report, package):
+            if isinstance(source, Path):
+                identity = _archive_identity(source, package, report, library=name == "library", inline=embedded)
+                if archive_identity is not None and archive_identity != identity:
+                    raise ComparisonError("Archive commit, skill selection or packaged runtime differs")
+                archive_identity = identity
+                binding = {
+                    "archive_sha256": report["package"]["sha256"],
+                    "manifest_sha256": hashlib.sha256((package / package_skills.MANIFEST).read_bytes()).hexdigest(),
+                }
+            else:
+                binding = {"manifest_sha256": report["package"]["manifest_sha256"]}
             # Export can rewrite checkout links. Compare the delivered bytes in both layouts.
             rendered = (package / path).read_bytes()
             if not rendered or (guide is not None and guide != rendered):
-                raise ValueError("Expected the same nonempty maintained guide in both layouts")
+                raise ComparisonError("Expected the same nonempty maintained guide in both layouts")
             guide = rendered
         clean = report["package_free"]
         comparison = {
             key: report[key] for key in ("image_id", "resources", "client_sha256", "worker_sha256", "controller_sha256")
         }
         if environment is not None and environment != comparison:
-            raise ValueError("Worker environments differ between layouts")
+            raise ComparisonError("Worker environments differ between layouts")
         environment = comparison
         workers.update((report["container_sha256"], clean["container_sha256"]))
         fresh_id, first = _inputs(folder / "clean", clean["requests_sha256"], seen, clean=True)
@@ -111,21 +155,21 @@ def compare(
         if baseline is None:
             baseline = first["neutral"]
         if any(items != baseline for items in (first["neutral"], staged["neutral"], staged["restored"])):
-            raise ValueError("Neutral inputs differ after removal of item IDs")
+            raise ComparisonError("Neutral inputs differ after removal of item IDs")
         sizes = _sizes(staged)
         activations[name] = _activation(staged)
         if compare_inline is not None and name != "library":
             # The active prefix already equals installed. Compare every other input in full.
             inputs = [first, {phase: items for phase, items in staged.items() if phase != "active"}]
             if reference is not None and not native.same_json(reference, inputs):
-                raise ValueError("Linked and inline inputs differ outside explicit activation")
+                raise ComparisonError("Linked and inline inputs differ outside explicit activation")
             reference = inputs
         listing = sizes["visible"] - sizes["neutral"]
         control = report["request_control"]
         if listing != control["neutral_request"]["listing_bytes"]:
-            raise ValueError("Observed listing increment differs from the verified listing")
+            raise ComparisonError("Observed listing increment differs from the verified listing")
         layouts[name] = {
-            "manifest_sha256": report["package"]["manifest_sha256"],
+            **binding,
             "requests_sha256": report["requests_sha256"],
             "clean_requests_sha256": clean["requests_sha256"],
             "listed": control["neutral_request"]["listed"],
@@ -136,22 +180,22 @@ def compare(
             "explicit_activation_bytes": len(activations[name]),
         }
     if len(workers) != 2 * len(runs) or len(installations) != 2 * len(runs):
-        raise ValueError("Expected distinct workers and installations for every layout")
+        raise ComparisonError("Expected distinct workers and installations for every layout")
     assert guide is not None
     if inline or compare_inline is not None:
         _, body = package_skills.parse(guide.decode())
         relocated = package_skills.citations.inline_body(body, path, f".agents/skills/{request_skill}/SKILL.md")
         if not relocated or relocated.encode() not in activations["direct" if inline else "inline"]:
-            raise ValueError("Direct activation omitted the relocated guide body")
+            raise ComparisonError("Direct activation omitted the relocated guide body")
     if compare_inline is not None:
         if activations["inline"] == activations["direct"]:
-            raise ValueError("Linked and inline activation messages are identical")
+            raise ComparisonError("Linked and inline activation messages are identical")
         layouts["inline"]["activation_delta_vs_linked_bytes"] = len(activations["inline"]) - len(activations["direct"])
     return {
         "ok": True,
         "schema_version": 1,
-        "tree": tree,
-        "skills": len(skills),
+        **({"collection_commit": archive_identity[0]} if archive_identity else {"tree": tree}),
+        "skills": len(archive_identity[1] if archive_identity else skills),
         "maintained_guide": {
             "direct_inline_body_verified": inline,
             "path": path,
@@ -171,10 +215,16 @@ def compare(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tree", required=True, help="Git tree used by both discovery runs")
-    parser.add_argument(
-        "--skill", action="append", required=True, help="Exact maintained ID. Repeat for each selection."
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--tree", help="Git tree used by both discovery runs")
+    source.add_argument(
+        "--archives",
+        type=Path,
+        nargs="+",
+        metavar="ZIP",
+        help="Direct and library ZIPs, then the optional inline ZIP for --compare-inline",
     )
+    parser.add_argument("--skill", action="append", default=[], help="Exact maintained ID. Repeat for each selection.")
     parser.add_argument("--direct", type=Path, required=True, help="Direct worker capture directory")
     parser.add_argument("--library", type=Path, required=True, help="Library worker capture directory")
     parser.add_argument("--request-skill", required=True, help="Installed name used for direct activation")
@@ -196,9 +246,19 @@ def main(argv: list[str] | None = None) -> int:
             args.request_skill,
             inline=args.inline,
             compare_inline=args.compare_inline,
+            archives=tuple(args.archives or ()),
         )
     except (OSError, ValueError, RuntimeError, BadZipFile, subprocess.SubprocessError) as error:
-        print(json.dumps({"ok": False, "error": str(error)}) if args.json else str(error))
+        # Verifier and filesystem exceptions can contain private paths or transcript text.
+        if isinstance(error, ComparisonError):
+            message = str(error)
+        elif isinstance(error, OSError):
+            message = "Cannot read a capture or package. Check file locations and permissions."
+        elif isinstance(error, BadZipFile):
+            message = "Invalid ZIP. Verify each package before replay."
+        else:
+            message = "Replay failed. Check each capture separately against its original package and client."
+        print(json.dumps({"ok": False, "error": message}) if args.json else message)
         return 1
     if args.json:
         print(json.dumps(result, indent=2))

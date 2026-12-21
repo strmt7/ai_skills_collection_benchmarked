@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "265ed75a3cbaac4986c01ea49d98d9e960412cc23f3d7febb1aa9d4c22586ba8"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "1ab3b92f55f763b157dc0d9183d8befa047f236b266e3abcf652ec5ef5768f3e"
+    },
+    {
+      "path": "tests/test_report_worker_context.py",
+      "sha256": "562285b8f8161ac724cc370e4dd029bc6faa8eb14dc1b518a5593607d091f715"
+    },
+    {
+      "path": "tools/report_worker_context.py",
+      "sha256": "3813688b3c3b190dd35c8cbeb74649263dc67c42c9491a7dd45797480f348e31"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "d3e28e30058c39c980fdc06d4d994b3e4cec2bd3",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the pinned Codex 0.179.0 Linux client and rebuilt all 125 portable maintained packages in both layouts from the previous revision. The two repair-only entries were excluded.",
+    "Replayed four distinct workers and installations, 16 scripted requests per layout. Direct discovery returned 128 entries and library discovery returned four. Initial and restored inventories were empty. Both layouts verified the identical 8962-byte Azure Pipelines generator guide.",
+    "Direct ZIP SHA-256 7764a9dfc54835d3279e754b78ebe17f91cd0702445df33db721a261942c53ce. Library ZIP SHA-256 5ffe54f476d9a99ce37ba3b5dd5164eea3d450064b583146601f237c943b42ab.",
+    "Compared listing increments of 9280 and 600 UTF-8 bytes. With project guidance the increments were 9435 and 982. Rejected swapped and missing ZIPs. Retained raw captures privately.",
+    "Passed 388 package and worker tests on Windows and 46 tests on Linux including both Windows skips. Passed 274 documentation, publication and inventory checks. Ruff and mypy passed on both Python files."
+  ],
+  "scope": "Anonymous scripted message construction only. No inference, signed-in calibration, token totals, subsequent guide reads or performance claims."
+}

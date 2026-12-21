@@ -1289,17 +1289,39 @@ profiles and credentials out of these workers and their evidence.
 
 ### Compare the context used by two layouts
 
-Run the same tree selection twice with fresh workers. Use the installed
-skill name for the direct run and `--library --request-skill skill-library`
-for the other. Keep both captures private. From the same checkout, reuse
-`$selection` with the tree and skill IDs only.
+For published packages, export direct and library ZIPs of the same
+maintained skills at one commit. Use the same runtime options. Follow the
+[request checks](#compare-explicit-and-neutral-requests-in-the-disposable-worker)
+for each archive with a fresh output directory. Set `$installedName` to an
+installed direct skill name. Use that name for the direct capture and
+`skill-library` for the library capture.
+
+```powershell
+./dev.ps1 python tools/report_worker_context.py --archives direct.zip library.zip --direct .venv/direct --library .venv/library --request-skill $installedName --json
+```
+
+The report verifies each ZIP against its capture and rebuilds its manifest
+from the recorded commit. Keep that revision available locally. It checks
+the entire selection even when the requested guide matches. Do not mix
+`--archives` with `--tree` or `--skill`. Archive reports include the commit
+and both ZIP digests. A different archive needs its own fresh capture.
+
+For an embedded direct archive, pass `--inline`. To compare linked and
+embedded delivery, supply three archives in order (direct, library, inline)
+and pass `--compare-inline` with the third capture directory. The first
+direct archive must then use linked delivery.
+
+For unpublished changes, run the same tree selection twice with fresh
+workers. Choose the installed skill name for the direct run and use
+`--library --request-skill skill-library` for the other. From the same
+checkout, reuse `$selection` with the tree and skill IDs only.
 
 ```powershell
 ./dev.ps1 python tools/report_worker_context.py @selection --direct .venv/direct --library .venv/library --request-skill $installedName --json
 ```
 
-The command replays both captures offline and requires four distinct workers
-and installations. Neutral input must match across layouts before installation
+Keep the captures private. The command replays both captures offline and
+requires four distinct workers and installations. Neutral input must match across layouts before installation
 and after removal, apart from item IDs. Compare `listing_bytes` for the
 increment above that baseline and `listing_with_project_bytes` for the
 increment including project instructions. A negative saving means the
@@ -1334,6 +1356,30 @@ This verifies the complete body with relocated links in the additional
 activation message. The full-file match can still be false because the
 installed header and link destinations differ. Compare the neutral and
 activated message sizes separately.
+
+#### First request size for 125 guides
+
+On 21 December 2026, Codex CLI 0.179.0 ran against a scripted local peer
+in four disposable Linux workers. Both ZIPs contained the same 125 portable
+maintained guides from [d3e28e30](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/d3e28e30058c39c980fdc06d4d994b3e4cec2bd3).
+The two repair-only entries were outside this selection. Each installation
+started and ended with zero discovered skills. A second listing reproduced
+the installed count. All four workers closed and both captures passed replay.
+
+| Delivery | Entries listed | Listing bytes | Listing and project instructions | Extra bytes on explicit activation |
+| --- | ---: | ---: | ---: | ---: |
+| Direct | 128 | 9,280 | 9,435 | 697 |
+| Library | 4 | 600 | 982 | 956 |
+
+The direct layout listed 125 guides and three tools. The library listed its
+router and the same three tools. The listing alone saved 8,680 bytes. With
+project instructions the saving was 8,453 bytes. Explicit activation requested
+`azure-pipelines-generator` directly or `skill-library` in the library run.
+Neither message contained the entire guide. The latter requested a router,
+so these activation sizes do not compare completed retrieval.
+
+Measurements count UTF-8 message text. No model ran. Later file reads,
+token consumption and task outcomes were not measured.
 
 ### Verify shell commands before a trial
 

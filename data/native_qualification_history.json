@@ -5697,9 +5697,11 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_report_worker_context.py",
         "tests/test_worker_discovery.py",
         "tests/test_worker_requests.py",
-        "tools/qualify_worker_discovery.py"
+        "tools/qualify_worker_discovery.py",
+        "tools/report_worker_context.py"
       ]
     },
     {
@@ -7999,6 +8001,24 @@
         "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/preflight.py",
         "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/repair.json",
         "tests/test_azure_pipeline_sequence_preflight.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/matched-shell-control/review.json",
+        "sha256": "ce62f6519a5e8e40a8fc92ad0c4d02bc395a4df235e3fde66f0605fb9cd8e3a0"
+      },
+      "superseded_sources": [
+        "docs/native-benchmark-controller.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/skillret-diversity/review.json",
+        "sha256": "8c9308bb91eb87cf4c6e65f0dd3e26711a3d5eaed02d6265714abc2ae5af0b21"
+      },
+      "superseded_sources": [
+        "docs/installation.md"
       ]
     }
   ]
