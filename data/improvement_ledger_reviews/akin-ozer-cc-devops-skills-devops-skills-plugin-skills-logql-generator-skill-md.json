@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+    "skill_dir_sha256": "4be24005a8cf169cd449130e5f675ac562c5d4333283710d62d0e9c32df4a5b4",
+    "skill_file_sha256": "7f2c47a47624268f46f8526bdad8387601d7cd701e7d549d6ac8c3ed0858bc53"
+  },
+  "base_phases_sha256": "cb15ec62b21d18424239264404114853d09ca7b24b9d1c91c2a0e9d15d239521",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-02/mixed-upstream-v1/manifest.json",
+          "sha256": "f2eec02d704bc53164961b322936c425f9f115dca567ad7c1b66d364faca70a8"
+        },
+        {
+          "path": "artifacts/research/2026-12-21/logql-events/source.json",
+          "sha256": "38c448d04d89cf5ec5ab6278e80ec0613dacd7d104ef3d7fdd393c02a879399f"
+        }
+      ],
+      "scope": "Compared six pinned resources with the recorded revision and tested LogQL parsing and aggregation on synthetic events. No independent agent outcome.",
+      "status": "complete",
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "7f2c47a47624268f46f8526bdad8387601d7cd701e7d549d6ac8c3ed0858bc53",
+          "status": "reviewed",
+          "review_scope": "Reviewed query planning, parsers and numeric aggregation. Checked log selection separately from grouped metric behavior."
+        },
+        "examples/common_queries.logql": {
+          "sha256": "5a798888733fe3d0befc7438c36085ae59fb6e0f25f283cc8c8e9d41efe2a046",
+          "status": "reviewed",
+          "review_scope": "Reproduced the unguarded numeric comparison retaining missing and nonnumeric values in LogCLI. Tested explicit status validation."
+        },
+        "references/best_practices.md": {
+          "sha256": "d2dbb36e4a9f8da1d95a46453831370884f000b5f2b3bcc4c6b9e0c44f307227",
+          "status": "reviewed",
+          "review_scope": "Reviewed early line filters, error inspection and grouping. Reproduced an incorrect grouped duration mean when relying only on a post-conversion error filter."
+        },
+        "scripts/run_regression_checks.sh": {
+          "sha256": "4de068d60d662baae5e21b087806d8007372a89c0063ddd7d08ccb0ca10fec2b",
+          "status": "reviewed",
+          "review_scope": "Reviewed the distinction between static checks and optional container execution. Used a separate verified runtime with synthetic logs."
+        },
+        "tests/test_loki_runtime_integration.py": {
+          "sha256": "f37afd8174af209e5be6070237abf40b7ea7477d54f7289481d7a8fa87d69f5a",
+          "status": "reviewed",
+          "review_scope": "Recorded the integration test blob identity for provenance only. Excluded upstream cases from design and scoring."
+        },
+        "tests/test_skill_contract.py": {
+          "sha256": "48fec225e5d8d160a6aa36c241162126715512921ed551bba044e8efc1f06448",
+          "status": "reviewed",
+          "review_scope": "Recorded the contract test blob identity for provenance only. Excluded upstream cases from design and scoring."
+        }
+      }
+    },
+    "revision": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "included/improved/skills/logql-generator-current/SKILL.md",
+          "sha256": "0c5c255580bc80e9dd0f9104a80e888f4d86f8d92a20b150fcb9aea0aabf8904"
+        },
+        {
+          "path": "included/improved/skills/logql-generator-current/references/http.md",
+          "sha256": "98b443a713e9ee19a0f18a8a93960ee58578122d03b7f45b0bc32bfec493d1b7"
+        },
+        {
+          "path": "included/improved/skills/logql-generator-current/references/queries.logql",
+          "sha256": "8f535fe8b6fe39d446ec0e36e15e1b0e1f3bf0c4e29ed4c730d38add2eedd492"
+        },
+        {
+          "path": "included/improved/skills/logql-generator-current/references/events.txt",
+          "sha256": "8b029124bba216d1e93368dc6bfb22e209a4bfcf5dca7c43f9e4131ed2c64c10"
+        }
+      ],
+      "open_work": [
+        "Evaluate query correctness and metric accuracy on independent monitoring tasks."
+      ]
+    }
+  }
+}

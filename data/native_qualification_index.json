@@ -4567,7 +4567,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/promql-rules/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-promql-generator-skill-md.json",
         "included/improved/skills/promql-generator-current/LICENSE",
         "included/improved/skills/promql-generator-current/NOTICE.md",
@@ -4577,7 +4576,26 @@
         "included/improved/skills/promql-generator-current/references/rules.yml",
         "included/improved/skills/promql-generator-current/references/test.yml"
       ]
+    },
+    {
+      "id": "logql-events",
+      "review": {
+        "path": "artifacts/research/2026-12-21/logql-events/review.json",
+        "sha256": "30b464ed6395d57ad1d3733cb0c7c7eceaaa2262e99d70ff5a16615fbfea87a9"
+      },
+      "sources": [
+        "artifacts/research/2026-12-21/logql-events/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-logql-generator-skill-md.json",
+        "included/improved/skills/logql-generator-current/LICENSE",
+        "included/improved/skills/logql-generator-current/NOTICE.md",
+        "included/improved/skills/logql-generator-current/SKILL.md",
+        "included/improved/skills/logql-generator-current/provenance/original-SKILL.md",
+        "included/improved/skills/logql-generator-current/references/events.txt",
+        "included/improved/skills/logql-generator-current/references/http.md",
+        "included/improved/skills/logql-generator-current/references/queries.logql"
+      ]
     }
   ],
-  "history_sha256": "9963afc49f9d38286ec1ae4ed250fee0a7e99cb9c8c12218b3e4c03e2975bc6f"
+  "history_sha256": "4c52c6459054890e3c87f4ffd951fd7d8c701d51072f61dc291282d00b84815e"
 }

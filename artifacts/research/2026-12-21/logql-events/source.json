@@ -1,0 +1,15 @@
+{
+  "repository": "akin-ozer/cc-devops-skills",
+  "pin": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+  "compared_revision": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+  "unchanged_blobs": {
+    "LICENSE": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "devops-skills-plugin/skills/logql-generator/SKILL.md": "749d4fa108a5d9756fc3fe2e0aad9a6f2cb4c898",
+    "devops-skills-plugin/skills/logql-generator/examples/common_queries.logql": "81b85c036ad6905606baba9c81a220183bc14e2e",
+    "devops-skills-plugin/skills/logql-generator/references/best_practices.md": "b72ecf0af075763364d86c2de712e8ba63439856",
+    "devops-skills-plugin/skills/logql-generator/scripts/run_regression_checks.sh": "a219b2cf06021a76c300deac9f649149dcf368f2",
+    "devops-skills-plugin/skills/logql-generator/tests/test_loki_runtime_integration.py": "80669e4dbe6ceb04439457e11eb96b2f610ec1de",
+    "devops-skills-plugin/skills/logql-generator/tests/test_skill_contract.py": "318cca9c962cd328d2d7e8b4be7917e774367796"
+  },
+  "scope": "The compared tree retains all six catalog resources and the Apache license. Two upstream bytecode cache entries from the pinned tree are absent. Checked source blob identity or line content against the mirror."
+}

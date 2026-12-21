@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-21/logql-events/source.json",
+      "sha256": "38c448d04d89cf5ec5ab6278e80ec0613dacd7d104ef3d7fdd393c02a879399f"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "d6c150503e9088cb3721f3816f1c30223939f3da688e17a01c0b9d1d697b02cf"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-logql-generator-skill-md.json",
+      "sha256": "b6111c3e7603df869d458dc21e7b298cb3b88bea4b54c1fbdf602131c05ed206"
+    },
+    {
+      "path": "included/improved/skills/logql-generator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/logql-generator-current/NOTICE.md",
+      "sha256": "2c27e3f2a6a125fed32a2c41956dd0c66b4bef30b08ba2798a17c8531a5ba4ff"
+    },
+    {
+      "path": "included/improved/skills/logql-generator-current/SKILL.md",
+      "sha256": "0c5c255580bc80e9dd0f9104a80e888f4d86f8d92a20b150fcb9aea0aabf8904"
+    },
+    {
+      "path": "included/improved/skills/logql-generator-current/provenance/original-SKILL.md",
+      "sha256": "7f2c47a47624268f46f8526bdad8387601d7cd701e7d549d6ac8c3ed0858bc53"
+    },
+    {
+      "path": "included/improved/skills/logql-generator-current/references/events.txt",
+      "sha256": "8b029124bba216d1e93368dc6bfb22e209a4bfcf5dca7c43f9e4131ed2c64c10"
+    },
+    {
+      "path": "included/improved/skills/logql-generator-current/references/http.md",
+      "sha256": "98b443a713e9ee19a0f18a8a93960ee58578122d03b7f45b0bc32bfec493d1b7"
+    },
+    {
+      "path": "included/improved/skills/logql-generator-current/references/queries.logql",
+      "sha256": "8f535fe8b6fe39d446ec0e36e15e1b0e1f3bf0c4e29ed4c730d38add2eedd492"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "693dbc17ec5fa712e91697b9c9c8e84505a66d1b",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 116,
+    "files": 746,
+    "queries": [
+      {
+        "query": "Generate LogQL for Grafana Loki",
+        "first_three": [
+          "loki-storage-config-current",
+          "logql-generator-current",
+          "cover-image-workflow-current"
+        ]
+      },
+      {
+        "query": "Filter Loki logs by status",
+        "first_three": [
+          "logql-generator-current",
+          "loki-storage-config-current",
+          "verification-loop-shell-status"
+        ]
+      },
+      {
+        "query": "Parse nested JSON logs",
+        "first_three": [
+          "logql-generator-current",
+          "claude-md-generator-current",
+          "azure-files-directory"
+        ]
+      },
+      {
+        "query": "Calculate latency from LogQL",
+        "first_three": [
+          "logql-generator-current",
+          "promql-generator-current",
+          "fal-ai-media-current"
+        ]
+      },
+      {
+        "query": "Debug logfmt parser errors",
+        "first_three": [
+          "logql-generator-current",
+          "azure-eventhub-python",
+          "libfuzzer-fuzzing-current"
+        ]
+      }
+    ]
+  },
+  "tool_releases": [
+    {
+      "assets": [
+        {
+          "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/logcli-linux-amd64.zip",
+          "digest": "sha256:105e26da6cc476a204fc7f5e65d81f9f3b8e8da15ae58da14e2b45cc5514aae9",
+          "name": "logcli-linux-amd64.zip",
+          "size": 39229608
+        }
+      ],
+      "prerelease": false,
+      "tag_name": "v3.7.11"
+    },
+    {
+      "assets": [
+        {
+          "browser_download_url": "https://github.com/grafana/loki/releases/download/v3.7.11/loki-linux-amd64.zip",
+          "digest": "sha256:85063c20203a7c1f24c2eaab3b057ae088a849118a1ee7828351785ce195af79",
+          "name": "loki-linux-amd64.zip",
+          "size": 48290618
+        }
+      ],
+      "prerelease": false,
+      "tag_name": "v3.7.11"
+    }
+  ],
+  "checks": [
+    "Verified the pinned and compared Git tree identities for six retained resources and the root Apache license. Preserved the original instruction bytes.",
+    "Verified the Linux amd64 Loki and LogCLI 3.7.11 release archive digests. Ran three log pipelines on eight synthetic lines in stdin mode. A numeric comparison without error filtering retained invalid and absent status codes.",
+    "Ran all five queries against two fresh loopback-only Loki processes with usage reporting disabled. Checked exact log results and app-level series. The 5xx count was two and the mean duration was 0.3 seconds. Both processes exited and their temporary data directories were removed.",
+    "On both runs removing the duration format filter returned 0.225 seconds. Removing the subsequent conversion error check as well produced a pipeline error. A count using an unguarded numeric comparison also produced a pipeline error.",
+    "Verified direct and library preflight and all portable packages together. Four exploratory queries ranked this guide first and one ranked it second. Queries were designed after reading the guidance."
+  ],
+  "scope": "Synthetic local checks on one Loki version. No production telemetry, dashboard integration or independent model performance measurement."
+}

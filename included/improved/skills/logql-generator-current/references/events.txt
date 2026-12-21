@@ -1,0 +1,8 @@
+{"request_id":"ok","response":{"status":200},"latency":"100ms"}
+{"request_id":"bad","response":{"status":503},"latency":"300ms"}
+{"request_id":"client","response":{"status":404},"latency":"oops"}
+{"request_id":"invalid","response":{"status":"offline"},"latency":"400ms"}
+{"request_id":"missing","latency":"bad"}
+{"request_id":"edge","response":{"status":"500"},"latency":"500ms"}
+{"request_id":"out","response":{"status":600},"latency":"1s"}
+not-json

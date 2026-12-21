@@ -7313,6 +7313,15 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/promql-rules/review.json",
+        "sha256": "cbd7ccdeaf9e260e4f3c63d9e04cb2364b8d7b7600b4d826c1770682d77cb9cc"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

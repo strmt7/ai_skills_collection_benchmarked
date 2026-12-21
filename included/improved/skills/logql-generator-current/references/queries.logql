@@ -1,0 +1,5 @@
+{app="api"} | json code="response.status", rid="request_id" | __error__="" | code=~"5[0-9]{2}" | line_format "{{.rid}}"
+{app="api"} | json code="response.status", rid="request_id" | __error__="" | code!~"[1-5][0-9]{2}" | line_format "{{.rid}}"
+{app="api"} | json | __error__!=""
+sum by (app) (count_over_time({app="api"} | json code="response.status" | __error__="" | code=~"5[0-9]{2}" [5m]))
+avg_over_time({app="api"} | json code="response.status", elapsed="latency" | __error__="" | code=~"[1-5][0-9]{2}" | elapsed=~"[0-9]{1,9}ms" | unwrap duration_seconds(elapsed) | __error__="" [5m]) by (app)
