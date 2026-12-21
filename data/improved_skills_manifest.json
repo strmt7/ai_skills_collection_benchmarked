@@ -2574,6 +2574,28 @@
       "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
       "source_file_sha256": "88a00dc66996b57b38bf13f813b0ccc8048c783a4cd8fb7b38f9f024ffc2046e",
       "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/helm-validator/SKILL.md"
+    },
+    {
+      "license": "Apache-2.0",
+      "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
+      "original_path": "included/improved/skills/bash-script-validator-current/provenance/original-SKILL.md",
+      "original_raw_sha256": "13059ee80d914a1f24577af583a571bccc0aa520b4115b2c4baba4809ac7d33e",
+      "overlay_path": "included/improved/skills/bash-script-validator-current",
+      "overlay_sha256": "eb8d9e047b835491155a73ffe991cc12d0d2cc09952e9d2a6d4159cdfbed876e",
+      "package_file_sha256": {
+        "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.md": "f257351f8ce2beeeebe4f1fa149d8ab6080558dd3dbf8896b25d55894cf7c5bb",
+        "provenance/original-SKILL.md": "13059ee80d914a1f24577af583a571bccc0aa520b4115b2c4baba4809ac7d33e",
+        "references/validation.md": "c418573cd5b7421d9942d25597daf932bf3813a176dd98a1fc7a2094b107163e",
+        "scripts/has-record.sh": "928e7e6efe56473705cacc58137d3521e4a361aea32e886bbff9604652a3fa4b",
+        "SKILL.md": "eb8d9e047b835491155a73ffe991cc12d0d2cc09952e9d2a6d4159cdfbed876e"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-validator-skill-md",
+      "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "source_file_sha256": "13059ee80d914a1f24577af583a571bccc0aa520b4115b2c4baba4809ac7d33e",
+      "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/bash-script-validator/SKILL.md"
     }
   ]
 }

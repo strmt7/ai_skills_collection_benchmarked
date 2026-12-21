@@ -7390,6 +7390,7 @@
         "sha256": "2e3be3c8dc12cc7133207663887cc9275a99ecf7448741f7c98690fd733be1b1"
       },
       "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
         "docs/development.md",
         "tests/skill_cli_replay.py"
       ]
@@ -7431,6 +7432,17 @@
       "review": {
         "path": "artifacts/research/2026-12-21/allocation-validation/review.json",
         "sha256": "d73692c68a2858459585c798ed83c33ca37a197c3a9148365ebd08a5bcf435d3"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development.md",
+        "tests/skill_cli_replay.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/helm-routing/review.json",
+        "sha256": "08a19b274dd64f5ced8d25638f1ca4bd9924879e373520a681d513e7a5f1ec29"
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",

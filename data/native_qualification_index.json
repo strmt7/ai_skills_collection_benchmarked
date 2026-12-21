@@ -4614,16 +4614,6 @@
       ]
     },
     {
-      "id": "infrastructure-replay",
-      "review": {
-        "path": "artifacts/research/2026-12-21/infrastructure-replay/review.json",
-        "sha256": "2e3be3c8dc12cc7133207663887cc9275a99ecf7448741f7c98690fd733be1b1"
-      },
-      "sources": [
-        ".github/workflows/offline-validation.yml"
-      ]
-    },
-    {
       "id": "evidence-minimization",
       "review": {
         "path": "artifacts/research/2026-12-21/evidence-minimization/review.json",
@@ -4715,9 +4705,7 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/helm-routing/source.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-helm-validator-skill-md.json",
-        "docs/development.md",
         "included/improved/skills/helm-validator-current/LICENSE",
         "included/improved/skills/helm-validator-current/NOTICE.md",
         "included/improved/skills/helm-validator-current/SKILL.md",
@@ -4728,10 +4716,30 @@
         "included/improved/skills/helm-validator-current/references/routing/templates/workload.yaml",
         "included/improved/skills/helm-validator-current/references/routing/values.schema.json",
         "included/improved/skills/helm-validator-current/references/routing/values.yaml",
-        "included/improved/skills/helm-validator-current/references/validation.md",
+        "included/improved/skills/helm-validator-current/references/validation.md"
+      ]
+    },
+    {
+      "id": "bash-pipeline",
+      "review": {
+        "path": "artifacts/research/2026-12-21/bash-pipeline/review.json",
+        "sha256": "539ac3117b0f118c50937cb977ae56a9abfe21b1594c9be4adca9795cfda6f76"
+      },
+      "sources": [
+        ".github/workflows/offline-validation.yml",
+        "artifacts/research/2026-12-21/bash-pipeline/source.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-validator-skill-md.json",
+        "docs/development.md",
+        "included/improved/skills/bash-script-validator-current/LICENSE",
+        "included/improved/skills/bash-script-validator-current/NOTICE.md",
+        "included/improved/skills/bash-script-validator-current/SKILL.md",
+        "included/improved/skills/bash-script-validator-current/provenance/original-SKILL.md",
+        "included/improved/skills/bash-script-validator-current/references/validation.md",
+        "included/improved/skills/bash-script-validator-current/scripts/has-record.sh",
         "tests/skill_cli_replay.py"
       ]
     }
   ],
-  "history_sha256": "8834f4a90a44ac8cc94154b208398c889cd2e25cb181b202e8b5b59c4c96b911"
+  "history_sha256": "caba1f3d0201e3feb3804dc54a4ace7ecfe7aba029589479955442fec0e887a1"
 }

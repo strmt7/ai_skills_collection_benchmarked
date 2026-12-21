@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -59,7 +60,7 @@ def install(directory: Path, url: str, digest: str, member: str) -> Path:
         with zipfile.ZipFile(archive) as package, package.open(member) as source, tool.open("wb") as target:
             shutil.copyfileobj(source, target)
     else:
-        with tarfile.open(archive, "r:gz") as bundle:
+        with tarfile.open(archive, "r:*") as bundle:
             info = bundle.getmember(member)
             if not info.isfile():
                 raise ValueError("Expected a regular executable")
@@ -91,6 +92,43 @@ class Replay(unittest.TestCase):
 
 
 class BashExample(Replay):
+    def test_compressed_records(self) -> None:
+        script = SKILLS / "bash-script-validator-current/scripts/has-record.sh"
+        self.invoke("bash", "-n", script)
+        path = self.root / "-sample *\nrecords.gz"
+        raw = b"ready\n" + b"pending\n" * 65536 + b"-n\na.*b\nlast"
+        stream = gzip.compress(raw, mtime=0)
+        path.write_bytes(stream)
+        for literal in ("ready", "-n", "a.*b", "last"):
+            self.assertEqual(self.invoke("bash", script, literal, path.name), b"")
+        for literal in ("read", "r.*y", "aXXb", "missing"):
+            self.assertEqual(self.invoke("bash", script, literal, path.name, status=1), b"")
+        for args in [(), ("ready",), ("", path.name), ("a\nb", path.name), ("x", "missing"), ("x", ".")]:
+            self.assertEqual(self.invoke("bash", script, *args, status=2, diagnostic=b"usage"), b"")
+
+        # Damage only the checksum, after the producer has emitted the matching record.
+        broken = bytearray(stream)
+        broken[-8] ^= 1
+        path.write_bytes(broken)
+        for literal in ("ready", "missing"):
+            for flags in [(), ("-e",)]:
+                self.assertEqual(
+                    self.invoke("bash", *flags, script, literal, path.name, status=2, diagnostic=b"gzip=1"), b""
+                )
+        path.write_bytes(gzip.compress(b"", mtime=0))
+        self.assertEqual(self.invoke("bash", "-e", script, "absent", path.name, status=1), b"")
+        stream = gzip.compress(b"first\n", mtime=0) + gzip.compress(b"ready\n", mtime=0)
+        path.write_bytes(stream)
+        self.assertEqual(self.invoke("bash", "-e", script, "ready", path.name), b"")
+        path.write_bytes(stream[:-3])
+        self.assertEqual(self.invoke("bash", "-e", script, "first", path.name, status=2, diagnostic=b"gzip=1"), b"")
+        path.write_bytes(gzip.compress(b"ready\n", mtime=0))
+        grep = self.root / "grep"
+        grep.write_text("#!/bin/sh\ncat > /dev/null\nexit 17\n", encoding="utf-8")
+        grep.chmod(0o700)
+        self.env["PATH"] = str(self.root) + os.pathsep + self.env["PATH"]
+        self.assertEqual(self.invoke("bash", script, "ready", path.name, status=2, diagnostic=b"grep=17"), b"")
+
     def test_literal_lines(self) -> None:
         script = SKILLS / "bash-script-generator-current/scripts/count-lines.sh"
         self.invoke("bash", "-n", script)
@@ -258,6 +296,19 @@ class InfrastructureExample(Replay):
 
 
 class NativeExamples(Replay):
+    def test_shellcheck(self) -> None:
+        tool = install(
+            self.root,
+            "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz",
+            "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754",
+            "shellcheck-v0.12.0/shellcheck",
+        )
+        for path in (
+            "bash-script-generator-current/scripts/count-lines.sh",
+            "bash-script-validator-current/scripts/has-record.sh",
+        ):
+            self.invoke(tool, "--norc", "-s", "bash", SKILLS / path)
+
     def test_prometheus(self) -> None:
         tool = install(
             self.root,

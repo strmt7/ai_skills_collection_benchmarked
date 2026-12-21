@@ -1,0 +1,26 @@
+{
+  "repository": "akin-ozer/cc-devops-skills",
+  "pin": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+  "compared_revision": "276af751e659315aaf56d3ad13d7c26f4e72e28a",
+  "pinned_blobs": {
+    "LICENSE": "f49a4e16e68b128803cc2dcea614603632b04eac",
+    "devops-skills-plugin/skills/bash-script-validator/SKILL.md": "2156649e191edb518d0bdb4a8dee643c365202e8",
+    "devops-skills-plugin/skills/bash-script-validator/docs/awk-reference.md": "69576d9590acecc40afa9fd074bd80310b9176f2",
+    "devops-skills-plugin/skills/bash-script-validator/docs/bash-reference.md": "57cf1aa932f9c320c942f3cc55d62cc3d7dd4f86",
+    "devops-skills-plugin/skills/bash-script-validator/docs/common-mistakes.md": "df7320a1a78d9dd8b014d33c7aa4fe9951e5271b",
+    "devops-skills-plugin/skills/bash-script-validator/docs/grep-reference.md": "ebfc90fe0da50ecc6937b364ff4a83f387f13ee7",
+    "devops-skills-plugin/skills/bash-script-validator/docs/regex-reference.md": "96a17b78433b8f347c7551e12bacc15b89b94743",
+    "devops-skills-plugin/skills/bash-script-validator/docs/sed-reference.md": "621761892ff4c7ee1d0ff524dcb105d3c28f4ad9",
+    "devops-skills-plugin/skills/bash-script-validator/docs/shell-reference.md": "3f18d889b0fbc0d2414943e0c6836cb37c31bd3b",
+    "devops-skills-plugin/skills/bash-script-validator/docs/shellcheck-reference.md": "ea4724a575b03039343f64ffc851ee5ada60e6b1",
+    "devops-skills-plugin/skills/bash-script-validator/examples/bad-bash.sh": "4fca5283d465527766cc76351ad8c57ef42115cb",
+    "devops-skills-plugin/skills/bash-script-validator/examples/bad-shell.sh": "a9fc15991dbd7ccf060718e33254dbcbf7313694",
+    "devops-skills-plugin/skills/bash-script-validator/examples/good-bash.sh": "3e0e9612e990b51a522bbcb8ffa03f9bf2c9111e",
+    "devops-skills-plugin/skills/bash-script-validator/examples/good-shell.sh": "c7ada5d230def03d3f271460a75b3e3e4fae92a2",
+    "devops-skills-plugin/skills/bash-script-validator/scripts/run_ci_checks.sh": "28c42f782289e1d6b30935798b8be0501949cf6a",
+    "devops-skills-plugin/skills/bash-script-validator/scripts/shellcheck_wrapper.sh": "0b2e95e6b7096bb302423ff9bffeae26c9c74205",
+    "devops-skills-plugin/skills/bash-script-validator/scripts/test_validate.sh": "f389c612c9a0a5776ac6ac6e57f00a3bdf5b1e27",
+    "devops-skills-plugin/skills/bash-script-validator/scripts/validate.sh": "abf24655e31a5f22dd711c4f7675378dee8c1944"
+  },
+  "scope": "All 17 catalog resources and the root Apache license remain identical at both revisions."
+}

@@ -160,7 +160,7 @@ jobs:
         if: runner.os == 'Linux' && startsWith(matrix.python-version, '3.14.')
         timeout-minutes: 2
         run: python -B tests/skill_cli_replay.py BashExample -v
-      - name: Replay Helm, Prometheus, LogCLI, Terraform and OpenTofu examples
+      - name: Replay CLI examples and lint Bash scripts
         if: >-
           runner.os == 'Linux' && startsWith(matrix.python-version, '3.14.') &&
           (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-21",
+  "source_records": [
+    {
+      "path": ".github/workflows/offline-validation.yml",
+      "sha256": "3457f4e3cc47b6fedb1e401d85eeabd358e973cdd39581246383c1cbef52a428"
+    },
+    {
+      "path": "artifacts/research/2026-12-21/bash-pipeline/source.json",
+      "sha256": "ec67eba978962c36782442c5a50ba98a8d37a447275a2d2029fc8642ea78f844"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "10cec8e5de9a490b7f9c4addba6567492ccbfb06cdd33d702b533af180de8079"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-validator-skill-md.json",
+      "sha256": "f9457473bf3cf4f524bffcf3dae2e0ad6ea3643d94cecb617c8a8c325ea68a13"
+    },
+    {
+      "path": "docs/development.md",
+      "sha256": "16c5a7ebe3c3595743b74e661d77567860e679d28d5d3b8a693f177a63c9dcba"
+    },
+    {
+      "path": "included/improved/skills/bash-script-validator-current/LICENSE",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1"
+    },
+    {
+      "path": "included/improved/skills/bash-script-validator-current/NOTICE.md",
+      "sha256": "f257351f8ce2beeeebe4f1fa149d8ab6080558dd3dbf8896b25d55894cf7c5bb"
+    },
+    {
+      "path": "included/improved/skills/bash-script-validator-current/SKILL.md",
+      "sha256": "eb8d9e047b835491155a73ffe991cc12d0d2cc09952e9d2a6d4159cdfbed876e"
+    },
+    {
+      "path": "included/improved/skills/bash-script-validator-current/provenance/original-SKILL.md",
+      "sha256": "13059ee80d914a1f24577af583a571bccc0aa520b4115b2c4baba4809ac7d33e"
+    },
+    {
+      "path": "included/improved/skills/bash-script-validator-current/references/validation.md",
+      "sha256": "c418573cd5b7421d9942d25597daf932bf3813a176dd98a1fc7a2094b107163e"
+    },
+    {
+      "path": "included/improved/skills/bash-script-validator-current/scripts/has-record.sh",
+      "sha256": "928e7e6efe56473705cacc58137d3521e4a361aea32e886bbff9604652a3fa4b"
+    },
+    {
+      "path": "tests/skill_cli_replay.py",
+      "sha256": "fb797ca7ac55b551a2ce2b29e7e695910c5d49605beb282d03202389d8925865"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "a311031371adfbd7c8588d041d07bed05c5af3d5",
+  "model_invocations": 0,
+  "discovery": {
+    "skills": 122,
+    "files": 800,
+    "queries": [
+      {
+        "query": "Validate a Bash script",
+        "first_three": [
+          "bash-script-validator-current",
+          "bash-script-generator-current",
+          "terraform-validator-current"
+        ]
+      },
+      {
+        "query": "Review a shell pipeline",
+        "first_three": [
+          "bash-script-validator-current",
+          "verification-loop-shell-status",
+          "gitlab-pipeline-events"
+        ]
+      },
+      {
+        "query": "Diagnose ShellCheck warnings",
+        "first_three": [
+          "terraform-validator-current",
+          "bash-script-validator-current",
+          "azure-queue-processing"
+        ]
+      },
+      {
+        "query": "Investigate wrong Bash exit codes",
+        "first_three": [
+          "bash-script-validator-current",
+          "terraform-validator-current",
+          "bash-script-generator-current"
+        ]
+      },
+      {
+        "query": "Check POSIX shell portability",
+        "first_three": [
+          "bash-script-validator-current",
+          "verification-loop-shell-status",
+          "pytest-split-coverage"
+        ]
+      }
+    ]
+  },
+  "linux_amd64_archive_sha256": {
+    "shellcheck_0.12.0": "28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+  },
+  "checks": [
+    "Verified the Git identities of all 17 catalog resources and the Apache license at the pinned and compared revisions. Confirmed eleven final-newline differences against pinned upstream blobs. Upstream regression tests were excluded from exercise design.",
+    "On Bash 5.2.21 with GNU grep and gzip, reproduced an incorrect status under errexit before changing the pipeline. Verified the guide commands and behavior for valid, empty, corrupt and truncated multi-member input, including a late read failure after an early match.",
+    "ShellCheck 0.12.0 accepted both maintained scripts. Runtime checks rejected early consumer exit, missing pipefail, substring matching and regular expression matching. The first test set missed the regex mutation. Added a negative literal case and repeated all four controls.",
+    "All eight CLI replays passed on Linux with Python 3.14.11 and PyYAML 6.0.4. Actionlint, Ruff, mypy, ledger and manifest checks passed. Verified direct and library preflight plus the full portable set. Four exploratory queries ranked this guide first and one ranked it second. Queries followed guide development."
+  ],
+  "scope": "Linux shell behavior and CLI replay only. No live infrastructure or independent model performance measurement."
+}

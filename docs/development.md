@@ -121,13 +121,14 @@ scope. Historical rows retain their original source digests and artifacts.
 ### Check the command-line examples
 
 Run `python -B tests/skill_cli_replay.py BashExample -v` in the development
-environment on Linux with Bash and grep. This checks literal searches,
-unusual filenames and failure handling on every Linux Python 3.14 validation run.
+environment on Linux with Bash, GNU grep and gzip. Every Linux Python 3.14
+validation run checks literal searches, unusual filenames and pipeline failures,
+including a bad checksum after a successful match.
 
 For a full replay on Linux x86-64, run
 `python -B tests/skill_cli_replay.py -v` with curl available. The additional
-tests download pinned archives for Helm 3 and 4, promtool, LogCLI, Terraform
-and OpenTofu into temporary directories. They verify SHA-256 digests before
+tests download pinned archives for Helm 3 and 4, promtool, LogCLI, ShellCheck,
+Terraform and OpenTofu into temporary directories. They verify SHA-256 digests before
 running the tools. Allow network access to GitHub release assets, get.helm.sh
 and releases.hashicorp.com. Scheduled and manual Linux Python 3.14 validation
 runs include these downloads once per workflow.
