@@ -32,9 +32,16 @@ replayed 36 scripted reference runs on the 12 exposed tasks. It distinguished
 all 12 passing cases that skipped the supplied method from the 24 cases that
 called it. [Control results](../artifacts/research/2026-12-26/testeval-workspace/review.json)
 
+The [sealed workspace](testeval-reference-feedback.md#seal-and-grade-the-final-tested-file)
+controller then delivered the exact tested bytes for all 12 tasks. All 12
+publisher grades and 24 altered-program outcomes were recomputed from
+the native reports offline. Four
+deliberately stale submissions were rejected before private grading.
+[Scripted control results](../artifacts/research/2026-12-26/testeval-sealed-workspace/review.json)
+
 Before spending a fresh cohort, verify that an isolated agent can inspect
-the component, run tests and revise its work using public feedback. Bind
-the final tested bytes to the sealed submission. Keep the altered programs
+the component, run tests and revise its work using public feedback. Capture
+the worker's tool calls and shutdown independently. Keep the altered programs
 and grader output private. Give all three conditions the same tools and budget.
 
 1. **Freeze one candidate.** Bind the source tree, skill payloads, runner and grader

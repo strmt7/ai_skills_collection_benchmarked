@@ -5105,8 +5105,6 @@
         "sha256": "4cd0b2c23db8aec16cd262120cc988e352bb490e6f719dcee951068f83bf134e"
       },
       "sources": [
-        "docs/development-status.md",
-        "docs/testeval-reference-feedback.md",
         "tests/test_testeval_workspace.py",
         "tools/collect_testeval_submission.py",
         "tools/observe_testeval_reference.py",
@@ -5126,7 +5124,20 @@
         "tests/test_dependency_lock.py",
         "tools/audit_dependency_locks.py"
       ]
+    },
+    {
+      "id": "testeval-sealed-workspace",
+      "review": {
+        "path": "artifacts/research/2026-12-26/testeval-sealed-workspace/review.json",
+        "sha256": "563bc3bba03c284ac0dcf847f5e76a563deafe918414cab603898b89ad0e7b06"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "docs/testeval-reference-feedback.md",
+        "tests/test_grade_testeval_workspace.py",
+        "tools/grade_testeval_workspace.py"
+      ]
     }
   ],
-  "history_sha256": "13b0cf7ba6122c7e7fb19da86b11d37c12630b65249a495d66a5e1ca2bc9f880"
+  "history_sha256": "543dd8d9681b6d0d568322e696f906aa1133a2de60634c4a750e348ce1c6724b"
 }

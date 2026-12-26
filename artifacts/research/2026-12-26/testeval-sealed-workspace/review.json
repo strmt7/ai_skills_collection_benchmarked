@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "816c92388b0c58bbfc94a39d02afab00d9c682f0",
+  "source_records": [
+    {
+      "path": "docs/development-status.md",
+      "sha256": "7578354b4fbaaf5b221c58181d1bda7a156b48a25fd6191c901b33a1b8ef8b09"
+    },
+    {
+      "path": "docs/testeval-reference-feedback.md",
+      "sha256": "36ce56c0763dc379b9719c78a132dacf7ea93f55df5a6358cd524d2c9c37ca20"
+    },
+    {
+      "path": "tests/test_grade_testeval_workspace.py",
+      "sha256": "b44cfbd02be659ca0d1b9cdedb3cccfed0fbd130c8864024d76cefb8c2ffb435"
+    },
+    {
+      "path": "tools/grade_testeval_workspace.py",
+      "sha256": "8423530815a24a8076362164932bbdfd6eea23182477de998b4d8d979794625b"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Controller qualification on the exposed TestEval follow-up cohort. The controls measure transfer and grading behavior. They do not measure skill efficacy, prove agent isolation or authorize a release.",
+  "checks": [
+    "Matched all three original observation rows per task to the same archived assignment. Replaced only the original prompt-only baseline identity with the initial three-file capture for the new session.",
+    "Assigned controls in frozen selection order, cycling through revision, deliberate failure and passing without a call. Reused the test bodies from the public workspace rehearsal. No scores were used to choose a revision.",
+    "For the four revised cases, first captured a failing test, then replaced it with a passing smoke check. Attempts to deliver the earlier observation against the edited file were rejected before private grading.",
+    "Each sealed final submission reproduced byte for byte. All 12 publisher measurements, reference results and pairs of private outcomes were present. The public and graded reference status agreed in every case. Verified the retained receipts independently, including closed leases and native process cleanup.",
+    "272 TestEval checks passed on Windows and Linux. The live controller used the Windows native collector and isolated grading runtime. The Linux tests use a fixture for the Windows capture boundary."
+  ],
+  "public_runs": 16,
+  "publisher_grades": 12,
+  "private_reference_runs": 12,
+  "altered_program_runs": 24,
+  "revised": 4,
+  "failed": 4,
+  "uncalled": 4,
+  "closed_leases": 64,
+  "native_process_receipts": 1312,
+  "jobs_with_remaining_processes": 0
+}

@@ -8392,6 +8392,16 @@
         "tests/test_dependency_lock.py",
         "tools/audit_dependency_locks.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/testeval-workspace/review.json",
+        "sha256": "4cd0b2c23db8aec16cd262120cc988e352bb490e6f719dcee951068f83bf134e"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/testeval-reference-feedback.md"
+      ]
     }
   ]
 }

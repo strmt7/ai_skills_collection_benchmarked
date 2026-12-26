@@ -158,3 +158,52 @@ python tools/testeval_workspace.py replay --task-id 1582 --assets $assets --outp
 This rehearsal checks file transfer and public test execution. It does
 not attest to what an agent saw, seal a submission or score fault detection.
 Keep all revisions in order. Never select the best revision after grading.
+
+## Seal and grade the final tested file
+
+This controller procedure is for custodians of the original 12 follow-up
+assignments. It requires the archived task plan, private altered programs,
+verified assets, Windows native collector and isolated grading runtime.
+Use the public rehearsal above when you have only the public assets.
+
+**Before editing**, run `start` instead of `prepare`. Use a new external
+worker folder and a new private packet directory under `.venv`. The example
+uses the original plan for task 1582. The controller checks the plan against
+all three published observations for that task. It keeps the original
+assignment and records a separate plan for the new three-file workspace.
+
+```powershell
+python tools/grade_testeval_workspace.py start --plan $originalPlan --assets $assets --workspace $worker --packet $packet
+```
+
+Save the returned `plan_sha256` independently. Give the worker access only
+to its workspace. Use the public `run` command above for each attempt, keeping
+each capture separate. After the last edit, stop the worker and its children,
+run the final public check and retain that attempt's `capture_sha256`. Keep
+failed attempts and follow the attempt limit fixed before the study.
+
+**After the session**, use the matching plan and final capture digests. Give
+`--output` a new private directory under `.venv`. Never send the grade, altered
+programs or receipt to the worker.
+
+```powershell
+python tools/grade_testeval_workspace.py finish --packet $packet --plan-sha256 $planDigest `
+    --assets $assets --workspace $worker --attempt $attempt --capture-sha256 $captureDigest `
+    --defects $defects --runtime $runtime --output $output
+```
+
+The controller checks that the only edit was to the test module, transfers
+the exact tested body in `tests.json` and runs the publisher and independent
+grader. Save `receipt_sha256` outside the evidence directory. To restore the
+archive and recompute the result offline, run
+
+```powershell
+python tools/grade_testeval_workspace.py verify --packet $packet --assets $assets --attempt $attempt `
+    --output $output --check $receiptDigest
+```
+
+An exit code of zero means the measurements completed and the two reference
+statuses agreed. A failed test can meet both conditions. A missing stage or
+disagreement returns `complete: false` and a nonzero exit code. Invalid
+evidence returns `ok: false`. These checks cannot prove a worker stopped,
+followed the intended interaction sequence or improved because of a skill.
