@@ -116,3 +116,16 @@ def test_cli_separates_no_measurement_from_zero(report, tmp_path, capsys):
     error = capsys.readouterr().out
     assert json.loads(error)["ok"] is False
     assert "private" not in error
+
+
+def test_publisher_execution_can_disagree_with_assertions(report):
+    rows = [r for r in report["observations"] if r["condition"] == "default"]
+    for row, status in zip(rows[:3], ("passed", "test_failed", "pytest_incomplete"), strict=True):
+        row["reference"] = status
+        row["metrics"]["executable_correctness"] = 1.0
+    rows[3].update(publisher="publisher_failed", metrics=None)
+    result = pilot.summarize(report)
+    assert result["selection_sha256"] == report["selection_sha256"]
+    baseline = result["arms"]["default"]
+    assert baseline["reference_statuses"] == {"passed": 10, "test_failed": 1, "pytest_incomplete": 1}
+    assert baseline["reference_when_publisher_executable"] == {"passed": 1, "test_failed": 1, "pytest_incomplete": 1}

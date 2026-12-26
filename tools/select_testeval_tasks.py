@@ -8,6 +8,7 @@ import itertools
 import json
 import re
 from collections import Counter
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -33,6 +34,7 @@ def _rank(*parts: str) -> str:
     return _sha256("\0".join((ORDER_SEED, *parts)).encode("utf-8"))
 
 
+@cache
 def _balanced_blocks() -> tuple[tuple[Order, ...], ...]:
     """Choose 12 orders with position balance within each group of four."""
     orders = tuple(itertools.permutations(CONDITIONS))
@@ -190,6 +192,17 @@ def select(raw: bytes) -> dict[str, Any]:
     }
 
 
+def followup_selection(raw: bytes) -> dict[str, Any]:
+    """Take the next balanced block without reusing any exposed task or changing the seed."""
+    previous = select(raw)
+    frame = _frame(raw)
+    frame["previous_exposures"].extend(
+        {"task_num": task["task_num"], "reason": "Previous public TestEval development pilot"}
+        for task in previous["selected"]
+    )
+    return select(dumps_deterministic(frame).encode())
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the command parser for the public TestEval schedule.
 
@@ -201,6 +214,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--frame", type=Path, default=PILOT / "frame.json")
     parser.add_argument("--output", type=Path, default=PILOT / "selection.json")
+    parser.add_argument("--followup", action="store_true", help="Exclude the first cohort and use a separate --output")
     parser.add_argument("--check", action="store_true", help="Verify the exact receipt without rewriting it")
     return parser
 
@@ -233,7 +247,9 @@ def main(argv: list[str] | None = None) -> int:
         if arguments.frame.resolve() == arguments.output.resolve():
             raise ValueError("The selection output must differ from its input frame")
         raw = _read(arguments.frame)
-        result = select(raw)
+        if arguments.followup and arguments.output.resolve() == (PILOT / "selection.json").resolve():
+            raise ValueError("Use a separate --output for the follow-up selection")
+        result = followup_selection(raw) if arguments.followup else select(raw)
         output = dumps_deterministic(result)
         if _read(arguments.frame) != raw:
             raise ValueError("The metadata frame changed during selection")

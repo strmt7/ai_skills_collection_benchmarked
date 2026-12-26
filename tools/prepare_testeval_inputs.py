@@ -12,7 +12,15 @@ from typing import Any
 from urllib.parse import urlsplit
 from urllib.request import urlopen
 
-from collect_testeval_submission import ASSET_LIMIT, ROOT, load_profile, object_from, read_asset, sha256
+from collect_testeval_submission import (
+    ASSET_LIMIT,
+    ROOT,
+    load_profile,
+    object_from,
+    projection_name,
+    read_asset,
+    sha256,
+)
 
 PUBLISHER_REPO = "LLM4SoftwareTesting/TestEval"
 ORIGINS = {"raw.githubusercontent.com", "files.pythonhosted.org"}
@@ -98,7 +106,7 @@ def projection(dataset: bytes, selection: dict[str, Any]) -> bytes:
     return "".join(json.dumps(row) + "\n" for row in rows).encode()
 
 
-def prepare(output: Path) -> dict[str, Any]:
+def prepare(output: Path, *, followup: bool = False) -> dict[str, Any]:
     """Populate the owned public pilot cache with verified inputs.
 
     Parameters
@@ -118,7 +126,8 @@ def prepare(output: Path) -> dict[str, Any]:
     ValueError
         If the selection, destination or input identity differs.
     """
-    raw, profile, selection = load_profile()
+    raw, profile, selection = load_profile(followup=followup)
+    selected = projection_name(profile)
     publisher = selection["publisher"]
     if (
         selection["partition"] != "public_development"
@@ -130,16 +139,14 @@ def prepare(output: Path) -> dict[str, Any]:
     if not output.is_relative_to(ROOT / ".venv"):
         raise ValueError("Use an asset cache in this checkout's ignored state")
     output.mkdir(parents=True, exist_ok=True)
-    sources = {
-        name: (base + name, digest) for name, digest in profile["publisher_inputs"].items() if name != "selected.jsonl"
-    }
+    sources = {name: (base + name, digest) for name, digest in profile["publisher_inputs"].items() if name != selected}
     sources.update(
         {
             row["path"]: (profile["wheel_sources"][row["project"]], row["sha256"])
             for row in profile["python_environment"]["wheels"]
         }
     )
-    sources["selected.jsonl"] = (base + "data/leetcode-py.jsonl", profile["publisher_inputs"]["selected.jsonl"])
+    sources[selected] = (base + "data/leetcode-py.jsonl", profile["publisher_inputs"][selected])
     acquired = []
     for name, (url, digest) in sources.items():
         target = output / name
@@ -151,7 +158,7 @@ def prepare(output: Path) -> dict[str, Any]:
             pass
         else:
             continue
-        if name == "selected.jsonl":
+        if name == selected:
             data = projection(download(url, publisher["dataset_sha256"]), selection)
             if sha256(data) != digest:
                 raise ValueError("Derived projection differs from its frozen identity")
@@ -175,6 +182,7 @@ def build_parser() -> argparse.ArgumentParser:
         Parser for the asset cache destination.
     """
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--followup", action="store_true", help="Prepare the second public development cohort")
     parser.add_argument("--output", required=True, type=Path)
     return parser
 
@@ -195,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
     """
     args = build_parser().parse_args(argv)
     try:
-        result = prepare(args.output)
+        result = prepare(args.output, followup=args.followup)
     except (KeyError, OSError, ValueError) as error:
         print(f"TestEval input preparation failed: {error}", file=sys.stderr)
         return 1

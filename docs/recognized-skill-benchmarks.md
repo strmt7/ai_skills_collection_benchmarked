@@ -162,7 +162,7 @@ though the runner supplied that class. This count includes nested definitions.
 It does not show which class ran. The experimental guide now addresses
 how to use an existing component and check runner inputs. The table covers
 [the earlier TDD guide](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/286ae4629187b34f6fd164d728fc3e30ccd8c345/included/improved/skills/tdd-workflow-current/SKILL.md).
-Evaluate the revision on fresh tasks before recommending it.
+The second pilot below uses the revised guide.
 
 Recompute the paired results from the [observations](../artifacts/research/2026-12-26/testeval-comparison/observations.json)
 and inspect the [configuration and controls](../artifacts/research/2026-12-26/testeval-comparison/plan.json).
@@ -172,6 +172,51 @@ Raw responses and runtime captures stay private.
 ```text
 python tools/summarize_testeval_pilot.py artifacts/research/2026-12-26/testeval-comparison/observations.json
 ```
+
+### How did the revised guide perform on fresh tasks?
+
+**No advantage was established on the second cohort.** The revision tied
+default guidance on reference passes and used 24,785 total tokens against
+14,514 for default. All eight replies that passed the reference also passed
+both altered programs. The primary outcome tied on eight tasks against
+default and nine against Karpathy. The other four and three comparisons,
+respectively, were unresolved.
+
+The runner supplied the component under test. Five revised-guide replies,
+ten default replies and nine Karpathy replies declared a class with the
+same name. One revised-guide reply and one Karpathy reply could not be
+parsed. A declaration alone cannot tell us which code ran.
+
+| Guidance | Reference passes | Both faults caught | Unresolved | Output limit | Publisher measured | Syntax | Executable | Lines | Branches | Input tokens | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 3 | 0 | 3 | 4 | 12 | 100.0% | 8.3% | 0.8% | 0.0% | 3,192 | 11,322 |
+| Karpathy | 2 | 0 | 2 | 2 | 12 | 91.7% | 8.3% | 2.0% | 0.0% | 10,728 | 10,740 |
+| Revised TDD | 3 | 0 | 1 | 2 | 12 | 91.7% | 8.3% | 1.3% | 0.0% | 13,500 | 11,285 |
+
+The second pilot excluded all 12 earlier tasks and one earlier control.
+It kept the selection seed, publisher snapshot, four tasks per difficulty,
+balanced condition order, model and response budget. Each task had two
+controlled changes, including changes to the resulting state for an
+in-place operation. Compare conditions within each pilot. The tasks changed
+between pilots, so comparing the two TDD rows cannot isolate the effect of
+the revision.
+
+Inspect the [tested guide](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/d1ba687ba233c06e2bc710afdf55b9e96630b6bf/included/improved/skills/tdd-workflow-current/SKILL.md),
+[study settings](../artifacts/research/2026-12-26/testeval-followup/plan.json)
+and [individual observations](../artifacts/research/2026-12-26/testeval-followup/observations.json).
+Reproduce the assignment and results without running a model.
+
+```text
+python tools/select_testeval_tasks.py --followup --output .venv/testeval-next.json
+python tools/select_testeval_tasks.py --followup --output .venv/testeval-next.json --check
+python tools/summarize_testeval_pilot.py artifacts/research/2026-12-26/testeval-followup/observations.json
+```
+
+For grading, add `--followup` to both `prepare_testeval_inputs.py` and the
+sealed `collect_testeval_submission.py --handoff` command. The cohorts
+share verified evaluator files and wheels. Each uses its own task file.
+The first cohort remains the default. Neither schedule authorizes a
+model launch.
 
 ### Prepare or verify the public pilot cache
 

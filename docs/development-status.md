@@ -13,6 +13,19 @@ tested the two packaged guides and shorter drafts on one exposed task.
 Neither draft met its advancement rule. Verify skill IDs against the actual
 requests before inference. Exclude this task from confirmatory samples.
 
+The [second TestEval pilot](recognized-skill-benchmarks.md#how-did-the-revised-guide-perform-on-fresh-tasks)
+found no fault-detection advantage on 12 fresh public tasks. The revised
+guide used more total tokens than either control. Both pilot cohorts are now
+exposed. Keep them for regression checks only.
+
+Before another test-generation comparison, qualify an interactive runner
+on exposed tasks. Verify that a test using the supplied component and one
+using a local substitute yield distinct call records. Keep this diagnostic
+separate from publisher scores. Give each condition the same opportunity
+to run tests and revise using only public runner feedback. Keep altered
+programs and grader results hidden. Freeze new tasks and budgets before
+inference and report first and final outcomes, including the cost of retries.
+
 1. **Freeze one candidate.** Bind the source tree, skill payloads, runner and grader
    to one manifest. Verify the patch on a clean checkout. Invalidate affected
    results when any input changes. Run full regression and hosted checks on the

@@ -2540,7 +2540,8 @@
       "superseded_sources": [
         "docs/benchmark-execution-plan.md",
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "tools/select_testeval_tasks.py"
       ]
     },
     {
@@ -2705,7 +2706,8 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/recognized-skill-benchmarks.md",
-        "tools/grade_testeval_submission.py"
+        "tools/grade_testeval_submission.py",
+        "tools/prepare_testeval_inputs.py"
       ]
     },
     {
@@ -5020,6 +5022,7 @@
         "tools/_package_library.py",
         "tools/_trial_account_readiness.py",
         "tools/check_native_trial_readiness.py",
+        "tools/collect_testeval_submission.py",
         "tools/grade_swe_skills_submission.py",
         "tools/package_skills.py",
         "tools/qualify_native_trial_boundary.py",
@@ -8266,8 +8269,22 @@
       },
       "superseded_sources": [
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "docs/development-status.md",
         "tests/test_improved_skills.py",
         "tools/validate_improved_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/testeval-comparison/review.json",
+        "sha256": "2599c6aa0aa4cd8d72eda6d5943afc3554964f8ee509bb303c35e8670943fdea"
+      },
+      "superseded_sources": [
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_summarize_testeval_pilot.py",
+        "tools/collect_testeval_reply.py",
+        "tools/summarize_testeval_pilot.py"
       ]
     }
   ]

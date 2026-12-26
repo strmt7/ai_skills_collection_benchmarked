@@ -63,9 +63,17 @@
         {
           "path": "artifacts/research/2026-12-26/testeval-comparison/observations.json",
           "sha256": "a9385e6ea812a38f42c8bbd92331d0d90877216c77ed7edb3e82357ff4979c37"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/testeval-followup/plan.json",
+          "sha256": "4a2aea8a555cb60f6f87231831f0e932da172fa3500042781b89bb9d1a292fa0"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/testeval-followup/observations.json",
+          "sha256": "db7150de408b6b8dd0e5ba9796b20b72e74f02d01201de4a2e407f34b1a7d01f"
         }
       ],
-      "disposition": "SkillsBench used one repeated task. The separate TestEval comparison covered 12 public tasks with a single response per condition. Both studies predate the revised guidance for tests of existing behavior. Test the revision on fresh tasks before drawing conclusions about transfer."
+      "disposition": "The revised guide tied default on three reference passes in 12 fresh public TestEval tasks. No condition detected both faults. Keep evaluation open. Test actual component use and correction after runner feedback in a separate interactive study."
     }
   }
 }

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "0ace3406b786d4cb43b99acc8ac2f6d41280fef3d7828a966c25f16aea08634c"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "9565a7b8133d8a4d9dcd689e83386d4526c5a82477ab3acedbd314298e182de4"
+    },
+    {
+      "path": "docs/recognized-skill-benchmarks.md",
+      "sha256": "c319ed4f416a53344121bcc537ae883b4b6cf80b36d842ad2426d1cdc022d4c6"
+    },
+    {
+      "path": "tests/test_summarize_testeval_pilot.py",
+      "sha256": "30122379b794a25b0ce4e3890b8f0e0c9864b71c7a69aaa32ab8416ef713ae43"
+    },
+    {
+      "path": "tests/test_testeval_followup.py",
+      "sha256": "553a64eceeccde85476e3258c70a2fc0f7e7482a73de3a1207abcfc659e30ef3"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "sha256": "3eecf7608318532eea249a2754ca652daca723d3bc06227be4b68c7232207070"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "sha256": "1747acb35d8af13eb2e6535030409b3b6668e9ed5d955d28e2abfda5de2fed1f"
+    },
+    {
+      "path": "tools/prepare_testeval_inputs.py",
+      "sha256": "6d88ba5cfab044bcf835dfe6508c168e2e71abb59ed9a0e73a0c3862ff81aec9"
+    },
+    {
+      "path": "tools/select_testeval_tasks.py",
+      "sha256": "dcac452e76b56f5146709068fd8ec6d9dfdcbbdcfab246eaa83dacf7d5346a33"
+    },
+    {
+      "path": "tools/summarize_testeval_pilot.py",
+      "sha256": "41bd77d9a0321e1388613e36748035a732524cd6e23e6302e4b1410fc9c53e8f"
+    }
+  ],
+  "artifacts": {
+    "plan.json": "4a2aea8a555cb60f6f87231831f0e932da172fa3500042781b89bb9d1a292fa0",
+    "observations.json": "db7150de408b6b8dd0e5ba9796b20b72e74f02d01201de4a2e407f34b1a7d01f"
+  },
+  "previous_revision": "d1ba687ba233c06e2bc710afdf55b9e96630b6bf",
+  "model_invocations": 36,
+  "checks": [
+    "Recomputed the original schedule and excluded its 12 tasks and one earlier control. The next 12 tasks preserve the seed, publisher snapshot, four tasks per difficulty and all six orders twice. Reverified both projections without replacing the original cache.",
+    "Qualified exact controls against 24 result or state changes. A type-only assertion missed both faults and a wrong assertion failed on the reference. Checked 12 independent transport cases. Confirmed the appended guidance against the recorded TDD revision or Karpathy digest and held settings fixed across conditions.",
+    "Preserved a secondary ledger copy failure caused by a local filename collision. Verified the primary ledger against all 36 per-attempt records and restored the identical second copy before grading without rerunning the model. Reconciled all 36 requests, unedited replies, grades and sealed submissions with the frozen schedule. Replayed the captures with plugin evidence and verified four closed leases per model attempt. Separate publisher execution from independent reference status and fault detection."
+  ],
+  "scope": "Follow-up study on public development tasks with a single local text model. The first study used other tasks. This comparison cannot isolate a revision effect or establish interactive agent performance."
+}

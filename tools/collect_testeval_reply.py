@@ -211,6 +211,8 @@ def grade_export(
     assets: Path,
     runtime: Path,
     output: Path,
+    *,
+    followup: bool = False,
 ) -> dict[str, Any]:
     """Seal and grade one exact, independently verified UTF-8 reply.
 
@@ -246,7 +248,14 @@ def grade_export(
         raise ValueError("The sealed reply envelope differs from the verified export")
     write_json(output / "delivery.json", {**evidence, "archive_sha256": archive["archive_sha256"]})
     return collect_handoff(
-        prepared.task_plan, prepared.handoff, archive["archive_sha256"], defects, assets, runtime, output / "grade"
+        prepared.task_plan,
+        prepared.handoff,
+        archive["archive_sha256"],
+        defects,
+        assets,
+        runtime,
+        output / "grade",
+        followup=followup,
     )
 
 

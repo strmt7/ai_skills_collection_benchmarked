@@ -27,7 +27,7 @@ from grade_testeval_submission import (
     validate_plan,
     validate_task_plan,
 )
-from select_testeval_tasks import select
+from select_testeval_tasks import followup_selection, select
 from transfer_benchmark_submission import plan_handoff, restore
 from validate_testeval_calibration import read_evidence
 
@@ -108,7 +108,16 @@ def object_from(content: bytes) -> dict[str, Any]:
     return value
 
 
-def load_profile() -> tuple[bytes, dict[str, Any], dict[str, Any]]:
+FOLLOWUP_SELECTION = "24ee5422c86407be7bf85c483f041316f894933d3718e6cb55587d7d47f4f3de"
+FOLLOWUP_PROJECTION = "2283ad62821599f44fa0877d385adc4ce0a53c2e8b39bf5f579b3e5f7b4b9764"
+
+
+def projection_name(profile: dict[str, Any]) -> str:
+    """Share verified wheels and evaluator files without replacing the first task set."""
+    return "selected-followup.jsonl" if profile["selection_sha256"] == FOLLOWUP_SELECTION else "selected.jsonl"
+
+
+def load_profile(*, followup: bool = False) -> tuple[bytes, dict[str, Any], dict[str, Any]]:
     """Load the public TestEval pilot profile and its pinned selection.
 
     Returns
@@ -124,9 +133,19 @@ def load_profile() -> tuple[bytes, dict[str, Any], dict[str, Any]]:
     if not is_digest(digest):
         raise ValueError("Expected a frozen TestEval selection digest")
     recorded = read_asset(PILOT / "selection.json", digest)
-    selection = select(read_asset(PILOT / "frame.json"))
+    frame = read_asset(PILOT / "frame.json")
+    selection = select(frame)
     if recorded != dumps_deterministic(selection).encode("utf-8"):
         raise ValueError("The TestEval selection does not reproduce from its metadata frame")
+    if followup:
+        selection = followup_selection(frame)
+        if sha256(dumps_deterministic(selection).encode()) != FOLLOWUP_SELECTION:
+            raise ValueError("The TestEval follow-up schedule differs from the frozen selection")
+        profile["selection_sha256"] = FOLLOWUP_SELECTION
+        files = profile["publisher_inputs"]
+        del files["selected.jsonl"]
+        files[projection_name(profile)] = FOLLOWUP_PROJECTION
+        raw = dumps_deterministic(profile).encode()
     return raw, profile, selection
 
 
@@ -165,7 +184,7 @@ def publisher_inputs(
     ):
         raise ValueError("Plan is outside the frozen public TestEval pilot")
     files = {name: read_asset(assets / name, digest) for name, digest in profile["publisher_inputs"].items()}
-    projection = [object_from(row) for row in files.pop("selected.jsonl").splitlines()]
+    projection = [object_from(row) for row in files.pop(projection_name(profile)).splitlines()]
     if len(projection) != len(selected) or {row["task_num"] for row in projection} != selected:
         raise ValueError("The publisher projection differs from the public task selection")
     task = next(row for row in projection if row["task_num"] == plan["task_id"])
@@ -339,7 +358,15 @@ def collect(plan_path: Path, suite: Path, defects: Path, assets: Path, runtime: 
 
 
 def collect_handoff(
-    task_path: Path, handoff_dir: Path, archive_sha256: str, defects: Path, assets: Path, runtime: Path, output: Path
+    task_path: Path,
+    handoff_dir: Path,
+    archive_sha256: str,
+    defects: Path,
+    assets: Path,
+    runtime: Path,
+    output: Path,
+    *,
+    followup: bool = False,
 ) -> dict[str, Any]:
     """Grade the tests reconstructed from a controller-owned handoff.
 
@@ -401,7 +428,7 @@ def collect_handoff(
         **{key: {"file": name, "sha256": sha256(admitted[name])} for key, name in CAPTURE_EVIDENCE.items()},
     }
     raw = json.dumps(plan, sort_keys=True).encode("utf-8") + b"\n"
-    return _collect_admitted(raw, snippets, defects, assets, runtime, output, admitted=admitted)
+    return _collect_admitted(raw, snippets, defects, assets, runtime, output, admitted=admitted, followup=followup)
 
 
 def _collect_admitted(
@@ -413,13 +440,14 @@ def _collect_admitted(
     output: Path,
     *,
     admitted: dict[str, bytes] | None = None,
+    followup: bool = False,
 ) -> dict[str, Any]:
     plan = object_from(plan_bytes)
     validate_plan(plan)
     version = plan["schema_version"]
     if (version == 2) != (admitted is not None):
         raise ValueError("Version 2 TestEval grading requires admitted submission evidence")
-    profile_bytes, profile, selection = load_profile()
+    profile_bytes, profile, selection = load_profile(followup=followup)
     task, publisher = publisher_inputs(profile, selection, plan, assets)
     suite_digest = plan["subject_suite_sha256"]
     prediction = json.dumps({**task, "tests": snippets}, sort_keys=True).encode("utf-8") + b"\n"
@@ -543,6 +571,7 @@ def build_parser() -> argparse.ArgumentParser:
     submission = parser.add_mutually_exclusive_group(required=True)
     submission.add_argument("--suite", type=Path, help="Reviewed suite with a version 1 grade plan")
     submission.add_argument("--handoff", type=Path, help="Sealed submission directory with a version 2 task plan")
+    parser.add_argument("--followup", action="store_true", help="Use the second public cohort with a sealed handoff")
     parser.add_argument("--archive-sha256", help="Controller's digest for the sealed submission.tar")
     return parser
 
@@ -563,6 +592,8 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.followup and args.handoff is None:
+        parser.error("--followup requires a sealed handoff")
     if (args.handoff is None) != (args.archive_sha256 is None):
         parser.error("--handoff and --archive-sha256 must be supplied together")
     try:
@@ -570,7 +601,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.handoff is None:
             result = collect(args.plan, args.suite, *inputs)
         else:
-            result = collect_handoff(args.plan, args.handoff, args.archive_sha256, *inputs)
+            result = collect_handoff(args.plan, args.handoff, args.archive_sha256, *inputs, followup=args.followup)
     except (KeyError, OSError, RuntimeError, TypeError, ValueError, tarfile.TarError) as error:
         print(f"TestEval collection failed: {error}", file=sys.stderr)
         return 2
