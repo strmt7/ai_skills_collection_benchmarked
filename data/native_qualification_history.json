@@ -6477,6 +6477,7 @@
       },
       "superseded_sources": [
         "artifacts/research/2026-12-20/matplotlib/outcomes.json",
+        "data/skill_compatibility.json",
         "docs/installation.md",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
@@ -8327,6 +8328,15 @@
         "docs/evalplus.md",
         "tests/test_evalplus_pilot.py",
         "tools/evalplus_pilot.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/checkout-search/review.json",
+        "sha256": "f6098618dc2e4a220c6683f7b0331f4cdc1b977acfd1efff5674c33f80e89cab"
+      },
+      "superseded_sources": [
+        "tests/test_package_skills.py"
       ]
     }
   ]

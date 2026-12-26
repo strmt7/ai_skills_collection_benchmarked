@@ -2039,6 +2039,21 @@ def test_tree_lookup_keeps_preview_and_export_identities_separate(published_sour
     assert not destination.exists()
 
 
+def test_shipped_compatibility_notes_match_the_catalog_and_published_evidence():
+    """Catch stale evidence even when its skill never appears on a test search page."""
+    root = package_skills.ROOT
+    entries = package_skills.strict_json((root / "data/skills_catalog.json").read_bytes())
+    mirrors = {row["id"]: row["skill_dir_sha256"] for row in entries}
+    notes = package_skills.strict_json((root / "data/skill_compatibility.json").read_bytes())
+    assert isinstance(notes, dict)
+    for identity, record in notes.items():
+        assert identity in mirrors, identity
+        assert record["skill_dir_sha256"] == mirrors[identity], identity
+        relative = package_skills.relative_path(record["evidence"])
+        assert relative.startswith("artifacts/research/") and relative.endswith(".json"), identity
+        assert hashlib.sha256((root / relative).read_bytes()).hexdigest() == record["sha256"], relative
+
+
 def _compatibility_fixture(root: Path, **overrides: str) -> str:
     _maintained_fixture(root, True)
     evidence = "artifacts/research/fixture/outcomes.json"

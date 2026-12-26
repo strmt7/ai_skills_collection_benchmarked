@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "c4cee8bb51e3c92afa6d7dcc6b4092cd99373053",
+  "source_records": [
+    {
+      "path": "data/skill_compatibility.json",
+      "sha256": "5e9b025276e8afb83d11a14073bf19e04c275c98c00bcf46625a9ca29f77994e"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "61661cec5c5db201ae292b71b9f10930bc8ec961802171383d283a37f2052596"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced the broken original library export and the failing catalog test on the parent. The compatibility note still referenced the earlier resource map. Reconstructing that map from the published resource records reproduced the previous digest exactly.",
+    "Ran the Matplotlib probe on Windows with Python 3.14.10, Matplotlib 3.11.2 and NumPy 2.5.5, first without SciPy and then with the pinned SciPy 1.18.1 wheel. Both result objects matched the published evidence including all ten plot commands, five style presets, controls and resource digests. Only the compatibility evidence pointer changed.",
+    "Checked the Matplotlib lookup, direct and library layouts and all 673 original skills in a library preview. Fifteen compatibility and search tests passed on Windows and Linux."
+  ],
+  "scope": "Original skill distribution and evidence consistency. Existing warnings and upstream examples remain unchanged. No model evaluation."
+}

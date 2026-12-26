@@ -2717,7 +2717,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-18/focused-retrieval/verify.py",
-        "data/skill_compatibility.json",
         "tools/_installed_search.py"
       ]
     },
@@ -5068,7 +5067,6 @@
       },
       "sources": [
         "docs/installation.md",
-        "tests/test_package_skills.py",
         "tools/_package_search.py",
         "tools/package_skills.py"
       ]
@@ -5084,7 +5082,18 @@
         "tests/test_evalplus_pilot.py",
         "tools/evalplus_pilot.py"
       ]
+    },
+    {
+      "id": "compatibility-catalog",
+      "review": {
+        "path": "artifacts/research/2026-12-26/compatibility-catalog/review.json",
+        "sha256": "1f9a938f29065cadeb2f3eb0e6cac1f3080b82c5da4e48b5bbd8587e15e68c22"
+      },
+      "sources": [
+        "data/skill_compatibility.json",
+        "tests/test_package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "adf26e7021ee43db54070d0a8250627c1c8d49d507f2ab396953be3a638dc132"
+  "history_sha256": "813508c902db60b93abaeddb04e1e483c8d37bf3951dfb404cce7aa83eb36691"
 }
