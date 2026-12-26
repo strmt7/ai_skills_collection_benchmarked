@@ -1,0 +1,1445 @@
+{
+  "plan_sha256": "fca3c194026a380d2cf71a7cba5c5932d1ac881dd7e82cb768c0eb38d5587494",
+  "attempts": [
+    {
+      "position": 1,
+      "request_sha256": "665e1ac1ecb88799a8b0592adb04ba213cdf3a5c32bd333a3a0c1f91f32c4e15",
+      "status": "completed",
+      "native_sha256": "c0112e10af73ee217847b100b9f99979b12720d3e4eca9d7e925bee57c66b6ec",
+      "solution_sha256": "ee7b8e1e17528f7942e5d013345864f8e61969c03eae85cfd2a69e4e8e35b27a",
+      "result": {
+        "task_id": "HumanEval/29",
+        "cases": {
+          "base": 2,
+          "plus": 996
+        },
+        "base": "pass",
+        "plus": "pass"
+      },
+      "transcript_sha256": "97e40c74ab99cb91b644848f085207dc0b7c9db7205a35b4a08a82d787a4feea",
+      "prompt_tokens": 144,
+      "generated_tokens": 102,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 2,
+      "request_sha256": "dddde26c3a59fccf3cd8c16d9ae88725ed6d14cad746c1ad746af28f53a85dda",
+      "status": "completed",
+      "native_sha256": "c0112e10af73ee217847b100b9f99979b12720d3e4eca9d7e925bee57c66b6ec",
+      "solution_sha256": "ee7b8e1e17528f7942e5d013345864f8e61969c03eae85cfd2a69e4e8e35b27a",
+      "result": {
+        "task_id": "HumanEval/29",
+        "cases": {
+          "base": 2,
+          "plus": 996
+        },
+        "base": "pass",
+        "plus": "pass"
+      },
+      "transcript_sha256": "70a6de03042c2786bdd91f98e13ce6d62b4c487cf526076d78b3851a51f722f9",
+      "prompt_tokens": 772,
+      "generated_tokens": 102,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 3,
+      "request_sha256": "f655057b8d90f749885b55a5c950aaa595e79fe2da2c8ab565891526eb8bae2f",
+      "status": "completed",
+      "native_sha256": "c0112e10af73ee217847b100b9f99979b12720d3e4eca9d7e925bee57c66b6ec",
+      "solution_sha256": "2859c25fd72cf4e55299d95d558a7724910f945b86783e50ed3a2a872292f502",
+      "result": {
+        "task_id": "HumanEval/29",
+        "cases": {
+          "base": 2,
+          "plus": 996
+        },
+        "base": "pass",
+        "plus": "pass"
+      },
+      "transcript_sha256": "b71c3b8da6ce613e619dcc87b9cdc7ad739c71561309aa281692356196e6f2ca",
+      "prompt_tokens": 1529,
+      "generated_tokens": 128,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 4,
+      "request_sha256": "39b08693ab9d929fca2a4151693392f40c9c77f69ce23190861624f682e44573",
+      "status": "completed",
+      "native_sha256": "6546e2d941d8cf7e5b2554162eb8efaf93ec2af6473a9c05099821c81893f87b",
+      "solution_sha256": "d6d17e0a1900c9decc71912de8d2e2c94007e700d88896053825d21eaeaa234e",
+      "result": {
+        "task_id": "Mbpp/270",
+        "cases": {
+          "base": 3,
+          "plus": 105
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "78c10b705173a781014b47f412430f40fba34ad6ae6fd5269ab6da804a61f412",
+      "prompt_tokens": 110,
+      "generated_tokens": 280,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 5,
+      "request_sha256": "65de841fded66177766a0bf2c7858908eceacbfdb1f54564955c8bfba86dc23c",
+      "status": "completed",
+      "native_sha256": "6546e2d941d8cf7e5b2554162eb8efaf93ec2af6473a9c05099821c81893f87b",
+      "solution_sha256": "a7907dbd9b571e912a264d5928cd0baada3f3b14c4a6cc10080819779cc6227f",
+      "result": {
+        "task_id": "Mbpp/270",
+        "cases": {
+          "base": 3,
+          "plus": 105
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "f99706140bf654fd9d2fe2439f7226b3b660d632de6900a5feffcc1a02f70ca2",
+      "prompt_tokens": 1495,
+      "generated_tokens": 338,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 6,
+      "request_sha256": "1084ec450540eb4f287714cb5f5f96e07c441115ae8292277fa8ad591264cf1e",
+      "status": "completed",
+      "native_sha256": "6546e2d941d8cf7e5b2554162eb8efaf93ec2af6473a9c05099821c81893f87b",
+      "solution_sha256": "05231c5349bf24fc576148da30c67c44fe31a2b929fbbbfd3983f8a17b81543d",
+      "result": {
+        "task_id": "Mbpp/270",
+        "cases": {
+          "base": 3,
+          "plus": 105
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "77211e153a30198eb9229203fdb5feed4b0b1ecad4cbb8b0f859b9b1127d9175",
+      "prompt_tokens": 738,
+      "generated_tokens": 184,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 7,
+      "request_sha256": "ae9dfc7be1dde7bdb02ad9e2dbeb82c7d48f59116d16c2d82eb74b1ea54d436b",
+      "status": "completed",
+      "native_sha256": "48f9d0391b1c8c674e218c55c4cf56292324ca558cdc2c70cf41d5a47da45636",
+      "solution_sha256": "897f30aad9417fe19f969b8257a8764436d23a17738c266b329ddc9f897aedbc",
+      "result": {
+        "task_id": "HumanEval/43",
+        "cases": {
+          "base": 9,
+          "plus": 974
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "0096c6977031348c2fc9ba7847577e24ec410b48aeabd0016da1b2f4ee34f6cf",
+      "prompt_tokens": 217,
+      "generated_tokens": 201,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 8,
+      "request_sha256": "790be33a95d7ed9ed67d0de52027f599eac76bba5022ed9cc5a63644127709be",
+      "status": "completed",
+      "native_sha256": "48f9d0391b1c8c674e218c55c4cf56292324ca558cdc2c70cf41d5a47da45636",
+      "solution_sha256": "897f30aad9417fe19f969b8257a8764436d23a17738c266b329ddc9f897aedbc",
+      "result": {
+        "task_id": "HumanEval/43",
+        "cases": {
+          "base": 9,
+          "plus": 974
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "8e5010439bce403250634e53803aa4e5ac24395ea9645a808d1f6f4046123f3b",
+      "prompt_tokens": 1602,
+      "generated_tokens": 201,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 9,
+      "request_sha256": "b2d140c69b2adabbf9a09a8ff7ddc9756064fa5006a01f1f9f3efee25dd2b382",
+      "status": "completed",
+      "native_sha256": "48f9d0391b1c8c674e218c55c4cf56292324ca558cdc2c70cf41d5a47da45636",
+      "solution_sha256": "897f30aad9417fe19f969b8257a8764436d23a17738c266b329ddc9f897aedbc",
+      "result": {
+        "task_id": "HumanEval/43",
+        "cases": {
+          "base": 9,
+          "plus": 974
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "45b862e4a59c44c2f007b12ed40920211cedc18857285974784568f1115215f4",
+      "prompt_tokens": 845,
+      "generated_tokens": 201,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 10,
+      "request_sha256": "fd49c91b574d47bcb4ae2622bb25735cda65eced8f77289d6ca26c84b70d5b05",
+      "status": "completed",
+      "native_sha256": "22bf0f1358e4b09a711cba36b45de8eef8a98933ba2665ce519068150ff551ac",
+      "solution_sha256": "60c725aa317b2c5a1dc273ea6a6fb0e21e8b7856b43d699e304b08104777f759",
+      "result": {
+        "task_id": "Mbpp/253",
+        "cases": {
+          "base": 3,
+          "plus": 114
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "768715cd001e6184a66a77272bdf4e55883cf3a4fb47c989630ba74e65ac459c",
+      "prompt_tokens": 723,
+      "generated_tokens": 108,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 11,
+      "request_sha256": "5f79c1edfc4d0aacee46324f0dbdf2f977d5bc47975b16a59369038ea2c169fd",
+      "status": "completed",
+      "native_sha256": "22bf0f1358e4b09a711cba36b45de8eef8a98933ba2665ce519068150ff551ac",
+      "solution_sha256": "f19e114a3974f34a010bb0f8e097872dc95aed6c6ee8b6acdd6bbadbffcd95c0",
+      "result": {
+        "task_id": "Mbpp/253",
+        "cases": {
+          "base": 3,
+          "plus": 114
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "f1c4403d9b2ab95ffabaf00749414a0b1ae19d423e6008644ee83fe4a4ccacad",
+      "prompt_tokens": 95,
+      "generated_tokens": 460,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 12,
+      "request_sha256": "1ab1dfdcb62504f54e0f68f033e42b08a0d4c979ebd6da382830fe0ef4c5b2fa",
+      "status": "completed",
+      "native_sha256": "22bf0f1358e4b09a711cba36b45de8eef8a98933ba2665ce519068150ff551ac",
+      "solution_sha256": "32c6d85d9a97528d930ebe2bb71e938683423eb06c94f561665a36d68e95fe80",
+      "result": {
+        "task_id": "Mbpp/253",
+        "cases": {
+          "base": 3,
+          "plus": 114
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "baf83e4467a142482f90a67c5002ea36665c4cb71b44790237f0c0604e3159b6",
+      "prompt_tokens": 1480,
+      "generated_tokens": 342,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 13,
+      "request_sha256": "940fba3be8e498dfa5ffd36a05229a2d4b639c0ec2f58c2e157aa80d9bf9775c",
+      "status": "completed",
+      "native_sha256": "db99dc3c1e8b2bb6978695331a35928655407c3e588c970dee2c55b1d80a464f",
+      "solution_sha256": "2cce5acbc296e32787831e623a9d70a69d8000399cd555be6b63fd4aa7c937f6",
+      "result": {
+        "task_id": "HumanEval/37",
+        "cases": {
+          "base": 3,
+          "plus": 974
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "de510ac0f0c613f03f6f51db124cec06ff8b88718a53feb7ba7bef32f15e1554",
+      "prompt_tokens": 808,
+      "generated_tokens": 280,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 14,
+      "request_sha256": "c8be0aa7cfa7f3506ebb285c45da7805c6d4228fff460c30f90eaa0b85061373",
+      "status": "completed",
+      "native_sha256": "db99dc3c1e8b2bb6978695331a35928655407c3e588c970dee2c55b1d80a464f",
+      "solution_sha256": "64597241aebd20e742a572af895808d40750ef74e09b723be04944bdb0886cd1",
+      "result": {
+        "task_id": "HumanEval/37",
+        "cases": {
+          "base": 3,
+          "plus": 974
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "33c3679a8ad4c945836354bca7eaab2e677469648cd6dc4eac293b3bab3f44cc",
+      "prompt_tokens": 180,
+      "generated_tokens": 244,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 15,
+      "request_sha256": "ab80c8c4c20db8a296a8fc2d732e28da6eee16dfa5829131987be0c40d13bdcd",
+      "status": "completed",
+      "native_sha256": "db99dc3c1e8b2bb6978695331a35928655407c3e588c970dee2c55b1d80a464f",
+      "solution_sha256": "db2833910877273a595cb5c5cebf96351c39de638ffd4d475bf3228e465951eb",
+      "result": {
+        "task_id": "HumanEval/37",
+        "cases": {
+          "base": 3,
+          "plus": 974
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "5b0210a95830cb177637f6cdf9fd5228266cbb5c72d69ead0fba655251bb568c",
+      "prompt_tokens": 1565,
+      "generated_tokens": 307,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 16,
+      "request_sha256": "fc7adc6451437ad342ac0f19d320925c1c1ffc7353c95ac624c03c12664f8775",
+      "status": "completed",
+      "native_sha256": "27d0e5d7edb639c2749f4896ee3dd6c1103862982d802c07ddb99673a61d1fdd",
+      "solution_sha256": "102b8458811fdad48eabc9326b503caac5ec32dcde0ae4d4e5250957415f862a",
+      "result": {
+        "task_id": "Mbpp/635",
+        "cases": {
+          "base": 3,
+          "plus": 112
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "0bce6d70f0f50b5464da4b6197f21b2772fbf9bd794441f94d98fb61b88632d7",
+      "prompt_tokens": 762,
+      "generated_tokens": 189,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 17,
+      "request_sha256": "8d107d108d5e2ad1d54d267b8f27d903cf6fa8ca44cc23488b708bfbb586773a",
+      "status": "completed",
+      "native_sha256": "27d0e5d7edb639c2749f4896ee3dd6c1103862982d802c07ddb99673a61d1fdd",
+      "solution_sha256": "0d57fc8bde8e41999404b5d7dbacbdff88f90b19deb4991b910e3ce7cfa3f538",
+      "result": {
+        "task_id": "Mbpp/635",
+        "cases": {
+          "base": 3,
+          "plus": 112
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "95dd01a078e95a92188a23c787e95b16129f3ca18933ebab6cb1b3fa49472bba",
+      "prompt_tokens": 1519,
+      "generated_tokens": 198,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 18,
+      "request_sha256": "94355b0bf88dc261f52832c6ec5cd1409ed9fceb85b45baf42b170f24cf7435d",
+      "status": "completed",
+      "native_sha256": "0fea035d3c8190215753d7eca20b309eccf3f98d9fb3c67fc6a2fa85bb78cf01",
+      "solution_sha256": "92b48c6f2ded8b8fc8a32dcfb7a28c73e50fc59ea7cbe689046b87fb8c9a51b4",
+      "result": {
+        "task_id": "Mbpp/635",
+        "cases": {
+          "base": 3,
+          "plus": 112
+        },
+        "base": "pass",
+        "plus": "pass"
+      },
+      "transcript_sha256": "a33aaf5d3c4362661a8ab84c7345d0b8056d10b5d404803e662cf641d38364db",
+      "prompt_tokens": 134,
+      "generated_tokens": 206,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 19,
+      "request_sha256": "5ffbed89fc39c2d0a560452ddf8352ba6206bdf30ecbbe813b6dd41ed30dc4bc",
+      "status": "completed",
+      "native_sha256": "15bcc0c8b439a6ceb52dbe1618b077f99cd837db1434ac27036605674de5b86c",
+      "solution_sha256": "5ec92471283689865ee49d1006624a0f51a56f05d5e07677def530924173c882",
+      "result": {
+        "task_id": "HumanEval/125",
+        "cases": {
+          "base": 8,
+          "plus": 804
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "144952c269e82f7de9173f9c849284a9e62ac3188e5d449a9d94f3b7aab8212c",
+      "prompt_tokens": 824,
+      "generated_tokens": 99,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 20,
+      "request_sha256": "206233a9e5029f0371910fca370a93ab9badfa0bc06d4517e02c2c05ed802186",
+      "status": "completed",
+      "native_sha256": "5b1cc9e44a602e0023131f08fa5b8a81151b98459d69314ccc5e8970b83c08e8",
+      "solution_sha256": "3762fa675f7dc28bcb5de632cf80e14ef252a706c70c86e61b09522593eef44a",
+      "result": {
+        "task_id": "HumanEval/125",
+        "cases": {
+          "base": 8,
+          "plus": 804
+        },
+        "base": "pass",
+        "plus": "fail"
+      },
+      "transcript_sha256": "897a6ce9529d45f0ea5e43bb07afaa09b2bb3148541aa81621fe1b36df1b2770",
+      "prompt_tokens": 1581,
+      "generated_tokens": 91,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 21,
+      "request_sha256": "615ed60cbf82a1b3e1c7355f9eea14499ec6fc2fef401b5e19b6e696ccb62925",
+      "status": "completed",
+      "native_sha256": "15bcc0c8b439a6ceb52dbe1618b077f99cd837db1434ac27036605674de5b86c",
+      "solution_sha256": "018026f11fccb0cec39ab8645282db9d7940d24704d0aed40ae3d1f8f6de3018",
+      "result": {
+        "task_id": "HumanEval/125",
+        "cases": {
+          "base": 8,
+          "plus": 804
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "41fcd8adfd82bd6a65f99cab7ca77e2ec2a339d2f62fc32822cf403013e1b429",
+      "prompt_tokens": 196,
+      "generated_tokens": 103,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 22,
+      "request_sha256": "3c6cfaa365eeecfc65782217c9c746e0d09938907f952d1358347da31302a627",
+      "status": "completed",
+      "native_sha256": "8b41de0d01ddb16d52577e0cad966f72f8501681f7b58c3abe585d432c220ba5",
+      "solution_sha256": "5cec3b2311bbe6531ce1cd9a443a262fae622c9237644a99569a1159c15423c7",
+      "result": {
+        "task_id": "Mbpp/308",
+        "cases": {
+          "base": 3,
+          "plus": 101
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "fb513939aa74e60f4b88d5644b0a1ae1bdb8b929789ebd6f5912656f8a8c7f2a",
+      "prompt_tokens": 1523,
+      "generated_tokens": 488,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 23,
+      "request_sha256": "b63d5ae14187750a984d6c45063d5742d37bacc7d5c20bc558d8e6014a277945",
+      "status": "completed",
+      "native_sha256": "8b41de0d01ddb16d52577e0cad966f72f8501681f7b58c3abe585d432c220ba5",
+      "solution_sha256": "cb72afe9fad4f700716303273565ce0634d818aafc342f407460768ea1482777",
+      "result": {
+        "task_id": "Mbpp/308",
+        "cases": {
+          "base": 3,
+          "plus": 101
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "dbc0eb62ff5600b1337afa6e83aeecb842a8b76a26e715873e7803a6d159b943",
+      "prompt_tokens": 138,
+      "generated_tokens": 249,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 24,
+      "request_sha256": "be40777bf83ea81b2eab5f4759c2972118879eb0d628b298775f3aa7b3ea430d",
+      "status": "completed",
+      "native_sha256": "bc2de2f752640a8f30ad1b8569ce7e85bc43fcd95f7cb798e6e9d116896bdb5f",
+      "solution_sha256": "57a5976d736d91cfdab58cab3bba8bb0736ab82365e51c34ed527d1dd08e5fe7",
+      "result": {
+        "task_id": "Mbpp/308",
+        "cases": {
+          "base": 3,
+          "plus": 101
+        },
+        "base": "pass",
+        "plus": "pass"
+      },
+      "transcript_sha256": "7fc9bec13652df57e6b3409238e8dc9d65ff0e7cf4b210827234cc4db2b7cfa2",
+      "prompt_tokens": 766,
+      "generated_tokens": 420,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 25,
+      "request_sha256": "4358deb19962ce2c3c09b3f28011279d0d16773aa3bb4505d3dcfe9b48b93f54",
+      "status": "completed",
+      "native_sha256": "d4b75eed0f90e3294736228405a4d3758d39ca669508dc5c0c78e92c885944c9",
+      "solution_sha256": "f7c0557f405618aa5c531947e973ff08c442f0ba43a3daa7c475a0140cde5ac4",
+      "result": {
+        "task_id": "HumanEval/133",
+        "cases": {
+          "base": 12,
+          "plus": 998
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "9531379c5a7148f85e30412a8432822b026f2e2dde3c71082d26b7d8220b62ed",
+      "prompt_tokens": 1602,
+      "generated_tokens": 185,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 26,
+      "request_sha256": "764ba8f8b732b766b69b42d643bb6b1f19ab06396eafc01f0439da0bf581a056",
+      "status": "completed",
+      "native_sha256": "491f5191560d8829cee396c36e7bb9418bacc0536dcc95448ecd858f4ef7fcf1",
+      "solution_sha256": "e775dd9cd4ba39d95e9438bd90b4b0da92e16ce2f3773ed592ddc48374b2155c",
+      "result": {
+        "task_id": "HumanEval/133",
+        "cases": {
+          "base": 12,
+          "plus": 998
+        },
+        "base": "pass",
+        "plus": "pass"
+      },
+      "transcript_sha256": "26b1ba7a950246a482029d05b0eb3be8de8aa3915bfa3e25b227834446a2b926",
+      "prompt_tokens": 217,
+      "generated_tokens": 180,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 27,
+      "request_sha256": "d83ad7ba176cdab85c866998ab66776b498335e89bc3e9a9e70c9cadda01587d",
+      "status": "completed",
+      "native_sha256": "491f5191560d8829cee396c36e7bb9418bacc0536dcc95448ecd858f4ef7fcf1",
+      "solution_sha256": "bb327c9c09e6a5e674137a0587fba0c7345705948408f78c554dc7a422850f8a",
+      "result": {
+        "task_id": "HumanEval/133",
+        "cases": {
+          "base": 12,
+          "plus": 998
+        },
+        "base": "pass",
+        "plus": "pass"
+      },
+      "transcript_sha256": "6716e69e23206f144d679bd922a85bac8cfbc406af8a39a3dd41e57e9d21f08c",
+      "prompt_tokens": 845,
+      "generated_tokens": 34,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 28,
+      "request_sha256": "126efc19b67a20ed2de3bab79051cdac8b85f83902f290d0462e0a2535379f81",
+      "status": "completed",
+      "native_sha256": "37f8a00c8509cc963e939b3a640ac10639646498ff1848493139d83ac613730c",
+      "solution_sha256": "eace6d191037a9d445cd8c40ccc4bba6582176335d64f0f069b7aabd968693b0",
+      "result": {
+        "task_id": "Mbpp/767",
+        "cases": {
+          "base": 4,
+          "plus": 103
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "23d68b37097e1e919e66537fc6c310975b21039239f3891b43c34ea45cc2d69e",
+      "prompt_tokens": 1497,
+      "generated_tokens": 423,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 29,
+      "request_sha256": "5056c2e8bcd955c3a6b4802762473049dc88421ff5a17a61c25de0158fbb5d47",
+      "status": "completed",
+      "native_sha256": "37f8a00c8509cc963e939b3a640ac10639646498ff1848493139d83ac613730c",
+      "solution_sha256": "cf436fb5787f3dba7ea049c1a2338eca8629c5268b05d946c26ca7f6cbbbc594",
+      "result": {
+        "task_id": "Mbpp/767",
+        "cases": {
+          "base": 4,
+          "plus": 103
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "f46c45ca8fe73aa53409908a00431f59b34ca2f0e474bc60a56c621df28e5e91",
+      "prompt_tokens": 740,
+      "generated_tokens": 299,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 30,
+      "request_sha256": "4f386726e35526fd9667c7386faeb41a4c4ef692b7c70781a79c71e70dc98e5f",
+      "status": "completed",
+      "native_sha256": "37f8a00c8509cc963e939b3a640ac10639646498ff1848493139d83ac613730c",
+      "solution_sha256": "8968969d05398ea178ff66ff5ba97b8d108496c96a3aea08df5f97ecc89fea08",
+      "result": {
+        "task_id": "Mbpp/767",
+        "cases": {
+          "base": 4,
+          "plus": 103
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "e6c614254c86b2fd43959324d454374089f0485fa9ce654ebd05fda668c2f886",
+      "prompt_tokens": 112,
+      "generated_tokens": 274,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 31,
+      "request_sha256": "9794fd185e65b22c3a02da4d131665d6520ac12262f831e5f0d39c1446ec7d55",
+      "status": "completed",
+      "native_sha256": "07a5c3b3ceb10f6620033de33970914bc06a9a1fdf7a1baf43e6f24ab90c8354",
+      "solution_sha256": "7416bc574b6930b1865ec187b1a0775924e5f6b6efe3a0eaa40de2e0de39677e",
+      "result": {
+        "task_id": "HumanEval/63",
+        "cases": {
+          "base": 7,
+          "plus": 63
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "4b46aad83d17ce79be9baa204d71bd602ba7058cc74e6757a047b005cac51b36",
+      "prompt_tokens": 1593,
+      "generated_tokens": 292,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 32,
+      "request_sha256": "71450d9e9022a799cce8e6fe9c68252a1b7bad60366668e072e4510ec04772d0",
+      "status": "completed",
+      "native_sha256": "07a5c3b3ceb10f6620033de33970914bc06a9a1fdf7a1baf43e6f24ab90c8354",
+      "solution_sha256": "d9d6688479c88dc215ce8aaf8f554336adaf412b9a1930048d190dd14660f294",
+      "result": {
+        "task_id": "HumanEval/63",
+        "cases": {
+          "base": 7,
+          "plus": 63
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "ead06bed715c83b527e94c83555a35c66129e67707b072863c5be9c9a09bd634",
+      "prompt_tokens": 836,
+      "generated_tokens": 293,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 33,
+      "request_sha256": "5a6c92550cc9699bf4082501b2f517a156980b4ff1d76d996cb06d1e1068ecb0",
+      "status": "completed",
+      "native_sha256": "07a5c3b3ceb10f6620033de33970914bc06a9a1fdf7a1baf43e6f24ab90c8354",
+      "solution_sha256": "17615739d608fc14324dc431e208416f433107379e9064ef6ea3d8dbf262a667",
+      "result": {
+        "task_id": "HumanEval/63",
+        "cases": {
+          "base": 7,
+          "plus": 63
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "6dbfa777552191976f4e6d6a7dd63601739d9fea5ba6aff60362279a871543c2",
+      "prompt_tokens": 208,
+      "generated_tokens": 315,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 34,
+      "request_sha256": "67590ce21c238e076a5c2ae9a638a1503a6a3cb811118d3a3cc703773e4ea7f8",
+      "status": "completed",
+      "native_sha256": "42c5ac75e41bf893ee7af20c3a89054c102db27a7807630685c76e9ce7eba445",
+      "solution_sha256": "ed60287467a83b04168c4647c5fb26b66eacd6a28b0e8bee53adbda20e4ae3b5",
+      "result": {
+        "task_id": "Mbpp/632",
+        "cases": {
+          "base": 3,
+          "plus": 106
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "720513f493cef4fc1955f1d5421bc9b5d7fd81d56654367d1c8f7a53f83a155c",
+      "prompt_tokens": 108,
+      "generated_tokens": 234,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 35,
+      "request_sha256": "fcbafa58e466dea7d6c3d51b7a03832ff971803499117fe75897204dc8028ddb",
+      "status": "completed",
+      "native_sha256": "42c5ac75e41bf893ee7af20c3a89054c102db27a7807630685c76e9ce7eba445",
+      "solution_sha256": "88a707a8071260d020b99c1fafce7ee8c52ae167d0c0b7012516813488311715",
+      "result": {
+        "task_id": "Mbpp/632",
+        "cases": {
+          "base": 3,
+          "plus": 106
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "372dc7299d1ca11cb5b4f378ce2356465f32bbf3be146e08a762490b3e5b2aab",
+      "prompt_tokens": 736,
+      "generated_tokens": 328,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 36,
+      "request_sha256": "26e140f195d65032057d3c989b68860568ccd8bc80d49883eab3e465af00ee5b",
+      "status": "completed",
+      "native_sha256": "42c5ac75e41bf893ee7af20c3a89054c102db27a7807630685c76e9ce7eba445",
+      "solution_sha256": "365de3649ee5def6af8b93dc2812950abcd5eeb7461784b1f890734f5397f885",
+      "result": {
+        "task_id": "Mbpp/632",
+        "cases": {
+          "base": 3,
+          "plus": 106
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "ae068c14771a3eec04fcbde858b0145a7a5513d3df8695cf60540baa0db94a3e",
+      "prompt_tokens": 1493,
+      "generated_tokens": 340,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 37,
+      "request_sha256": "4e3994081dcaa6a85f70147bc328077b51ad7da201aaf5c22035f1e46caada18",
+      "status": "completed",
+      "native_sha256": "cbb31af223951b9387d8b581a5bf8cbc8193af76fb24f2c2f44ff038fb25ddf2",
+      "solution_sha256": "c6e9ab4b7fb59fff4c0f96c8eb243d31eb5b8f2b81cb47df88f3eea1e9e0a72e",
+      "result": {
+        "task_id": "HumanEval/130",
+        "cases": {
+          "base": 10,
+          "plus": 115
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "5e74f3bd86bc8f4fed631e27c43d5a0cba17004a23d256bd3a9fd915da7a0e69",
+      "prompt_tokens": 296,
+      "generated_tokens": 1536,
+      "finish_reason": "length"
+    },
+    {
+      "position": 38,
+      "request_sha256": "ef88bfbbbcc77a2d9147eae82abd023226502a8b427c996f5c0edb1ffc1aa80e",
+      "status": "completed",
+      "native_sha256": "cbb31af223951b9387d8b581a5bf8cbc8193af76fb24f2c2f44ff038fb25ddf2",
+      "solution_sha256": "6fde3fb70c00df1d264edb7fc3909caaf1d70e51f99d86ba1e0739bd31c8f23d",
+      "result": {
+        "task_id": "HumanEval/130",
+        "cases": {
+          "base": 10,
+          "plus": 115
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "2f4374c5fae373926b99bb6315c9d2a3fe654d199be438d41a30bc22ca3a50b6",
+      "prompt_tokens": 924,
+      "generated_tokens": 1066,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 39,
+      "request_sha256": "ec9f8a1c176c4c73169ad4bea87b8875952690044d0922b09e80036e0abc5c8d",
+      "status": "completed",
+      "native_sha256": "cbb31af223951b9387d8b581a5bf8cbc8193af76fb24f2c2f44ff038fb25ddf2",
+      "solution_sha256": "c2c8fd91a58eccca0616960b25e740e0564a2d1fd39cf12d9b1ded67cd462411",
+      "result": {
+        "task_id": "HumanEval/130",
+        "cases": {
+          "base": 10,
+          "plus": 115
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "a50e3591b91a23fd993a702d650483ee5cc6385abeb28f660d80e703ec95d663",
+      "prompt_tokens": 1681,
+      "generated_tokens": 1536,
+      "finish_reason": "length"
+    },
+    {
+      "position": 40,
+      "request_sha256": "80fb4e75e58c184802f431e9f4ffee25f0dc19a62fe5c45c0f36de97ba9b179b",
+      "status": "completed",
+      "native_sha256": "10643316ce5fbfb8d505f1e20232d53ac04945187bad0f4ab674a83770388707",
+      "solution_sha256": "d26a45cf2ee41a1b22e203c4d7e936f3879b650eb19796de0c5a4f4ff5660526",
+      "result": {
+        "task_id": "Mbpp/586",
+        "cases": {
+          "base": 3,
+          "plus": 104
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "1bb079e46a98d621740416e4e8836fff547e590b428bed1d81b5b50e20cf8464",
+      "prompt_tokens": 126,
+      "generated_tokens": 328,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 41,
+      "request_sha256": "8b06f8617aab34e4a00a240e03654ede95808396924eaf5153fd1e041211e33d",
+      "status": "completed",
+      "native_sha256": "10643316ce5fbfb8d505f1e20232d53ac04945187bad0f4ab674a83770388707",
+      "solution_sha256": "56f00bdbfc425dbabdec16d635fdfeed6554c9d7a5ac96ce1532400eb07b1f7b",
+      "result": {
+        "task_id": "Mbpp/586",
+        "cases": {
+          "base": 3,
+          "plus": 104
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "c24461773fc3b1a1b7b671a548300174afe7a7622aacfcf2a6ae9c7df91b6c1c",
+      "prompt_tokens": 1511,
+      "generated_tokens": 300,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 42,
+      "request_sha256": "95742ed1cc7994484512bdf22d4c5a5a166360abed03851da4e1f48abc715103",
+      "status": "completed",
+      "native_sha256": "10643316ce5fbfb8d505f1e20232d53ac04945187bad0f4ab674a83770388707",
+      "solution_sha256": "53b86e6609427df6265316eb7da9ceb038751f2883123d96e7d8aaf0492ad92f",
+      "result": {
+        "task_id": "Mbpp/586",
+        "cases": {
+          "base": 3,
+          "plus": 104
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "26481f5ca639565790629d4eefd5a13dd9fac895fd39e521916414f5ad62290d",
+      "prompt_tokens": 754,
+      "generated_tokens": 359,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 43,
+      "request_sha256": "e4ab91b0e56879798ead8e9d0976835af2c13b9f2653c547f699dfba5c5a9a17",
+      "status": "completed",
+      "native_sha256": "9752de6c8e78165fdf565c3926f5ae244ca1dfff14daa19efd48e165a62138f5",
+      "solution_sha256": "5b369c5c334d51a0a1e6b75ae8366df0857272b0d6dd8f41dffb39663394fcaa",
+      "result": {
+        "task_id": "HumanEval/152",
+        "cases": {
+          "base": 4,
+          "plus": 1000
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "1d0269ac50acdf9d9d5711613252f1daaa71dc5fac790b8149a1de248073622f",
+      "prompt_tokens": 289,
+      "generated_tokens": 257,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 44,
+      "request_sha256": "95ddfa3a55615f342ddf21208e9e5c16c3d2cbcb92eaa9d1bc29c23abfea1839",
+      "status": "completed",
+      "native_sha256": "9752de6c8e78165fdf565c3926f5ae244ca1dfff14daa19efd48e165a62138f5",
+      "solution_sha256": "0152f973396d3e9a560236ebe92bab7bfc3f57f02b4e5064d6c9af61ac488a7e",
+      "result": {
+        "task_id": "HumanEval/152",
+        "cases": {
+          "base": 4,
+          "plus": 1000
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "dd479f55c5ad1dd2efd17e5770091738fe3897be87b021ce43a386cc3f371792",
+      "prompt_tokens": 1674,
+      "generated_tokens": 267,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 45,
+      "request_sha256": "be1e398f080cb6a7ee9c89c75ef55e5d873d3a9982916d0cf323680e2b135adb",
+      "status": "completed",
+      "native_sha256": "9752de6c8e78165fdf565c3926f5ae244ca1dfff14daa19efd48e165a62138f5",
+      "solution_sha256": "ac79d152213b767cfa1e5928eca83318d386a479b44d5934da60896bb2780118",
+      "result": {
+        "task_id": "HumanEval/152",
+        "cases": {
+          "base": 4,
+          "plus": 1000
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "0d43323bab1857533d7f2aabad029dadb522ccf96ed39da8596741e6dcaa30d4",
+      "prompt_tokens": 917,
+      "generated_tokens": 135,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 46,
+      "request_sha256": "bc6f239c7be8609e38b26acbe8ba4916596ac74971db4d32cd99748cdd56fbd7",
+      "status": "completed",
+      "native_sha256": "873819662520d767b4132cd68d25212cbe83b55f8bce3256b9118c81887a225b",
+      "solution_sha256": "0e451ffecd43208ff5bed39edeef2b320a668831221f5e9327927fed0382b56c",
+      "result": {
+        "task_id": "Mbpp/140",
+        "cases": {
+          "base": 3,
+          "plus": 109
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "6b880fb3dd8ebafa7fc0825c3f11e0156b7d73603eafb220d2fce6152a3a1e1d",
+      "prompt_tokens": 754,
+      "generated_tokens": 168,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 47,
+      "request_sha256": "56b38c7507e1d71e3dbdf2fba1f082b7e92d6b0c457596c247a3ecbd6130d0d8",
+      "status": "completed",
+      "native_sha256": "873819662520d767b4132cd68d25212cbe83b55f8bce3256b9118c81887a225b",
+      "solution_sha256": "898322f399b89f002b813495285a44c73995240ae13dddcc7946ba69b3de8b89",
+      "result": {
+        "task_id": "Mbpp/140",
+        "cases": {
+          "base": 3,
+          "plus": 109
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "46e32b12cfb5362bed454fa82997258364fd008620bca6088fca5c7948949914",
+      "prompt_tokens": 126,
+      "generated_tokens": 144,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 48,
+      "request_sha256": "238ae767de9bfbc46541b055b227b707cbba21330ae97861bcdd283f8e62cfe8",
+      "status": "completed",
+      "native_sha256": "873819662520d767b4132cd68d25212cbe83b55f8bce3256b9118c81887a225b",
+      "solution_sha256": "a7e57c9acd03f8264de727d75ea36b5108dddea37abdb41b3f68e6230008ce2a",
+      "result": {
+        "task_id": "Mbpp/140",
+        "cases": {
+          "base": 3,
+          "plus": 109
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "f4b388c3337d4dc535cef3a3e3366ddb475f786a0beb98baa2495b41337e5c57",
+      "prompt_tokens": 1511,
+      "generated_tokens": 174,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 49,
+      "request_sha256": "5cb9227ef608706401da101aa7b0f9991fd976991e024c6d40a126abbee2cdc2",
+      "status": "completed",
+      "native_sha256": "012223a0029a26de451446ebdc61ed36d39703e119fbf69c77f176b07004c462",
+      "solution_sha256": "3958114831c7b42467b73469f1f35758aea3f4c594db42ef713b575a6a814bae",
+      "result": {
+        "task_id": "HumanEval/110",
+        "cases": {
+          "base": 7,
+          "plus": 1000
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "684e5602b8d8731770f5f51e1179ef88cdc13c62ce93b02ef072875d403620ae",
+      "prompt_tokens": 886,
+      "generated_tokens": 276,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 50,
+      "request_sha256": "be6af430c3f58fb961ef1e5b92befed695bc1a6300f68fc5f31afb70e1ce5544",
+      "status": "completed",
+      "native_sha256": "012223a0029a26de451446ebdc61ed36d39703e119fbf69c77f176b07004c462",
+      "solution_sha256": "ad0e34a6ccbf2ccfb6477ecb5bda48bd44538b3d9bb1cd628cebeb35e7701343",
+      "result": {
+        "task_id": "HumanEval/110",
+        "cases": {
+          "base": 7,
+          "plus": 1000
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "d88847f85bdcd1185bf7ca18fb4b3a7377af2a2d9d11d5d0585d864ed2cb9ed8",
+      "prompt_tokens": 258,
+      "generated_tokens": 268,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 51,
+      "request_sha256": "e9d156fcf902f4b45a48bf087b537f01aa969ef7e5fa2e830c4828fd096ad33a",
+      "status": "completed",
+      "native_sha256": "012223a0029a26de451446ebdc61ed36d39703e119fbf69c77f176b07004c462",
+      "solution_sha256": "45a50779b7e893a459053eacd854cbf6a72459c091a4c6ee8f67b6c8730480a5",
+      "result": {
+        "task_id": "HumanEval/110",
+        "cases": {
+          "base": 7,
+          "plus": 1000
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "6f614f609a1eeebfd7539a8a211cdcc692ba2369276b7adab9e6ceb36f9c116d",
+      "prompt_tokens": 1643,
+      "generated_tokens": 269,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 52,
+      "request_sha256": "5adb57c865c6f6dddcfe9caa15ca78f05626648f130926e85da34c3398f1941a",
+      "status": "completed",
+      "native_sha256": "050127a651287be9291e45861db10068860efc8d5c0849ba92d62bd29a5c4a55",
+      "solution_sha256": "0a015fbc9bbe0a25621c5f501968bef312a2aa1cea0e02e27bfb36c1318fb3b1",
+      "result": {
+        "task_id": "Mbpp/265",
+        "cases": {
+          "base": 3,
+          "plus": 111
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "806faf79e4ec6df4292d019a3bc4dd66860c9a54862065c0e0b46b034c57f689",
+      "prompt_tokens": 808,
+      "generated_tokens": 247,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 53,
+      "request_sha256": "58a3e724834ada314b04b25715eb8470ad1c77f45c3f35fd162a08b396a4584b",
+      "status": "completed",
+      "native_sha256": "050127a651287be9291e45861db10068860efc8d5c0849ba92d62bd29a5c4a55",
+      "solution_sha256": "38a694077ac8632707a322a0f17cd699e273c41a875c4be8c9634e8fb8b095c9",
+      "result": {
+        "task_id": "Mbpp/265",
+        "cases": {
+          "base": 3,
+          "plus": 111
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "6617be618af8551ed3a7b8b15defe77cc844c4b7b270602bf6e5fa2bf9f6ea41",
+      "prompt_tokens": 1565,
+      "generated_tokens": 281,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 54,
+      "request_sha256": "5f0fe5a95e54daaee040bab21599a7dde2600b15267eaa21b585813ea6d91a1c",
+      "status": "completed",
+      "native_sha256": "4f17e71212ca47a6bc53154ba70877af196bc6c62e29de8d56ec99528f11a722",
+      "solution_sha256": "e25e49357227c96f83c522ce0865215f5d0f23c938dd59c246554b9b9a051c18",
+      "result": {
+        "task_id": "Mbpp/265",
+        "cases": {
+          "base": 3,
+          "plus": 111
+        },
+        "base": "pass",
+        "plus": "pass"
+      },
+      "transcript_sha256": "aa0ab2b5593fcec8712f8cab7f50307408685e9fb942dbac76f8cfa44ce749b7",
+      "prompt_tokens": 180,
+      "generated_tokens": 251,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 55,
+      "request_sha256": "01f5c3451e8e488065968d048f61f48a187ec99e7f9685c06069df4716c0b7ad",
+      "status": "completed",
+      "native_sha256": "74e1a5232829b125118530a03ea9a8464ab7b963a776cbd219810180d852ef4c",
+      "solution_sha256": "a8448920e5e59925500e7cc1abad1a991fe1ede6f3171c333270ca9241bc095d",
+      "result": {
+        "task_id": "HumanEval/74",
+        "cases": {
+          "base": 9,
+          "plus": 977
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "e80e01f51754a7c3c8ef4095c584bad4ace6294ca6cda76b28a42c9bf9e2c0e8",
+      "prompt_tokens": 881,
+      "generated_tokens": 93,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 56,
+      "request_sha256": "f68594b2eb6be374d841883d9a6a1b0dd2659b0a4a587c5410fda62052fa354d",
+      "status": "completed",
+      "native_sha256": "74e1a5232829b125118530a03ea9a8464ab7b963a776cbd219810180d852ef4c",
+      "solution_sha256": "c46ed70cc7e156fff2f64c6d66df0325ba8e9c32bbacbb87e117efe07caee335",
+      "result": {
+        "task_id": "HumanEval/74",
+        "cases": {
+          "base": 9,
+          "plus": 977
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "329419ed7651bb11a45b20bf500fec7fb4c5cd6d3e692e966573d53ff927e4e3",
+      "prompt_tokens": 1638,
+      "generated_tokens": 278,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 57,
+      "request_sha256": "c656c0ac96e5ff000930df2bf9487b70aeec7b3ab25bdb75cab8aaeb88f61d89",
+      "status": "completed",
+      "native_sha256": "e61a3af7c669dbced49afa0629db3f246eac1d751a2c754bd4c8fc0a7ace4d86",
+      "solution_sha256": "e6a53487b7fe44df768b714e4aa934c76a158928d4d0222577100e94fad500b2",
+      "result": {
+        "task_id": "HumanEval/74",
+        "cases": {
+          "base": 9,
+          "plus": 977
+        },
+        "base": "pass",
+        "plus": "pass"
+      },
+      "transcript_sha256": "a96e47048511b06e0a7a5cf8bfeab8e79b79b96686c84387a36f18ec7529569e",
+      "prompt_tokens": 253,
+      "generated_tokens": 91,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 58,
+      "request_sha256": "fdb3e9486860a6a576bd3c2ffc8b0a7e4c4d8ab400231aa6c06eac355c90c004",
+      "status": "completed",
+      "native_sha256": "9a5344e958ec216eb93e4237064bd78cc880dc87b694d81b94d57cd840b70678",
+      "solution_sha256": "baf2786fbf48e263b80f4371e60f497173da966b097d9f82c9c6b0d5f1555a21",
+      "result": {
+        "task_id": "Mbpp/439",
+        "cases": {
+          "base": 3,
+          "plus": 104
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "bc465a5603bca5e40cc387ed5a274c4d455d8d617993f860b7394a204e1f5a9a",
+      "prompt_tokens": 1484,
+      "generated_tokens": 267,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 59,
+      "request_sha256": "9af216a871f191791a31b092215940f201b516ac04c6014b8febc7625cd6aebe",
+      "status": "completed",
+      "native_sha256": "9a5344e958ec216eb93e4237064bd78cc880dc87b694d81b94d57cd840b70678",
+      "solution_sha256": "97cfbee9ec02a24882fb803d73cb0e7670cc9778b58d7017fb2f1f1135b99d98",
+      "result": {
+        "task_id": "Mbpp/439",
+        "cases": {
+          "base": 3,
+          "plus": 104
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "7620d2bdb72e3560d12e04014fd5562979cda4dd9fe7f087d684fc8ab13fe340",
+      "prompt_tokens": 99,
+      "generated_tokens": 229,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 60,
+      "request_sha256": "fdf050c644f7ecc245b510f8811172931f7d261892cb72bc5a1a843faeea7f12",
+      "status": "completed",
+      "native_sha256": "9a5344e958ec216eb93e4237064bd78cc880dc87b694d81b94d57cd840b70678",
+      "solution_sha256": "239340f01c5759849d41af464cac145d6d516c46eada9759346b621f7016297a",
+      "result": {
+        "task_id": "Mbpp/439",
+        "cases": {
+          "base": 3,
+          "plus": 104
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "64fa2f85c225c1785e777fe481b07672e6a2e59a938c8cb80a625637a1f0a81c",
+      "prompt_tokens": 727,
+      "generated_tokens": 148,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 61,
+      "request_sha256": "3b9710e49b40178a9d350022849850cb3edd67d9ea02e4d5c60c901e4775bb7f",
+      "status": "completed",
+      "native_sha256": "0d7fa7264a4c21707b6eecb2228108a6bdaaaf5c7ee089b060a4ba3a95812e66",
+      "solution_sha256": "8168dae345c247cbe7eefbb0154d9ea58e504d2b1a6f0cd6c922fbbc20ad6861",
+      "result": {
+        "task_id": "HumanEval/22",
+        "cases": {
+          "base": 3,
+          "plus": 953
+        },
+        "base": "pass",
+        "plus": "fail"
+      },
+      "transcript_sha256": "f1c5c74213e0ad8c7b01f5f5e27ada73f08b7c90125a0d56778492ce50f0c732",
+      "prompt_tokens": 1533,
+      "generated_tokens": 107,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 62,
+      "request_sha256": "36bec748cb54483696c093404f01bddc074fd621dbd36e02b1d7d4631a2b1d04",
+      "status": "completed",
+      "native_sha256": "0d7fa7264a4c21707b6eecb2228108a6bdaaaf5c7ee089b060a4ba3a95812e66",
+      "solution_sha256": "b3641f242f1fc97c0401d2d2fed0dd9785d77114555a978a4fdecf1f12973bdb",
+      "result": {
+        "task_id": "HumanEval/22",
+        "cases": {
+          "base": 3,
+          "plus": 953
+        },
+        "base": "pass",
+        "plus": "fail"
+      },
+      "transcript_sha256": "10fb18e5618daf1accd2f990133727e00275f5307b26a6ea483ca3813600d8e3",
+      "prompt_tokens": 148,
+      "generated_tokens": 107,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 63,
+      "request_sha256": "3135547ea62c3f84a507bec52ae63cf8b94f99b15e9a7dff99d444de3584b855",
+      "status": "completed",
+      "native_sha256": "c829e480093b7c4da2eff79af6dbcba832bc436fd76a6e3d20b6932ca44dc478",
+      "solution_sha256": "9a0148816c01e2b41fb49cb9ac6ed01b6341875ef832797c2d8d1b0b69299288",
+      "result": {
+        "task_id": "HumanEval/22",
+        "cases": {
+          "base": 3,
+          "plus": 953
+        },
+        "base": "pass",
+        "plus": "pass"
+      },
+      "transcript_sha256": "f1f22604ba496dbe2b45da6c38281357526e643847189d6fdb56756606088491",
+      "prompt_tokens": 776,
+      "generated_tokens": 163,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 64,
+      "request_sha256": "563446b925233fd98fc4eb461490967bd9cb794f21c769c4a323b81b7f8241b5",
+      "status": "completed",
+      "native_sha256": "6026b3445082a04da8d68fe88145a648b872040c771e61fdf8815e95f1fa10ba",
+      "solution_sha256": "8dfa1b9d36a4fb07c7650ce3a50abfc3cfc66aa8c4d80a8028ebc1b8232ab2d9",
+      "result": {
+        "task_id": "Mbpp/629",
+        "cases": {
+          "base": 3,
+          "plus": 103
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "a0084478c5d930a1bca0a182d53146b87fde5059b77524d475a6deee9c278865",
+      "prompt_tokens": 1480,
+      "generated_tokens": 290,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 65,
+      "request_sha256": "e1ea4e041de653562c520b22f151b724a9264f0a6726b468a4bfc3d21f173021",
+      "status": "completed",
+      "native_sha256": "6026b3445082a04da8d68fe88145a648b872040c771e61fdf8815e95f1fa10ba",
+      "solution_sha256": "3c6167d9f2914c1bd37343ff5ebf317ba34f007a123294f24b53574bb3c1fc45",
+      "result": {
+        "task_id": "Mbpp/629",
+        "cases": {
+          "base": 3,
+          "plus": 103
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "bc0a3699f847d7f792db3d236949edaa578b25f2caa2a14aff77801b0f33078f",
+      "prompt_tokens": 723,
+      "generated_tokens": 58,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 66,
+      "request_sha256": "73e59d6cd8e2f7908b1e91bf4ffd8f4f28d7756d0d13de8e5f5046ca5222d628",
+      "status": "completed",
+      "native_sha256": "6026b3445082a04da8d68fe88145a648b872040c771e61fdf8815e95f1fa10ba",
+      "solution_sha256": "e588fd881383c2eb56029a9d2e10ce97d5a498d6f03676e67a94defbd1d7cba5",
+      "result": {
+        "task_id": "Mbpp/629",
+        "cases": {
+          "base": 3,
+          "plus": 103
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "b0f463d9e7eff441aca22546c2b3d44b49bcb061f68efa25eb3e77a9e02a72bd",
+      "prompt_tokens": 95,
+      "generated_tokens": 131,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 67,
+      "request_sha256": "3c2e7f11905dfbbc03fc332e855dd11bcdaf4d3fd60c7f55ac1e33f6db7467c4",
+      "status": "completed",
+      "native_sha256": "fd03b6af28f9dd4c044b6eb33562855d7b639b54bd522c8b86284002c3f57cd9",
+      "solution_sha256": "b13cfaa507f31a59bf5a905a7096c5f1fd6cabb607e159ed0f484df92751779d",
+      "result": {
+        "task_id": "HumanEval/94",
+        "cases": {
+          "base": 9,
+          "plus": 1000
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "e9958746f3b9d3895f7a6323f5eb0e324a50b058b8d2d16c95ffae00c729c450",
+      "prompt_tokens": 1767,
+      "generated_tokens": 524,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 68,
+      "request_sha256": "f525a35027a883f3dbbeb2dbdc250778cac4f470b8a633547c097a8ff8236b90",
+      "status": "completed",
+      "native_sha256": "fd03b6af28f9dd4c044b6eb33562855d7b639b54bd522c8b86284002c3f57cd9",
+      "solution_sha256": "b4cd57fdfe33779eb5eb3f225e69dd26144ace5afadb2897bebffabd7b74be01",
+      "result": {
+        "task_id": "HumanEval/94",
+        "cases": {
+          "base": 9,
+          "plus": 1000
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "72b6a30e3ef5b170d65f2909fb295597df7478efc62b8a4af570ccefeff002cf",
+      "prompt_tokens": 1010,
+      "generated_tokens": 204,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 69,
+      "request_sha256": "bcab14676eb258124d47ac6fc445f110a63412e80fe1e899d3007e0ac9c282e9",
+      "status": "completed",
+      "native_sha256": "fd03b6af28f9dd4c044b6eb33562855d7b639b54bd522c8b86284002c3f57cd9",
+      "solution_sha256": "f04d44eb6fe0e96a4160919a92f7d7dc1b4eb259cd98b75b2efc59b9eaaf3f8f",
+      "result": {
+        "task_id": "HumanEval/94",
+        "cases": {
+          "base": 9,
+          "plus": 1000
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "b77d9c648c756e2373747f40a80c62ccac8b49141b57696b8cd705636b272882",
+      "prompt_tokens": 382,
+      "generated_tokens": 185,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 70,
+      "request_sha256": "ea6abf832b873829c81befd8baceeb3b621c0db1e9af18d9e1f71cb5a289e86e",
+      "status": "completed",
+      "native_sha256": "6ae690af20bfbcf13a414ebd5f8688e6f2f35b0f57dc736d5f1bd73c8a30bf7b",
+      "solution_sha256": "5f33520751915a0df066401edf7c988369c13e58dc3b234b730217d40c227256",
+      "result": {
+        "task_id": "Mbpp/424",
+        "cases": {
+          "base": 3,
+          "plus": 120
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "a375ad4ce7fb3038841c7fb52d63f713f8d499bfd6f313ba845d527f29bf4ab1",
+      "prompt_tokens": 105,
+      "generated_tokens": 151,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 71,
+      "request_sha256": "ecb5da930bf94227ed1efe48f03abc4581860613592f37a6553c7ac9dc061513",
+      "status": "completed",
+      "native_sha256": "6ae690af20bfbcf13a414ebd5f8688e6f2f35b0f57dc736d5f1bd73c8a30bf7b",
+      "solution_sha256": "fec02cd3c19bdd5e4220c058c962653617ad557ddc72b1f49fb90029597ff178",
+      "result": {
+        "task_id": "Mbpp/424",
+        "cases": {
+          "base": 3,
+          "plus": 120
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "cbfe91ffacb8ea9d01c0948fa05744c40cc0f57a57bc773adcbd7c3434a18efb",
+      "prompt_tokens": 733,
+      "generated_tokens": 164,
+      "finish_reason": "stop"
+    },
+    {
+      "position": 72,
+      "request_sha256": "f96778a8f8774b483ac81eed147883eb9e54ada9ff4d2e6b3aa70a6cd7f2e591",
+      "status": "completed",
+      "native_sha256": "6ae690af20bfbcf13a414ebd5f8688e6f2f35b0f57dc736d5f1bd73c8a30bf7b",
+      "solution_sha256": "6bd633e85529f37100c79dfe0b77b80b384ac988edc5f7c666f3bd063739aefe",
+      "result": {
+        "task_id": "Mbpp/424",
+        "cases": {
+          "base": 3,
+          "plus": 120
+        },
+        "base": "fail",
+        "plus": "fail"
+      },
+      "transcript_sha256": "04907538886fff6d414b720c1a1016834e3cf1e3fc07ac02f5a6109141913e8c",
+      "prompt_tokens": 1490,
+      "generated_tokens": 125,
+      "finish_reason": "stop"
+    }
+  ]
+}

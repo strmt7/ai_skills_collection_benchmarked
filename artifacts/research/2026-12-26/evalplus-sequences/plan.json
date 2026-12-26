@@ -1,0 +1,556 @@
+{
+  "available_tools": [],
+  "datasets": {
+    "HumanEvalPlus.jsonl.gz": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "MbppPlus.jsonl.gz": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"
+  },
+  "guide_sha256": {
+    "collection": "a47fb6de17859180d9da2727d204824840858479497b0592585f83891ee1ef7c",
+    "default": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "karpathy": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+  },
+  "image": "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+  "keep_alive": 0,
+  "model": "qwen3.5:9b",
+  "model_digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 1536,
+    "seed": 44020821,
+    "temperature": 0.2,
+    "top_p": 0.95
+  },
+  "output_limit": 1048576,
+  "primary": "One completion per arm per task. Count success only on pass for both EvalPlus splits. Compare collection with default and Karpathy separately within each suite using paired wins, losses, ties and unresolved tasks. No retries or answer cleanup.",
+  "provider": "Ollama 0.40.26",
+  "runner_sha256": "3703b1b08ccad15112db15257305d69fd9b29e3245cfc444b581905480f7f87d",
+  "schedule": [
+    {
+      "condition": "default",
+      "position": 1,
+      "prompt_sha256": "a173ce6b1e3767cabcf0ff73457d20e4eac07e0968b173b76afa0b35c0799646",
+      "request_sha256": "665e1ac1ecb88799a8b0592adb04ba213cdf3a5c32bd333a3a0c1f91f32c4e15",
+      "task_id": "HumanEval/29"
+    },
+    {
+      "condition": "karpathy",
+      "position": 2,
+      "prompt_sha256": "a173ce6b1e3767cabcf0ff73457d20e4eac07e0968b173b76afa0b35c0799646",
+      "request_sha256": "dddde26c3a59fccf3cd8c16d9ae88725ed6d14cad746c1ad746af28f53a85dda",
+      "task_id": "HumanEval/29"
+    },
+    {
+      "condition": "collection",
+      "position": 3,
+      "prompt_sha256": "a173ce6b1e3767cabcf0ff73457d20e4eac07e0968b173b76afa0b35c0799646",
+      "request_sha256": "f655057b8d90f749885b55a5c950aaa595e79fe2da2c8ab565891526eb8bae2f",
+      "task_id": "HumanEval/29"
+    },
+    {
+      "condition": "default",
+      "position": 4,
+      "prompt_sha256": "390023dcac6dbbfbb9b3f5e819db3dec405111afb2645577a930da37b0556c90",
+      "request_sha256": "39b08693ab9d929fca2a4151693392f40c9c77f69ce23190861624f682e44573",
+      "task_id": "Mbpp/270"
+    },
+    {
+      "condition": "collection",
+      "position": 5,
+      "prompt_sha256": "390023dcac6dbbfbb9b3f5e819db3dec405111afb2645577a930da37b0556c90",
+      "request_sha256": "65de841fded66177766a0bf2c7858908eceacbfdb1f54564955c8bfba86dc23c",
+      "task_id": "Mbpp/270"
+    },
+    {
+      "condition": "karpathy",
+      "position": 6,
+      "prompt_sha256": "390023dcac6dbbfbb9b3f5e819db3dec405111afb2645577a930da37b0556c90",
+      "request_sha256": "1084ec450540eb4f287714cb5f5f96e07c441115ae8292277fa8ad591264cf1e",
+      "task_id": "Mbpp/270"
+    },
+    {
+      "condition": "default",
+      "position": 7,
+      "prompt_sha256": "f20511ba41a7533e3f9593f29edff94e9190de6b789e91155c06a6b40eb83917",
+      "request_sha256": "ae9dfc7be1dde7bdb02ad9e2dbeb82c7d48f59116d16c2d82eb74b1ea54d436b",
+      "task_id": "HumanEval/43"
+    },
+    {
+      "condition": "collection",
+      "position": 8,
+      "prompt_sha256": "f20511ba41a7533e3f9593f29edff94e9190de6b789e91155c06a6b40eb83917",
+      "request_sha256": "790be33a95d7ed9ed67d0de52027f599eac76bba5022ed9cc5a63644127709be",
+      "task_id": "HumanEval/43"
+    },
+    {
+      "condition": "karpathy",
+      "position": 9,
+      "prompt_sha256": "f20511ba41a7533e3f9593f29edff94e9190de6b789e91155c06a6b40eb83917",
+      "request_sha256": "b2d140c69b2adabbf9a09a8ff7ddc9756064fa5006a01f1f9f3efee25dd2b382",
+      "task_id": "HumanEval/43"
+    },
+    {
+      "condition": "karpathy",
+      "position": 10,
+      "prompt_sha256": "2426870e0e05b383ebcc77f56d259987d3cf2020c652ef5542f9a9290bda4b6d",
+      "request_sha256": "fd49c91b574d47bcb4ae2622bb25735cda65eced8f77289d6ca26c84b70d5b05",
+      "task_id": "Mbpp/253"
+    },
+    {
+      "condition": "default",
+      "position": 11,
+      "prompt_sha256": "2426870e0e05b383ebcc77f56d259987d3cf2020c652ef5542f9a9290bda4b6d",
+      "request_sha256": "5f79c1edfc4d0aacee46324f0dbdf2f977d5bc47975b16a59369038ea2c169fd",
+      "task_id": "Mbpp/253"
+    },
+    {
+      "condition": "collection",
+      "position": 12,
+      "prompt_sha256": "2426870e0e05b383ebcc77f56d259987d3cf2020c652ef5542f9a9290bda4b6d",
+      "request_sha256": "1ab1dfdcb62504f54e0f68f033e42b08a0d4c979ebd6da382830fe0ef4c5b2fa",
+      "task_id": "Mbpp/253"
+    },
+    {
+      "condition": "karpathy",
+      "position": 13,
+      "prompt_sha256": "82b621b23095040636b376f49469c4fc1d951c6563fed5aae1f5460f60ba7696",
+      "request_sha256": "940fba3be8e498dfa5ffd36a05229a2d4b639c0ec2f58c2e157aa80d9bf9775c",
+      "task_id": "HumanEval/37"
+    },
+    {
+      "condition": "default",
+      "position": 14,
+      "prompt_sha256": "82b621b23095040636b376f49469c4fc1d951c6563fed5aae1f5460f60ba7696",
+      "request_sha256": "c8be0aa7cfa7f3506ebb285c45da7805c6d4228fff460c30f90eaa0b85061373",
+      "task_id": "HumanEval/37"
+    },
+    {
+      "condition": "collection",
+      "position": 15,
+      "prompt_sha256": "82b621b23095040636b376f49469c4fc1d951c6563fed5aae1f5460f60ba7696",
+      "request_sha256": "ab80c8c4c20db8a296a8fc2d732e28da6eee16dfa5829131987be0c40d13bdcd",
+      "task_id": "HumanEval/37"
+    },
+    {
+      "condition": "karpathy",
+      "position": 16,
+      "prompt_sha256": "3e096e57d0a0b079ce3f7dbbe73652026ac4534749fa16ae2335a1bbef7a86a5",
+      "request_sha256": "fc7adc6451437ad342ac0f19d320925c1c1ffc7353c95ac624c03c12664f8775",
+      "task_id": "Mbpp/635"
+    },
+    {
+      "condition": "collection",
+      "position": 17,
+      "prompt_sha256": "3e096e57d0a0b079ce3f7dbbe73652026ac4534749fa16ae2335a1bbef7a86a5",
+      "request_sha256": "8d107d108d5e2ad1d54d267b8f27d903cf6fa8ca44cc23488b708bfbb586773a",
+      "task_id": "Mbpp/635"
+    },
+    {
+      "condition": "default",
+      "position": 18,
+      "prompt_sha256": "3e096e57d0a0b079ce3f7dbbe73652026ac4534749fa16ae2335a1bbef7a86a5",
+      "request_sha256": "94355b0bf88dc261f52832c6ec5cd1409ed9fceb85b45baf42b170f24cf7435d",
+      "task_id": "Mbpp/635"
+    },
+    {
+      "condition": "karpathy",
+      "position": 19,
+      "prompt_sha256": "c9ac5a400f5388b93fcc2acc0fa2adf0237e9f1802cebec7f375644658bd9aa0",
+      "request_sha256": "5ffbed89fc39c2d0a560452ddf8352ba6206bdf30ecbbe813b6dd41ed30dc4bc",
+      "task_id": "HumanEval/125"
+    },
+    {
+      "condition": "collection",
+      "position": 20,
+      "prompt_sha256": "c9ac5a400f5388b93fcc2acc0fa2adf0237e9f1802cebec7f375644658bd9aa0",
+      "request_sha256": "206233a9e5029f0371910fca370a93ab9badfa0bc06d4517e02c2c05ed802186",
+      "task_id": "HumanEval/125"
+    },
+    {
+      "condition": "default",
+      "position": 21,
+      "prompt_sha256": "c9ac5a400f5388b93fcc2acc0fa2adf0237e9f1802cebec7f375644658bd9aa0",
+      "request_sha256": "615ed60cbf82a1b3e1c7355f9eea14499ec6fc2fef401b5e19b6e696ccb62925",
+      "task_id": "HumanEval/125"
+    },
+    {
+      "condition": "collection",
+      "position": 22,
+      "prompt_sha256": "ce1ecda35453b2bdbbd38c0cb444e55959b110e1add2967056f114845135fb7d",
+      "request_sha256": "3c6cfaa365eeecfc65782217c9c746e0d09938907f952d1358347da31302a627",
+      "task_id": "Mbpp/308"
+    },
+    {
+      "condition": "default",
+      "position": 23,
+      "prompt_sha256": "ce1ecda35453b2bdbbd38c0cb444e55959b110e1add2967056f114845135fb7d",
+      "request_sha256": "b63d5ae14187750a984d6c45063d5742d37bacc7d5c20bc558d8e6014a277945",
+      "task_id": "Mbpp/308"
+    },
+    {
+      "condition": "karpathy",
+      "position": 24,
+      "prompt_sha256": "ce1ecda35453b2bdbbd38c0cb444e55959b110e1add2967056f114845135fb7d",
+      "request_sha256": "be40777bf83ea81b2eab5f4759c2972118879eb0d628b298775f3aa7b3ea430d",
+      "task_id": "Mbpp/308"
+    },
+    {
+      "condition": "collection",
+      "position": 25,
+      "prompt_sha256": "c3e8935467740bb6def5ca00e35116e04dc22c240cc22df0f0efee1e5a493d57",
+      "request_sha256": "4358deb19962ce2c3c09b3f28011279d0d16773aa3bb4505d3dcfe9b48b93f54",
+      "task_id": "HumanEval/133"
+    },
+    {
+      "condition": "default",
+      "position": 26,
+      "prompt_sha256": "c3e8935467740bb6def5ca00e35116e04dc22c240cc22df0f0efee1e5a493d57",
+      "request_sha256": "764ba8f8b732b766b69b42d643bb6b1f19ab06396eafc01f0439da0bf581a056",
+      "task_id": "HumanEval/133"
+    },
+    {
+      "condition": "karpathy",
+      "position": 27,
+      "prompt_sha256": "c3e8935467740bb6def5ca00e35116e04dc22c240cc22df0f0efee1e5a493d57",
+      "request_sha256": "d83ad7ba176cdab85c866998ab66776b498335e89bc3e9a9e70c9cadda01587d",
+      "task_id": "HumanEval/133"
+    },
+    {
+      "condition": "collection",
+      "position": 28,
+      "prompt_sha256": "b6b1a689d0f536e2fb6d4e861358dc5cddd17322319e2cd90591e5672c649cf5",
+      "request_sha256": "126efc19b67a20ed2de3bab79051cdac8b85f83902f290d0462e0a2535379f81",
+      "task_id": "Mbpp/767"
+    },
+    {
+      "condition": "karpathy",
+      "position": 29,
+      "prompt_sha256": "b6b1a689d0f536e2fb6d4e861358dc5cddd17322319e2cd90591e5672c649cf5",
+      "request_sha256": "5056c2e8bcd955c3a6b4802762473049dc88421ff5a17a61c25de0158fbb5d47",
+      "task_id": "Mbpp/767"
+    },
+    {
+      "condition": "default",
+      "position": 30,
+      "prompt_sha256": "b6b1a689d0f536e2fb6d4e861358dc5cddd17322319e2cd90591e5672c649cf5",
+      "request_sha256": "4f386726e35526fd9667c7386faeb41a4c4ef692b7c70781a79c71e70dc98e5f",
+      "task_id": "Mbpp/767"
+    },
+    {
+      "condition": "collection",
+      "position": 31,
+      "prompt_sha256": "3f6b45cdf3c576835537ba1cce2414a28f96b7a82157533ba221807ea2aa6147",
+      "request_sha256": "9794fd185e65b22c3a02da4d131665d6520ac12262f831e5f0d39c1446ec7d55",
+      "task_id": "HumanEval/63"
+    },
+    {
+      "condition": "karpathy",
+      "position": 32,
+      "prompt_sha256": "3f6b45cdf3c576835537ba1cce2414a28f96b7a82157533ba221807ea2aa6147",
+      "request_sha256": "71450d9e9022a799cce8e6fe9c68252a1b7bad60366668e072e4510ec04772d0",
+      "task_id": "HumanEval/63"
+    },
+    {
+      "condition": "default",
+      "position": 33,
+      "prompt_sha256": "3f6b45cdf3c576835537ba1cce2414a28f96b7a82157533ba221807ea2aa6147",
+      "request_sha256": "5a6c92550cc9699bf4082501b2f517a156980b4ff1d76d996cb06d1e1068ecb0",
+      "task_id": "HumanEval/63"
+    },
+    {
+      "condition": "default",
+      "position": 34,
+      "prompt_sha256": "24b7af93a0c11957d014011916dc026b0df800dec492e72acb8ddfbf3e1c4872",
+      "request_sha256": "67590ce21c238e076a5c2ae9a638a1503a6a3cb811118d3a3cc703773e4ea7f8",
+      "task_id": "Mbpp/632"
+    },
+    {
+      "condition": "karpathy",
+      "position": 35,
+      "prompt_sha256": "24b7af93a0c11957d014011916dc026b0df800dec492e72acb8ddfbf3e1c4872",
+      "request_sha256": "fcbafa58e466dea7d6c3d51b7a03832ff971803499117fe75897204dc8028ddb",
+      "task_id": "Mbpp/632"
+    },
+    {
+      "condition": "collection",
+      "position": 36,
+      "prompt_sha256": "24b7af93a0c11957d014011916dc026b0df800dec492e72acb8ddfbf3e1c4872",
+      "request_sha256": "26e140f195d65032057d3c989b68860568ccd8bc80d49883eab3e465af00ee5b",
+      "task_id": "Mbpp/632"
+    },
+    {
+      "condition": "default",
+      "position": 37,
+      "prompt_sha256": "68f3722378473214d80f09420cfa3335984eccd0d4c15a0117985261d22fd01c",
+      "request_sha256": "4e3994081dcaa6a85f70147bc328077b51ad7da201aaf5c22035f1e46caada18",
+      "task_id": "HumanEval/130"
+    },
+    {
+      "condition": "karpathy",
+      "position": 38,
+      "prompt_sha256": "68f3722378473214d80f09420cfa3335984eccd0d4c15a0117985261d22fd01c",
+      "request_sha256": "ef88bfbbbcc77a2d9147eae82abd023226502a8b427c996f5c0edb1ffc1aa80e",
+      "task_id": "HumanEval/130"
+    },
+    {
+      "condition": "collection",
+      "position": 39,
+      "prompt_sha256": "68f3722378473214d80f09420cfa3335984eccd0d4c15a0117985261d22fd01c",
+      "request_sha256": "ec9f8a1c176c4c73169ad4bea87b8875952690044d0922b09e80036e0abc5c8d",
+      "task_id": "HumanEval/130"
+    },
+    {
+      "condition": "default",
+      "position": 40,
+      "prompt_sha256": "839d7d1cdd05e1ce783dc95683ebf76803954e51b9321460409f0e0cfd0f2bb4",
+      "request_sha256": "80fb4e75e58c184802f431e9f4ffee25f0dc19a62fe5c45c0f36de97ba9b179b",
+      "task_id": "Mbpp/586"
+    },
+    {
+      "condition": "collection",
+      "position": 41,
+      "prompt_sha256": "839d7d1cdd05e1ce783dc95683ebf76803954e51b9321460409f0e0cfd0f2bb4",
+      "request_sha256": "8b06f8617aab34e4a00a240e03654ede95808396924eaf5153fd1e041211e33d",
+      "task_id": "Mbpp/586"
+    },
+    {
+      "condition": "karpathy",
+      "position": 42,
+      "prompt_sha256": "839d7d1cdd05e1ce783dc95683ebf76803954e51b9321460409f0e0cfd0f2bb4",
+      "request_sha256": "95742ed1cc7994484512bdf22d4c5a5a166360abed03851da4e1f48abc715103",
+      "task_id": "Mbpp/586"
+    },
+    {
+      "condition": "default",
+      "position": 43,
+      "prompt_sha256": "b9449a0c09f62a6c759895e7539a750fab0bbf8c41f40c6ce7b077d4786e989f",
+      "request_sha256": "e4ab91b0e56879798ead8e9d0976835af2c13b9f2653c547f699dfba5c5a9a17",
+      "task_id": "HumanEval/152"
+    },
+    {
+      "condition": "collection",
+      "position": 44,
+      "prompt_sha256": "b9449a0c09f62a6c759895e7539a750fab0bbf8c41f40c6ce7b077d4786e989f",
+      "request_sha256": "95ddfa3a55615f342ddf21208e9e5c16c3d2cbcb92eaa9d1bc29c23abfea1839",
+      "task_id": "HumanEval/152"
+    },
+    {
+      "condition": "karpathy",
+      "position": 45,
+      "prompt_sha256": "b9449a0c09f62a6c759895e7539a750fab0bbf8c41f40c6ce7b077d4786e989f",
+      "request_sha256": "be1e398f080cb6a7ee9c89c75ef55e5d873d3a9982916d0cf323680e2b135adb",
+      "task_id": "HumanEval/152"
+    },
+    {
+      "condition": "karpathy",
+      "position": 46,
+      "prompt_sha256": "fb83956a761f661505cc78bf5e4247364623fb48b3c4bd596520a397dc7bada4",
+      "request_sha256": "bc6f239c7be8609e38b26acbe8ba4916596ac74971db4d32cd99748cdd56fbd7",
+      "task_id": "Mbpp/140"
+    },
+    {
+      "condition": "default",
+      "position": 47,
+      "prompt_sha256": "fb83956a761f661505cc78bf5e4247364623fb48b3c4bd596520a397dc7bada4",
+      "request_sha256": "56b38c7507e1d71e3dbdf2fba1f082b7e92d6b0c457596c247a3ecbd6130d0d8",
+      "task_id": "Mbpp/140"
+    },
+    {
+      "condition": "collection",
+      "position": 48,
+      "prompt_sha256": "fb83956a761f661505cc78bf5e4247364623fb48b3c4bd596520a397dc7bada4",
+      "request_sha256": "238ae767de9bfbc46541b055b227b707cbba21330ae97861bcdd283f8e62cfe8",
+      "task_id": "Mbpp/140"
+    },
+    {
+      "condition": "karpathy",
+      "position": 49,
+      "prompt_sha256": "3ae7e8bd32a483624eaf7543bf375fec87e33e448f4c417e879a21a04dd0dba6",
+      "request_sha256": "5cb9227ef608706401da101aa7b0f9991fd976991e024c6d40a126abbee2cdc2",
+      "task_id": "HumanEval/110"
+    },
+    {
+      "condition": "default",
+      "position": 50,
+      "prompt_sha256": "3ae7e8bd32a483624eaf7543bf375fec87e33e448f4c417e879a21a04dd0dba6",
+      "request_sha256": "be6af430c3f58fb961ef1e5b92befed695bc1a6300f68fc5f31afb70e1ce5544",
+      "task_id": "HumanEval/110"
+    },
+    {
+      "condition": "collection",
+      "position": 51,
+      "prompt_sha256": "3ae7e8bd32a483624eaf7543bf375fec87e33e448f4c417e879a21a04dd0dba6",
+      "request_sha256": "e9d156fcf902f4b45a48bf087b537f01aa969ef7e5fa2e830c4828fd096ad33a",
+      "task_id": "HumanEval/110"
+    },
+    {
+      "condition": "karpathy",
+      "position": 52,
+      "prompt_sha256": "b6779271937f41c56070f224420644dc79da5a5170809ec6ba1dff42ec3266c8",
+      "request_sha256": "5adb57c865c6f6dddcfe9caa15ca78f05626648f130926e85da34c3398f1941a",
+      "task_id": "Mbpp/265"
+    },
+    {
+      "condition": "collection",
+      "position": 53,
+      "prompt_sha256": "b6779271937f41c56070f224420644dc79da5a5170809ec6ba1dff42ec3266c8",
+      "request_sha256": "58a3e724834ada314b04b25715eb8470ad1c77f45c3f35fd162a08b396a4584b",
+      "task_id": "Mbpp/265"
+    },
+    {
+      "condition": "default",
+      "position": 54,
+      "prompt_sha256": "b6779271937f41c56070f224420644dc79da5a5170809ec6ba1dff42ec3266c8",
+      "request_sha256": "5f0fe5a95e54daaee040bab21599a7dde2600b15267eaa21b585813ea6d91a1c",
+      "task_id": "Mbpp/265"
+    },
+    {
+      "condition": "karpathy",
+      "position": 55,
+      "prompt_sha256": "9662ed6743a83d0c34963151a98c5cdc9d33053cf3b26212adb7ff8abf9e3617",
+      "request_sha256": "01f5c3451e8e488065968d048f61f48a187ec99e7f9685c06069df4716c0b7ad",
+      "task_id": "HumanEval/74"
+    },
+    {
+      "condition": "collection",
+      "position": 56,
+      "prompt_sha256": "9662ed6743a83d0c34963151a98c5cdc9d33053cf3b26212adb7ff8abf9e3617",
+      "request_sha256": "f68594b2eb6be374d841883d9a6a1b0dd2659b0a4a587c5410fda62052fa354d",
+      "task_id": "HumanEval/74"
+    },
+    {
+      "condition": "default",
+      "position": 57,
+      "prompt_sha256": "9662ed6743a83d0c34963151a98c5cdc9d33053cf3b26212adb7ff8abf9e3617",
+      "request_sha256": "c656c0ac96e5ff000930df2bf9487b70aeec7b3ab25bdb75cab8aaeb88f61d89",
+      "task_id": "HumanEval/74"
+    },
+    {
+      "condition": "collection",
+      "position": 58,
+      "prompt_sha256": "dbc5b4f5ebd9e90a0f64255f8e0b1330df30b5f0e5fee484a41ac14433476e1b",
+      "request_sha256": "fdb3e9486860a6a576bd3c2ffc8b0a7e4c4d8ab400231aa6c06eac355c90c004",
+      "task_id": "Mbpp/439"
+    },
+    {
+      "condition": "default",
+      "position": 59,
+      "prompt_sha256": "dbc5b4f5ebd9e90a0f64255f8e0b1330df30b5f0e5fee484a41ac14433476e1b",
+      "request_sha256": "9af216a871f191791a31b092215940f201b516ac04c6014b8febc7625cd6aebe",
+      "task_id": "Mbpp/439"
+    },
+    {
+      "condition": "karpathy",
+      "position": 60,
+      "prompt_sha256": "dbc5b4f5ebd9e90a0f64255f8e0b1330df30b5f0e5fee484a41ac14433476e1b",
+      "request_sha256": "fdf050c644f7ecc245b510f8811172931f7d261892cb72bc5a1a843faeea7f12",
+      "task_id": "Mbpp/439"
+    },
+    {
+      "condition": "collection",
+      "position": 61,
+      "prompt_sha256": "b7bde40423debe285816bdcee858624a7ded823a414e8cf0e71d1185fc6cdb32",
+      "request_sha256": "3b9710e49b40178a9d350022849850cb3edd67d9ea02e4d5c60c901e4775bb7f",
+      "task_id": "HumanEval/22"
+    },
+    {
+      "condition": "default",
+      "position": 62,
+      "prompt_sha256": "b7bde40423debe285816bdcee858624a7ded823a414e8cf0e71d1185fc6cdb32",
+      "request_sha256": "36bec748cb54483696c093404f01bddc074fd621dbd36e02b1d7d4631a2b1d04",
+      "task_id": "HumanEval/22"
+    },
+    {
+      "condition": "karpathy",
+      "position": 63,
+      "prompt_sha256": "b7bde40423debe285816bdcee858624a7ded823a414e8cf0e71d1185fc6cdb32",
+      "request_sha256": "3135547ea62c3f84a507bec52ae63cf8b94f99b15e9a7dff99d444de3584b855",
+      "task_id": "HumanEval/22"
+    },
+    {
+      "condition": "collection",
+      "position": 64,
+      "prompt_sha256": "e91d5ed8d85de650411358b14b47e6388dd048dda7e54a2f9753372ac7bcdd77",
+      "request_sha256": "563446b925233fd98fc4eb461490967bd9cb794f21c769c4a323b81b7f8241b5",
+      "task_id": "Mbpp/629"
+    },
+    {
+      "condition": "karpathy",
+      "position": 65,
+      "prompt_sha256": "e91d5ed8d85de650411358b14b47e6388dd048dda7e54a2f9753372ac7bcdd77",
+      "request_sha256": "e1ea4e041de653562c520b22f151b724a9264f0a6726b468a4bfc3d21f173021",
+      "task_id": "Mbpp/629"
+    },
+    {
+      "condition": "default",
+      "position": 66,
+      "prompt_sha256": "e91d5ed8d85de650411358b14b47e6388dd048dda7e54a2f9753372ac7bcdd77",
+      "request_sha256": "73e59d6cd8e2f7908b1e91bf4ffd8f4f28d7756d0d13de8e5f5046ca5222d628",
+      "task_id": "Mbpp/629"
+    },
+    {
+      "condition": "collection",
+      "position": 67,
+      "prompt_sha256": "1c6ca165f1b5548225ce755ffb9fe188813105f3eac8cfb3f515326db7f25812",
+      "request_sha256": "3c2e7f11905dfbbc03fc332e855dd11bcdaf4d3fd60c7f55ac1e33f6db7467c4",
+      "task_id": "HumanEval/94"
+    },
+    {
+      "condition": "karpathy",
+      "position": 68,
+      "prompt_sha256": "1c6ca165f1b5548225ce755ffb9fe188813105f3eac8cfb3f515326db7f25812",
+      "request_sha256": "f525a35027a883f3dbbeb2dbdc250778cac4f470b8a633547c097a8ff8236b90",
+      "task_id": "HumanEval/94"
+    },
+    {
+      "condition": "default",
+      "position": 69,
+      "prompt_sha256": "1c6ca165f1b5548225ce755ffb9fe188813105f3eac8cfb3f515326db7f25812",
+      "request_sha256": "bcab14676eb258124d47ac6fc445f110a63412e80fe1e899d3007e0ac9c282e9",
+      "task_id": "HumanEval/94"
+    },
+    {
+      "condition": "default",
+      "position": 70,
+      "prompt_sha256": "2b059a1761e978c9de80ed18b6265f1398fd90daa49e04dba9b9e0e1dbdcc4f5",
+      "request_sha256": "ea6abf832b873829c81befd8baceeb3b621c0db1e9af18d9e1f71cb5a289e86e",
+      "task_id": "Mbpp/424"
+    },
+    {
+      "condition": "karpathy",
+      "position": 71,
+      "prompt_sha256": "2b059a1761e978c9de80ed18b6265f1398fd90daa49e04dba9b9e0e1dbdcc4f5",
+      "request_sha256": "ecb5da930bf94227ed1efe48f03abc4581860613592f37a6553c7ac9dc061513",
+      "task_id": "Mbpp/424"
+    },
+    {
+      "condition": "collection",
+      "position": 72,
+      "prompt_sha256": "2b059a1761e978c9de80ed18b6265f1398fd90daa49e04dba9b9e0e1dbdcc4f5",
+      "request_sha256": "f96778a8f8774b483ac81eed147883eb9e54ada9ff4d2e6b3aa70a6cd7f2e591",
+      "task_id": "Mbpp/424"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Public sequence-related prompts, 12 per dataset. All six condition orders twice per dataset. One local model without tools. No hidden or agent transfer claim.",
+  "scripts": {
+    "_evalplus_pilot.py": "82d8f2b94b257452a1e8d751c7a7858abcc4898f28d865a042e94c15e450b9c8",
+    "_evalplus_worker.py": "1ce12245030fc046c13e3249dfb0138c165a608742e1bb2851678e5655f79833",
+    "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1",
+    "_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b"
+  },
+  "secondary": "Also report base-only successes, token use and output limits. No speed or superiority inference from this small public development sample.",
+  "skill": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+  "source": "06a5cc5be8640bae172382ed227b9805abc9fbc1",
+  "stream": false,
+  "system": "You are a Python coding agent. You have one response and no tools.",
+  "think": false,
+  "timeout_seconds": 225,
+  "transport_sha256": "1276c9bf4a46d7178d07f23882e62f885cd9927e5c1cf9f2aeb130cd34eafac7",
+  "user_prefix": "Implement the requested Python function in a complete module, including necessary imports. Return only Python source, without markdown or explanation.\n\n",
+  "wheels": {
+    "evalplus-0.3.1-py3-none-any.whl": "cd601debb67419113d10ac5c3317689d847f27de5d8cf3837975f3cab571b75d",
+    "numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "c48960d420e90cf305cb1fde0d4e6082cc90512cda87a9acf0b6e04e91cf4abe",
+    "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9"
+  }
+}

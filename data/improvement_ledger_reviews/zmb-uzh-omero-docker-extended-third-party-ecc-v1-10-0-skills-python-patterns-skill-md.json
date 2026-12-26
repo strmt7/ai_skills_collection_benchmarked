@@ -39,14 +39,40 @@
         },
         {
           "path": "included/improved/skills/python-ordered-work/SKILL.md",
-          "sha256": "a47fb6de17859180d9da2727d204824840858479497b0592585f83891ee1ef7c"
+          "sha256": "afc01c855d042e02f8656a2b16acae46cc06de558d2b879a869b73797e32ae47"
         },
         {
           "path": "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
           "sha256": "04d284c5d51ca5cb8141b158f8aa84acfdfad96074ae02c9efeebf8b9970354b"
+        },
+        {
+          "path": "included/improved/skills/python-ordered-work/references/ordered-streams.md",
+          "sha256": "d9923d68d78a68d198ea2c29ed835bb1ff4ead2dbb9d95580f8a11ee72eea1a2"
         }
       ],
       "status": "complete"
+    },
+    "evaluation": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-26/evalplus-sequences/plan.json",
+          "sha256": "65b52a82870e168728ffeac895ef9ff0cd28387dd669be4986d04560c196f9cb"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/evalplus-sequences/observations.json",
+          "sha256": "3231cc358cbf1cab14ff8b4957ea0876423435e7ea9b9c249054d11feb71d843"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/evalplus-sequences/extraction-plan.json",
+          "sha256": "770d24dce2aa4ae895f638a0e7e9e497ae0bf132d0b6f6e9703699ebe3fb6ece"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/evalplus-sequences/extracted.json",
+          "sha256": "acf05e7d8556cb9a8d4c36614a18af5c2e5646f0b09547a6afb3758baa3d60a2"
+        }
+      ],
+      "disposition": "The longer guide was tested on 24 public EvalPlus development tasks. It did not improve on default. The new entrypoint and conditional reference need a separate comparison. The examples test functionality only."
     }
   },
   "schema_version": 1,

@@ -7090,6 +7090,7 @@
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "docs/agent-trial-protocol.md",
         "docs/development-handoff.md",
         "docs/improvement-plan.md",
@@ -7097,6 +7098,7 @@
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
+        "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "tests/test_azure_pipeline_sequence_preflight.py",
         "tests/test_improved_skills.py",
@@ -8280,6 +8282,7 @@
         "sha256": "2599c6aa0aa4cd8d72eda6d5943afc3554964f8ee509bb303c35e8670943fdea"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "docs/recognized-skill-benchmarks.md",
         "tests/test_summarize_testeval_pilot.py",
@@ -8299,6 +8302,16 @@
         "tests/test_summarize_testeval_pilot.py",
         "tools/collect_testeval_submission.py",
         "tools/summarize_testeval_pilot.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/testeval-feedback/review.json",
+        "sha256": "a903470e10f2b1acedd6990fa709ecef5df7f359f74e5b558c5bd2e254bbb30d"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/recognized-skill-benchmarks.md"
       ]
     }
   ]

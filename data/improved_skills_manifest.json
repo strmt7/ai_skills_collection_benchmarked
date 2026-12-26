@@ -892,11 +892,12 @@
       "original_path": "included/improved/skills/python-ordered-work/provenance/original-SKILL.md",
       "original_raw_sha256": "df0c0abbbd0e6a01811d1b1d10d8fa7a8a19ce73afdc9432d24843f62649cdd2",
       "overlay_path": "included/improved/skills/python-ordered-work",
-      "overlay_sha256": "a47fb6de17859180d9da2727d204824840858479497b0592585f83891ee1ef7c",
+      "overlay_sha256": "afc01c855d042e02f8656a2b16acae46cc06de558d2b879a869b73797e32ae47",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        "SKILL.md": "a47fb6de17859180d9da2727d204824840858479497b0592585f83891ee1ef7c",
+        "SKILL.md": "afc01c855d042e02f8656a2b16acae46cc06de558d2b879a869b73797e32ae47",
         "provenance/original-SKILL.md": "df0c0abbbd0e6a01811d1b1d10d8fa7a8a19ce73afdc9432d24843f62649cdd2",
+        "references/ordered-streams.md": "d9923d68d78a68d198ea2c29ed835bb1ff4ead2dbb9d95580f8a11ee72eea1a2",
         "scripts/ordered_window.py": "04d284c5d51ca5cb8141b158f8aa84acfdfad96074ae02c9efeebf8b9970354b"
       },
       "performance_status": "unbenchmarked",

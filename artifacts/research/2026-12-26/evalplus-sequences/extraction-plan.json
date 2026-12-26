@@ -1,0 +1,18 @@
+{
+  "ledger_sha256": "943216e93dacd0e4fc723620dd7033cf4b5eb56ba92787393f8494193b770ca4",
+  "plan_sha256": "fca3c194026a380d2cf71a7cba5c5932d1ac881dd7e82cb768c0eb38d5587494",
+  "grading": {
+    "_evalplus_pilot.py": "82d8f2b94b257452a1e8d751c7a7858abcc4898f28d865a042e94c15e450b9c8",
+    "_evalplus_worker.py": "1ce12245030fc046c13e3249dfb0138c165a608742e1bb2851678e5655f79833",
+    "_native_benchmark_runtime.py": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "_windows_trial_process.py": "6e034f951b2c9b2e3b7efae0f994a6d1c8bbb682438323dedc34f23634c4a20b",
+    "_trial_transcript.py": "8b3180fe773e8839d56906edc606a21568425a06b284b0e5a38e649d0db6eff1"
+  },
+  "parsers": {
+    "tree_sitter-0.27.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl": "691f917b6e8d4273cfb7756bdf96ced872bca99cfd0b93563c13177effe1ddc6",
+    "tree_sitter_python-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": "86f118e5eecad616ecdb81d171a36dde9bef5a0b21ed71ea9c3e390813c3baf5"
+  },
+  "extractor_sha256": "d37f67bf6039939e5ce32224fb079b711c48cb9c5c6c0b4b350b6e9206d2f2d1",
+  "transport_sha256": "300a1dd9df9f3ef5efa9a7ee8b014e43e56148b031c178304bf611b01e2869aa",
+  "analysis": "Post hoc delivery diagnostic. Apply EvalPlus 0.3.1 sanitize to every existing reply with its publisher entry point, then rerun the same grader on all 72. No manual edits, selective replacements, new inference or best-of scoring. Preserve the primary raw grades."
+}

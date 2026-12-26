@@ -13,6 +13,12 @@ tested the two packaged guides and shorter drafts on one exposed task.
 Neither draft met its advancement rule. Verify skill IDs against the actual
 requests before inference. Exclude this task from confirmatory samples.
 
+The [EvalPlus pilot](evalplus.md) compared Python guidance on two public
+sequence-processing subsets. The longer guide showed no advantage. Verify the
+shorter revision on new tasks before drawing conclusions. Freeze the
+delivery format before inference and report raw and publisher-extracted
+answers separately.
+
 The [second TestEval pilot](recognized-skill-benchmarks.md#how-did-the-revised-guide-perform-on-fresh-tasks)
 found no fault-detection advantage on 12 fresh public tasks. The revised
 guide used more total tokens than either control. Both pilot cohorts are now

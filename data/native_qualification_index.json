@@ -3114,7 +3114,6 @@
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-explain-this-pr-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-show-hn-writer-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md.json",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "docs/README.md",
         "docs/agent-tool-reference.md",
@@ -3809,7 +3808,6 @@
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "included/improved/skills/paired-api-regression/SKILL.md",
         "included/improved/skills/pytest-required-cases/SKILL.md",
-        "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/repository-conventions-current/SKILL.md",
         "included/improved/skills/show-hn-readiness/SKILL.md",
         "included/improved/skills/support-account-brief/SKILL.md",
@@ -5011,7 +5009,6 @@
       },
       "sources": [
         "AGENTS.md",
-        "data/improved_skills_manifest.json",
         "docs/development.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "tests/test_collect_testeval_reply.py",
@@ -5040,8 +5037,6 @@
       },
       "sources": [
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
-        "docs/development-status.md",
-        "docs/recognized-skill-benchmarks.md",
         "docs/testeval-reference-feedback.md",
         "tests/test_observe_testeval_reference.py",
         "tests/test_summarize_testeval_pilot.py",
@@ -5049,7 +5044,29 @@
         "tools/observe_testeval_reference.py",
         "tools/summarize_testeval_pilot.py"
       ]
+    },
+    {
+      "id": "evalplus-sequences",
+      "review": {
+        "path": "artifacts/research/2026-12-26/evalplus-sequences/review.json",
+        "sha256": "66c17ce0cb0813e78caa20a160c12475f92bfb27d6426c99a90dd7b44a5c9bfe"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+        "docs/development-status.md",
+        "docs/evalplus.md",
+        "docs/recognized-skill-benchmarks.md",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/python-ordered-work/references/ordered-streams.md",
+        "tests/test_evalplus_pilot.py",
+        "tools/_evalplus_extract_worker.py",
+        "tools/_evalplus_extraction.py",
+        "tools/_evalplus_pilot.py",
+        "tools/_evalplus_worker.py",
+        "tools/evalplus_pilot.py"
+      ]
     }
   ],
-  "history_sha256": "a477538b41c5601274a69f250c5a0f38230a9ad8a71d97053fe8199fe55459a2"
+  "history_sha256": "65634b474f1ced41a817db29e36e5d05cff301ddf2c0136baf7eeb206a70389a"
 }

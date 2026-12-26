@@ -1,8 +1,16 @@
 # External skill benchmark investigation
 
-The repository already registers SkillsBench and SWE-Skills-Bench. Their existing
-adapters test repository resolution and metric descriptions. They do not execute
-tasks or establish skill efficacy. Keep these evidence classes separate.
+Start with the results for the kind of work you want to measure.
+
+| Work | Evidence | Scope |
+| --- | --- | --- |
+| Python functions | [HumanEval+ and MBPP+](evalplus.md) | Paired single-response comparison on public subsets |
+| Test generation | [TestEval](#testeval-for-python-test-generation) | Two public cohorts and [one revision opportunity](testeval-reference-feedback.md) |
+| Project tasks | [SkillsBench](research-skillsbench-native.md) | One exposed task with the publisher verifier |
+| Repository changes | [SWE-Skills-Bench](#swe-skills-bench-and-its-public-results) | Frozen cohort and execution prerequisites |
+
+A registered adapter or a successful reference control alone does not
+establish an improvement in agent performance.
 
 ## SkillsBench: primary integration candidate
 
@@ -345,6 +353,20 @@ manifest after the copies pass. Ollama updates blob timestamps when deriving
 models, so use the staged store for that operation. The live isolation control
 reproduced both derived model identities while preserving the shared weight's
 file identity, byte count and modification time.
+
+## Additional editing and library benchmarks
+
+[Aider Polyglot](https://aider.chat/2024/12/21/polyglot.html) tests edits
+across six languages. The [pinned inventory](https://github.com/Aider-AI/polyglot-benchmark/tree/7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f)
+contains 225 exercises, including 34 in Python. Use the same editing format,
+test feedback, retry limit and language runtimes for all conditions. Report
+first-attempt success separately from eventual success.
+
+[BigCodeBench](https://github.com/bigcode-project/bigcodebench/tree/09dd993f46c3fbf3a799465bb96d524edcb0b199)
+tests function generation with library calls. Keep the 1,140-task full set
+and 148-task Hard subset separate. Pin the Complete or Instruct prompt
+format and qualify the publisher dependencies and evaluator on the same
+image before comparing guides. Neither inventory is a measured result.
 
 ## Do not rely on benchmark reputation alone
 

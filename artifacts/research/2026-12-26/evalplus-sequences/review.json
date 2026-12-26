@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "345ac7e1cebb9e18a4e6352616358e36d2801e234d06f7adff696ffd4c9762e8"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+      "sha256": "31b2d234f47819f403a5ba2baf4d7e57a3acecbca58bbb3511374ac04e4268bf"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "c91d301df7be7cc83d925cea421426b2155eb127e473489f6e60616dc8b58160"
+    },
+    {
+      "path": "docs/evalplus.md",
+      "sha256": "0af8bbf337a8276020c7e0711d83dbfbb0589c77444a3511eaf493ab56f3eeea"
+    },
+    {
+      "path": "docs/recognized-skill-benchmarks.md",
+      "sha256": "4cd84f8cfb259acd1ab985d6e9c2a4360f39efd8452f13baaea0426182f0a941"
+    },
+    {
+      "path": "included/improved/skills/python-ordered-work/SKILL.md",
+      "sha256": "afc01c855d042e02f8656a2b16acae46cc06de558d2b879a869b73797e32ae47"
+    },
+    {
+      "path": "included/improved/skills/python-ordered-work/references/ordered-streams.md",
+      "sha256": "d9923d68d78a68d198ea2c29ed835bb1ff4ead2dbb9d95580f8a11ee72eea1a2"
+    },
+    {
+      "path": "tests/test_evalplus_pilot.py",
+      "sha256": "80a6a343cb947c0f6d20b1ed7e1e7ee66e41ec07c6cc4332d750420c0c88d98f"
+    },
+    {
+      "path": "tools/_evalplus_extract_worker.py",
+      "sha256": "d37f67bf6039939e5ce32224fb079b711c48cb9c5c6c0b4b350b6e9206d2f2d1"
+    },
+    {
+      "path": "tools/_evalplus_extraction.py",
+      "sha256": "300a1dd9df9f3ef5efa9a7ee8b014e43e56148b031c178304bf611b01e2869aa"
+    },
+    {
+      "path": "tools/_evalplus_pilot.py",
+      "sha256": "82d8f2b94b257452a1e8d751c7a7858abcc4898f28d865a042e94c15e450b9c8"
+    },
+    {
+      "path": "tools/_evalplus_worker.py",
+      "sha256": "1ce12245030fc046c13e3249dfb0138c165a608742e1bb2851678e5655f79833"
+    },
+    {
+      "path": "tools/evalplus_pilot.py",
+      "sha256": "a3f07acfb5c3a0bc6573f1b9d3ac697fc0058c144854d3f4e05aa12a2dfdfd00"
+    }
+  ],
+  "artifacts": {
+    "plan.json": "65b52a82870e168728ffeac895ef9ff0cd28387dd669be4986d04560c196f9cb",
+    "observations.json": "3231cc358cbf1cab14ff8b4957ea0876423435e7ea9b9c249054d11feb71d843",
+    "extracted.json": "acf05e7d8556cb9a8d4c36614a18af5c2e5646f0b09547a6afb3758baa3d60a2",
+    "extraction-plan.json": "770d24dce2aa4ae895f638a0e7e9e497ae0bf132d0b6f6e9703699ebe3fb6ece"
+  },
+  "previous_revision": "06a5cc5be8640bae172382ed227b9805abc9fbc1",
+  "model_invocations": 72,
+  "checks": [
+    "Verified the pinned 0.3.1 wheel and two full publisher archives. Ran 24 original reference controls and four negative controls including empty responses. Both splits returned the expected statuses on all 28. Verified two additional integration probes. Froze the 72 request digests before inference and checked isolation, the model identity and the independent response collector.",
+    "Reconciled the original provider responses with all frozen requests, solution digests, token counts, native outputs and closed leases. Matched the committed guide and pinned Karpathy control. Retained all length-limited replies and evaluated unmodified modules as the primary endpoint.",
+    "After observing delivery problems, separately froze a diagnostic using the publisher sanitizer on every existing response. Checked four extraction fixtures, then bound all 72 additional grades to the original submissions. Verified 176 closed container leases across both workflows, including qualification.",
+    "Rebuilt the requests from the measured Git revision. Recomputed the denominators and comparisons independently. Rechecked the shorter entrypoint, conditional reference, unchanged ordered-window example and updated package digests separately from the measured guide."
+  ],
+  "scope": "Two public EvalPlus development subsets, a single local model with no tools. The input guide is the committed version in the plan. The revised guide is unmeasured. These results cannot establish interactive agent capability or broad improvements."
+}
