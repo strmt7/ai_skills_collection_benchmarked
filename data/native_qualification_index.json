@@ -5197,8 +5197,7 @@
       },
       "sources": [
         "tests/test_muse_ifeval.py",
-        "tests/test_verify_muse_inputs.py",
-        "tools/verify_muse_inputs.py"
+        "tests/test_verify_muse_inputs.py"
       ]
     },
     {
@@ -5224,17 +5223,31 @@
         "artifacts/research/2026-12-26/muse-isolation/cache.json",
         "docs/benchmark-validity.md",
         "docs/development-status.md",
-        "docs/muse-benchmarks.md",
         "docs/muse-comparison.svg",
         "tests/test_audit_muse_isolation.py",
-        "tests/test_muse_aime.py",
         "tests/test_muse_scorecard.py",
         "tools/_muse_pair.py",
+        "tools/muse_scorecard.py"
+      ]
+    },
+    {
+      "id": "muse-aime26-plan",
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-aime26-plan/review.json",
+        "sha256": "bfaa8ca4a44ed3a85e12a74267bfaaa91c10650d127faa39d1226af04310fb24"
+      },
+      "sources": [
+        "docs/muse-aime-2026.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_aime.py",
+        "tests/test_muse_aime_isolation.py",
+        "tests/test_paired_randomization.py",
+        "tools/_paired_randomization.py",
         "tools/audit_muse_isolation.py",
         "tools/muse_aime.py",
-        "tools/muse_scorecard.py"
+        "tools/verify_muse_inputs.py"
       ]
     }
   ],
-  "history_sha256": "089e9ff2bd45dc73775ae007ef81b55fad6248c4bd176e3b8aff6b7e235cd9d9"
+  "history_sha256": "c23229fd63fa798571797c1015794756fc554f11632867166c6281c7c92cec0e"
 }

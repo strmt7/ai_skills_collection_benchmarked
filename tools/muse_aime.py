@@ -1,4 +1,4 @@
-"""Freeze and replay the entire EleutherAI aime25 test split for a paired local Muse study."""
+"""Freeze and replay paired Muse studies on the complete math-ai 2025 and MathArena 2026 AIME splits."""
 
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ from _muse_pair import (
     save,
     sha256,
 )
+from _paired_randomization import balanced_test
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
 from muse_reasoning import SKILL
@@ -38,6 +39,11 @@ FILES = {
     "utils.py": "e5072ebf08479745698bec6cfa103faa4f3ac5764db09bcbe760953227f9082b",
 }
 GUIDE = "691ac03b4605be4045f2776045ce4abe855b7b4aa0e2d33940cd3436b68e4f33"
+AIME26_DATASET = "d61f486805306e6e6b5913504c07763a99e1b112"
+AIME26_SHA256 = "16af8ab3685579570b803b34eafe165ebe964335d67be07e78590f9e054bd4cb"
+FORMAT = "Return only the final integer in ASCII digits with no leading zeros, explanation or markup."
+# One uniform draw of 15 zero-based positions without replacement, frozen before inference.
+GUIDED_FIRST = (0, 3, 5, 6, 8, 9, 10, 14, 18, 19, 20, 21, 22, 23, 24)
 SIZE = 30
 Score = Callable[[dict[str, Any], list[str]], dict[str, int]]
 
@@ -80,14 +86,45 @@ def prompts(config: bytes, rows: list[dict[str, Any]]) -> list[str]:
     return [template.replace("{{problem}}", r["problem"]) for r in rows]
 
 
-def campaign(tasks: list[str], guide: bytes, model: str) -> tuple[dict[str, Any], list[bytes]]:
-    if len(tasks) != SIZE or sha256(guide) != GUIDE:
-        raise ValueError("Unexpected split or guide")
+def sources(study: str) -> tuple[str, str, dict[str, str]]:
+    if study == "aime25":
+        return "test.jsonl", DATASET, FILES
+    if study == "aime26":
+        return (
+            "aime2026.jsonl",
+            AIME26_DATASET,
+            {
+                "aime2026.jsonl": AIME26_SHA256,
+                "aime25.yaml": FILES["aime25.yaml"],
+                "utils.py": FILES["utils.py"],
+            },
+        )
+    raise ValueError("Unknown study")
+
+
+def assignments(study: str, tasks: list[str]) -> list[tuple[str, bool]]:
+    """Keep the original prompt and order for 2025. Only 2026 uses balanced randomization."""
+    if len(tasks) != SIZE:
+        raise ValueError("Unexpected task count")
+    if study == "aime25":
+        return [(task, bool(i % 2)) for i, task in enumerate(tasks)]
+    marker = "\nAnswer:"
+    if study != "aime26" or not all(task.endswith(marker) for task in tasks):
+        raise ValueError("Unexpected delivery template")
+    return [(task.removesuffix(marker) + "\n" + FORMAT + marker, i in GUIDED_FIRST) for i, task in enumerate(tasks)]
+
+
+def campaign(
+    tasks: list[str], guide: bytes, model: str, *, study: str = "aime25"
+) -> tuple[dict[str, Any], list[bytes]]:
+    if sha256(guide) != GUIDE:
+        raise ValueError("Unexpected guide")
     settings = options(model)
+    _, revision, files = sources(study)
     schedule = []
     requests = []
-    for i, prompt in enumerate(tasks):
-        for arm in ARMS if i % 2 == 0 else ARMS[::-1]:
+    for i, (prompt, guided_first) in enumerate(assignments(study, tasks)):
+        for arm in ARMS[::-1] if guided_first else ARMS:
             body = guide.decode() + "\n\n" + prompt if arm == "collection" else prompt
             request = encode({**settings, "messages": [{"role": "user", "content": body}]})
             requests.append(request)
@@ -95,10 +132,11 @@ def campaign(tasks: list[str], guide: bytes, model: str) -> tuple[dict[str, Any]
     return {
         "schema_version": 1,
         "scope": "public_development",
-        "task": "aime25",
-        "dataset_revision": DATASET,
+        "task": study,
+        "dataset_revision": revision,
         "harness_revision": HARNESS,
-        "files": FILES,
+        "files": files,
+        **({"format_instruction": FORMAT, "guided_first_rows": list(GUIDED_FIRST)} if study == "aime26" else {}),
         "guide_sha256": GUIDE,
         "skill": SKILL.parent.name,
         "options": settings,
@@ -122,21 +160,40 @@ def summarize(
     pairs: list[Pair] = [{} for _ in rows]
     usage = {a: Counter(prompt_tokens=0, generated_tokens=0, truncated=0) for a in ARMS}
     grades = []
+    compliant = []
+    literal = []
     for slot in plan["schedule"]:
         arm, i = slot["condition"], slot["row"]
         text, meta = completion(replies[slot["position"]])
-        passed = grade(score, rows[i], text.decode())
+        answer = text.decode()
+        passed = grade(score, rows[i], answer)
         pairs[i][arm] = {"exact": passed}
         grades.append(passed)
+        if plan["task"] == "aime26":
+            compliant.append(re.fullmatch(r"0|[1-9][0-9]*", answer.strip()) is not None)
+            literal.append(answer.strip() == str(rows[i]["answer"]))
+            pairs[i][arm].update(format=compliant[-1], literal=literal[-1])
         for k in ("prompt_tokens", "generated_tokens"):
             usage[arm][k] += meta[k]
         usage[arm]["truncated"] += meta["finish_reason"] == "length"
-    return {
+    result: dict[str, Any] = {
         "plan_sha256": sha256(encode(plan)),
         "grades_in_assignment_order": grades,
         "exact_match": compare(pairs, "exact"),
         "usage": usage,
     }
+    if plan["task"] == "aime26":
+        result["randomization"] = balanced_test(
+            list(zip(grades[::2], grades[1::2], strict=True)),
+            [slot["condition"] == "collection" for slot in plan["schedule"][::2]],
+        )
+        result["delivery"] = {
+            "format_compliant": compliant,
+            "literal_correct": literal,
+            "format": compare(pairs, "format"),
+            "literal": compare(pairs, "literal"),
+        }
+    return result
 
 
 def format_checks(rows: list[dict[str, Any]], replies: dict[int, bytes], grades: list[bool]) -> dict[str, list[bool]]:
@@ -153,8 +210,9 @@ def format_checks(rows: list[dict[str, Any]], replies: dict[int, bytes], grades:
 
 
 def run(args: argparse.Namespace) -> dict[str, Any]:
-    assets = {k: pinned(args.assets / k, v) for k, v in FILES.items()}
-    rows = frame(assets["test.jsonl"])
+    dataset, _, files = sources(args.study)
+    assets = {k: pinned(args.assets / k, v) for k, v in files.items()}
+    rows = frame(assets[dataset])
     tasks = prompts(assets["aime25.yaml"], rows)
     guide = pinned(SKILL, GUIDE)
     score = publisher(assets["utils.py"])
@@ -162,10 +220,10 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         if not grade(score, row, str(row["answer"])) or grade(score, row, ""):
             raise ValueError("Scorer control failed")
     if args.action == "freeze":
-        plan, requests = campaign(tasks, guide, read_model(args.model_file))
+        plan, requests = campaign(tasks, guide, read_model(args.model_file), study=args.study)
         return save(plan, requests, args.directory)
     raw = pinned(args.directory / "plan.json", args.plan_sha256)
-    plan, requests = campaign(tasks, guide, strict_json(raw)["options"]["model"])
+    plan, requests = campaign(tasks, guide, strict_json(raw)["options"]["model"], study=args.study)
     if encode(plan) != raw:
         raise ValueError("Plan mismatch")
     tracking = args.action == "progress"
@@ -180,6 +238,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
+    parser.add_argument("--study", choices=("aime25", "aime26"), default="aime25")
     parser.add_argument("--assets", required=True, type=Path)
     parser.add_argument("--directory", required=True, type=Path)
     modes = parser.add_subparsers(dest="action", required=True)

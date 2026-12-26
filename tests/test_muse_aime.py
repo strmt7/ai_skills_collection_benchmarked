@@ -34,6 +34,12 @@ def frozen(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[str]:
 
 
 def test_same_original_task_and_only_the_guide_changes(tmp_path: Path, frozen: list[str]) -> None:
+    # Fingerprints of this synthetic study before the 2026 follow-up was added.
+    assert frozen[-3] == "5b51011b8f9ce3236f54ab53a308be888aff3813cb4e465fe0a4337e327d908b"
+    requests = sorted((tmp_path / "frozen").glob("*.request.json"))
+    assert study.sha256(b"".join(p.read_bytes() for p in requests)) == (
+        "304e8eafa9215adac8723eb6e4a728561ff1b467910aa466b4ef4d9b88cf071b"
+    )
     plan = json.loads((tmp_path / "frozen/plan.json").read_bytes())
     for i, slot in enumerate(plan["schedule"]):
         arm = "default" if i % 4 in (0, 3) else "collection"
@@ -153,3 +159,45 @@ def test_no_subset_alternate_guide_or_grader() -> None:
 
     with pytest.raises(ValueError):
         study.grade(invalid_result, {}, "response")
+
+
+def test_randomized_primary_and_delivery_are_separate(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(paired, "MODEL_SHA256", study.sha256(b"example"))
+    plan, _ = study.campaign(["Question: sample\nAnswer:"] * 30, study.SKILL.read_bytes(), "example", study="aime26")
+    rows = [{"answer": 0} for _ in range(30)]
+
+    def scorer(row: dict[str, Any], texts: list[str]) -> dict[str, int]:
+        return {"exact_match": int(texts[0].strip() in {"0", "[0]"})}
+
+    # Guided leads the first pair and follows in the second. Both guided answers
+    # pass the stand-in scorer. Only the second meets the delivery requirement.
+    texts = ["[0]", "42", "00", " 0\n", "０", "0.", *["1"] * 54]
+    replies = {
+        i: study.encode(
+            {
+                "choices": [{"message": {"role": "assistant", "content": text}, "finish_reason": "stop"}],
+                "model": "example",
+                "usage": {"prompt_tokens": 10, "completion_tokens": 4},
+            }
+        )
+        for i, text in enumerate(texts, 1)
+    }
+    report = study.summarize(rows, plan, replies, scorer)
+    assert report["exact_match"]["wins"] == report["randomization"]["observed_net"] == 2
+    assert report["randomization"]["assignments"] == 155117520
+    assert report["randomization"]["p_two_sided"] == pytest.approx(15 / 29)
+    delivery = report["delivery"]
+    assert delivery["format_compliant"][:6] == [False, True, False, True, False, False]
+    assert delivery["literal_correct"][:6] == [False, False, False, True, False, False]
+    assert delivery["literal"]["wins"] == 1 and delivery["literal"]["losses"] == 0
+    assert delivery["format"]["wins"] == delivery["format"]["losses"] == 1
+
+
+def test_legacy_replay_cannot_switch_study(tmp_path: Path, frozen: list[str], monkeypatch: pytest.MonkeyPatch) -> None:
+    split = (tmp_path / "test.jsonl").read_bytes()
+    (tmp_path / "aime2026.jsonl").write_bytes(split)
+    monkeypatch.setattr(study, "AIME26_SHA256", study.sha256(split))
+    with pytest.raises(ValueError, match="Plan mismatch"):
+        study.run(study.build_parser().parse_args(["--study", "aime26", *frozen]))
+    with pytest.raises(ValueError, match="delivery template"):
+        study.assignments("aime26", ["unsupported"] * 30)

@@ -8552,7 +8552,20 @@
         "docs/muse-benchmarks.md",
         "docs/muse-comparison.svg",
         "tests/test_muse_scorecard.py",
-        "tools/muse_scorecard.py"
+        "tools/muse_scorecard.py",
+        "tools/verify_muse_inputs.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-evidence-replay/review.json",
+        "sha256": "8f6235a9c4171ac81cae04de41efe585215cedd8ad82ddc08c2bac36a471b6c2"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_aime.py",
+        "tools/audit_muse_isolation.py",
+        "tools/muse_aime.py"
       ]
     }
   ]

@@ -5,7 +5,8 @@ Each row measures one kind of task. A gain of five percentage points means five
 more successes per hundred matched tasks. Small samples have coarse resolution.
 One changed answer moves a four-task result by 25 points.
 
-[AIME results](../artifacts/research/2026-12-26/muse-aime/README.md) ·
+[AIME 2025 results](../artifacts/research/2026-12-26/muse-aime/README.md) ·
+[AIME 2026 study plan](muse-aime-2026.md) ·
 [Task selection](#development-samples) · [Full AIME 2025 protocol](#aime-2025-protocol) ·
 [Research](#which-benchmarks-are-worth-running) · [How to verify a gain](benchmark-validity.md)
 
@@ -298,7 +299,8 @@ user messages from the original public assets and the recorded guides.
 Use the source files listed for each study. No model ID, responses or
 grader installation is needed. The Python study needs Git history for
 the recorded guide revision. Only the two archives are needed for Python.
-IFEval needs its `input_data.jsonl`. AIME needs `test.jsonl` and `aime25.yaml`.
+IFEval needs its `input_data.jsonl`. AIME 2025 needs `test.jsonl` and `aime25.yaml`.
+For [AIME 2026](muse-aime-2026.md), use `aime2026.jsonl` and `aime25.yaml`.
 Use separate asset directories for GSM8K and AIME.
 
 ```powershell
@@ -307,6 +309,7 @@ python tools/verify_muse_inputs.py --study reasoning --assets $reasoningAssets -
 python tools/verify_muse_inputs.py --study ifeval --assets $ifevalAssets --json
 python tools/verify_muse_inputs.py --study ifeval-followup --assets $ifevalAssets --json
 python tools/verify_muse_inputs.py --study aime25 --assets $aimeAssets --json
+python tools/verify_muse_inputs.py --study aime26 --assets $aime26Assets --json
 ```
 
 For an independent calculation, hash the exact UTF-8 bytes of each user
@@ -314,8 +317,10 @@ message with SHA-256. Pair the lowercase hex digest with its condition as
 `[condition, digest]`, using `default` or `collection`. Serialize that list
 of pairs in request order as compact JSON without whitespace, then hash
 its UTF-8 bytes. The result should equal `messages_sha256`. This checks
-input reconstruction only. The AIME [plan commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/da8f702192df100bb447a6a6583db2f1e75d3e7a)
-preceded response collection. The other plans were committed later.
+input reconstruction only. The AIME 2025 [plan commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/da8f702192df100bb447a6a6583db2f1e75d3e7a)
+preceded response collection. The [2026 plan](muse-aime-2026.md) is a
+separate preregistration. The earlier coding, reasoning and writing
+plans were committed after their respective runs.
 
 ### Collect and score privately
 

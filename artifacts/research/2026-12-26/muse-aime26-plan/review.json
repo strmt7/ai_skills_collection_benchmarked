@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "bff0cdaa55971cc9214cdb3a4018cf8da42c004d",
+  "source_records": [
+    {
+      "path": "docs/muse-aime-2026.md",
+      "sha256": "e1932f467af9a60dea8381c3a37fc8258df334b39937d8a4108829910f6b5b7c"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "391c7b3eec95a10c245897b11aa1a01cf134c60bdf7b45d832d1c918053f4487"
+    },
+    {
+      "path": "tests/test_muse_aime.py",
+      "sha256": "129ed2d928f2c0e9b1a8d6df91342766e10b680083cc89913839c2980f46554b"
+    },
+    {
+      "path": "tests/test_muse_aime_isolation.py",
+      "sha256": "b200f55470595aa8d193e72a895a7a84b5f5a2c680a37e483a739c5234c02311"
+    },
+    {
+      "path": "tests/test_paired_randomization.py",
+      "sha256": "f497b8a94bc386eff4992a22833c561e49adc34ef61c165224e30741722dac53"
+    },
+    {
+      "path": "tools/_paired_randomization.py",
+      "sha256": "78f96f4224671386999aabccf6f6107bb652c2f3c9baf93fe2cf0bf5b901da46"
+    },
+    {
+      "path": "tools/audit_muse_isolation.py",
+      "sha256": "414d273bb2cf64158456218490224797a3ebc5a7892e89360f056c99d0588500"
+    },
+    {
+      "path": "tools/muse_aime.py",
+      "sha256": "e9401a8c0e810db04ce2924def31a540f8ae9de72453d519ce5bffeb9a7bd066"
+    },
+    {
+      "path": "tools/verify_muse_inputs.py",
+      "sha256": "29419366d5f633d496d4de91fdfff83765401e3adad623b2ff1aaedf827732cb"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Pre-inference controls for all 30 AIME 2026 questions, with identical answer instructions and a fixed balanced draw. No model outcomes or changes to the earlier AIME results.",
+  "plan_sha256": "41ab3218230fc72d136c597a17625cb09eb5de4bf1ea1c8aeebffb679c934457",
+  "messages_sha256": "8317d194557c053e550cf43dd62d3f05e82e40f6f6822a637fdcf4b1e9c7be3e",
+  "dataset_revision": "d61f486805306e6e6b5913504c07763a99e1b112",
+  "parquet_sha256": "ae72853349a46c5f08666feb42db2d09fb4ac4fd4768c726b29702df21c7768e",
+  "rows_sha256": "33ff1f51cab782f401a48262140fd3c6e3e955030c91f7bcbb284f2e8c3d543e",
+  "jsonl_sha256": "16af8ab3685579570b803b34eafe165ebe964335d67be07e78590f9e054bd4cb",
+  "checks": [
+    "Matched all problem, index and answer fields from the pinned Parquet file and the complete 30-row API response. Ran the public conversion example and verified the resulting bytes. No normalized question duplicates across the two years.",
+    "Rejected an unused source draft before collection. Two statements differed in mathematical notation. Only those two pairs changed, with all original lead assignments retained. No draft request was submitted.",
+    "Rebuilt the 60 user messages and full request bodies from the source records, one uniform draw of 15 positions without replacement and the original guide. Confirmed 120 native scoring controls and the private plan digest before collection.",
+    "Checked exact randomization counts against exhaustive small experiments. Replayed all 2025 private records and reproduced primary grades, costs and isolation counts.",
+    "757 focused tests passed on Windows and Linux. Eight type-check configurations covered 564 Python files."
+  ]
+}

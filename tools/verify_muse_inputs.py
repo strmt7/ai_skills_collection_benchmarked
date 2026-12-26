@@ -21,6 +21,7 @@ EXPECTED = {
     "ifeval": "c79a17d1077965669ac58a3da78b84eea21975aa31042ee074575f3e0c760fbc",
     "ifeval-followup": "c9a89f477bc58c59a540007559926718e2e4067dd4785f3065b1b58f067fcdeb",
     "aime25": "7a645e487e8df0c0a7e7082578b90a233a467614243a70789bb857c732dc9218",
+    "aime26": "8317d194557c053e550cf43dd62d3f05e82e40f6f6822a637fdcf4b1e9c7be3e",
 }
 PYTHON_SOURCE = "9eed3a7defd688f8933a85a76fde53b3845ce9a7"
 
@@ -38,11 +39,11 @@ def inputs(study: str, assets: Path) -> tuple[list[tuple[str, bool]], bytes]:
             for i in range(reasoning.SAMPLE)
             for j, group in enumerate(groups)
         ], reasoning.SKILL.read_bytes()
-    if study == "aime25":
-        records = math.frame(pinned(assets / "test.jsonl", math.FILES["test.jsonl"]))
-        config = pinned(assets / "aime25.yaml", math.FILES["aime25.yaml"])
-        prompts = math.prompts(config, records)
-        return [(p, bool(i % 2)) for i, p in enumerate(prompts)], pinned(math.SKILL, math.GUIDE)
+    if study in ("aime25", "aime26"):
+        dataset, _, files = math.sources(study)
+        records = math.frame(pinned(assets / dataset, files[dataset]))
+        config = pinned(assets / "aime25.yaml", files["aime25.yaml"])
+        return math.assignments(study, math.prompts(config, records)), pinned(math.SKILL, math.GUIDE)
     cohort = {"ifeval": writing.PILOT, "ifeval-followup": writing.FOLLOWUP}[study]
     selected = writing.select(assets, cohort)
     return [(row["prompt"], bool(i % 2)) for i, row in enumerate(selected)], cohort.guide.read_bytes()
