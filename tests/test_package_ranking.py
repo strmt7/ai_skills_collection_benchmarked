@@ -569,3 +569,15 @@ def test_varied_single_query_matches_reusable_index(query):
     assert set(varied[:9]) <= set(baseline[:50])
     assert varied[9:] == [key for key in baseline if key not in varied[:9]]
     assert sorted(varied) == sorted(baseline)
+
+
+@pytest.mark.parametrize("varied", [False, True])
+def test_batch_preserves_independent_rankings_for_single_words_phrases_and_repeats(varied):
+    docs = [
+        Document("x", "export", "parse input", "file source path"),
+        Document("y", "file", "source", "parse input file"),
+        Document("z", "parse", "input", "source file path"),
+    ]
+    queries = ("file", "parse input", "parse parse", "missing", "source file", "file")
+    single = search.rank_varied if varied else rank_task
+    assert search.rank_queries(iter(docs), queries, varied=varied) == [single(docs, q) for q in queries]

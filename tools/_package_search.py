@@ -5,9 +5,10 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Iterable
+from itertools import pairwise
 from typing import Any
 
-from _package_ranking import Document, _Ranking, _request_index, _tokens
+from _package_ranking import Document, _Ranking, _Term, _tokens
 
 
 def _words(text: str) -> set[str]:
@@ -103,7 +104,17 @@ def varied_order(index: _Ranking, words: list[str]) -> list[str]:
     return selected + pool + order[50:]
 
 
+def rank_queries(documents: Iterable[Document], queries: tuple[str, ...], *, varied: bool) -> list[list[str]]:
+    """Read each document once and keep only postings used by at least one request."""
+    requests = [_tokens(query) for query in queries]
+    terms: set[_Term] = set()
+    for words in requests:
+        terms.update(words)
+        terms.update(pairwise(words))
+    index = _Ranking(documents, terms)
+    return [varied_order(index, words) if varied else index.rank(words) for words in requests]
+
+
 def rank_varied(documents: Iterable[Document], query: str) -> list[str]:
-    """Build only the postings needed for this query."""
-    words = _tokens(query)
-    return varied_order(_request_index(documents, words), words)
+    """Diversify one request using the same index as batched task search."""
+    return rank_queries(documents, (query,), varied=True)[0]

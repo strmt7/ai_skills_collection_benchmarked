@@ -127,6 +127,16 @@ matches can still come from original metadata. Look up the selected `id`
 without `--compact` to check provenance and paths before exporting. Use the
 same `--maintained` setting and verify that the revision still matches.
 
+For several independent searches, repeat `--also` up to seven times. A batch
+checks out no files and shares one verified revision. The response has one
+`collection_commit` (or `collection_tree`) and a `pages` array in request order.
+Each page keeps its own ranking, warnings, total and next offset. All searches
+use the same flags. An invalid query fails the batch.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py find --maintained --compact --task "Debug event delivery" --also "Check ordered results" --limit 3
+```
+
 ### Read the results
 
 - Read `description` and `mirror_risk` before choosing. Both describe the

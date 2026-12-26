@@ -5364,7 +5364,9 @@
         "path": "artifacts/research/2026-12-18/graphviz-replay/review.json",
         "sha256": "63726939cf786d1e994d7771ae6ac60bcc201fadd75c5297a01669fa93956231"
       },
-      "superseded_sources": []
+      "superseded_sources": [
+        "docs/research-skillsbench-native.md"
+      ]
     },
     {
       "review": {
@@ -8051,7 +8053,8 @@
         "sha256": "ce62f6519a5e8e40a8fc92ad0c4d02bc395a4df235e3fde66f0605fb9cd8e3a0"
       },
       "superseded_sources": [
-        "docs/native-benchmark-controller.md"
+        "docs/native-benchmark-controller.md",
+        "tests/test_windows_baseline.py"
       ]
     },
     {
@@ -8139,6 +8142,29 @@
         "sha256": "dd1165fc4afa7d743784e423743264133165c9f0758f9533748efb00b8318c75"
       },
       "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_package_search.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/ledger-batch/review.json",
+        "sha256": "ca36228f6dfab68eb50b1e20b644d5e1b9facb0fff8ffcad6493946b77ce9e92"
+      },
+      "superseded_sources": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/codex-0180/review.json",
+        "sha256": "7d44e9d49079343ce340f0a566a8601ddf5fc712055aa0711db9f408c86f0ea2"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
         "docs/installation.md"
       ]
     }

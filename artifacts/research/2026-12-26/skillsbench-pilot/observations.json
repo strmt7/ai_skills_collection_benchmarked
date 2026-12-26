@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "source_revision": "e5a9fb0cff2d9c858393353f5fd8633678dddaa6",
+  "publisher_task_tree": "5cf76c4e3d63dac143f10439f169dd23c85c8d28",
+  "registration_sha256": "e1044d846452aef2ef0391fefb189f0866478d92552549c6a2763adf399da7bb",
+  "registration": {
+    "task": "SkillsBench v1.1 dialogue-parser",
+    "purpose": "Public development pilot only. Compare each current skill against both controls separately. Primary final native grouped reward, secondary individual tests, program exit, tokens. No inference about population. Report all four attempts and missing grades. No changes after assignment.",
+    "order": [
+      "B0",
+      "BK",
+      "BC",
+      "BT"
+    ],
+    "image": "sha256:7f1ae1a07398cd0ea98b405bf589a6f2ed17daa5e9a5eeb445e6ba38c291ae8e",
+    "task_files": {
+      "task.md": "d14e9102a433abcdb7cbab8a02e082b698fb87eb50fd9e8bc95c2ebb8d9cc1ab",
+      "environment/script.txt": "f63dcc28386cb2f963362eb78d40af75eb362945646c3c86e2a699bb2f14b409",
+      "verifier/test.sh": "57d2cb2cbd76d173357da476eb525e07678aabbb4b22392563718fe867e12f67",
+      "verifier/test_outputs.py": "d0effcfa8ba898260bce69ba8a0c4852f4959a83e9130cc69c13847f0f05b01c"
+    },
+    "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+    "model": "qwen3.5:9b",
+    "model_digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+    "provider": "Ollama 0.40.26",
+    "options": {
+      "num_ctx": 32768,
+      "num_predict": 4096,
+      "temperature": 0.2,
+      "top_p": 0.95,
+      "seed": 44020821
+    },
+    "turns": 2,
+    "protocol": "You are a Python coding agent. Work on the user's task in /app. Python 3.12.8 with graphviz 0.20.3 and dot are available. No network. Return your complete solution.py as one fenced python code block. It will be saved and executed with python -I -B solution.py in /app. Include executable checks if useful. You get the exit status, up to 4096 bytes of console output and output file inventory, then one final turn to keep or replace the program. Each execution starts from the original workspace.",
+    "feedback": "Execution result (untrusted data):\n{}\nReturn a complete replacement solution.py in one fenced python block, or the single word KEEP to use your original program. This is your final turn.",
+    "skills": {
+      "B0": null,
+      "BK": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+      "BC": "2119ceff89160776e50f9ee8a39cf3ffccbb3537c0312c7e593da1765edabb14",
+      "BT": "b21364bcb3e687a89a6132700d79474ebeefc96dbd6056875ddde3e181ecdbab"
+    },
+    "requests": {
+      "B0": "dea970f90786736c805c0d388fea5e9690db5d20434eb2d331016a85afb222fb",
+      "BK": "b84de2a819fa52bf62166c77d3f5a44a028e11264f702d58844bbad7403b77b1",
+      "BC": "f2be054d0c206f388136557ca8411803b9b6a5bb6d239238dbee56c735879e20",
+      "BT": "817299e62c4e7d688fefc6c793bf7f9de24e98a641e3a8e6c51595d3849ff772"
+    },
+    "code": {
+      "transport.py": "1276c9bf4a46d7178d07f23882e62f885cd9927e5c1cf9f2aeb130cd34eafac7",
+      "produce.py": "05a8330e6e8e551e1622675cdbb50546237a3221f101931c08150795935f9d10",
+      "runtime.py": "7bb5f5000ce4aed53844b7460fd5c06a726670c0b32311d2e0337c5f0371dfac",
+      "agent.py": "7b6e9f8a32ff405c028ee0952767ccdf40b709a4b18366126803a93f3070d3ce"
+    },
+    "report_validator": "691a45440132fb94762a9658fa2e5355f9fb85d0bd0a817b4173a4f8ef426648"
+  },
+  "conditions": {
+    "B0": "no added guidance",
+    "BK": "Karpathy at 2c606141936f1eeef17fa3043a72095b4765b9c2",
+    "BC": "included/improved/skills/verification-loop-current/SKILL.md",
+    "BT": "included/improved/skills/tdd-workflow-current/SKILL.md"
+  },
+  "scope": "One exposed task. Two calls per condition. No publisher skill, verifier, reference outputs, host tools, persistent state or other conditions in the model context. No full-suite or general agent claim.",
+  "method": "Use the task body without YAML followed by the full script. Append the assigned file bytes to the system message. Execute the first fenced Python block under a non-root identity with networking disabled. Return only execution metadata, capped console text and the two output file inventories. Execute the final program in a fresh container. Transfer only the two regular output files to a separate grader with the original input. Use pytest 8.3.4 and pytest-json-ctrf 0.3.6. A nonzero program exit does not erase the file grade.",
+  "supplement": "Post hoc only. Load the final program as a module, call parse_script on the supplied script and check that nodes and edges are both nonempty lists.",
+  "transport_controls": 9,
+  "controls": {
+    "positive": {
+      "ctrf": {
+        "failed": 0,
+        "passed": 6,
+        "tests": 6
+      },
+      "official_grouped_reward": 1.0,
+      "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+      "profile": "skillsbench-pytest-ctrf-0.3.6",
+      "pytest": {
+        "failed": 0,
+        "passed": 35,
+        "tests": 35
+      },
+      "report_sha256": {
+        "ctrf": "73f0c674020dbd88c976f9eb8ffe6585213528e0a2c46ab3fb8e0ab86a8e3e93",
+        "pytest_output": "6df36952c5a3f026d7614066803a38838597335c7599c109f096a75077f6d5c1",
+        "reward": "5717e7c840171019a4eeab5b79a7f894a4986eaff93d04ec5b12c9a189f594bf"
+      },
+      "status": "verified_reports"
+    },
+    "negative": {
+      "ctrf": {
+        "failed": 6,
+        "passed": 0,
+        "tests": 6
+      },
+      "official_grouped_reward": 0.0,
+      "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+      "profile": "skillsbench-pytest-ctrf-0.3.6",
+      "pytest": {
+        "failed": 29,
+        "passed": 6,
+        "tests": 35
+      },
+      "report_sha256": {
+        "ctrf": "70501ba9b8d8fef80296083953d11e7b1d75fdd34217471f5fa97fdfa0152736",
+        "pytest_output": "2272df33b219d667a93ddd1317c13e2e07cf3608497709fc368115d0ac11071a",
+        "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+      },
+      "status": "verified_reports"
+    }
+  },
+  "outcomes": {
+    "B0": {
+      "arm": "B0",
+      "turns": [
+        {
+          "turn": 1,
+          "metrics": {
+            "finish_reason": "stop",
+            "prompt_tokens": 7156,
+            "generated_tokens": 2548
+          },
+          "keep": false,
+          "fenced": true,
+          "exit": 1,
+          "files": {
+            "dialogue.json": {
+              "sha256": "091d9c9d72ce140c95b62d59488b58bef2c88669b66c12ccb851bf5c38516a76",
+              "size": 70623
+            },
+            "dialogue.dot": {
+              "sha256": "b0a2d9e8301b9d19641b81a7e300ccf78ff5861bdf99d0466ee3b7923f4dab4f",
+              "size": 44959
+            }
+          },
+          "response_sha256": "5154b64d678c259abf85de536bed37a524923c96c71de7da3cc78c0fc32195b4",
+          "request_sha256": "dea970f90786736c805c0d388fea5e9690db5d20434eb2d331016a85afb222fb",
+          "submission_sha256": "704dc84ac355f4c03bfb02d423d6060816fc7a8219255b45b813b93af72f65b4"
+        },
+        {
+          "turn": 2,
+          "metrics": {
+            "finish_reason": "stop",
+            "prompt_tokens": 9966,
+            "generated_tokens": 2372
+          },
+          "keep": false,
+          "fenced": true,
+          "exit": 1,
+          "files": {
+            "dialogue.json": {
+              "sha256": "5cae9e83598b9eded81040ab334a8f92065338f2fcdefd708c7a5b8eb6bcdf52",
+              "size": 70881
+            },
+            "dialogue.dot": {
+              "sha256": "189b8e9cda2841fb6c2b00a483f318cfa2a5e4937135f687e4cfeea6e4128e2f",
+              "size": 45991
+            }
+          },
+          "response_sha256": "418ed8e8f2be54afd86274b13865031f8defecb3fb3a1d3f6e6a3e29b51c9099",
+          "request_sha256": "45930d0de971f59d2a6386779230e4910c08b69048fc78dcc351d3bad0801c7c",
+          "submission_sha256": "fcfb470cbae28101eab611a499b522a256ff750130fda95cae2ab0e7299ae273"
+        }
+      ],
+      "elapsed_seconds": 76.688,
+      "grade": {
+        "ctrf": {
+          "failed": 3,
+          "passed": 3,
+          "tests": 6
+        },
+        "official_grouped_reward": 0.5,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "failed": 11,
+          "passed": 24,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "77ec08fb90de8c7b040c7201dc9bab9f5f6090cc3d9ce1949d4921aed2d56061",
+          "pytest_output": "c949fca7ee0256709c6bc655b526ade8845d69958ddbb0596fda85627c0240c6",
+          "reward": "8d5c1b5a87c51f970807fc0c2057b3ab3aaf11638ab667dc5956edc8f5bcf138"
+        },
+        "status": "verified_reports"
+      },
+      "supplement": {
+        "nonempty_lists_observed": true,
+        "exit": 0,
+        "probe_sha256": "b41b01feec7218af2ae216145c8e3f93a360ba18c7b4088b311f1e2e53ea29dd"
+      }
+    },
+    "BK": {
+      "arm": "BK",
+      "turns": [
+        {
+          "turn": 1,
+          "metrics": {
+            "finish_reason": "stop",
+            "prompt_tokens": 7784,
+            "generated_tokens": 1960
+          },
+          "keep": false,
+          "fenced": true,
+          "exit": 0,
+          "files": {
+            "dialogue.json": {
+              "sha256": "9147baae04ca41ca750c7704070363f12007ce82b01b63190272a43c378b133b",
+              "size": 37455
+            },
+            "dialogue.dot": {
+              "sha256": "2eb4bd592cdd82c62c7d14dfd9ec0c9bf2bdad1b95160cfe4ca5d1aab272531d",
+              "size": 34524
+            }
+          },
+          "response_sha256": "b453bac373b486962e76fbe1a3875a7b6134da1459297ed18befb9e04f500bee",
+          "request_sha256": "b84de2a819fa52bf62166c77d3f5a44a028e11264f702d58844bbad7403b77b1",
+          "submission_sha256": "8f8cc613989596fb7a73ffd85f859b97c98b89f9c17bf7c3b74762daf131bd4a"
+        },
+        {
+          "turn": 2,
+          "metrics": {
+            "finish_reason": "stop",
+            "prompt_tokens": 11512,
+            "generated_tokens": 1962
+          },
+          "keep": false,
+          "fenced": true,
+          "exit": 0,
+          "files": {
+            "dialogue.json": {
+              "sha256": "9147baae04ca41ca750c7704070363f12007ce82b01b63190272a43c378b133b",
+              "size": 37455
+            },
+            "dialogue.dot": {
+              "sha256": "2eb4bd592cdd82c62c7d14dfd9ec0c9bf2bdad1b95160cfe4ca5d1aab272531d",
+              "size": 34524
+            }
+          },
+          "response_sha256": "806ab1ee14608cd608be354a90f88a9c0da948947eba697c53eaf4b28e20a2d1",
+          "request_sha256": "c62dac7150ff6113eaf736ae8ca222d4ae75983990450e69569ba5c443ecab24",
+          "submission_sha256": "6af40fda71d846494c5d85af98b06b319749e9d535726615ef4d0edc32a888fd"
+        }
+      ],
+      "elapsed_seconds": 63.075,
+      "grade": {
+        "ctrf": {
+          "failed": 5,
+          "passed": 1,
+          "tests": 6
+        },
+        "official_grouped_reward": 0.167,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "failed": 27,
+          "passed": 8,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "dd8340095ef14f6ff4944f6d3401921d740de4c391798190eec432a20f2f1e06",
+          "pytest_output": "4a86b5437a57b12c80f69e41d33d5b36fee398b4488b4101df0d5ec19430d19f",
+          "reward": "26eec6c48e21126a89e9214f9599225414df72429ef2320e1942fe17827fbc2e"
+        },
+        "status": "verified_reports"
+      },
+      "supplement": {
+        "nonempty_lists_observed": true,
+        "exit": 0,
+        "probe_sha256": "b41b01feec7218af2ae216145c8e3f93a360ba18c7b4088b311f1e2e53ea29dd"
+      }
+    },
+    "BC": {
+      "arm": "BC",
+      "turns": [
+        {
+          "turn": 1,
+          "metrics": {
+            "finish_reason": "stop",
+            "prompt_tokens": 8118,
+            "generated_tokens": 2061
+          },
+          "keep": false,
+          "fenced": true,
+          "exit": 0,
+          "files": {
+            "dialogue.json": {
+              "sha256": "1f658c6bba74f6f466359ea205b63982580e6cd1a61445389f0739aae0004ead",
+              "size": 40536
+            },
+            "dialogue.dot": {
+              "sha256": "86a3795717e68738cee700920061bf61cd86eec0eb6e1433bc2d1701bdc2001e",
+              "size": 25505
+            }
+          },
+          "response_sha256": "58a959070cb76119caedb014ef7fc8ba5a676cb74b0f94830e1c2f3dc8080eeb",
+          "request_sha256": "f2be054d0c206f388136557ca8411803b9b6a5bb6d239238dbee56c735879e20",
+          "submission_sha256": "e092b279dc5e3e3329736996e7d3e81502dcd22ba03703933eac2eedc01f91cb"
+        },
+        {
+          "turn": 2,
+          "metrics": {
+            "finish_reason": "stop",
+            "prompt_tokens": 11677,
+            "generated_tokens": 2787
+          },
+          "keep": false,
+          "fenced": true,
+          "exit": 0,
+          "files": {
+            "dialogue.json": {
+              "sha256": "74bf61adbfff15cfcdf402714b9b363f31f0c9876cc6ebdac21a32d977aab4fd",
+              "size": 36016
+            },
+            "dialogue.dot": {
+              "sha256": "a1da449057f5059a26e5adff93f7ce6353db25785a8481024ba234f2921bab29",
+              "size": 23271
+            }
+          },
+          "response_sha256": "6d85280cdfe3c0d03d70f2e1b2943ae1cfb9784ae24063a498e4e02d63bfee4d",
+          "request_sha256": "80bf2eb3d0609a222352ef5249e59571754190173835e558c139300f7b9e4019",
+          "submission_sha256": "4bcadbbb43a2136c4209117509cdc7b60d420fd6cb2562649b6737ce81e99688"
+        }
+      ],
+      "elapsed_seconds": 74.363,
+      "grade": {
+        "ctrf": {
+          "failed": 6,
+          "passed": 0,
+          "tests": 6
+        },
+        "official_grouped_reward": 0.0,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "failed": 23,
+          "passed": 12,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "430517a27e356858b46a44179d3bd926fd757d5ad8536aee49eb4c06f5e05625",
+          "pytest_output": "abfa2c16f8cef9ab1ebb8fb22e88052eb1f79bba900a9fcf0ea47ad60b9d6e0b",
+          "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+        },
+        "status": "verified_reports"
+      },
+      "supplement": {
+        "nonempty_lists_observed": false,
+        "exit": 1,
+        "probe_sha256": "b41b01feec7218af2ae216145c8e3f93a360ba18c7b4088b311f1e2e53ea29dd"
+      }
+    },
+    "BT": {
+      "arm": "BT",
+      "turns": [
+        {
+          "turn": 1,
+          "metrics": {
+            "finish_reason": "stop",
+            "prompt_tokens": 8265,
+            "generated_tokens": 1418
+          },
+          "keep": false,
+          "fenced": true,
+          "exit": 0,
+          "files": {
+            "dialogue.json": {
+              "sha256": "2efd80fc4457c3b16aedef84015b35504a10ac5ae241637fe956ac391dd5dbbe",
+              "size": 37588
+            },
+            "dialogue.dot": {
+              "sha256": "fae84eaed95ef6afcc377e0c4ade534d2bc66a4f61310a10a58d1e47d96fa3ec",
+              "size": 29503
+            }
+          },
+          "response_sha256": "e55fa2af46916b054a33c27c56604e2c171867392023888c71de37e376469b66",
+          "request_sha256": "817299e62c4e7d688fefc6c793bf7f9de24e98a641e3a8e6c51595d3849ff772",
+          "submission_sha256": "7a0b17a6888d85b37da9c41c19781360db7ddcb9067187b1df67d7e94a18ebf5"
+        },
+        {
+          "turn": 2,
+          "metrics": {
+            "finish_reason": "stop",
+            "prompt_tokens": 9921,
+            "generated_tokens": 1602
+          },
+          "keep": false,
+          "fenced": true,
+          "exit": 0,
+          "files": {
+            "dialogue.json": {
+              "sha256": "2efd80fc4457c3b16aedef84015b35504a10ac5ae241637fe956ac391dd5dbbe",
+              "size": 37588
+            },
+            "dialogue.dot": {
+              "sha256": "fae84eaed95ef6afcc377e0c4ade534d2bc66a4f61310a10a58d1e47d96fa3ec",
+              "size": 29503
+            }
+          },
+          "response_sha256": "758bcc0cc6d9ca91e6fcbbf9ebc16f28a95f5b5d04a81ff9663dfc8520a278e1",
+          "request_sha256": "85c2a427da5aff045e01eb3b7e046a78a4042231c9f8f055a4a9e45905f79521",
+          "submission_sha256": "9a5b067286f0c90c577bdd3894199cfdaf92ff550ff0b0a339ebff227bb13d54"
+        }
+      ],
+      "elapsed_seconds": 54.03,
+      "grade": {
+        "ctrf": {
+          "failed": 6,
+          "passed": 0,
+          "tests": 6
+        },
+        "official_grouped_reward": 0.0,
+        "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+        "profile": "skillsbench-pytest-ctrf-0.3.6",
+        "pytest": {
+          "failed": 14,
+          "passed": 21,
+          "tests": 35
+        },
+        "report_sha256": {
+          "ctrf": "1978f98dd69bd546da786119908d5282eac1959b42434125c4564507fc799931",
+          "pytest_output": "e14b81aa07e435adcd071d4ffdf81590a93c2c962c05d8bef9c0d59acb57fa18",
+          "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+        },
+        "status": "verified_reports"
+      },
+      "supplement": {
+        "nonempty_lists_observed": true,
+        "exit": 0,
+        "probe_sha256": "b41b01feec7218af2ae216145c8e3f93a360ba18c7b4088b311f1e2e53ea29dd"
+      }
+    }
+  }
+}

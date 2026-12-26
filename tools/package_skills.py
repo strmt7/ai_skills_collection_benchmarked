@@ -40,7 +40,7 @@ from _overlay_inventory import (
     has_supported_manifest_version,
     verified_overlay_files,
 )
-from _package_ranking import Document, rank_task
+from _package_ranking import Document
 from _skill_risk import audit_record
 from _source_admission import require_admitted_source, require_admitted_sources
 from _source_history import HISTORY_PATH, version_records
@@ -1188,6 +1188,8 @@ def _distinct_instructions(matches: list[dict[str, Any]], digests: dict[str, str
 
 def _compact_lookup(page: dict[str, Any], maintained: bool) -> dict[str, Any]:
     """Project a verified page onto the selected install variant without changing ranking."""
+    if "pages" in page:
+        return {**page, "pages": [_compact_lookup(item, maintained) for item in page["pages"]]}
     matches = []
     for row in page["matches"]:
         selected = row["maintained"] if maintained else row
@@ -1206,10 +1208,30 @@ def _compact_lookup(page: dict[str, Any], maintained: bool) -> dict[str, Any]:
     return {**page, "variant": "maintained" if maintained else "original", "matches": matches}
 
 
+def _task_page(
+    entries: list[dict[str, Any]],
+    digests: dict[str, str] | None,
+    *,
+    maintained: bool,
+    varied: bool,
+    limit: int,
+    offset: int,
+) -> dict[str, Any]:
+    """Group and page a single independent ranking."""
+    matches = _distinct_instructions(entries, digests) if digests is not None else entries
+    return {
+        "ranked_by": "maintained" if maintained else "original",
+        **({"varied": True} if varied else {}),
+        **({"matched_entries": len(entries)} if digests is not None else {}),
+        **_package_search.window(matches, limit, offset),
+    }
+
+
 def find(
     root: Path,
     query: str,
     *,
+    also: tuple[str, ...] = (),
     maintained: bool = False,
     limit: int = 5,
     offset: int = 0,
@@ -1223,7 +1245,10 @@ def find(
         raise ValueError("--varied requires --task")
     if distinct and not task:
         raise ValueError("--distinct requires --task")
-    if task and (not query.strip() or len(query) > 4096):
+    queries = (query, *also)
+    if len(queries) > 8:
+        raise ValueError("Supply at most eight searches per lookup")
+    if task and any(not text.strip() or len(text) > 4096 for text in queries):
         raise ValueError("Task search requires a description of 1 to 4096 characters")
     _package_search.check_window(limit, offset)
     if tree is None:
@@ -1258,43 +1283,45 @@ def find(
                 "maintained": overlay,
             }
         )
-    if task or maintained:
-        documents = _task_documents(root, revision, rows, packages, maintained)
-        by_id = {item["id"]: item for item in entries}
+    by_id = {item["id"]: item for item in entries}
 
-        def indexed() -> Iterator[Document]:
-            for doc in documents:
-                if maintained:
-                    by_id[doc.identifier]["maintained"]["description"] = doc.description
-                yield doc
+    def indexed() -> Iterator[Document]:
+        for doc in _task_documents(root, revision, rows, packages, maintained):
+            if maintained:
+                by_id[doc.identifier]["maintained"]["description"] = doc.description
+            yield doc
 
-        rank = _package_search.rank_varied if varied else rank_task
-        keys = rank(indexed(), query) if task else [doc.identifier for doc in indexed()]
-        entries = [by_id[key] for key in keys]
     if task:
-        matched_entries = len(entries)
+        rankings = _package_search.rank_queries(indexed(), queries, varied=varied)
+        digests = None
         if distinct:
             digests = (
                 {key: item["package_file_sha256"]["SKILL.md"] for key, (item, _) in packages.items()}
                 if maintained
                 else {entry["id"]: entry["skill_file_sha256"] for entry, _ in rows}
             )
-            entries = _distinct_instructions(entries, digests)
-        page = {
-            "ranked_by": "maintained" if maintained else "original",
-            **({"varied": True} if varied else {}),
-            **({"matched_entries": matched_entries} if distinct else {}),
-            **_package_search.window(entries, limit, offset),
-        }
+        pages = [
+            _task_page(
+                [by_id[key] for key in keys], digests, maintained=maintained, varied=varied, limit=limit, offset=offset
+            )
+            for keys in rankings
+        ]
     else:
-        page = _package_search.page(entries, query, maintained=maintained, limit=limit, offset=offset)
-    if not maintained and page["matches"]:
-        # Evidence belongs to the displayed source, never to the ranking corpus.
-        visible = {match["id"]: match for match in page["matches"]}
-        selected = [row for row in rows if row[0]["id"] in visible]
-        for key, note in _compatibility_notes(root, revision, selected).items():
-            visible[key]["compatibility"] = note
-    return {identity_field: revision, **page}
+        if maintained:
+            entries = [by_id[doc.identifier] for doc in indexed()]
+        pages = [
+            _package_search.page(entries, text, maintained=maintained, limit=limit, offset=offset) for text in queries
+        ]
+    if not maintained:
+        # Distinct groups can be different objects on each page. Verify the union, then annotate every occurrence.
+        visible = {match["id"] for page in pages for match in page["matches"]}
+        if visible:
+            notes = _compatibility_notes(root, revision, [row for row in rows if row[0]["id"] in visible])
+            for page in pages:
+                for match in page["matches"]:
+                    if match["id"] in notes:
+                        match["compatibility"] = notes[match["id"]]
+    return {identity_field: revision, **({"pages": pages} if also else pages[0])}
 
 
 def project_instructions(library: bool) -> bytes:
@@ -2312,6 +2339,13 @@ def build_parser() -> argparse.ArgumentParser:
     lookup = operation.add_parser("find", help="Find skill IDs, installed names and mirror findings before export")
     lookup.add_argument("--tree", help="Inspect a full Git tree ID instead of HEAD. This cannot authorize export.")
     lookup.add_argument("query", nargs="?", default="", help="Exact ID, installed name or quoted keywords")
+    lookup.add_argument(
+        "--also",
+        action="append",
+        default=[],
+        metavar="QUERY",
+        help="Add an independent search on the same revision (up to eight total)",
+    )
     lookup.add_argument("--maintained", action="store_true", help="Only show skills with portable maintained packages")
     lookup.add_argument(
         "--task",
@@ -2386,6 +2420,7 @@ def main(argv: list[str] | None = None) -> int:
             result = find(
                 ROOT,
                 args.query,
+                also=tuple(args.also),
                 maintained=args.maintained,
                 limit=args.limit,
                 offset=args.offset,

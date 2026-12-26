@@ -1,8 +1,36 @@
 # SkillsBench native evaluator qualification
 
-The collection has no SkillsBench model score. The native evaluator validated
-one public development package and ran its original verifier against the
-authors' reference solution and an independently specified empty graph.
+Two maintained skills scored below the unguided agent on one public
+`dialogue-parser` task. This pilot gives no estimate for the full suite.
+
+## Did either skill improve the result?
+
+Qwen3.5 9B had two turns per condition. It generated a Python program,
+received its exit status, bounded console output and file inventory, then
+could keep or replace it. The original SkillsBench v1.1 verifier graded
+the final outputs in a separate container. Each condition had the same task,
+seed, tools and budget. Only the added instructions changed.
+
+| Added instructions | Official reward | Groups passed | Cases passed | Program exit | Input tokens | Generated tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| None | 0.500 | 3/6 | 24/35 | 1 | 17,122 | 4,920 |
+| Pinned Karpathy | 0.167 | 1/6 | 8/35 | 0 | 19,296 | 3,922 |
+| `verification-loop-current` | 0.000 | 0/6 | 12/35 | 0 | 19,795 | 4,848 |
+| `tdd-workflow-current` | 0.000 | 0/6 | 21/35 | 0 | 18,186 | 3,020 |
+
+The highest-scoring program wrote files and then exited with an error.
+The verifier grades those files. In a separate follow-up, we called
+`parse_script` with the supplied input. Only the verification-loop run
+failed to return two nonempty lists for nodes and edges. This check
+establishes neither graph correctness nor generalization.
+
+The 35 cases share one task. The six groups determine the reward. A higher
+case count can therefore earn a lower reward. Neither shorter responses nor
+a clean exit predicted better grades here. Retain the unguided comparison
+and test other tasks before recommending these skills for parser work.
+[Protocol, revision hashes and outcomes](../artifacts/research/2026-12-26/skillsbench-pilot/observations.json)
+cover this local agent loop. It used the publisher verifier directly, without
+a full BenchFlow run. Raw prompts, generated code and machine logs stay local.
 
 ## Verified inputs
 

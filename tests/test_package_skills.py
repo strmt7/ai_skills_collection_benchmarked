@@ -2265,6 +2265,47 @@ def test_compact_lookup_preserves_selection_and_variant_warnings(
     assert selected == expected
 
 
+@pytest.mark.parametrize(
+    "flags,query",
+    [
+        ([], "example"),
+        (["--task", "--varied", "--distinct"], "portable"),
+        (["--maintained"], "instructions"),
+        (["--maintained", "--task", "--distinct"], "instructions"),
+    ],
+)
+def test_batched_search_shares_one_revision_and_keeps_each_page(published_source, monkeypatch, capsys, flags, query):
+    _compatibility_fixture(published_source)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    args = ["find", "--compact", "--limit", "1", *flags, query]
+    assert package_skills.main(args) == 0
+    page = json.loads(capsys.readouterr().out)
+    revision = page.pop("collection_commit")
+    assert page["matches"]
+    reads = []
+    original = package_skills.selected_rows
+
+    def track(*args, **kwargs):
+        reads.append(args[1])
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(package_skills, "selected_rows", track)
+    assert package_skills.main([*args, "--also", "absentword", "--also", query]) == 0
+    batch = json.loads(capsys.readouterr().out)
+    assert reads == [revision]
+    assert set(batch) == {"collection_commit", "pages"} and batch["collection_commit"] == revision
+    first, empty, repeat = batch["pages"]
+    assert first == repeat == page
+    assert empty["total"] == 0 and empty["matches"] == [] and empty["next_offset"] is None
+
+
+def test_invalid_batch_fails_before_git_access(tmp_path):
+    with pytest.raises(ValueError, match="eight"):
+        package_skills.find(tmp_path, "ok", also=("query",) * 8)
+    with pytest.raises(ValueError, match="4096"):
+        package_skills.find(tmp_path, "ok", task=True, also=("valid", " "))
+
+
 @pytest.mark.parametrize("args", [[], ["--compact"]])
 @pytest.mark.parametrize(
     ("error", "reason"),

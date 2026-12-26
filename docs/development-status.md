@@ -8,6 +8,9 @@ before applying any dated result.
 
 **Hold release.** The current evidence supports local package and SDK behavior.
 No independent comparison establishes a meaningful model gain over both controls.
+In a [SkillsBench development pilot](research-skillsbench-native.md#did-either-skill-improve-the-result),
+both tested skills scored below the unguided and Karpathy conditions on the
+publisher reward. Keep this exposed task out of confirmatory samples.
 
 1. **Freeze one candidate.** Bind the source tree, skill payloads, runner and grader
    to one manifest. Verify the patch on a clean checkout. Invalidate affected

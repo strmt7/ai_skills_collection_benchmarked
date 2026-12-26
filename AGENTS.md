@@ -51,8 +51,9 @@ Resolve resources from the checkout or explicit configuration. Declare supported
 platforms. Automatically provision missing declared dependencies in isolated owned
 caches with verified locked inputs and the latest compatible qualified stable
 releases. Use verified executable paths and validate installation and runtime
-behavior. Preserve unrelated apps, services, caches, global configuration and
-the supported OS. See the [development guide](docs/development.md) for setup,
+behavior. Reuse verified tools and caches. Prefer configured scratch storage for bulky
+temporary files. Preserve unrelated apps, services, caches, global configuration
+and the supported OS. See the [development guide](docs/development.md) for setup,
 runtime conventions and qualification.
 
 Use owned foreground processes or bounded runners that own the first launch hop.
@@ -66,10 +67,10 @@ processes. Avoid persistent services or scheduled jobs for development.
 ## Source and evidence
 
 For package selection, use [catalog lookup](docs/installation.md#find-a-skill-before-exporting)
-to inspect a small set of matches. Use exact lookup for IDs and concise keywords.
-Use `find --task` with a short, non-sensitive task description for ranked suggestions.
-For a shortlist, use `--compact` and a small `--limit`. Look up the chosen ID
-without `--compact` at the same revision for provenance and paths.
+to inspect a small set of matches. Use IDs or keywords for lookup,
+`find --task` for ranked suggestions and `--compact --limit 3` for a shortlist.
+Batch up to eight independent queries with `--also`. Keep inputs non-sensitive.
+Check provenance and paths by ID without `--compact` at the same revision.
 Treat hits as leads. Check the original findings and any separate
 maintained instructions before choosing. Bind exports to the reviewed
 `collection_commit` with `--expect-commit`. A name match alone establishes

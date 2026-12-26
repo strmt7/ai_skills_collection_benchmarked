@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "b0a51332f75fdbc335c80f6f41ec2d3824497296e82e7367e6e8fc76e468f7f3"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "5aa29764fd1b935996a6d341b03bc7a7f88372a003d6c884ee08265390e00a65"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "86b9b7fc3910a2d97ca3c67fbcceac2f22c946ce51969b8c85bd15a2ca1d7ec3"
+    },
+    {
+      "path": "docs/research-skillsbench-native.md",
+      "sha256": "ce25bd830849fa4fd06424ac71377ae65b85f4a813b7c64e804deaae05be367c"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "8951afcea8f8cb11ca1bd1a7d64e647736bf04a2aa6b9022baecaf0a7f0dbc52"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "649f3d0ca71df6984f1706de0b48c74fb06c33a6326ba8230bc9f1ba90bcb875"
+    },
+    {
+      "path": "tests/test_windows_baseline.py",
+      "sha256": "8cc02bb4a779f0d552a769fc2391eec8e1cb6d2e3cb404570a989b7a423ccf90"
+    },
+    {
+      "path": "tools/_package_search.py",
+      "sha256": "0b5195869029c29e68faa4dd29689cd5b7056ade7510bf20b07a44a656004c69"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "192d073b5d9de8db22906f508a88d07bd78a957bf35afda829fafa4a9db03ea7"
+    }
+  ],
+  "artifacts": {
+    "observations.json": "e899973d706ebb35b3b4e2575bfca838042510283d2dbc372cd0ee5f3c1fef69"
+  },
+  "previous_revision": "e5a9fb0cff2d9c858393353f5fd8633678dddaa6",
+  "model_invocations": 8,
+  "checks": [
+    "Verified the pinned SkillsBench dialogue-parser verifier with both controls. Reconciled the four final reports, eight model responses, two output files per condition, program exits, token totals and published table. Both tested skills scored below both controls on the grouped reward.",
+    "Compared four queries with separate calls at the parent revision. Maintained and original task and metadata pages were identical after removing repeated revision keys. Each timing includes Python startup and Git reads. For maintained compact varied distinct task search with a limit of three, the separate calls took 3.163, 3.231 and 3.317 seconds. The batches took 0.789, 0.779 and 0.828 seconds. These are local observations during development.",
+    "Ran all 86 Windows hosted discovery cases in individual temporary workspaces. Both Windows test selections passed with 441 passes and two POSIX-only skips. All 336 selected Linux tests passed, including both skips from Windows. Ruff and eight mypy configurations passed."
+  ],
+  "queries": [
+    "verify a Python parser",
+    "debug events",
+    "ordered results",
+    "build a workflow"
+  ],
+  "scope": "Exposed development task with two turns per condition. No full-suite, population, signed-in model or release claim."
+}

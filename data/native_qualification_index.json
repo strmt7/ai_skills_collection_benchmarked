@@ -2342,16 +2342,6 @@
       ]
     },
     {
-      "id": "graphviz-replay",
-      "review": {
-        "path": "artifacts/research/2026-12-18/graphviz-replay/review.json",
-        "sha256": "63726939cf786d1e994d7771ae6ac60bcc201fadd75c5297a01669fa93956231"
-      },
-      "sources": [
-        "docs/research-skillsbench-native.md"
-      ]
-    },
-    {
       "id": "lake-offsets",
       "review": {
         "path": "artifacts/research/2026-12-18/lake-offsets/review.json",
@@ -4097,7 +4087,6 @@
         "sha256": "ca36228f6dfab68eb50b1e20b644d5e1b9facb0fff8ffcad6493946b77ce9e92"
       },
       "sources": [
-        "AGENTS.md",
         "docs/skill-improvement-method.md",
         "tests/test_improvement_ledger.py",
         "tools/manage_improvement_ledger.py"
@@ -4554,7 +4543,6 @@
       "sources": [
         "tests/fixtures/baseline_console.ps1",
         "tests/test_qualify_trial_context.py",
-        "tests/test_windows_baseline.py",
         "tools/qualify_trial_context.py",
         "tools/qualify_windows_baseline.ps1"
       ]
@@ -4910,11 +4898,7 @@
         "sha256": "dd1165fc4afa7d743784e423743264133165c9f0758f9533748efb00b8318c75"
       },
       "sources": [
-        "tests/fixtures/check_async_queue.py",
-        "tests/test_package_ranking.py",
-        "tests/test_package_skills.py",
-        "tools/_package_search.py",
-        "tools/package_skills.py"
+        "tests/fixtures/check_async_queue.py"
       ]
     },
     {
@@ -4997,8 +4981,6 @@
         "artifacts/research/2026-12-26/codex-0180/shutdown.json",
         "artifacts/research/2026-12-26/codex-0180/windows.json",
         "docs/development-handoff.md",
-        "docs/development-status.md",
-        "docs/installation.md",
         "docs/native-benchmark-controller.md",
         "tests/test_package_activation.py",
         "tests/test_trial_context.py",
@@ -5014,7 +4996,25 @@
         "tools/qualify_package_activation.py",
         "tools/qualify_worker_discovery.py"
       ]
+    },
+    {
+      "id": "skillsbench-pilot",
+      "review": {
+        "path": "artifacts/research/2026-12-26/skillsbench-pilot/review.json",
+        "sha256": "b57260ffb81f27098508aa85953aa3cbb3e17ac35e2226c02d23f7c29cd56475"
+      },
+      "sources": [
+        "AGENTS.md",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "docs/research-skillsbench-native.md",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tests/test_windows_baseline.py",
+        "tools/_package_search.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "a7eb8b9e462c0978bd4e30c22cab7440c3cad78e7003aa2b270b6b70df7cd091"
+  "history_sha256": "94d1f174ad4923ff043ce9aa712690ea253b6258d751b71820e127816ab60f36"
 }
