@@ -8,6 +8,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 
 METHOD = Path(__file__).resolve().parents[1] / "benchmarks/component-controls/backend"
 
@@ -132,3 +133,37 @@ def test_go_package_identity_is_checked_even_after_rehash(evidence, package):
     path.write_bytes(("\n".join(rows) + "\n").encode())
     result["native_sha256"][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
     assert validate(result, bindings, root) == ["source: unexpected Go package identity"]
+
+
+@pytest.mark.parametrize("key", ["node_version", "npm_version", "go_version", "direct_versions", "dependency_lock"])
+def test_backend_rejects_stale_runtime_metadata(evidence, key):
+    validate, result, bindings, root = evidence
+    del result["environment"][key]
+    assert "Published environment differs from the shared toolchain" in validate(result, bindings, root)
+
+
+def test_native_suites_share_npm_inputs_and_match_the_ci_go_toolchain():
+    backend = json.loads((METHOD / "result.json").read_bytes())
+    frontend = json.loads((METHOD.parent / "frontend/result.json").read_bytes())
+    for key in ("node_version", "npm_version", "direct_versions"):
+        assert backend["environment"][key] == frontend["environment"][key]
+    lock = Path(backend["environment"]["dependency_lock"])
+    for path in (lock, lock.with_name("package.json")):
+        name = path.as_posix()
+        assert backend["input_sha256"][name] == frontend["input_sha256"][name]
+    workflow = METHOD.parents[2] / ".github/workflows/offline-validation.yml"
+    steps = yaml.safe_load(workflow.read_bytes())["jobs"]["frontend-controls"]["steps"]
+    (setup,) = [step for step in steps if step.get("uses", "").startswith("actions/setup-go@")]
+    assert backend["environment"]["go_version"] == f"go version go{setup['with']['go-version']} windows/amd64"
+
+
+@pytest.mark.parametrize("name", ["package.json", "package-lock.json"])
+def test_backend_requires_the_qualified_npm_project(tmp_path, name):
+    main = runpy.run_path(str(METHOD / "prepare_backend.py"))["main"]
+    for project_file in ("package.json", "package-lock.json"):
+        shutil.copyfile(METHOD.parent / "frontend" / project_file, tmp_path / project_file)
+    (tmp_path / name).write_bytes(b"{}")
+    workspace = tmp_path / "controls"
+    with pytest.raises(SystemExit, match=name):
+        main(["--workspace", str(workspace)])
+    assert not workspace.exists()

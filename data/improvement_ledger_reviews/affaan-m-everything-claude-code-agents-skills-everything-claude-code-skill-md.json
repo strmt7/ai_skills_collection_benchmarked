@@ -19,7 +19,7 @@
         },
         {
           "path": "benchmarks/component-controls/backend/result.json",
-          "sha256": "50e7d16788bf43f61f83e4e60e850a91e145708bdd2a0d28c7b27cdd04c867b3"
+          "sha256": "fec194fa452b20cfe0ed85cdaffe334d27c76ac106a85147342becf177161441"
         },
         {
           "path": "artifacts/research/2026-10-28/ecc-upstream-tree-delta.json",
@@ -66,7 +66,7 @@
         },
         {
           "path": "benchmarks/component-controls/backend/result.json",
-          "sha256": "50e7d16788bf43f61f83e4e60e850a91e145708bdd2a0d28c7b27cdd04c867b3"
+          "sha256": "fec194fa452b20cfe0ed85cdaffe334d27c76ac106a85147342becf177161441"
         }
       ],
       "scope": "Licensed experimental overlay with complete original provenance; immutable mirror unchanged",
@@ -84,7 +84,7 @@
         },
         {
           "path": "benchmarks/component-controls/backend/result.json",
-          "sha256": "50e7d16788bf43f61f83e4e60e850a91e145708bdd2a0d28c7b27cdd04c867b3"
+          "sha256": "fec194fa452b20cfe0ed85cdaffe334d27c76ac106a85147342becf177161441"
         }
       ],
       "scope": "Selected source-bound component controls only; no whole-skill or model-efficacy claim",

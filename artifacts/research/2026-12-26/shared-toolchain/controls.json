@@ -1,0 +1,111 @@
+{
+  "arms": {
+    "maintained": {
+      "go": {
+        "body-budget": true,
+        "concatenated-values": true,
+        "trailing-garbage": true,
+        "trailing-whitespace": true,
+        "valid-object": true,
+        "wrong-field-type": true
+      },
+      "node": {
+        "auth-challenge": true,
+        "auth-downstream-async": true,
+        "auth-downstream-sync": true,
+        "auth-invalid": true,
+        "auth-scheme-case": true,
+        "auth-valid": true,
+        "auth-verifier-unavailable": true,
+        "exception-provenance": true,
+        "log-context-integrity": true,
+        "post-malformed-json": true,
+        "post-schema-rejected": true,
+        "post-valid-created": true,
+        "retry-cancelled-before-start": true,
+        "retry-permanent-stop": true,
+        "retry-transient-recovery": true,
+        "zod4-error-issues": true
+      },
+      "typecheck_exit_code": 0
+    },
+    "source": {
+      "go": {
+        "body-budget": false,
+        "concatenated-values": false,
+        "trailing-garbage": false,
+        "trailing-whitespace": true,
+        "valid-object": true,
+        "wrong-field-type": true
+      },
+      "node": {
+        "auth-challenge": false,
+        "auth-downstream-async": true,
+        "auth-downstream-sync": false,
+        "auth-invalid": true,
+        "auth-scheme-case": false,
+        "auth-valid": true,
+        "auth-verifier-unavailable": false,
+        "exception-provenance": false,
+        "log-context-integrity": false,
+        "post-malformed-json": false,
+        "post-schema-rejected": true,
+        "post-valid-created": true,
+        "retry-cancelled-before-start": false,
+        "retry-permanent-stop": false,
+        "retry-transient-recovery": true,
+        "zod4-error-issues": false
+      },
+      "typecheck_exit_code": 2
+    }
+  },
+  "generated_program_sha256": {
+    "boundaries.mts": "5b35c0dbfcb17c26b55954ef7753da946bb09b56bc2f1b36cbaedb50c3431bb9",
+    "maintained-go/cases.json": "a06e60035747563b61b756cf94e4cdf9f81263e86c19d90bd2eccff773c8e587",
+    "maintained-go/controls_test.go": "50f57c6d7e53e33cc3a835b2e5d0ef2a5b6a560debc5a9afdff34f31950d1417",
+    "maintained-go/decode.go": "e79cf06922afe5da7739ec94d9cd2c8a1bc851f9a0b48819049b622a897765d8",
+    "maintained-go/fixture.go": "e5ec58c5f492b094869e25c7c2273ce21d8d6960da5ad8eb687748c98b09d063",
+    "maintained-go/go.mod": "e67531d15d6bd3cdb6418b4cf1e7faf5701ee4bbd0f49e33f040db14a300dbaf",
+    "maintained.mts": "2b4df7957fb4cdc989bf48949264cbcfb4ce488f652b57a03ffd054096fcb498",
+    "request-json.mts": "5b4b5289755e86c8d6d60ed19ca3bdb442260dbd6262c3bb5ce075e76774d5a5",
+    "source-go/cases.json": "a06e60035747563b61b756cf94e4cdf9f81263e86c19d90bd2eccff773c8e587",
+    "source-go/controls_test.go": "50f57c6d7e53e33cc3a835b2e5d0ef2a5b6a560debc5a9afdff34f31950d1417",
+    "source-go/go.mod": "30b70d357edbdf7f650ad8ff850f6fcead68a1f96fefb28dd329bac41437357f",
+    "source-go/source.go": "6b0d1affd271027cb044270f037d8bed7e304da419fbbf81de7bfc6ce9f73bc7",
+    "source.mts": "8fbf025ef5db5710011443af7933a445eb5b33635e16323472196b57c5942eb2"
+  },
+  "model_attempts": 0,
+  "native_capture_sha256": {
+    "go-telemetry-off.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "go-telemetry-off.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "go-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "go-version.stdout.log": "ae6afb6c7b44e3a75ea1cc0bedfb09ec50e8883e673e3bc87aca5b6303088868",
+    "maintained-compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-compile.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-go-vet.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-go-vet.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-go.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-go.stdout.log": "1006ac1702a8474257b698c45c8963d6a1e14ce9d4fa0a57cd6d3c8db202d4c8",
+    "maintained-node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "maintained-node.stdout.log": "5ad140b413919903fed7fb63b18a737ecca1ff6a560d5f0a95218d193ff02749",
+    "node-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "node-version.stdout.log": "a92a6b404dd92a1c2fa2a5ec06a194843e53acad5eff4ce986ac18b2c062d3bc",
+    "processes.json": "1b9936b26642e8649cec0e0862f98375dd2e7430d4d5043f2d36e6bb46c32843",
+    "qualification.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qualification.stdout.log": "01e76abb6749720d90fe065ec830af009c4b0a6503161026b181f761866caaa9",
+    "source-compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-compile.stdout.log": "4733550ede1adebf5b37f7db3153b370a4945c2afccec0b6297bad815416d8f0",
+    "source-go.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-go.stdout.log": "969cccb15c46c6476ea1dbb7cdcb72b8cc7fe790e6626948c07722d682ca4f39",
+    "source-node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "source-node.stdout.log": "e08e0b9231318bbd7b74deb6f0a011564539f3a3ed785c8cf2f173456a994c1f"
+  },
+  "previous_requalification": {
+    "path": "artifacts/research/2026-12-21/backend-profile-replay/controls.json",
+    "sha256": "7dc75290f263784719157c15a76bcb1d2c6d70ad3388b934055cb5e2946a15c2"
+  },
+  "previous_result_sha256": "50e7d16788bf43f61f83e4e60e850a91e145708bdd2a0d28c7b27cdd04c867b3",
+  "profile_sha256": "d73bb686455ab25fe451a9a46dd32dc9669a9a926bba328bc33b1e224739d253",
+  "schema_version": 1,
+  "scope": "Windows replay with Node 26.15.1, npm 12.2.3 and Go 1.27.5. Both suites used the same dependency installation. Generated programs and component outcomes were unchanged."
+}

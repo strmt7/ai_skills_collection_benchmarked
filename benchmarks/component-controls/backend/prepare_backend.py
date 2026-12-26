@@ -13,6 +13,23 @@ PACKAGES = ROOT / "included/improved/skills"
 ARMS = ("source", "maintained")
 
 
+def environment() -> dict:
+    """Use the same npm project that CI installs for both control suites."""
+    frontend = HERE.parent / "frontend"
+    package = json.loads((frontend / "package.json").read_bytes())
+    node = package["engines"]["node"]
+    manager, _, npm = package["packageManager"].partition("@")
+    if manager != "npm" or not npm:
+        raise ValueError("Expected a pinned npm version")
+    return {
+        **json.loads((HERE / "environment.json").read_bytes()),
+        "node_version": f"v{node}",
+        "npm_version": npm,
+        "direct_versions": package["dependencies"],
+        "dependency_lock": (frontend / "package-lock.json").relative_to(ROOT).as_posix(),
+    }
+
+
 def go_package(arm: str) -> str:
     return f"example.invalid/controls/{arm}"
 
@@ -148,9 +165,9 @@ def observations(native: Path) -> dict:
             raise ValueError(f"{phase} failed")
     if json.loads((native / "qualification.stdout.log").read_text(encoding="utf-8")).get("passed") is not True:
         raise ValueError("Maintained boundary qualification failed")
-    environment = json.loads((HERE / "environment.json").read_text(encoding="utf-8"))
+    expected = environment()
     for phase, key in [("node-version", "node_version"), ("go-version", "go_version")]:
-        if (native / f"{phase}.stdout.log").read_text(encoding="utf-8").strip() != environment[key]:
+        if (native / f"{phase}.stdout.log").read_text(encoding="utf-8").strip() != expected[key]:
             raise ValueError(f"{phase}: runtime differs from the qualified cohort")
     return arms
 
@@ -167,6 +184,8 @@ def validate_result(result: dict, bindings: dict[str, str], artifact_root: Path 
     ):
         errors.append("Component evidence cannot claim blind evaluation or agent performance")
     try:
+        if result.get("environment") != environment():
+            errors.append("Published environment differs from the shared toolchain")
         native = artifact_root / "native"
         actual_hashes = {path.name: digest(path) for path in native.iterdir() if path.is_file()}
         if actual_hashes != result.get("native_sha256"):
@@ -203,8 +222,10 @@ def main(argv: list[str] | None = None) -> int:
     workspace = args.workspace.resolve()
     if workspace.exists():
         raise SystemExit("Workspace exists; preserve previous evidence")
-    if digest(workspace.parent / "package-lock.json") != digest(HERE.parent / "frontend/package-lock.json"):
-        raise SystemExit("Dependency lock differs from the qualified cohort")
+    for name in ("package.json", "package-lock.json"):
+        source = workspace.parent / name
+        if not source.is_file() or digest(source) != digest(HERE.parent / "frontend" / name):
+            raise SystemExit(f"{name} differs from the qualified cohort")
     workspace.mkdir()
     for name, content in prepared.items():
         path = workspace / name

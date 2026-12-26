@@ -24,7 +24,7 @@ skill packages, including guidance and optional references.
 
 To rerun the actual controls on Windows x64, provision the exact Node/npm
 dependencies described in [the frontend controls](../frontend/README.md) and
-Go 1.27.3. Choose explicit executable paths and a new workspace directly inside
+Go 1.27.5. Choose explicit executable paths and a new workspace directly inside
 that dependency directory:
 
 ```powershell
@@ -34,6 +34,11 @@ python benchmarks/component-controls/backend/run_backend_native.py `
   --workspace <dependency-directory/new-backend-controls> `
   --output <new-evidence-directory>
 ```
+
+Both suites read Node, npm and direct package versions from the same
+[manifest](../frontend/package.json). The [backend settings](environment.json)
+pin the Go distribution. After changing shared dependencies, replay both
+suites against one clean installation before updating their evidence.
 
 The runner checks runtime and direct dependency versions, rejects an existing
 workspace, disables Go downloads and telemetry in private state, and retains

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": ".github/workflows/offline-validation.yml",
+      "sha256": "0c1a4a13045144c1101ab2d85eb823aa28556f98c80355c2e8ab845f0a9aa28c"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/shared-toolchain/controls.json",
+      "sha256": "18bd5291db45ecdf73617fb31849dbfabee5361367469b601cb16f61821043cd"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/README.md",
+      "sha256": "99402faf0be31de22119e90e8797c0761e4e18cc11ebbcf882b8957d9f22f2a6"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/environment.json",
+      "sha256": "db520c7b6b77713703b0531786c66ec3cb6d8619f289e59d2bb345fdc9991c79"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/native/go-version.stdout.log",
+      "sha256": "ae6afb6c7b44e3a75ea1cc0bedfb09ec50e8883e673e3bc87aca5b6303088868"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+      "sha256": "1006ac1702a8474257b698c45c8963d6a1e14ce9d4fa0a57cd6d3c8db202d4c8"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/native/node-version.stdout.log",
+      "sha256": "a92a6b404dd92a1c2fa2a5ec06a194843e53acad5eff4ce986ac18b2c062d3bc"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/native/source-go.stdout.log",
+      "sha256": "969cccb15c46c6476ea1dbb7cdcb72b8cc7fe790e6626948c07722d682ca4f39"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/prepare_backend.py",
+      "sha256": "3660f7f365702b7d54d495cb01c503c7583341541d0c01849e4fa5877696a36c"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/result.json",
+      "sha256": "fec194fa452b20cfe0ed85cdaffe334d27c76ac106a85147342becf177161441"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/run_backend_native.py",
+      "sha256": "2fdccec9aced7413bab0a626e2446d9a2730e53317564c169000c5f37c474258"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+      "sha256": "ade03cc5d4c379205e3b5e5edb785aa5b0f409f048aeb16b30c80b80a4c4a43e"
+    },
+    {
+      "path": "tests/test_backend_control_evidence.py",
+      "sha256": "e00971e781f73934fa4be736e5de4166d1a7aa8e4c7c8ab60bf2b524f3a4166d"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "5f5311f49e4e3a06965ce761996f28913e34c3fe",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced the stale backend package expectation on Windows. The frontend and backend now use the same npm project and lock. Both evidence checks and 50 combined component tests passed.",
+    "Verified the Go 1.27.5 Windows amd64 ZIP against the published size and SHA-256. Compared the generated programs and module declarations with the prior generator, then ran both suites from one clean Node 26.15.1 dependency installation.",
+    "The first backend replay rejected stale metadata and input hashes. All 44 Node and Go outcomes matched. After rebinding the evidence, the joint frontend and backend replay passed with zero surviving owned processes.",
+    "Rechecked 13 GitHub Action repositories against stable release commits. The release workflow remains disabled."
+  ],
+  "scope": "Windows component replay only. No model or end-to-end agent comparison."
+}

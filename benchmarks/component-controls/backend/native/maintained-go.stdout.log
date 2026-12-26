@@ -1,32 +1,32 @@
-{"Time":"2026-12-21T12:50:07.9254652+02:00","Action":"start","Package":"example.invalid/controls/maintained"}
-{"Time":"2026-12-21T12:50:08.2843363+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts"}
-{"Time":"2026-12-21T12:50:08.2843363+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts","Output":"=== RUN   TestJSONBodyContracts\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2858832+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/valid-object"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/valid-object","Output":"=== RUN   TestJSONBodyContracts/valid-object\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/valid-object","Output":"--- PASS: TestJSONBodyContracts/valid-object (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/valid-object","Elapsed":0}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-whitespace"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-whitespace","Output":"=== RUN   TestJSONBodyContracts/trailing-whitespace\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-whitespace","Output":"--- PASS: TestJSONBodyContracts/trailing-whitespace (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-whitespace","Elapsed":0}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/concatenated-values"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/concatenated-values","Output":"=== RUN   TestJSONBodyContracts/concatenated-values\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/concatenated-values","Output":"--- PASS: TestJSONBodyContracts/concatenated-values (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/concatenated-values","Elapsed":0}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-garbage"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-garbage","Output":"=== RUN   TestJSONBodyContracts/trailing-garbage\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-garbage","Output":"--- PASS: TestJSONBodyContracts/trailing-garbage (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-garbage","Elapsed":0}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/wrong-field-type"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/wrong-field-type","Output":"=== RUN   TestJSONBodyContracts/wrong-field-type\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/wrong-field-type","Output":"--- PASS: TestJSONBodyContracts/wrong-field-type (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/wrong-field-type","Elapsed":0}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/body-budget"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/body-budget","Output":"=== RUN   TestJSONBodyContracts/body-budget\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/body-budget","Output":"--- PASS: TestJSONBodyContracts/body-budget (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/body-budget","Elapsed":0}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts","Output":"--- PASS: TestJSONBodyContracts (0.00s)\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts","Elapsed":0}
-{"Time":"2026-12-21T12:50:08.2864101+02:00","Action":"output","Package":"example.invalid/controls/maintained","Output":"PASS\n","OutputType":"frame"}
-{"Time":"2026-12-21T12:50:08.28796+02:00","Action":"output","Package":"example.invalid/controls/maintained","Output":"ok  \texample.invalid/controls/maintained\t0.362s\n"}
-{"Time":"2026-12-21T12:50:08.28796+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Elapsed":0.362}
+{"Time":"2026-12-26T09:39:35.8133057+02:00","Action":"start","Package":"example.invalid/controls/maintained"}
+{"Time":"2026-12-26T09:39:36.2329178+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts"}
+{"Time":"2026-12-26T09:39:36.2329178+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts","Output":"=== RUN   TestJSONBodyContracts\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2344903+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/valid-object"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/valid-object","Output":"=== RUN   TestJSONBodyContracts/valid-object\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/valid-object","Output":"--- PASS: TestJSONBodyContracts/valid-object (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/valid-object","Elapsed":0}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-whitespace"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-whitespace","Output":"=== RUN   TestJSONBodyContracts/trailing-whitespace\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-whitespace","Output":"--- PASS: TestJSONBodyContracts/trailing-whitespace (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-whitespace","Elapsed":0}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/concatenated-values"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/concatenated-values","Output":"=== RUN   TestJSONBodyContracts/concatenated-values\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/concatenated-values","Output":"--- PASS: TestJSONBodyContracts/concatenated-values (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/concatenated-values","Elapsed":0}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-garbage"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-garbage","Output":"=== RUN   TestJSONBodyContracts/trailing-garbage\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-garbage","Output":"--- PASS: TestJSONBodyContracts/trailing-garbage (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/trailing-garbage","Elapsed":0}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/wrong-field-type"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/wrong-field-type","Output":"=== RUN   TestJSONBodyContracts/wrong-field-type\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/wrong-field-type","Output":"--- PASS: TestJSONBodyContracts/wrong-field-type (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/wrong-field-type","Elapsed":0}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"run","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/body-budget"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/body-budget","Output":"=== RUN   TestJSONBodyContracts/body-budget\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/body-budget","Output":"--- PASS: TestJSONBodyContracts/body-budget (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts/body-budget","Elapsed":0}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts","Output":"--- PASS: TestJSONBodyContracts (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Test":"TestJSONBodyContracts","Elapsed":0}
+{"Time":"2026-12-26T09:39:36.2350226+02:00","Action":"output","Package":"example.invalid/controls/maintained","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-26T09:39:36.2366001+02:00","Action":"output","Package":"example.invalid/controls/maintained","Output":"ok  \texample.invalid/controls/maintained\t0.423s\n"}
+{"Time":"2026-12-26T09:39:36.2366001+02:00","Action":"pass","Package":"example.invalid/controls/maintained","Elapsed":0.423}

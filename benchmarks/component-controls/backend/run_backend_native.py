@@ -40,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     ]
     if workspace.parent != dependency or not node.is_file() or not go.is_file():
         raise SystemExit("Workspace must be a new dependency-root child; explicit runtime files must exist")
-    environment_spec = json.loads((prepare.HERE / "environment.json").read_text(encoding="utf-8"))
+    environment_spec = prepare.environment()
     for name, version in environment_spec["direct_versions"].items():
         package = json.loads((dependency / "node_modules" / name / "package.json").read_text(encoding="utf-8"))
         if package["version"] != version:
@@ -141,6 +141,8 @@ def main(argv: list[str] | None = None) -> int:
     recorded = prepare.HERE / "result.json"
     if recorded.is_file():
         expected = json.loads(recorded.read_text(encoding="utf-8"))
+        if expected["environment"] != environment_spec:
+            errors.append("Recorded environment differs from the shared toolchain")
         if observed != expected["arms"]:
             errors.append("Component observations differ from published evidence")
         if json.loads((workspace / "inputs.json").read_text(encoding="utf-8")) != expected["input_sha256"]:

@@ -7353,7 +7353,15 @@
         "sha256": "a4b7b91f6a0fd8b258be4ac46c06d4e350ca8f5f6b48c9074edf28c39983b736"
       },
       "superseded_sources": [
+        "benchmarks/component-controls/backend/README.md",
+        "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+        "benchmarks/component-controls/backend/native/source-go.stdout.log",
+        "benchmarks/component-controls/backend/prepare_backend.py",
+        "benchmarks/component-controls/backend/result.json",
+        "benchmarks/component-controls/backend/run_backend_native.py",
         "data/development_plan.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+        "tests/test_backend_control_evidence.py",
         "tests/test_published_evidence_paths.py"
       ]
     },
@@ -8062,6 +8070,15 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/frontend-toolchain/review.json",
+        "sha256": "9a69b0f64b6825a40c36cdbb1dbc724e75d1df91d417ba02da1b2a35370e83ec"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml"
       ]
     }
   ]

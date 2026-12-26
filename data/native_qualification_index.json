@@ -4086,15 +4086,7 @@
       },
       "sources": [
         "artifacts/research/2026-11-14/native-anonymous-boundary/model/transport-16g/native-commands-and-usage.json",
-        "artifacts/research/2026-11-14/native-anonymous-boundary/review.json",
-        "benchmarks/component-controls/backend/README.md",
-        "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
-        "benchmarks/component-controls/backend/native/source-go.stdout.log",
-        "benchmarks/component-controls/backend/prepare_backend.py",
-        "benchmarks/component-controls/backend/result.json",
-        "benchmarks/component-controls/backend/run_backend_native.py",
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
-        "tests/test_backend_control_evidence.py"
+        "artifacts/research/2026-11-14/native-anonymous-boundary/review.json"
       ]
     },
     {
@@ -5030,7 +5022,6 @@
         "sha256": "9a69b0f64b6825a40c36cdbb1dbc724e75d1df91d417ba02da1b2a35370e83ec"
       },
       "sources": [
-        ".github/workflows/offline-validation.yml",
         ".github/workflows/release.yml",
         "benchmarks/component-controls/frontend/README.md",
         "benchmarks/component-controls/frontend/native/npm-audit.json",
@@ -5041,7 +5032,29 @@
         "docs/research-frontend-contracts.md",
         "tests/test_frontend_control_evidence.py"
       ]
+    },
+    {
+      "id": "shared-toolchain",
+      "review": {
+        "path": "artifacts/research/2026-12-26/shared-toolchain/review.json",
+        "sha256": "a83e1382062bba8e01c7dddd4073f1638e7efd368246a91f037047506d8ef10f"
+      },
+      "sources": [
+        ".github/workflows/offline-validation.yml",
+        "artifacts/research/2026-12-26/shared-toolchain/controls.json",
+        "benchmarks/component-controls/backend/README.md",
+        "benchmarks/component-controls/backend/environment.json",
+        "benchmarks/component-controls/backend/native/go-version.stdout.log",
+        "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+        "benchmarks/component-controls/backend/native/node-version.stdout.log",
+        "benchmarks/component-controls/backend/native/source-go.stdout.log",
+        "benchmarks/component-controls/backend/prepare_backend.py",
+        "benchmarks/component-controls/backend/result.json",
+        "benchmarks/component-controls/backend/run_backend_native.py",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+        "tests/test_backend_control_evidence.py"
+      ]
     }
   ],
-  "history_sha256": "5a18dcd3555bd48bf852e5336970a774404019af585bbd73f0df9d8107b56458"
+  "history_sha256": "8940a2fe62118f0ad3396304358f4a724ec7018496019470c7bccece9f649d92"
 }
