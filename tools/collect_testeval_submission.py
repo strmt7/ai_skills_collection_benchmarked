@@ -38,6 +38,7 @@ WORKSPACE = "/tmp/testeval"
 TIMEOUT = 30
 PUBLISHER_TIMEOUT = 150
 ASSET_LIMIT = 16 * 1024**2
+TEST_PREAMBLE = b"from under_test import Solution\n\n"
 PREPARE = f"""
 import json,sys
 sys.path.insert(0,{INPUT!r}+"/tools")
@@ -483,7 +484,7 @@ def _collect_admitted(
     subject_files = {}
     for index, snippet in enumerate(snippets, 1):
         name = "test_subject.py" if version == 1 else snippet_module(index) + ".py"
-        subject_files["stage/" + name] = b"from under_test import Solution\n\n" + snippet.encode("utf-8")
+        subject_files["stage/" + name] = TEST_PREAMBLE + snippet.encode("utf-8")
     programs = {"reference": task["code"].encode("utf-8")}
     for name, digest in plan["programs"].items():
         if name != "reference":

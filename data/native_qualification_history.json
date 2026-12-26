@@ -8341,7 +8341,10 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/recognized-skill-benchmarks.md"
+        "docs/recognized-skill-benchmarks.md",
+        "docs/testeval-reference-feedback.md",
+        "tools/collect_testeval_submission.py",
+        "tools/observe_testeval_reference.py"
       ]
     },
     {
@@ -8350,6 +8353,7 @@
         "sha256": "66c17ce0cb0813e78caa20a160c12475f92bfb27d6426c99a90dd7b44a5c9bfe"
       },
       "superseded_sources": [
+        "docs/development-status.md",
         "docs/evalplus.md",
         "tests/test_evalplus_pilot.py",
         "tools/evalplus_pilot.py"

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "695f931f014eaab5dfe5a668fadb11d645bf7b04",
+  "source_records": [
+    {
+      "path": "docs/development-status.md",
+      "sha256": "c5c540b129eb8b75a8837477da857e99dc56ec5c922171b9973665d9b01c392c"
+    },
+    {
+      "path": "docs/testeval-reference-feedback.md",
+      "sha256": "4dd18f2aa595d2ea9d549eb01d7809804b5ebdacfd095e74fde51e0670dcee64"
+    },
+    {
+      "path": "tests/test_testeval_workspace.py",
+      "sha256": "95a31d9f4634b56b8db951e818a72c74117cfc552ae9dd8c139180b9ee8e095e"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "sha256": "be1cd2a4e3ee1bd38ea6ccf6ab9aba049c8659f74231c02214341684ad1e969a"
+    },
+    {
+      "path": "tools/observe_testeval_reference.py",
+      "sha256": "6a1221535d25164f3e2f0d4ce4751f1c06443934f549e4c8074bd2c766f7a284"
+    },
+    {
+      "path": "tools/testeval_workspace.py",
+      "sha256": "6c214217bc3f9f2f8bd1af223c21fca2ff7d92daf3ff2d19b694901da5c666e9"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Public TestEval follow-up cohort. These scripted controls check file transfer and call observation. They do not measure skill performance, qualify an interactive agent or count as fault detection.",
+  "checks": [
+    "Prepared a separate workspace for each of the 12 exposed tasks. Reconstructed each reference module from the saved submission and verified exact bytes. Only the public reference ran.",
+    "For each task the first case checked the type of the instance without calling its method. The second called the method and deliberately failed. The revision retained the call and checked the instance type. The controls make no assertions about return values.",
+    "Replayed all 36 captures against separately retained digests after revision. Each reference lease recorded closure.",
+    "The 255 TestEval checks passed on Windows and Linux. A further 126 policy, qualification and dependency checks passed on Windows."
+  ],
+  "profile_sha256": "6b4d2813365a5c07bcfbedac5e2c3a6565e7e29933fe5c886b62f4bd1df9e7ff",
+  "public_tasks": 12,
+  "closed_leases": 36,
+  "replayed_captures": 36,
+  "controls": [
+    {
+      "control": "failed",
+      "status": "test_failed",
+      "observed_per_case": 1,
+      "runs": 12
+    },
+    {
+      "control": "revised",
+      "status": "passed",
+      "observed_per_case": 1,
+      "runs": 12
+    },
+    {
+      "control": "uncalled",
+      "status": "passed",
+      "observed_per_case": 0,
+      "runs": 12
+    }
+  ]
+}

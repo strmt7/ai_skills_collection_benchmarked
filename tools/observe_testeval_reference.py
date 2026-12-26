@@ -12,6 +12,7 @@ from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _windows_appcontainer import checked_path
 from collect_testeval_submission import (
     ROOT,
+    TEST_PREAMBLE,
     capture_directory,
     load_profile,
     object_from,
@@ -161,7 +162,7 @@ def observe(
     payload = {
         "stage/under_test.py": reference,
         "stage/_testeval_outcomes.py": observer,
-        f"stage/{snippet_module(1)}.py": b"from under_test import Solution\n\n" + snippets[0].encode(),
+        f"stage/{snippet_module(1)}.py": TEST_PREAMBLE + snippets[0].encode(),
     }
     environment, dependencies = stage_environment(profile, assets, runtime)
     output.mkdir(parents=True)

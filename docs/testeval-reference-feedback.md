@@ -116,3 +116,45 @@ its scope. The diagnostic runs in the test process and is not tamper-proof.
 Unknown and incomplete observations stay distinct from zero observed calls.
 A successful command means observation or replay completed, even when the
 test failed. No command on this page launches a model.
+
+## Rehearse a file-based test session
+
+Use the 12 exposed follow-up tasks for practice. The controller gives the
+worker one component, a task description and an editable pytest file. The
+controller keeps the dataset, runtime, grader and evidence private. A folder
+alone does not isolate a worker.
+
+Prepare the [verified assets and runtime](benchmark-execution-plan.md#capture-and-grade-public-testeval-submissions)
+with the follow-up selection. Set `$worker` to an unused directory outside the
+checkout and asset cache, with an existing parent. Run these commands on the
+controller.
+
+```powershell
+python tools/testeval_workspace.py prepare --task-id 1582 --assets $assets --workspace $worker
+```
+
+Give the isolated worker only those three files. It can read `under_test.py`,
+edit `test_subject_01.py` below the supplied import and run the test command
+in `task.txt`. Stop the worker and all writers before the controller reads
+the files. Never execute submitted code on the controller.
+
+```powershell
+$attempt = ".venv/testeval/attempt-01"
+python tools/testeval_workspace.py run --task-id 1582 --assets $assets --workspace $worker --runtime $runtime --output $attempt
+```
+
+The controller rejects changes to either fixed file, extra entries and
+edits to the supplied import. It saves the exact test body in `tests.json`
+and runs the reconstructed module against the public reference in isolation.
+Keep `capture_sha256` independently. Only the bounded `feedback` object may
+go back to the worker. Use a new output directory for each revision.
+To check a previous attempt after an edit, use the saved digest. Replay
+needs neither the worker nor Docker.
+
+```powershell
+python tools/testeval_workspace.py replay --task-id 1582 --assets $assets --output $attempt --check $captureDigest
+```
+
+This rehearsal checks file transfer and public test execution. It does
+not attest to what an agent saw, seal a submission or score fault detection.
+Keep all revisions in order. Never select the best revision after grading.

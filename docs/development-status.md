@@ -26,12 +26,16 @@ exposed. Keep them for regression checks only.
 
 The [reference feedback study](testeval-reference-feedback.md) checked
 test-body calls and gave each second-cohort reply one revision. The revised
-guide still showed no advantage. Keep it experimental. Before spending
-another task cohort, qualify an interactive agent on these exposed tasks.
-Give it a workspace with the component and the existing test command.
-Verify that it can inspect the component, run the tests and use the public
-result to revise its work. Keep the altered programs and grader output
-private and check that all three conditions get the same tools and budget.
+guide still showed no advantage. Keep it experimental. The
+[workspace rehearsal](testeval-reference-feedback.md#rehearse-a-file-based-test-session)
+replayed 36 scripted reference runs on the 12 exposed tasks. It distinguished
+all 12 passing cases that skipped the supplied method from the 24 cases that
+called it. [Control results](../artifacts/research/2026-12-26/testeval-workspace/review.json)
+
+Before spending a fresh cohort, verify that an isolated agent can inspect
+the component, run tests and revise its work using public feedback. Bind
+the final tested bytes to the sealed submission. Keep the altered programs
+and grader output private. Give all three conditions the same tools and budget.
 
 1. **Freeze one candidate.** Bind the source tree, skill payloads, runner and grader
    to one manifest. Verify the patch on a clean checkout. Invalidate affected
@@ -300,10 +304,19 @@ results, or dependency decisions for a specific change.
 
 ### P7 dependency and workflow maintenance
 
+The [December 26 audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/51985827560)
+identified Pillow 13.0.0 in the report, Crawl4AI and native PowerPoint locks.
+At that check the [upstream advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+listed no fixed release. When a stable fix is available, regenerate the three
+hash sets together. Verify the report installation and rendering, the crawler
+and the native presentation controls, then rerun `python tools/audit_dependency_locks.py`.
+Keep the audit blocking while any affected version remains.
+
 Use exact official artifacts and run the compatibility controls for each
 affected platform before changing dependency pins. The uv 0.13.12 checkpoint passed Windows setup, both provider controls, and all five validation lanes in the retained retry. Repeat a cold crawler setup on a separate supported Linux host and capture the browser prerequisites and live result. The hosted freshness check still reports the already-qualified setup-uv v10.4.2 pin in the disabled Release workflow. Its pin-only publication was previously denied. Preserve the existing workflow without retrying the change, dispatching, or enabling it. A separate owner decision remains necessary. [Windows setup](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47304897857) · [Coverage retry](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47304897856/job/144975839763)
-The LLVM 23.1.7 Windows AMD64 archive passed inspection on Linux. The
-Windows native-fuzzing qualification follows the held cybersecurity scope.
+The LLVM 23.1.7 Windows AMD64 archive passed inspection on Linux. On December
+26 the hosted control still pinned 23.1.6 and the latest stable release was
+23.1.8. The Windows native-fuzzing qualification remains on hold.
 [Dependency steps](development-implementation-guide.md#p7-dependency-and-workflow-maintenance) · [LLVM steps](development-implementation-guide.md#pending-llvm-windows-qualification)
 
 ### Locked release build and source archive
