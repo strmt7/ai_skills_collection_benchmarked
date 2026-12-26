@@ -40,6 +40,11 @@ to search the original collection, or [browse online](docs/catalog/index.md).
 
 ## Review the evidence
 
+On [40 paired Muse tasks](artifacts/research/2026-12-26/muse-pairs/README.md),
+giving the model a guide changed no outcomes and used 46.1% more tokens.
+These [development samples](docs/muse-benchmarks.md) tested two guides on
+Python, math and reasoning. Neither earned a recommendation for automatic use.
+
 On 4,096 [SkillRet training requests](artifacts/research/2026-12-20/retrieval-depth/README.md),
 the first three results contained at least one labeled skill for 3,801
 requests and every label for 1,553. For requests with three labels, only

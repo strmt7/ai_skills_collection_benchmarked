@@ -7,7 +7,13 @@ before applying any dated result.
 ## Release decision and next implementation steps
 
 **Hold release.** The current evidence supports local package and SDK behavior.
-No independent comparison establishes a meaningful model gain over both controls.
+Only [Muse without skills vs. Muse with a skill](muse-benchmarks.md) is active.
+The [first paired run](../artifacts/research/2026-12-26/muse-pairs/README.md)
+recorded 40 ties and 46.1% higher total token use with guidance. All raw
+answers passed. Keep the guides opt-in. Next, qualify the remaining IFEval
+checks and a multi-file edit with independently verifiable constraints.
+Preselect new tasks without conditioning on baseline errors. Earlier
+deployments below cannot serve as Muse baselines.
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)
 tested the two packaged guides and shorter drafts on one exposed task.
 Neither draft met its advancement rule. Verify skill IDs against the actual
@@ -30,7 +36,7 @@ The current testing guides are experimental. The
 show how a suite can lose a case without changing its totals and how a
 passing assertion can miss incorrect results. The new pytest comparison
 checks case identities and reported outcomes. Evaluate the revised guides
-against both controls on unseen tasks before claiming a model benefit.
+against unguided Muse on unseen tasks before claiming a model benefit.
 
 The [reference feedback study](testeval-reference-feedback.md) checked
 test-body calls and gave each second-cohort reply one revision. The revised
@@ -56,15 +62,15 @@ case in order before accepting a sealed grade. All 12 earlier receipts
 Before spending a fresh cohort, verify that an isolated agent can inspect
 the component, run tests and revise its work using public feedback. Capture
 the worker's tool calls and shutdown independently. Keep the altered programs
-and grader output private. Give all three conditions the same tools and budget.
+and grader output private. Give both conditions the same tools and budget.
 
 1. **Freeze one candidate.** Bind the source tree, skill payloads, runner and grader
    to one manifest. Verify the patch on a clean checkout. Invalidate affected
    results when any input changes. Run full regression and hosted checks on the
    eventual published head before relying on them.
-2. **Qualify isolation before spending model runs.** Use the official harness in
+2. **Qualify isolation before spending model runs.** Use the approved Muse route in
    a clean environment. Capture the effective instructions and available skills
-   for the default, pinned Karpathy and collection conditions. Reject a baseline
+   for the unguided and collection conditions. Reject a baseline
    that can discover unrelated host skills. Require a publisher grade on each arm
    of a matched pilot under identical budgets before expanding the study.
 3. **Separate package delivery from scoring.** Keep the locked mirror read-only.
@@ -74,7 +80,7 @@ and grader output private. Give all three conditions the same tools and budget.
    covers the synchronous request path. Live service behavior remains open.
 4. **Decide on held-out outcomes.** Freeze task IDs, exclusions, minimum effect,
    uncertainty method and cost limits before evaluation. Compare paired publisher
-   scores against each control, report interruptions and resource costs, and
+   scores against the matched baseline, report interruptions and resource costs, and
    restrict claims to tested models and tasks. Use development failures for
    redesign and reserve unused tasks for confirmation. Keep publication on hold
    when a comparison is inconclusive.
@@ -84,10 +90,10 @@ and grader output private. Give all three conditions the same tools and budget.
 | Boundary | Implementation and exit check |
 | --- | --- |
 | Source to installation | Reconstruct the exact candidate from its parent in a clean checkout. Compare file digests, build the portable library twice and verify both installations without a host profile. |
-| Installation to agent | Inventory the effective instructions and tools inside each official harness session. Reject extra skills in either control. Check teardown after a timeout as well as a normal exit. |
+| Installation to agent | Inventory the effective instructions and tools inside each Muse session. Reject extra skills in either condition. Check teardown after a timeout as well as a normal exit. |
 | Agent to grader | Capture relative paths, lengths and digests before transferring outputs. Compare the staged inventory with the original. Record any transformation as a separate diagnostic control. Replay missing dependencies, missing files and the publisher reference in the specified environment. |
-| Grader to study | Require a valid native report and the frozen case inventory. Record task deliverable checks separately from the publisher score. Exclude unsuitable tasks before sampling. Run one matched three-condition pilot, then freeze the analysis and untouched confirmation set. |
-| Study to release decision | Report paired differences, uncertainty, costs and missing attempts for each control. Recheck the final source and hosted jobs together. Keep unsupported claims out of the release decision. |
+| Grader to study | Require a valid native report and the frozen case inventory. Record task deliverable checks separately from the publisher score. Exclude unsuitable tasks before sampling. Run one matched two-condition pilot, then freeze the analysis and untouched confirmation set. |
+| Study to release decision | Report paired differences, uncertainty, costs and missing attempts for each condition. Recheck the final source and hosted jobs together. Keep unsupported claims out of the release decision. |
 
 The [SkillsBench replay](research-skillsbench-native.md#skillsbench-v11-replay)
 shows why the transfer check matters. A filename change alone changed the
@@ -171,11 +177,11 @@ A proposed coverage-input checkpoint passed local tests but was not approved for
 | Package | Status | Next acceptance evidence |
 | --- | --- | --- |
 | P0 Baseline and scope | Complete | Retain the original assessment and update exact-revision observations alongside new checkpoints. |
-| P1 Representative execution | Active | An instruction-clean, officially signed-in harness with a retained native calibration and recorded resource and usage policy. |
+| P1 Representative execution | Active | A qualified on-demand Muse route with measured resource use. Verify tool actions separately from single responses. |
 | P2 Publisher task admission | Active | Complete source-tree restoration, publisher image and dependency identity, every original evaluator stage, and common admission for all retained task conditions. |
 | P3 Whole-skill improvement | Active | Source-bound resource dispositions, portable supported changes, exact client activation, and independent evidence per maintained candidate. |
 | P4 Native comparison tooling | Active | A separate public task and its independent scorer through the actual native boundaries, with every setup and execution outcome retained. |
-| P5 Development comparison | Active | A separately frozen candidate, prospective paired blocks, two baselines, and independent scores that account for failures and missing attempts. |
+| P5 Development comparison | Active | A separately frozen candidate, prospective paired Muse blocks, one unguided baseline, and independent scores that account for failures and missing attempts. |
 | P6 Untouched confirmation | Pending | Frozen independent confirmation once its candidate's P3 and P5 gates are met. |
 | P7 Dependency and integration work | Active | An exact platform graph and native compatibility evidence per changed dependency, with continuing true latest-compatible results. |
 | P8 Scanner and history work | Held | Explicit owner scope restoration, then exact official inventories and verified remediation within the granted scope. |
@@ -287,7 +293,7 @@ The source mode inventory describes the files at each pinned project tree. A mod
 
 ### P1, P4, P5, and P6
 
-1. Verify the official signed-in environment and resource policy using the documented instruction-clean profile. Keep personal files, credentials, and development history outside that profile. Retain isolated cleanup and teardown evidence. [Benchmark subject policy](benchmark-subject-policy.md)
+1. Verify the shared Muse runtime under the private on-demand guide. Keep each request independent. Keep personal files, credentials, and development history outside that profile. Retain isolated cleanup and teardown evidence. [Benchmark subject policy](benchmark-subject-policy.md)
 2. Finish one representative native calibration from setup through independent scoring. Retain original command outcomes even when the subject fails or a dependency blocks execution. [Native benchmark controller](native-benchmark-controller.md)
 3. Select an independent public development task that exercises the general skill behavior. Qualify its original task and scorer, then freeze matched comparison conditions and exposure rules prospectively. Run the conditions serially and retain the complete planned table. [Benchmark execution plan](benchmark-execution-plan.md)
 4. Once the candidate passes its scoped development criteria, run confirmation on untouched tasks with the same independent score rules. Recompute comparisons and retained plots from source-bound native outcomes. [Improvement plan](improvement-plan.md)

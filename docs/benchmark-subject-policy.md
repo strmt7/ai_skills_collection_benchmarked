@@ -3,6 +3,14 @@
 The owner approved this narrow exception for measuring coding-agent behavior.
 It does not establish that an experiment or execution boundary is qualified.
 
+For new work, use the [Muse comparison protocol](muse-benchmarks.md). The two
+conditions are the same Muse deployment without skills and with the frozen
+intervention. No other model participates, including as judge. Use only
+the existing shared on-demand profile under its owner's instructions. Never
+install, reconfigure or stop it. Recheck identity, capacity and physical
+memory, yield to other projects and pause at 90% usage. Keep host settings,
+native responses, reasoning and private task material out of Git.
+
 Use one development controller. Benchmark subjects are serial, isolated
 experimental conditions, never delegated developers or reviewers. Do not use
 collaboration agents or parallel model trials.
@@ -35,8 +43,9 @@ Begin with public, development-exposed tasks to qualify infrastructure and
 calibrate difficulty. Task contracts and evaluators must be independent of
 candidate skill text. Do not retrieve benchmark solutions or select tasks for
 the largest observed candidate gains. Preserve every attempt, setup failure,
-timeout, negative effect and missing measurement. Do not invoke a model before
-qualification or access holdouts before freezing the candidate and confirmatory
+timeout, negative effect and missing measurement. Qualify the route on a
+separate public control before any scored trial. Do not access holdouts
+before freezing the candidate and confirmatory
 selection, sample size, thresholds and analysis.
 
 Use fresh workspaces, separate hidden grading material, explicit resource,

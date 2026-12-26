@@ -1,0 +1,192 @@
+# Does Muse benefit from a skill?
+
+Compare **Muse without skills** with **the same Muse given one relevant guide**.
+Each row measures one kind of task. A gain of five percentage points means five
+more successes per hundred matched tasks. Small samples have coarse resolution.
+One changed answer moves a four-task result by 25 points.
+
+[Results and costs](../artifacts/research/2026-12-26/muse-pairs/README.md) ·
+[How the tasks were chosen](#development-samples) · [Research](#which-benchmarks-are-worth-running)
+
+## How to read the comparison
+
+- **Without skills** receives the task and output contract in a fresh request.
+  **With a skill** receives the same request with one guide prepended. No
+  conversation history, developer memory, test cases, solutions or tools are
+  attached. Examples already present in an original prompt remain intact.
+- A win means the skill changed a failure to a pass. A loss is the reverse.
+  The change in percentage points is 100 × (wins − losses) / matched pairs.
+  Report ties too. If no pair is complete, the percentage is pending.
+- A truncated reply is scored as delivered. A transport or grader failure stays
+  unresolved. Show measured and assigned counts. For incomplete samples, the
+  JSON gives the range if every unresolved pair were a loss or a win. This
+  range describes missing data, not statistical uncertainty.
+- Report input and generated token counts separately. Elapsed time includes
+  local serving effects. Queueing, caching and other work can affect speed.
+  No speed conclusion follows from a single run on a shared machine.
+- These tests measure **direct guidance**. They cannot establish autonomous
+  discovery, tool use, an agent's ability to finish a project, general
+  intelligence, or transfer to a different deployment.
+
+## Development samples
+
+Each task gets one response per condition. The leading condition alternates
+within each family, with opposite starting orders for adjacent families.
+The frozen requests use high reasoning effort (`xhigh`), a 4,096-token
+generation limit including reasoning, no streaming and one user message.
+No second model writes, selects or grades answers. The sampling parameters
+left to the shared profile are unchanged across conditions.
+
+| Task | Selection | Primary score |
+|---|---|---|
+| Python function generation | [EvalPlus](https://evalplus.github.io/leaderboard.html), 12 previously exposed HumanEval+ and 12 MBPP+ sequence tasks. Same task IDs as the [earlier pilot](evalplus.md). | Pass both native splits after publisher extraction. Show raw modules and base-only results separately. |
+| Arithmetic word problems | [GSM8K](https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c), four test rows | Match the first marked number using the [publisher's extraction rule](https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/dataset.py). |
+| Deduction, arithmetic expressions and object tracking | [BIG-Bench Hard](https://github.com/suzgunmirac/BIG-Bench-Hard/tree/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh), four distinct rows from each named task | Exact target after trimming surrounding whitespace. No second choice, partial credit or answer repair. |
+
+The programming intervention is the [published Python guide](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/9eed3a7defd688f8933a85a76fde53b3845ce9a7/included/improved/skills/python-ordered-work/SKILL.md).
+For the other four families, the [experimental guide](../benchmarks/agent-effectiveness/development/muse-reasoning-v1/check-a-derived-answer/SKILL.md)
+asks the reader to keep track of the target and check a conclusion against its
+premises. It is separate from the catalog. For each file, take the first four
+zero-based row numbers ranked by SHA-256 of `derived-answer-v1/<filename>/<row>`.
+Selection is independent of task content, guide text and outcomes.
+These are zero-shot development subsets with custom delivery instructions.
+They do not reproduce the full leaderboards or qualify as untouched tests.
+
+## Which benchmarks are worth running?
+
+The review below distinguishes task sets from scoring tools and published
+indices. Versions reflect the sources consulted on 26 December 2026.
+
+### What the major reports measure
+
+[Artificial Analysis Intelligence Index v5.1.1](https://artificialanalysis.ai/methodology/intelligence-benchmarking)
+weights four areas equally. The percentages below are **weights**, never
+accuracy targets.
+
+| Area | Evaluations and share of the whole index |
+|---|---|
+| Knowledge work | AA-Briefcase v1.1 (15%), AutomationBench-AA v1.5 (5%), GDP.pdf v1.1 (5%) |
+| Coding | FrontierCode-AA 2.0 (15%), Terminal-Bench 4.1 (10%) |
+| Science | FrontierPhysics (10%), Terminal-Bench-Science 0.1 (15%) |
+| General | AA-Omniscience v1.1 (15%), HLE-Diamond (10%) |
+
+The separate [Coding Agent Index v2.1](https://artificialanalysis.ai/methodology/coding-agents-benchmarking)
+averages FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA equally.
+Repository changes, terminal execution and understanding a codebase deserve
+separate rows. Some components use grading models or private inputs. For
+example, [AA-Omniscience Public v1.1](https://huggingface.co/datasets/ArtificialAnalysis/AA-Omniscience-Public-v1.1)
+offers 300 questions distinct from the 3,000-question full evaluation, and
+its protocol calls for a model judge. Neither index is a Muse score.
+
+[Stanford's AI Index](https://hai.stanford.edu/ai-index/2026-ai-index-report/technical-performance)
+reviews trends and problems with evaluation validity. [HELM Capabilities](https://crfm.stanford.edu/2025/03/20/helm-capabilities.html)
+instead specifies scenarios, prompts and metrics. [Hugging Face's Open LLM
+Leaderboard](https://huggingface.co/docs/leaderboards/en/open_llm_leaderboard/about)
+documents IFEval, BBH, MATH, GPQA, MuSR and MMLU-Pro. Reproducing its normalized
+scores also requires its exact harness settings. A benchmark title alone is
+insufficient.
+
+[OpenAI's reporting](https://openai.com/index/introducing-gpt-5-2/) separates
+tool access and task variants. Its [later report](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+also distinguishes workflow measures. [Anthropic's tables](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)
+separate task categories and use different units including percentages,
+ratings and index scores. [SkillsBench](https://www.skillsbench.ai/) is
+particularly relevant here. It shows skill effects by domain and task time.
+Adopt those distinctions and preserve negative changes. No outside model
+is a reference score for this study.
+
+### Expansion order
+
+| Priority | Measure | Ready when |
+|---|---|---|
+| 1. Instruction following | [IFEval](https://github.com/google-research/google-research/tree/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval). Show strict all-constraints-per-prompt accuracy and strict individual instruction accuracy separately. | Reproduce the original checker and dependencies, including language and sentence checks. Freeze an applicable instruction-handling guide before unseen tasks. |
+| 2. Code editing and test writing | [LiveCodeBench](https://livecodebench.github.io/) by date and task, [Aider Polyglot](https://aider.chat/2024/12/21/polyglot.html) by language and [TestEval](testeval-reference-feedback.md) by fault detection. | Verify native tests, dates, licenses and fresh sandboxes. Hold the same attempts, public feedback and edit tools fixed. Measure compilable submissions separately. |
+| 3. Structured tools and long tasks | [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html) for argument structure and relevance. [Terminal-Bench](https://www.tbench.ai/) and SkillsBench for task resolution. | Prove calls execute in isolation. Use inert fixtures, separate verification, fresh state and resource caps. Evaluate natural skill discovery separately from direct injection. |
+| 4. Knowledge, reasoning and transfer | [MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro) by subject, [MATH-500](https://huggingface.co/datasets/HuggingFaceH4/MATH-500) by problem type and [ARC-AGI-2](https://arcprize.org/arc-agi/2) for grid tasks. | Confirm permitted use, objective format and equivalence checks. Keep abstentions visible. Skip tasks outside the approved scope. Don't apply coding advice to unrelated questions. |
+| 5. Real repository and office work | [SWE-bench](https://www.swebench.com/) and independently verified document or spreadsheet workflows. | Require artifact checks and reference controls. Audit test validity and previous exposure. [OpenAI's review](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) documents false rejections and contamination risks. |
+
+### Which tools fit?
+
+- [EleutherAI's evaluation harness](https://github.com/EleutherAI/lm-evaluation-harness)
+  and [Google DeepMind's gBench suite catalog](https://github.com/google-deepmind/gbench/blob/main/docs/eval-suites.md)
+  help check prompts, answer formats, repetitions and scorer dependencies.
+  [Simple Evals](https://github.com/openai/simple-evals) is another reference
+  for academic tasks. No provider client is needed to compare scorer behavior.
+- [Inspect](https://inspect.aisi.org.uk/) separates evaluation components.
+  [Harbor](https://docs.harborframework.com/core-concepts) packages an
+  environment and verifier with the task. Reuse verified scoring code where
+  possible. Do not let a framework launch its own model or judge.
+- A [public LiveBench harness](https://github.com/LiveBench/LiveBench) includes
+  examples and a demo. Some suites have extra judging requirements. A demo
+  run earns no official score. [Scale SEAL](https://scale.com/blog/leaderboard)
+  illustrates the value of independent expert evaluation where automated
+  checks are insufficient.
+
+### IFEval readiness
+
+The pinned Google strict scorer ran four model-free controls combining a
+keyword and a minimum sentence count. It distinguished both satisfied,
+either alone and neither. Only the first response passed at prompt level.
+The controller used the original four modules, the English tokenizer
+from the [NLTK data inventory](https://github.com/nltk/nltk_data/blob/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/index.xml)
+and a private environment. Verify the remaining instruction types and
+language detection stability before measuring Muse. No IFEval model score
+has been collected.
+
+## Before claiming improvement
+
+Diagnose failures by general mechanism, such as lost state, incomplete
+verification or incorrect routing. Revise the procedure away from the test
+items. [Systematic skill evaluation](https://developers.openai.com/blog/eval-skills)
+also separates observable behavior from final correctness. Freeze a new
+candidate and a fresh sample before another comparison. Retain the previous
+version and its losses.
+
+For confirmation, preregister practical gains and acceptable regressions
+per task family, task-level sample size and power, resource ceilings and
+stopping rules. Use paired intervals, clustering where related tasks share
+a source, and multiplicity correction across primary claims. Keep public
+development items out of confirmation. Repeated answers, extra splits and
+alternate extraction rules do not increase the independent task count.
+
+## Offline replay
+
+The tools do not start a service or send requests. The operator uses only
+the existing shared Muse profile and the private on-demand guide. Check
+readiness, attestation, model identity, loopback ownership, RAM and queue
+capacity before sending. Disable proxies and redirects. Send one request
+at a time, yield on contention and honor retry delays. Pause at 90% physical
+RAM. Leave the service available. Do not put profile paths, host information,
+requests, responses or reasoning in Git.
+
+Use a new private directory for each freeze. Supply the approved ID as a
+single line in a private file. The programming assets are the two dataset
+archives and five wheels pinned by the [grader](../tools/_evalplus_pilot.py)
+and [extractor](../tools/_evalplus_extraction.py). For reasoning, place
+`test.jsonl` from GSM8K and the three BBH files named in
+[the controller](../tools/muse_reasoning.py) in a single directory.
+Both tools verify the original input bytes.
+
+```powershell
+python tools/muse_evalplus.py --assets $pythonAssets --directory $coding freeze --source $revision --model-file $modelFile
+python tools/muse_reasoning.py --assets $reasoningAssets --directory $reasoning freeze --model-file $modelFile
+```
+
+Record each plan digest before collection. For each assigned position, keep
+the exact request and response bytes and their SHA-256 values. Store each
+reasoning response as `NNN.response.json` with `NNN.meta.json` containing
+`position`, `plan_sha256`, `request_sha256`, `response_sha256` and `resolved`
+(the verified model ID). The coding grader requires the qualified offline
+container runtime and a new private result path below `.venv`. Supply the
+same result root across positions. Save each returned receipt hash under
+the decimal position string in a JSON object.
+
+```powershell
+python tools/muse_evalplus.py --assets $pythonAssets --directory $coding grade --plan-sha256 $codingHash --position $n --runtime $runtime --response $response --request-sha256 $sentHash --response-sha256 $replyHash --results $grades
+python tools/muse_evalplus.py --assets $pythonAssets --directory $coding summarize --plan-sha256 $codingHash --results $grades --receipts $receiptIndex --markdown
+python tools/muse_reasoning.py --assets $reasoningAssets --directory $reasoning summarize --plan-sha256 $reasoningHash --responses $responses
+```
+
+Hash checks detect changes relative to the captured inputs. They cannot
+independently attest to a live invocation. Full regrading requires private
+evidence. The public report omits model text and machine identifiers.

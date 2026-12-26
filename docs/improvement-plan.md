@@ -1,8 +1,7 @@
 # Development plan and release readiness
 
 The collection is under development. It has not demonstrated a meaningful
-advantage over the same agent without skills or over the pinned community
-Karpathy-derived baseline. It is not ready for a commercial release. Do not
+advantage for [Muse with a skill over Muse without skills](muse-benchmarks.md). It is not ready for a commercial release. Do not
 create a release or tag; the owner will decide publication separately.
 
 Use this plan for dependencies and exit criteria. The
@@ -262,8 +261,8 @@ Use these boundaries to decide which work to run next.
 | --- | --- | --- |
 | Host to runner (P1) | On a clean worker record the effective instructions and skill inventory for each condition. Only the assigned intervention may differ. | If host skills appear, discard the preflight and correct worker isolation before invoking a model. |
 | Task to grader (P2) | Replay the frozen publisher build and tests on original and reference states. Record the expected difference and identical resource limits for all arms. | Keep failed setup distinct from solution failure. Retain the selected task and reason in the admission report. |
-| Runner to analysis (P4) | Complete one matched development triplet with publisher grades, task and environment digests, elapsed time and token usage. | Investigate missing evidence before scaling. Keep pilot outcomes out of confirmation. |
-| Analysis to package (P5–P6) | Reproduce an observed failure on an independent development example. Change the maintained layer, rerun controls and freeze the candidate before confirmation. | If either held-out comparison misses the prespecified effect or cost criterion, withhold the improvement claim. |
+| Runner to analysis (P4) | Complete one matched Muse development pair with publisher grades, task and environment digests, elapsed time and token usage. | Investigate missing evidence before scaling. Keep pilot outcomes out of confirmation. |
+| Analysis to package (P5–P6) | Reproduce an observed failure on an independent development example. Change the maintained layer, rerun controls and freeze the candidate before confirmation. | If the held-out comparison misses the prespecified effect or cost criterion, withhold the improvement claim. |
 
 The pilot proves that the measurement path works. A release recommendation
 also requires the full P11 review on the same candidate.
@@ -272,9 +271,8 @@ also requires the full P11 review on the same candidate.
 
 One development controller runs dependency-ready work. Benchmark subjects are
 serial isolated test conditions under the approved exception, never delegated
-developers or reviewers. Development tools are optional. OpenAI
-runs use the official app/harness with existing sign-in only; no OpenAI API key,
-credential copying or direct OpenAI request is permitted.
+developers or reviewers. Development tools are optional. Use only the shared
+Muse profile for experiments. Keep model access details private.
 
 The critical path for each benchmark study is its P1 execution route and P2
 task qualification, followed by P4 development runs, P5 iteration and P6
@@ -293,7 +291,7 @@ for cohesive qualified batches.
 | P3: every-skill redesign | Active | P0 | Complete accounted-for research/resource/revision dispositions; evaluation still needs its gates |
 | P4: development comparisons | Active | P1 and P2 for each study | Complete matched attempts and native scoring for the declared population |
 | P5: iterative improvement | Active | P4 | Transferable revisions, controlled ablations and independent development transfer |
-| P6: confirmation | Pending | P3 for the candidate and P5 for the study | Untouched, frozen, adequately powered confirmation against both baselines |
+| P6: confirmation | Pending | P3 for the candidate and P5 for the study | Untouched, frozen, adequately powered confirmation against unguided Muse |
 | P7: delivery engineering | Active | P0 | Current compatible graphs, supported installation/recovery, coverage and hosted quality |
 | P8: security/scanners | Held | P0 plus restored owner scope | Reconciled inventories and verified authorized remediation; no suppression |
 | P9: publication checkpoint | Active, repeatable | P0 and applicable batch gates | Verified connector publication and every triggered hosted result retained |
@@ -332,9 +330,8 @@ Do not wait on a supposed publisher job without an actual job identity.
    toolchain revision. Reproduce managed setup and recovery on supported hosts.
    The Windows LLVM native-fuzzing qualification follows the held cybersecurity
    scope. [Delivery steps](development-implementation-guide.md#p7-dependency-and-workflow-maintenance)
-4. Keep the original 12 tasks, 36 slots, and separate SkillsBench build-recovery
-   frame. Complete P1 signed-in calibration and each P2 admission before P4.
-   Retain both baselines and account for failed and missing attempts. Reserve
+4. Preserve historical schedules. Qualify Muse on the original task and
+   grader for each study. Account for failed and missing attempts. Reserve
    the frozen confirmation frame. [Execution handoff](development-status.md)
 5. Resolve distribution contents and licensing with the owner. Reconcile held
    P8 and remaining P10 and P11 evidence under existing authorization. The
@@ -342,57 +339,27 @@ Do not wait on a supposed publisher job without an actual job identity.
 
 ## P1 — qualify one complete model-execution route
 
-**Purpose:** make a real, isolated official agent perform an actual tool action,
-collect its artifact and terminate cleanly. Metadata probes are insufficient.
+First qualify a single transparent request and offline score. Require
+additional controls for each new capability, especially execution and editing.
 
-1. **P1.1: freeze the diagnostic boundary.** Record the official CLI version,
-   source commit, executable digest, requested/reported model, reasoning setting,
-   model catalog, backend identity, actual local weights digest where available,
-   context, tool schema and resource graph. Keep requested GPT-6.2 Sol max and
-   supplementary local-model results distinct. Do not demand unavailable private
-   weight hashes for proprietary providers or infer identity from a model's prose.
-2. **P1.2: qualify native traces without inference.** The pinned official CLI
-   exposes CODEX_ROLLOUT_TRACE_ROOT. Use independent scripted peers to check valid
-   and malformed tool arguments, tracing disabled/enabled, cancellation, truncation,
-   size limits and cleanup. Keep traces controller-owned and inaccessible to the
-   subject; preserve ephemeral execution and avoid external telemetry. Establish
-   what the trace actually records before relying on it. Preserve complete failures.
-3. **P1.3: specify a new public calibration prospectively.** Before launch, fix
-   prompt, expected artifact, model/reasoning, deadline, tool schema and pass/fail
-   criteria independently of candidate skills. Require an actual executed command,
-   expected artifact bytes, completed turn and consistent native event trail.
-   An echoed call or reasoned plan is not execution. Retain parser/provider errors;
-   do not unwrap malformed calls or add favorable prompt hints to hide a defect.
-4. **P1.4: prove the full resource envelope.** Retain the 16 GiB local backend,
-   2 GiB coding subject, declared enclosing command allowance and 28 GiB available
-   RAM preflight where that generation profile requires them. Verify nested job
-   limits, cancellation, output caps and listener cleanup from actual observations.
-   The corrected enclosing budget is qualified separately from successful inference.
-   Never kill the user's unrelated Ollama or change the workstation operating system.
-5. **P1.5: finish signed-in official-route isolation.** Establish a supported
-   app/harness configuration that does not import personal instructions, history,
-   skills, caches or configuration into the subject. Test matching and stale
-   catalog cases and late-created global instructions. Do not move personal files,
-   copy credential stores, remove vendor base instructions or weaken the no-skills
-   condition. A local-model pass does not close this requested route.
-6. **P1.6: qualify end-to-end execution and collection.** Exercise meaningful
-   positive, task-failure, malformed-call, timeout, interrupted-controller, missing
-   artifact and collection-boundary controls using the same maintained launcher.
-   Prove editing, build/test invocation, artifact collection and independent grader
-   visibility. Check source digests before/after and actual owned-job termination.
-7. **P1.7: admit only the proved scope.** Produce a clone-validatable admission
-   artifact binding environment, controls and source identities. Keep the public
-   refusal until the complete gate passes. Afterward stop optional infrastructure
-   expansion and run the planned development comparison.
-
-**Exit evidence:** native traces and controls, real calibration artifact and events,
-requested/reported model identity, isolation proof, full source-bound admission,
-resource/cleanup receipts and a tested replay command. No efficacy claim follows.
+1. Verify the approved shared profile, resolved deployment and listener under
+   the private operating guide. Use the same configuration for each condition.
+   Defer on contention. Isolate attempts from previous answers and host skills.
+2. Freeze task inventory, budgets, candidate, scorer and order. Independently
+   check useful and failing controls. Validate malformed, truncated and missing
+   output handling before interpreting any rate.
+3. For agent studies, freeze the public tools, exercise an actual command and
+   capture its effects. Prove isolation, cancellation, bounded output,
+   collection and cleanup using independently specified controls. An echoed
+   command cannot demonstrate execution.
+4. Save digests and private native observations. Recompute the public summary
+   and report disagreements. A single completion cannot qualify a tool-using
+   agent. The controller owns its temporary resources only.
 
 ## P2 — qualify each study and freeze its experiment
 
 1. **P2.1: preserve the frame.** Retain the original 12 task identities, selection
-   receipt, source commits and 36 prospective B0/BK/BC attempts. Preserve earlier
+   receipt, source commits and 36 historical assignments. Preserve earlier
    declarations and failed preflights. Mark the current frame development-only;
    it is not untouched confirmation or a completed preregistration. Never backdate
    registration, substitute easier tasks or drop unsupported members.
@@ -413,8 +380,8 @@ resource/cleanup receipts and a tested replay command. No efficacy claim follows
    expected trigger and stage. Infrastructure failures remain unscored; native
    task failures remain task failures. Keep subject changes away from verifiers.
 5. **P2.5: freeze conditions and activation.** B0 is the same agent without
-   collection instructions; BK adds the pinned community Karpathy baseline; BC
-   adds the declared candidate package and routing. Keep ordinary capabilities,
+   collection instructions. BC adds the declared candidate package and
+   routing. Keep ordinary capabilities,
    environments and budgets equal. Declare trigger selection, manual versus
    automatic activation, installed-tool policy, interventions and order allocation.
    Measure a tool bundle in a separate ablation, not as unexplained instruction gain.
@@ -575,14 +542,13 @@ Karpathy condition reached its 600-second limit before grading, so its score
 is unavailable. Both runs exercise the same single independent task.
 
 Preserve both floor observations and qualify a different, prospectively chosen
-development task before estimating transfer. The 12-task pilot and requested
-GPT-6.2 Sol max comparison have separate acceptance requirements.
+development task before estimating transfer. Historical runs are closed to new attempts.
 
 1. Freeze the admitted P1/P2 implementation, candidate artifacts and native
    scorer identities. Verify actual source bytes immediately before each attempt.
 2. Execute the declared serial order in fresh isolated contexts. Do not share
    previous attempts, developer memory, tool traces or private grader material.
-   Keep ordinary agent tools and budgets matched across B0, BK and BC.
+   Keep ordinary agent tools and budgets matched across B0 and BC.
 3. Retain every planned attempt's event stream, usage, submission, environment,
    elapsed time, resource observations, exit/cancellation and collection result.
    Grade through the original independent scorer. Do not convert harness errors
@@ -591,7 +557,7 @@ GPT-6.2 Sol max comparison have separate acceptance requirements.
 4. Validate artifact integrity, actual condition activation and grouped scoring
    independently. Check missing outcomes, contamination and protocol deviations
    before estimating an effect. Preserve failed pairs and replacement rules.
-5. Report the paired quality difference against both baselines, task-level
+5. Report the paired quality difference against B0, task-level
    uncertainty, cost/latency observations, regressions and task heterogeneity.
    Repetitions on the same task are not new independent tasks. Missing provider
    usage is unknown, not zero tokens or zero cost.
@@ -643,7 +609,7 @@ for the two earlier generation studies.
    Check the [fault comparison](testgeneval.md#did-the-revision-preserve-defect-detection)
    separately. Reject a measurement if the controls cannot distinguish them.
 3. Freeze the delivered skill package, model, tools, budget and paired
-   assignment. Compare against both ordinary and Karpathy-derived prompts.
+   assignment. Compare against unguided Muse.
    Keep the examples, grading code and expected changes out of the prompts.
 4. Report complete repairs, harmful changes to correct tests, lost detections,
    exclusions, missing runs and cost. If the references are all at the floor
@@ -656,7 +622,7 @@ The [PBT-Bench analyzer](pbtbench.md) verifies the canonical metadata for
 100 problems, 40 libraries and 365 numbered fault patches. The separate
 96-problem sensitivity analysis excludes Marshmallow due to earlier use.
 There are no measured agent runs in this comparison. The upstream Codex
-launcher uses OpenRouter. Qualify an official signed-in route separately. The
+launcher uses OpenRouter. Only a separately qualified Muse route is in scope. The
 [publisher protocol](https://github.com/ElliotXinqiWang/PBTbench/blob/30f586d991d87421ea761b04debb2d8260abbc9d/README.md)
 scores functions separately. A test can expose a defect even when another
 test still fails after the targeted fix. Keep publisher scores, intact-file
@@ -674,7 +640,7 @@ and flag any timeout as an incomplete measurement for our paired analysis.
 
 Report per-problem recall across three runs. Pair resampling by problem and
 check sensitivity to clustering by library. Compare the same model with
-ordinary, Karpathy-derived and maintained instructions under equal budgets.
+and without maintained instructions under equal budgets.
 Describe any deviations from the original harness. A subset or a modified
 prompt does not establish a publisher leaderboard score.
 
@@ -692,7 +658,7 @@ Choose the next comparison according to the question it answers.
 
 | Question | Independent check | Research basis |
 | --- | --- | --- |
-| Does the procedure help? | Freeze a single focused module and a complete package. Compare each against the same unguided and Karpathy runs. | [SkillsBench](https://arxiv.org/abs/2602.12670) |
+| Does the procedure help? | Freeze a single focused module and a complete package. Compare each against matched unguided Muse runs. | [SkillsBench](https://arxiv.org/abs/2602.12670) |
 | Can it interfere with the user’s request? | Include tasks with explicit project constraints that override a generic default. Score the requested outcome. | [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) |
 | Is the effect specific to the text? | Compare equal token budgets with an unrelated instruction of matched length, then repeat by model. Report both gains and losses. | [Signal or Noise?](https://arxiv.org/abs/2608.23067) |
 | Did the agent follow the procedure? | Measure adherence separately. A task derived from the skill can diagnose activation but cannot independently prove utility. | [A Framework for Evaluating Agentic Skills at Scale](https://arxiv.org/abs/2606.17819) |
@@ -735,8 +701,7 @@ regression accounting and a frozen final candidate ready for P6 selection.
 1. Define the exact claim population: task domains, supported skill scopes,
    model families/configurations, agent harnesses and operating environments.
    Finite experiments cannot prove improvement for every possible model or agent.
-   The requested GPT-6.2 Sol max official-route comparison remains required;
-   supplementary local results must be named as such.
+   Only the tested Muse configuration is in scope.
 2. Use pilot feasibility and variance to determine adequate independent-task
    allocation and repetitions. Document a practically meaningful minimum effect
    per native primary metric and justify it from user impact, not observed favorable
@@ -747,11 +712,10 @@ regression accounting and a frozen final candidate ready for P6 selection.
    public homepage task summaries from research. Previously examined material
    cannot be called untouched. Freeze selection receipt, candidate versions,
    environments and analysis before opening task content.
-4. Execute serial matched B0/BK/BC conditions with qualified native evaluation.
-   Evaluate more than one model and agent harness before making cross-model or
-   cross-agent benefit claims. If only one qualified configuration is accessible,
-   publish that bounded scope and leave broader claims unestablished.
-5. Require quality improvement against **both** baselines under the declared
+4. Execute serial matched B0/BC conditions with qualified native evaluation.
+   Keep the same deployment in both conditions. Leave transfer to other
+   agents and models unestablished.
+5. Require quality improvement over the baseline under the declared
    practical and statistical criteria, with acceptable regressions and costs.
    Report task/cluster-level paired intervals and appropriate exact/bootstrap or
    other justified methods; seeds do not inflate the independent sample size.
@@ -763,7 +727,7 @@ regression accounting and a frozen final candidate ready for P6 selection.
    versions and denominators; distinguish unknown cost and host-noisy timing.
 
 **Exit evidence:** registered untouched study, complete validated runs, practical
-and statistical support against both baselines, no concealed regressions and
+and statistical support against B0, no concealed regressions and
 scope-correct public claims. Changed candidates require new untouched evaluation.
 
 ## P7 — complete delivery, dependencies, coverage and workflows
@@ -1041,7 +1005,7 @@ the following order to prioritize work that affects the most users.
    replay the locked build offline, check the sdist inventory and canonical
    permissions, and install the rebuilt wheel with its pinned runtime graph.
    [Release assembly and replay](development-status.md#locked-release-build-and-source-archive)
-3. Audit independent confirmation, both baseline comparisons, practical/statistical
+3. Audit independent confirmation, the paired Muse comparison, practical/statistical
    thresholds, contamination, missing attempts, adverse effects and claim scope.
    Independently recompute report tables/graphs from validated raw artifacts.
 4. Verify all required workflows terminal/successful, findings reconciled under
@@ -1068,7 +1032,7 @@ never authorizes new changes to another owner repository or owner-specific skill
 | R1 upstream and current compatible stable tools | P1 identities; P3 per-source review; P7 complete graphs and canaries |
 | R2 every skill and resource | P3 exact-ID/resource accounting and category queue |
 | R3 transferable redesign with immutable originals | P3 contracts/overlays; P5 evidence-driven iteration |
-| R4 meaningful default and Karpathy gains | P1/P2 admission; P4/P5 development; P6 confirmation |
+| R4 meaningful paired Muse gains | P1/P2 admission; P4/P5 development; P6 confirmation |
 | R5 generic cross-repository inspiration | P3 portable contracts; no other repository mutations |
 | R6 final refactor and short user README | P10 after substantive prerequisites |
 | R7 host/install/agent independence and safe setup | P1/P3 actual consumers; P7 fresh/relocated/dependency qualification |

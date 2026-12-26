@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="498" viewBox="0 0 840 498" role="img">
+<title>Muse performance by task, with and without guidance</title>
+<rect width="840" height="498" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif" fill="#152d45" font-size="15">
+<text x="22" y="33" font-size="21" font-weight="bold">Muse · public development sample</text>
+<text x="22" y="59">Share correct on matched tasks</text>
+<rect x="464" y="46" width="14" height="14" fill="#405886"/>
+<text x="486" y="59">Without skills</text>
+<rect x="636" y="46" width="14" height="14" fill="#007868"/>
+<text x="658" y="59">With skill</text>
+<text x="22" y="101" font-weight="600">HumanEval+</text>
+<text x="22" y="120" fill="#536679">12 pairs</text>
+<rect x="210" y="82" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="82" width="485.00" height="17" rx="3" fill="#405886"/>
+<text x="709" y="96">100.00%</text>
+<rect x="210" y="104" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="104" width="485.00" height="17" rx="3" fill="#007868"/>
+<text x="709" y="118">100.00%</text>
+<text x="22" y="166" font-weight="600">MBPP+</text>
+<text x="22" y="185" fill="#536679">12 pairs</text>
+<rect x="210" y="147" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="147" width="444.58" height="17" rx="3" fill="#405886"/>
+<text x="709" y="161">91.67%</text>
+<rect x="210" y="169" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="169" width="444.58" height="17" rx="3" fill="#007868"/>
+<text x="709" y="183">91.67%</text>
+<text x="22" y="231" font-weight="600">GSM8K</text>
+<text x="22" y="250" fill="#536679">4 pairs</text>
+<rect x="210" y="212" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="212" width="485.00" height="17" rx="3" fill="#405886"/>
+<text x="709" y="226">100.00%</text>
+<rect x="210" y="234" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="234" width="485.00" height="17" rx="3" fill="#007868"/>
+<text x="709" y="248">100.00%</text>
+<text x="22" y="296" font-weight="600">BBH deduction</text>
+<text x="22" y="315" fill="#536679">4 pairs</text>
+<rect x="210" y="277" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="277" width="485.00" height="17" rx="3" fill="#405886"/>
+<text x="709" y="291">100.00%</text>
+<rect x="210" y="299" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="299" width="485.00" height="17" rx="3" fill="#007868"/>
+<text x="709" y="313">100.00%</text>
+<text x="22" y="361" font-weight="600">BBH arithmetic</text>
+<text x="22" y="380" fill="#536679">4 pairs</text>
+<rect x="210" y="342" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="342" width="485.00" height="17" rx="3" fill="#405886"/>
+<text x="709" y="356">100.00%</text>
+<rect x="210" y="364" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="364" width="485.00" height="17" rx="3" fill="#007868"/>
+<text x="709" y="378">100.00%</text>
+<text x="22" y="426" font-weight="600">BBH object tracking</text>
+<text x="22" y="445" fill="#536679">4 pairs</text>
+<rect x="210" y="407" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="407" width="485.00" height="17" rx="3" fill="#405886"/>
+<text x="709" y="421">100.00%</text>
+<rect x="210" y="429" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="429" width="485.00" height="17" rx="3" fill="#007868"/>
+<text x="709" y="443">100.00%</text>
+<text x="22" y="484">One answer per condition · Separate task sets · No overall index</text>
+</g>
+</svg>

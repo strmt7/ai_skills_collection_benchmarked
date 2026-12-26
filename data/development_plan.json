@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_date": "2026-11-17",
+  "plan_date": "2026-12-26",
   "objective_status": "active_and_incomplete",
   "controller_mode": "single_development_session",
   "benchmark_subject_mode": "serial_isolated_conditions_under_approved_exception",
@@ -12,7 +12,7 @@
     "R1": "Verify upstream source, current compatible stable dependencies and the community Karpathy-derived baseline.",
     "R2": "Review every skill and resource with source-bound category and per-entry tracking.",
     "R3": "Redesign maintained skills and tools from general research and independent evidence while preserving immutable mirrors.",
-    "R4": "Establish meaningful gains over the same no-skills agent and pinned Karpathy-derived condition using independent external benchmarks.",
+    "R4": "Test on independent external benchmarks whether the same Muse deployment improves with collection skills over no skills.",
     "R5": "Use prior authorized cross-repository inspiration without modifying other owner repositories or creating owner-repository-specific skills.",
     "R6": "Perform the complete structural refactor and short end-user README pass after substantive requirements are addressed.",
     "R7": "Keep tools and setup host-, installation- and agent-agnostic on declared OS/architecture; provision missing qualified dependencies safely.",
@@ -74,7 +74,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "The Windows subject and original Black grader passed through the qualified public entry from a relocated artifact path. Establish an instruction-clean official signed-in route and qualify a representative model calibration before freezing comparison blocks. The anonymous controls hold existing files in four disposable skill trees before discovery, watch global and workspace instruction names, pin package instructions during activation checks and report outside entries. Qualify shared discovery locations and remaining instruction sources independently. Require a stable profile throughout the trial and matched requests on the official signed-in route. Reject attempts with unexpected discovery changes. Bind observed model identity and native tool actions to the original independent scorer.",
+      "next_action": "Qualify the shared on-demand Muse profile for each declared capability. Verify request isolation, capture, shared resource limits and scoring for single completions separately from agent execution. Before an agent comparison, prove actual edits and tools, cancellation, clean workspaces and private grader separation.",
       "deliverables": [
         "Maintained qualification entrypoint and frozen input assets",
         "Provider/model identity and capability admission",
@@ -82,14 +82,14 @@
         "Source-bound launch admission"
       ],
       "acceptance": [
-        "Native opt-in tracing is qualified for valid/malformed calls, disabled/enabled modes, interruption, byte bounds and controller-only access",
-        "A prospectively specified real public calibration executes a command, completes a turn and produces the independently expected artifact",
+        "For tool-enabled studies native opt-in tracing is qualified for valid/malformed calls, disabled/enabled modes, interruption, byte bounds and controller-only access",
+        "A separate public calibration returns the expected response. Tool-enabled studies also require a real command and independently expected artifact",
         "Actual requested/reported model identities, catalogs and local weights where applicable are source-bound; metadata/help output alone is insufficient",
-        "The enclosing command, backend and subject limits are qualified together, with actual cancellation and zero owned descendants/listeners after cleanup",
-        "No personal instructions, memory, shared configuration/history or credentials contaminate a subject; the requested official signed-in route remains a separate acceptance requirement",
-        "Complete execution/edit/collection/grading controls and clone-validatable admission pass before counted comparisons"
+        "The controller qualifies limits and cleanup for the work it owns. The shared Muse service stays available under the owner policy",
+        "No personal instructions, memory, shared configuration/history or credentials contaminate a subject; validate the shared Muse route and resolved identity independently",
+        "Study-specific collection and grading controls pass before comparisons. Execution and editing require their own admission"
       ],
-      "policy": "Use only the official harness or app with existing sign-in for the requested GPT-6.2 Sol max target; no OpenAI API key or substitute direct-API route. Local models are supplementary; never silently replace that target.",
+      "policy": "Use only the existing on-demand Muse profile. Compare Muse without skills against Muse with the declared skill. No other benchmark subject or model judge is authorized.",
       "expansion_rule": "Add runtime features only for an observed blocking requirement; stop broad infrastructure expansion when this gate passes.",
       "evidence": [
         {"path": "artifacts/research/2026-11-11/native-provider-authentication/review.json", "sha256": "9a1ce442a3511eafdffbec0802f07ce71a676d28895bbd475d2f5fc0d294bb54", "scope": "Four deterministic native authentication controls, 338 focused tests and 2941 full-suite tests; not real-model transport, fresh-install or complete boundary qualification."},
@@ -147,7 +147,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Qualify the GitLab subject runner against the verified transfer and scoring controls. Reconstruct the frozen tree from an isolated subject capture, enforce equal tools and budgets, and verify workspace disposal between conditions. Keep the remaining pinned runtime graphs and model admission open.",
+      "next_action": "Keep prior schedules for audit only. Freeze two-condition Muse tasks, prompts, delivery, candidate hashes and objective scoring before launch. Preserve selection failures and missing pairs. Separate public development from untouched confirmation.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -157,7 +157,7 @@
       "acceptance": [
         "All twelve original runtime and source manifests, dependency/hardware requirements, collection limits and complete build/test stages are qualified",
         "Native success, task failure, missing/malformed/contradictory report, import and interruption controls prove actual stage and original aggregation semantics",
-        "B0/BK/BC candidates, matched ordinary capabilities, activation, order, budgets and missingness rules are frozen prospectively",
+        "B0/BC candidates, matched ordinary capabilities, activation, order, budgets and missingness rules are frozen prospectively",
         "The fixed development frame and original denominators/time budgets remain intact; pilot evidence is never presented as untouched confirmation",
         "The analysis specifies estimands, native metrics, uncertainty, clustering, multiplicity, practical thresholds and stopping rules before counted outcomes",
         "Complete experiment admission passes; component checks, grouped pytest/CTRF counts and source probes are not substituted for it",
@@ -335,7 +335,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Use the verified hosted Windows retry, persistent error and temporary profile removal controls. Continue investigating the historical TestEval holder and qualify a different public task before an independent comparison.",
+      "next_action": "Compare only the existing Muse deployment without skills and with one declared guide. Report matched percentages, wins, losses, ties, missing replies, truncation and token costs by task family. Recheck native outcomes and raw delivery before interpreting changes.",
       "deliverables": [
         "All attempt transcripts and native results",
         "Usage and failure accounting",
@@ -346,7 +346,7 @@
         "Every planned attempt is accounted for with source/condition/model/environment identities and native scoring evidence",
         "Fresh serial subjects share neither developer memory, prior answers nor private verifier access",
         "Original native scores, grouped metrics and experiment-completion denominators are independently validated",
-        "Paired quality, uncertainty, costs where observed, regressions and heterogeneity are reported against both baselines",
+        "Paired quality, uncertainty, costs where observed, regressions and heterogeneity are reported against unguided Muse",
         "A ceiling, floor, low-power or infrastructure result is preserved and diagnosed rather than reclassified as superiority"
       ],
       "evidence": [
@@ -379,7 +379,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Qualify serial SQLFluff subject execution with equal repository and test access. Grade fresh exports in isolated environments. Check full pytest identities against both native logs, retain conflicting or missing results, and resolve or independently account for the reset errors observed after both historical runs. Verify fresh workspace disposal between attempts. Extend independent development to the remaining eligible rows. Qualify the official signed-in comparison and untouched confirmation separately.",
+      "next_action": "Diagnose transferable mechanisms on exposed tasks. Check IFEval strict scoring and isolate verified editing and test-generation tasks. Compare each revised guide against unguided Muse on a new frozen sample. Preserve prior baselines as historical evidence only.",
       "deliverables": [
         "Recorded hypotheses and revisions",
         "Skill/routing/tool ablations",
@@ -436,7 +436,7 @@
       "acceptance": [
         "Previously exposed development/research material is excluded from the untouched designation and fully recorded",
         "Candidate, selection, environments, practical thresholds, power assumptions, multiplicity, missingness and stopping rules are frozen before confirmation outcomes",
-        "Native paired quality evidence meets declared practical/statistical criteria against both B0 and BK, with regressions and costs accounted for",
+        "Native paired quality evidence meets declared practical/statistical criteria against B0, with regressions and costs accounted for",
         "Repetitions do not inflate independent task counts; broad claims require qualified distinct models and harnesses",
         "Validated native artifacts support all tables/graphs and bounded claims; changed candidates require new untouched evaluation"
       ],
@@ -802,7 +802,7 @@
       ],
       "acceptance": [
         "Every requirement and applicable S01-S15/AISC-01-AISC-06 claim has inspected exact-revision acceptance evidence or a real unresolved hold",
-        "Practical/statistical improvement against both baselines, exposure accounting, missing attempts, negative effects and supported claim scope are independently checked",
+        "Practical/statistical improvement against unguided Muse, exposure accounting, missing attempts, negative effects and supported claim scope are independently checked",
         "All required ordinary/security/dependency/workflow/coverage/distribution/portability/protection gates are satisfied on the final revision",
         "All generated claims/tables/graphs recompute from validated artifacts and task-owned cleanup is verified",
         "The owner receives a candid readiness assessment; no release/tag/package publication occurs without separate explicit instruction"

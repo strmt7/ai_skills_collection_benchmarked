@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "9eed3a7defd688f8933a85a76fde53b3845ce9a7",
+  "source_records": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "79728acae656021cdcd6a43a71bc4b7642d5c8c6332b13bb2936c6c33dfc3a38"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4505bd7c8f4c144103eacfe30ae69f43d5f7508d34ed2e1e42218b5c0cd314e9"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/muse-pairs/README.md",
+      "sha256": "84a0f9f3b66dd0a0ac4e7102d246996b2b686cd8ed4146d0967d3c34cde195d8"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/muse-pairs/comparison.svg",
+      "sha256": "ece77dc51124804818c84b856c441c32773fb8b89e6bdbada3341c4a5cb7c69f"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/muse-pairs/measurements.csv",
+      "sha256": "070aa260bd882c087684063344029c04caacfe6792c299587a33e04ef264c7f8"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-reasoning-v1/check-a-derived-answer/SKILL.md",
+      "sha256": "691ac03b4605be4045f2776045ce4abe855b7b4aa0e2d33940cd3436b68e4f33"
+    },
+    {
+      "path": "data/development_plan.json",
+      "sha256": "e4fc4b9aeb3a1d5c960ae7f75a1910e36b3d5e00cd810b04dd6874707877c2a5"
+    },
+    {
+      "path": "docs/benchmark-execution-plan.md",
+      "sha256": "c7614c3083e6e33dcb753542485e0df8c73018ed2ef33e6d0875e010ba65ccd7"
+    },
+    {
+      "path": "docs/benchmark-subject-policy.md",
+      "sha256": "70e1941d0c7f64953468c9011b55612c86f67eddecacf300b2f8148d22d49e85"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "2b92cf00cebbb450f2ed7d2c940270d82401dee603a21aed4cb6a1693dc0d6e2"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "d75f8e319dfc6e989e18313f1fa764b063b27ca37b38f68ff7e6073d231416de"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "54307f29d6154bb9bd57a7f7ee4c9bdcdd454c6ef6c830a4bb43354babcfdfd1"
+    },
+    {
+      "path": "tests/test_muse_evalplus.py",
+      "sha256": "d2998d4ca889305005baeeee60cc2b5c487251588d586a0e7069ee92b1caf850"
+    },
+    {
+      "path": "tests/test_muse_reasoning.py",
+      "sha256": "cb44c4b1fdc3b81c67565753f8c6c1f73a60288af4b272d3ceefc18b96d4deca"
+    },
+    {
+      "path": "tests/test_muse_scorecard.py",
+      "sha256": "4c212e0c1f1852c237c20353ebb9d9a4193dc8c5f8a69cbcd361dfdd881d24db"
+    },
+    {
+      "path": "tools/_muse_pair.py",
+      "sha256": "350b17e46ef488daf7a406e80637bc2498a3aa2c1d4eacdb6f5a4bd6699f956d"
+    },
+    {
+      "path": "tools/muse_evalplus.py",
+      "sha256": "3e0adc137b9894311ac77d85cdf93fde3cbf3394072f03229d3bdf485724f825"
+    },
+    {
+      "path": "tools/muse_reasoning.py",
+      "sha256": "32b3137779b3886b4fbea4b66688b3e29bf286be04ade785773f80d0f9a7f55c"
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "dea0629f68a392bde14a341269ed60cbf5bd4bda26eeba679fabc2370a99b903"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 82,
+  "scope": "Single-response public development samples with one local Muse profile. Two unscored readiness calls and 80 scored responses on 40 matched tasks. No other benchmark model, tool-enabled agent or untouched confirmation. Public rows support recomputation of percentages and costs. Native response validation requires the private observations.",
+  "checks": [
+    "Reconstructed all requests from frozen plans and verified all response digests and observed identities. The same profile revision served both conditions. No retries. Checked costs, delivery and outcomes against the public export.",
+    "Publisher reference and empty-answer controls passed on the first HumanEval+ and MBPP+ tasks. Replayed raw and extracted grade evidence. Confirmed closure of 110 scoring and extraction leases plus six qualification leases.",
+    "Checked numeric extraction against the pinned GSM8K implementation in 9,233 comparisons. Replayed all sixteen reasoning pairs from raw final answers.",
+    "Validated 38 source-bound research receipts. Verified the agent policy on all 673 entrypoints.",
+    "Focused tests passed on Windows (222) and Linux (222). Eight type-check configurations covered 553 Python files."
+  ],
+  "ifeval_grader_controls": {
+    "strict_controls": [
+      [
+        true,
+        [
+          true,
+          true
+        ]
+      ],
+      [
+        false,
+        [
+          true,
+          false
+        ]
+      ],
+      [
+        false,
+        [
+          false,
+          true
+        ]
+      ],
+      [
+        false,
+        [
+          false,
+          false
+        ]
+      ]
+    ],
+    "source": "b58316bfe718ba898b4a6f332624186b17140061",
+    "modules": {
+      "evaluation_lib.py": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c",
+      "instructions.py": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf",
+      "instructions_registry.py": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc",
+      "instructions_util.py": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b"
+    },
+    "tokenizer": {
+      "commit": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+      "digest": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"
+    }
+  },
+  "coding_plan_sha256": "6b5e4baca38746b73250616c7e36fbe1aa24aa6ea2ebf5a63cf88a2f72bd2673",
+  "reasoning_plan_sha256": "c7936ec91af3074098db3fa955df4e1c7133a4b70882ed10c620d8b9f3bf9d59",
+  "private_request_response_pairs_sha256": "9f2e6e1a6f935e27520d7648deafb8bc93016a85e0be18c7f38fd1f91e13b7ac",
+  "public_measurements_sha256": "070aa260bd882c087684063344029c04caacfe6792c299587a33e04ef264c7f8",
+  "assignments": 80,
+  "readiness_calls": 2,
+  "guide_sha256": [
+    "afc01c855d042e02f8656a2b16acae46cc06de558d2b879a869b73797e32ae47",
+    "691ac03b4605be4045f2776045ce4abe855b7b4aa0e2d33940cd3436b68e4f33"
+  ]
+}

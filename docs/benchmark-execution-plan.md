@@ -1,9 +1,9 @@
 # Independent benchmark execution plan
 
-The objective is a practically meaningful improvement over the same agent
-without collection instructions and over the pinned Karpathy-derived baseline.
-No such improvement has been established. Repository tests, source probes,
-package readiness and local evaluator controls cannot establish it.
+The current [paired study](muse-benchmarks.md) asks whether Muse solves
+more tasks with a relevant skill than without it. A useful advantage requires
+independent confirmation. Keep historical schedules intact for audit only.
+Do not start older model routes or reuse their results as comparators.
 
 This plan follows the [11-source official-documentation review](../artifacts/research/2026-11-10/official-benchmark-planning/sources.json)
 and the [earlier benchmark review](benchmark-expansion.md). The current registry
@@ -198,24 +198,15 @@ dependencies changes the experiment.
 
 ## Matched experiment design
 
-Freeze the task selection and analysis before confirmatory outcomes. Compare:
+Freeze each task selection and analysis before observing outcomes. Compare the
+same on-demand Muse deployment with no collection context and with the
+declared skill. Keep tool access, reasoning setting, answer budget and inputs
+fixed. Record both requested and resolved identities, invocation order,
+resource limits, missing attempts, exposure and outcome definitions.
 
-1. The same agent/model under the common benchmark constraints, without
-   collection instructions, host skills or development memory.
-2. The pinned Karpathy-derived baseline under identical conditions.
-3. The candidate collection or declared individual skill under those conditions.
-
-The Codex baseline measures Codex in that experimental environment. Other
-authors' reference agents remain separately labelled. Record the exact model,
-provider-resolved identity when available, reasoning settings, harness, ordinary
-tools, task inputs, budgets, environment and invocation order. A requested model
-name is not proof of a resolved snapshot. Keep unavailable metadata explicit.
-
-Test content, natural routing, correct non-activation, individual skills and
-bundles separately. Include length-matched irrelevant controls and justified
-component ablations. Only the declared intervention may vary. Test transfer
-across task families, repositories, agents and multiple model families; select
-current supported model identities from official provider catalogs before runs.
+Separate direct skill injection from discovery. Measure natural activation
+and irrelevant-task effects in subsequent paired studies. Reserve untouched
+tasks to test transfer. Restrict conclusions to the observed deployment.
 
 ## General improvement without answer fitting
 
@@ -242,7 +233,7 @@ The archived frame has 90 declared repository groups. The explicit cybersecurity
 hold and one unresolved repository revision leave 89 groups eligible for this
 metadata-only selection; that is not runtime eligibility.
 
-The [selection receipt](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json)
+The historical [selection receipt](../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json)
 chooses one skill/batch cell from each of 12 distinct declared repository groups.
 It schedules the default, Karpathy-derived and collection conditions once per
 task: 36 planned attempts. Each six-task block uses all six condition orders.
@@ -487,7 +478,7 @@ zero model attempts.
 Preregister per-suite practical effect thresholds, independent task counts,
 sample sizes, comparison families, stopping rules and uncertainty calculations.
 Use the official primary metric. Require both practical improvement and
-statistical support against both requested baselines in the declared population.
+statistical support against unguided Muse in the declared population.
 Retain neutral, harmful and inconclusive outcomes. Repeated seeds and translated
 versions of the same task are not additional independent tasks.
 

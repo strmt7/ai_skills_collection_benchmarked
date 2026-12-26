@@ -1,0 +1,81 @@
+family,pair,condition,pass,base,raw_plus,raw_base,truncated,prompt_tokens,generated_tokens,elapsed_ms
+HumanEval+,1,default,1,1,1,1,0,247,474,5434
+HumanEval+,1,collection,1,1,1,1,0,593,827,7034
+MBPP+,1,collection,1,1,1,1,0,559,908,7111
+MBPP+,1,default,1,1,1,1,0,213,514,5380
+HumanEval+,2,collection,1,1,1,1,0,662,1343,12429
+HumanEval+,2,default,1,1,1,1,0,316,1099,11142
+MBPP+,2,default,1,1,1,1,0,201,696,8853
+MBPP+,2,collection,1,1,1,1,0,547,1513,22920
+HumanEval+,3,default,1,1,1,1,0,282,765,5439
+HumanEval+,3,collection,1,1,1,1,0,628,1195,12708
+MBPP+,3,collection,0,0,1,1,0,586,1429,14539
+MBPP+,3,default,0,0,1,1,0,240,1075,11146
+HumanEval+,4,collection,1,1,1,1,0,647,1556,17994
+HumanEval+,4,default,1,1,1,1,0,301,972,10962
+MBPP+,4,default,1,1,1,1,0,239,2172,37645
+MBPP+,4,collection,1,1,1,1,0,585,2524,44981
+HumanEval+,5,default,1,1,1,1,0,317,716,5417
+HumanEval+,5,collection,1,1,1,1,0,663,1152,8845
+MBPP+,5,collection,1,1,1,1,0,564,1090,10650
+MBPP+,5,default,1,1,1,1,0,218,702,8983
+HumanEval+,6,collection,1,1,1,1,0,652,3206,38500
+HumanEval+,6,default,1,1,1,1,0,306,3779,48797
+MBPP+,6,default,1,1,1,1,0,213,649,10704
+MBPP+,6,collection,1,1,1,1,0,559,838,9092
+HumanEval+,7,default,1,1,1,1,0,392,2269,26441
+HumanEval+,7,collection,1,1,1,1,0,738,1958,19638
+MBPP+,7,collection,1,1,1,1,0,568,1314,17961
+MBPP+,7,default,1,1,1,1,0,222,618,7591
+HumanEval+,8,collection,1,1,1,1,0,736,933,7282
+HumanEval+,8,default,1,1,1,1,0,390,571,5507
+MBPP+,8,default,1,1,1,1,0,231,1621,22934
+MBPP+,8,collection,1,1,1,1,0,577,2815,45867
+HumanEval+,9,default,1,1,1,1,0,356,1710,21074
+HumanEval+,9,collection,1,1,1,1,0,702,1498,16241
+MBPP+,9,collection,1,1,1,1,0,631,1928,29913
+MBPP+,9,default,1,1,1,1,0,285,1058,16070
+HumanEval+,10,collection,1,1,1,1,0,698,946,7379
+HumanEval+,10,default,1,1,1,1,0,352,622,5578
+MBPP+,10,default,1,1,1,1,0,199,897,12416
+MBPP+,10,collection,1,1,1,1,0,545,1193,16024
+HumanEval+,11,default,1,1,1,1,0,253,744,9063
+HumanEval+,11,collection,1,1,1,1,0,599,1210,14256
+MBPP+,11,collection,1,1,1,1,0,546,942,10710
+MBPP+,11,default,1,1,1,1,0,200,390,3744
+HumanEval+,12,collection,1,1,1,1,0,790,2972,31728
+HumanEval+,12,default,1,1,1,1,0,444,2914,33257
+MBPP+,12,default,1,1,1,1,0,210,512,9138
+MBPP+,12,collection,1,1,1,1,0,556,841,8993
+GSM8K,1,default,1,,,,0,209,412,5410
+GSM8K,1,collection,1,,,,0,381,771,5439
+BBH deduction,1,collection,1,,,,0,492,506,5372
+BBH deduction,1,default,1,,,,0,320,443,5418
+BBH arithmetic,1,default,1,,,,0,173,147,1964
+BBH arithmetic,1,collection,1,,,,0,345,304,3657
+BBH object tracking,1,collection,1,,,,0,525,972,7288
+BBH object tracking,1,default,1,,,,0,353,927,7175
+GSM8K,2,collection,1,,,,0,395,800,7209
+GSM8K,2,default,1,,,,0,223,300,3694
+BBH deduction,2,default,1,,,,0,344,747,7301
+BBH deduction,2,collection,1,,,,0,516,1021,9059
+BBH arithmetic,2,collection,1,,,,0,345,620,5573
+BBH arithmetic,2,default,1,,,,0,173,561,5433
+BBH object tracking,2,default,1,,,,0,366,1110,7266
+BBH object tracking,2,collection,1,,,,0,538,1106,8948
+GSM8K,3,default,1,,,,0,245,781,8765
+GSM8K,3,collection,1,,,,0,417,912,8770
+BBH deduction,3,collection,1,,,,0,447,547,5488
+BBH deduction,3,default,1,,,,0,275,495,5461
+BBH arithmetic,3,default,1,,,,0,173,187,1938
+BBH arithmetic,3,collection,1,,,,0,345,336,3732
+BBH object tracking,3,collection,1,,,,0,537,839,5707
+BBH object tracking,3,default,1,,,,0,365,659,3716
+GSM8K,4,collection,1,,,,0,395,784,5430
+GSM8K,4,default,1,,,,0,223,658,7107
+BBH deduction,4,default,1,,,,0,286,579,5610
+BBH deduction,4,collection,1,,,,0,458,882,7338
+BBH arithmetic,4,collection,1,,,,0,345,326,2080
+BBH arithmetic,4,default,1,,,,0,173,170,1941
+BBH object tracking,4,default,1,,,,0,351,1066,7183
+BBH object tracking,4,collection,1,,,,0,523,816,7193

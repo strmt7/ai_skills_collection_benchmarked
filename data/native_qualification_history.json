@@ -5001,6 +5001,7 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
+        "docs/benchmark-execution-plan.md",
         "docs/installation.md",
         "docs/native-benchmark-controller.md",
         "docs/native-source-topology.md",
@@ -7125,6 +7126,7 @@
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "docs/agent-trial-protocol.md",
+        "docs/benchmark-subject-policy.md",
         "docs/development-handoff.md",
         "docs/improvement-plan.md",
         "docs/installation.md",
@@ -7616,6 +7618,7 @@
         "sha256": "3d9ddd33e84730edf5e72f27fc31c15fc069e393dec614ff4a1309cfe64d04ae"
       },
       "superseded_sources": [
+        "data/development_plan.json",
         "tests/test_published_evidence_paths.py"
       ]
     },
@@ -8015,6 +8018,7 @@
         "sha256": "8facfd758b18cbd0ad05e9538df024fbe3b8f423072ee09cc5ab17d211db4bcf"
       },
       "superseded_sources": [
+        "README.md",
         "docs/installation.md",
         "tests/test_package_ranking.py",
         "tools/report_retrieval_depth.py"
@@ -8324,6 +8328,7 @@
         "sha256": "2599c6aa0aa4cd8d72eda6d5943afc3554964f8ee509bb303c35e8670943fdea"
       },
       "superseded_sources": [
+        "AGENTS.md",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "docs/recognized-skill-benchmarks.md",
@@ -8447,6 +8452,24 @@
       "review": {
         "path": "artifacts/research/2026-12-26/testing-guidance/review.json",
         "sha256": "cfacd5da74d436af573d0f55715829482ec9778e7480f449e0071ec81f655c91"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/upstream-releases/review.json",
+        "sha256": "3b19de637b61bc39b27771b222d6a6f2db56ded78cf1c0a3cbd577008fdb83ed"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/testeval-case-comparison/review.json",
+        "sha256": "49d070b4cd6deb3189d8c685e09b7ac1806380fe8cae633dd0920557605d4292"
       },
       "superseded_sources": [
         "docs/development-status.md"

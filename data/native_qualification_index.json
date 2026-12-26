@@ -2164,7 +2164,6 @@
         "sha256": "77016e41b44a4c986282e70a561f03b47ab86581bc92431cc2a5d65ab8420c0a"
       },
       "sources": [
-        "docs/benchmark-execution-plan.md",
         "tests/test_trial_workspace_changes.py",
         "tools/_trial_workspace_changes.py"
       ]
@@ -3054,7 +3053,6 @@
         "docs/README.md",
         "docs/agent-tool-reference.md",
         "docs/agent-tools.md",
-        "docs/benchmark-subject-policy.md",
         "docs/development-implementation-guide.md",
         "included/agent-ready/README.md",
         "included/agent-ready/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/SKILL.md",
@@ -3835,7 +3833,6 @@
         "sha256": "3b19de637b61bc39b27771b222d6a6f2db56ded78cf1c0a3cbd577008fdb83ed"
       },
       "sources": [
-        "docs/improvement-plan.md",
         "tests/test_compare_upstream_skill_trees.py",
         "tools/compare_upstream_skill_trees.py",
         "tools/verify_upstream_skill_inventory.py"
@@ -4298,7 +4295,6 @@
         "sha256": "3d9ddd33e84730edf5e72f27fc31c15fc069e393dec614ff4a1309cfe64d04ae"
       },
       "sources": [
-        "data/development_plan.json",
         "docs/security-publication-checkpoint.md",
         "tests/test_hash_portability.py"
       ]
@@ -4607,7 +4603,6 @@
         "sha256": "8facfd758b18cbd0ad05e9538df024fbe3b8f423072ee09cc5ab17d211db4bcf"
       },
       "sources": [
-        "README.md",
         "docs/retrieval-depth.svg"
       ]
     },
@@ -4935,7 +4930,6 @@
         "sha256": "2599c6aa0aa4cd8d72eda6d5943afc3554964f8ee509bb303c35e8670943fdea"
       },
       "sources": [
-        "AGENTS.md",
         "docs/development.md",
         "tests/test_collect_testeval_reply.py",
         "tests/test_improved_skills.py",
@@ -5119,7 +5113,6 @@
         "sha256": "49d070b4cd6deb3189d8c685e09b7ac1806380fe8cae633dd0920557605d4292"
       },
       "sources": [
-        "docs/development-status.md",
         "docs/testeval-reference-feedback.md",
         "tests/test_grade_testeval_workspace.py",
         "tests/test_testeval_workspace.py",
@@ -5129,7 +5122,35 @@
         "tools/testeval_workspace.py",
         "tools/validate_testeval_calibration.py"
       ]
+    },
+    {
+      "id": "muse-pairs",
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-pairs/review.json",
+        "sha256": "06d036220d141479312f5526db9ab7a730fe0f38a8d4a2ea1f33307f833aa81c"
+      },
+      "sources": [
+        "AGENTS.md",
+        "README.md",
+        "artifacts/research/2026-12-26/muse-pairs/README.md",
+        "artifacts/research/2026-12-26/muse-pairs/comparison.svg",
+        "artifacts/research/2026-12-26/muse-pairs/measurements.csv",
+        "benchmarks/agent-effectiveness/development/muse-reasoning-v1/check-a-derived-answer/SKILL.md",
+        "data/development_plan.json",
+        "docs/benchmark-execution-plan.md",
+        "docs/benchmark-subject-policy.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_evalplus.py",
+        "tests/test_muse_reasoning.py",
+        "tests/test_muse_scorecard.py",
+        "tools/_muse_pair.py",
+        "tools/muse_evalplus.py",
+        "tools/muse_reasoning.py",
+        "tools/muse_scorecard.py"
+      ]
     }
   ],
-  "history_sha256": "2b30ac58463898f00d46377469f8978b70411a149f6cb2d49cc62ace10ccd827"
+  "history_sha256": "dfb4d59d73405b0cc92d96dc71fb79689a1e2919598250118f2138589f3f28f2"
 }

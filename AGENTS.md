@@ -129,9 +129,12 @@ items too. A skip or fixture error can conceal a failure without reducing
 the pass count. Verify any claimed defect detection against
 both a clean reference and an independently validated fault.
 
-For OpenAI model runs in this goal, use the official signed-in harness or app. Keep
-personal profiles, credentials and development history out of test contexts.
-OpenAI inference via API keys or direct API calls is prohibited.
+For new comparisons use only the owner's existing on-demand Muse profile,
+without collection instructions and with the declared collection skill.
+Use the [paired protocol](docs/muse-benchmarks.md) and the owner's private
+invocation guide. Keep the shared service unchanged. Defer when busy.
+Never substitute another model, cloud judge, API key or development session.
+Earlier runs remain historical evidence only.
 
 ## Verification and publication
 
