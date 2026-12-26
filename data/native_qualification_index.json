@@ -2837,7 +2837,6 @@
         ".github/workflows/npm-cache-install.yml",
         ".github/workflows/pnpm-cache-install.yml",
         ".github/workflows/pptx-retention-controls.yml",
-        ".github/workflows/release.yml",
         ".github/workflows/ruff.yml",
         ".github/workflows/slides-navigation.yml",
         "tests/test_dependency_lock.py",
@@ -4574,7 +4573,6 @@
         "sha256": "288a9a292909f70acf2d4d75c49875504d6b3b45c47082d4a7bdeb385fc2a10a"
       },
       "sources": [
-        ".github/workflows/offline-validation.yml",
         "artifacts/research/2026-12-21/ansible-convergence/ansible-generator.json",
         "artifacts/research/2026-12-21/ansible-convergence/ansible-validator.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-generator-skill-md.json",
@@ -5024,7 +5022,26 @@
         "included/improved/skills/github-readonly/SKILL.md",
         "included/improved/skills/github-readonly/provenance/original-SKILL.md"
       ]
+    },
+    {
+      "id": "frontend-toolchain",
+      "review": {
+        "path": "artifacts/research/2026-12-26/frontend-toolchain/review.json",
+        "sha256": "9a69b0f64b6825a40c36cdbb1dbc724e75d1df91d417ba02da1b2a35370e83ec"
+      },
+      "sources": [
+        ".github/workflows/offline-validation.yml",
+        ".github/workflows/release.yml",
+        "benchmarks/component-controls/frontend/README.md",
+        "benchmarks/component-controls/frontend/native/npm-audit.json",
+        "benchmarks/component-controls/frontend/package-lock.json",
+        "benchmarks/component-controls/frontend/package.json",
+        "benchmarks/component-controls/frontend/prepare.py",
+        "benchmarks/component-controls/frontend/result.json",
+        "docs/research-frontend-contracts.md",
+        "tests/test_frontend_control_evidence.py"
+      ]
     }
   ],
-  "history_sha256": "a5602e3b8470a8b23d80fc444dd3d5a717e08dedaaa87abb62657061ae7e1466"
+  "history_sha256": "5a18dcd3555bd48bf852e5336970a774404019af585bbd73f0df9d8107b56458"
 }

@@ -23,7 +23,7 @@ StrictMode, cancellation, non-Error rejection, disabled refresh and unmount.
 [`result.json`](result.json) binds exact inputs, native output, compiler logs and
 process exit receipts. `native/` preserves failed checks, not just passes.
 CI runs `python benchmarks/component-controls/frontend/prepare.py --check` to
-detect changed inputs or inflated summaries. A separate Windows job uses
+check inputs, compiler exits, runtime versions, locked dependencies and the npm audit capture. A separate Windows job uses
 `run_native.py` to rerun Node and compare actual observations. Neither establishes
 agent behavior. The harness intentionally exits zero when it successfully records
 component failures; inspect the individual boolean results and compiler exits.
@@ -31,11 +31,11 @@ component failures; inspect the individual boolean results and compiler exits.
 ## Reproduce the recorded Windows x64 cohort
 
 Use a new, isolated dependency workspace and explicit runtime paths. Provision
-Node **26.12.1** and npm **12.2.1** from verified official artifacts; do not change
+Node **26.15.1** and npm **12.2.3** from verified official artifacts; do not change
 the global installation. Copy this directory's `package.json` and
 `package-lock.json` into that workspace, then run its npm with
 `ci --ignore-scripts --strict-peer-deps --engine-strict`. Verify `npm ls --all`
-and `npm audit`. The recorded cohort has 63 dependency packages and zero reported
+and `npm audit`. The recorded cohort has 57 dependency packages and zero reported
 advisories at capture time; that is not a promise about future advisories.
 
 With `<repo>`, `<deps>` and `<node>` replaced by explicit local paths:

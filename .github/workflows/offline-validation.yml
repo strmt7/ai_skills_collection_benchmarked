@@ -364,7 +364,7 @@ jobs:
           --output coverage-bundle.json
           --github-output "$GITHUB_OUTPUT" --json
       - name: Upload measured Python tooling coverage to Codecov
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           cleanup: true
           files: ${{ steps.bundle.outputs.files }}
@@ -372,7 +372,7 @@ jobs:
           disable_search: true
           fail_ci_if_error: true
           use_oidc: true
-          version: v11.3.2
+          version: v11.4.0
       - name: Retain source-bound coverage receipt
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -397,7 +397,7 @@ jobs:
           python-version: "3.14.11"
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "26.12.1"
+          node-version: "26.15.1"
           cache: npm
           cache-dependency-path: benchmarks/component-controls/frontend/package-lock.json
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -412,7 +412,7 @@ jobs:
           $dependencyRoot = Join-Path $env:RUNNER_TEMP 'frontend-dependencies'
           New-Item -ItemType Directory -Path $dependencyRoot | Out-Null
           Copy-Item benchmarks/component-controls/frontend/package*.json -Destination $dependencyRoot
-          npm install --prefix $npmRoot --ignore-scripts --no-audit --no-fund npm@12.2.1
+          npm install --prefix $npmRoot --ignore-scripts --no-audit --no-fund npm@12.2.3
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $npmCli = Join-Path $npmRoot 'node_modules/npm/bin/npm-cli.js'
           node $npmCli --version

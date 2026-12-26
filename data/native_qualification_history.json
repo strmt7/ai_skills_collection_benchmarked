@@ -6877,6 +6877,7 @@
       },
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
+        ".github/workflows/release.yml",
         "CONTRIBUTING.md",
         "docs/development.md",
         "tests/test_workflow_call_input_controls.py"
@@ -7616,6 +7617,7 @@
         "sha256": "288a9a292909f70acf2d4d75c49875504d6b3b45c47082d4a7bdeb385fc2a10a"
       },
       "superseded_sources": [
+        ".github/workflows/offline-validation.yml",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md.json",
         "included/improved/skills/ansible-validator-current/SKILL.md",

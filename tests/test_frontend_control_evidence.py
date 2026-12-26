@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import yaml
 
 METHOD = Path(__file__).resolve().parents[1] / "benchmarks/component-controls/frontend"
 
@@ -19,7 +20,8 @@ def evidence(tmp_path):
     _, bindings = namespace["modules"]()
     result = json.loads((METHOD / "result.json").read_text(encoding="utf-8"))
     shutil.copytree(METHOD / "native", tmp_path / "native")
-    shutil.copyfile(METHOD / "contract.json", tmp_path / "contract.json")
+    for name in ("contract.json", "package.json", "package-lock.json"):
+        shutil.copyfile(METHOD / name, tmp_path / name)
     return namespace["validate_result"], copy.deepcopy(result), bindings, tmp_path
 
 
@@ -84,3 +86,68 @@ def test_git_transport_preserves_native_npm_capture_bytes(tmp_path):
             capture_output=True,
         ).stdout
         assert committed == captured, f"Git altered the frozen npm capture: {name}"
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["node_version", "npm_version", "direct_versions", "locked_packages", "lockfile_sha256", "known_advisories"],
+)
+def test_environment_must_match_captured_toolchain(evidence, field):
+    validate, result, bindings, root = evidence
+    del result["environment"][field]
+    assert validate(result, bindings, root)
+
+
+def test_locked_resolution_must_match_declared_version_even_after_rebinding(evidence):
+    validate, result, bindings, root = evidence
+    path = root / "package-lock.json"
+    lock = json.loads(path.read_bytes())
+    lock["packages"]["node_modules/react"]["version"] = "0.0.0"
+    path.write_bytes(json.dumps(lock).encode())
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    result["environment"]["lockfile_sha256"] = digest
+    key = "benchmarks/component-controls/frontend/package-lock.json"
+    bindings[key] = result["input_sha256"][key] = digest
+    assert validate(result, bindings, root)
+
+
+def test_audit_cannot_silently_change(evidence):
+    validate, result, bindings, root = evidence
+    path = root / "native/npm-audit.json"
+    audit = json.loads(path.read_bytes())
+    audit["metadata"]["vulnerabilities"]["total"] = 1
+    path.write_bytes(json.dumps(audit).encode())
+    assert validate(result, bindings, root)
+
+
+def test_workspace_requires_both_dependency_inputs(tmp_path):
+    main = runpy.run_path(str(METHOD / "prepare.py"))["main"]
+    shutil.copyfile(METHOD / "package-lock.json", tmp_path / "package-lock.json")
+    (tmp_path / "package.json").write_bytes(b"{}")
+    workspace = tmp_path / "controls"
+    with pytest.raises(SystemExit, match="package.json"):
+        main(["--workspace", str(workspace)])
+    assert not workspace.exists()
+
+
+def test_frontend_ci_provisions_the_recorded_node_and_npm():
+    workflow = METHOD.parents[2] / ".github/workflows/offline-validation.yml"
+    steps = yaml.safe_load(workflow.read_bytes())["jobs"]["frontend-controls"]["steps"]
+    manifest = json.loads((METHOD / "package.json").read_bytes())
+    (setup,) = [step for step in steps if step.get("uses", "").startswith("actions/setup-node@")]
+    assert setup["with"]["node-version"] == manifest["engines"]["node"]
+    (install,) = [
+        line.split()
+        for step in steps
+        for line in step.get("run", "").splitlines()
+        if line.strip().startswith("npm install ")
+    ]
+    assert manifest["packageManager"] in install
+    assert "--ignore-scripts" in install
+
+
+@pytest.mark.parametrize("name", ["native/npm-audit.json", "package.json", "package-lock.json"])
+def test_missing_dependency_capture_reports_a_validation_error(evidence, name):
+    validate, result, bindings, root = evidence
+    (root / name).unlink()
+    assert "Incomplete or invalid frontend dependency evidence" in validate(result, bindings, root)

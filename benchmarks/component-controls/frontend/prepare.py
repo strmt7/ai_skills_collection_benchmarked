@@ -82,8 +82,47 @@ def modules() -> tuple[dict[str, str], dict[str, str]]:
     return prepared, bindings
 
 
+def environment_errors(result: dict, root: Path) -> list[str]:
+    """Cross-check published versions and counts against the captured inputs."""
+    lock = root / "package-lock.json"
+    audit = root / "native/npm-audit.json"
+    try:
+        manifest = json.loads((root / "package.json").read_bytes())
+        packages = json.loads(lock.read_bytes())["packages"]
+        metadata = json.loads(audit.read_bytes())["metadata"]
+        direct = manifest["dependencies"]
+        node = manifest["engines"]["node"]
+        count = len(packages) - 1  # Exclude the root project.
+        if (
+            packages[""]["dependencies"] != direct
+            or packages[""]["engines"]["node"] != node
+            or any(packages[f"node_modules/{name}"]["version"] != direct[name] for name in direct)
+        ):
+            return ["Dependency lock differs from the declared frontend toolchain"]
+        expected = {
+            "node_version": f"v{node}",
+            "npm_version": manifest["packageManager"].removeprefix("npm@"),
+            "direct_versions": direct,
+            "locked_packages": count,
+            "lockfile_sha256": digest(lock),
+            "known_advisories": metadata["vulnerabilities"]["total"],
+        }
+        if metadata["dependencies"]["total"] != count or digest(audit) != result.get("npm_audit_sha256"):
+            return ["npm audit capture missing, changed or inconsistent with the dependency lock"]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return ["Incomplete or invalid frontend dependency evidence"]
+    recorded = result.get("environment")
+    if not isinstance(recorded, dict):
+        return ["Missing frontend environment"]
+    return [
+        f"Frontend environment differs: {key}"
+        for key, value in expected.items()
+        if type(recorded.get(key)) is not type(value) or recorded[key] != value
+    ]
+
+
 def validate_result(result: dict, bindings: dict[str, str], artifact_root: Path = HERE) -> list[str]:
-    errors = []
+    errors = environment_errors(result, artifact_root)
     if result.get("input_sha256") != bindings:
         errors.append("Published control inputs changed")
     if (
@@ -156,8 +195,10 @@ def main(argv: list[str] | None = None) -> int:
     workspace = args.workspace.resolve()
     if workspace.exists():
         raise SystemExit("Workspace already exists; preserve previous evidence")
-    if digest(workspace.parent / "package-lock.json") != digest(HERE / "package-lock.json"):
-        raise SystemExit("Dependency lock differs from the qualified cohort")
+    for name in ("package.json", "package-lock.json"):
+        source = workspace.parent / name
+        if not source.is_file() or digest(source) != digest(HERE / name):
+            raise SystemExit(f"{name} differs from the qualified cohort")
     workspace.mkdir()
     for name, content in prepared.items():
         (workspace / (name + ".mts")).write_text(content, encoding="utf-8", newline="\n")

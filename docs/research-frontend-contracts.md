@@ -41,9 +41,9 @@ The [component-control method](../benchmarks/component-controls/frontend/README.
 records eight independently stated API/application contracts. Locked excerpts
 meet 1/8, the inspected upstream excerpts meet 3/8, and maintained examples meet
 8/8. Both source arms produce the same Zod 4 type error. All misses and native
-compiler output are retained. Tests use actual React 19.3.1, Zod 4.6.7,
-TypeScript 7.0.2 and jsdom 30.1.3, with Node 26.12.1 and npm 12.2.1. Exact direct
-versions and the transitive lock are retained; install scripts were disabled.
+compiler output are retained. The [current replay record](../benchmarks/component-controls/frontend/result.json)
+lists the exact Node, npm, React, Zod, TypeScript and jsdom versions. The replay
+uses the full dependency lock with install scripts disabled.
 
 The test author had seen the skill text. These are targeted regression controls,
 not a blind skill comparison, a representative task sample or proof of agent

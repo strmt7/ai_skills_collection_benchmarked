@@ -21340,11 +21340,11 @@
           },
           {
             "path": "docs/research-frontend-contracts.md",
-            "sha256": "dc7e9e056d6bf60267a0e23a2c5a56354cd812a9cdd8476f19cc5537a9d06fe5"
+            "sha256": "9389d7623267a03031a0aaa5b66d27b5b61da55e64a58a1cd63104c6a0fdf266"
           },
           {
             "path": "benchmarks/component-controls/frontend/result.json",
-            "sha256": "f0824f04eb0ef4885b52ff6f10e98c75b204ae0f27f311aac3c945ea3f158ea4"
+            "sha256": "de0f54dcce291bd33e6bc8499be200425fe1c05c65305d9a5fcc4e0d2b2eae0e"
           }
         ],
         "open_work": [
