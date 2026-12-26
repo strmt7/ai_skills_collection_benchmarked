@@ -5,10 +5,11 @@ from __future__ import annotations
 import re
 import unicodedata
 from collections.abc import Iterable
-from itertools import pairwise
 from typing import Any
 
-from _package_ranking import Document, _Ranking, _Term, _tokens
+from _installed_search import TaskBatch
+from _installed_search import varied_order as varied_order
+from _package_ranking import Document
 
 
 def _words(text: str) -> set[str]:
@@ -67,61 +68,6 @@ def page(entries: Iterable[dict[str, Any]], query: str, *, maintained: bool, lim
         hits.append((rank, item["id"], item))
     hits.sort(key=lambda hit: (hit[0], hit[1]))
     return window([item for _, _, item in hits], limit, offset)
-
-
-def varied_order(index: _Ranking, words: list[str]) -> list[str]:
-    """Keep the first hit and diversify nine previews within the leading 50 matches."""
-    scores = index._full.scores(words, phrases=False)
-    for key, value in index._summary.scores(words, phrases=True).items():
-        scores[key] += value
-    for key, value in index._body.scores(words, index._norms).items():
-        scores[key] += value
-    order = sorted(scores, key=lambda skill: (-scores[skill], skill))
-    pool = order[:50]
-    # A name or description match is stronger evidence of coverage than a body mention.
-    headings: dict[str, set[str]] = {key: set() for key in pool}
-    matches: dict[str, set[str]] = {key: set() for key in pool}
-    for word in dict.fromkeys(words):
-        for key, _ in index._summary.postings.get(word, ()):
-            if key in headings:
-                headings[key].add(word)
-        for key, _ in index._full.postings.get(word, ()):
-            if key in matches:
-                matches[key].add(word)
-    selected: list[str] = []
-    covered: set[str] = set()
-
-    def marginal(key: str) -> float:
-        overlap = len(matches[key] & covered) / max(1, len(matches[key]))
-        return scores[key] / (1 + overlap)
-
-    while pool and len(selected) < 9:
-        key = max(pool, key=marginal)
-        selected.append(key)
-        covered.update(headings[key])
-        pool.remove(key)
-    # Restore the entire unselected tail in its original order before pagination.
-    return selected + pool + order[50:]
-
-
-class TaskBatch:
-    """Rank and explain independent requests from a single pass over the documents."""
-
-    def __init__(self, documents: Iterable[Document], queries: tuple[str, ...]) -> None:
-        self._requests = [_tokens(query) for query in queries]
-        terms: set[_Term] = set()
-        for words in self._requests:
-            terms.update(words)
-            terms.update(pairwise(words))
-        self._index = _Ranking(documents, terms)
-
-    def rank(self, *, varied: bool) -> list[list[str]]:
-        """Keep each request's original terms and ordering independent of the batch."""
-        return [varied_order(self._index, words) if varied else self._index.rank(words) for words in self._requests]
-
-    def explain(self, position: int, visible: list[str]) -> dict[str, dict[str, int]]:
-        """Count distinct task words for the visible representatives only."""
-        return self._index.explain(self._requests[position], visible)
 
 
 def rank_queries(documents: Iterable[Document], queries: tuple[str, ...], *, varied: bool) -> list[list[str]]:

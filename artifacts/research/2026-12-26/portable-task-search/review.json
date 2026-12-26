@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "359b20bc11cbd19d854a75eda12a8d0bc3e1ba98",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "919e8d7a7669ecbdb748877b66d886bc1a97c4a20be41a696ade97937d17a59e"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "45e754488a1cdfc38c34ac1231b480752e70ab860293dbcba36313e9d9b75954"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "e7249e930168869c4174ad6e198ec42153973fc9a0840d89e92ddf96c241f17d"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "46c06bddcc573934272c76f53064c8e6fad14edc9bfd079ed4e830b9ba4de68c"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "3ef70470338b83e8ddb0fe8d1c9769662fa95fe9f5e2aba0b98120b47dc3f7c8"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "df9d983e40e04bc3089616927282c4007673b1cc5a5d6f4c68383e1ce2db2181"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "e5d0fd8c8207bf8ae50c552a47d649c1c9bfefa42f61320050af6a45dedf62ca"
+    },
+    {
+      "path": "tools/_package_search.py",
+      "sha256": "a0fa04d89f8b82ca946833d2d59b2a1b41dbbfc02a32e6cd56e8e2d4cc2ee57f"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "44d3f4397afa4215306961b89f0b4e80806c4c1814aaa35464f5a5b705affbd1"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Installed library search and archive compatibility. Retrieval measurements do not establish agent performance.",
+  "checks": [
+    "Reproduced both previous manifests from the parent revision. Checked the revised library layouts for all 673 original and 126 portable maintained entries. The router uses 865 UTF-8 bytes.",
+    "Compared the standalone launcher on verified archived inputs against checkout search. Eight requests, two variants, two pages and default or combined varied and distinct search gave 64 matching pages. Compared IDs, descriptions, compatibility notes, overlap, duplicate IDs and pagination for 192 result rows.",
+    "For the exact queries docx, xlsx and pptx, twelve existing CLI responses matched the preceding launcher byte for byte. With grouping, all three first pages showed three different instruction files. Ordinary pages contained two, two and three respectively. These examples were selected after inspecting duplicate groups.",
+    "Recomputed the two varied-search panels of 4,096 SkillRet training requests each and checked the frozen prediction digests and hit positions. Separately replayed all 8,192 focused-search cases. The recorded hit file reproduced byte for byte before the launcher digest was admitted. No labels, expected results or default rankings changed.",
+    "Search, packaging, context and command tests passed on Windows (388 passed, two platform skips) and Linux (390 passed)."
+  ]
+}

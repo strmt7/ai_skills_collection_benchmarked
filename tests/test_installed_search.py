@@ -107,6 +107,72 @@ def test_invalid_offset_fails_before_reading_the_library(mode, offset, capsys):
     assert not captured.out and "--offset" in json.loads(captured.err)["error"]
 
 
+def test_varied_ranks_once_before_paging_and_preserves_every_match(tmp_path, library):
+    for row, name in zip(library["skills"], ("format", "format", "chart", "chart"), strict=True):
+        row["search_name"] = name
+    save(tmp_path, library)
+    query = "format chart"
+    control = lookup.search(tmp_path, query, exact=False, limit=4, details=True, explain=True)
+    first = lookup.search(tmp_path, query, exact=False, limit=2, details=True, explain=True, varied=True)
+    rest = lookup.search(tmp_path, query, exact=False, limit=2, offset=2, details=True, explain=True, varied=True)
+    assert first["more"] and not rest["more"]
+    alpha, beta, delta, gamma = control["matches"]
+    assert [row["id"] for row in control["matches"]] == [
+        "example-alpha",
+        "example-beta",
+        "example-delta",
+        "example-gamma",
+    ]
+    assert first["matches"] + rest["matches"] == [alpha, delta, beta, gamma]
+
+
+def test_distinct_uses_verified_original_bytes_even_for_rebased_installations(tmp_path, library, monkeypatch):
+    save(tmp_path, library)
+
+    # All four rewritten guides match, but their original checkout instructions differ.
+    def grouped(**options):
+        return lookup.search(tmp_path, "shared", exact=False, distinct=True, **options)
+
+    assert len(grouped(limit=5)["matches"]) == 4
+    first = "included/improved/skills/alpha/provenance/checkout/SKILL.md"
+    for name in ("beta", "delta"):
+        path = first.replace("alpha", name)
+        data = (tmp_path / first).read_bytes() + (b"\n" if name == "delta" else b"")
+        (tmp_path / path).write_bytes(data)
+        library["files"][path]["sha256"] = hashlib.sha256(data).hexdigest()
+    save(tmp_path, library)
+    reads = []
+    read = lookup._read
+
+    def track(root, name, budget):
+        reads.append(name)
+        return read(root, name, budget)
+
+    monkeypatch.setattr(lookup, "_read", track)
+    page = grouped(limit=1, explain=True, varied=True, focused=True)
+    assert page["more"] and page["matches"][0]["other_matches"] == 1
+    assert "same_instruction_ids" not in page["matches"][0]
+    assert len(reads) == len(set(reads)) == 10  # manifest, four pairs of inputs and one wrapper
+    detailed = grouped(limit=3, details=True, explain=True, varied=True, focused=True)
+    assert not detailed["more"]
+    assert [match["id"] for match in detailed["matches"]] == ["example-alpha", "example-delta", "example-gamma"]
+    assert detailed["matches"][0]["same_instruction_ids"] == ["example-beta"]
+    assert detailed["matches"][0]["overlap"] == page["matches"][0]["overlap"]
+    assert (
+        grouped(limit=2, offset=1, details=True, explain=True, varied=True, focused=True)["matches"]
+        == detailed["matches"][1:]
+    )
+    (tmp_path / first.replace("alpha", "beta")).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        grouped(limit=1)
+
+
+@pytest.mark.parametrize("flag", ["--varied", "--distinct"])
+def test_grouping_and_diversification_require_a_task_before_reading_any_file(flag, capsys):
+    assert lookup.main(["--id", "example", flag]) == 2
+    assert json.loads(capsys.readouterr().err)["error"] == f"{flag} requires --task"
+
+
 def test_exact_id_never_guesses_or_loads_other_bodies(tmp_path, library):
     save(tmp_path, library)
     (tmp_path / library["skills"][0]["maintained_entrypoint"]).unlink()

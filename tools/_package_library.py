@@ -42,7 +42,7 @@ ROUTING_VERSION = 3
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84",
+        "df9d983e40e04bc3089616927282c4007673b1cc5a5d6f4c68383e1ce2db2181",
     ),
     "tools/_package_ranking.py": (
         "library/find/_package_ranking.py",
@@ -54,6 +54,10 @@ SEARCH_FILES = {
 # with both the original single-request ranker and its phrase-aware successor.
 _PAGED_SEARCH = {
     "library/find/__main__.py": "068b1e189e0c58f828e8cf9b2aaa1d6552930e51594dcae0a52eaa9f521199b2",
+    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+}
+_COMPATIBILITY_SEARCH = {
+    "library/find/__main__.py": "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84",
     "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
 }
 _FOCUSED_SEARCH = {
@@ -95,6 +99,7 @@ class SearchVersion(Enum):
     OVERLAP = "overlap"
     FOCUSED = "focused"
     PAGED = "paged"
+    VARIED = "varied"
 
 
 def verify_search_program(files: dict[str, Any]) -> SearchVersion:
@@ -106,7 +111,9 @@ def verify_search_program(files: dict[str, Any]) -> SearchVersion:
         if not isinstance(record, dict) or not isinstance(record.get("git_blob"), str):
             raise ValueError(f"Package library search program differs: {path}")
         observed[path] = record.get("sha256")
-    if observed in (current, _PAGED_SEARCH):
+    if observed == current:
+        return SearchVersion.VARIED
+    if observed in (_COMPATIBILITY_SEARCH, _PAGED_SEARCH):
         return SearchVersion.PAGED
     if observed == _FOCUSED_SEARCH:
         return SearchVersion.FOCUSED
@@ -325,6 +332,40 @@ follow workspace rules.
 """
 
 
+VARIED_HELP = """
+For tasks with several goals, try `--varied` to diversify the first nine
+matches. The top match stays fixed. Keep the default results for comparison
+because the alternative can miss relevant skills.
+
+Add `--distinct` to group matches with identical instruction files.
+Previews count the other matches in each group. Add `--details` to list
+their IDs. Resources, limitations and licenses may differ. Ranking comes
+first, then `--focused` filtering, grouping and pagination.
+"""
+
+VARIED_INSTRUCTIONS = """---
+name: skill-library
+description: Find installed skills by name, ID or task.
+---
+
+[Agent tools](../../../docs/agent-tools.md) are optional.
+Open `../../../library/skills/<name>/SKILL.md`, browse the [index](../../../library/index.md)
+or run from [root](../../../README.md):
+
+`python -I -B library/find --task "task"` or `--id ID`.
+
+Start with unfiltered results. For `more`, skip matches seen (`--offset 3`).
+`--details` shows IDs and descriptions. `--explain` shows overlap.
+`--distinct` groups exact copies. Try `--varied` for several goals.
+Try `--focused` second. A nonempty filtered list can omit the right guide.
+
+Check [limits](../../../docs/benchmark-results.md) by ID.
+If the wrapper sets `disable-model-invocation: true`, use it only if the
+user explicitly requests that skill. Follow a relevant guide and verify.
+If none fits, follow workspace rules.
+"""
+
+
 class LegacyRouter(Enum):
     """Earlier router instructions paired with their original search programs."""
 
@@ -347,6 +388,7 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
         SearchVersion.OVERLAP: overlap,
         SearchVersion.FOCUSED: overlap + (PREVIOUS_FOCUSED_HELP if legacy is LegacyRouter.FIRST else FOCUSED_HELP),
         SearchVersion.PAGED: overlap + FOCUSED_HELP + PAGING_HELP,
+        SearchVersion.VARIED: overlap + FOCUSED_HELP + PAGING_HELP + VARIED_HELP,
     }[search]
 
 
@@ -374,7 +416,7 @@ def directory(
     skills: list[dict[str, Any]],
     *,
     version: int = ROUTING_VERSION,
-    search: SearchVersion = SearchVersion.PAGED,
+    search: SearchVersion = SearchVersion.VARIED,
     legacy: LegacyRouter | None = None,
 ) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
@@ -425,6 +467,7 @@ def directory(
             SearchVersion.PAGED: legacy.value
             if legacy in (LegacyRouter.PAGED, LegacyRouter.PRE_CHOICE)
             else INSTRUCTIONS,
+            SearchVersion.VARIED: VARIED_INSTRUCTIONS,
         }[search]
         files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else instructions).encode()
         files.update(_name_index(pages))

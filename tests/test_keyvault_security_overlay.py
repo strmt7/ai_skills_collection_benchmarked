@@ -138,32 +138,52 @@ def java_tools():
     return compiler, runtime
 
 
-def run_java(java_tools, folder: Path, snippet: str, receiver: str | None) -> bytes:
+@pytest.fixture(scope="module")
+def compiled_examples(java_tools, tmp_path_factory):
+    """Compile all snippets in one bounded javac invocation per worker."""
     compiler, runtime = java_tools
-    folder.mkdir()
-    declaration = "" if receiver is None else f"KeyVaultSecret {receiver}=new KeyVaultSecret();"
-    source = folder / "Control.java"
-    source.write_bytes((JAVA_PREFIX + declaration + "\n" + snippet + "\n }\n}\n").encode("utf-8"))
-    env = dict(os.environ, TRIAGE_SYNTHETIC_VALUE="SYNTHETIC-ONLY-MARKER-947165")
+    folder = tmp_path_factory.mktemp("java-examples")
+    sources = []
+    for name, relative, start, end, repaired, receiver, _ in CASES:
+        text = (overlay.ROOT / overlay.MIRROR / relative).read_text(encoding="utf-8")
+        original = "\n".join(text.splitlines()[start - 1 : end])
+        declaration = "" if receiver is None else f"KeyVaultSecret {receiver}=new KeyVaultSecret();"
+        for variant, snippet in (("original", original), ("repaired", repaired)):
+            # Give each unchanged Control class its own namespace.
+            package = f"{name}_{variant}"
+            directory = folder / package
+            directory.mkdir()
+            source = directory / "Control.java"
+            program = f"package {package};\n" + JAVA_PREFIX + declaration + "\n" + snippet + "\n }\n}\n"
+            source.write_bytes(program.encode("utf-8"))
+            sources.append(str(source.relative_to(folder)))
     subprocess.run(
-        [str(compiler), "-encoding", "UTF-8", str(source)], check=True, capture_output=True, env=env, timeout=30
+        [str(compiler), "-J-Xmx128m", "-encoding", "UTF-8", "-classpath", ".", *sources],
+        cwd=folder,
+        check=True,
+        capture_output=True,
+        timeout=30,
     )
+    return runtime, folder
+
+
+def run_java(compiled_examples, package: str) -> bytes:
+    """Keep process state and captured output separate for each control."""
+    runtime, folder = compiled_examples
+    env = dict(os.environ, TRIAGE_SYNTHETIC_VALUE="SYNTHETIC-ONLY-MARKER-947165")
     result = subprocess.run(
-        [str(runtime), "-cp", str(folder), "Control"], check=True, capture_output=True, env=env, timeout=30
+        [str(runtime), "-cp", str(folder), f"{package}.Control"], check=True, capture_output=True, env=env, timeout=30
     )
     return result.stdout + result.stderr
 
 
-@pytest.mark.parametrize("name,relative,start,end,repaired,receiver,kind", CASES)
-def test_repaired_examples_do_not_emit_secret_values(
-    java_tools, tmp_path, name, relative, start, end, repaired, receiver, kind
-):
-    original_text = (overlay.ROOT / overlay.MIRROR / relative).read_text(encoding="utf-8")
-    original = "\n".join(original_text.splitlines()[start - 1 : end])
+@pytest.mark.parametrize("case", CASES, ids=[case[0] for case in CASES])
+def test_repaired_examples_do_not_emit_secret_values(compiled_examples, case):
+    name, relative, _, _, repaired, _, kind = case
     repaired_text = (overlay.ROOT / overlay.OVERLAY / relative).read_text(encoding="utf-8")
     assert repaired in repaired_text
-    before = run_java(java_tools, tmp_path / "original", original, receiver)
-    after = run_java(java_tools, tmp_path / "repaired", repaired, receiver)
+    before = run_java(compiled_examples, f"{name}_original")
+    after = run_java(compiled_examples, f"{name}_repaired")
     marker = b"SYNTHETIC-ONLY-MARKER-947165"
     assert (marker if kind == "full" else marker[:5]) in before
     assert marker[:5] not in after

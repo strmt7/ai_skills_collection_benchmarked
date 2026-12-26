@@ -1188,15 +1188,8 @@ def _task_documents(
 
 def _distinct_instructions(matches: list[dict[str, Any]], digests: dict[str, str]) -> list[dict[str, Any]]:
     """Keep the first ranked source and all other matching IDs for each verified instruction file."""
-    groups: dict[str, dict[str, Any]] = {}
-    for match in matches:
-        identity = match["id"]
-        digest = digests[identity]
-        if digest in groups:
-            groups[digest]["same_instruction_ids"].append(identity)
-        else:
-            groups[digest] = {**match, "same_instruction_ids": []}
-    return list(groups.values())
+    groups = _installed_search.instruction_groups((match["id"] for match in matches), digests)
+    return [{**match, "same_instruction_ids": groups[match["id"]]} for match in matches if match["id"] in groups]
 
 
 def _compact_lookup(page: dict[str, Any], maintained: bool) -> dict[str, Any]:

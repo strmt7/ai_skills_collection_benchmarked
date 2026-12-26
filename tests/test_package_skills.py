@@ -1684,6 +1684,7 @@ def test_library_cli_installs_a_single_router(published_source, tmp_path, monkey
         assert "--details" in (install / path).read_text(encoding="utf-8")
         guidance = (install / path).read_text(encoding="utf-8")
         assert "Start with unfiltered" in guidance and "--focused" in guidance
+        assert "--varied" in guidance and "--distinct" in guidance
         assert "--offset 3" in guidance
         assert "nonempty filtered list can omit" in guidance
         assert "--explain" in (install / path).read_text(encoding="utf-8")
@@ -1812,6 +1813,11 @@ def test_previous_focused_library_rebuilds(published_source, tmp_path, monkeypat
 @pytest.mark.parametrize("router", [library_layout.LegacyRouter.PAGED, library_layout.LegacyRouter.PRE_CHOICE])
 def test_previous_paged_router_rebuilds_without_changing_instructions(published_source, tmp_path, monkeypatch, router):
     path = tmp_path / "previous.zip"
+    launcher = "tools/_installed_search.py"
+    source = b"# historical paged launcher fixture\n"
+    (published_source / launcher).write_bytes(source)
+    _commit_fixture_paths(published_source, [launcher])
+    monkeypatch.setitem(library_layout._PAGED_SEARCH, "library/find/__main__.py", hashlib.sha256(source).hexdigest())
     with monkeypatch.context() as previous:
         previous.setattr(library_layout, "INSTRUCTIONS", router.value)
         report = package_skills.export(published_source, None, path, library=True)
@@ -2094,9 +2100,16 @@ def test_compatibility_reaches_original_search_and_export_without_affecting_rank
     assert note in (install / skill["entrypoint"]).read_text(encoding="utf-8")
     assert note.encode() not in (install / skill["source_entrypoint"]).read_bytes()
     if library:
-        for options in (["--id", ENTRY["id"]], ["--task", "portable output", "--details", "--explain"]):
+        for options in (
+            ["--id", ENTRY["id"]],
+            ["--task", "portable output", "--details", "--explain"],
+            ["--task", "portable output", "--details", "--explain", "--varied", "--distinct"],
+        ):
             output = subprocess.check_output([sys.executable, "-I", "-B", "library/find", *options], cwd=install)
-            assert json.loads(output)["matches"][0]["compatibility"] == note
+            match = json.loads(output)["matches"][0]
+            assert match["compatibility"] == note
+            if "--distinct" in options:
+                assert match["same_instruction_ids"] == []
         assert not package_skills._installed_search.search(install, "quasar", exact=False, limit=1)["matches"]
         for replacement in ("Everything works", None):
             if replacement:

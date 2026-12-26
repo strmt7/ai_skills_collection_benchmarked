@@ -7,15 +7,85 @@ import hashlib
 import json
 import re
 import sys
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
-from _package_ranking import Document, rank_task, rank_with_overlap
+from _package_ranking import Document, _Ranking, _Term, _tokens
 
 MAX_MANIFEST = 32 * 1024**2
 MAX_INSTRUCTIONS = 64 * 1024**2
 _ALIAS = r"[a-z0-9]+(?:-[a-z0-9]+)*"
+
+
+def varied_order(index: _Ranking, words: list[str]) -> list[str]:
+    """Keep the first hit and diversify nine previews within the leading 50 matches."""
+    scores = index._full.scores(words, phrases=False)
+    for key, value in index._summary.scores(words, phrases=True).items():
+        scores[key] += value
+    for key, value in index._body.scores(words, index._norms).items():
+        scores[key] += value
+    order = sorted(scores, key=lambda skill: (-scores[skill], skill))
+    pool = order[:50]
+    # A name or description match is stronger evidence of coverage than a body mention.
+    headings: dict[str, set[str]] = {key: set() for key in pool}
+    matches: dict[str, set[str]] = {key: set() for key in pool}
+    for word in dict.fromkeys(words):
+        for key, _ in index._summary.postings.get(word, ()):
+            if key in headings:
+                headings[key].add(word)
+        for key, _ in index._full.postings.get(word, ()):
+            if key in matches:
+                matches[key].add(word)
+    selected: list[str] = []
+    covered: set[str] = set()
+
+    def marginal(key: str) -> float:
+        overlap = len(matches[key] & covered) / max(1, len(matches[key]))
+        return scores[key] / (1 + overlap)
+
+    while pool and len(selected) < 9:
+        key = max(pool, key=marginal)
+        selected.append(key)
+        covered.update(headings[key])
+        pool.remove(key)
+    # Restore the entire unselected tail in its original order before pagination.
+    return selected + pool + order[50:]
+
+
+class TaskBatch:
+    """Rank and explain independent requests from a single pass over the documents."""
+
+    def __init__(self, documents: Iterable[Document], queries: tuple[str, ...]) -> None:
+        self._requests = [_tokens(query) for query in queries]
+        terms: set[_Term] = set()
+        for words in self._requests:
+            terms.update(words)
+            terms.update(pairwise(words))
+        self._index = _Ranking(documents, terms)
+
+    def rank(self, *, varied: bool) -> list[list[str]]:
+        """Keep each request's original terms and ordering independent of the batch."""
+        return [varied_order(self._index, words) if varied else self._index.rank(words) for words in self._requests]
+
+    def explain(self, position: int, visible: list[str]) -> dict[str, dict[str, int]]:
+        """Count distinct task words for the visible representatives only."""
+        return self._index.explain(self._requests[position], visible)
+
+
+def instruction_groups(keys: Iterable[str], digests: dict[str, str]) -> dict[str, list[str]]:
+    """Keep the first ranked match for each exact file and preserve the other matching IDs in order."""
+    first: dict[str, str] = {}
+    groups: dict[str, list[str]] = {}
+    for key in keys:
+        digest = digests[key]
+        if digest in first:
+            groups[first[digest]].append(key)
+        else:
+            first[digest] = key
+            groups[key] = []
+    return groups
 
 
 def _unique(items: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -89,13 +159,21 @@ def _checked(root: Path, manifest: dict[str, Any], path: str, budget: int) -> by
     return raw
 
 
-def _documents(root: Path, manifest: dict[str, Any], rows: dict[str, dict[str, str]]) -> Iterator[Document]:
+def _documents(
+    root: Path,
+    manifest: dict[str, Any],
+    rows: dict[str, dict[str, str]],
+    digests: dict[str, str] | None = None,
+) -> Iterator[Document]:
     """Read only the selected variant's verified ranking inputs."""
     remaining = MAX_INSTRUCTIONS
     for key, row in rows.items():
         for path in instruction_paths(manifest, row):
             raw = _checked(root, manifest, path, remaining)
             remaining -= len(raw)
+        # The last verified file is the original checkout text, even when installation rebased links.
+        if digests is not None:
+            digests[key] = manifest["files"][path]["sha256"]
         yield Document(key, row["search_name"], row["search_description"], raw.decode("utf-8"))
 
 
@@ -131,10 +209,16 @@ def search(
     details: bool = False,
     explain: bool = False,
     focused: bool = False,
+    varied: bool = False,
+    distinct: bool = False,
 ) -> dict[str, Any]:
     """Return a short list of entrypoints. An unknown ID never falls back to ranking."""
     if offset is not None and (exact or offset < 0):
         raise ValueError("--offset requires --task and a nonnegative count")
+    if exact and varied:
+        raise ValueError("--varied requires --task")
+    if exact and distinct:
+        raise ValueError("--distinct requires --task")
     if exact and focused:
         raise ValueError("--focused requires --task")
     if exact and explain:
@@ -155,15 +239,21 @@ def search(
     start = offset or 0
     end = start + limit
     overlap: dict[str, dict[str, int]] = {}
+    groups: dict[str, list[str]] = {}
     if exact:
         keys = [query] if query in rows else []
-    elif explain or focused:
-        # Filter before pagination so an incidental hit cannot displace an eligible match.
-        keys, overlap = rank_with_overlap(_documents(root, manifest, rows), query, limit=len(rows) if focused else end)
-        if focused:
-            keys = [key for key in keys if _focused(overlap[key])]
     else:
-        keys = rank_task(_documents(root, manifest, rows), query)
+        digests: dict[str, str] | None = {} if distinct else None
+        batch = TaskBatch(_documents(root, manifest, rows, digests), (query,))
+        (keys,) = batch.rank(varied=varied)
+        if focused:
+            overlap = batch.explain(0, keys)
+            keys = [key for key in keys if _focused(overlap[key])]
+        if digests is not None:
+            groups = instruction_groups(keys, digests)
+            keys = list(groups)
+        if explain and not focused:
+            overlap = batch.explain(0, keys[start:end])
     matches = []
     for key in keys[start:end]:
         row = rows[key]
@@ -175,6 +265,11 @@ def search(
             match["compatibility"] = row["compatibility"]
         if explain:
             match["overlap"] = overlap[key]
+        if distinct:
+            if details:
+                match["same_instruction_ids"] = groups[key]
+            else:
+                match["other_matches"] = len(groups[key])
         matches.append(match)
     return {"matches": matches, "more": len(keys) > end}
 
@@ -200,6 +295,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Require a name or description match and more than half of distinct task words anywhere in the skill",
     )
+    parser.add_argument(
+        "--varied", action="store_true", help="Diversify the first nine --task results for multi-part requests"
+    )
+    parser.add_argument(
+        "--distinct", action="store_true", help="Group matching copies of identical instructions before paging"
+    )
     return parser
 
 
@@ -217,6 +318,8 @@ def main(argv: list[str] | None = None) -> int:
             details=args.details,
             explain=args.explain,
             focused=args.focused,
+            varied=args.varied,
+            distinct=args.distinct,
         )
     except (OSError, ValueError, TypeError, KeyError, RecursionError) as error:
         print(json.dumps({"error": str(error)}), file=sys.stderr)

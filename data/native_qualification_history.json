@@ -6136,6 +6136,7 @@
         "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "docs/installation.md",
         "docs/recognized-skill-benchmarks.md",
+        "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_installed_search.py",
@@ -6151,6 +6152,7 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "docs/installation.md",
+        "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_worker_discovery.py",
@@ -6479,11 +6481,14 @@
         "sha256": "724eb9b77a6a20ba72060f9a5bf356a5a68e1962a1f09a8e8aa9f234e69f5cd3"
       },
       "superseded_sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "artifacts/research/2026-12-20/matplotlib/outcomes.json",
         "data/skill_compatibility.json",
         "docs/installation.md",
+        "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tools/_installed_search.py",
         "tools/_package_library.py",
         "tools/_package_search.py",
         "tools/package_skills.py"
@@ -6517,6 +6522,7 @@
         "docs/installation.md",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tools/_installed_search.py",
         "tools/package_skills.py"
       ]
     },
@@ -6558,6 +6564,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -6584,6 +6591,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -6641,6 +6649,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -6658,6 +6667,7 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
         "tools/summarize_multi_task_trials.py",
@@ -6690,6 +6700,7 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -6725,6 +6736,7 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -6766,6 +6778,7 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -6787,6 +6800,7 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -6818,6 +6832,7 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -6839,6 +6854,7 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
+        "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
         "tools/validate_improved_skills.py"
@@ -7016,6 +7032,7 @@
         "included/agent-ready/by-category/security-compliance-risk/support-reference/sla-monitor/SKILL.md",
         "included/agent-ready/by-category/testing-qa-benchmarking/support-reference/qa-response/SKILL.md",
         "tests/test_agent_ready_portability.py",
+        "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_package_library.py",
@@ -7111,6 +7128,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_skills.py",
         "tests/test_worker_requests.py",
+        "tools/_package_library.py",
         "tools/package_skills.py"
       ]
     },
@@ -8261,6 +8279,7 @@
         "docs/development-status.md",
         "docs/installation.md",
         "docs/research-skillsbench-native.md",
+        "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_package_search.py",
         "tools/package_skills.py"
@@ -8340,6 +8359,18 @@
       "review": {
         "path": "artifacts/research/2026-12-26/checkout-search/review.json",
         "sha256": "f6098618dc2e4a220c6683f7b0331f4cdc1b977acfd1efff5674c33f80e89cab"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/_package_search.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/compatibility-catalog/review.json",
+        "sha256": "1f9a938f29065cadeb2f3eb0e6cac1f3080b82c5da4e48b5bbd8587e15e68c22"
       },
       "superseded_sources": [
         "tests/test_package_skills.py"

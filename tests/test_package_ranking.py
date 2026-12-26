@@ -10,7 +10,7 @@ import _package_library as library
 import _package_search as search
 import pytest
 import report_retrieval_depth as depth
-from _package_ranking import Document, TaskIndex, _BodyPairs, _Field, _length_norms, rank_task
+from _package_ranking import Document, TaskIndex, _BodyPairs, _Field, _length_norms, _tokens, rank_task
 
 
 def test_each_field_is_length_normalized_and_rare_terms_score_higher():
@@ -142,14 +142,21 @@ def test_library_accepts_complete_search_builds_only():
         (library._DETAILS_SEARCH, versions.DETAILS),
         (library._OVERLAP_SEARCH, versions.OVERLAP),
         (library._FOCUSED_SEARCH, versions.FOCUSED),
-        (current, versions.PAGED),
+        (library._PAGED_SEARCH, versions.PAGED),
+        (library._COMPATIBILITY_SEARCH, versions.PAGED),
+        (current, versions.VARIED),
     ):
         files = {path: {"git_blob": "0" * 40, "sha256": digest} for path, digest in build.items()}
         assert library.verify_search_program(files) is expected
         router = library.directory([], search=expected)[library.ROUTER]
-        assert (b"--explain" in router) is (expected in (versions.OVERLAP, versions.FOCUSED, versions.PAGED))
-        assert (b"--focused" in router) is (expected in (versions.FOCUSED, versions.PAGED))
-        assert (b"--offset" in router) is (expected is versions.PAGED)
+        assert (b"--explain" in router) is (
+            expected in (versions.OVERLAP, versions.FOCUSED, versions.PAGED, versions.VARIED)
+        )
+        assert (b"--focused" in router) is (expected in (versions.FOCUSED, versions.PAGED, versions.VARIED))
+        assert (b"--offset" in router) is (expected in (versions.PAGED, versions.VARIED))
+        for flag in ("--varied", "--distinct"):
+            assert (flag.encode() in router) is (expected is versions.VARIED)
+            assert (flag in library.search_help(expected, None)) is (expected is versions.VARIED)
         assert (b"--details" in router) is (expected is not versions.PREVIEW)
         for path in files:
             mixed = {**files, path: {**files[path], "sha256": (current if build is original else original)[path]}}
@@ -564,7 +571,7 @@ def test_varied_single_query_matches_reusable_index(query):
     ]
     baseline = rank_task(docs, query)
     varied = search.rank_varied(reversed(docs), query)
-    assert varied == search.varied_order(TaskIndex(docs)._ranking, search._tokens(query))
+    assert varied == search.varied_order(TaskIndex(docs)._ranking, _tokens(query))
     assert varied[:1] == baseline[:1]
     assert set(varied[:9]) <= set(baseline[:50])
     assert varied[9:] == [key for key in baseline if key not in varied[:9]]

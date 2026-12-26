@@ -2584,16 +2584,6 @@
       ]
     },
     {
-      "id": "installed-pages",
-      "review": {
-        "path": "artifacts/research/2026-12-20/installed-pages/review.json",
-        "sha256": "1834170a32dfd5f3e2c69ef9d43db28cdc06343f079f105da2ade8188a04925d"
-      },
-      "sources": [
-        "tests/test_installed_search.py"
-      ]
-    },
-    {
       "id": "task-pass-rates",
       "review": {
         "path": "artifacts/research/2026-12-20/task-pass-rates/review.json",
@@ -2704,17 +2694,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-20/matplotlib/scipy.txt"
-      ]
-    },
-    {
-      "id": "compatibility-notes",
-      "review": {
-        "path": "artifacts/research/2026-12-20/compatibility-notes/review.json",
-        "sha256": "724eb9b77a6a20ba72060f9a5bf356a5a68e1962a1f09a8e8aa9f234e69f5cd3"
-      },
-      "sources": [
-        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
-        "tools/_installed_search.py"
       ]
     },
     {
@@ -3849,7 +3828,6 @@
         "tests/test_agent_ready_portability.py",
         "tests/test_agent_tool_policy.py",
         "toolchains/crawl4ai/README.md",
-        "tools/_package_library.py",
         "tools/build_catalog.py",
         "tools/validate_agent_tool_policy.py"
       ]
@@ -4973,7 +4951,6 @@
         "sha256": "b57260ffb81f27098508aa85953aa3cbb3e17ac35e2226c02d23f7c29cd56475"
       },
       "sources": [
-        "tests/test_package_ranking.py",
         "tests/test_windows_baseline.py"
       ]
     },
@@ -5054,18 +5031,6 @@
       ]
     },
     {
-      "id": "checkout-search",
-      "review": {
-        "path": "artifacts/research/2026-12-26/checkout-search/review.json",
-        "sha256": "f6098618dc2e4a220c6683f7b0331f4cdc1b977acfd1efff5674c33f80e89cab"
-      },
-      "sources": [
-        "docs/installation.md",
-        "tools/_package_search.py",
-        "tools/package_skills.py"
-      ]
-    },
-    {
       "id": "evalplus-transitions",
       "review": {
         "path": "artifacts/research/2026-12-26/evalplus-transitions/review.json",
@@ -5084,8 +5049,7 @@
         "sha256": "1f9a938f29065cadeb2f3eb0e6cac1f3080b82c5da4e48b5bbd8587e15e68c22"
       },
       "sources": [
-        "data/skill_compatibility.json",
-        "tests/test_package_skills.py"
+        "data/skill_compatibility.json"
       ]
     },
     {
@@ -5123,7 +5087,35 @@
         "tests/test_trial_context.py",
         "tools/qualify_trial_profile_cleanup.py"
       ]
+    },
+    {
+      "id": "portable-task-search",
+      "review": {
+        "path": "artifacts/research/2026-12-26/portable-task-search/review.json",
+        "sha256": "3e4eefce36b64e2ea7a20cc12b5588b0d251f46d16249715394a49159af12e72"
+      },
+      "sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "docs/installation.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py",
+        "tools/_package_search.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "id": "java-fixture-compilation",
+      "review": {
+        "path": "artifacts/research/2026-12-26/java-fixture-compilation/review.json",
+        "sha256": "da83bff2bfe40e27ef5561412f8b766c5ffa6ff96424a997c7421f126dcca8d4"
+      },
+      "sources": [
+        "tests/test_keyvault_security_overlay.py"
+      ]
     }
   ],
-  "history_sha256": "a0d2320d0486d2727c058d0309f6825b73c0deec89cfdd7979976f558aa03f67"
+  "history_sha256": "5f4e79271edf882591725e23396dacdd40f7f9ed8de55999831a8b3b0b4a32ec"
 }

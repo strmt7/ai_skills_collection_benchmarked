@@ -74,7 +74,7 @@ catalog. Read the warnings before using a guide. The counts explain word
 matches and do not change the ranking.
 
 For a task with several goals, try `--varied` if the first page repeats
-one topic. This checkout option keeps the top result and favors different
+one topic. This option keeps the top result and favors different
 topics across the next eight positions. It runs before grouping and paging.
 Keep the same options when using `--offset`.
 
@@ -485,6 +485,31 @@ its instructions. Filtering happens before the result limit. Repeating a
 word does not help it pass. Remove `--focused` to recover broader matches,
 especially when paraphrasing or searching for an implementation detail.
 Use `--id` on its own for a known catalog ID.
+
+### When suggestions repeat
+
+For several goals, try `--varied`. It keeps the top result and rearranges
+eight more positions to cover different words in your request. Check the
+default list too. A useful guide can move down.
+
+If different sources have identical instructions, use `--distinct`. For example,
+
+```sh
+python -I -B library/find --task "Edit a workbook and preserve formulas" --varied --distinct --details
+```
+
+The first match represents each group. Previews show the number of other
+matches in `other_matches`. With `--details`, `same_instruction_ids` lists
+their catalog IDs instead. Use `--id` to inspect another source. Grouping
+compares the original instruction bytes before link changes. Supporting
+files, limits and licenses can still differ.
+
+Ranking runs first, followed by any `--focused` filter, grouping and paging.
+Keep the same options on each page. With `--distinct`, the offset counts
+groups. For an older installation, check `python -I -B library/find --help`
+for supported options.
+
+### Explaining a result
 
 If a result looks surprising, add `--explain` to a task search. It works
 with previews or `--details`. The ranking and number of results stay the same.

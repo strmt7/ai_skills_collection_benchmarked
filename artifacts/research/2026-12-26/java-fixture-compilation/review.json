@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "359b20bc11cbd19d854a75eda12a8d0bc3e1ba98",
+  "source_records": [
+    {
+      "path": "tests/test_keyvault_security_overlay.py",
+      "sha256": "376767d93eae8c123f007afe6ac8944ad2ce0359b5ec8320fbb10fbfba971b11"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Java fixture startup and isolation. The hosted timeout was observed on the parent. Local timing does not predict hosted scheduling.",
+  "checks": [
+    "Compiled all 24 examples once per pytest worker in separate Java packages. Preserved one runtime process per example and the 30-second limit per invocation.",
+    "Using Temurin 17.0.21.1 on Windows with a single pytest worker, compared parent, candidate, candidate and parent. All 24 output digests matched across all four runs. Timings are summed javac subprocess wall seconds and exclude the Java runtimes.",
+    "Four-worker runs passed on Windows (27 passed and one POSIX mode check skipped) and Linux (28 passed). The Windows-mounted filesystem reported incorrect executable modes. Repeated the Linux checks using the tracked modes on a native filesystem."
+  ],
+  "compiler_runs": [
+    {
+      "implementation": "old",
+      "invocations": 24,
+      "seconds": 7.818
+    },
+    {
+      "implementation": "new",
+      "invocations": 1,
+      "seconds": 0.62
+    },
+    {
+      "implementation": "new",
+      "invocations": 1,
+      "seconds": 0.584
+    },
+    {
+      "implementation": "old",
+      "invocations": 24,
+      "seconds": 8.227
+    }
+  ]
+}
