@@ -218,6 +218,9 @@ share verified evaluator files and wheels. Each uses its own task file.
 The first cohort remains the default. Neither schedule authorizes a
 model launch.
 
+See the [reference feedback study](testeval-reference-feedback.md) for call observations,
+a second turn and combined costs on this same cohort.
+
 ### Prepare or verify the public pilot cache
 
 ```text

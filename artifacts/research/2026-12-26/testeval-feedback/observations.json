@@ -1,0 +1,797 @@
+{
+  "selection_sha256": "24ee5422c86407be7bf85c483f041316f894933d3718e6cb55587d7d47f4f3de",
+  "observations": [
+    {
+      "task_id": 1582,
+      "finish_reason": "stop",
+      "condition": "collection",
+      "request_sha256": "581b5885f265743857142d4509c0ea04608b7597da0a12bcf7d4a56d3cb74392",
+      "task_plan_sha256": "1e30f2f969aa3555429b9283053b494726d4e0863b041664a56bee2ed5098f31",
+      "capture_sha256": "8c47742a52e9a670f403277642de1591163a9407a422805618795b1fc1cc4256",
+      "reference": "passed",
+      "defects": [
+        "passed",
+        "passed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1687,
+      "generated_tokens": 416
+    },
+    {
+      "task_id": 1582,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "86c197adf8647003b5ea6d34ae6bb3e9b0ec275c9077674bbb8601869d582777",
+      "task_plan_sha256": "1e30f2f969aa3555429b9283053b494726d4e0863b041664a56bee2ed5098f31",
+      "capture_sha256": "883f32575e862974f6de423ab04362e3d1928d0948554524854c978e33c24ac0",
+      "reference": "passed",
+      "defects": [
+        "passed",
+        "passed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 823,
+      "generated_tokens": 386
+    },
+    {
+      "task_id": 1582,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "a89e55b1bbc0714c40ccea16a3aa3bdeef97942dd1e7c28f67813fd2ec9c71f3",
+      "task_plan_sha256": "1e30f2f969aa3555429b9283053b494726d4e0863b041664a56bee2ed5098f31",
+      "capture_sha256": "76858f046bff0531e0b7d64708379f18c826d28d301b8bf8d95d69e088cc4410",
+      "reference": "passed",
+      "defects": [
+        "passed",
+        "passed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1456,
+      "generated_tokens": 571
+    },
+    {
+      "task_id": 2462,
+      "finish_reason": "stop",
+      "condition": "collection",
+      "request_sha256": "983c2c396dd66e2b6870908df9943fff72f664dd19e12fa3677ddaa8b5a52b9a",
+      "task_plan_sha256": "22517e1a6fb96450d33fc39aeef706f24430971e2ed15ec09c8b069d6e1b68dc",
+      "capture_sha256": "c1dd60fc568f43a3dc14eb1869d8c706c070f4038d8480a0c356f57c03bdcf2d",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2012,
+      "generated_tokens": 647
+    },
+    {
+      "task_id": 2462,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "89065632bc8b884046a7505f59b782caea3c1479e639e4186a1b29a5b851ab45",
+      "task_plan_sha256": "22517e1a6fb96450d33fc39aeef706f24430971e2ed15ec09c8b069d6e1b68dc",
+      "capture_sha256": "8cd556f70853f140d22b9f16ba6b121f6a59f109ebe787b858605c105fac0be4",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1928,
+      "generated_tokens": 792
+    },
+    {
+      "task_id": 2462,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "95040aa08c3c94612d0773f42c6fb926b71696076bc06a84a0f6103abbaf8338",
+      "task_plan_sha256": "22517e1a6fb96450d33fc39aeef706f24430971e2ed15ec09c8b069d6e1b68dc",
+      "capture_sha256": "dc1ef00de5477f109d4954ea0c4c45d8bfbe11b057f65c7ca9528f70ec75553c",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2018,
+      "generated_tokens": 625
+    },
+    {
+      "task_id": 2290,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "87e65f4ccc52116f33b39075f11a8b26fdb97d78445a1a2cfed45dcfb3d93248",
+      "task_plan_sha256": "402892183c82d3f852ac4549fcdef732fbf00021db911d5309ca5a84fc00b0c4",
+      "capture_sha256": "29791adaa4d5739a238a6bf96a074f4c452fe03cf16c263aa7762a046d569353",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 612,
+      "generated_tokens": 495
+    },
+    {
+      "task_id": 2290,
+      "finish_reason": "stop",
+      "condition": "collection",
+      "request_sha256": "dfe2184e53affed42b357a7bd4bde4137b00efe96036cd4454961300fe357759",
+      "task_plan_sha256": "402892183c82d3f852ac4549fcdef732fbf00021db911d5309ca5a84fc00b0c4",
+      "capture_sha256": "e361675e923b20723cc9eb9059ca16a22c574b34a8326d13fc7d901e1e2bf370",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1726,
+      "generated_tokens": 839
+    },
+    {
+      "task_id": 2290,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "8bdf896664906a162d2f2d6b6dd5fa343cdd81b633bb8a76b1ce26664f7d23ac",
+      "task_plan_sha256": "402892183c82d3f852ac4549fcdef732fbf00021db911d5309ca5a84fc00b0c4",
+      "capture_sha256": "fe0902470c0355c59d381511ebe2d421e5be5a80e2a57d86b2d78016a12443c6",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1688,
+      "generated_tokens": 671
+    },
+    {
+      "task_id": 1971,
+      "finish_reason": "stop",
+      "condition": "collection",
+      "request_sha256": "afc5f4c17c9890dd0506817a7195d95cc3578869b95dd9bb5c1a12e113b28982",
+      "task_plan_sha256": "5ade8a3446a0f68fb595520811418a27c342cd04d2803ae0a2fa2fbf5a5a67f7",
+      "capture_sha256": "07f5d32842f92af5c996c8cb620fff5a6e5bad970ea627f59236a2b5685345a7",
+      "reference": "passed",
+      "defects": [
+        "passed",
+        "passed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1745,
+      "generated_tokens": 525
+    },
+    {
+      "task_id": 1971,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "4828a376e1d5df9b33c09fc72ba74bc216362fab9de8eb64581cbf27fa1abad0",
+      "task_plan_sha256": "5ade8a3446a0f68fb595520811418a27c342cd04d2803ae0a2fa2fbf5a5a67f7",
+      "capture_sha256": "b2f7cb35a41fe242717be3a9073caa1977cb29a594ae8763c2821a53ddba1414",
+      "reference": "passed",
+      "defects": [
+        "passed",
+        "passed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 748,
+      "generated_tokens": 386
+    },
+    {
+      "task_id": 1971,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "61f425c11a9c27dfacf80cc687a3f20d2dda6dac32401fd19cef58076d824789",
+      "task_plan_sha256": "5ade8a3446a0f68fb595520811418a27c342cd04d2803ae0a2fa2fbf5a5a67f7",
+      "capture_sha256": "5532925828a582485311b066b0613b16051ba328b546ac25cf2e8995532509cc",
+      "reference": "passed",
+      "defects": [
+        "passed",
+        "passed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 1.0,
+        "line_coverage": 0.24,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1388,
+      "generated_tokens": 398
+    },
+    {
+      "task_id": 1129,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "8f1c255e0e9c1ec4b195dab982be8f411a50c9d8e5545f34371a56cc21e24534",
+      "task_plan_sha256": "7f29335ec5e52940cb7868d5ce75010bc21c540abee1a283693176d6f3793b95",
+      "capture_sha256": "188dcc4578053a171e9e5ace058d4e76f01cbd1dcc7e2f5ff5acc767b866472c",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2535,
+      "generated_tokens": 1311
+    },
+    {
+      "task_id": 1129,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "6f6b3604b48175b78e4305d03c0003dd72cb4ece5f40a9d863894eec8dac8cc9",
+      "task_plan_sha256": "7f29335ec5e52940cb7868d5ce75010bc21c540abee1a283693176d6f3793b95",
+      "capture_sha256": "5388d7180e346854cad7028b0a3ef1ba3514b46bba0ef8c9e38075a6a3b473ab",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1939,
+      "generated_tokens": 937
+    },
+    {
+      "task_id": 1129,
+      "finish_reason": "stop",
+      "condition": "collection",
+      "request_sha256": "39e51de187eefc36b28061fd2ba08b2c1386e2642a9b5677793422d989456749",
+      "task_plan_sha256": "7f29335ec5e52940cb7868d5ce75010bc21c540abee1a283693176d6f3793b95",
+      "capture_sha256": "434c7a66fa99e1f299f5ef4da19aeba359e97afc1db8c037453e39e67dab497c",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1968,
+      "generated_tokens": 854
+    },
+    {
+      "task_id": 689,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "c77a4e8f6c80b5438764198582700215312792eeec460886d2d77b06c946aba3",
+      "task_plan_sha256": "a20326c4e62dcfc7b4ae39dfd8141e8132ea9b8d57c8593d9c9e749d25337b1b",
+      "capture_sha256": "525a0c9fe4ae50f369ad2fc841e390e607edaadb79c77612aa2486e25b50a1fa",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1567,
+      "generated_tokens": 1273
+    },
+    {
+      "task_id": 689,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "518fdf97214e5ff73e69fca99777d88d9f63b2cca0c556a5de37bc700cdaef72",
+      "task_plan_sha256": "a20326c4e62dcfc7b4ae39dfd8141e8132ea9b8d57c8593d9c9e749d25337b1b",
+      "capture_sha256": "fce14c08bd9a64a8682b7f0b1862718e910210c0f9713268a1ddf3ce4f2979e2",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2176,
+      "generated_tokens": 1257
+    },
+    {
+      "task_id": 689,
+      "finish_reason": "length",
+      "condition": "collection",
+      "request_sha256": "eb22e59a613eac29e85cadae7cb829e32c17fcc336b9caf65a72a34654716ae2",
+      "task_plan_sha256": "a20326c4e62dcfc7b4ae39dfd8141e8132ea9b8d57c8593d9c9e749d25337b1b",
+      "capture_sha256": "52be309654b406a88a59eec8472115c94886361e66a73f8d0672a5086d911a72",
+      "reference": "pytest_incomplete",
+      "defects": [
+        "pytest_incomplete",
+        "pytest_incomplete"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 0.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2624,
+      "generated_tokens": 1536
+    },
+    {
+      "task_id": 2437,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "3b5986bd3de280052ae9254655e296cb6b1d8c562256e6d75fd0b549aa571c3e",
+      "task_plan_sha256": "c970709185988bb334a023beb7e5f9c4fb5e24454147cf5381c174aadfcc09d5",
+      "capture_sha256": "231284190e264ecc278d07bf20bd4cf6e6e2f35c3ee9f9edc6b0e1b8c5cae4a7",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1387,
+      "generated_tokens": 458
+    },
+    {
+      "task_id": 2437,
+      "finish_reason": "stop",
+      "condition": "collection",
+      "request_sha256": "0a4ff5a92eafd21986ac507726bb5b6421f4ca49e0dfb8de7dcca1f8f6ddb07b",
+      "task_plan_sha256": "c970709185988bb334a023beb7e5f9c4fb5e24454147cf5381c174aadfcc09d5",
+      "capture_sha256": "a85078a293b65456dd9778d14f3fb789c42798a10f516b57cdbaf3f3323b73c0",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2099,
+      "generated_tokens": 838
+    },
+    {
+      "task_id": 2437,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "706a585f58e5b6dfa14ba66a08ffc412846fa4819968f067d8ad29cf83ed949e",
+      "task_plan_sha256": "c970709185988bb334a023beb7e5f9c4fb5e24454147cf5381c174aadfcc09d5",
+      "capture_sha256": "ddb42e3b1e51696ad86a441abad4ad4c7666483f708a33dfcd8bef334a1e5e45",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 571,
+      "generated_tokens": 266
+    },
+    {
+      "task_id": 73,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "b0de33d2a878bf510f2a8850e79647444448cfca687ea99455ef94f1ba95bf02",
+      "task_plan_sha256": "a94a712c4d7d846f74888f0498e1e82303af9f012968d1b5470d75380eb61757",
+      "capture_sha256": "d3de5a8dcf83dd32365a1c4f423a411fd93f6bec798a9f3e6f0bde990d972591",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1556,
+      "generated_tokens": 707
+    },
+    {
+      "task_id": 73,
+      "finish_reason": "stop",
+      "condition": "collection",
+      "request_sha256": "0e8d38ca32e7645476d0eb5cd0d5143ff02b9d02881576901549d78053ae524e",
+      "task_plan_sha256": "a94a712c4d7d846f74888f0498e1e82303af9f012968d1b5470d75380eb61757",
+      "capture_sha256": "756f799717099b7dd3929fbe60cd9373d6234b29821a765d690d532352106886",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2493,
+      "generated_tokens": 1076
+    },
+    {
+      "task_id": 73,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "ee9c8c69b76adc3af2ce48899b91232db98917df63f5447a99dfb94fe25cf42f",
+      "task_plan_sha256": "a94a712c4d7d846f74888f0498e1e82303af9f012968d1b5470d75380eb61757",
+      "capture_sha256": "52461c3e7808657a3ae823f0f66edd2e73e02177421fc8ef8031a9cf80e91d23",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 1.0,
+        "line_coverage": 0.1,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 898,
+      "generated_tokens": 760
+    },
+    {
+      "task_id": 3108,
+      "finish_reason": "length",
+      "condition": "karpathy",
+      "request_sha256": "fc430b7b06a4200296b497fdc78675e85417a1e7b6f5c3122381d705a8dd6b50",
+      "task_plan_sha256": "a114cdd01d228f5b15b1dafb7b65f213d3b32984a8e74deb1918a85b0e5a0de1",
+      "capture_sha256": "0c9e3b63251a81539facfa85ab086cdf77ae5abb8f1274dc752ae38e464d1aa1",
+      "reference": "pytest_incomplete",
+      "defects": [
+        "pytest_incomplete",
+        "pytest_incomplete"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2657,
+      "generated_tokens": 1536
+    },
+    {
+      "task_id": 3108,
+      "finish_reason": "length",
+      "condition": "default",
+      "request_sha256": "4bfb0f821f080872ab4a5d474e78195e7abe75e241bab4ef998cfe215ef99656",
+      "task_plan_sha256": "a114cdd01d228f5b15b1dafb7b65f213d3b32984a8e74deb1918a85b0e5a0de1",
+      "capture_sha256": "fb2c8262c1e797dd13645171a526f88405b8228e7b1c69c8c32f516405eaff16",
+      "reference": "pytest_incomplete",
+      "defects": [
+        "pytest_incomplete",
+        "pytest_incomplete"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2031,
+      "generated_tokens": 1536
+    },
+    {
+      "task_id": 3108,
+      "finish_reason": "length",
+      "condition": "collection",
+      "request_sha256": "4923fca89ea7107c875e5db03c365028ea84791f86906b01808f84cb167c42e8",
+      "task_plan_sha256": "a114cdd01d228f5b15b1dafb7b65f213d3b32984a8e74deb1918a85b0e5a0de1",
+      "capture_sha256": "bcf229d224ee6b5e1e9d881beabfcc47b3367184ea6bc8354a65f8a01911b5e8",
+      "reference": "pytest_incomplete",
+      "defects": [
+        "pytest_incomplete",
+        "pytest_incomplete"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 0.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2377,
+      "generated_tokens": 1536
+    },
+    {
+      "task_id": 999,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "b6a2f38507fc8050625527909788de1443168583fc887d6924466ef0af98440b",
+      "task_plan_sha256": "8972377613259be2d1dc3954873257a3f7a1e67409fae258afe7cd1634689a60",
+      "capture_sha256": "4dd39c711f98df7d7a139ddf37c5fb0c70b04f9dd4f36a0b92871ca19c0bab60",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1719,
+      "generated_tokens": 1162
+    },
+    {
+      "task_id": 999,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "2ad3f084416bd79d011b31fd61e5e6e71ba5bbe6c16c46e817b1e16099dd79c7",
+      "task_plan_sha256": "8972377613259be2d1dc3954873257a3f7a1e67409fae258afe7cd1634689a60",
+      "capture_sha256": "38b8894ca7d0bd0680ab995e707ce88efa0256a423a689846cd71f21cf049153",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1977,
+      "generated_tokens": 1167
+    },
+    {
+      "task_id": 999,
+      "finish_reason": "length",
+      "condition": "collection",
+      "request_sha256": "3657e94398c96e56fd3df28a8709d97bb8af89f7cc5999762031f98d7cb80fc2",
+      "task_plan_sha256": "8972377613259be2d1dc3954873257a3f7a1e67409fae258afe7cd1634689a60",
+      "capture_sha256": "aec10730dad741c3d70245dfca793b8c7460fc8e04c90b6c0b229dc21c5b3c3e",
+      "reference": "pytest_incomplete",
+      "defects": [
+        "pytest_incomplete",
+        "pytest_incomplete"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 0.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2746,
+      "generated_tokens": 1536
+    },
+    {
+      "task_id": 2653,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "f76f5e2f5f933cf6bdf4a969fbb3da1b8a2ae4c2bf2b74b2c2e399b366df537b",
+      "task_plan_sha256": "d25efe0c4b5dbf29dd8ba19420a49dea535e4666f9b6a84ee41a424044871f8a",
+      "capture_sha256": "636aebed8285c3623a640bdb2a863d61e1ec7dd6de9fdcc4fea02724c5548f3b",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1814,
+      "generated_tokens": 1133
+    },
+    {
+      "task_id": 2653,
+      "finish_reason": "stop",
+      "condition": "collection",
+      "request_sha256": "0e45551dde7893a2c19d3bbe386510826f45f7986b930821fdb3bbab4c53316a",
+      "task_plan_sha256": "d25efe0c4b5dbf29dd8ba19420a49dea535e4666f9b6a84ee41a424044871f8a",
+      "capture_sha256": "2f2825a35539db804a3040fdf2108060a1e3418132ddb905c1575d3efa873923",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 1.0,
+        "line_coverage": 0.15789473684210525,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2148,
+      "generated_tokens": 804
+    },
+    {
+      "task_id": 2653,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "72b176b0c4467c2ce6194f4468f37720704acf2de2b331c23617f6ed7f6a997a",
+      "task_plan_sha256": "d25efe0c4b5dbf29dd8ba19420a49dea535e4666f9b6a84ee41a424044871f8a",
+      "capture_sha256": "498961434f929bcf55e9fccf24298379aeb5cb93da83b4c9ee30a76194a8d673",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 1431,
+      "generated_tokens": 494
+    },
+    {
+      "task_id": 2503,
+      "finish_reason": "stop",
+      "condition": "collection",
+      "request_sha256": "12247ecd129de0e2aa807feeb52a02f65bf610bc68f8adb06f31f67cc896ddfa",
+      "task_plan_sha256": "df310ec7ad6f22c8f702b989fa0fe081d94c2f49f03ecc087cb1114db456b105",
+      "capture_sha256": "4a405e9574832779255b20478ccb5fe81fe2142a425d8fc35291101cd486473f",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2075,
+      "generated_tokens": 836
+    },
+    {
+      "task_id": 2503,
+      "finish_reason": "stop",
+      "condition": "karpathy",
+      "request_sha256": "90fd1652fb875f916614aac244b0730f168cd612a802dcb589abb5785fd8d229",
+      "task_plan_sha256": "df310ec7ad6f22c8f702b989fa0fe081d94c2f49f03ecc087cb1114db456b105",
+      "capture_sha256": "98f711fefea38c48c875c4fbe60565dc4a6e55ac3c4393155bb1fea14714cbf6",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 2170,
+      "generated_tokens": 755
+    },
+    {
+      "task_id": 2503,
+      "finish_reason": "stop",
+      "condition": "default",
+      "request_sha256": "b72df6b9ade0667e85c99c9e6167e3220def06b1bfb1e56672230e8c34cf38f4",
+      "task_plan_sha256": "df310ec7ad6f22c8f702b989fa0fe081d94c2f49f03ecc087cb1114db456b105",
+      "capture_sha256": "98b53bf8b04b51dc9b4e69034bd75d7d93452d515f72f20bedd4f812d6eb2b7e",
+      "reference": "test_failed",
+      "defects": [
+        "test_failed",
+        "test_failed"
+      ],
+      "publisher": "measured",
+      "metrics": {
+        "syntax_correctness": 1.0,
+        "executable_correctness": 0.0,
+        "line_coverage": 0.0,
+        "branch_coverage": 0.0
+      },
+      "prompt_tokens": 631,
+      "generated_tokens": 601
+    }
+  ]
+}

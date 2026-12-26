@@ -8286,6 +8286,20 @@
         "tools/collect_testeval_reply.py",
         "tools/summarize_testeval_pilot.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/testeval-followup/review.json",
+        "sha256": "e947d253065ac928a6e9b4bda574f850eafd26e086c4171fa2928dd123ecca1b"
+      },
+      "superseded_sources": [
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "docs/development-status.md",
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_summarize_testeval_pilot.py",
+        "tools/collect_testeval_submission.py",
+        "tools/summarize_testeval_pilot.py"
+      ]
     }
   ]
 }

@@ -71,9 +71,21 @@
         {
           "path": "artifacts/research/2026-12-26/testeval-followup/observations.json",
           "sha256": "db7150de408b6b8dd0e5ba9796b20b72e74f02d01201de4a2e407f34b1a7d01f"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/testeval-feedback/plan.json",
+          "sha256": "36256f576c453a42b094a6bca4e930620129d84c1f4876e9053109bedf69c1b0"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/testeval-feedback/observations.json",
+          "sha256": "f3fcf07a89d5ec01fb59085727c8e2679c8e5493dcbb25cf991f35d58b2bf1e7"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/testeval-feedback/calls.json",
+          "sha256": "bfb856470e04c1b73974e70dd45741d008fbb40ae8bb0099be765640527d1131"
         }
       ],
-      "disposition": "The revised guide tied default on three reference passes in 12 fresh public TestEval tasks. No condition detected both faults. Keep evaluation open. Test actual component use and correction after runner feedback in a separate interactive study."
+      "disposition": "Experimental. Neither initial public study established a fault-detection advantage. After one public feedback turn on the second cohort the revised guide used more tokens than either control, with nine ties and three unresolved pairs against each. No passing final test had an observed test-body call to the supplied method. Qualify an interactive agent on exposed tasks before testing on new tasks."
     }
   }
 }

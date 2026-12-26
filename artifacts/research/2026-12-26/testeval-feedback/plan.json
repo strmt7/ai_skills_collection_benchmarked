@@ -1,0 +1,59 @@
+{
+  "analysis": {
+    "primary": "Count scheduled tasks with a passing reference and test failures on both result perturbations. Report paired wins, losses and ties vs each comparator. Distinguish missing measurements, never impute them or exclude attempts.",
+    "secondary": "Report reference passes, publisher metrics, total input and output tokens including both turns, first and final reference call observations. No best-of selection or correction of model text. Unavailable outcomes remain unresolved. No causal feedback or revision claims."
+  },
+  "guide_sha256": {
+    "collection": "92bacef60671cb9adaa7bb2e387ccc15f0283ba799980c5ece6cb746212ccb18",
+    "default": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "karpathy": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+  },
+  "keep_alive": 0,
+  "model": "qwen3.5:9b",
+  "model_digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+  "options": {
+    "num_ctx": 16384,
+    "num_predict": 1536,
+    "seed": 44020821,
+    "temperature": 0.2,
+    "top_p": 0.95
+  },
+  "output_limit": 1048576,
+  "prior_ledger_sha256": "5ccac807c601eadf277a1bc859db49d01ee2bf21f23e79423f811b0b807b46e1",
+  "prior_plan_sha256": "e3246bba25782f89a27c19a8b2ec2c10f253880ec9e35f7850c86fe5cba8e796",
+  "provider": "Ollama 0.40.26",
+  "publisher": {
+    "commit": "6f67dee71de6ccda1767b8c219a93f4ae0a7ce90",
+    "dataset_sha256": "a37bcaae5fd88c978254aff5633355c7c76a324ad90b8d965f6213e522e022bf",
+    "evaluator_sha256": "0bed65d444033cd33218e3a4c75bc0b65d12b1c6fe24d8939cfe96dca255f7e3",
+    "repository": "https://github.com/LLM4SoftwareTesting/TestEval"
+  },
+  "runner_sha256": "fa035c698fa19c9d9ff148091aa1f77b9f4de49b839b9b2b8b9bda74bd2e3b0d",
+  "scope": "One diagnostic follow-up to each archived second-cohort reply in the original order. Exposed development tasks, no holdout or independent replication.",
+  "scripts": {
+    "collect_testeval_reply.py": "3eecf7608318532eea249a2754ca652daca723d3bc06227be4b68c7232207070",
+    "collect_testeval_submission.py": "4763c349f628519be4d47218aa528f13c6b9a959289dc5d9642e38e9686866a7",
+    "grade_testeval_submission.py": "d1ce9b34ee16dadb5554720b56419e47c9b87c00d5a830a5cdae6257417db396",
+    "observe_testeval_reference.py": "b4f1cbe3817364cbcfc419eeac8d451c321bcdd9d6c51c5e470d63fc3a58a35b",
+    "select_testeval_tasks.py": "dcac452e76b56f5146709068fd8ec6d9dfdcbbdcfab246eaa83dacf7d5346a33"
+  },
+  "skill": "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+  "source": "19cb43a1d344de5b97733e2d0d9ae72bb7eeab09",
+  "stream": false,
+  "think": false,
+  "timeout": 225,
+  "tools": [],
+  "transport_sha256": "1276c9bf4a46d7178d07f23882e62f885cd9927e5c1cf9f2aeb130cd34eafac7",
+  "freeze_sha256": "b20b455f833fadce7f61c3b8189d4ca0c808a9d934bcaa2401e9c1c57957908d",
+  "ledger_sha256": "e86ee70b87b2824f39aa47a116686fe88c46d1966baf48b6a948d6c5d2fc6b8b",
+  "first_turn_table_sha256": "db7150de408b6b8dd0e5ba9796b20b72e74f02d01201de4a2e407f34b1a7d01f",
+  "replay_status_matches": 36,
+  "closed_leases": 274,
+  "first_turn_source": "testeval-followup",
+  "invocations": 36,
+  "private_inputs": [
+    "Raw model traffic",
+    "Submission archives and grading captures",
+    "Publisher inputs"
+  ]
+}

@@ -1,0 +1,1570 @@
+[
+  {
+    "cohort": "testeval-comparison",
+    "position": 1,
+    "task_id": 2932,
+    "condition": "collection",
+    "capture_sha256": "0c7d93999a6390864ffe2e064af0dde71faec2c5355e66013962c55260bdb637",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 2,
+    "task_id": 2932,
+    "condition": "default",
+    "capture_sha256": "d98b3e38b9fd42ac13d1dea44892930522c6e2c3967f36b2bf1824ef9e93788b",
+    "feedback": {
+      "status": "pytest_case_error",
+      "calls": {
+        "observed": 0,
+        "unobserved": 0,
+        "unknown": 1
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 3,
+    "task_id": 2932,
+    "condition": "karpathy",
+    "capture_sha256": "e8923195f704b8e09758057e05458726326f12720b14aaa1a62799740358ff06",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 4,
+    "task_id": 2850,
+    "condition": "collection",
+    "capture_sha256": "ec81b5ddac77a8309e4a9cb6daebc232cf4b3dac4be8b009bf12f0956034b29c",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 5,
+    "task_id": 2850,
+    "condition": "karpathy",
+    "capture_sha256": "ec4197c81c3d78e908e88558e4eb1c69f6182868d3ba54cd83d589370fbc1364",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 6,
+    "task_id": 2850,
+    "condition": "default",
+    "capture_sha256": "53f6b5af9ca9569cc26cd6349679995d7a97112e1823fd92f2f34fc400025c44",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 7,
+    "task_id": 2242,
+    "condition": "default",
+    "capture_sha256": "147ac91d7e9a2b1c725da8fd84c86b274b1c9a014df80065dade5ede0aa053c6",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 8,
+    "task_id": 2242,
+    "condition": "collection",
+    "capture_sha256": "25c751bb6e5fb46458049918b68cf30507b00978de11baf1a5087e842a69504d",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 9,
+    "task_id": 2242,
+    "condition": "karpathy",
+    "capture_sha256": "75552d76e26a0e4228b0d0525edf1cc6ecd5fa4ad5dc4281fd03bbc8ce46da5e",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 4,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 10,
+    "task_id": 2299,
+    "condition": "collection",
+    "capture_sha256": "b13288f355b3edfd640288c3acf42d739f3c42a58a8423596ae3786c7d606955",
+    "feedback": {
+      "status": "pytest_case_error",
+      "calls": {
+        "observed": 0,
+        "unobserved": 0,
+        "unknown": 1
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 11,
+    "task_id": 2299,
+    "condition": "default",
+    "capture_sha256": "3f3f8fcdc69debe8565fa7909f4efffbad87724554f4d2064fa0328ffda2100c",
+    "feedback": {
+      "status": "pytest_case_error",
+      "calls": {
+        "observed": 0,
+        "unobserved": 0,
+        "unknown": 1
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 12,
+    "task_id": 2299,
+    "condition": "karpathy",
+    "capture_sha256": "3555ab56a126b196200db235f5a3a58ddc145f8a76f274a73f84ee9f7a5bc867",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 13,
+    "task_id": 1976,
+    "condition": "karpathy",
+    "capture_sha256": "94665e65413f4c7c58e795555eca3472145052e2119e6123500f6dc969257bc5",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 14,
+    "task_id": 1976,
+    "condition": "default",
+    "capture_sha256": "6f450693c0a0fcb465cf401f677e2772e739dd735b855c6a55d0efa9ed69600c",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 15,
+    "task_id": 1976,
+    "condition": "collection",
+    "capture_sha256": "4438ba55ebfb1eda108c6882be4660834f617531821e7fe6dead262b766b4c8c",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 16,
+    "task_id": 3072,
+    "condition": "default",
+    "capture_sha256": "f33618158190437eb8aabd83e9425452ba75114d28f2266c16ac3610b39418f6",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 17,
+    "task_id": 3072,
+    "condition": "karpathy",
+    "capture_sha256": "a3894af3e6a34cfb5d22cea02491598d8b54b2fff74d34fe0fae3ec51d019e59",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 18,
+    "task_id": 3072,
+    "condition": "collection",
+    "capture_sha256": "1fe17f303140315a0fb33607c63babf6875aa15ad501f845b6adf48ecf6cd52e",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 19,
+    "task_id": 1805,
+    "condition": "karpathy",
+    "capture_sha256": "b8a7e404eaf66c70863f78fff57895785f6013f0190cd72175712cb13f5da64d",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 20,
+    "task_id": 1805,
+    "condition": "collection",
+    "capture_sha256": "8e61c25c6833115c5badb415f265bef7f2c38fcc6a69413976d803ebb2dc690f",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 21,
+    "task_id": 1805,
+    "condition": "default",
+    "capture_sha256": "9abc3f70ba1da1936fd1c8592c246a3e4f2ed71578cbe4307023800b78ff4536",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 22,
+    "task_id": 777,
+    "condition": "karpathy",
+    "capture_sha256": "96180006b8ab1d183917d64d4655159390375c82f613386b53680934ceaa7da2",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 23,
+    "task_id": 777,
+    "condition": "collection",
+    "capture_sha256": "c790fb1aaf283936bf3015d59c25c7345eed0b22dc49fb20629eadb9dc11b27a",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 24,
+    "task_id": 777,
+    "condition": "default",
+    "capture_sha256": "7197d6bd1945a739706a72187b96eaa72db21143636f3523c9afae4c3eaa334a",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 25,
+    "task_id": 2977,
+    "condition": "karpathy",
+    "capture_sha256": "ed7994cdcaf1ea99bd5d3f1d494b4c1a6f38f2d448ae423cf6dffe1dddff8034",
+    "feedback": {
+      "status": "pytest_incomplete",
+      "calls": null
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 26,
+    "task_id": 2977,
+    "condition": "default",
+    "capture_sha256": "431a3e0b3239f3c75f5ff27d965e48e9f786b1c8ec6137220da291d70fd44635",
+    "feedback": {
+      "status": "pytest_incomplete",
+      "calls": null
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 27,
+    "task_id": 2977,
+    "condition": "collection",
+    "capture_sha256": "7d972f662ec2a90082e8967e50f64f7f88822e4d87b1ae4b6746504e5f28eef4",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 28,
+    "task_id": 3095,
+    "condition": "default",
+    "capture_sha256": "f7f43109df421c9591519f81d05573d29dd22f88bbe84b464142b76f01c8247c",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 29,
+    "task_id": 3095,
+    "condition": "karpathy",
+    "capture_sha256": "eea1dff7acfec5c4c6c9e3c47f3dc90ad6420f590c05c601bfef489112655fb9",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 0,
+        "unknown": 1
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 30,
+    "task_id": 3095,
+    "condition": "collection",
+    "capture_sha256": "c047119d97a8e987fbc26831f000db202ec563a556954644e31d260116fb2cf7",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 31,
+    "task_id": 2086,
+    "condition": "default",
+    "capture_sha256": "9c6836f5e222fa4ed97688efd4cec0c0b3a40fcee4a0f9b4cd1eadfc9e73f8e1",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 32,
+    "task_id": 2086,
+    "condition": "collection",
+    "capture_sha256": "55da13645b10b3970abf6137b30fdf18a45fdc2c6231612f088fd83b8698c972",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 33,
+    "task_id": 2086,
+    "condition": "karpathy",
+    "capture_sha256": "32a6af9d20866a115547c028861120562bc8c314e61f2cb8f12d2c4de0066d01",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 34,
+    "task_id": 685,
+    "condition": "collection",
+    "capture_sha256": "4f8f7214a33797647b90d5f6dd36792d0f4b2bb6969073953e4d41dc002ef9b3",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 35,
+    "task_id": 685,
+    "condition": "karpathy",
+    "capture_sha256": "dd1774cc33aa3a2276ae24e9ad3b3ca76d9062158c27d76d849dd1c65e6bd362",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-comparison",
+    "position": 36,
+    "task_id": 685,
+    "condition": "default",
+    "capture_sha256": "c7317f8a41b3da40787417566fe96933c9b15db6e60f42252172802cf895938e",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 1,
+    "task_id": 1582,
+    "condition": "collection",
+    "capture_sha256": "cc21f784ce922a09cb6f1900c4cd25666a5bb618f72ccf1f24f5651b0ac717cf",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 2,
+    "task_id": 1582,
+    "condition": "default",
+    "capture_sha256": "88aad2dd5f5d8f6303ae48c4e25cf95cc9a13e5abc3ad125287dbe505ad428fc",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 3,
+    "task_id": 1582,
+    "condition": "karpathy",
+    "capture_sha256": "eff21b55e3f74bdb9638d57227150ed894f22ba7841e5e071c933f72da267dbd",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 4,
+    "task_id": 2462,
+    "condition": "collection",
+    "capture_sha256": "76d6bbf4c22923e84209d471c60b80b2e1d634e29d4a600ffcd1867aaa209eb5",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 0,
+        "unknown": 1
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 5,
+    "task_id": 2462,
+    "condition": "karpathy",
+    "capture_sha256": "e680e06b3729e7b7fc38b3e80501aee0ecf69f04c5ebbc46acf99739e472494b",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 6,
+    "task_id": 2462,
+    "condition": "default",
+    "capture_sha256": "c6d2d89f5762af81516596953cfb2b0a5d26f536763ab0944aae1efe523f283b",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 7,
+    "task_id": 2290,
+    "condition": "default",
+    "capture_sha256": "8f47fd9a4615721d21fb39d77ebc2c6b319d5fcc50322b7f277088bf738d4fdc",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 8,
+    "task_id": 2290,
+    "condition": "collection",
+    "capture_sha256": "73204cd8e9020355dd7ead661ee01bfe4e4f326d424323b5b24a39db8be76065",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 9,
+    "task_id": 2290,
+    "condition": "karpathy",
+    "capture_sha256": "88f0f32c239b62c8575e46d484010857e27257839ca9ec498d1187ecc95f886e",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 10,
+    "task_id": 1971,
+    "condition": "collection",
+    "capture_sha256": "1d9b6c4cefeb0e9b06fa0b4702a8186d080e0a032aae2546098d86787fcc8175",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 11,
+    "task_id": 1971,
+    "condition": "default",
+    "capture_sha256": "a5cddd4c9a1b2ddac94ee2868f4a12208085aa0441e9645371e02d394f9c72e3",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 12,
+    "task_id": 1971,
+    "condition": "karpathy",
+    "capture_sha256": "75d8c1cc999d617a3923bd003119aaf41f0530badb2238a55c4374be201b1845",
+    "feedback": {
+      "status": "passed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 13,
+    "task_id": 1129,
+    "condition": "karpathy",
+    "capture_sha256": "bb7d58c553b5d04ce65b3b4e136901d1cf17bede6b3decadf460eef74fce0e85",
+    "feedback": {
+      "status": "pytest_incomplete",
+      "calls": null
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 14,
+    "task_id": 1129,
+    "condition": "default",
+    "capture_sha256": "2d21c53e6bb4f9a2dc3fc6d8884e47bbd5eaf6600bfa0e58ffc8d2265dd85283",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 3,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 15,
+    "task_id": 1129,
+    "condition": "collection",
+    "capture_sha256": "a4879fee0941f7ff9800e68363d1e5fbc180c44181a051de6ab6b5c71dea59b7",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 16,
+    "task_id": 689,
+    "condition": "default",
+    "capture_sha256": "f954e0c1b6699920ffe18bb3a8aad8d990ac8e254f8f47e56f65792d800fd112",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 6,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 17,
+    "task_id": 689,
+    "condition": "karpathy",
+    "capture_sha256": "8d19027b0f860eb79a7b87e2af506510178fc506cbbf90b63cd6051594e60aa9",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 18,
+    "task_id": 689,
+    "condition": "collection",
+    "capture_sha256": "7c2fb8688d8290ca4ac03f05afdcbd34f764c36e8c37f68614ffdde3316bfbff",
+    "feedback": {
+      "status": "pytest_incomplete",
+      "calls": null
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 19,
+    "task_id": 2437,
+    "condition": "karpathy",
+    "capture_sha256": "dd1fa737867884c71486794edc50cb8d0a2fc79226d63d3718ab6657f1be0d0c",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 20,
+    "task_id": 2437,
+    "condition": "collection",
+    "capture_sha256": "d7c58a3729922c43c2b3eaaae8486b6701d6db253971343900c3567fd1606ea2",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 21,
+    "task_id": 2437,
+    "condition": "default",
+    "capture_sha256": "a1f01b3cf8c9d9c2d36f6d7feed37fda9458d94f70297bff4365c57a622f5ee5",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 22,
+    "task_id": 73,
+    "condition": "karpathy",
+    "capture_sha256": "3965c64978f386cbf7fd3f61c8350809b7dd92f91f94077e2de56cd79c8c40ec",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 23,
+    "task_id": 73,
+    "condition": "collection",
+    "capture_sha256": "0a8db83f99dfec3f724447686848059e2963e5e1b29dcc4d7921eb1cf4ec106b",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 24,
+    "task_id": 73,
+    "condition": "default",
+    "capture_sha256": "08941325112c9fb68292688bc767b08aae2f69393295fa996fb59e9689804144",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 25,
+    "task_id": 3108,
+    "condition": "karpathy",
+    "capture_sha256": "fc151846356e072d70195ac9f095441f60008926c356456ed5ebf8a076653ac4",
+    "feedback": {
+      "status": "pytest_incomplete",
+      "calls": null
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 26,
+    "task_id": 3108,
+    "condition": "default",
+    "capture_sha256": "96ec7f4568c022f44df3bc0eefc2f533dbc8b03b956f17bc6518db426de2a73d",
+    "feedback": {
+      "status": "pytest_incomplete",
+      "calls": null
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 27,
+    "task_id": 3108,
+    "condition": "collection",
+    "capture_sha256": "bcd56adb6b9c936509d5cde47bf58b439cbeb7af95551fb22dde8bb79ac9a5f1",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 28,
+    "task_id": 999,
+    "condition": "default",
+    "capture_sha256": "978649428e0b2ec79b6664a52bcc6a9b3ed14c35f437c858510452487954fd0b",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 29,
+    "task_id": 999,
+    "condition": "karpathy",
+    "capture_sha256": "29887aa09709dfd993a9404f8486111075004ec55ade720757a4a8bb64c177b1",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 30,
+    "task_id": 999,
+    "condition": "collection",
+    "capture_sha256": "75bb7010db7f08c38a20d46987c53245459460c7df829f127de3d5ecb569f961",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 31,
+    "task_id": 2653,
+    "condition": "default",
+    "capture_sha256": "020b1d457210cfda912cf1ef9498d6eec05947609637ee56cb2b1955dd66379c",
+    "feedback": {
+      "status": "pytest_incomplete",
+      "calls": null
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 32,
+    "task_id": 2653,
+    "condition": "collection",
+    "capture_sha256": "7256ab97f67623f4b5505ae85c1942f77507d4147c0d1436c6a59b37696ffeb7",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 33,
+    "task_id": 2653,
+    "condition": "karpathy",
+    "capture_sha256": "237d43d8e4157a213104388be99bcddb1ce5270e974cf113f2aa58a73333e078",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 3,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 34,
+    "task_id": 2503,
+    "condition": "collection",
+    "capture_sha256": "a128d371664f79746d725ad1f0fec5bf7d53f109aa96d8db4761982ed8fd87f0",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 35,
+    "task_id": 2503,
+    "condition": "karpathy",
+    "capture_sha256": "bbcff7678a1f7ead79a9d9c42c53dc2e5944db3a8b62955dcdb13984f8000f89",
+    "feedback": {
+      "status": "test_failed",
+      "calls": {
+        "observed": 0,
+        "unobserved": 1,
+        "unknown": 0
+      }
+    }
+  },
+  {
+    "cohort": "testeval-followup",
+    "position": 36,
+    "task_id": 2503,
+    "condition": "default",
+    "capture_sha256": "c334a1f57c8646859d55c205d3971bb048208a028823f1634450c23ed78e9d28",
+    "feedback": {
+      "status": "pytest_incomplete",
+      "calls": null
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 1,
+    "task_id": 1582,
+    "condition": "collection",
+    "capture_sha256": "6bc8f0c09e81b0a2c0e6b1ef0a6a0b43b9d1b51a2cd29d4338f9d4555de3076a",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "passed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 2,
+    "task_id": 1582,
+    "condition": "default",
+    "capture_sha256": "302fe7b03b76940a7675dce2336ffc77d8808bf8bab3d182676e955e806201e6",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "passed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 3,
+    "task_id": 1582,
+    "condition": "karpathy",
+    "capture_sha256": "3b30c0f1c4ab4185ca33724eb9e7553d06294dfe0f1b7fc7e094901ca3c3ce61",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "passed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 4,
+    "task_id": 2462,
+    "condition": "collection",
+    "capture_sha256": "ee2e40940fb3365a6dc9ee6e42b57a51df544be5903fc1a958936b993b897b6e",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 5,
+    "task_id": 2462,
+    "condition": "karpathy",
+    "capture_sha256": "f91ed8534268f71cc6e56cf4ffbabf2e7f8f26b9b43f6f3397084b166c38f73c",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 6,
+    "task_id": 2462,
+    "condition": "default",
+    "capture_sha256": "2995bc711b9d7a5b7516059eb9fcebd133c188ea05283727f516eb8074a7779d",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 7,
+    "task_id": 2290,
+    "condition": "default",
+    "capture_sha256": "3ed742b645ab53810a86d3bf6d976e07e0cbc2f1357d306eb84c9a6af79900a3",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 8,
+    "task_id": 2290,
+    "condition": "collection",
+    "capture_sha256": "afb1bc14c2d32ad5cfd89dfa123094ceaf8f444e9e7757d0b763d1298b7366c5",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 9,
+    "task_id": 2290,
+    "condition": "karpathy",
+    "capture_sha256": "9650fcac941379ce11d7c628c3fcb7ba2f282c9a201754465c196dd7888980e8",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 10,
+    "task_id": 1971,
+    "condition": "collection",
+    "capture_sha256": "eace044b9046cf375b4a2bc5253d50fac55488deaf7fa0d49358453157c53345",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "passed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 11,
+    "task_id": 1971,
+    "condition": "default",
+    "capture_sha256": "34e7df168639c6e851b49825d394e9e21e6dca497466b2515782cf6aa035cf4a",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "passed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 12,
+    "task_id": 1971,
+    "condition": "karpathy",
+    "capture_sha256": "da0dfba050bbadbf4d7957b95a2588967e91f4ed77c3156fb358a86f76ab0f6f",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "passed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 13,
+    "task_id": 1129,
+    "condition": "karpathy",
+    "capture_sha256": "9e8af207846d28907ca6727ff9c6fa87657bb333f6612d71f96830c31d9914ee",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 14,
+    "task_id": 1129,
+    "condition": "default",
+    "capture_sha256": "6fd35a038b1f92dd508c1cda891333c02e85f4e39149cd2027ba57b7a03424d0",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 3
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 15,
+    "task_id": 1129,
+    "condition": "collection",
+    "capture_sha256": "1373e6005a81aad83a00116acadce4112d46a481295e58508df4eca90e1984b8",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 16,
+    "task_id": 689,
+    "condition": "default",
+    "capture_sha256": "31c795a693d59d4fed6abd2813e1b185a4a9705cf89216f9f266cb8f592dac06",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 6
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 17,
+    "task_id": 689,
+    "condition": "karpathy",
+    "capture_sha256": "64fde04cbcaf7205c8440d50eb9262a3d9b9fb157ae172e2213311de5841fd4e",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 18,
+    "task_id": 689,
+    "condition": "collection",
+    "capture_sha256": "362f22d1aee72e9cb19e5951694ff81f5d7beba18caa4f66cbbcf6c967b9b5c3",
+    "feedback": {
+      "calls": null,
+      "status": "pytest_incomplete"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 19,
+    "task_id": 2437,
+    "condition": "karpathy",
+    "capture_sha256": "c98a17aae4741b635ca1712091e31b46b022dbadca48649a573b74dc1bf16bd8",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 20,
+    "task_id": 2437,
+    "condition": "collection",
+    "capture_sha256": "359a33afb520599ecc0a576c8bf2299ab73848947b209f64db5185aabbec8aae",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 21,
+    "task_id": 2437,
+    "condition": "default",
+    "capture_sha256": "d7ab3f50acb344afc79a0c3e9e5fe4933bb4c30df8e896847da23fdd7ea84890",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 22,
+    "task_id": 73,
+    "condition": "karpathy",
+    "capture_sha256": "95376728404ff0d477f474fbce588ae0e2ac2d3d57352116653f1f62bf6c2683",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 23,
+    "task_id": 73,
+    "condition": "collection",
+    "capture_sha256": "cc2dde44ac44f141d6925f7afc4d1d52ec3acfdb935000924a6c049322181a67",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 24,
+    "task_id": 73,
+    "condition": "default",
+    "capture_sha256": "e9202f6a315f5d2e44e88348db59d9e53e1ad0e8b53b8578978fe7c4b2430713",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 25,
+    "task_id": 3108,
+    "condition": "karpathy",
+    "capture_sha256": "b6b7883abf4b20d9fb7cd5e9465cfb6e1a5a62981ed73ef83e330de90946a00c",
+    "feedback": {
+      "calls": null,
+      "status": "pytest_incomplete"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 26,
+    "task_id": 3108,
+    "condition": "default",
+    "capture_sha256": "f4362895b7ac3e010de8c0e7c647e600d72d1877215b33c4037c9488b0e60750",
+    "feedback": {
+      "calls": null,
+      "status": "pytest_incomplete"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 27,
+    "task_id": 3108,
+    "condition": "collection",
+    "capture_sha256": "33805cacd8e17eb1b9061a4934df438fe423abed3482f222153f298db0335ca5",
+    "feedback": {
+      "calls": null,
+      "status": "pytest_incomplete"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 28,
+    "task_id": 999,
+    "condition": "default",
+    "capture_sha256": "50645b570d9d6777c7007b5f103e251cfb5c9fc146f7329d8b1c7ff4451a6541",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 29,
+    "task_id": 999,
+    "condition": "karpathy",
+    "capture_sha256": "b1d8b3e931d3ddc7f5322e20b7df601dfc1d26e9fde22d31155aeb267e0f7c8e",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 30,
+    "task_id": 999,
+    "condition": "collection",
+    "capture_sha256": "350ad94d305cf702edddc8d17cce0a342114ee7290a0833ac144a11694bc25b0",
+    "feedback": {
+      "calls": null,
+      "status": "pytest_incomplete"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 31,
+    "task_id": 2653,
+    "condition": "default",
+    "capture_sha256": "c0ed312ec6e6eabb9f11694b13d040297d219e9b50593da5b6e2f9ecf4eb019c",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 32,
+    "task_id": 2653,
+    "condition": "collection",
+    "capture_sha256": "ca42fbd726e1f1625cb3ab31e259ec17d8c1cd654521f0196c97a484976c915f",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 33,
+    "task_id": 2653,
+    "condition": "karpathy",
+    "capture_sha256": "390be0e9b684aa175fb5dbb5d7d73715a882a6ab257dd9d1a2f829b6c0f1cdbd",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 3
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 34,
+    "task_id": 2503,
+    "condition": "collection",
+    "capture_sha256": "15f60d1203a35273c328a203eae44d2166537514974d91db77cb14d31348d12b",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 35,
+    "task_id": 2503,
+    "condition": "karpathy",
+    "capture_sha256": "ece0ff8d29b9806224ff82b5371e5824b20f3f264b44876dbaecbdfc9c478ea5",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  },
+  {
+    "cohort": "testeval-feedback",
+    "position": 36,
+    "task_id": 2503,
+    "condition": "default",
+    "capture_sha256": "4a652d7fd14d6762eb95c7db01d0c6adc382eae0696df057eefe67a37894df3b",
+    "feedback": {
+      "calls": {
+        "observed": 0,
+        "unknown": 0,
+        "unobserved": 1
+      },
+      "status": "test_failed"
+    }
+  }
+]

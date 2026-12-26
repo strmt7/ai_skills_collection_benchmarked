@@ -149,6 +149,33 @@ def load_profile(*, followup: bool = False) -> tuple[bytes, dict[str, Any], dict
     return raw, profile, selection
 
 
+def reference_task(profile: dict[str, Any], selection: dict[str, Any], task_id: int, assets: Path) -> dict[str, Any]:
+    """Read one selected reference without importing or executing it on the controller."""
+    selected = {row["task_num"] for row in selection["selected"]}
+    if type(task_id) is not int or selection["partition"] != "public_development" or task_id not in selected:
+        raise ValueError("Expected a selected public TestEval task")
+    name = projection_name(profile)
+    raw = read_asset(assets / name, profile["publisher_inputs"][name])
+    projection = [object_from(row) for row in raw.splitlines()]
+    if len(projection) != len(selected) or {row["task_num"] for row in projection} != selected:
+        raise ValueError("The publisher projection differs from the public task selection")
+    return next(row for row in projection if row["task_num"] == task_id)
+
+
+def stage_environment(profile: dict[str, Any], assets: Path, runtime: Path) -> tuple[dict[str, Any], dict[str, bytes]]:
+    """Bind the grader and reference-only runs to the same locked runtime and wheels."""
+
+    def wheel(row: dict[str, str]) -> bytes:
+        return read_asset(assets / row["path"], row["sha256"])
+
+    environment = validate_environment(profile["python_environment"], wheel)
+    dependencies = environment_packet(environment, wheel)
+    dependencies["task.json"] = json.dumps({"python_environment": environment}, sort_keys=True).encode()
+    if object_from(read_asset(runtime)).get("image_reference") != profile["image_reference"]:
+        raise ValueError("Runtime differs from the frozen public TestEval pilot image")
+    return environment, dependencies
+
+
 def publisher_inputs(
     profile: dict[str, Any], selection: dict[str, Any], plan: dict[str, Any], assets: Path
 ) -> tuple[dict, dict[str, bytes]]:
@@ -183,11 +210,12 @@ def publisher_inputs(
         }
     ):
         raise ValueError("Plan is outside the frozen public TestEval pilot")
-    files = {name: read_asset(assets / name, digest) for name, digest in profile["publisher_inputs"].items()}
-    projection = [object_from(row) for row in files.pop(projection_name(profile)).splitlines()]
-    if len(projection) != len(selected) or {row["task_num"] for row in projection} != selected:
-        raise ValueError("The publisher projection differs from the public task selection")
-    task = next(row for row in projection if row["task_num"] == plan["task_id"])
+    task = reference_task(profile, selection, plan["task_id"], assets)
+    files = {
+        name: read_asset(assets / name, digest)
+        for name, digest in profile["publisher_inputs"].items()
+        if name != projection_name(profile)
+    }
     if sha256(files["eval_overall.py"]) != source["evaluator_sha256"]:
         raise ValueError("Publisher evaluator differs from the selected commit")
     if sha256(task["code"].encode("utf-8")) != plan["programs"]["reference"]:
@@ -464,14 +492,7 @@ def _collect_admitted(
             except FileNotFoundError:
                 continue
 
-    def wheel(row: dict[str, str]) -> bytes:
-        return read_asset(assets / row["path"], row["sha256"])
-
-    environment = validate_environment(profile["python_environment"], wheel)
-    dependencies = environment_packet(environment, wheel)
-    dependencies["task.json"] = json.dumps({"python_environment": environment}, sort_keys=True).encode()
-    if object_from(read_asset(runtime)).get("image_reference") != profile["image_reference"]:
-        raise ValueError("Runtime differs from the frozen public TestEval pilot image")
+    environment, dependencies = stage_environment(profile, assets, runtime)
     output = capture_directory(output)
     output.mkdir(parents=True)
     (output / "plan.json").write_bytes(plan_bytes)

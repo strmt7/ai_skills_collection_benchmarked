@@ -5026,18 +5026,30 @@
         "sha256": "e947d253065ac928a6e9b4bda574f850eafd26e086c4171fa2928dd123ecca1b"
       },
       "sources": [
+        "tests/test_testeval_followup.py",
+        "tools/collect_testeval_reply.py",
+        "tools/prepare_testeval_inputs.py",
+        "tools/select_testeval_tasks.py"
+      ]
+    },
+    {
+      "id": "testeval-feedback",
+      "review": {
+        "path": "artifacts/research/2026-12-26/testeval-feedback/review.json",
+        "sha256": "a903470e10f2b1acedd6990fa709ecef5df7f359f74e5b558c5bd2e254bbb30d"
+      },
+      "sources": [
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "docs/development-status.md",
         "docs/recognized-skill-benchmarks.md",
+        "docs/testeval-reference-feedback.md",
+        "tests/test_observe_testeval_reference.py",
         "tests/test_summarize_testeval_pilot.py",
-        "tests/test_testeval_followup.py",
-        "tools/collect_testeval_reply.py",
         "tools/collect_testeval_submission.py",
-        "tools/prepare_testeval_inputs.py",
-        "tools/select_testeval_tasks.py",
+        "tools/observe_testeval_reference.py",
         "tools/summarize_testeval_pilot.py"
       ]
     }
   ],
-  "history_sha256": "7b7883da2fdd086182d92b19b19a55694e7ee430a9e130d716dab8015228da02"
+  "history_sha256": "a477538b41c5601274a69f250c5a0f38230a9ad8a71d97053fe8199fe55459a2"
 }

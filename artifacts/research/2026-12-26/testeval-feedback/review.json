@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "97b58ba90f554b21c68062227837f9634cbd10afb5efb907d2ac22718c901457"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "311c9437ce935162430d22e985f979583e4ee992a3be8812777202a846b8bf3c"
+    },
+    {
+      "path": "docs/recognized-skill-benchmarks.md",
+      "sha256": "fd35dcbb3e223b81cc76cd2f2dbe060da3688f221eb835b80ab7672cbbdca306"
+    },
+    {
+      "path": "docs/testeval-reference-feedback.md",
+      "sha256": "3df32ab40dda9a4db6ede93c547f973fef48d4e81e11d476f25cc2ceeeae5c14"
+    },
+    {
+      "path": "tests/test_observe_testeval_reference.py",
+      "sha256": "e20ed36890742c7542406f29a62dba0dddb0a769521c2da92ec711ba5c4feabc"
+    },
+    {
+      "path": "tests/test_summarize_testeval_pilot.py",
+      "sha256": "37d95ba0e740fa9c56be5e8ade7ef1824678c28d0d32a624adc5b65c5086c3aa"
+    },
+    {
+      "path": "tools/collect_testeval_submission.py",
+      "sha256": "4763c349f628519be4d47218aa528f13c6b9a959289dc5d9642e38e9686866a7"
+    },
+    {
+      "path": "tools/observe_testeval_reference.py",
+      "sha256": "b4f1cbe3817364cbcfc419eeac8d451c321bcdd9d6c51c5e470d63fc3a58a35b"
+    },
+    {
+      "path": "tools/summarize_testeval_pilot.py",
+      "sha256": "be14ed29a13d2f28144dbe509997b517cc0c20f8c8f44b690582e40fff9c2e66"
+    }
+  ],
+  "artifacts": {
+    "plan.json": "36256f576c453a42b094a6bca4e930620129d84c1f4876e9053109bedf69c1b0",
+    "observations.json": "f3fcf07a89d5ec01fb59085727c8e2679c8e5493dcbb25cf991f35d58b2bf1e7",
+    "calls.json": "bfb856470e04c1b73974e70dd45741d008fbb40ae8bb0099be765640527d1131"
+  },
+  "previous_revision": "19cb43a1d344de5b97733e2d0d9ae72bb7eeab09",
+  "model_invocations": 36,
+  "checks": [
+    "Verified the reference observer with ten live controls including direct and indirect calls, a local substitute, import and fixture calls, mixed cases, a failed assertion, skipped, setup and invalid submissions. Replayed all 72 prior replies and reproduced their original reference statuses.",
+    "Checked three independent full-grader controls before continuation. Froze one follow-up to each second-cohort reply in the same order. Preserved system and user content, provider, model settings and the first assistant message. Added only bounded feedback derived from the public reference. No altered program or hidden score was sent.",
+    "Reconciled the 36 new requests and replies with the ledger. Replayed the final grades and call records. Independently recomputed the tables and inspected Python class definitions in passing replies. Verified cleanup of 274 container leases, including controls and replays. The Windows and Linux TestEval suites each passed 240 tests."
+  ],
+  "scope": "Two-turn diagnostic on public development tasks. Original tasks and replies were already exposed. No new sample, randomized feedback comparison, autonomous agent or release claim."
+}

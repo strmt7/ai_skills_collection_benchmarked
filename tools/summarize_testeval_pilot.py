@@ -166,10 +166,39 @@ def arm_summary(rows: list[dict[str, Any]], scores: Counter[bool | None]) -> dic
     }
 
 
+def two_turn_summary(first: dict[str, Any], final: dict[str, Any]) -> dict[str, Any]:
+    """Pair two complete schedules by condition and task. Do not select the better turn."""
+    before, after = summarize(first), summarize(final)
+    if before["selection_sha256"] != after["selection_sha256"]:
+        raise ValueError("Both turns must share a selection")
+    requests = {row["request_sha256"] for row in first["observations"]}
+    changes = {arm: Counter(gained=0, lost=0, unchanged=0, unresolved=0) for arm in CONDITIONS}
+    for left, right in zip(first["observations"], final["observations"], strict=True):
+        if left["task_plan_sha256"] != right["task_plan_sha256"] or right["request_sha256"] in requests:
+            raise ValueError("Each follow-up needs a new request and the same grading plan")
+        initial, revised = outcome(left), outcome(right)
+        arm = changes[left["condition"]]
+        if initial is None or revised is None:
+            arm["unresolved"] += 1
+        elif initial == revised:
+            arm["unchanged"] += 1
+        else:
+            arm["gained" if revised else "lost"] += 1
+    return {
+        "first": before,
+        "final": after,
+        "primary_changes": changes,
+        "combined_tokens": {
+            arm: sum(turn["arms"][arm][field] for field in TOKENS for turn in (before, after)) for arm in CONDITIONS
+        },
+    }
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Accept the public observation table only."""
     parser = ReportParser(description=__doc__)
     parser.add_argument("observations", type=Path)
+    parser.add_argument("--first-turn", type=Path, help="Pair with the original replies and include both turns' costs")
     return parser
 
 
@@ -177,7 +206,11 @@ def main(argv: list[str] | None = None) -> int:
     """Print descriptive results without private case text."""
     args = build_parser().parse_args(argv)
     try:
-        summary = summarize(object_from(read_evidence(args.observations)))
+        report = object_from(read_evidence(args.observations))
+        if args.first_turn:
+            summary = two_turn_summary(object_from(read_evidence(args.first_turn)), report)
+        else:
+            summary = summarize(report)
     except REPORT_ERRORS:
         print(json.dumps({"ok": False, "error": "Invalid TestEval pilot observations"}))
         return 1

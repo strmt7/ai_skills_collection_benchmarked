@@ -1,0 +1,118 @@
+# Does a generated test exercise the supplied implementation?
+
+A test can pass against its own replacement implementation. To check for this,
+the TestEval controller can observe calls to the supplied method while running
+the test against the public reference. This diagnostic is separate from the
+publisher metrics and the checks against deliberately altered programs.
+
+## What happened after feedback
+
+The revised TDD guide showed no fault-detection advantage. Against each
+control it recorded nine ties, three unresolved comparisons and no wins
+or losses. It used 57% more tokens than default and 15% more than Karpathy.
+
+All six passing replies also passed against both changed programs. None
+had an observed call to the supplied method in the test body. A separate
+Python syntax tree check found a class named `Solution` in five of these
+six replies. That check identifies a possible substitute but cannot tell
+which implementation ran.
+
+| Guidance | Initial passes | Final passes | Call observed | Call unknown | Both changes caught | Unresolved | Total tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 3 | 2 | 0 | 1 | 0 | 1 | 39,445 |
+| Karpathy | 2 | 2 | 0 | 1 | 0 | 1 | 53,934 |
+| Revised TDD | 3 | 2 | 0 | 3 | 0 | 3 | 61,928 |
+
+Each row covers the same 12 public development tasks. Passes refer to the
+unchanged reference. The call columns describe all final replies. A reply
+counts as observed if the runner saw a call in any case. Otherwise it counts
+as unknown if any case lacks evidence or the report is unavailable. A call
+does not prove that the test used the result. Catching both changes
+requires passing the reference and failing on both altered programs.
+The unresolved column counts replies without a conclusive fault score.
+Tokens include prompts and generated text on both turns, including repeated context.
+
+## TestEval publisher results
+
+The publisher measures the final replies separately. Each percentage is
+the mean over measured replies. The output limit column counts replies
+that exhausted the generation budget.
+
+| Guidance | Measured | Syntax | Executable | Lines | Branches | Output limit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 12 | 100.0% | 8.3% | 0.8% | 0.0% | 1 |
+| Karpathy | 12 | 100.0% | 8.3% | 2.0% | 0.0% | 1 |
+| Revised TDD | 12 | 75.0% | 8.3% | 1.3% | 0.0% | 3 |
+
+The [first-turn results](recognized-skill-benchmarks.md#how-did-the-revised-guide-perform-on-fresh-tasks)
+use the same grader. Publisher execution alone does not establish that
+an assertion would catch a changed result.
+
+## Study design
+
+We first replayed all 72 saved replies from the [two public pilots](recognized-skill-benchmarks.md#did-the-tdd-guide-improve-generated-tests).
+All reference statuses matched the original results. No test-body call was
+observed for 59 replies. Call evidence was inconclusive for 13. Among the
+11 reference passes, ten had no observed call and one had inconclusive evidence.
+
+In the second pilot alone, the first turn had nine replies with no observed
+call under default guidance and ten each under Karpathy and revised TDD.
+The other seven were inconclusive. The two turns together cost 18,563 input
+and 20,882 output tokens for default, 33,077 and 20,857 for Karpathy, and
+39,200 and 22,728 for revised TDD.
+
+For each of the 36 replies in the second pilot, the controller reconstructed
+the original exchange, including the exact assistant text. It appended one
+user message with reference feedback and requested a complete final test.
+The local Qwen3.5:9b model had the same settings, 1,536-token output limit
+and no tools. The controller delivered each new reply unchanged and graded
+it without selecting the better turn. It withheld the altered programs
+and all grader results other than the public reference feedback.
+
+The first requests specified a single response. This separate continuation
+measures a second opportunity on exposed tasks. It cannot isolate the effect
+of feedback from the effect of another attempt or predict gains for an
+interactive coding agent.
+
+## Reproduce the comparison
+
+From the repository root, recompute both turn summaries, paired outcomes
+and total costs using the published observations.
+
+```text
+python tools/summarize_testeval_pilot.py artifacts/research/2026-12-26/testeval-feedback/observations.json --first-turn artifacts/research/2026-12-26/testeval-followup/observations.json
+```
+
+The command verifies schedule, task plan identities and distinct request
+digests. The [study settings](../artifacts/research/2026-12-26/testeval-feedback/plan.json),
+[call records](../artifacts/research/2026-12-26/testeval-feedback/calls.json)
+and [verification scope](../artifacts/research/2026-12-26/testeval-feedback/review.json)
+describe what was measured. Checking the actual message sequence requires
+the retained private transcripts.
+
+## Observe a new reference run
+
+Use the [verified TestEval cache and runtime](benchmark-execution-plan.md#capture-and-grade-public-testeval-submissions).
+The controller accepts a `tests.json` array containing exactly one original
+Python reply. Supply its independently recorded SHA-256 and a new output
+directory under `.venv`. Use `--followup` only for the second pilot.
+
+```powershell
+python tools/observe_testeval_reference.py --task-id 1582 --followup --tests $tests --tests-sha256 $testsDigest --assets $assets --runtime $runtime --output $output --prompt
+```
+
+Only `prompt` is intended for the next turn. Keep the receipt and native
+files with the controller. To reconstruct the feedback without Docker or
+model access, supply the recorded capture digest and the same public assets.
+
+```powershell
+python tools/observe_testeval_reference.py --task-id 1582 --followup --tests-sha256 $testsDigest --assets $assets --output $output --check $captureDigest --prompt
+```
+
+The observer records entry into the original Python code object during
+each pytest call on the test thread. Multiple entries count once per case.
+Imports, fixture setup, teardown and other threads or processes are outside
+its scope. The diagnostic runs in the test process and is not tamper-proof.
+Unknown and incomplete observations stay distinct from zero observed calls.
+A successful command means observation or replay completed, even when the
+test failed. No command on this page launches a model.

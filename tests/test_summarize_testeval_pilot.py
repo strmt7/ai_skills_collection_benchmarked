@@ -129,3 +129,39 @@ def test_publisher_execution_can_disagree_with_assertions(report):
     baseline = result["arms"]["default"]
     assert baseline["reference_statuses"] == {"passed": 10, "test_failed": 1, "pytest_incomplete": 1}
     assert baseline["reference_when_publisher_executable"] == {"passed": 1, "test_failed": 1, "pytest_incomplete": 1}
+
+
+def follow_up(report):
+    updated = json.loads(json.dumps(report))
+    for row in updated["observations"]:
+        row["request_sha256"] = sha256(row["request_sha256"].encode())
+        row["generated_tokens"] = 10
+    return updated
+
+
+def test_two_turn_counts_charge_both_and_keep_regressions(report, tmp_path, capsys):
+    final = follow_up(report)
+    old = [row for row in report["observations"] if row["condition"] == "collection"]
+    new = [row for row in final["observations"] if row["condition"] == "collection"]
+    old[0]["reference"] = "test_failed"
+    new[1]["defects"][0] = "passed"
+    new[2]["reference"] = "pytest_incomplete"
+    paths = [tmp_path / "first.json", tmp_path / "final.json"]
+    for path, data in zip(paths, (report, final), strict=True):
+        path.write_bytes(json.dumps(data).encode())
+    assert pilot.main([str(paths[1]), "--first-turn", str(paths[0])]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["combined_tokens"] == {"collection": 900, "default": 420, "karpathy": 420}
+    assert result["primary_changes"]["collection"] == {"gained": 1, "lost": 1, "unresolved": 1, "unchanged": 9}
+    assert result["first"]["arms"]["collection"]["detected_both"] == 11
+    assert result["final"]["arms"]["collection"]["detected_both"] == 10
+
+
+def test_two_turn_rejects_repeated_request_or_changed_grader(report):
+    with pytest.raises(ValueError, match="new request"):
+        pilot.two_turn_summary(report, report)
+    revised = follow_up(report)
+    for row in revised["observations"][:3]:
+        row["task_plan_sha256"] = "a" * 64
+    with pytest.raises(ValueError, match="same grading plan"):
+        pilot.two_turn_summary(report, revised)
