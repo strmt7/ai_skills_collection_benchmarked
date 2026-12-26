@@ -2516,3 +2516,23 @@ def test_tree_discovery_rejects_commit_and_duplicate_selection(published_source,
         discovery.prepare_layout(discovery.TreePreview(commit, ids, False), tmp_path / "commit")
     with pytest.raises(ValueError, match="distinct"):
         discovery.prepare_layout(discovery.TreePreview(commit, ids + ids, False), tmp_path / "duplicate")
+
+
+def test_varied_requires_task_before_reading_sources(tmp_path):
+    with pytest.raises(ValueError, match="--varied requires --task"):
+        package_skills.find(tmp_path, "parser", varied=True)
+
+
+@pytest.mark.parametrize("maintained", [False, True])
+def test_varied_cli_preserves_single_match_and_grouping(published_source, monkeypatch, capsys, maintained):
+    _maintained_fixture(published_source)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    args = ["find", "--task", "fixture" if maintained else "portable", "--distinct"]
+    if maintained:
+        args.append("--maintained")
+    assert package_skills.main(args) == 0
+    original = json.loads(capsys.readouterr().out)
+    assert package_skills.main([*args, "--varied"]) == 0
+    alternate = json.loads(capsys.readouterr().out)
+    assert alternate.pop("varied") is True
+    assert alternate == original

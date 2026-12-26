@@ -1215,9 +1215,12 @@ def find(
     offset: int = 0,
     task: bool = False,
     distinct: bool = False,
+    varied: bool = False,
     tree: str | None = None,
 ) -> dict[str, Any]:
     """Look up metadata or rank a task against verified instructions from HEAD or an explicit Git tree."""
+    if varied and not task:
+        raise ValueError("--varied requires --task")
     if distinct and not task:
         raise ValueError("--distinct requires --task")
     if task and (not query.strip() or len(query) > 4096):
@@ -1265,7 +1268,8 @@ def find(
                     by_id[doc.identifier]["maintained"]["description"] = doc.description
                 yield doc
 
-        keys = rank_task(indexed(), query) if task else [doc.identifier for doc in indexed()]
+        rank = _package_search.rank_varied if varied else rank_task
+        keys = rank(indexed(), query) if task else [doc.identifier for doc in indexed()]
         entries = [by_id[key] for key in keys]
     if task:
         matched_entries = len(entries)
@@ -1278,6 +1282,7 @@ def find(
             entries = _distinct_instructions(entries, digests)
         page = {
             "ranked_by": "maintained" if maintained else "original",
+            **({"varied": True} if varied else {}),
             **({"matched_entries": matched_entries} if distinct else {}),
             **_package_search.window(entries, limit, offset),
         }
@@ -2314,6 +2319,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="Rank a task description using the selected revision of the skill instructions",
     )
     lookup.add_argument(
+        "--varied", action="store_true", help="Diversify the first nine --task results for multi-part requests"
+    )
+    lookup.add_argument(
         "--distinct", action="store_true", help="Group --task matches with identical SKILL.md bytes before paging"
     )
     lookup.add_argument(
@@ -2383,6 +2391,7 @@ def main(argv: list[str] | None = None) -> int:
                 offset=args.offset,
                 task=args.task,
                 distinct=args.distinct,
+                varied=args.varied,
                 tree=args.tree,
             )
             if args.compact:

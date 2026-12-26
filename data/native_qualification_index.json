@@ -2653,8 +2653,7 @@
         "sha256": "61191cabdc2b797e4d37cdee3454118339855da33daa1dd00815d268053d9d4b"
       },
       "sources": [
-        "tests/test_package_search.py",
-        "tools/_package_search.py"
+        "tests/test_package_search.py"
       ]
     },
     {
@@ -4702,17 +4701,6 @@
       ]
     },
     {
-      "id": "installation-verification",
-      "review": {
-        "path": "artifacts/research/2026-12-21/installation-verification/review.json",
-        "sha256": "8154880203d8942780a84c0f5397428845d4a479de3608a04d42fdb697a3421c"
-      },
-      "sources": [
-        "tests/test_package_skills.py",
-        "tools/package_skills.py"
-      ]
-    },
-    {
       "id": "paired-decision-table",
       "review": {
         "path": "artifacts/research/2026-12-21/paired-decision-table/review.json",
@@ -4876,7 +4864,6 @@
         "included/improved/skills/azure-queue-processing/SKILL.md",
         "included/improved/skills/azure-queue-processing/examples/process.py",
         "included/improved/skills/azure-queue-processing/examples/process_async.py",
-        "tests/fixtures/check_async_queue.py",
         "tests/fixtures/check_queue_publication.py",
         "tests/skill_sdk_replay.py"
       ]
@@ -4994,14 +4981,27 @@
         "sha256": "29fe39e6d9cd9bb55d8fa95f3b3f6ce290988f64c32d4879da2078a2aedefc7a"
       },
       "sources": [
-        "docs/installation.md",
         "docs/native-benchmark-controller.md",
-        "tests/test_package_ranking.py",
         "tests/test_report_worker_context.py",
         "tools/report_retrieval_depth.py",
         "tools/report_worker_context.py"
       ]
+    },
+    {
+      "id": "retrieval-tradeoffs",
+      "review": {
+        "path": "artifacts/research/2026-12-26/retrieval-tradeoffs/review.json",
+        "sha256": "dd1165fc4afa7d743784e423743264133165c9f0758f9533748efb00b8318c75"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/fixtures/check_async_queue.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_package_search.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "54900c49d4f8ee1cf24c59203a584e24218f1dec3664b678cdbcebc337ea74cc"
+  "history_sha256": "8c97f7f780be0c0a965d5a020423e46e00241db6434b94ceb5455cc31a5f611d"
 }

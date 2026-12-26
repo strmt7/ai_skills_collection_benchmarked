@@ -30,7 +30,7 @@ class QueueTransport(AsyncHttpTransport):
     def __init__(self):
         self.events = []
         self.failure = None
-        self.receipt = "renewed"
+        self.receipt: str | None = "renewed"
         self.closed = False
 
     async def open(self):

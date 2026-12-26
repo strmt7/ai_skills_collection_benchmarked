@@ -59,6 +59,19 @@ It ignores most punctuation and common English words when forming pairs.
 A match can still miss a constraint or negation. Check the supported
 platforms and inputs before you follow a suggestion.
 
+For a task with several goals, try `--varied` if the first page repeats
+one topic. This checkout option keeps the top result and favors different
+topics across the next eight positions. It runs before grouping and paging.
+Keep the same options when using `--offset`.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py find --maintained --varied --limit 3 --task "Review Python concurrency and check that required pytest tests actually ran"
+```
+
+The [paired retrieval study](../artifacts/research/2026-12-26/retrieval-tradeoffs/README.md)
+found more complete sets of guides with this option. Some requests lost
+their only useful match, so check the ordinary results too.
+
 If several sources offer the same instructions, add `--distinct` to see
 more alternatives on one page.
 

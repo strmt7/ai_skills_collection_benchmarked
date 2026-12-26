@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "5af362a10cbc15d5546c8faa745bdce06f2665c53ab0affb6d5b4c99fb95530f"
+    },
+    {
+      "path": "tests/fixtures/check_async_queue.py",
+      "sha256": "6f497c518b8e1b70f2948eaaf34641b1cc1dc1f978e52315359646d66df9589f"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "c1363bc18927b80e144c7bfbc00fd8590078780b011d97f94ad699e768a584cd"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "8e536604e6010302c69a8ed2f520d341ce29251feb52d3909a781d8f4e27a129"
+    },
+    {
+      "path": "tools/_package_search.py",
+      "sha256": "789734e07c47e589b23d139becf541c0f96bc3f6b827e95b7c2eecb03f8b6679"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "89729afc9f0adecbcc970f52967e103108662a66169a325e0c75994867f58dc9"
+    }
+  ],
+  "artifacts": {
+    "confirmation.tsv": "9d46d84098103a26935f34cc520aecff08d6df001a480e5084ebe311a341721d",
+    "exploration.tsv": "219b6f407824b089f54533919b2e291d44503698ae051c976fe48184d8cc8e4c",
+    "README.md": "62547ac993d99fa98eb65f572488d24793fb274c717cdfcabd639bbb8c2cb4ed",
+    "verify.py": "c4c61c2f7d061cadc056a7a80136ed42b247d661aff65f54a9c929bfe8485221"
+  },
+  "previous_revision": "9b388657824d1484da221124f324d785b6d13273",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the unchanged search baseline against a word bonus on 4096 training requests. Rejected the bonus after complete coverage at three results fell from 1566 to 1486.",
+    "Verified the order of the first nine results from the default and varied checkout searches against prediction digests before grading. Reproduced both panels of 4096 training requests over 10123 skills using the production ranking functions.",
+    "At three results the alternative gained 96 complete matches and lost 26 in exploration. The corresponding counts on the separate confirmation panel were 96 and 28. With a single label the confirmation count fell from 1149 to 1147. Kept the variant optional.",
+    "Verified the documented checkout query with both orders, pagination and duplicate grouping. Passed 453 Windows package and worker checks, 160 additional package and documentation checks and 68 Linux checks including both Windows skips.",
+    "Reproduced the queue fixture type error. The missing receipt remains an explicit missing value. All eight local mypy target configurations passed across 527 files. Nine isolated SDK tests passed including installed messaging replay."
+  ],
+  "scope": "Training retrieval and local correctness only. No official benchmark test split, agent efficacy, production service or release claim.",
+  "references": [
+    {
+      "url": "https://www.elastic.co/blog/practical-bm25-part-2-the-bm25-algorithm-and-its-variables",
+      "provider": "0.9.6+catalog.portable1",
+      "native_sha256": "f5eca8ad958673bdd9aefef76624733a66089dbbd2ce1d6f6d31a9d7df6e0f79",
+      "status": 200
+    },
+    {
+      "url": "https://theses.gla.ac.uk/4106/",
+      "provider": "0.9.6+catalog.portable1",
+      "native_sha256": "47a35103ef54c58f9194b0045b38498b3404ba72ba77f6e5ac820997dac20893",
+      "status": 200
+    }
+  ]
+}

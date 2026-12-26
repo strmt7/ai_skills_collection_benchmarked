@@ -6050,6 +6050,7 @@
         "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/_package_library.py",
+        "tools/_package_search.py",
         "tools/package_skills.py"
       ]
     },
@@ -6432,6 +6433,7 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_package_library.py",
+        "tools/_package_search.py",
         "tools/package_skills.py"
       ]
     },
@@ -7825,7 +7827,9 @@
       },
       "superseded_sources": [
         "docs/installation.md",
-        "tests/skill_sdk_replay.py"
+        "tests/skill_sdk_replay.py",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -7948,7 +7952,8 @@
         "sha256": "a62c6bc0979a8eaa3500a606a98fd5fa5590aa2c603c66f72723cafe5702b576"
       },
       "superseded_sources": [
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "tests/fixtures/check_async_queue.py"
       ]
     },
     {
@@ -8033,6 +8038,16 @@
         "docs/native-benchmark-controller.md",
         "tests/test_report_worker_context.py",
         "tools/report_worker_context.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/skill-selection-cost/review.json",
+        "sha256": "29fe39e6d9cd9bb55d8fa95f3b3f6ce290988f64c32d4879da2078a2aedefc7a"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_ranking.py"
       ]
     }
   ]

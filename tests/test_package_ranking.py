@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 
 import _package_library as library
+import _package_search as search
 import pytest
 import report_retrieval_depth as depth
 from _package_ranking import Document, TaskIndex, _BodyPairs, _Field, _length_norms, rank_task
@@ -499,3 +500,72 @@ def test_diversity_report_pairs_gains_and_losses_and_rejects_drift(tmp_path):
     candidate.write_bytes(candidate.read_bytes()[10:])
     with pytest.raises(ValueError, match="Unexpected candidate"):
         verify(tmp_path)
+
+
+def test_variety_preserves_full_tail_and_breaks_ties_by_original_rank():
+    docs = [Document(f"a{i:02}", "parse", "", "") for i in range(60)]
+    docs += [Document(f"b{i:02}", "deploy", "", "") for i in range(60)]
+    query = "parse deploy"
+    baseline = rank_task(docs, query)
+    varied = search.rank_varied(reversed(docs), query)
+    assert varied == baseline  # No deploy result is eligible within the first 50.
+    docs = docs[:16] + docs[-16:]
+    baseline = rank_task(docs, query)
+    varied = search.rank_varied(reversed(docs), query)
+    assert varied[:2] == ["a00", "b44"]
+    assert varied[9:] == [key for key in baseline if key not in varied[:9]]
+    assert sorted(varied) == sorted(baseline)
+    assert search.rank_varied(docs, "absent") == []
+    assert search.rank_varied(docs, "parse parse") == rank_task(docs, "parse parse")
+
+
+TRADEOFFS = STUDY.parents[1] / "2026-12-26/retrieval-tradeoffs"
+
+
+@pytest.mark.parametrize("panel", ["exploration", "confirmation"])
+def test_retrieval_trial_reconstructs_paired_outcomes(tmp_path, panel):
+    study = runpy.run_path(str(TRADEOFFS / "verify.py"))
+    scores = study["verify"](TRADEOFFS)[panel]
+    lines = (TRADEOFFS / f"{panel}.tsv").read_text("ascii").splitlines()[1:]
+    assert len(lines) == 4096
+    assert set(scores) == {"1", "3", "6", "9"}
+    for cutoff, result in scores.items():
+        k = int(cutoff)
+        hits = [(int(r[1]), r[2][:k].count("1"), r[3][:k].count("1")) for r in (line.split("\t") for line in lines)]
+        counts = [{i for i, row in enumerate(hits) if row[j]} for j in (1, 2)]
+        complete = [{i for i, row in enumerate(hits) if row[j] == row[0]} for j in (1, 2)]
+        for i, condition in enumerate(("control", "varied")):
+            assert result[condition]["any"] == len(counts[i])
+            assert result[condition]["complete"] == len(complete[i])
+            assert result[condition]["mean_recall"] == round(sum(r[i + 1] / r[0] for r in hits) / len(hits), 6)
+        assert result["lost_only_hit"] == len(counts[0] - counts[1])
+        assert result["first_hit"] == len(counts[1] - counts[0])
+        assert result["gained_complete"] == len(complete[1] - complete[0])
+        assert result["lost_complete"] == len(complete[0] - complete[1])
+        assert result["gained"] == sum(b > a for _, a, b in hits)
+        assert result["lost"] == sum(a > b for _, a, b in hits)
+    shutil.copyfile(TRADEOFFS / "exploration.tsv", tmp_path / "exploration.tsv")
+    (tmp_path / f"{panel}.tsv").write_bytes((TRADEOFFS / f"{panel}.tsv").read_bytes()[:-1])
+    with pytest.raises(ValueError, match="Changed hit masks"):
+        study["verify"](tmp_path)
+
+
+def test_retrieval_trial_checks_predictions_before_reading_labels():
+    study = runpy.run_path(str(TRADEOFFS / "verify.py"))
+    with pytest.raises(ValueError, match="Prediction drift before scoring"):
+        study["grade"]({}, None, {"request": (["first"], ["second"])}, 0)
+
+
+@pytest.mark.parametrize("query", ["red blue", "red blue red", "c++ café", "C# red", "absent", "the and"])
+def test_varied_single_query_matches_reusable_index(query):
+    docs = [
+        Document(str(i), name, "blue" if i % 2 else "C#", "red " * i + "C++ cafe\u0301")
+        for i, name in enumerate(["red", "blue", "C++"] * 21)
+    ]
+    baseline = rank_task(docs, query)
+    varied = search.rank_varied(reversed(docs), query)
+    assert varied == search.varied_order(TaskIndex(docs)._ranking, search._tokens(query))
+    assert varied[:1] == baseline[:1]
+    assert set(varied[:9]) <= set(baseline[:50])
+    assert varied[9:] == [key for key in baseline if key not in varied[:9]]
+    assert sorted(varied) == sorted(baseline)
