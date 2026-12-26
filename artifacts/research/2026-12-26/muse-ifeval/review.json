@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "5e7248f1bc18eda2ed161bd4bdf9b466daf05c20",
+  "source_records": [
+    {
+      "path": "README.md",
+      "sha256": "8f9daa33bce4e79fbbe984fdcbe9e10752c3e61036d591da85be3d8e31819d29"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/muse-ifeval/README.md",
+      "sha256": "f114c9ceee066feb7c8d2a73d5f20c828ed2972be5d2797e2249709f9150774c"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/muse-ifeval/grades.json",
+      "sha256": "c6f6f4eb502815ad7c58392d0892e9f1a3b604a3187534dd2cbe53b54654155f"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-ifeval-v1/deliver-to-spec/SKILL.md",
+      "sha256": "8c9ab5af37f63b818a1726bf2df4946e4a67f19a048b80e1924520b1081ee9cc"
+    },
+    {
+      "path": "docs/benchmark-execution-plan.md",
+      "sha256": "929afca56a279c0965666088076a42b45052ab6f438fae96442aaf6f90ca170c"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "ed33394e2bcb053784941366eea0a7da5491c7c30f3cedd4486e71d0547a4b4e"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "c41a37d409d2965d2034d775365dbbc29c690d8457254d5631923898e25138cc"
+    },
+    {
+      "path": "tests/test_muse_ifeval.py",
+      "sha256": "9b804e8692556926fc4538545ecb53d9250558f8bf0228730737d29205d7b619"
+    },
+    {
+      "path": "tools/muse_ifeval.py",
+      "sha256": "d41f82dccb7ba1b959e2b63ee750d6e679e832694c7c54c2f2fa7c6128532f20"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 25,
+  "scope": "Single-response IFEval development subset. One unscored readiness control and 24 completed graded responses from one Muse profile. These native checks measure instruction compliance. They cannot establish factual accuracy or release readiness.",
+  "checks": [
+    "Reconstructed 24 unique requests and verified the profile revision, listener ownership, model identity and assignment. The original scorer received the original prompt in both conditions. No retry or model judge.",
+    "Verified the dataset and four source modules against the publisher revision. Checked the English sentence tables against the NLTK data release. Ran all four combinations of keyword and sentence-count controls with the native strict scorer.",
+    "Recomputed all three boolean grades for every response with a separate native replay in reverse order. Verified prompt totals, individual counts, win and loss directions and every retained response digest.",
+    "Checked illustrative prospective test probabilities for ten task counts by independently summing the paired binary distribution. These are assumptions for planning only.",
+    "Focused tests passed on Windows (496) and Linux (496). Eight type-check configurations covered 555 Python files."
+  ],
+  "scorer_controls": {
+    "strict_controls": [
+      [
+        true,
+        [
+          true,
+          true
+        ]
+      ],
+      [
+        false,
+        [
+          true,
+          false
+        ]
+      ],
+      [
+        false,
+        [
+          false,
+          true
+        ]
+      ],
+      [
+        false,
+        [
+          false,
+          false
+        ]
+      ]
+    ],
+    "source": "b58316bfe718ba898b4a6f332624186b17140061",
+    "modules": {
+      "evaluation_lib.py": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c",
+      "instructions.py": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf",
+      "instructions_registry.py": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc",
+      "instructions_util.py": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b"
+    },
+    "tokenizer": {
+      "commit": "550b6625bcef1f2abff2ff770a5a0d272c9c6b2a",
+      "digest": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"
+    }
+  },
+  "plan_sha256": "15a6f1fc073e891c7dc995384ba26ff4b84b2358634f2e824a73a47926d41c5c",
+  "public_grades_sha256": "c6f6f4eb502815ad7c58392d0892e9f1a3b604a3187534dd2cbe53b54654155f"
+}

@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "15a6f1fc073e891c7dc995384ba26ff4b84b2358634f2e824a73a47926d41c5c",
+  "guide_sha256": "8c9ab5af37f63b818a1726bf2df4946e4a67f19a048b80e1924520b1081ee9cc",
+  "private_request_response_pairs_sha256": "d0377b103c2e0c218f61b359b5ae34c5b2d6685a87117e41423ffa146aaa93db",
+  "scope": "public_development",
+  "native_source": "b58316bfe718ba898b4a6f332624186b17140061",
+  "strict_prompt": {
+    "wins": 0,
+    "losses": 1,
+    "ties": 11,
+    "unresolved": 0,
+    "default": 10,
+    "collection": 9,
+    "measured_pairs": 12,
+    "percent": {
+      "default": 83.33,
+      "collection": 75.0
+    },
+    "delta_pp": -8.33,
+    "possible_full_delta_pp": [
+      -8.33,
+      -8.33
+    ]
+  },
+  "strict_instruction": {
+    "counts": {
+      "default": 34,
+      "collection": 33
+    },
+    "assigned_per_condition": 36,
+    "percent": {
+      "default": 94.44,
+      "collection": 91.67
+    },
+    "delta_pp": -2.78
+  },
+  "usage": {
+    "default": {
+      "prompt_tokens": 2524,
+      "generated_tokens": 35550,
+      "elapsed_ms": 527698,
+      "truncated": 0
+    },
+    "collection": {
+      "prompt_tokens": 4216,
+      "generated_tokens": 34096,
+      "elapsed_ms": 532209,
+      "truncated": 1
+    }
+  },
+  "grades_in_assignment_order": [
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      false,
+      true
+    ],
+    [
+      true,
+      false,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      false
+    ],
+    [
+      true,
+      true,
+      false
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      false,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ]
+  ]
+}

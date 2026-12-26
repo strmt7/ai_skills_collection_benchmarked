@@ -42,8 +42,10 @@ to search the original collection, or [browse online](docs/catalog/index.md).
 
 On [40 paired Muse tasks](artifacts/research/2026-12-26/muse-pairs/README.md),
 giving the model a guide changed no outcomes and used 46.1% more tokens.
-These [development samples](docs/muse-benchmarks.md) tested two guides on
-Python, math and reasoning. Neither earned a recommendation for automatic use.
+On [12 IFEval prompts](artifacts/research/2026-12-26/muse-ifeval/README.md),
+Muse met every requirement on 10 prompts without guidance and 9 with a
+writing guide. These [development samples](docs/muse-benchmarks.md) give
+no reason to load these three guides automatically.
 
 On 4,096 [SkillRet training requests](artifacts/research/2026-12-20/retrieval-depth/README.md),
 the first three results contained at least one labeled skill for 3,801

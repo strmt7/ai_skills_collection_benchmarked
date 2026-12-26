@@ -489,8 +489,10 @@ or hide those attempts: also report planned-run completion, every failure and
 missing-outcome sensitivity. Cost and token results require actual usage;
 missing usage is not zero. Uncontrolled workstation timing supports no speed claim.
 
-Publish raw native reports, exact task/image/dataset identities, intervention
-digests, source exposure, seeds, failures and paired uncertainty. Generate
+Keep private native reports with their source bindings. Publish permitted
+task, runtime and dataset identifiers, intervention digests, exposure,
+seeds, failures and paired uncertainty. Exclude host configuration,
+responses, reasoning and private task material from Git. Generate
 graphs only from admitted real results. Show official task outcomes, baseline
 comparisons, uncertainty, costs and denominators. Keep engineering qualification
 and source-probe counts outside efficacy plots. Claims identify the tested

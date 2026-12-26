@@ -5131,17 +5131,13 @@
       },
       "sources": [
         "AGENTS.md",
-        "README.md",
         "artifacts/research/2026-12-26/muse-pairs/README.md",
         "artifacts/research/2026-12-26/muse-pairs/comparison.svg",
         "artifacts/research/2026-12-26/muse-pairs/measurements.csv",
         "benchmarks/agent-effectiveness/development/muse-reasoning-v1/check-a-derived-answer/SKILL.md",
         "data/development_plan.json",
-        "docs/benchmark-execution-plan.md",
         "docs/benchmark-subject-policy.md",
-        "docs/development-status.md",
         "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
         "tests/test_muse_evalplus.py",
         "tests/test_muse_reasoning.py",
         "tests/test_muse_scorecard.py",
@@ -5150,7 +5146,25 @@
         "tools/muse_reasoning.py",
         "tools/muse_scorecard.py"
       ]
+    },
+    {
+      "id": "muse-ifeval",
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-ifeval/review.json",
+        "sha256": "1eb2d9116a0b5aeeaedb23633ac2944476aa290cc1f497ed610a9f1e2871c096"
+      },
+      "sources": [
+        "README.md",
+        "artifacts/research/2026-12-26/muse-ifeval/README.md",
+        "artifacts/research/2026-12-26/muse-ifeval/grades.json",
+        "benchmarks/agent-effectiveness/development/muse-ifeval-v1/deliver-to-spec/SKILL.md",
+        "docs/benchmark-execution-plan.md",
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_ifeval.py",
+        "tools/muse_ifeval.py"
+      ]
     }
   ],
-  "history_sha256": "dfb4d59d73405b0cc92d96dc71fb79689a1e2919598250118f2138589f3f28f2"
+  "history_sha256": "349eaf74167fe2e0d60477a1399db01dab8dc9befbbf309456c5ade25dc60859"
 }

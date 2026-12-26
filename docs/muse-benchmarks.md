@@ -99,7 +99,7 @@ is a reference score for this study.
 
 | Priority | Measure | Ready when |
 |---|---|---|
-| 1. Instruction following | [IFEval](https://github.com/google-research/google-research/tree/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval). Show strict all-constraints-per-prompt accuracy and strict individual instruction accuracy separately. | Reproduce the original checker and dependencies, including language and sentence checks. Freeze an applicable instruction-handling guide before unseen tasks. |
+| 1. Instruction following | [IFEval](https://github.com/google-research/google-research/tree/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval). Show strict all-constraints-per-prompt accuracy and strict individual instruction accuracy separately. | Extend the [three-constraint sample](#ifeval-protocol) after verifying language detection and remaining instruction types. |
 | 2. Code editing and test writing | [LiveCodeBench](https://livecodebench.github.io/) by date and task, [Aider Polyglot](https://aider.chat/2024/12/21/polyglot.html) by language and [TestEval](testeval-reference-feedback.md) by fault detection. | Verify native tests, dates, licenses and fresh sandboxes. Hold the same attempts, public feedback and edit tools fixed. Measure compilable submissions separately. |
 | 3. Structured tools and long tasks | [Berkeley Function Calling Leaderboard](https://gorilla.cs.berkeley.edu/blogs/8_berkeley_function_calling_leaderboard.html) for argument structure and relevance. [Terminal-Bench](https://www.tbench.ai/) and SkillsBench for task resolution. | Prove calls execute in isolation. Use inert fixtures, separate verification, fresh state and resource caps. Evaluate natural skill discovery separately from direct injection. |
 | 4. Knowledge, reasoning and transfer | [MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro) by subject, [MATH-500](https://huggingface.co/datasets/HuggingFaceH4/MATH-500) by problem type and [ARC-AGI-2](https://arcprize.org/arc-agi/2) for grid tasks. | Confirm permitted use, objective format and equivalence checks. Keep abstentions visible. Skip tasks outside the approved scope. Don't apply coding advice to unrelated questions. |
@@ -122,16 +122,42 @@ is a reference score for this study.
   illustrates the value of independent expert evaluation where automated
   checks are insufficient.
 
-### IFEval readiness
+### IFEval protocol
 
-The pinned Google strict scorer ran four model-free controls combining a
-keyword and a minimum sentence count. It distinguished both satisfied,
-either alone and neither. Only the first response passed at prompt level.
-The controller used the original four modules, the English tokenizer
-from the [NLTK data inventory](https://github.com/nltk/nltk_data/blob/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/index.xml)
-and a private environment. Verify the remaining instruction types and
-language detection stability before measuring Muse. No IFEval model score
-has been collected.
+The [strict instruction-following comparison](../artifacts/research/2026-12-26/muse-ifeval/README.md)
+uses a separate [writing guide](../benchmarks/agent-effectiveness/development/muse-ifeval-v1/deliver-to-spec/SKILL.md). Of 541 original
+prompts, 57 contain three instructions. Excluding language and English
+case checks that rely on language identification leaves 40. Take the 12
+lowest SHA-256 digests of `parallel-constraints-v1/<original key>`. Alternate
+the leading condition, starting without guidance. The guide was fixed
+before inspecting the selected prompts. No answer influenced selection.
+
+The primary unit is the prompt. A single missed instruction fails it.
+Also report the fraction of all 36 requirements met per condition. They
+are clustered within prompts. These checks do not grade factual accuracy
+or usefulness. The native scorer always receives the original prompt,
+even for the condition that received a guide.
+
+For private replay, use the [pinned source directory](https://github.com/google-research/google-research/tree/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval).
+Place `data/input_data.jsonl`, `evaluation_lib.py`, `instructions.py`,
+`instructions_registry.py` and `instructions_util.py` together in a fresh
+asset directory. Use the English tables from the [NLTK data inventory](https://github.com/nltk/nltk_data/blob/550b6625bcef1f2abff2ff770a5a0d272c9c6b2a/index.xml)
+under `tokenizers/punkt_tab/english` below the resource root. The
+[controller](../tools/muse_ifeval.py) verifies the files and versions of
+the four direct packages before loading the original scorer from a
+temporary directory. The private environment used Python 3.14.11,
+`absl-py==2.5.1`, `langdetect==1.0.9`, `nltk==3.10.4` and
+`immutabledict==4.3.1`. No dependency is required to read the report.
+
+Use the [same private collection protocol](#offline-replay) as for
+reasoning, with the original user message and the numbered metadata
+and response files. Run the following in separate processes, with the
+authorized collection step between them.
+
+```powershell
+python tools/muse_ifeval.py --assets $inputs --tokenizers $resources --directory $study freeze --model-file $modelFile
+python tools/muse_ifeval.py --assets $inputs --tokenizers $resources --directory $study summarize --plan-sha256 $planHash --responses $responses
+```
 
 ## Before claiming improvement
 
@@ -148,6 +174,35 @@ stopping rules. Use paired intervals, clustering where related tasks share
 a source, and multiplicity correction across primary claims. Keep public
 development items out of confirmation. Repeated answers, extra splits and
 alternate extraction rules do not increase the independent task count.
+
+### How much confirmation is enough?
+
+Plan around the probability of a **changed** answer. With paired binary
+scores, an [exact McNemar test](https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html)
+uses the balance of wins and losses. Ties still count in the denominator
+for the percentage-point change. When every answer ties, the run cannot
+establish that the two conditions are equivalent. [Adding Error Bars to
+Evals](https://arxiv.org/abs/2411.00640) discusses uncertainty and planning.
+
+Here is an **illustrative planning calculation**, independent of the
+observed Muse results. Suppose 15% of tasks change from fail to pass and
+5% from pass to fail. For a single two-sided test at the 5% level, also
+require an observed gain of at least five percentage points. The resulting
+probability of satisfying both rules depends strongly on sample size.
+
+| Independent pairs | 12 | 40 | 100 | 180 | 250 |
+|---|---:|---:|---:|---:|---:|
+| Probability of clearing both rules | 0.33% | 17.24% | 54.44% | 83.21% | 94.21% |
+
+```powershell
+python tools/plan_paired_task_power.py --tasks 180 --candidate-only .15 --baseline-only .05 --alpha .05 --comparisons 1 --alternative two-sided --minimum-observed-gain .05
+```
+
+These are hypothetical probabilities, not measured success rates.
+An observed five-point gain does not establish a five-point population
+gain. Recalculate for the actual number of primary comparisons and
+credible task-specific effects. Account for shared repositories, prompt
+families, sample exclusions and expected completion before choosing a size.
 
 ## Offline replay
 

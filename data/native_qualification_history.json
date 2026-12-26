@@ -8474,6 +8474,18 @@
       "superseded_sources": [
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-pairs/review.json",
+        "sha256": "06d036220d141479312f5526db9ab7a730fe0f38a8d4a2ea1f33307f833aa81c"
+      },
+      "superseded_sources": [
+        "README.md",
+        "docs/benchmark-execution-plan.md",
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md"
+      ]
     }
   ]
 }
