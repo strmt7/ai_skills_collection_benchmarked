@@ -7875,7 +7875,8 @@
       },
       "superseded_sources": [
         "docs/installation.md",
-        "tests/test_package_ranking.py"
+        "tests/test_package_ranking.py",
+        "tools/report_retrieval_depth.py"
       ]
     },
     {
@@ -8018,7 +8019,20 @@
         "sha256": "8c9308bb91eb87cf4c6e65f0dd3e26711a3d5eaed02d6265714abc2ae5af0b21"
       },
       "superseded_sources": [
-        "docs/installation.md"
+        "docs/installation.md",
+        "tests/test_package_ranking.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/worker-archives/review.json",
+        "sha256": "114acb677f7d1c8989a06c30cdbcc02fc440fc9f484081ca1c668dd8aa1a87c7"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_report_worker_context.py",
+        "tools/report_worker_context.py"
       ]
     }
   ]

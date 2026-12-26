@@ -44,6 +44,14 @@ def coverage(raw: bytes) -> list[dict[str, int]]:
                     "summary_complete": sum(a == labels for a, _ in hits),
                     "full_only_complete": sum(a < labels == b for a, b in hits),
                     "summary_only_complete": sum(b < labels == a for a, b in hits),
+                    # Equal counts need not represent the same skill IDs.
+                    "more_labels": sum(b > a for a, b in hits),
+                    "fewer_labels": sum(b < a for a, b in hits),
+                    "same_count": sum(b == a for a, b in hits),
+                    "labels_gained": sum(b - a for a, b in hits if b > a),
+                    "labels_lost": sum(a - b for a, b in hits if a > b),
+                    "partial_gains": sum(0 < a < b < labels for a, b in hits),
+                    "partial_losses": sum(0 < b < a < labels for a, b in hits),
                 }
             )
     return rows
@@ -126,10 +134,12 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(json.dumps({"ok": True, "errors": [], "panel_sha256": DIGEST, "rows": rows}, indent=2))
     else:
-        print("SkillRet training (full instructions)\nlabels | top | requests | any | all")
+        print("More, fewer and tied compare label counts against names and descriptions alone.")
+        print("SkillRet training (full instructions)\nlabels | top | requests | any | all | more | fewer | tied")
+        fields = ("labels", "depth", "requests", "any", "complete", "more_labels", "fewer_labels", "same_count")
         for row in rows:
             if row["depth"] in (3, 6, 9):
-                print(" | ".join(str(row[key]) for key in ("labels", "depth", "requests", "any", "complete")))
+                print(" | ".join(str(row[key]) for key in fields))
     return 0
 
 

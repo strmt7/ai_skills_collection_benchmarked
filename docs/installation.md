@@ -390,6 +390,13 @@ coverage by rank nine. A [diversity experiment](../artifacts/research/2026-12-21
 improved coverage for multi-skill requests but lost some single-skill matches.
 The default order remains unchanged.
 
+**Check for missing steps even when a result looks useful.** Among the
+4,096 requests, searching instructions as well as names and descriptions
+returned more labeled skills in the first three results for 1,291 requests,
+fewer for 102 and the same count for 2,703. Equal counts can hide different
+matches. In 45 of the 102 losses, both searches still found some but not
+all labels. Counting only first matches and complete sets misses these losses.
+
 The study ranks 10,123 external skills. It measures agreement with the
 training labels. It does not show which skills are essential, whether
 separate searches help or how well a coding agent performs. To reproduce

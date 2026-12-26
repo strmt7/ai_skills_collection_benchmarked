@@ -97,6 +97,27 @@ def pair(tmp_path, monkeypatch, change="", guide="😀", *, archives=False):
             else context.discovery.TreePreview("tree", ("id",), library, embedded)
         )
         assert target == ("skill-library" if library else "example")
+        if change.startswith("reads") or change == "inline":
+            row = {"id": "id", "maintained_entrypoint": "included/improved/skills/example/SKILL.md"}
+            rows = [] if library and change == "reads-unmapped" else [row]
+            (folder / context.package_skills.MANIFEST).write_text(json.dumps({"skills": rows}), encoding="utf-8")
+            report = b"# Report\n## other\nCatalog ID `id-extra`\n## chosen\nCatalog ID `id`\n"
+            report += b"## trailing\nCatalog ID `last`\n"
+            if library and change == "reads-duplicate":
+                report += b"## duplicate\nCatalog ID `id`\n"
+            if library and change == "reads-missing":
+                report = report.replace(b"`id`", b"`other`")
+            (folder / "docs").mkdir()
+            (folder / "docs/benchmark-results.md").write_bytes(report)
+            entry = folder / ".agents/skills" / target / "SKILL.md"
+            entry.parent.mkdir(parents=True)
+            entry.write_bytes(
+                b"absent" if library and change == "reads-absent" else ("λ" if library else "😀").encode()
+            )
+            if library:
+                wrapper = folder / "library/skills/example/SKILL.md"
+                wrapper.parent.mkdir(parents=True)
+                wrapper.write_bytes(b"" if change == "reads-empty" else "文".encode())
         if archives:
             reports[folder]["package"] = identity(source)
             if library and change == "substitution":
@@ -181,6 +202,38 @@ def test_guide_in_prior_messages_is_not_activation(tmp_path, monkeypatch, capsys
     args = pair(tmp_path / "empty", monkeypatch, guide="")
     assert context.main(args) == 1
     assert not json.loads(capsys.readouterr().out)["ok"]
+
+
+def test_known_name_reads_count_only_selected_files(tmp_path, monkeypatch, capsys):
+    args = pair(tmp_path, monkeypatch, "reads")
+    assert context.main([*args, "--known-name"]) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert "prescribed" in result["scope"]
+    status = len(b"## chosen\nCatalog ID `id`\n")
+    for name, activation, wrapper in [("direct", 4, 0), ("library", 2, 3)]:
+        row = result["layouts"][name]["known_name"]
+        assert row["status_bytes"] == status < row["full_report_bytes"]
+        assert row["wrapper_read_bytes"] == wrapper
+        assert row["guide_read_bytes"] == 4
+        assert row["activation_plus_reads_bytes"] == activation + wrapper + 4 + status
+
+
+def test_inline_does_not_count_a_second_guide_read(tmp_path, monkeypatch, capsys):
+    args = pair(tmp_path, monkeypatch, "inline", guide="---\nname: example\n---\n😀")
+    assert context.main([*args, "--inline", "--known-name"]) == 0
+    layouts = json.loads(capsys.readouterr().out)["layouts"]
+    assert layouts["direct"]["known_name"]["guide_read_bytes"] == 0
+    assert layouts["library"]["known_name"]["guide_read_bytes"] > 4
+
+
+@pytest.mark.parametrize(
+    "change", ["reads-duplicate", "reads-missing", "reads-absent", "reads-empty", "reads-unmapped"]
+)
+def test_known_name_rejects_unverified_inputs(tmp_path, monkeypatch, capsys, change):
+    args = pair(tmp_path, monkeypatch, change)
+    assert context.main([*args, "--known-name"]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert not result["ok"] and "private prompt" not in result["error"]
 
 
 def test_activation_rejects_replaced_or_unrelated_messages():

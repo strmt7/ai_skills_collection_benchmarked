@@ -85,6 +85,42 @@ def _archive_identity(
     return verified["collection_commit"], selection, verified.get("linux_cocoindex", False)
 
 
+def _known_name(
+    package: Path, target: str, skill: str, path: str, activation: bytes, guide: bytes, *, library: bool, embedded: bool
+) -> dict[str, int]:
+    """Count a prescribed set of reads separately from the captured activation."""
+    entry = (package / ".agents/skills" / target / "SKILL.md").read_bytes()
+    if not entry or entry not in activation:
+        raise ComparisonError("Activation must contain the entire entrypoint for known-name accounting")
+    manifest = strict_json((package / package_skills.MANIFEST).read_bytes())
+    ids = [row["id"] for row in manifest["skills"] if row["maintained_entrypoint"] == path]
+    if len(ids) != 1:
+        raise ComparisonError("Expected one catalog ID for the requested guide")
+    marker = f"Catalog ID `{ids[0]}`".encode()
+    report = (package / "docs/benchmark-results.md").read_bytes()
+    lines = report.splitlines(keepends=True)
+    offsets = [i for i, line in enumerate(lines) if line.rstrip(b"\r\n") == marker]
+    if len(offsets) != 1:
+        raise ComparisonError("Expected one benchmark section for the selected catalog ID")
+    headings = [i for i, line in enumerate(lines) if line.startswith(b"## ")]
+    start = max((i for i in headings if i < offsets[0]), default=-1)
+    if start < 0:
+        raise ComparisonError("Missing benchmark section heading")
+    end = next((i for i in headings if i > offsets[0]), len(lines))
+    status = sum(map(len, lines[start:end]))
+    wrapper = len((package / "library/skills" / skill / "SKILL.md").read_bytes()) if library else 0
+    if library and not wrapper:
+        raise ComparisonError("Expected a nonempty library wrapper")
+    body = 0 if embedded else len(guide)
+    return {
+        "wrapper_read_bytes": wrapper,
+        "guide_read_bytes": body,
+        "status_bytes": status,
+        "full_report_bytes": len(report),
+        "activation_plus_reads_bytes": len(activation) + wrapper + body + status,
+    }
+
+
 def compare(
     tree: str | None,
     skills: tuple[str, ...],
@@ -94,6 +130,7 @@ def compare(
     *,
     inline: bool = False,
     compare_inline: Path | None = None,
+    known_name: bool = False,
     archives: tuple[Path, ...] = (),
 ) -> dict[str, Any]:
     """Replay both layouts from one selection, then compare their neutral requests."""
@@ -130,7 +167,7 @@ def compare(
                 if archive_identity is not None and archive_identity != identity:
                     raise ComparisonError("Archive commit, skill selection or packaged runtime differs")
                 archive_identity = identity
-                binding = {
+                binding: dict[str, Any] = {
                     "archive_sha256": report["package"]["sha256"],
                     "manifest_sha256": hashlib.sha256((package / package_skills.MANIFEST).read_bytes()).hexdigest(),
                 }
@@ -141,6 +178,19 @@ def compare(
             if not rendered or (guide is not None and guide != rendered):
                 raise ComparisonError("Expected the same nonempty maintained guide in both layouts")
             guide = rendered
+            staged_id, staged = _inputs(folder, report["requests_sha256"], seen, clean=False)
+            activations[name] = _activation(staged)
+            if known_name:
+                binding["known_name"] = _known_name(
+                    package,
+                    target,
+                    request_skill,
+                    path,
+                    activations[name],
+                    guide,
+                    library=name == "library",
+                    embedded=embedded,
+                )
         clean = report["package_free"]
         comparison = {
             key: report[key] for key in ("image_id", "resources", "client_sha256", "worker_sha256", "controller_sha256")
@@ -150,14 +200,12 @@ def compare(
         environment = comparison
         workers.update((report["container_sha256"], clean["container_sha256"]))
         fresh_id, first = _inputs(folder / "clean", clean["requests_sha256"], seen, clean=True)
-        staged_id, staged = _inputs(folder, report["requests_sha256"], seen, clean=False)
         installations.update((fresh_id, staged_id))
         if baseline is None:
             baseline = first["neutral"]
         if any(items != baseline for items in (first["neutral"], staged["neutral"], staged["restored"])):
             raise ComparisonError("Neutral inputs differ after removal of item IDs")
         sizes = _sizes(staged)
-        activations[name] = _activation(staged)
         if compare_inline is not None and name != "library":
             # The active prefix already equals installed. Compare every other input in full.
             inputs = [first, {phase: items for phase, items in staged.items() if phase != "active"}]
@@ -204,7 +252,11 @@ def compare(
             "verbatim_in_activation": {name: guide in payload for name, payload in activations.items()},
         },
         "environment": environment,
-        "scope": "Scripted first-request message text in UTF-8 bytes. No model inference, token counts or task scores.",
+        "scope": (
+            "Scripted first-request message text in UTF-8 bytes. "
+            + ("Known-name file reads are prescribed, not observed. " if known_name else "")
+            + "No model inference, token counts or task scores."
+        ),
         "layouts": layouts,
         "neutral_bytes_saved_by_library": layouts["direct"]["listing_bytes"] - layouts["library"]["listing_bytes"],
         "bytes_saved_with_project_by_library": (
@@ -231,6 +283,9 @@ def build_parser() -> argparse.ArgumentParser:
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--inline", action="store_true", help="Require a direct run with the guide body embedded")
     mode.add_argument("--compare-inline", type=Path, help="Also replay an embedded run against linked direct delivery")
+    parser.add_argument(
+        "--known-name", action="store_true", help="Also budget explicit activation and prescribed file reads by name"
+    )
     parser.add_argument("--json", action="store_true")
     return parser
 
@@ -245,6 +300,7 @@ def main(argv: list[str] | None = None) -> int:
             args.library,
             args.request_skill,
             inline=args.inline,
+            known_name=args.known_name,
             compare_inline=args.compare_inline,
             archives=tuple(args.archives or ()),
         )
@@ -272,6 +328,9 @@ def main(argv: list[str] | None = None) -> int:
             delta = result["layouts"]["inline"]["activation_delta_vs_linked_bytes"]
             print(f"Verified inline guide body. Activation change versus linked delivery {delta:+d} bytes.")
         for name, row in result["layouts"].items():
+            if "known_name" in row:
+                budget = row["known_name"]["activation_plus_reads_bytes"]
+                print(f"{name} activation plus prescribed reads {budget} bytes (known name, excludes listing)")
             print(
                 f"{name} listing {row['listing_bytes']} bytes, with project guidance {row['listing_with_project_bytes']} bytes"
             )

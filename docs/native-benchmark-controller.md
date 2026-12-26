@@ -1378,8 +1378,29 @@ project instructions the saving was 8,453 bytes. Explicit activation requested
 Neither message contained the entire guide. The latter requested a router,
 so these activation sizes do not compare completed retrieval.
 
-Measurements count UTF-8 message text. No model ran. Later file reads,
-token consumption and task outcomes were not measured.
+#### When you already know the installed name
+
+Add `--known-name` to the comparison command to budget a specific reading
+sequence. The tool checks that the activation contains the full entrypoint.
+For library delivery, it then counts the requested skill's wrapper. Both
+linked layouts count one complete guide and the section in
+`docs/benchmark-results.md` matching the guide's exact catalog ID. Inline
+delivery counts no second guide read after verifying the embedded body.
+
+| Delivery | Captured activation | Wrapper read | Guide read | Status section | Total bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct | 697 | 0 | 8,962 | 435 | 10,094 |
+| Library | 956 | 559 | 8,962 | 435 | 10,912 |
+
+For this guide, direct activation saves 818 bytes when the name is known.
+Select the matching status section up to the next skill heading or end of file.
+Reading the whole 48,182-byte report would add 47,747 bytes to either route.
+
+Only the activation was captured. The remaining columns use installed UTF-8
+file sizes. This budget excludes search, tool calls, output formatting and
+other reference files. The listing belongs to a separate request phase.
+Do not add it to these totals. No model ran or chose a guide. Token use
+and task outcomes remain unmeasured.
 
 ### Verify shell commands before a trial
 

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "4b4297bd921c2570af5b7915720e568976389691c9b45f8f86171772058fe2d5"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "5781991016ba7b267a9e15acd7f86de0412808683cb21d8c1f7540be52c24b10"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "428999f65dc1baabeb1883ce553fb01f2e230e87d20fd4fd139f324aad7d4217"
+    },
+    {
+      "path": "tests/test_report_worker_context.py",
+      "sha256": "aa8e015f32a9adfa81a6baad8fbcb08b4dbdf16dc6d7886033825105acfefd81"
+    },
+    {
+      "path": "tools/report_retrieval_depth.py",
+      "sha256": "6b75ce0d3ccd4d0b37dbce94a1d18ffb540969329a5f824bdf8ff8917269a70d"
+    },
+    {
+      "path": "tools/report_worker_context.py",
+      "sha256": "1830f9bfd5f20e77f01fff02990972cac25362fe6a8a0fd99fddda860b9cf6a4"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "7f70519574f55c3d5fb241848c14044024916c8c",
+  "model_invocations": 0,
+  "checks": [
+    "Replayed the two archives from the worker-archives review. For azure-pipelines-generator, measured activation plus prescribed reads totals 10094 direct and 10912 library UTF-8 bytes. The selected status section includes its trailing newline. No file read by a model was observed.",
+    "Verified all 125 installed names and exact IDs against the same library ZIP. Each ID returned its own wrapper and each literal installed name ranked first. Direct and library wrappers and linked guides matched byte for byte. This does not measure natural-language selection.",
+    "Compared summary and full-instruction rankings for 4096 frozen SkillRet training requests at depths one through nine. At three, 1291 gained labels, 102 lost labels and 2703 tied by count. Of the losses, 45 remained partial in both rankings.",
+    "Passed 234 Windows checks for replay, ranking and documentation and 98 Linux checks for comparison, ranking and package extraction. Ruff, mypy and chart verification passed."
+  ],
+  "scope": "Deterministic retrieval and prescribed file sizes only. The training panel is not a held-out test. No inference, token totals or model quality scores.",
+  "references": [
+    {
+      "url": "https://agentskills.io/specification",
+      "provider": "0.9.6+catalog.portable1",
+      "native_sha256": "064ea8186582b83e8e4b436f3b0cec86d6c5e16e71dc1327cf924e9500511893",
+      "status": 200
+    },
+    {
+      "url": "https://agentskills.io/skill-creation/evaluating-skills",
+      "provider": "0.9.6+catalog.portable1",
+      "native_sha256": "6144b27a96107fb1424540e2037e90d08683d083c07d1d50b6b6ab4da54d83f7",
+      "status": 200
+    },
+    {
+      "url": "https://agentskills.io/skill-creation/optimizing-descriptions",
+      "provider": "0.9.6+catalog.portable1",
+      "native_sha256": "0841843510a27693be533985b0bb9b4d3c1d5cb9487c102981e1d4f0bb83eeab",
+      "status": 200
+    },
+    {
+      "url": "https://huggingface.co/datasets/pipizhao/SkillRouter-Eval-Core",
+      "provider": "0.9.6+catalog.portable1",
+      "native_sha256": "1c0b58f5c4e29dab16a3a12c69991523f1d00aebf5e6f37a4dda58e087f2c9f4",
+      "status": 200
+    }
+  ],
+  "next_checks": [
+    "Freeze prompts, source families and task IDs before selection trials. Keep near misses and no-match requests separate from positive retrieval cases. Hold out entire task families for confirmation.",
+    "SkillRouter-Eval-Core revision 20a03920e7f08d76b67af367350d25ef4468198e derives tasks from SkillsBench and excludes generic-only tasks from its default score. Check source overlap before splitting or aggregating suites. Keep exploratory abstention results separate from official metrics.",
+    "Use identical task inputs, client capabilities and limits across isolated no-skill, pinned baseline and maintained runs. Record actual reads and costs separately from the file budget. Grade all assigned tasks, including missed activations."
+  ]
+}

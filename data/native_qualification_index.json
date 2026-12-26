@@ -4790,8 +4790,7 @@
       },
       "sources": [
         "README.md",
-        "docs/retrieval-depth.svg",
-        "tools/report_retrieval_depth.py"
+        "docs/retrieval-depth.svg"
       ]
     },
     {
@@ -4811,7 +4810,6 @@
         "sha256": "8c9308bb91eb87cf4c6e65f0dd3e26711a3d5eaed02d6265714abc2ae5af0b21"
       },
       "sources": [
-        "tests/test_package_ranking.py",
         "artifacts/research/2026-12-21/skillret-diversity/README.md",
         "artifacts/research/2026-12-21/skillret-diversity/verify.py",
         "artifacts/research/2026-12-21/skillret-diversity/scores.json",
@@ -4990,18 +4988,20 @@
       ]
     },
     {
-      "id": "worker-archives",
+      "id": "skill-selection-cost",
       "review": {
-        "path": "artifacts/research/2026-12-21/worker-archives/review.json",
-        "sha256": "114acb677f7d1c8989a06c30cdbcc02fc440fc9f484081ca1c668dd8aa1a87c7"
+        "path": "artifacts/research/2026-12-26/skill-selection-cost/review.json",
+        "sha256": "29fe39e6d9cd9bb55d8fa95f3b3f6ce290988f64c32d4879da2078a2aedefc7a"
       },
       "sources": [
         "docs/installation.md",
         "docs/native-benchmark-controller.md",
+        "tests/test_package_ranking.py",
         "tests/test_report_worker_context.py",
+        "tools/report_retrieval_depth.py",
         "tools/report_worker_context.py"
       ]
     }
   ],
-  "history_sha256": "6522d9a450c19c0018a62d5c8cac3ed5e8ee0d9187f7dc0a7cb80a8636a8fca1"
+  "history_sha256": "54900c49d4f8ee1cf24c59203a584e24218f1dec3664b678cdbcebc337ea74cc"
 }

@@ -418,6 +418,20 @@ def test_depth_report_reconstructs_paired_counts_and_chart(capsys):
         assert row["complete"] == len(complete[1])
         assert row["full_only_complete"] == len(complete[1] - complete[0])
         assert row["summary_only_complete"] == len(complete[0] - complete[1])
+        changes = [right.count("1") - left.count("1") for left, right in pairs]
+        assert row["more_labels"] == sum(d > 0 for d in changes)
+        assert row["fewer_labels"] == sum(d < 0 for d in changes)
+        assert row["same_count"] == changes.count(0)
+        assert row["labels_gained"] == sum(max(d, 0) for d in changes)
+        assert row["labels_lost"] == -sum(min(d, 0) for d in changes)
+        assert row["labels_gained"] - row["labels_lost"] == sum(changes)
+        partial = [
+            right.count("1") - left.count("1")
+            for left, right in pairs
+            if 0 < left.count("1") < labels and 0 < right.count("1") < labels
+        ]
+        assert row["partial_gains"] == sum(d > 0 for d in partial)
+        assert row["partial_losses"] == sum(d < 0 for d in partial)
     assert sum(r["first_hit_after_three"] for r in rows if r["depth"] == 6) == 115
     assert sum(r["partial_at_three_now_complete"] for r in rows if r["depth"] == 9) == 250
     for cutoff, recorded in original["cutoffs"].items():
