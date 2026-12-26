@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "a5bf0fb564cdb55188d6ef65f04a45583f8b8f7df4f058ae7033043c92ecc844"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-codex-skills-gh-cli-skill-md.json",
+      "sha256": "0643b72d431369f06f8be3bba91252f60a2da70428a291469561482cbd8e2deb"
+    },
+    {
+      "path": "included/improved/skills/github-readonly/LICENSE",
+      "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
+    },
+    {
+      "path": "included/improved/skills/github-readonly/NOTICE.md",
+      "sha256": "f35b6e71426284368aec2480c61a1c4ab057e98239a0fb079ef90450382418c1"
+    },
+    {
+      "path": "included/improved/skills/github-readonly/SKILL.md",
+      "sha256": "cbaba5ee8dec7a56b02cb67987324f4e56730d68b800b0573e9664749e31ea46"
+    },
+    {
+      "path": "included/improved/skills/github-readonly/provenance/original-SKILL.md",
+      "sha256": "126179608f4c5aed035f08423cfd8c4b83898f7d5baae4e388f09b1687f05785"
+    }
+  ],
+  "artifacts": {
+    "observations.json": "579d0f81c884809c7e3a1dba1cb6ce9f69dc3887c8d0d52874c21fc6fbd7456e"
+  },
+  "previous_revision": "68437f59e00d5c3f9b34582aa8c8bf1588952f65",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the preserved source against its pinned Git blob and the published license. Confirmed both commands in the revised guide against a public GitHub repository.",
+    "Selected github-readonly first for paginated pull requests and GitHub issue fields and third for a pinned source comparison. These smoke prompts do not measure independent retrieval.",
+    "Validated 128 maintained inventories. Previewed 126 portable packages in direct, inline and library layouts. Two repair-only packages remain excluded. Passed 254 overlay and search checks."
+  ],
+  "scope": "Source review, local package previews and live read-only GitHub CLI behavior. Agent evaluation remains pending."
+}

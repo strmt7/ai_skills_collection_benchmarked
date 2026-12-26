@@ -1,0 +1,57 @@
+{
+  "base_phases_sha256": "57e774cf3c56b94403a1209c157d71436c8d3d3c2cf41c15ac518a5fcd145359",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-initial-agent-workflows.md",
+          "sha256": "04a54ee8f98e844081de808bc770fd9ab63cb7fcdb60c35f48378aec83496d05"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/github-readonly/observations.json",
+          "sha256": "579d0f81c884809c7e3a1dba1cb6ce9f69dc3887c8d0d52874c21fc6fbd7456e"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Compared all pinned instructions, examples and plugin references with the relocated upstream guide and verified live read-only field selection and pagination. External hooks are absent from this package.",
+          "sha256": "126179608f4c5aed035f08423cfd8c4b83898f7d5baae4e388f09b1687f05785",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-26/github-readonly/observations.json",
+          "sha256": "579d0f81c884809c7e3a1dba1cb6ce9f69dc3887c8d0d52874c21fc6fbd7456e"
+        },
+        {
+          "path": "included/improved/skills/github-readonly/LICENSE",
+          "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
+        },
+        {
+          "path": "included/improved/skills/github-readonly/NOTICE.md",
+          "sha256": "f35b6e71426284368aec2480c61a1c4ab057e98239a0fb079ef90450382418c1"
+        },
+        {
+          "path": "included/improved/skills/github-readonly/provenance/original-SKILL.md",
+          "sha256": "126179608f4c5aed035f08423cfd8c4b83898f7d5baae4e388f09b1687f05785"
+        },
+        {
+          "path": "included/improved/skills/github-readonly/SKILL.md",
+          "sha256": "cbaba5ee8dec7a56b02cb67987324f4e56730d68b800b0573e9664749e31ea46"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "skill_dir_sha256": "673e4d39b22f6a1392f1092b3019cdfa8fb461152c3132f9ad7eba108b305cdb",
+    "skill_file_sha256": "126179608f4c5aed035f08423cfd8c4b83898f7d5baae4e388f09b1687f05785"
+  }
+}

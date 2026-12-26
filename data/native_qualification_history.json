@@ -8052,6 +8052,15 @@
         "docs/installation.md",
         "tests/test_package_ranking.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/azure-host-jobs/review.json",
+        "sha256": "e31fdb99f6a3751f613fa7f15337994b1e86a27408f19014b71d34eea6eeb94a"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
     }
   ]
 }

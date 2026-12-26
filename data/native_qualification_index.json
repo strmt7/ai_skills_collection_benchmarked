@@ -4903,7 +4903,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/azure-host-jobs/README.md",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-generator-skill-md.json",
         "included/improved/skills/azure-pipelines-generator/NOTICE.md",
         "included/improved/skills/azure-pipelines-generator/SKILL.md",
@@ -5010,7 +5009,22 @@
         "tests/test_native_qualification_index.py",
         "tools/validate_native_qualification_index.py"
       ]
+    },
+    {
+      "id": "github-readonly",
+      "review": {
+        "path": "artifacts/research/2026-12-26/github-readonly/review.json",
+        "sha256": "24d75da5a567f0c5180ad2812c09ebc37ef2df58a066b15e6eaee41ec3124cd2"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-codex-skills-gh-cli-skill-md.json",
+        "included/improved/skills/github-readonly/LICENSE",
+        "included/improved/skills/github-readonly/NOTICE.md",
+        "included/improved/skills/github-readonly/SKILL.md",
+        "included/improved/skills/github-readonly/provenance/original-SKILL.md"
+      ]
     }
   ],
-  "history_sha256": "1f022c66b7c4063fc62d8b66fbf89848a6aa8d645bfd6f639fc521921a78a6d5"
+  "history_sha256": "a5602e3b8470a8b23d80fc444dd3d5a717e08dedaaa87abb62657061ae7e1466"
 }

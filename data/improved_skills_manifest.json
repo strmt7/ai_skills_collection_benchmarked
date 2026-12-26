@@ -2665,6 +2665,26 @@
       "source_commit": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
       "source_file_sha256": "7fe3137edee6841cbd4b1714e9674ef0f176ce376e611ec058cbc3570955fad9",
       "source_url": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/ansible-validator/SKILL.md"
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "license_file_sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+      "license_source_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+      "original_path": "included/improved/skills/github-readonly/provenance/original-SKILL.md",
+      "original_raw_sha256": "126179608f4c5aed035f08423cfd8c4b83898f7d5baae4e388f09b1687f05785",
+      "overlay_path": "included/improved/skills/github-readonly",
+      "overlay_sha256": "cbaba5ee8dec7a56b02cb67987324f4e56730d68b800b0573e9664749e31ea46",
+      "package_file_sha256": {
+        "LICENSE": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+        "NOTICE.md": "f35b6e71426284368aec2480c61a1c4ab057e98239a0fb079ef90450382418c1",
+        "SKILL.md": "cbaba5ee8dec7a56b02cb67987324f4e56730d68b800b0573e9664749e31ea46",
+        "provenance/original-SKILL.md": "126179608f4c5aed035f08423cfd8c4b83898f7d5baae4e388f09b1687f05785"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "trailofbits-skills-codex-skills-gh-cli-skill-md",
+      "source_commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+      "source_file_sha256": "126179608f4c5aed035f08423cfd8c4b83898f7d5baae4e388f09b1687f05785",
+      "source_url": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/.codex/skills/gh-cli/SKILL.md"
     }
   ]
 }

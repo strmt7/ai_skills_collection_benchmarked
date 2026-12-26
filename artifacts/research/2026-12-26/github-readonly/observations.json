@@ -1,0 +1,55 @@
+{
+  "checks": [
+    "The locked package contains a single guide. Its plugin hook paths are external to this mirror. Current upstream moved the entrypoint, changed its routing language and retained the unpaginated pull request example.",
+    "Compared the Git blob of the pinned guide with the preserved copy and canonical mirror. Verified the pinned repository license blob. The adaptation and its notice are packaged separately.",
+    "Read this collection's public pull requests in creation order across all states. Compared the ordered numbers from paged JSON and projected CLI output against a single larger page both before and after the test. The incompatible CLI option combination returned an error.",
+    "Ran both documented read examples with this repository and an existing pull request. Verified number, state and head object ID shape. No response bodies or object identifiers are retained here."
+  ],
+  "cli": "2.108.0",
+  "manuals": [
+    {
+      "native_sha256": "fd149f3056d22ee2aecf2f3dec98b68f47a371ae0189e0101faf8e11671f6b3c",
+      "provider": "0.9.6+catalog.portable1",
+      "status": 200,
+      "url": "https://cli.github.com/manual/gh_api"
+    },
+    {
+      "native_sha256": "3ad5046823a70a365e5bffaa5e5035b3d8d489d11e7a0351939b873acfed9ae0",
+      "provider": "0.9.6+catalog.portable1",
+      "status": 200,
+      "url": "https://docs.github.com/en/rest/pulls/pulls?apiVersion=2026-03-10"
+    }
+  ],
+  "observed_on": "2026-12-26",
+  "original": {
+    "blob": "d674c9a3b7df6d85e66ae7c27850e8638d779c0c",
+    "commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "license_blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+    "path": ".codex/skills/gh-cli/SKILL.md",
+    "sha256": "126179608f4c5aed035f08423cfd8c4b83898f7d5baae4e388f09b1687f05785"
+  },
+  "pagination": {
+    "after": 31,
+    "before": 31,
+    "default_at_seven": 7,
+    "distinct": 31,
+    "incompatible_flags_rejected": true,
+    "ordered_ids_equal": true,
+    "page_lengths": [
+      7,
+      7,
+      7,
+      7,
+      3
+    ]
+  },
+  "schema_version": 1,
+  "scope": "Read-only live API controls on a single public repository. No permission failure, changing result set, independent agent selection or task outcome was tested.",
+  "skill_id": "trailofbits-skills-codex-skills-gh-cli-skill-md",
+  "upstream": {
+    "blob": "de7c27e695ef8d18483168a2ca36905dd8529a2b",
+    "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+    "path": "plugins/gh-cli/skills/gh-cli/SKILL.md",
+    "sha256": "3810c9ff56ae9a26f4c6c1e0d058a946cd97e800441630208007a0983b9cfc49"
+  }
+}
