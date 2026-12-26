@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json",
+      "sha256": "ae0d123bd0f3e397f4457c7d152b107f41b80a11d1caf556ecc8fe85b8573c0f"
+    },
+    {
+      "path": "tests/test_native_qualification_index.py",
+      "sha256": "1104ba5bee99a82398c3f7e89939b6250fe562d9c863e852ad4e0d84a65affe9"
+    },
+    {
+      "path": "tools/validate_native_qualification_index.py",
+      "sha256": "f5ad045367e206930261bd174c445de49b451d95abbe8b38957e940310a8bc83"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "460d44415afd02924fe887b495b36546888304b1",
+  "model_invocations": 0,
+  "checks": [
+    "Reproduced both stale queue research and revision digests after a fixture-only annotation changed. Verified the earlier fixture differs solely by the optional receipt type. Retained both evidence links and their existing dispositions.",
+    "Cross-checked 296 references from 106 current ledger reviews to sources also owned by the native qualification index. The regression case failed before the change. The new check identified both conflicting phases before the evidence refresh.",
+    "Passed 134 ledger and qualification tests on Windows and 134 on Linux. All eight local mypy target configurations passed. Validated all 673 ledger records."
+  ],
+  "scope": "Current evidence consistency only. The full ledger validator remains required for evidence outside the native source inventory."
+}

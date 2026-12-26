@@ -3981,9 +3981,7 @@
       "sources": [
         "artifacts/research/2026-12-20/matplotlib/outcomes.json",
         "artifacts/research/2026-12-20/matplotlib/probe.py",
-        "data/improvement_ledger_reviews/k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md.json",
-        "tests/test_native_qualification_index.py",
-        "tools/validate_native_qualification_index.py"
+        "data/improvement_ledger_reviews/k-dense-ai-scientific-agent-skills-scientific-skills-matplotlib-skill-md.json"
       ]
     },
     {
@@ -4860,7 +4858,6 @@
       "sources": [
         "artifacts/research/2026-12-21/queue-visibility/README.md",
         "artifacts/research/2026-12-21/queue-visibility/observed.json",
-        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json",
         "included/improved/skills/azure-queue-processing/SKILL.md",
         "included/improved/skills/azure-queue-processing/examples/process.py",
         "included/improved/skills/azure-queue-processing/examples/process_async.py",
@@ -5001,7 +4998,19 @@
         "tools/_package_search.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "ledger-bindings",
+      "review": {
+        "path": "artifacts/research/2026-12-26/ledger-bindings/review.json",
+        "sha256": "d1f47bb36932980c01ad03f9bf8fd086b30af82b4e21511c1c55ea668aaf31f7"
+      },
+      "sources": [
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json",
+        "tests/test_native_qualification_index.py",
+        "tools/validate_native_qualification_index.py"
+      ]
     }
   ],
-  "history_sha256": "8c97f7f780be0c0a965d5a020423e46e00241db6434b94ceb5455cc31a5f611d"
+  "history_sha256": "1f022c66b7c4063fc62d8b66fbf89848a6aa8d645bfd6f639fc521921a78a6d5"
 }

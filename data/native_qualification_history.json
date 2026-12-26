@@ -7191,7 +7191,9 @@
       },
       "superseded_sources": [
         "benchmarks/component-controls/backend/result.json",
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json"
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+        "tests/test_native_qualification_index.py",
+        "tools/validate_native_qualification_index.py"
       ]
     },
     {
@@ -7953,6 +7955,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-queue-py-skill-md.json",
         "tests/fixtures/check_async_queue.py"
       ]
     },

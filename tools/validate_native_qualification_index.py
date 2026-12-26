@@ -95,6 +95,25 @@ def qualification_sections(
     return index["components"], historical
 
 
+def ledger_conflicts(name: str, review: dict[str, Any], sources: dict[str, str]) -> list[str]:
+    """Cross-check current native sources. The full ledger gate covers all other evidence."""
+    phases = review.get("phases")
+    if not isinstance(phases, dict):
+        raise ValueError(f"Expected ledger review phases in {name}")
+    errors = []
+    for phase, record in phases.items():
+        evidence = record.get("evidence") if isinstance(record, dict) else None
+        if not isinstance(evidence, list):
+            raise ValueError(f"Expected evidence in {name} ({phase})")
+        for item in evidence:
+            if not isinstance(item, dict):
+                raise ValueError(f"Expected an evidence record in {name} ({phase})")
+            path = relative_path(item.get("path"))
+            if path in sources and item.get("sha256") != sources[path]:
+                errors.append(f"Conflicting evidence for {path} in {name} ({phase})")
+    return errors
+
+
 def validate(root: Path = ROOT) -> dict[str, Any]:
     """Verify current source bindings and retained native evidence.
 
@@ -203,7 +222,11 @@ def validate(root: Path = ROOT) -> dict[str, Any]:
                     raise ValueError("Source ownership overlaps or lacks qualification: " + name)
                 sources[name] = current[name]
         for name, digest in sources.items():
-            check_digest(checked_path(root, name), digest)
+            path = checked_path(root, name)
+            if name.startswith("data/improvement_ledger_reviews/") and name.endswith(".json"):
+                errors.extend(ledger_conflicts(name, read(path, digest), sources))
+            else:
+                check_digest(path, digest)
         seen = set()
         for entry in historical:
             if not isinstance(entry, dict) or set(entry) != {"review", "superseded_sources"}:

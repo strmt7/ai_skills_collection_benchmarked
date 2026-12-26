@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from validate_native_qualification_index import DOCUMENT_BYTE_LIMIT, HISTORY, INDEX, ROOT, validate
+from validate_native_qualification_index import DOCUMENT_BYTE_LIMIT, HISTORY, INDEX, ROOT, ledger_conflicts, validate
 
 
 def test_recorded_review_ranges_merge_only_matching_source_bytes() -> None:
@@ -359,3 +359,38 @@ def test_explicit_source_records_preserve_binding(qualified_history: Path, case:
     index["components"][0]["review"]["sha256"] = digest(path)
     write(root / INDEX, index)
     assert validate(root)["ok"] is (case == "valid")
+
+
+@pytest.mark.parametrize("stale", [False, True])
+def test_qualified_review_must_agree_with_other_current_sources(qualified_history: Path, stale: bool) -> None:
+    root = qualified_history
+    name = "data/improvement_ledger_reviews/example.json"
+    module = "module.py"
+    evidence = [
+        {"path": module, "sha256": "0" * 64 if stale else digest(root / module)},
+        {"path": "outside-native-scope.md", "sha256": "1" * 64},
+    ]
+    phases = {phase: {"evidence": evidence} for phase in ("revision", "research")}
+    write(root / name, {"phases": phases})
+    review = root / "current/review.json"
+    value = json.loads(review.read_bytes())
+    value["source_sha256"][name] = digest(root / name)
+    write(review, value)
+    index = json.loads((root / INDEX).read_bytes())
+    component = index["components"][0]
+    component["review"]["sha256"] = digest(review)
+    component["sources"].insert(0, name)
+    write(root / INDEX, index)
+    result = validate(root)
+    assert result["ok"] is not stale
+    assert result["errors"] == (
+        [f"Conflicting evidence for {module} in {name} ({phase})" for phase in ("revision", "research")]
+        if stale
+        else []
+    )
+
+
+@pytest.mark.parametrize("record", [{}, {"phases": {"research": None}}, {"phases": {"research": {"evidence": [None]}}}])
+def test_ledger_cross_check_rejects_malformed_records(record: dict[str, Any]) -> None:
+    with pytest.raises(ValueError, match="Expected"):
+        ledger_conflicts("review.json", record, {})

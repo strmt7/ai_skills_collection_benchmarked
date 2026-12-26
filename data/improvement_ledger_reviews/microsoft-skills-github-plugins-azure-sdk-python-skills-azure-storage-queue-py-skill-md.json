@@ -29,7 +29,7 @@
         },
         {
           "path": "tests/fixtures/check_async_queue.py",
-          "sha256": "4ecd3d42938f57c17866dd9a2c80c7faa5cdca72d44e409c6b70983e548a3436"
+          "sha256": "6f497c518b8e1b70f2948eaaf34641b1cc1dc1f978e52315359646d66df9589f"
         },
         {
           "path": "tests/fixtures/check_queue_publication.py",
@@ -119,7 +119,7 @@
         },
         {
           "path": "tests/fixtures/check_async_queue.py",
-          "sha256": "4ecd3d42938f57c17866dd9a2c80c7faa5cdca72d44e409c6b70983e548a3436"
+          "sha256": "6f497c518b8e1b70f2948eaaf34641b1cc1dc1f978e52315359646d66df9589f"
         },
         {
           "path": "artifacts/research/2026-12-21/queue-visibility/observed.json",
