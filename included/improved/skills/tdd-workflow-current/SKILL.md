@@ -1,6 +1,6 @@
 ---
 name: tdd-workflow-current
-description: Use test-driven development for a feature or bug fix. Start with a failing test, implement the smallest behavior change, then refactor. Also use when adding regression tests to existing code.
+description: Write regression tests for existing code or drive a change from a failing test. Use for tests-only requests, bug reproduction and the red, green, refactor cycle.
 license: MIT
 metadata:
   source: affaan-m/everything-claude-code
@@ -10,64 +10,52 @@ metadata:
 
 # Test-driven development
 
-Start with observable behavior, input limits and the supported runtime.
-Check proposed steps against the request and project. Track each approved
-case and its before and after results, including any unmet criteria.
+Find the public entry point and one nearby test. Identify the input, the
+observable result and a plausible wrong result. Derive the expectation
+from the contract or an independent example.
 
-## Write a test that can distinguish a regression
+## Writing tests only
 
-Use the public interface and the project's test conventions. Work out the
-expected result independently. For a port, compare the same inputs with
-the reference implementation when available. Choose a case where plausible
-implementations disagree. If a queue promises order and duplicates, enqueue
-A, B, A and compare the sequence. A length check accepts A, A, B and a set
-comparison accepts A, B.
+Call the supplied implementation through its real import or fixture.
+Keep production code intact. A replacement hidden in the test can pass
+even when the component is broken. Mock only dependencies outside the
+behavior being tested.
 
-**Tests only.** Leave production behavior intact. Use the supplied component
-directly. A local substitute can pass even when the real component breaks.
-Verify how the runner calls your test and where each dependency comes from.
-Respect the requested output format. If execution is unavailable, trace the
-call and expected value by hand and leave execution unclaimed.
+Check how the runner collects and invokes the test. Start with one
+complete case. Assert the returned value, error or visible state change
+that distinguishes the wrong behavior. For an in-place operation, inspect
+the caller's object after the call. For a rejected operation, also check
+what must remain unchanged.
 
-When running tests against unchanged behavior, resolve any discrepancy
-between contract and implementation first. Use a disposable fixture or
-mutation runner to vary one behavior at a time. Keep the case fixed and
-confirm the intended assertion fails. If it still passes, check whether the
-input exposes the difference and the assertion observes it. Restore and
-rerun the original. Report untested behavior and surviving faults separately.
+Run the case against the unchanged component when possible. A passing
+regression test can be correct here. If practical, keep the test fixed
+and perturb one behavior in a disposable copy. Confirm the intended
+assertion fails, then rerun the original. If the test still passes, check
+which implementation ran, whether the input exposes the fault and what
+the assertion observes. Report any conflict between code and contract.
 
-## Change behavior
+Deliver exactly the requested format. With no runner, trace the call by
+hand and leave execution unclaimed.
 
-1. Use the project's documented setup and compatible dependencies. Keep
-   caches and environments outside deliverables. Run a focused reproducer
-   before editing. Confirm the intended case failed for the expected reason.
-   For a type contract, verify the diagnostic at the intended call. Separate
-   collection, setup, teardown, skipped cases, expected failures and unrelated
-   diagnostics from behavioral failures. Record any barrier to a baseline.
-2. A missing entrypoint can explain the initial failure. Once it exists,
-   demonstrate a behavioral failure. For example, an unsigned two-byte
-   field must accept 65535 and reject 65536. Testing both catches a repair
-   that simply drops the limit.
-3. Make the smallest maintainable change. Rerun the same input, assertion,
-   configuration and command. If the test needed correction, reestablish
-   the baseline where practical. Refactor with passing checks, then verify
-   affected consumers and required gates. Follow the project's coverage
-   policy and identify gaps even when the suite passes.
+## Changing behavior
 
-## Diagnose unexpected results
+1. Reproduce the defect or missing behavior before editing. Check the
+   failing assertion or diagnostic at the intended call. Resolve unrelated
+   setup, collection and teardown errors separately. If the API is missing,
+   demonstrate the behavioral failure once the call is possible.
+2. Make the smallest change that satisfies the case. Repeat the same
+   command, inputs and assertions. If the test was wrong, correct it and
+   reestablish the baseline where possible.
+3. Refactor with passing checks. Exercise affected callers, run required
+   gates and report failures, skips and gaps in coverage.
 
-- Same surprise before and after a fix? Confirm the runner loaded the
-  changed file or build. Restart test-owned watchers and retry once with
-  an empty test cache. Preserve both observations and reproduce any cache
-  dependency separately.
-- Suite-only failure? Run alone, after the suspected predecessor and in
-  reverse order in fresh processes. Hold inputs constant. Locate leaked
-  state before changing production code. If order is contractual, exercise
-  the sequence in one test. Recheck the failing order after repair.
-- Use deterministic data, exercise real integration boundaries where they
-  matter and identify mocked boundaries. Register cleanup on acquisition
-  so partial setup is covered. For async work, wait for an observable event
-  with a deadline. Release and join owned workers even on assertion failure.
-- Use supported browser selectors and observable conditions. For docs or
-  configuration, verify the example, parser or consuming command. Report
-  commands and outcomes concisely when the output format allows.
+## Unexpected results
+
+- **No change after a fix.** Check the loaded file or build in a fresh
+  process with an empty cache. Keep both observations.
+- **Fails only in the suite.** Replay alone and after the suspected
+  predecessor, then reverse the order. Isolate leaked state. If order is
+  contractual, test the sequence explicitly.
+- **Intermittent failure.** Control inputs and clocks. Wait for an
+  observable event with a deadline. Register cleanup as resources are
+  acquired and join owned workers even on failure.

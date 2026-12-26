@@ -11,3 +11,6 @@ International (CC-BY-SA-4.0), including the license's warranty disclaimer.
 See the packaged `LICENSE` and <https://creativecommons.org/licenses/by-sa/4.0/>.
 
 No upstream endorsement or independent agent efficacy gain is claimed.
+
+The 26 December 2026 revision shortens the generation and replay guidance and
+shows how to check stability when records have equal keys.

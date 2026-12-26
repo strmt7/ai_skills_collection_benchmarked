@@ -98,13 +98,14 @@
       "original_path": "included/improved/skills/verification-loop-shell-status/provenance/original-SKILL.md",
       "original_raw_sha256": "6d4a399d856207297168cc03f3f8c90d4085ff14566bb928af3c97d9a31f2650",
       "overlay_path": "included/improved/skills/verification-loop-shell-status",
-      "overlay_sha256": "9d474f9577a9038f88a2466ece193b51bf1ee151ce92ea41a1b35972a6e012df",
+      "overlay_sha256": "8101b9cc582bf1038bf03d6c985b978fe15a991e4b98095e1b9437fc7546d6f2",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        "NOTICE.md": "6e7fa532e6dc05253979c6ec607087914d5f4c8011e0fee04f4dd9406eb1436e",
-        "SKILL.md": "9d474f9577a9038f88a2466ece193b51bf1ee151ce92ea41a1b35972a6e012df",
+        "NOTICE.md": "2334f3d03916b0a7b12221b09f90b77d3eb16525b67e2e7cbbb085260b1913f4",
+        "SKILL.md": "8101b9cc582bf1038bf03d6c985b978fe15a991e4b98095e1b9437fc7546d6f2",
         "provenance/original-SKILL.md": "6d4a399d856207297168cc03f3f8c90d4085ff14566bb928af3c97d9a31f2650",
-        "references/native-command-status.md": "d6caac29bb75db8e51ac771cf2e45cdce48e530837cb7bc4bf12574af9533ef7"
+        "references/native-command-status.md": "d6caac29bb75db8e51ac771cf2e45cdce48e530837cb7bc4bf12574af9533ef7",
+        "scripts/compare_pytest.py": "08d71b5f83f8b639496a84d9eab51cd5ba2a4c68eb498fb30bebd87cfed8c0d2"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
@@ -117,7 +118,7 @@
       "license_file_sha256": "8b1855650f4439f83e80337656bf960fe5e06e6d8812ea30cae166e613d57304",
       "license_source_sha": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
       "original_path": "included/improved/skills/cover-image-workflow-current/provenance/original-SKILL.md",
-      "original_raw_sha256": "748d1dff560f05c2c0867c13d87e85fdd2cdbb6041970ac6df5db918f8f6024b",
+      "original_raw_sha256": "f5ab67d3ed7b80e1e7ad7dc34175633f28b3acf053f7a4366fc4b76960587fcc",
       "overlay_path": "included/improved/skills/cover-image-workflow-current",
       "overlay_sha256": "edca17b36d3beb0eef5e852f3ed0196a85c40b3217c210a81f5bd7835d265d1d",
       "package_file_sha256": {
@@ -148,7 +149,7 @@
       "license_file_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "license_source_sha": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
       "original_path": "included/improved/skills/webapp-testing-current/provenance/original-SKILL.md",
-      "original_raw_sha256": "4f50750c77f8c7972da336df8ac892943745a3fdbd739c55a8627949839cd340",
+      "original_raw_sha256": "1f77d7de1954dd311fbd319e993f54ce8de4f5855e59289630adb414d9bfdabc",
       "overlay_path": "included/improved/skills/webapp-testing-current",
       "overlay_sha256": "534929ff6b0a102ee079c3e79e646e30491d6f963823895c9342939f933f6fb3",
       "package_file_sha256": {
@@ -173,13 +174,13 @@
       "license_file_sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
       "license_source_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
       "original_path": "included/improved/skills/property-testing-current/provenance/original-SKILL.md",
-      "original_raw_sha256": "e8cd955e7a413f3c14632d166a9544a9c5de99cf6f690c692ac901ebbf336794",
+      "original_raw_sha256": "f482f34ce65ec8801f4ee64c645418c0be9876d19ba8f856a28e0548cd949ebd",
       "overlay_path": "included/improved/skills/property-testing-current",
-      "overlay_sha256": "55f3feabfe19aa0461ec0ae694a40d7efab4ab895fc7972161cf2c50fe0284d2",
+      "overlay_sha256": "530e3b436be893da74a143526bd0d43bbda51ea882c1ce7589e81e7e3339932c",
       "package_file_sha256": {
         "LICENSE": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
-        "NOTICE.md": "b938b0fc0290ff00a0572d7d167edce7e296f0c792544a3e6d349d2036c0aad0",
-        "SKILL.md": "55f3feabfe19aa0461ec0ae694a40d7efab4ab895fc7972161cf2c50fe0284d2",
+        "NOTICE.md": "021a7519fe679467a30f5a44fb72f542bef76db21d8ed505cfd21e1716868833",
+        "SKILL.md": "530e3b436be893da74a143526bd0d43bbda51ea882c1ce7589e81e7e3339932c",
         "provenance/original-SKILL.md": "f482f34ce65ec8801f4ee64c645418c0be9876d19ba8f856a28e0548cd949ebd",
         "references/controls.md": "3d540c4e17b829e61bc26ef2ce44edc7db9821adc344e885d0f200358f22fbaa"
       },
@@ -580,11 +581,11 @@
       "original_path": "included/improved/skills/tdd-workflow-current/provenance/original-SKILL.md",
       "original_raw_sha256": "e9507695657b05f26dd62127f1d6ff58e4015d624df65dd4d7e07f6470317393",
       "overlay_path": "included/improved/skills/tdd-workflow-current",
-      "overlay_sha256": "92bacef60671cb9adaa7bb2e387ccc15f0283ba799980c5ece6cb746212ccb18",
+      "overlay_sha256": "bd0af849cdd53d27a0f1c82d6c79206510a29bd0f474fed67bcc206dbe33f666",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        "NOTICE.md": "70e4436e06d37ad0943b6c2853c107679da39785c9d6808143c4602c7a7265ec",
-        "SKILL.md": "92bacef60671cb9adaa7bb2e387ccc15f0283ba799980c5ece6cb746212ccb18",
+        "NOTICE.md": "6b548114bc31c2aea0ea075732c1681da5a767298b8ed020706de5c48e012617",
+        "SKILL.md": "bd0af849cdd53d27a0f1c82d6c79206510a29bd0f474fed67bcc206dbe33f666",
         "provenance/original-SKILL.md": "e9507695657b05f26dd62127f1d6ff58e4015d624df65dd4d7e07f6470317393"
       },
       "performance_status": "unbenchmarked",
@@ -598,7 +599,7 @@
       "license_file_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
       "license_source_sha": "f49a4e16e68b128803cc2dcea614603632b04eac",
       "original_path": "included/improved/skills/makefile-generator-cpp/provenance/original-SKILL.md",
-      "original_raw_sha256": "e4e4f7968dfd00359897414f4718959459d7e1c2e5a011caf43b455852b33675",
+      "original_raw_sha256": "c0090361f2f9999c81050beb7d65aaf4338094559bd227d944aafbf1500286fe",
       "overlay_path": "included/improved/skills/makefile-generator-cpp",
       "overlay_sha256": "6b6c765bc236a857c70c779983499647e62df7460ff5535322b555c55eaad9eb",
       "package_file_sha256": {
@@ -647,11 +648,11 @@
       "original_path": "included/improved/skills/mutation-testing-current/provenance/original-SKILL.md",
       "original_raw_sha256": "24d6ac24476bd5f554e78dd0f6f73f781d1478b2a220989d78a8dc1283701ac5",
       "overlay_path": "included/improved/skills/mutation-testing-current",
-      "overlay_sha256": "4e64d808afc95941e5e1676a0bea072639fbaa440a0145d2a1f6326b47998ea3",
+      "overlay_sha256": "83a8d20d9bf5e1e48c40a5f0a1a2c607932e295c04f9ea27ad80b3390e82391a",
       "package_file_sha256": {
         "LICENSE": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
-        "NOTICE.md": "4fb45585cda1ed62a1c721d05d080f6dcaea30ca04ca92032019f3c70c7ac3f3",
-        "SKILL.md": "4e64d808afc95941e5e1676a0bea072639fbaa440a0145d2a1f6326b47998ea3",
+        "NOTICE.md": "2f9effced5aa043adfed5b6532062f678abc9b6fa60e26bba73a5a77a03d7cbb",
+        "SKILL.md": "83a8d20d9bf5e1e48c40a5f0a1a2c607932e295c04f9ea27ad80b3390e82391a",
         "provenance/original-SKILL.md": "24d6ac24476bd5f554e78dd0f6f73f781d1478b2a220989d78a8dc1283701ac5",
         "references/providers.md": "b2a5700d4ae48cfca4999471006300893ed4bbc2f4d3ec50d08d64a0fdb902fc"
       },

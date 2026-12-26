@@ -1,7 +1,8 @@
 {
   "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md": {
-    "catalog_sha256": "e4e4f7968dfd00359897414f4718959459d7e1c2e5a011caf43b455852b33675",
+    "catalog_sha256": "c0090361f2f9999c81050beb7d65aaf4338094559bd227d944aafbf1500286fe",
     "final_newlines": 1,
+    "previous_crlf_sha256": "e4e4f7968dfd00359897414f4718959459d7e1c2e5a011caf43b455852b33675",
     "source": "https://github.com/akin-ozer/cc-devops-skills/blob/7fe7595e4512f8ce43dcf956aa5190b96d627dd1/devops-skills-plugin/skills/makefile-generator/SKILL.md",
     "spaces": [
       [
@@ -35,8 +36,9 @@
     "upstream_sha256": "1dd5902d5d3d696dc3bfacc361ba2a0a85404e3fa06a756b8d364468c6a48f2c"
   },
   "anthropics-skills-skills-webapp-testing-skill-md": {
-    "catalog_sha256": "4f50750c77f8c7972da336df8ac892943745a3fdbd739c55a8627949839cd340",
+    "catalog_sha256": "1f77d7de1954dd311fbd319e993f54ce8de4f5855e59289630adb414d9bfdabc",
     "final_newlines": 0,
+    "previous_crlf_sha256": "4f50750c77f8c7972da336df8ac892943745a3fdbd739c55a8627949839cd340",
     "source": "https://github.com/anthropics/skills/blob/2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c/skills/webapp-testing/SKILL.md",
     "spaces": [
       [
@@ -280,8 +282,9 @@
     "upstream_sha256": "f0a4f37df3e8e7ed9645e947c08470fd78483f18b9587ae8cd20720022110781"
   },
   "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md": {
-    "catalog_sha256": "e8cd955e7a413f3c14632d166a9544a9c5de99cf6f690c692ac901ebbf336794",
+    "catalog_sha256": "f482f34ce65ec8801f4ee64c645418c0be9876d19ba8f856a28e0548cd949ebd",
     "final_newlines": 1,
+    "previous_crlf_sha256": "e8cd955e7a413f3c14632d166a9544a9c5de99cf6f690c692ac901ebbf336794",
     "source": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/property-based-testing/skills/property-based-testing/SKILL.md",
     "spaces": [],
     "upstream_bytes": 6084,
@@ -352,8 +355,9 @@
     "upstream_sha256": "e10842ca76aed8eaf3990f34e2d99934ea5bc756a062568993558e804b42695c"
   },
   "varnan-tech-opendirectory-packages-cli-skills-blog-cover-image-cli-skill-md": {
-    "catalog_sha256": "748d1dff560f05c2c0867c13d87e85fdd2cdbb6041970ac6df5db918f8f6024b",
+    "catalog_sha256": "f5ab67d3ed7b80e1e7ad7dc34175633f28b3acf053f7a4366fc4b76960587fcc",
     "final_newlines": 2,
+    "previous_crlf_sha256": "748d1dff560f05c2c0867c13d87e85fdd2cdbb6041970ac6df5db918f8f6024b",
     "source": "https://github.com/Varnan-Tech/opendirectory/blob/bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4/packages/cli/skills/blog-cover-image-cli/SKILL.md",
     "spaces": [],
     "upstream_bytes": 119,

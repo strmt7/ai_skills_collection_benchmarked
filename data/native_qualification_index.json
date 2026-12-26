@@ -76,7 +76,6 @@
         "sha256": "cf7199c7f54ddea8bb80fc165c8b1a6852233e28a0ece9f19e7479c2f3b9b941"
       },
       "sources": [
-        "included/improved/skills/tdd-workflow-current/NOTICE.md",
         "included/improved/skills/tdd-workflow-current/provenance/original-SKILL.md"
       ]
     },
@@ -132,8 +131,7 @@
         "benchmarks/dependency-regressions/webapp_managed_service_fixture.py",
         "included/improved/skills/webapp-testing-current/assets/playwright.config.cjs",
         "included/improved/skills/webapp-testing-current/assets/preview-health.spec.cjs",
-        "included/improved/skills/webapp-testing-current/LICENSE",
-        "included/improved/skills/webapp-testing-current/provenance/original-SKILL.md"
+        "included/improved/skills/webapp-testing-current/LICENSE"
       ]
     },
     {
@@ -231,7 +229,6 @@
         "included/improved/skills/e2e-testing-current/NOTICE.md",
         "included/improved/skills/e2e-testing-current/provenance/original-SKILL.md",
         "included/improved/skills/eval-harness-integrity/provenance/original-SKILL.md",
-        "included/improved/skills/verification-loop-shell-status/NOTICE.md",
         "included/improved/skills/verification-loop-shell-status/provenance/original-SKILL.md",
         "included/improved/skills/verification-loop-shell-status/references/native-command-status.md"
       ]
@@ -2039,16 +2036,6 @@
       ]
     },
     {
-      "id": "pytest-fresh-imports",
-      "review": {
-        "path": "artifacts/research/2026-12-18/pytest-fresh-imports/review.json",
-        "sha256": "6b19651a7f405387136593afc9b554598be563e0954c005be22cabcd28f48b99"
-      },
-      "sources": [
-        "included/improved/skills/verification-loop-shell-status/SKILL.md"
-      ]
-    },
-    {
       "id": "upstream-pin-selection",
       "review": {
         "path": "artifacts/research/2026-12-18/upstream-pin-selection/review.json",
@@ -2071,16 +2058,6 @@
       "sources": [
         "tests/test_trial_protocol.py",
         "tools/_trial_collection_policy.py"
-      ]
-    },
-    {
-      "id": "test-isolation",
-      "review": {
-        "path": "artifacts/research/2026-12-18/test-isolation/review.json",
-        "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908"
-      },
-      "sources": [
-        "included/improved/skills/mutation-testing-current/SKILL.md"
       ]
     },
     {
@@ -2442,17 +2419,6 @@
       ]
     },
     {
-      "id": "source-recovery",
-      "review": {
-        "path": "artifacts/research/2026-12-20/source-recovery/review.json",
-        "sha256": "40b1121baad111c91b6074980c8b6a3b3043ca0481f4d25980ef78278f63a9b8"
-      },
-      "sources": [
-        "data/package_recovery.json",
-        "tools/_package_recovery.py"
-      ]
-    },
-    {
       "id": "gitlab-fresh-grading",
       "review": {
         "path": "artifacts/research/2026-12-20/gitlab-fresh-grading/review.json",
@@ -2603,8 +2569,6 @@
         "sha256": "422a40ba3627ac6a8b13a6b581b914dbbe2b0d92f72ce5d0628e903e5cbf0736"
       },
       "sources": [
-        "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
-        "included/improved/skills/property-testing-current/SKILL.md",
         "included/improved/skills/property-testing-current/references/controls.md",
         "tests/test_property_oracle_optimization.py"
       ]
@@ -4961,7 +4925,6 @@
         "sha256": "90b4a8312f3edb23381eec5b868b4d9d6a756db52a74f8357a753edd20c9e676"
       },
       "sources": [
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
         "docs/agent-trial-protocol.md",
         "docs/research-skillsbench-native.md",
         "tools/verify_skill_intervention.py"
@@ -4976,7 +4939,6 @@
       "sources": [
         "AGENTS.md",
         "docs/development.md",
-        "included/improved/skills/tdd-workflow-current/SKILL.md",
         "tests/test_collect_testeval_reply.py",
         "tests/test_improved_skills.py",
         "tools/validate_improved_skills.py"
@@ -5002,7 +4964,6 @@
         "sha256": "a903470e10f2b1acedd6990fa709ecef5df7f359f74e5b558c5bd2e254bbb30d"
       },
       "sources": [
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "tests/test_observe_testeval_reference.py",
         "tests/test_summarize_testeval_pilot.py",
         "tools/summarize_testeval_pilot.py"
@@ -5015,7 +4976,6 @@
         "sha256": "66c17ce0cb0813e78caa20a160c12475f92bfb27d6426c99a90dd7b44a5c9bfe"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "docs/recognized-skill-benchmarks.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
@@ -5078,10 +5038,8 @@
       },
       "sources": [
         "artifacts/research/2026-12-18/focused-retrieval/verify.py",
-        "docs/installation.md",
         "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
-        "tests/test_package_skills.py",
         "tools/_installed_search.py",
         "tools/_package_library.py",
         "tools/_package_search.py",
@@ -5132,12 +5090,46 @@
         "sha256": "563bc3bba03c284ac0dcf847f5e76a563deafe918414cab603898b89ad0e7b06"
       },
       "sources": [
-        "docs/development-status.md",
         "docs/testeval-reference-feedback.md",
         "tests/test_grade_testeval_workspace.py",
         "tools/grade_testeval_workspace.py"
       ]
+    },
+    {
+      "id": "testing-guidance",
+      "review": {
+        "path": "artifacts/research/2026-12-26/testing-guidance/review.json",
+        "sha256": "cfacd5da74d436af573d0f55715829482ec9778e7480f449e0071ec81f655c91"
+      },
+      "sources": [
+        "artifacts/research/2026-12-26/testing-guidance/controls.json",
+        "artifacts/research/2026-12-26/testing-guidance/originals.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
+        "data/package_recovery.json",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "included/improved/skills/cover-image-workflow-current/provenance/original-SKILL.md",
+        "included/improved/skills/makefile-generator-cpp/provenance/original-SKILL.md",
+        "included/improved/skills/mutation-testing-current/NOTICE.md",
+        "included/improved/skills/mutation-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/NOTICE.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/provenance/original-SKILL.md",
+        "included/improved/skills/tdd-workflow-current/NOTICE.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/NOTICE.md",
+        "included/improved/skills/verification-loop-shell-status/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+        "included/improved/skills/webapp-testing-current/provenance/original-SKILL.md",
+        "tests/test_package_skills.py",
+        "tests/test_pytest_inventory_skill.py",
+        "tools/_package_recovery.py"
+      ]
     }
   ],
-  "history_sha256": "543dd8d9681b6d0d568322e696f906aa1133a2de60634c4a750e348ce1c6724b"
+  "history_sha256": "505c908e7d9da32ff75353de7989b65d438465ffa65fbfcf62251ebd961d9a48"
 }

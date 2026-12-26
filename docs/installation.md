@@ -684,6 +684,9 @@ The same command works offline with linked, inline and library maintained ZIPs.
 It checks the package, source URL and catalog bytes, then restores only reviewed
 spacing and line endings. It writes the file only when the byte count, SHA-256
 and Git blob ID match the pinned upstream file. The ZIP stays unchanged.
+For an older ZIP with Windows line endings, recovery accepts only a recorded
+earlier digest and verifies the LF copy against the current digest. The
+receipt identifies the bytes in your ZIP.
 
 Check the [supported IDs and revisions](../data/package_recovery.json) before
 running recovery. An exact copy needs no recovery. Read its `source_entrypoint`

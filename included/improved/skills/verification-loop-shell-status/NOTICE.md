@@ -17,3 +17,6 @@ remains preserved for its historical manifest.
 On 25 November 2026, the maintained guidance was reviewed against the current
 locked source and newly qualified native controls. Earlier evidence remains
 associated with the exact historical revisions it tested.
+
+The 26 December 2026 revision adds a local pytest JUnit inventory comparison
+and distinguishes case retention, native runner status and delivery evidence.

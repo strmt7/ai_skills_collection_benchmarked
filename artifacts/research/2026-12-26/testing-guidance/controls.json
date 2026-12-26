@@ -1,0 +1,134 @@
+{
+  "previous_revision": "adcd3f3d0e9e4455593e4badb7edf1d2fb42064c",
+  "scope": "Instruction bytes and functional checks. No new model runs or estimates of effectiveness. Byte counts cover the maintained SKILL.md files only.",
+  "guides": [
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "previous_bytes": 4060,
+      "current_bytes": 2853
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
+      "previous_bytes": 4806,
+      "current_bytes": 3384
+    },
+    {
+      "path": "included/improved/skills/mutation-testing-current/SKILL.md",
+      "previous_bytes": 3945,
+      "current_bytes": 2730
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/SKILL.md",
+      "previous_bytes": 6318,
+      "current_bytes": 3661
+    }
+  ],
+  "pytest_comparison": {
+    "runtime": "CPython 3.14.11, pytest 9.2.0, defusedxml 0.7.1",
+    "method": "Compared each single-suite pytest JUnit report with the initial five cases, including one skip. Replacing a passing case preserved all totals. A non-strict XPASS still appeared as a pass. A failure followed by a teardown error on the same case and an empty collection are unsupported.",
+    "outcomes": {
+      "original": {
+        "status": "retained",
+        "issues": {},
+        "added": 0
+      },
+      "substitution": {
+        "status": "review",
+        "issues": {
+          "missing": 1
+        },
+        "added": 1
+      },
+      "skip": {
+        "status": "review",
+        "issues": {
+          "new_or_changed_skip": 1
+        },
+        "added": 0
+      },
+      "xfail": {
+        "status": "review",
+        "issues": {
+          "new_or_changed_skip": 1
+        },
+        "added": 0
+      },
+      "abort": {
+        "status": "review",
+        "issues": {
+          "error": 1
+        },
+        "added": 0
+      },
+      "fail": {
+        "status": "review",
+        "issues": {
+          "failure": 1
+        },
+        "added": 0
+      },
+      "unskip": {
+        "status": "retained",
+        "issues": {},
+        "added": 0
+      },
+      "xpass": {
+        "status": "retained",
+        "issues": {},
+        "added": 0
+      },
+      "multi": {
+        "status": "invalid",
+        "issues": {},
+        "added": null
+      },
+      "none": {
+        "status": "invalid",
+        "issues": {},
+        "added": null
+      }
+    },
+    "testeval_replay": {
+      "scope": "Compared the public and sealed reference reports from the 12 prior TestEval controller checks. Identities and outcomes agreed in every pair. The four failing cases required review. Four earlier failures also retained their identities after revision. Passing without calling the target was indistinguishable from a genuine pass in XML.",
+      "pairs": {
+        "review": 4,
+        "retained": 8
+      },
+      "revised": 4
+    }
+  },
+  "assertion_check": {
+    "runtime": "CPython 3.14.11, pytest 9.2.0, Hypothesis 6.173.3",
+    "method": "Generate signed millisecond offsets m = 60000*q + r with q from -5 to 5 and r in {0, 1, 30001, 59999}. Run each combination separately with derandomize enabled, no database, no deadline and max_examples=30. An exit status of 1 means the assertion detected a fault.",
+    "implementations": {
+      "control": "m // 60000",
+      "truncate": "int(m / 60000)",
+      "off_by_one": "(m - 1) // 60000",
+      "round": "round(m / 60000)"
+    },
+    "checks": {
+      "type": "type(actual) is int",
+      "near": "abs(m - actual * 60000) <= 60000",
+      "floor": "60000 * actual <= m < 60000 * (actual + 1)",
+      "replaced": "Check the interval using m // 60000 in place of the returned value."
+    },
+    "pytest_exit_status": {
+      "type-control": 0,
+      "type-truncate": 0,
+      "type-off_by_one": 0,
+      "type-round": 0,
+      "near-control": 0,
+      "near-truncate": 0,
+      "near-off_by_one": 0,
+      "near-round": 0,
+      "floor-control": 0,
+      "floor-truncate": 1,
+      "floor-off_by_one": 1,
+      "floor-round": 1,
+      "replaced-control": 0,
+      "replaced-truncate": 0,
+      "replaced-off_by_one": 0,
+      "replaced-round": 0
+    }
+  }
+}

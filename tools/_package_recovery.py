@@ -51,7 +51,11 @@ def recover(archive: zipfile.ZipFile, skills: list[dict[str, Any]], identifier: 
     if archive.getinfo(skill["source_entrypoint"]).file_size > MAX_DOCUMENT:
         raise ValueError("Source exceeds the Markdown size limit")
     original = archive.read(skill["source_entrypoint"])
-    if hashlib.sha256(original).hexdigest() != record["catalog_sha256"]:
+    digest = hashlib.sha256(original).hexdigest()
+    if digest != record["catalog_sha256"] and (
+        digest != record.get("previous_crlf_sha256")
+        or hashlib.sha256(original.replace(b"\r\n", b"\n")).hexdigest() != record["catalog_sha256"]
+    ):
         raise ValueError("Preserved source differs from the reviewed catalog copy")
 
     restored = _restore(original, record)
@@ -62,4 +66,5 @@ def recover(archive: zipfile.ZipFile, skills: list[dict[str, Any]], identifier: 
         or blob.hexdigest() != record["upstream_git_blob"]
     ):
         raise ValueError("Recovered Markdown differs from the pinned upstream file")
-    return restored, {key: record[key] for key in ("source", "catalog_sha256", "upstream_sha256", "upstream_git_blob")}
+    receipt = {key: record[key] for key in ("source", "upstream_sha256", "upstream_git_blob")}
+    return restored, {**receipt, "catalog_sha256": digest}

@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "adcd3f3d0e9e4455593e4badb7edf1d2fb42064c",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-26/testing-guidance/controls.json",
+      "sha256": "c637ef5a938a0a595273f6392163efc51aa6de74fb735792e3885216a4b4353b"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/testing-guidance/originals.json",
+      "sha256": "c4a5a0b00ed3192ea592bdc03aa8b4164374b04511706b742ef218a19eb063d1"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "c31992ab3bdd7c3c86e977ac6723f003bf3da82294f36b7767c67d8149619012"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "4963d75de8cdc89cb2d65679633ad5e0110a8babac6cb95a24537c326fd707e2"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+      "sha256": "33b4fc4026c387a3826336ae529592b18f2cd14fcbfc7bbc5b3a8d640e7c4446"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
+      "sha256": "b09fafda8bebe1c8414d2603b9eb50f3dc42a0903dbb8cba3f59270da004d7e4"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
+      "sha256": "ea40f98753d6bfdbb987f5704e76f9078f9ee7134f7165e1f1b97e6497b79dd9"
+    },
+    {
+      "path": "data/package_recovery.json",
+      "sha256": "5fef4d2cd5ee85a8d800fb54632036790dc05844d1b36ce3587ba8c82db51311"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "69b3964e289a48275655d74874a18006789258a1fb03856bb121b56c355cea3d"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "89961d8a6cd4bdac3ec69a8d435824faa328e380de0acb2ff30119f4d3abe55e"
+    },
+    {
+      "path": "included/improved/skills/cover-image-workflow-current/provenance/original-SKILL.md",
+      "sha256": "f5ab67d3ed7b80e1e7ad7dc34175633f28b3acf053f7a4366fc4b76960587fcc"
+    },
+    {
+      "path": "included/improved/skills/makefile-generator-cpp/provenance/original-SKILL.md",
+      "sha256": "c0090361f2f9999c81050beb7d65aaf4338094559bd227d944aafbf1500286fe"
+    },
+    {
+      "path": "included/improved/skills/mutation-testing-current/NOTICE.md",
+      "sha256": "2f9effced5aa043adfed5b6532062f678abc9b6fa60e26bba73a5a77a03d7cbb"
+    },
+    {
+      "path": "included/improved/skills/mutation-testing-current/SKILL.md",
+      "sha256": "83a8d20d9bf5e1e48c40a5f0a1a2c607932e295c04f9ea27ad80b3390e82391a"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/NOTICE.md",
+      "sha256": "021a7519fe679467a30f5a44fb72f542bef76db21d8ed505cfd21e1716868833"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/SKILL.md",
+      "sha256": "530e3b436be893da74a143526bd0d43bbda51ea882c1ce7589e81e7e3339932c"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/provenance/original-SKILL.md",
+      "sha256": "f482f34ce65ec8801f4ee64c645418c0be9876d19ba8f856a28e0548cd949ebd"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
+      "sha256": "6b548114bc31c2aea0ea075732c1681da5a767298b8ed020706de5c48e012617"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "sha256": "bd0af849cdd53d27a0f1c82d6c79206510a29bd0f474fed67bcc206dbe33f666"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/NOTICE.md",
+      "sha256": "2334f3d03916b0a7b12221b09f90b77d3eb16525b67e2e7cbbb085260b1913f4"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
+      "sha256": "8101b9cc582bf1038bf03d6c985b978fe15a991e4b98095e1b9437fc7546d6f2"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+      "sha256": "08d71b5f83f8b639496a84d9eab51cd5ba2a4c68eb498fb30bebd87cfed8c0d2"
+    },
+    {
+      "path": "included/improved/skills/webapp-testing-current/provenance/original-SKILL.md",
+      "sha256": "1f77d7de1954dd311fbd319e993f54ce8de4f5855e59289630adb414d9bfdabc"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "bee29804670262ae8ce8646bec55cbe34293afdf4029698535cf71ef2f4c62cd"
+    },
+    {
+      "path": "tests/test_pytest_inventory_skill.py",
+      "sha256": "31d8032d408ae8a5e9a9a7170048b0ac987c13e8a6fed49c1b7cfadac3113307"
+    },
+    {
+      "path": "tools/_package_recovery.py",
+      "sha256": "06c25b6e2a39dc3ee578fd737828f35ed374b709fdc97774b5a6435412598ca1"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Four experimental testing guides, an optional pytest report comparison and provenance checks. Existing model results describe earlier guides. These checks do not establish an improvement over either model baseline.",
+  "checks": [
+    "Compared all four guide sizes and checked their format. The complete pytest, assertion and prior TestEval report controls are in controls.json.",
+    "Verified ten Git blobs against the upstream commits and catalog transformations. Four saved files used CRLF. Only their line endings changed. The seven exact matches and three catalog transformations are identified in originals.json.",
+    "The first Linux run after the line-ending correction caught a mismatch in recovery records. Retained the previous digests for older archives. Rebuilt, installed and verified linked, inline and library packages at the parent revision. Each restored all four upstream files byte for byte. Tests reject mixed endings.",
+    "Checked all seven changed packages in direct, inline and library layouts and the full library of 126 portable packages. The two checkout-only skills remain excluded from portable export.",
+    "The focused suites for package delivery, maintained skills, test-driven development, mutation analysis, property checks and pytest inventory passed 364 tests on Linux and 362 on Windows, with two POSIX-only tests skipped on Windows. The eight type-check configurations covered 547 files."
+  ]
+}

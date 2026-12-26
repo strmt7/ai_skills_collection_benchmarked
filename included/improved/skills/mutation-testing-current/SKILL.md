@@ -1,65 +1,58 @@
 ---
 name: mutation-testing-current
-description: Use mutation testing to find faults that existing tests miss. Change one operator or expression at a time, investigate surviving mutants, strengthen assertions and interpret the mutation score.
+description: Evaluate a test suite by changing production behavior one fault at a time. Investigate surviving mutants, strengthen assertions and interpret mutation reports.
 license: CC-BY-SA-4.0
-compatibility: StrykerJS 10.1.1 is qualified for a scoped Node.js command-runner campaign on Windows x64. Check the release and platform for other providers and runners.
 metadata:
   source: trailofbits/skills
+  source-commit: e8cc5baf9329ccb491bfa200e82eacbac83b1ead
   revision-status: experimental-unbenchmarked
 ---
 
-# Mutation testing that measures test behavior
+# Mutation testing
 
-1. Identify the behavior the suite is meant to enforce. Record the source
-   revision, test runner, focused target files, and requested environment.
-   Exclude tests, generated code, and third-party files from mutation targets.
-   Run the unchanged reference and retain its exit status and output.
-2. Select a tool for the language, runner, and platform. Pin the exact
-   version through the project's documented dependency setup. Inspect the
-   effective configuration and actual target inventory. See
-   [provider checks](references/providers.md) for Mewt, Muton, and StrykerJS.
-3. Use a disposable copy with bounded time, output, storage, and processes.
-   Keep the original source and prior results recoverable. Measure a small
-   representative sample, including recompilation and setup costs, before
-   estimating the whole campaign. Retain the measured range and its limits.
-4. Verify that an assertion catches an independently specified wrong outcome.
-   A deliberately weakened test or a known uncovered branch can verify the
-   tool produces a survivor. A failing unchanged suite invalidates the
-   campaign. Preserve timeouts, test-runner errors, and incomplete attempts.
-5. Classify survivors against the actual behavior or contract. A change can
-   be equivalent within the supported domain, unreachable, uncovered, or
-   accepted by an assertion. Reproduce any test improvement with both the
-   unchanged reference and the changed behavior. Preserve unresolved cases.
-6. Save the effective configuration, native results, attempted scope, wall
-   time, and source identities. Check original bytes after the campaign and
-   confirm the tool and runner stopped. Preserve the result before purging
-   its database or expanding scope.
+Start with the unmodified suite. Record the source revision, command,
+configuration and observed cases. Resolve a failing baseline before
+attributing any failure to a mutant.
 
-If a failure depends on which tests ran first, replay the selected cases
-on unchanged code with the same order, seed and worker settings. A failure
-that follows the order on unchanged code cannot establish detection. Preserve
-the original tool result and mark the comparison inconclusive. When a tool
-selects a subset, compare that subset against itself on both versions.
-For a surviving in-place mutation, check that the expected value and the
-result do not share the very object the mutation changes.
+## Calibrate the run
 
-Report the tool's score and its documented denominator alongside raw counts.
-Distinguish detected, survived, equivalent where justified, timed out,
-invalid, skipped, and unexecuted outcomes. Compare results only when the
-source, operator set, filters, and denominator are comparable. If a targeted
-phase precedes a broader suite, preserve the first phase and predeclare how
-the second will handle skipped, timed-out, and other unresolved changes.
+- Check the language, runner and platform. Pin a compatible tool and
+  inspect its effective target list. Exclude tests, generated code and
+  dependencies. See [provider checks](references/providers.md) for
+  Mewt, Muton and StrykerJS. The StrykerJS 10.1.1 control covered only
+  the Node.js command runner on Windows x64. Verify other environments.
+- Work in a disposable copy. Bound time, output, storage and processes.
+  Sample representative changes, including compilation and setup, before
+  estimating wider costs.
+- Confirm an assertion detects a known wrong result. Check that the tool
+  can also report a survivor using a deliberately weak test in the copy.
+  Keep native results and timeouts.
 
-## Work through a survivor
+## Explain one result
 
-Suppose a two-byte field accepts integer values from 0 through 65535.
-Replacing `value <= 65535` with `value < 65535` changes the result only at
-65535. A suite that exercises the branch with 65534 can still pass. Drive
-65535 through the public interface and verify the accepted result. If the
-mutant still passes, check that the runner loaded the changed code and
-that the assertion observed the result. By contrast, `value < 65536` is
-equivalent on this integer domain when the arithmetic can represent both
-constants. Do not extend the domain just to kill it.
+Follow the first point where the original and changed behavior diverge.
 
-Summarize what the tests now distinguish, any limitations and the next
-useful check.
+1. Did the selected test load the changed build and reach the expression?
+2. Did its inputs make the change matter? Replacing `x <= 8` with `x < 8`
+   changes acceptance at 8. On an integer domain, `x < 9` can be equivalent.
+   Establish the supported domain before declaring equivalence.
+3. Did the difference reach an observable return value, error or side
+   effect? Snapshot expected state before in-place changes.
+4. Would the assertion reject that difference? Add the smallest witness.
+   Run the same case on both builds and check why it failed.
+
+For subset selection or order-sensitive failures, reproduce the exact
+cases, order, seed and worker settings on unchanged code. A failure there
+leaves detection unresolved. Preserve the tool's classification separately.
+
+## Compare campaigns
+
+Match source, operators, filters and denominator. Compare detected faults
+by location and change. Equal scores can hide a lost regression. Keep the
+original score and counts for detected, surviving, uncovered, equivalent,
+timed out, invalid, skipped and unexecuted changes as applicable. Explain
+how the provider counts each status. Decide how to handle unresolved
+cases before a wider run.
+
+Save configuration, identities, native reports, elapsed time and open
+questions before clearing state. Verify original bytes and worker cleanup.

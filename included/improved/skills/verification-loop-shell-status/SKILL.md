@@ -1,6 +1,6 @@
 ---
 name: verification-loop-shell-status
-description: Review a change before merge or delivery. Choose verification checks for affected callers, run the project’s required commands and confirm CI results, shell exit status and the installed artifact.
+description: Verify a change before delivery. Check affected callers, actual test outcomes, shell and CI status, installed artifacts and the revision that reached users.
 license: MIT
 metadata:
   source: affaan-m/everything-claude-code
@@ -10,83 +10,61 @@ metadata:
 
 # Verify a change
 
-Read the repository instructions, manifests and relevant CI. Identify the
-requested behavior, affected callers, supported environments and required checks.
-Resolve the intended base from live source control. Preserve unrelated changes.
+Identify the intended base, changed behavior, affected callers and required
+gates from the request, instructions, manifests and CI. Include generated
+outputs, staged and unstaged edits and relevant untracked files. Preserve
+unrelated work.
 
-## Choose checks that expose the defect
+## Start with the claim
 
-- Define observable outcomes, boundaries and plausible wrong results. For a
-  bug, reproduce the failure when practical and keep the focused case after
-  the repair.
-- Use the project's declared runner, dependencies, commands and configuration.
-  Start with the affected behavior, then cover direct consumers and required
-  broader gates. For runtime claims, verify the built or installed artifact
-  those consumers use. Separate syntax checks, focused behavior and full-scope
-  verification.
-- Follow the project's coverage policy and inspect unexercised behavior.
-  Qualify tests through their real assertions and case reports. A reported
-  coverage percentage alone leaves assertion correctness unresolved.
+Reproduce the defect when practical. Name the outcome that distinguishes
+a repair from a plausible wrong result. Use the project's runner and
+configuration. Check the focused behavior, direct consumers and required
+wider gates. Inspect uncovered paths and the assertions protecting them.
+A syntax check or a coverage number cannot establish a runtime claim.
 
-## Preserve actual results
+Record the revision, environment, command, status and evidence before
+showing excerpts. For pipelines or wrappers, [check arguments and exit
+propagation](references/native-command-status.md). Verify the payload
+and diagnostic callers receive. Keep raw logs private. Preserve failed
+attempts and retry only for a stated reason.
 
-Run the required executable with the intended arguments. Capture its complete
-bounded output and exit status before showing excerpts. For a shell pipeline
-or output wrapper, [verify argument and exit propagation](references/native-command-status.md).
-Check that callers receive the return status, structured payload and failure
-diagnostic they depend on.
+## Check what actually ran
 
-Record the command, tool/runtime, input revision, intended case IDs, outcome and
-retained evidence. Confirm the failure phase and actual diagnostic. Distinguish
-assertion failures from setup, timeouts, aborts, skips and unavailable checks.
-Retain the first failure when a corrected invocation later passes. Retry when
-evidence identifies a transient failure or an input to correct.
+Compare case identities and outcomes. A new passing test can hide a lost
+regression in the totals. Separate assertion failures from setup errors,
+timeouts, skips and work never started.
 
-## Verify cleanup when a command starts other work
+For two single-suite pytest JUnit reports from the same scope, optionally
+run [the report comparison](scripts/compare_pytest.py) from this skill's
+directory. Use an isolated environment with Python 3.11+ and defusedxml,
+or let uv resolve the inline dependency.
 
-For a job that starts a service, container, or remote task, record its
-owned identifier before testing cancellation. In a disposable environment,
-confirm the work is active, then interrupt the caller. Check the caller and
-the actual worker separately. A wrapper can exit while the worker keeps
-writing. Query the owning runtime until the agreed deadline. Match process
-IDs with start times when IDs can be reused.
+```sh
+uv run --no-project --script scripts/compare_pytest.py before.xml after.xml
+```
 
-For example, interrupt an export after the first chunk. Verify the writer
-stopped, partial output stayed unpublished, and an unrelated export kept
-running. Record automatic cleanup separately from any recovery you had to
-perform. Keep the interruption visible even if a fresh export succeeds.
+Exit 1 requests review of missing cases, failures, errors, changed skips
+or no reported pass. Exit 2 means invalid or unsupported input, including
+duplicate identities or reports over 16 MiB. Exit 0 means the inventory
+check passed. Inspect unchanged skips, renamed cases and native runner
+status separately. A non-strict unexpected pass can look like a pass in
+XML. Case names can contain private inputs. Use `--show-cases 5` only locally.
 
-## Check and report the delivered scope
+## Match the environment to the claim
 
-Review staged and unstaged changes, generated outputs and relevant untracked
-files. Validate source identities and rerun affected checks after input changes.
-Keep required gates visible, honor authorized scope, and verify hosted results
-against the delivered commit. Keep credential-bearing logs private.
+- **Installed behavior.** Reproduce from outside the checkout. Check the
+  path, version and backend loaded before rebuilding. For Python, retry
+  with a fresh process and empty bytecode cache. `-B` still permits reads.
+- **Parity.** Run each build in its own process with independent inputs.
+  Verify the reference digest before and after. Compare results, errors
+  and input mutation. Check for fallback implementations.
+- **Cancellation.** Identify the owned worker by runtime ID or PID and
+  start time. Interrupt an active disposable job. Verify the caller and
+  worker both stopped by the deadline, partial output stayed unpublished
+  and unrelated work continued. Record manual recovery separately.
+- **Delivery.** Rerun affected checks after edits. Match CI to the final
+  commit. For an authorized deployment check, verify the live version
+  and behavior independently. Keep local-only tasks local.
 
-When a reported failure occurs only after installation, repeat one
-discriminating case from outside the checkout. Record the path and version
-actually loaded, compare them with the intended build and check the same
-observable result. A clean rebuild can mask a stale package. Preserve the
-original observation before replacing it.
-
-For a Python rerun after an in-place replacement, a matching path alone
-is weak evidence. Compare the loaded behavior in a fresh process with
-a new, empty bytecode cache. `-B` prevents writes but permits reads. If
-the two runs differ, record both outcomes and preserve the original cache
-until the discrepancy is explained.
-
-For reference comparisons, run each build in a separate process with its
-own copy of the input. Verify the reference digest before and after the
-run. Compare results, raised errors and changes to inputs independently.
-If a wrapper can fall back to another implementation, demonstrate which
-backend executed before claiming native parity.
-
-When acceptance depends on a deployed environment, check the intended
-version there within the authorized scope. Record the target, observed
-version, behavior and evidence separately from build and CI results.
-If the target was unavailable or ran an older version, identify the
-missing check. A successful response from an earlier deployment leaves
-the proposed change unverified.
-
-Lead with the resulting behavior, the checks that ran and any unmet
-acceptance criteria. Keep local-only tasks local.
+Lead with the behavior verified, failures and remaining acceptance gaps.

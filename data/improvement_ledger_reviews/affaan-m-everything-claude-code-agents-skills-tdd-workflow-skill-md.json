@@ -20,7 +20,7 @@
         },
         {
           "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
-          "sha256": "92bacef60671cb9adaa7bb2e387ccc15f0283ba799980c5ece6cb746212ccb18"
+          "sha256": "bd0af849cdd53d27a0f1c82d6c79206510a29bd0f474fed67bcc206dbe33f666"
         },
         {
           "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
@@ -41,6 +41,10 @@
         {
           "path": "artifacts/research/2026-12-18/test-isolation/review.json",
           "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/testing-guidance/controls.json",
+          "sha256": "c637ef5a938a0a595273f6392163efc51aa6de74fb735792e3885216a4b4353b"
         }
       ],
       "disposition": "Separate tests of existing behavior from changes to production code. Check how the real component reaches the test and how the runner supplies its inputs. Keep assertions independent of the implementation and verify that the intended failure is observable."

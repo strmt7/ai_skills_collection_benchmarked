@@ -544,6 +544,7 @@
         "docs/installation.md",
         "included/improved/skills/webapp-testing-current/NOTICE.md",
         "included/improved/skills/webapp-testing-current/SKILL.md",
+        "included/improved/skills/webapp-testing-current/provenance/original-SKILL.md",
         "included/improved/skills/webapp-testing-current/references/controls.md",
         "included/improved/skills/webapp-testing-current/references/playwright-managed-server.md"
       ]
@@ -646,6 +647,7 @@
         "docs/benchmark-execution-plan.md",
         "included/improved/skills/e2e-testing-current/SKILL.md",
         "included/improved/skills/eval-harness-integrity/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/NOTICE.md",
         "included/improved/skills/verification-loop-shell-status/SKILL.md",
         "tests/test_deterministic_writes.py",
         "tests/test_select_testeval_tasks.py",
@@ -697,6 +699,7 @@
         "sha256": "cf7199c7f54ddea8bb80fc165c8b1a6852233e28a0ece9f19e7479c2f3b9b941"
       },
       "superseded_sources": [
+        "included/improved/skills/tdd-workflow-current/NOTICE.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md"
       ]
     },
@@ -4644,6 +4647,7 @@
         "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
         "included/improved/skills/pytest-split-coverage/SKILL.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/SKILL.md",
         "tests/test_skill_contract_examples.py"
       ]
     },
@@ -4795,6 +4799,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "included/improved/skills/mutation-testing-current/SKILL.md",
         "included/improved/skills/property-testing-current/SKILL.md",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md"
@@ -5868,8 +5873,10 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/package_recovery.json",
         "docs/installation.md",
         "tests/test_package_skills.py",
+        "tools/_package_recovery.py",
         "tools/package_skills.py"
       ]
     },
@@ -6168,6 +6175,8 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
+        "included/improved/skills/property-testing-current/SKILL.md",
         "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_skills.py"
@@ -8301,6 +8310,7 @@
       },
       "superseded_sources": [
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
         "docs/development-status.md",
         "tests/test_improved_skills.py",
         "tools/validate_improved_skills.py"
@@ -8315,6 +8325,7 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "docs/recognized-skill-benchmarks.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
         "tests/test_summarize_testeval_pilot.py",
         "tools/collect_testeval_reply.py",
         "tools/summarize_testeval_pilot.py"
@@ -8340,6 +8351,7 @@
         "sha256": "a903470e10f2b1acedd6990fa709ecef5df7f359f74e5b558c5bd2e254bbb30d"
       },
       "superseded_sources": [
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "docs/development-status.md",
         "docs/recognized-skill-benchmarks.md",
         "docs/testeval-reference-feedback.md",
@@ -8353,6 +8365,7 @@
         "sha256": "66c17ce0cb0813e78caa20a160c12475f92bfb27d6426c99a90dd7b44a5c9bfe"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/development-status.md",
         "docs/evalplus.md",
         "tests/test_evalplus_pilot.py",
@@ -8401,6 +8414,25 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/testeval-reference-feedback.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/portable-task-search/review.json",
+        "sha256": "3e4eefce36b64e2ea7a20cc12b5588b0d251f46d16249715394a49159af12e72"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/testeval-sealed-workspace/review.json",
+        "sha256": "563bc3bba03c284ac0dcf847f5e76a563deafe918414cab603898b89ad0e7b06"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ]

@@ -5,3 +5,7 @@ Adapted from the MIT-licensed [tdd-workflow](https://github.com/affaan-m/ECC/blo
 This experimental revision asks for the same observed failing and passing check,
 distinguishes runner and compiler diagnostics, and preserves risk-based regressions
 and cleanup. Independent agent-effectiveness evidence is pending.
+
+The 26 December 2026 revision separates writing tests for existing behavior
+from changing production code. It explains how to verify the real component
+and distinguish an ineffective assertion from an input that misses the fault.

@@ -20,9 +20,17 @@ delivery format before inference and report raw and publisher-extracted
 answers separately.
 
 The [second TestEval pilot](recognized-skill-benchmarks.md#how-did-the-revised-guide-perform-on-fresh-tasks)
-found no fault-detection advantage on 12 fresh public tasks. The revised
-guide used more total tokens than either control. Both pilot cohorts are now
+found no fault-detection advantage on 12 fresh public tasks. The
+[guide used in that pilot](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/adcd3f3d0e9e4455593e4badb7edf1d2fb42064c/included/improved/skills/tdd-workflow-current/SKILL.md)
+used more total tokens than either control. Both pilot cohorts are now
 exposed. Keep them for regression checks only.
+
+The current testing guides are experimental. The
+[December 26 controls](../artifacts/research/2026-12-26/testing-guidance/controls.json)
+show how a suite can lose a case without changing its totals and how a
+passing assertion can miss incorrect results. The new pytest comparison
+checks case identities and reported outcomes. Evaluate the revised guides
+against both controls on unseen tasks before claiming a model benefit.
 
 The [reference feedback study](testeval-reference-feedback.md) checked
 test-body calls and gave each second-cohort reply one revision. The revised

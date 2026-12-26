@@ -12,3 +12,7 @@ The adaptation is licensed under Creative Commons Attribution-ShareAlike
 4.0 International (CC-BY-SA-4.0), including its warranty disclaimer. See
 the packaged `LICENSE`. Independent agent performance remains unmeasured.
 [CC-BY-SA-4.0 license](https://creativecommons.org/licenses/by-sa/4.0/)
+
+The 26 December 2026 revision traces individual survivors through execution,
+input choice, observable effects and assertions. It moves the scoped provider
+qualification into the workflow and compares detected faults by identity.

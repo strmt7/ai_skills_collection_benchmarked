@@ -11,7 +11,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/mutation-testing-current/SKILL.md",
-          "sha256": "4e64d808afc95941e5e1676a0bea072639fbaa440a0145d2a1f6326b47998ea3"
+          "sha256": "83a8d20d9bf5e1e48c40a5f0a1a2c607932e295c04f9ea27ad80b3390e82391a"
         },
         {
           "path": "artifacts/research/2026-11-26/mutation-campaign-controls/review.json",
@@ -24,6 +24,10 @@
         {
           "path": "artifacts/research/2026-12-18/test-isolation/review.json",
           "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/testing-guidance/controls.json",
+          "sha256": "c637ef5a938a0a595273f6392163efc51aa6de74fb735792e3885216a4b4353b"
         }
       ],
       "status": "in_progress"

@@ -2486,6 +2486,31 @@ def test_recovery_preserves_non_line_break_bytes():
     )
 
 
+def test_recovery_replays_previous_archives_and_rejects_mixed_endings(tmp_path):
+    import _package_recovery
+
+    records = json.loads(_package_recovery.RECORDS.read_bytes())
+    manifest = json.loads((package_skills.ROOT / package_skills.OVERLAY_MANIFEST).read_bytes())
+    previous = {key: row for key, row in records.items() if "previous_crlf_sha256" in row}
+    assert len(previous) == 4
+    for identifier, record in previous.items():
+        item = next(item for item in manifest["skills"] if item["skill_id"] == identifier)
+        path = item["original_path"]
+        current = (package_skills.ROOT / path).read_bytes()
+        historical = current.replace(b"\n", b"\r\n")
+        assert hashlib.sha256(historical).hexdigest() == record["previous_crlf_sha256"]
+        skill = {"id": identifier, "immutable_source_url": item["source_url"], "source_entrypoint": path}
+        with zipfile.ZipFile(tmp_path / "previous.zip", "w") as archive:
+            archive.writestr(path, historical)
+            result, receipt = _package_recovery.recover(archive, [skill], identifier)
+            assert receipt["catalog_sha256"] == record["previous_crlf_sha256"]
+            assert hashlib.sha256(result).hexdigest() == record["upstream_sha256"]
+        with zipfile.ZipFile(tmp_path / "mixed.zip", "w") as archive:
+            archive.writestr(path, historical.replace(b"\r\n", b"\n", 1))
+            with pytest.raises(ValueError, match="Preserved source differs"):
+                _package_recovery.recover(archive, [skill], identifier)
+
+
 def test_recovery_records_reproduce_reviewed_files(tmp_path):
     import _package_recovery
 

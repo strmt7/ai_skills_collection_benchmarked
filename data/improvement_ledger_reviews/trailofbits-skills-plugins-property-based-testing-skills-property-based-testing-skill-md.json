@@ -96,7 +96,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/property-testing-current/SKILL.md",
-          "sha256": "55f3feabfe19aa0461ec0ae694a40d7efab4ab895fc7972161cf2c50fe0284d2"
+          "sha256": "530e3b436be893da74a143526bd0d43bbda51ea882c1ce7589e81e7e3339932c"
         },
         {
           "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
@@ -121,6 +121,10 @@
         {
           "path": "artifacts/research/2026-12-18/test-isolation/review.json",
           "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/testing-guidance/controls.json",
+          "sha256": "c637ef5a938a0a595273f6392163efc51aa6de74fb735792e3885216a4b4353b"
         }
       ],
       "status": "complete",
