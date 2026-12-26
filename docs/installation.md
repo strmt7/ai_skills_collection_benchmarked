@@ -507,11 +507,15 @@ the first and last names in each range. Follow the link on the matching row
 to compare descriptions and open a skill. Each description page covers at
 most 16 skills.
 
-The library reduces the number of shortcuts a client discovers. Browsing
-can require extra reads. For a small set you use often, direct installation
-can be simpler. In a [125-guide comparison](native-benchmark-controller.md#first-request-size-for-125-guides)
-with Codex CLI 0.179.0, the library saved 8,453 bytes of initial message
-text including project instructions. That comparison excludes later reads.
+For a large installation on Windows, start with `--library`. In the
+[Codex 0.180.0 checks](../artifacts/research/2026-12-26/codex-0180/README.md),
+the router loaded with all 126 guides. Installing those guides directly
+hit the checker's process limit at startup. The same direct entrypoint
+loaded with 40 guides. Test the selection you intend to use.
+
+On Linux, the library saved 8,508 bytes of initial message text with project
+instructions. It also required an extra wrapper read in the known-name
+example. For a few frequently used guides, direct installation can be simpler.
 
 ### Check the manifest version
 

@@ -4212,6 +4212,7 @@
         "tests/test_worker_requests.py",
         "tools/_command_evidence.py",
         "tools/_command_worker.py",
+        "tools/_discovery_worker.py",
         "tools/_worker_prompt_probe.py",
         "tools/_worker_request_check.py",
         "tools/qualify_worker_commands.py",
@@ -4242,7 +4243,8 @@
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
         "tests/test_worker_commands.py",
-        "tools/_command_evidence.py"
+        "tools/_command_evidence.py",
+        "tools/_command_worker.py"
       ]
     },
     {
@@ -4280,6 +4282,7 @@
         "tests/test_package_skills.py",
         "tests/test_worker_requests.py",
         "tests/test_worker_shutdown.py",
+        "tools/_worker_prompt_probe.py",
         "tools/_worker_request_check.py",
         "tools/package_skills.py",
         "tools/qualify_worker_discovery.py"
@@ -4570,7 +4573,8 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/native-benchmark-controller.md",
-        "toolchains/bootstrap/README.md"
+        "toolchains/bootstrap/README.md",
+        "toolchains/bootstrap/codex.json"
       ]
     },
     {
@@ -4758,9 +4762,11 @@
       "superseded_sources": [
         "docs/installation.md",
         "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
         "tests/test_package_skills.py",
         "tests/test_skill_inventory.py",
         "tools/package_skills.py",
+        "tools/qualify_package_activation.py",
         "tools/qualify_skill_inventory.py"
       ]
     },
@@ -4796,7 +4802,8 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
-        "tests/test_worker_shutdown.py"
+        "tests/test_worker_shutdown.py",
+        "toolchains/bootstrap/README.md"
       ]
     },
     {
@@ -4956,6 +4963,7 @@
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
         "tests/test_worker_requests.py",
+        "tools/_worker_request_check.py",
         "tools/qualify_worker_discovery.py"
       ]
     },
@@ -5347,6 +5355,7 @@
         "sha256": "d26f3d47e5d03e1e6788d0bf1eeaf6ddcf946727350a25d6be2f1a955855bf62"
       },
       "superseded_sources": [
+        "docs/development-status.md",
         "docs/research-skillsbench-native.md"
       ]
     },
@@ -5629,6 +5638,7 @@
         "docs/native-benchmark-controller.md",
         "tests/test_native_trial_runner.py",
         "tests/test_skill_inventory.py",
+        "toolchains/bootstrap/codex.json",
         "tools/_trial_rpc.py",
         "tools/qualify_skill_inventory.py"
       ]
@@ -5644,6 +5654,7 @@
         "tests/test_skill_inventory.py",
         "tests/test_worker_discovery.py",
         "tests/test_worker_requests.py",
+        "tools/_worker_request_check.py",
         "tools/package_skills.py",
         "tools/qualify_worker_discovery.py",
         "tools/report_worker_context.py"
@@ -5674,6 +5685,7 @@
         "tests/test_report_worker_context.py",
         "tests/test_worker_discovery.py",
         "tests/test_worker_requests.py",
+        "tools/_worker_request_check.py",
         "tools/package_skills.py",
         "tools/qualify_worker_discovery.py",
         "tools/report_worker_context.py"
@@ -5700,6 +5712,7 @@
         "tests/test_report_worker_context.py",
         "tests/test_worker_discovery.py",
         "tests/test_worker_requests.py",
+        "tools/_worker_request_check.py",
         "tools/qualify_worker_discovery.py",
         "tools/report_worker_context.py"
       ]
@@ -6790,7 +6803,8 @@
       },
       "superseded_sources": [
         "tests/test_worker_commands.py",
-        "tools/_command_evidence.py"
+        "tools/_command_evidence.py",
+        "tools/_command_worker.py"
       ]
     },
     {
@@ -6802,6 +6816,8 @@
         "tests/test_worker_commands.py",
         "tests/test_worker_discovery.py",
         "tests/test_worker_requests.py",
+        "tests/test_worker_shutdown.py",
+        "tools/_worker_request_check.py",
         "tools/qualify_trial_context.py",
         "tools/qualify_worker_discovery.py"
       ]
@@ -6992,6 +7008,7 @@
         "tests/test_native_trial_runner.py",
         "tests/test_skill_inventory.py",
         "tests/test_trial_context.py",
+        "toolchains/bootstrap/codex.json",
         "tools/_trial_context.py",
         "tools/_trial_rpc.py",
         "tools/qualify_skill_inventory.py",
@@ -7011,6 +7028,7 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
         "docs/agent-trial-protocol.md",
+        "docs/development-handoff.md",
         "docs/improvement-plan.md",
         "docs/installation.md",
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
@@ -7019,6 +7037,7 @@
         "tests/test_azure_pipeline_sequence_preflight.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_skills.py",
+        "tests/test_worker_requests.py",
         "tools/package_skills.py"
       ]
     },
@@ -7051,6 +7070,7 @@
         ".github/workflows/windows-baseline.yml",
         "tests/fixtures/baseline_console.ps1",
         "tests/test_windows_baseline.py",
+        "toolchains/bootstrap/codex.json",
         "tools/qualify_skill_inventory.py",
         "tools/qualify_trial_context.py"
       ]
@@ -7067,6 +7087,7 @@
         "tests/test_skill_inventory.py",
         "tests/test_trial_context.py",
         "tests/test_windows_baseline.py",
+        "toolchains/bootstrap/codex.json",
         "tools/qualify_skill_inventory.py"
       ]
     },
@@ -7932,6 +7953,8 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
         "tests/test_native_trial_runner.py",
+        "tests/test_trial_context.py",
+        "tools/_trial_context.py",
         "tools/run_swe_skills_trial.py"
       ]
     },
@@ -8060,6 +8083,7 @@
       },
       "superseded_sources": [
         "docs/installation.md",
+        "docs/native-benchmark-controller.md",
         "tests/test_package_ranking.py"
       ]
     },
@@ -8079,6 +8103,43 @@
       },
       "superseded_sources": [
         ".github/workflows/offline-validation.yml"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-20/shutdown-replay/review.json",
+        "sha256": "3e61738fa8240ab1cbe3cbadf46ab457f88ec8b1d6366d9cf2d4216404bd497c"
+      },
+      "superseded_sources": [
+        "tests/test_worker_commands.py",
+        "tests/test_worker_discovery.py",
+        "tests/test_worker_shutdown.py",
+        "tools/qualify_trial_context.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/discovery-warnings/review.json",
+        "sha256": "456c05e517c2403e50e393248bc54ba45feea5fae370bb35dc4c69fe6f7c6763"
+      },
+      "superseded_sources": [
+        "tests/test_worker_requests.py",
+        "tests/test_worker_shutdown.py",
+        "tools/_command_worker.py",
+        "tools/_discovery_worker.py",
+        "tools/_worker_request_check.py",
+        "tools/qualify_trial_context.py",
+        "tools/qualify_worker_discovery.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/retrieval-tradeoffs/review.json",
+        "sha256": "dd1165fc4afa7d743784e423743264133165c9f0758f9533748efb00b8318c75"
+      },
+      "superseded_sources": [
+        "docs/installation.md"
       ]
     }
   ]

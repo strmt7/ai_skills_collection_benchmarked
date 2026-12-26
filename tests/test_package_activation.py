@@ -299,8 +299,8 @@ def test_failed_controls_are_never_counted(tmp_path, monkeypatch, defect):
 
 
 @pytest.mark.parametrize("change", ["none", "archive", "qualification", "cleanup", "source", "context"])
-@pytest.mark.parametrize("failed", [True, False])
-def test_qualification_rechecks_inputs_and_cleanup(tmp_path, monkeypatch, change, capsys, failed):
+@pytest.mark.parametrize("failure", ["pair", "startup", None])
+def test_qualification_rechecks_inputs_and_cleanup(tmp_path, monkeypatch, change, capsys, failure):
     record = tmp_path / "qualification.json"
     record.write_bytes(
         encoded({"cli": str(tmp_path), "python": str(tmp_path), "git": str(tmp_path), "cli_sha256": "a" * 64})
@@ -329,16 +329,18 @@ def test_qualification_rechecks_inputs_and_cleanup(tmp_path, monkeypatch, change
             archive.write_bytes(b"replacement")
         if change == "qualification":
             record.write_bytes(b"changed")
-        if failed:
+        if failure == "startup":
+            raise probe.StartupFailure(ValueError("private content"), "startup", 5)
+        if failure == "pair":
             raise probe.PairFailure(ValueError("private content"), 0, 1, False)
         return {"available_entrypoints": 1, "checked_entrypoints": [{}], "discovered_outside_watched_trees": 1}
 
     monkeypatch.setattr(probe, "_exercise", exercise)
     status = probe.main(["--qualification", str(tmp_path), "--archive", str(archive), "--json"])
     report = json.loads(capsys.readouterr().out)
-    assert status == int(change != "none" or failed)
-    assert report["ok"] == (change == "none" and not failed)
-    if change == "none" and failed:
+    assert status == int(change != "none" or failure is not None)
+    assert report["ok"] == (change == "none" and failure is None)
+    if change == "none" and failure:
         assert report["verified_inputs"] == {
             "archive_sha256": sha(b"original"),
             "cli_sha256": "a" * 64,
@@ -346,9 +348,11 @@ def test_qualification_rechecks_inputs_and_cleanup(tmp_path, monkeypatch, change
             "source_sha256": {"a": "first"},
         }
         assert report["error"] == "ValueError"
+        assert ("failed_startup" in report) == (failure == "startup")
     else:
         assert "verified_inputs" not in report
         assert "failed_pair" not in report
+        assert "failed_startup" not in report
     assert "private" not in json.dumps(report)
     assert not report["complete_trial_boundary_qualified"]
     assert str(tmp_path) not in json.dumps(report)
@@ -402,6 +406,27 @@ def test_failed_pair_identifies_stage_and_position_without_request_content(
     assert diagnostic in report["error"].lower()
     assert "private-user-entry" not in raw and tmp_path.name not in raw and "Wrong" not in raw
     assert "checked_entrypoints" not in report
+
+
+@pytest.mark.parametrize("position,phase", [(1, "startup"), (2, "replay")])
+def test_failed_startup_is_not_a_pair_result(tmp_path, monkeypatch, capsys, position, phase):
+    context, _ = installed(tmp_path, False)
+    calls = simulate(monkeypatch, context)
+    request = probe._request
+
+    def capture(*args):
+        if len(calls) + 1 == position:
+            raise OSError("private-path")
+        return request(*args)
+
+    monkeypatch.setattr(probe, "_request", capture)
+    monkeypatch.setattr(probe, "qualify", lambda *_: probe._exercise(context, {"skills": 2}, "one"))
+    assert probe.main(["--qualification", str(tmp_path), "--archive", str(tmp_path), "--json"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert report["failed_startup"] == {"phase": phase, "installed_entrypoints": 5}
+    assert report["error"] == "OSError"
+    assert not report["ok"] and not report["complete_trial_boundary_qualified"]
+    assert not {"activation_observation", "failed_pair", "checked_entrypoints", "verified_inputs"} & report.keys()
 
 
 def test_second_pair_diagnostic_preserves_order_and_hides_private_errors(tmp_path, monkeypatch, capsys):

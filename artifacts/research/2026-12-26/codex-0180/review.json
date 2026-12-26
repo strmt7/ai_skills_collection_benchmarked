@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-26/codex-0180/README.md",
+      "sha256": "4c7827cf29c8973d7ca2238a54ba7425cdf2627829871a62c02a4e9d1c3c2334"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/codex-0180/controls.json",
+      "sha256": "787f6caba7218c2214e8191b63f5152e14000a1fb7547be08701d346a387bf4e"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/codex-0180/selection.json",
+      "sha256": "5fb94bf85e51ba830172014d950723a1f285e8739640322482bcb8fc6b7da115"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/codex-0180/shutdown.json",
+      "sha256": "32b3e461b1a979ca09acc65313b3b4b1f12f6d71d305ade78e3f80e728ea7cad"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/codex-0180/windows.json",
+      "sha256": "8124094531149c1a49199d1df2787b71ae4fb2f32b46f7022a4cd841ff2da32d"
+    },
+    {
+      "path": "docs/development-handoff.md",
+      "sha256": "dcb2d1d6aa62eab351151d5828106b9fa61f662ab5845b2b890d696d689e02cb"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "081cf4d2f142fd21ec36f5cb5221715d682c72d7966e0c1fefed2b1b6eb42a77"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "6faead14bf6859f2daacde5bbaa794e055770810648d943f1af573231f456834"
+    },
+    {
+      "path": "docs/native-benchmark-controller.md",
+      "sha256": "20bd5134009be8939d7180b63f3fecb9d3920cc2c508ae3000649e8e2471ea15"
+    },
+    {
+      "path": "tests/test_package_activation.py",
+      "sha256": "3e2d9d8dc4b508ce3806f06ba8e601ba30675500e49c3aeb1145953222e4012e"
+    },
+    {
+      "path": "tests/test_trial_context.py",
+      "sha256": "5a14affa671a60eca2a856d885fe89016ed366501af398272bcd7b0ae3dbffcd"
+    },
+    {
+      "path": "tests/test_worker_requests.py",
+      "sha256": "ffd789df7e6620d86823386903fb2a71d0a6748a6b943900f9d4ff64045abca4"
+    },
+    {
+      "path": "tests/test_worker_shutdown.py",
+      "sha256": "50d87a45d529cd00b8107e57f152e293ca0475e7d6ad131f110949fe8a94da0c"
+    },
+    {
+      "path": "toolchains/bootstrap/README.md",
+      "sha256": "a2194efb59319eb667e1a3df14c2a4391e233c5459c0cd71be98bcb8021eba90"
+    },
+    {
+      "path": "toolchains/bootstrap/codex.json",
+      "sha256": "3c39a6d5643c46d3e62fa00d6fbd42101a4634e0674668698145012180affd9f"
+    },
+    {
+      "path": "tools/_command_worker.py",
+      "sha256": "56a8c04129cd7ea3c9e8637483bdd2813464ef6332ed2596cd3a808e450765f6"
+    },
+    {
+      "path": "tools/_discovery_worker.py",
+      "sha256": "07a1e84619e2ffd3b52aad3facf20de6769ef1a5dc1c417c8f1a3b37e0089c62"
+    },
+    {
+      "path": "tools/_trial_context.py",
+      "sha256": "b39c8ad7813b48621c1ad36e2d7fb32661073895d9180467ef1d4af3df23e478"
+    },
+    {
+      "path": "tools/_worker_prompt_probe.py",
+      "sha256": "2242192031cee1e409677ac795e3e53e618b9714fdb919966af7602d1332cd12"
+    },
+    {
+      "path": "tools/_worker_request_check.py",
+      "sha256": "1818f97d3e9bdcdff16d4d2978b0ef66f14892834bd34eee1d484d84df99cf70"
+    },
+    {
+      "path": "tools/qualify_package_activation.py",
+      "sha256": "dfc002145a05c0880ee620513e083c941493f670bd8ba002dc038c0d15a1cef7"
+    },
+    {
+      "path": "tools/qualify_worker_discovery.py",
+      "sha256": "66e84b2576b0bade4e0ba629171eee804c83c19291c5b6a4c9c62ed9e529567f"
+    }
+  ],
+  "artifacts": {},
+  "previous_revision": "058397e097720372ea936a01887e651c5149c080",
+  "model_invocations": 0,
+  "checks": [
+    "Verified the official 0.180.0 release and both npm platform packages. The five cited vendor source files, model catalog, license and notice matched their previous contents. Windows setup and reuse passed with all 47 package files and three resources.",
+    "Verified 32 model-free Windows context controls. Empty discovery rejected the Windows host before the first prompt. The 126-guide direct ZIP hit the monitored process limit at startup with both mention forms. The full library router and a 40-guide direct selection passed both checks. No process cap changed.",
+    "Compared the Linux direct and library layouts in four disposable workers with 32 scripted requests. Both live reports matched replay. The existing instruction, workspace and settings digests remained valid.",
+    "Replayed command and shutdown evidence. Both interrupted operations left no surviving descendants. The unexpected exit and output overflow controls admitted no submission. The command client reported four namespace warnings under external isolation."
+  ],
+  "scope": "Anonymous scripted controls only. Clean signed-in access, end-to-end trials and comparative model performance remain unverified."
+}

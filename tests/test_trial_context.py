@@ -274,6 +274,19 @@ def test_permission_and_context_settings_are_valid_toml_and_explicit(paths):
     assert not any("bypass" in argument or "ignore-rules" in argument for argument in command)
 
 
+@pytest.mark.parametrize("effort", ["low", "max"])
+def test_exec_and_app_server_use_their_own_effort_and_search_options(paths, effort):
+    value = create(paths)
+    args = context.command(value, "fixture-model", effort)
+    position = args.index("exec")
+    assert args[position + 1 : position + 5] == ["--web-search", "disabled", "--effort", effort]
+    assert not any(item.startswith(("model_reasoning_effort=", "web_search=")) for item in args)
+    server = context.options(value, "fixture-model", effort)
+    assert f'model_reasoning_effort="{effort}"' in server
+    assert 'web_search="disabled"' in server
+    assert "--effort" not in server and "--web-search" not in server
+
+
 @pytest.mark.parametrize("problem", ["existing", "reserved", "overlap", "broad", "uncovered", "environment"])
 def test_invalid_context_is_rejected_before_creating_controller_state(paths, problem):
     home, workspace, cli, python, roots, parent = paths

@@ -12,11 +12,12 @@ RESEARCH = Path(__file__).resolve().parents[1] / "artifacts/research"
 
 
 def capture(mode: str = "exit"):
-    return json.loads((RESEARCH / "2026-12-18/worker-refresh/shutdown.json").read_bytes())["cases"][mode]
+    return json.loads((RESEARCH / "2026-12-26/codex-0180/shutdown.json").read_bytes())["cases"][mode]
 
 
-def test_previous_package_discovery_inputs_are_not_current():
-    archive = RESEARCH / "2026-12-15/package-discovery/shutdown.json"
+@pytest.mark.parametrize("source", ["2026-12-15/package-discovery", "2026-12-18/worker-refresh"])
+def test_previous_package_discovery_inputs_are_not_current(source):
+    archive = RESEARCH / source / "shutdown.json"
     previous = json.loads(archive.read_bytes())["cases"]["exit"]
     with pytest.raises(ValueError, match="worker inputs"):
         shutdown.check_active(dict(previous["observed_after"], inputs=previous["inputs"]))

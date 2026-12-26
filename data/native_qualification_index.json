@@ -1927,7 +1927,6 @@
         "sha256": "cf07440c7e566d6c0e26a12b48de812044e84e2c34b9f5b30db33155462ece9b"
       },
       "sources": [
-        "tools/_discovery_worker.py",
         "tools/_trial_prompt_peer.py"
       ]
     },
@@ -1938,18 +1937,7 @@
         "sha256": "6c807943758d0b4e9ec7cb1b08cd960d40824ce57bc4b390dfee01f6113febf4"
       },
       "sources": [
-        "tools/_command_worker.py",
         "tools/qualify_worker_commands.py"
-      ]
-    },
-    {
-      "id": "neutral-package-discovery",
-      "review": {
-        "path": "artifacts/research/2026-12-15/package-discovery/review.json",
-        "sha256": "a86e651e206c49cce77b656695c369660689977616e20b8db7928401b8fc0d75"
-      },
-      "sources": [
-        "tools/_worker_prompt_probe.py"
       ]
     },
     {
@@ -2056,16 +2044,6 @@
       ]
     },
     {
-      "id": "codex-0179-runtime",
-      "review": {
-        "path": "artifacts/research/2026-12-18/codex-0179-runtime/review.json",
-        "sha256": "7cfbe352412624aeb187f8ab089708a534ffcf43c68f31ad67392bc3d547c100"
-      },
-      "sources": [
-        "toolchains/bootstrap/codex.json"
-      ]
-    },
-    {
       "id": "package-rebuild",
       "review": {
         "path": "artifacts/research/2026-12-18/package-rebuild/review.json",
@@ -2083,16 +2061,6 @@
       },
       "sources": [
         "included/improved/skills/verification-loop-shell-status/SKILL.md"
-      ]
-    },
-    {
-      "id": "worker-client",
-      "review": {
-        "path": "artifacts/research/2026-12-18/worker-client/review.json",
-        "sha256": "7666d8ada9c5a77e1d4b14409541b9af23352a2cbd82e076d9458cc612d57f2d"
-      },
-      "sources": [
-        "tools/_worker_request_check.py"
       ]
     },
     {
@@ -2121,17 +2089,6 @@
       ]
     },
     {
-      "id": "installed-skill-layouts",
-      "review": {
-        "path": "artifacts/research/2026-12-18/installed-skill-layouts/review.json",
-        "sha256": "cfab611c635a39df151762dd4b2a45c247b181f9f75046294887b0833e7d5a19"
-      },
-      "sources": [
-        "tests/test_package_activation.py",
-        "tools/qualify_package_activation.py"
-      ]
-    },
-    {
       "id": "test-isolation",
       "review": {
         "path": "artifacts/research/2026-12-18/test-isolation/review.json",
@@ -2148,8 +2105,7 @@
         "sha256": "cd44e6352c29f8e1a4af9738abffbd68e5381352c3866b969fc024b0474d18c0"
       },
       "sources": [
-        "tests/test_bash_generator_repair.py",
-        "toolchains/bootstrap/README.md"
+        "tests/test_bash_generator_repair.py"
       ]
     },
     {
@@ -2383,16 +2339,6 @@
         "included/improved/skills/azure-files-directory/provenance/original-SKILL.md",
         "included/improved/skills/azure-queue-processing/LICENSE",
         "included/improved/skills/azure-queue-processing/provenance/original-SKILL.md"
-      ]
-    },
-    {
-      "id": "publisher-outputs",
-      "review": {
-        "path": "artifacts/research/2026-12-18/publisher-outputs/review.json",
-        "sha256": "d26f3d47e5d03e1e6788d0bf1eeaf6ddcf946727350a25d6be2f1a955855bf62"
-      },
-      "sources": [
-        "docs/development-status.md"
       ]
     },
     {
@@ -2851,7 +2797,6 @@
         "sha256": "3e61738fa8240ab1cbe3cbadf46ab457f88ec8b1d6366d9cf2d4216404bd497c"
       },
       "sources": [
-        "tests/test_worker_shutdown.py",
         "tools/qualify_worker_shutdown.py"
       ]
     },
@@ -3112,8 +3057,7 @@
       "sources": [
         "tests/test_worker_commands.py",
         "tests/test_worker_discovery.py",
-        "tools/_command_evidence.py",
-        "tools/qualify_worker_discovery.py"
+        "tools/_command_evidence.py"
       ]
     },
     {
@@ -3204,7 +3148,6 @@
         "docs/agent-tool-reference.md",
         "docs/agent-tools.md",
         "docs/benchmark-subject-policy.md",
-        "docs/development-handoff.md",
         "docs/development-implementation-guide.md",
         "docs/toolchain-maintenance.md",
         "included/agent-ready/README.md",
@@ -3942,7 +3885,6 @@
         "included/repaired/skills/fuzzing-dictionary-current/SKILL.md",
         "tests/test_agent_ready_portability.py",
         "tests/test_agent_tool_policy.py",
-        "tests/test_worker_requests.py",
         "toolchains/crawl4ai/README.md",
         "tools/_package_library.py",
         "tools/build_catalog.py",
@@ -4806,17 +4748,6 @@
       ]
     },
     {
-      "id": "trial-workspace-disposal",
-      "review": {
-        "path": "artifacts/research/2026-12-21/trial-workspace-disposal/review.json",
-        "sha256": "355629761e6c9b61319fe4302c4d6d518a68e5c13074044a27833dfbad2db81f"
-      },
-      "sources": [
-        "tests/test_trial_context.py",
-        "tools/_trial_context.py"
-      ]
-    },
-    {
       "id": "native-grade-binding",
       "review": {
         "path": "artifacts/research/2026-12-21/native-grade-binding/review.json",
@@ -4967,7 +4898,6 @@
         "sha256": "29fe39e6d9cd9bb55d8fa95f3b3f6ce290988f64c32d4879da2078a2aedefc7a"
       },
       "sources": [
-        "docs/native-benchmark-controller.md",
         "tests/test_report_worker_context.py",
         "tools/report_retrieval_depth.py",
         "tools/report_worker_context.py"
@@ -4980,7 +4910,6 @@
         "sha256": "dd1165fc4afa7d743784e423743264133165c9f0758f9533748efb00b8318c75"
       },
       "sources": [
-        "docs/installation.md",
         "tests/fixtures/check_async_queue.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
@@ -5054,7 +4983,38 @@
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
         "tests/test_backend_control_evidence.py"
       ]
+    },
+    {
+      "id": "codex-0180",
+      "review": {
+        "path": "artifacts/research/2026-12-26/codex-0180/review.json",
+        "sha256": "7d44e9d49079343ce340f0a566a8601ddf5fc712055aa0711db9f408c86f0ea2"
+      },
+      "sources": [
+        "artifacts/research/2026-12-26/codex-0180/README.md",
+        "artifacts/research/2026-12-26/codex-0180/controls.json",
+        "artifacts/research/2026-12-26/codex-0180/selection.json",
+        "artifacts/research/2026-12-26/codex-0180/shutdown.json",
+        "artifacts/research/2026-12-26/codex-0180/windows.json",
+        "docs/development-handoff.md",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "docs/native-benchmark-controller.md",
+        "tests/test_package_activation.py",
+        "tests/test_trial_context.py",
+        "tests/test_worker_requests.py",
+        "tests/test_worker_shutdown.py",
+        "toolchains/bootstrap/README.md",
+        "toolchains/bootstrap/codex.json",
+        "tools/_command_worker.py",
+        "tools/_discovery_worker.py",
+        "tools/_trial_context.py",
+        "tools/_worker_prompt_probe.py",
+        "tools/_worker_request_check.py",
+        "tools/qualify_package_activation.py",
+        "tools/qualify_worker_discovery.py"
+      ]
     }
   ],
-  "history_sha256": "8940a2fe62118f0ad3396304358f4a724ec7018496019470c7bccece9f649d92"
+  "history_sha256": "a7eb8b9e462c0978bd4e30c22cab7440c3cad78e7003aa2b270b6b70df7cd091"
 }

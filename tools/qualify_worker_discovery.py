@@ -39,13 +39,13 @@ class ExecutablePin(TypedDict):
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKER = Path(__file__).with_name("_discovery_worker.py")
-VERSION = "0.179.0"
+VERSION = "0.180.0"
 IMAGE = "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49"
-ARCHIVE_BYTES = 161972582
-ARCHIVE = {"bytes": ARCHIVE_BYTES, "sha256": "d30846a4ec4cf6176887936b204af7cf2125c06869958194856a4cc5d08e4810"}
+ARCHIVE_BYTES = 163489578
+ARCHIVE = {"bytes": ARCHIVE_BYTES, "sha256": "237ce4730665925c4d49d870daf3a26605a24fdc60987abc939c47085ab44571"}
 BINARY: ExecutablePin = {
-    "bytes": 313966136,
-    "sha256": "edfc602904a8b44824d8741ee1c38574ba880734157e17181de72aa56deac316",
+    "bytes": 317412152,
+    "sha256": "046cfe6da4cb02263537141873d63f8a7b457062aabc4a47d99a08c37ccec51b",
 }
 MEMBER = "package/vendor/x86_64-unknown-linux-musl/bin/codex"
 HELPER = "codex-code-mode-host"
@@ -54,8 +54,8 @@ BWRAP: ExecutablePin = {
     "sha256": "91a245ea678a7ae642f383a22576c3c476d0d6d3e2321a553f3ed8d4d487ed74",
 }
 HELPER_PIN: ExecutablePin = {
-    "bytes": 58952216,
-    "sha256": "f7d8d2508f4c757b712ba736579b95d3249b602245136760cd95770cd21d9fec",
+    "bytes": 58960408,
+    "sha256": "9bfdaf2e6b076332cef23bc463e7546688400a5cb2ea9ccce45d31c0be907012",
 }
 PROJECT = "/workspace/project"
 PROFILE = "/workspace/profile"

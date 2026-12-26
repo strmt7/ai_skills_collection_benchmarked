@@ -15,10 +15,9 @@ INPUT = Path("/tmp/benchmark-inputs")
 HOME = Path("/workspace/home")
 PROFILE = Path("/workspace/profile")
 PROJECT = Path("/workspace/project")
-OPTIONS = (
+COMMON_OPTIONS = (
     "skills.bundled.enabled=false",
     "skills.include_instructions=false",
-    'web_search="disabled"',
     "features.memories=false",
     "features.plugins=false",
     "features.apps=false",
@@ -29,6 +28,7 @@ OPTIONS = (
     "features.skill_search=false",
     "features.skill_mcp_dependency_install=false",
 )
+OPTIONS = (*COMMON_OPTIONS, 'web_search="disabled"')
 
 
 def environment() -> dict[str, str]:
@@ -115,7 +115,7 @@ def main() -> None:
         sys.path.insert(0, str(INPUT))
         from _worker_prompt_probe import exercise
 
-        exercise(INPUT, PROJECT, environment(), OPTIONS, sys.argv[1], clean=len(sys.argv) == 3)
+        exercise(INPUT, PROJECT, environment(), COMMON_OPTIONS, sys.argv[1], clean=len(sys.argv) == 3)
         return
     else:
         raise ValueError("Unexpected worker arguments")

@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "version": "0.180.0",
+  "source_commit": "cc8ab2ea5654c15673ca3095fee461c88429a0c3",
+  "pin_sha256": "3c39a6d5643c46d3e62fa00d6fbd42101a4634e0674668698145012180affd9f",
+  "executable_sha256": "1ced3037c27ab68bd7e53e7ef5801293fea743ec7474b6318d2788c8d0bbf9a2",
+  "model_inferences": 0,
+  "complete_trial_boundary_qualified": false,
+  "context_checks": {
+    "declared_specification": true,
+    "explicit_git_initialization": true,
+    "git_identity_unchanged": true,
+    "positive_transport": true,
+    "positive_process": true,
+    "positive_markers": true,
+    "baseline_transport": true,
+    "baseline_process": true,
+    "baseline_markers": true,
+    "intervention_transport": true,
+    "intervention_process": true,
+    "intervention_markers": true,
+    "profile-skill-present_transport": true,
+    "profile-skill-present_process": true,
+    "profile-skill-present_markers": true,
+    "profile-skill-disabled_transport": true,
+    "profile-skill-disabled_process": true,
+    "profile-skill-disabled_markers": true,
+    "matched_prefix": true,
+    "matched_request_options": true,
+    "profile_skill_fixture": true,
+    "profile_skill_addition": true,
+    "matched_disabled_profile_context": true,
+    "declared_intervention_only": true,
+    "host_countercontrol": true,
+    "host_shell_countercontrol": true,
+    "native_command": true,
+    "native_cleanup": true,
+    "model_free_methods": true,
+    "declared_probe": true,
+    "declared_command_only": true,
+    "sources_unchanged": true
+  },
+  "clean_inventory": false,
+  "activation": [
+    {
+      "layout": "direct",
+      "installed_entrypoints": 129,
+      "archive_sha256": "471f6369fb9cfdb3d72a889fe97f98de89f2173fe929a335c35b1ecd982c25db",
+      "target": "fastapi-router-contracts",
+      "entry_sha256": "17fb9f9fe603d3ef27fe2b7b3ae9be4766ad53abef1a191babf4e7cb7da2ec44",
+      "mention": "name",
+      "ok": false,
+      "failed_startup": {
+        "phase": "startup",
+        "installed_entrypoints": 129
+      },
+      "error": "Skill capture reached the active process limit"
+    },
+    {
+      "layout": "library",
+      "installed_entrypoints": 4,
+      "archive_sha256": "76bf9fac060077df771efc8d5f03094303030c6c399805605855b0c1d8ae05c4",
+      "target": "skill-library",
+      "entry_sha256": "160658626ce164c4c113845286596185135ba19702d48c73f56c4b49ab30d2fc",
+      "mention": "name",
+      "ok": true,
+      "positive_first": true,
+      "distinct_sessions": 4
+    },
+    {
+      "layout": "library",
+      "installed_entrypoints": 4,
+      "archive_sha256": "76bf9fac060077df771efc8d5f03094303030c6c399805605855b0c1d8ae05c4",
+      "target": "skill-library",
+      "entry_sha256": "160658626ce164c4c113845286596185135ba19702d48c73f56c4b49ab30d2fc",
+      "mention": "linked",
+      "ok": true,
+      "positive_first": false,
+      "distinct_sessions": 4
+    },
+    {
+      "layout": "direct",
+      "installed_entrypoints": 129,
+      "archive_sha256": "471f6369fb9cfdb3d72a889fe97f98de89f2173fe929a335c35b1ecd982c25db",
+      "target": "fastapi-router-contracts",
+      "entry_sha256": "17fb9f9fe603d3ef27fe2b7b3ae9be4766ad53abef1a191babf4e7cb7da2ec44",
+      "mention": "linked",
+      "ok": false,
+      "failed_startup": {
+        "phase": "startup",
+        "installed_entrypoints": 129
+      },
+      "error": "Skill capture reached the active process limit"
+    },
+    {
+      "layout": "direct",
+      "installed_entrypoints": 43,
+      "archive_sha256": "8d17db9bf13241557916461a4e4b0d5be17d836d3ab689ea98912a2f2d93366f",
+      "target": "fastapi-router-contracts",
+      "entry_sha256": "17fb9f9fe603d3ef27fe2b7b3ae9be4766ad53abef1a191babf4e7cb7da2ec44",
+      "mention": "name",
+      "ok": true,
+      "positive_first": false,
+      "distinct_sessions": 4
+    },
+    {
+      "layout": "direct",
+      "installed_entrypoints": 43,
+      "archive_sha256": "8d17db9bf13241557916461a4e4b0d5be17d836d3ab689ea98912a2f2d93366f",
+      "target": "fastapi-router-contracts",
+      "entry_sha256": "17fb9f9fe603d3ef27fe2b7b3ae9be4766ad53abef1a191babf4e7cb7da2ec44",
+      "mention": "linked",
+      "ok": true,
+      "positive_first": true,
+      "distinct_sessions": 4
+    }
+  ]
+}

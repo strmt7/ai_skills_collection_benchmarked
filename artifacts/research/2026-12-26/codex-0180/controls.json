@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "schedule": {
+    "version": "0.180.0",
+    "pins": {
+      "archive": {
+        "bytes": 163489578,
+        "sha256": "237ce4730665925c4d49d870daf3a26605a24fdc60987abc939c47085ab44571"
+      },
+      "package/vendor/x86_64-unknown-linux-musl/codex-resources/bwrap": {
+        "bytes": 492984,
+        "sha256": "91a245ea678a7ae642f383a22576c3c476d0d6d3e2321a553f3ed8d4d487ed74"
+      },
+      "package/vendor/x86_64-unknown-linux-musl/bin/codex": {
+        "bytes": 317412152,
+        "sha256": "046cfe6da4cb02263537141873d63f8a7b457062aabc4a47d99a08c37ccec51b"
+      },
+      "package/vendor/x86_64-unknown-linux-musl/bin/codex-code-mode-host": {
+        "bytes": 58960408,
+        "sha256": "9bfdaf2e6b076332cef23bc463e7546688400a5cb2ea9ccce45d31c0be907012"
+      }
+    }
+  },
+  "profile": {
+    "instructions_and_tools": "0966680ca77274ecd63a2b0d6d89a19ed31247d0d85ad728a7e45db94a60d1e6",
+    "workspace": "81a026f6494428885cdfeb337beb1f9d3992b2e9e12caf4003a8e0354f5a3444",
+    "settings": "905a2256fd7830e8e402a0107c8bbe0245d00c0db27e30fd4a8c33d27ee439a5"
+  },
+  "model_inferences": 0,
+  "complete_trial_boundary_qualified": false,
+  "collection_commit": "058397e097720372ea936a01887e651c5149c080",
+  "skills": 126,
+  "worker_commands": {
+    "sessions": 3,
+    "direct_timeout_exit_code": 124,
+    "turn_status": "interrupted",
+    "pids_present_at_interrupt": 2,
+    "remaining_after_timeout": 0,
+    "remaining_after_shutdown": 0,
+    "direct_and_nested_exit_codes": [
+      0,
+      17
+    ]
+  },
+  "namespace_warnings": 4,
+  "layouts": {
+    "direct": {
+      "archive_sha256": "471f6369fb9cfdb3d72a889fe97f98de89f2173fe929a335c35b1ecd982c25db",
+      "listed": 129,
+      "distinct_sessions": 16,
+      "installation": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 129,
+        "repeat": 129,
+        "removed": 0
+      },
+      "listing_bytes": 9335,
+      "listing_with_project_bytes": 9490,
+      "activation_target": "azure-pipelines-generator",
+      "known_name": {
+        "wrapper_read_bytes": 0,
+        "guide_read_bytes": 8962,
+        "status_bytes": 435,
+        "full_report_bytes": 48515,
+        "activation_plus_reads_bytes": 10094
+      }
+    },
+    "library": {
+      "archive_sha256": "76bf9fac060077df771efc8d5f03094303030c6c399805605855b0c1d8ae05c4",
+      "listed": 4,
+      "distinct_sessions": 16,
+      "installation": {
+        "empty": 0,
+        "outside": 1,
+        "fixtures": 3,
+        "reset": 0,
+        "installed": 4,
+        "repeat": 4,
+        "removed": 0
+      },
+      "listing_bytes": 600,
+      "listing_with_project_bytes": 982,
+      "activation_target": "skill-library",
+      "known_name": {
+        "wrapper_read_bytes": 559,
+        "guide_read_bytes": 8962,
+        "status_bytes": 435,
+        "full_report_bytes": 48515,
+        "activation_plus_reads_bytes": 10912
+      }
+    }
+  }
+}

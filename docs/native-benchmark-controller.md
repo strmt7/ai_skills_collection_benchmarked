@@ -903,14 +903,14 @@ success or a specific backend weights snapshot.
 
 ## Vendor catalog and shared-profile limits
 
-The Windows CLI is 0.179.0. Native signed-in subjects use the unmodified model
+The Windows CLI is 0.180.0. Native signed-in subjects use the unmodified model
 catalog from that exact public source commit, through the supported
 `model_catalog_json` option. Both maintained runners verify executable and catalog
 sizes and hashes before execution and again before grading. Execution evidence
 retains the public pin and binds it to the protocol source digest; archived command
 validation does not require the original host installation. All experimental
 conditions use identical vendor metadata and retain the vendor's default model
-instructions. The 0.179.0 public catalog lists `gpt-6.2-sol` with
+instructions. The 0.180.0 public catalog lists `gpt-6.2-sol` with
 `max` reasoning. The listing gives the benchmark its requested settings.
 Account eligibility and the model actually served require live evidence.
 
@@ -920,7 +920,7 @@ A project skill in the positive control proves that the client includes the
 skill body when it is available. The clean baseline and intervention share the
 same runtime options, and the intervention adds only its declared prompt suffix.
 The qualifier checks the recorded request and verifies process cleanup.
-[Windows CLI comparison and limits](../artifacts/research/2026-12-18/codex-0179-runtime/README.md)
+[Windows CLI comparison and limits](../artifacts/research/2026-12-26/codex-0180/README.md)
 
 The qualifier also installs one synthetic skill in its private user profile. The
 current native options let the client append that skill body to the request.
@@ -1025,8 +1025,13 @@ and [mention forms](../artifacts/research/2026-12-18/mention-form/README.md).
 
 #### Inspect individual requests
 
-For a faster check, add `--name` with an exact installed name. Compare
-`checked_entrypoints` with `available_entrypoints` before reporting coverage.
+For a faster check, add `--name` with an exact installed name. This selects
+a comparison within the installed set. The client can still load all installed
+skills at startup. If `failed_startup` is present, inspect its `phase` and
+`installed_entrypoints`. No enabled/disabled pair was scored. A
+`verified_inputs` block records the input digests only after the closing
+checks succeed. Keep the failed attempt when testing another layout.
+Compare `checked_entrypoints` with `available_entrypoints` before reporting coverage.
 If a request pair fails, `failed_pair` identifies its one-based position in
 the selected list, the list size and whether the enabled request ran first.
 The full run orders the installed skill directories by path and excludes
@@ -1195,7 +1200,7 @@ and repeat both checks with `--archive` to verify the final ZIP and links.
 
 ### Worker profile and inputs
 
-Use the [0.179.0 Linux worker profile](../artifacts/research/2026-12-18/worker-client/README.md)
+Use the [0.180.0 Linux worker profile](../artifacts/research/2026-12-26/codex-0180/README.md)
 for new captures. Replay older observations with their original controller
 and checker. A changed tool description or client metadata field can affect
 both workers identically, even when neither has any installed skills.
@@ -1534,7 +1539,7 @@ context and repeats discovery before its request controls.
 
 #### Interpret context failures
 
-The [pinned Codex client](https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/mxc-sandbox/src/availability.rs)
+The [pinned Codex client](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/mxc-sandbox/src/availability.rs)
 probes the Windows process container API. The [corresponding SDK support table](https://github.com/microsoft/mxc/blob/c66201839d63cae2239db5e92f1f1d6076cf5181/docs/backends/process-container/os-version-support.md)
 lists Windows 11 builds. The [hosted run](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/50770392356)
 used Windows Server 2025 and failed at native command execution. The table
@@ -1552,8 +1557,8 @@ requests and command output on the worker.
 A failed native command with a process result can
 report a Windows exit code. An RPC failure can occur before a process returns
 a status. The job checks the response ID and prints only a fixed category.
-The pinned client's [request processor](https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/app-server/src/request_processors/command_exec_processor.rs)
-and [command manager](https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/app-server/src/command_exec.rs)
+The pinned client's [request processor](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/app-server/src/request_processors/command_exec_processor.rs)
+and [command manager](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/app-server/src/command_exec.rs)
 share the internal error code. Known prefixes distinguish local environment
 setup, managed proxy startup and process launch. The general execution prefix
 can also occur during request preparation. Only an explicit platform diagnostic
@@ -1577,7 +1582,7 @@ environment values. The loopback port must be a valid decimal port, but the
 record alone cannot establish that the listener was live. A zero exit still
 requires the expected probe result and clean process shutdown.
 
-The [request manager](https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/sandboxing/src/manager.rs)
+The [request manager](https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/sandboxing/src/manager.rs)
 can reject an executor before starting a process. If the summary explicitly
 reports `MXC unavailable on executor`, repeat the full qualification on a
 Windows worker with the required process container support. A generic
@@ -1682,7 +1687,7 @@ The [client's user roots][skill-roots] include both `$CODEX_HOME/skills` and
 leave the second directory visible. If user entries remain, use a dedicated
 worker with a clean user profile. Leave your regular profile intact.
 
-[skill-roots]: https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/ext/skills/src/host_roots.rs#L136-L178
+[skill-roots]: https://github.com/openai/codex/blob/cc8ab2ea5654c15673ca3095fee461c88429a0c3/codex-rs/ext/skills/src/host_roots.rs#L136-L178
 
 #### Require empty discovery before comparing requests
 

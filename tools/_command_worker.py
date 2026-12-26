@@ -225,7 +225,8 @@ def exchange(client: subprocess.Popen[bytes], command: str, prompt: str) -> dict
 
 def capture(command: str, env: dict[str, str], *, prompt: str = PROMPT, preflight: str | None = None) -> None:
     with prompt_peer(MODEL, tool_reply=scripted_command(command)) as peer:
-        settings = [*client_settings(OPTIONS, peer.endpoint), "project_doc_max_bytes=0"]
+        # The app server takes config overrides. The exec subcommand has dedicated flags.
+        settings = [*client_settings(OPTIONS, peer.endpoint), 'model_reasoning_effort="max"', "project_doc_max_bytes=0"]
         args = [arg for option in settings for arg in ("-c", option)]
         with subprocess.Popen(
             [str(INPUT / "codex"), *args, "app-server", "--stdio"],

@@ -73,11 +73,10 @@ context qualification; model trials remain disabled until the complete runner
 boundary is qualified. Provisioning the CLI does not authorize a model request.
 
 The active package and complete payload are pinned in [codex.json](codex.json).
-Codex 0.179.0 passed a fresh Windows x64 installation and cache reuse in a
-relocated checkout. Each run verified all 47 files and three public resources.
-Windows checks also covered scripted requests for direct and library
-installations. In a full source checkout, see
-`artifacts/research/2026-12-18/codex-0179-runtime/README.md` for the results.
+Codex 0.180.0 passed a fresh Windows x64 installation and cache reuse in a
+relocated checkout. Verification covered 47 package files and three public
+resources. For activation results and the large direct installation limit,
+see `artifacts/research/2026-12-26/codex-0180/README.md` in the full checkout.
 
 The [0.169.0 CLI and 0.13.8 installer review](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/f14b7f2ce774b9878f4b6670cd3cb17af7a66bed/artifacts/research/2026-11-13/windows-pydicom-and-stable-tools/review.json)
 records publisher integrity, nine native setup controls and Windows source,

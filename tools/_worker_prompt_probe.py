@@ -16,7 +16,6 @@ def client_settings(options: tuple[str, ...], endpoint: str) -> list[str]:
     return [
         *options,
         f'model="{MODEL}"',
-        'model_reasoning_effort="max"',
         'approval_policy="never"',
         "features.multi_agent_v2.enabled=false",
         "features.multi_agent_v2.disable_native_tools=true",
@@ -54,6 +53,10 @@ def exercise(
                     str(inputs / "codex"),
                     *args,
                     "exec",
+                    "--web-search",
+                    "disabled",
+                    "--effort",
+                    "max",
                     "--ephemeral",
                     "--ignore-user-config",
                     "--skip-git-repo-check",

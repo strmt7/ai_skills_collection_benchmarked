@@ -91,12 +91,12 @@ Continue in this order where work is independent.
   Qualify a live subject and the complete route to a fresh publisher grade
   before running comparisons. Preserve the test identity in both phases.
   [Fixture controls and replay](../artifacts/research/2026-12-14/swt-bench-sqlfluff-recovered-fixture/REPRODUCE.md)
-- Codex 0.177.4 discovered the four declared skills in each detached Windows
-  package and 35 enabled user skills in the empty workspace. The maintained
-  qualifier now demonstrates that an owned user-scope skill enters a native
-  request under the current flags. Disabling the exact path restored the
-  baseline request. Qualify a clean Windows discovery and request path with
-  the official signed-in client before a counted comparison.
+- [Codex 0.180.0](../artifacts/research/2026-12-26/codex-0180/README.md)
+  passed the scripted Linux discovery, command and shutdown checks. On
+  Windows, the full library router loaded. The full direct installation
+  reached the process limit before comparison. Retain both failures.
+  Qualify a clean Windows discovery and request path with the official
+  signed-in client before a counted comparison.
   [Discovery controls](../artifacts/research/2026-12-14/architecture-audit-and-locks/review.json)
   · [User-scope controls](../artifacts/research/2026-12-14/native-user-skill-scope/REPRODUCE.md)
 

@@ -366,7 +366,7 @@ def test_another_valid_day_preserves_the_profile(study):
 
 
 def test_linux_worker_pins_match_the_reviewed_offline_control():
-    report = controller.ROOT / "artifacts/research/2026-12-18/worker-client/controls.json"
+    report = controller.ROOT / "artifacts/research/2026-12-26/codex-0180/controls.json"
     evidence = json.loads(report.read_bytes())
     schedule = evidence["schedule"]
     assert schedule["version"] == controller.VERSION

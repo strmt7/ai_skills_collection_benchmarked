@@ -254,6 +254,7 @@ def options(
     reasoning_effort: str,
     *,
     protected_profile: Path | None = None,
+    for_exec: bool = False,
 ) -> list[str]:
     """Use the same context and permission settings in probes and model trials."""
     if not model or "\0" in model or reasoning_effort not in {"low", "medium", "high", "xhigh", "max"}:
@@ -269,7 +270,6 @@ def options(
         filesystem[str(protected_profile)] = "deny"
     settings = {
         "model": json.dumps(model),
-        "model_reasoning_effort": json.dumps(reasoning_effort),
         "approval_policy": '"never"',
         "default_permissions": '"trial"',
         "windows.sandbox": '"mxc"',
@@ -284,9 +284,12 @@ def options(
         "features.skip_host_skill_discovery": "true",
         "features.multi_agent_v2.enabled": "false",
         "features.multi_agent_v2.disable_native_tools": "true",
-        "web_search": '"disabled"',
         **{f"features.{name}": "false" for name in DISABLED_FEATURES},
     }
+    if not for_exec:
+        # App-server takes configuration values. Exec has dedicated flags for these.
+        settings["model_reasoning_effort"] = json.dumps(reasoning_effort)
+        settings["web_search"] = '"disabled"'
     return [argument for key, value in settings.items() for argument in ("-c", f"{key}={value}")]
 
 
@@ -313,7 +316,7 @@ def command(
         raise ValueError("Local model catalog differs from the anonymous provider or requested model")
     return [
         str(context.cli),
-        *options(context, model, reasoning_effort),
+        *options(context, model, reasoning_effort, for_exec=True),
         *(provider_options(provider) if provider is not None else []),
         *(
             ["-c", "model_catalog_json=" + json.dumps(str(context.native_catalog.path(context.cli)))]
@@ -326,6 +329,10 @@ def command(
             else []
         ),
         "exec",
+        "--web-search",
+        "disabled",
+        "--effort",
+        reasoning_effort,
         "--ephemeral",
         "--ignore-user-config",
         "--skip-git-repo-check",

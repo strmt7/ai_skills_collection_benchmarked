@@ -31,7 +31,7 @@ PHASES = (
 SOURCES = ("_worker_prompt_probe.py", "_trial_prompt_peer.py", "_trial_transcript.py")
 PROJECT = "/workspace/project"
 
-# Codex 0.179.0, scripted Linux worker only. Requalify all three independently
+# Codex 0.180.0, scripted Linux worker only. Requalify all three independently
 # when the client, runtime or declared settings change. See artifacts/research/2026-12-16/worker-baseline.
 BASELINE_SHA256 = {
     "instructions_and_tools": "0966680ca77274ecd63a2b0d6d89a19ed31247d0d85ad728a7e45db94a60d1e6",

@@ -46,13 +46,28 @@ class MessageDifference(ActivationError):
         }
 
 
-class PairFailure(ActivationError):
+class CaptureFailure(ActivationError):
+    """Report input identities only after cleanup and closing checks."""
+
+    def __init__(self, error: Exception) -> None:
+        super().__init__(str(error) if isinstance(error, ActivationError) else type(error).__name__)
+        self.verified_inputs: dict[str, Any] | None = None
+
+
+class StartupFailure(CaptureFailure):
+    """Discovery succeeded, but the disabled baseline was not established."""
+
+    def __init__(self, error: Exception, phase: str, installed: int) -> None:
+        super().__init__(error)
+        self.details = {"phase": phase, "installed_entrypoints": installed}
+
+
+class PairFailure(CaptureFailure):
     """Identify a failed comparison without exposing a prompt or a private path."""
 
     def __init__(self, error: Exception, index: int, selected: int, positive_first: bool) -> None:
-        super().__init__(str(error) if isinstance(error, ActivationError) else type(error).__name__)
+        super().__init__(error)
         self.observation = error.observation if isinstance(error, MessageDifference) else None
-        self.verified_inputs: dict[str, Any] | None = None
         self.details = {"position": index + 1, "selected": selected, "positive_first": positive_first}
 
 
@@ -270,12 +285,18 @@ def _exercise(
     frozen = _discover_installed(context, entries, manifest, series)
     seen: native.RequestIds = set()
     # Initialize the private profile, then check the first request again under observation.
-    startup = _request(context, frozen.names, inventory.PROMPT, seen)
-    baseline = _baseline(startup, inventory.PROMPT)
+    try:
+        startup = _request(context, frozen.names, inventory.PROMPT, seen)
+        baseline = _baseline(startup, inventory.PROMPT)
+    except (OSError, ValueError, RuntimeError, TypeError, KeyError) as error:
+        raise StartupFailure(error, "startup", len(entries)) from error
     mismatch = None
     with inventory.guarded_inventory(context, scratch, frozen, package_sha256=instructions):
-        replay = _request(context, frozen.names, inventory.PROMPT, seen)
-        _require_baseline(_baseline(replay, inventory.PROMPT), baseline, "Initial request changed on replay")
+        try:
+            replay = _request(context, frozen.names, inventory.PROMPT, seen)
+            _require_baseline(_baseline(replay, inventory.PROMPT), baseline, "Initial request changed on replay")
+        except (OSError, ValueError, RuntimeError, TypeError, KeyError) as error:
+            raise StartupFailure(error, "replay", len(entries)) from error
         pairs = []
         for i, path in enumerate(selected):
             expected_digest = manifest["files"][path.relative_to(workspace).as_posix()]["sha256"]
@@ -327,10 +348,10 @@ def qualify(
         package = package_skills.extract(archive, workspace)
         native.initialize_fixture(git, workspace, home.parent / "git")
         context = create_context(home, workspace, cli, python, tuple(dict.fromkeys((cli.parent, python.parent))))
-        result: dict[str, Any] | PairFailure
+        result: dict[str, Any] | CaptureFailure
         try:
             result = _exercise(context, package, name, series, enabled_first, linked)
-        except PairFailure as error:
+        except CaptureFailure as error:
             # Always finish cleanup and recheck the inputs before attributing a mismatch.
             result = error
     if (
@@ -341,7 +362,7 @@ def qualify(
         or not native.check(qualification)["ok"]
     ):
         raise ActivationError("Cleanup or input identity check failed")
-    if isinstance(result, PairFailure):
+    if isinstance(result, CaptureFailure):
         result.verified_inputs = {
             "archive_sha256": package["sha256"],
             "cli_sha256": admission["cli_sha256"],
@@ -404,10 +425,12 @@ def _attempt(args: argparse.Namespace, enabled_first: bool, series: _DiscoverySe
             "error": str(error) if isinstance(error, ActivationError) else type(error).__name__,
             "complete_trial_boundary_qualified": False,
         }
+        if isinstance(error, CaptureFailure) and error.verified_inputs is not None:
+            report["verified_inputs"] = error.verified_inputs
+        if isinstance(error, StartupFailure):
+            report["failed_startup"] = error.details
         if isinstance(error, PairFailure):
             report["failed_pair"] = error.details
-            if error.verified_inputs is not None:
-                report["verified_inputs"] = error.verified_inputs
             if error.observation is not None:
                 report["activation_observation"] = error.observation
         return report
@@ -596,6 +619,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         pair = report.get("failed_pair")
         location = f" at pair {pair['position']} of {pair['selected']}" if pair else ""
+        if startup := report.get("failed_startup"):
+            location = f" during {startup['phase']} with {startup['installed_entrypoints']} installed entrypoints"
         print(f"Package activation check failed{location} ({report['error']})")
     return 0 if report["ok"] else 1
 
