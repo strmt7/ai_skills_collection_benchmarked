@@ -7,7 +7,19 @@ One changed answer moves a four-task result by 25 points.
 
 [Results and costs](../artifacts/research/2026-12-26/muse-pairs/README.md) ·
 [Task selection](#development-samples) · [Full AIME 2025 protocol](#aime-2025-protocol) ·
-[Research](#which-benchmarks-are-worth-running)
+[Research](#which-benchmarks-are-worth-running) · [How to verify a gain](benchmark-validity.md)
+
+![Share correct on the same Muse deployment, with both conditions shown separately for each study](muse-comparison.svg)
+
+The [coding and reasoning sample](../artifacts/research/2026-12-26/muse-pairs/README.md)
+recorded 40 ties. On IFEval, the [first guide](../artifacts/research/2026-12-26/muse-ifeval/README.md)
+lost one pass. The [second guide](../artifacts/research/2026-12-26/muse-ifeval-followup/README.md)
+gained one and lost one on a different set of prompts. Compare the bars
+within a row. The two IFEval rows do not rank the guides against each other.
+
+To recheck the chart and see all four paired outcomes, run
+`python tools/muse_scorecard.py --all-studies --check --json`.
+The original six-row report remains available without `--all-studies`.
 
 ## How to read the comparison
 
@@ -15,6 +27,9 @@ One changed answer moves a four-task result by 25 points.
   **With a skill** receives the same request with one guide prepended. No
   conversation history, developer memory, test cases, solutions or tools are
   attached. Examples already present in an original prompt remain intact.
+  The [isolation audit](../artifacts/research/2026-12-26/muse-isolation/README.md)
+  verified request contents and cache accounting for these 80 pairs.
+  It cannot certify server-side erasure.
 - A win means the skill changed a failure to a pass. A loss is the reverse.
   The change in percentage points is 100 × (wins − losses) / matched pairs.
   Report ties too. If no pair is complete, the percentage is pending.
@@ -184,7 +199,8 @@ lowest SHA-256 digests of `parallel-constraints-v1/<original key>`. Alternate
 the leading condition, starting without guidance. The guide was fixed
 before inspecting the selected prompts. No answer influenced selection.
 
-The follow-up takes **all 28 remaining eligible prompts** in that same
+The [follow-up](../artifacts/research/2026-12-26/muse-ifeval-followup/README.md)
+takes **all 28 remaining eligible prompts** in that same
 order. It uses a [shorter writing guide](../benchmarks/agent-effectiveness/development/muse-ifeval-v2/budgeted-writing/SKILL.md)
 that asks the writer to reserve space for the complete answer. The
 follow-up plan SHA-256 is
@@ -268,6 +284,34 @@ credible task-specific effects. Account for shared repositories, prompt
 families, sample exclusions and expected completion before choosing a size.
 
 ## Offline replay
+
+### Verify the tasks without a model
+
+The [input verifier](../tools/verify_muse_inputs.py) rebuilds the ordered
+user messages from the original public assets and the recorded guides.
+Use the source files listed for each study. No model ID, responses or
+grader installation is needed. The Python study needs Git history for
+the recorded guide revision. Only the two archives are needed for Python.
+IFEval needs its `input_data.jsonl`. AIME needs `test.jsonl` and `aime25.yaml`.
+Use separate asset directories for GSM8K and AIME.
+
+```powershell
+python tools/verify_muse_inputs.py --study python --assets $pythonAssets --json
+python tools/verify_muse_inputs.py --study reasoning --assets $reasoningAssets --json
+python tools/verify_muse_inputs.py --study ifeval --assets $ifevalAssets --json
+python tools/verify_muse_inputs.py --study ifeval-followup --assets $ifevalAssets --json
+python tools/verify_muse_inputs.py --study aime25 --assets $aimeAssets --json
+```
+
+For an independent calculation, hash the exact UTF-8 bytes of each user
+message with SHA-256. Pair the lowercase hex digest with its condition as
+`[condition, digest]`, using `default` or `collection`. Serialize that list
+of pairs in request order as compact JSON without whitespace, then hash
+its UTF-8 bytes. The result should equal `messages_sha256`. This checks
+input reconstruction only. The AIME [plan commit](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/da8f702192df100bb447a6a6583db2f1e75d3e7a)
+preceded response collection. The other plans were committed later.
+
+### Collect and score privately
 
 The tools do not start a service or send requests. The operator uses only
 the existing shared Muse profile and the private on-demand guide. Check

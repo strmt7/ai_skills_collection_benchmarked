@@ -1,0 +1,139 @@
+[
+  {
+    "after_other_condition": {
+      "collection": {
+        "0": 2,
+        "138": 16
+      },
+      "default": {
+        "0": 5,
+        "138": 12
+      }
+    },
+    "cached_tokens_histogram": {
+      "collection": {
+        "0": 3,
+        "138": 16,
+        "507": 3,
+        "508": 2
+      },
+      "default": {
+        "0": 7,
+        "138": 13,
+        "161": 4
+      }
+    },
+    "messages_sha256": "48f35f88e1111d99640ea11c16b87b5d72e6bad59b801b2b0115b6eef9e1dc83",
+    "ok": true,
+    "paired_prompt_token_deltas": {
+      "346": 24
+    },
+    "plan_sha256": "6b5e4baca38746b73250616c7e36fbe1aa24aa6ea2ebf5a63cf88a2f72bd2673",
+    "readiness_cached_tokens": 138,
+    "requests": 48,
+    "server_reset_verified": false,
+    "study": "python"
+  },
+  {
+    "after_other_condition": {
+      "collection": {
+        "138": 10
+      },
+      "default": {
+        "0": 1,
+        "138": 8
+      }
+    },
+    "cached_tokens_histogram": {
+      "collection": {
+        "138": 10,
+        "310": 2,
+        "313": 4
+      },
+      "default": {
+        "0": 1,
+        "138": 11,
+        "141": 4
+      }
+    },
+    "messages_sha256": "8c4402bc5e3936a74ffbdd657b9e7e89f68b0f237d6dae4c1544d6ec807a45ef",
+    "ok": true,
+    "paired_prompt_token_deltas": {
+      "172": 16
+    },
+    "plan_sha256": "c7936ec91af3074098db3fa955df4e1c7133a4b70882ed10c620d8b9f3bf9d59",
+    "readiness_cached_tokens": 138,
+    "requests": 32,
+    "server_reset_verified": false,
+    "study": "reasoning"
+  },
+  {
+    "after_other_condition": {
+      "collection": {
+        "0": 6
+      },
+      "default": {
+        "0": 4,
+        "138": 2
+      }
+    },
+    "cached_tokens_histogram": {
+      "collection": {
+        "0": 12
+      },
+      "default": {
+        "0": 7,
+        "138": 4,
+        "140": 1
+      }
+    },
+    "messages_sha256": "c79a17d1077965669ac58a3da78b84eea21975aa31042ee074575f3e0c760fbc",
+    "ok": true,
+    "paired_prompt_token_deltas": {
+      "141": 12
+    },
+    "plan_sha256": "15a6f1fc073e891c7dc995384ba26ff4b84b2358634f2e824a73a47926d41c5c",
+    "readiness_cached_tokens": 0,
+    "requests": 24,
+    "server_reset_verified": false,
+    "study": "ifeval"
+  },
+  {
+    "after_other_condition": {
+      "collection": {
+        "0": 11,
+        "138": 3
+      },
+      "default": {
+        "0": 8,
+        "138": 5,
+        "30": 1
+      }
+    },
+    "cached_tokens_histogram": {
+      "collection": {
+        "0": 21,
+        "138": 3,
+        "265": 3,
+        "267": 1
+      },
+      "default": {
+        "0": 16,
+        "138": 9,
+        "139": 1,
+        "140": 1,
+        "30": 1
+      }
+    },
+    "messages_sha256": "c9a89f477bc58c59a540007559926718e2e4067dd4785f3065b1b58f067fcdeb",
+    "ok": true,
+    "paired_prompt_token_deltas": {
+      "127": 28
+    },
+    "plan_sha256": "99efbf19ed0f106c179166807cd47775218b2381bdf4ce59a82956d60c138f1e",
+    "readiness_cached_tokens": 0,
+    "requests": 56,
+    "server_reset_verified": false,
+    "study": "ifeval-followup"
+  }
+]

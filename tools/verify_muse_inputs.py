@@ -1,0 +1,86 @@
+"""Verify the public user messages in each Muse assignment without private model or host information."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+from pathlib import Path
+
+import muse_aime as math
+import muse_evalplus as coding
+import muse_ifeval as writing
+import muse_reasoning as reasoning
+from _muse_pair import ARMS, encode, pinned, sha256
+from _trial_report_cli import REPORT_ERRORS, ReportParser
+
+# Each digest covers the ordered [condition, SHA-256(user text)] rows from the frozen requests.
+EXPECTED = {
+    "python": "48f35f88e1111d99640ea11c16b87b5d72e6bad59b801b2b0115b6eef9e1dc83",
+    "reasoning": "8c4402bc5e3936a74ffbdd657b9e7e89f68b0f237d6dae4c1544d6ec807a45ef",
+    "ifeval": "c79a17d1077965669ac58a3da78b84eea21975aa31042ee074575f3e0c760fbc",
+    "ifeval-followup": "c9a89f477bc58c59a540007559926718e2e4067dd4785f3065b1b58f067fcdeb",
+    "aime25": "7a645e487e8df0c0a7e7082578b90a233a467614243a70789bb857c732dc9218",
+}
+PYTHON_SOURCE = "9eed3a7defd688f8933a85a76fde53b3845ce9a7"
+
+
+def inputs(study: str, assets: Path) -> tuple[list[tuple[str, bool]], bytes]:
+    """Recover the public task, delivery contract and which condition went first."""
+    if study == "python":
+        guide = coding.historical_guide({"source": PYTHON_SOURCE, "skill": coding.SKILL})
+        rows = coding.problems(assets).values()
+        return [(coding.PREFIX + row["prompt"], i % 4 in (1, 2)) for i, row in enumerate(rows)], guide
+    if study == "reasoning":
+        groups = reasoning.select(assets)
+        return [
+            (reasoning.PROMPTS[j] + "\n\n" + group[i][1], bool((i + j) % 2))
+            for i in range(reasoning.SAMPLE)
+            for j, group in enumerate(groups)
+        ], reasoning.SKILL.read_bytes()
+    if study == "aime25":
+        records = math.frame(pinned(assets / "test.jsonl", math.FILES["test.jsonl"]))
+        config = pinned(assets / "aime25.yaml", math.FILES["aime25.yaml"])
+        prompts = math.prompts(config, records)
+        return [(p, bool(i % 2)) for i, p in enumerate(prompts)], pinned(math.SKILL, math.GUIDE)
+    cohort = {"ifeval": writing.PILOT, "ifeval-followup": writing.FOLLOWUP}[study]
+    selected = writing.select(assets, cohort)
+    return [(row["prompt"], bool(i % 2)) for i, row in enumerate(selected)], cohort.guide.read_bytes()
+
+
+def fingerprint(tasks: list[tuple[str, bool]], guide: bytes) -> str:
+    sequence = []
+    for prompt, skill_first in tasks:
+        for arm in ARMS[::-1] if skill_first else ARMS:
+            prefix = guide + b"\n\n" if arm == "collection" else b""
+            sequence.append([arm, sha256(prefix + prompt.encode())])
+    return sha256(encode(sequence))
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = ReportParser(description=__doc__)
+    parser.add_argument("--study", choices=tuple(EXPECTED), required=True)
+    parser.add_argument("--assets", required=True, type=Path)
+    parser.add_argument("--json", action="store_true", help="Return machine-readable verification status")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        tasks, guide = inputs(args.study, args.assets)
+        actual = fingerprint(tasks, guide)
+        if actual != EXPECTED[args.study]:
+            raise ValueError("Unexpected user messages")
+    except (*REPORT_ERRORS, RuntimeError, subprocess.SubprocessError):
+        print(json.dumps({"ok": False}) if args.json else "Could not verify the public task inputs.")
+        return 1
+    if args.json:
+        print(json.dumps({"ok": True, "study": args.study, "pairs": len(tasks), "messages_sha256": actual}))
+    else:
+        print(f"Verified {len(tasks)} pairs for {args.study}.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

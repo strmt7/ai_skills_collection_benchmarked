@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "da8f702192df100bb447a6a6583db2f1e75d3e7a",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-26/muse-ifeval-followup/README.md",
+      "sha256": "9e51c216be3884f61ef265b647697eb87ba7ad388831a1d125a462fc1267a8fd"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/muse-ifeval-followup/grades.json",
+      "sha256": "11ca14d26ec81aebee4f9a9a743a7d31432a2be1095954050f865457343a69c4"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 57,
+  "scope": "One readiness control, then each of the 28 remaining eligible IFEval prompts with and without a budgeted writing guide. No retry or model judge. The private plan was frozen before collection and its hash was published during collection.",
+  "checks": [
+    "Reconstructed all 56 requests from the original dataset and fixed guide. Confirmed no shared prompt or key with the 12-prompt pilot.",
+    "Validated all response hashes, profile revision, request positions, token totals and truncation flags.",
+    "Replayed the original strict scorer in reverse order against the original prompts. All 168 instruction grades and all 56 prompt grades agreed."
+  ],
+  "plan_sha256": "99efbf19ed0f106c179166807cd47775218b2381bdf4ce59a82956d60c138f1e",
+  "public_grades_sha256": "11ca14d26ec81aebee4f9a9a743a7d31432a2be1095954050f865457343a69c4"
+}

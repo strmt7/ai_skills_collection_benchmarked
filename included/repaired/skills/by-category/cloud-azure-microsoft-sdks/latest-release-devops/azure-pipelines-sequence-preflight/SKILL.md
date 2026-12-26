@@ -22,6 +22,12 @@ Start at the reported line and column. For example, a bare command under
 `steps` needs a step type such as `bash`. Check the shell and intended working
 directory before choosing a type. Rerun after correcting the structure.
 
+Check duplicate keys separately with the project's YAML linter. If using
+`yamllint`, pass the chosen rules explicitly with `-c`. With `--strict`,
+exit 2 means warnings only. The original lint wrapper runs without strict
+mode and returns 3 when the linter is unavailable. Record that check as
+skipped. The table below applies only to `preflight.py`.
+
 | Exit | Result | What to do |
 | --- | --- | --- |
 | 0 | no_shape_issues | Continue to Azure validation. Only visible list shapes were checked. |
@@ -62,10 +68,13 @@ Compare the reported line with the publisher's declaration before editing.
 With manifests, `tasks_checked` counts matched task steps. An unmatched
 task, a computed reference or a dynamic input key remains deferred. Without
 manifests, the tool checks sequence shapes only. It never validates input
-values, required inputs, expressions, rollout settings or
-service behavior. Without manifests, a missing task version can pass here and fail
-the original syntax validator. Preview the expanded plan in Azure DevOps
-and test it with disposable targets. The JSON field `azure_schema_validated`
-is always false. Diagnostics omit local filenames and document excerpts.
+values, required inputs, expressions, rollout settings or service behavior.
+Check the task name and version even after a clean run. For example,
+`task: 3` can pass lint, the original syntax validator and this check
+without a manifest. Check triggers too. In the Azure Pipelines editor,
+choose **More actions → Validate** and **Download full YAML** to inspect
+the expanded plan before running it. Test with disposable targets.
+The JSON field `azure_schema_validated` is always false. Diagnostics omit
+local filenames and document excerpts.
 
 Original instructions and the syntax component are in `provenance/`.

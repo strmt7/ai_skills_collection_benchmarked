@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "99efbf19ed0f106c179166807cd47775218b2381bdf4ce59a82956d60c138f1e",
+  "guide_sha256": "b306c0ab0b90ed1e8484b80575297ac6c37786c44e90b2095dbe671aaf26a623",
+  "private_request_response_pairs_sha256": "3129fe2961f63e6f361fe627e6bb3cb0b22fd370d50b5f6ae2c645889b2317dc",
+  "scope": "public_development",
+  "native_source": "b58316bfe718ba898b4a6f332624186b17140061",
+  "strict_prompt": {
+    "wins": 1,
+    "losses": 1,
+    "ties": 26,
+    "unresolved": 0,
+    "default": 23,
+    "collection": 23,
+    "measured_pairs": 28,
+    "percent": {
+      "default": 82.14,
+      "collection": 82.14
+    },
+    "delta_pp": 0.0,
+    "possible_full_delta_pp": [
+      0.0,
+      0.0
+    ]
+  },
+  "strict_instruction": {
+    "counts": {
+      "default": 77,
+      "collection": 77
+    },
+    "assigned_per_condition": 84,
+    "percent": {
+      "default": 91.67,
+      "collection": 91.67
+    },
+    "delta_pp": 0.0
+  },
+  "usage": {
+    "default": {
+      "prompt_tokens": 5575,
+      "generated_tokens": 80297,
+      "elapsed_ms": 1150328,
+      "truncated": 2
+    },
+    "collection": {
+      "prompt_tokens": 9131,
+      "generated_tokens": 71436,
+      "elapsed_ms": 982656,
+      "truncated": 1
+    }
+  },
+  "grades_in_assignment_order": [
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      false,
+      true,
+      false
+    ],
+    [
+      false,
+      true,
+      false
+    ],
+    [
+      false,
+      true,
+      true
+    ],
+    [
+      false,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      false
+    ],
+    [
+      true,
+      false,
+      false
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      false,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      false
+    ],
+    [
+      true,
+      true,
+      false
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true
+    ],
+    [
+      false,
+      true,
+      false
+    ]
+  ],
+  "truncated_in_assignment_order": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+  ]
+}

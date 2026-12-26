@@ -9,12 +9,29 @@ import json
 from pathlib import Path
 from typing import Any
 
-from _muse_pair import ARMS, MAX_TOKENS, Pair, compare
+import muse_ifeval as writing
+from _muse_pair import ARMS, MAX_TOKENS, Pair, compare, encode, sha256
 from _trial_report_cli import REPORT_ERRORS, ReportParser
+from _trial_transcript import strict_json
 from muse_reasoning import NAMES, SAMPLE
 
 REPORT = Path(__file__).resolve().parents[1] / "artifacts/research/2026-12-26/muse-pairs"
 FAMILIES = ("HumanEval+", "MBPP+", *NAMES)
+WRITING = (
+    (
+        "IFEval · pilot",
+        "muse-ifeval",
+        writing.PILOT,
+        "15a6f1fc073e891c7dc995384ba26ff4b84b2358634f2e824a73a47926d41c5c",
+    ),
+    (
+        "IFEval · follow-up",
+        "muse-ifeval-followup",
+        writing.FOLLOWUP,
+        "99efbf19ed0f106c179166807cd47775218b2381bdf4ce59a82956d60c138f1e",
+    ),
+)
+OVERVIEW = writing.ROOT / "docs/muse-comparison.svg"
 HEADER = "family,pair,condition,pass,base,raw_plus,raw_base,truncated,prompt_tokens,generated_tokens,elapsed_ms"
 
 
@@ -71,12 +88,75 @@ def measure(raw: bytes) -> dict[str, Any]:
     }
 
 
+def reviewed_grades(path: Path, plan_hash: str) -> dict[str, Any]:
+    """Aggregates alone cannot detect a reordering that preserves win and loss counts."""
+    raw = path.read_bytes()
+    review = strict_json(path.with_name("review.json").read_bytes())
+    if review["plan_sha256"] != plan_hash or review["public_grades_sha256"] != sha256(raw):
+        raise ValueError("Unreviewed assignment or grade order")
+    data: dict[str, Any] = strict_json(raw)
+    if data["plan_sha256"] != plan_hash or data["scope"] != "public_development":
+        raise ValueError("Unexpected study")
+    return data
+
+
+def writing_report(path: Path, cohort: writing.Cohort, plan_hash: str) -> dict[str, Any]:
+    """Recover the publisher's strict prompt and instruction counts in alternating order."""
+    data = reviewed_grades(path, plan_hash)
+    if data["native_source"] != writing.SOURCE or data["guide_sha256"] != sha256(cohort.guide.read_bytes()):
+        raise ValueError("Unexpected writing study")
+    assignments = [
+        {"key": i, "condition": arm}
+        for i in range(cohort.stop - cohort.start)
+        for arm in (ARMS if i % 2 == 0 else ARMS[::-1])
+    ]
+    grades = data["grades_in_assignment_order"]
+    result = writing.summarize(grades, {"schedule": assignments})
+    if any(encode(data[key]) != encode(value) for key, value in result.items()):
+        raise ValueError("Inconsistent writing results")
+    return {
+        "arms": data["usage"],
+        "metrics": {"primary": result["strict_prompt"], "instruction": result["strict_instruction"]},
+    }
+
+
+def all_studies() -> dict[str, Any]:
+    """Retain separate denominators and reconstruct the four possible outcomes for each task family."""
+    data = measure((REPORT / "measurements.csv").read_bytes())
+    for name, folder, cohort, digest in WRITING:
+        data[name] = writing_report(REPORT.parent / folder / "grades.json", cohort, digest)
+    for entry in data.values():
+        score = entry["metrics"]["primary"]
+        n = score["measured_pairs"]
+        if score["unresolved"] or not n:
+            raise ValueError("Incomplete comparison")
+        both = score["default"] - score["losses"]
+        entry["outcomes"] = {
+            "both_pass": both,
+            "skill_only": score["wins"],
+            "baseline_only": score["losses"],
+            "both_fail": score["ties"] - both,
+        }
+        for arm in ARMS:
+            usage = entry["arms"][arm]
+            for key, low, high in (
+                ("truncated", 0, n),
+                ("prompt_tokens", n, n * 524288),
+                ("generated_tokens", 0, n * MAX_TOKENS),
+                ("elapsed_ms", 0, n * 900000),
+            ):
+                if type(usage[key]) is not int or not low <= usage[key] <= high:
+                    raise ValueError("Invalid resource totals")
+    return data
+
+
 def chart(report: dict[str, Any]) -> bytes:
     """Fixed 0–100 scale and labels for both conditions. No embedded scripts or external assets."""
+    height = 108 + 65 * len(report)
     out = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="840" height="498" viewBox="0 0 840 498" role="img">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{height}" viewBox="0 0 840 {height}" role="img">',
         "<title>Muse performance by task, with and without guidance</title>",
-        '<rect width="840" height="498" fill="#ffffff"/>',
+        f'<rect width="840" height="{height}" fill="#ffffff"/>',
         '<g font-family="system-ui, sans-serif" fill="#152d45" font-size="15">',
         '<text x="22" y="33" font-size="21" font-weight="bold">Muse · public development sample</text>',
         '<text x="22" y="59">Share correct on matched tasks</text>',
@@ -85,11 +165,14 @@ def chart(report: dict[str, Any]) -> bytes:
         '<rect x="636" y="46" width="14" height="14" fill="#007868"/>',
         '<text x="658" y="59">With skill</text>',
     ]
-    for i, name in enumerate(FAMILIES):
-        row = report[name]["metrics"]["primary"]
+    for i, (name, entry) in enumerate(report.items()):
+        row = entry["metrics"]["primary"]
         y = 82 + i * 65
         out.append(f'<text x="22" y="{y + 19}" font-weight="600">{name}</text>')
-        out.append(f'<text x="22" y="{y + 38}" fill="#536679">{row["measured_pairs"]} pairs</text>')
+        detail = f"{row['measured_pairs']} pairs"
+        if "outcomes" in entry:
+            detail += f" · {row['delta_pp']:+.2f} pp"
+        out.append(f'<text x="22" y="{y + 38}" fill="#536679">{detail}</text>')
         for arm, color in zip(ARMS, ("#405886", "#007868"), strict=True):
             count = row[arm]
             width = 485 * count / row["measured_pairs"]
@@ -99,7 +182,7 @@ def chart(report: dict[str, Any]) -> bytes:
             y += 22
     out.extend(
         [
-            '<text x="22" y="484">One answer per condition · Separate task sets · No overall index</text>',
+            f'<text x="22" y="{height - 14}">One answer per condition · Separate task sets · No overall index</text>',
             "</g>",
             "</svg>",
         ]
@@ -111,14 +194,15 @@ def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify the committed chart without rewriting it")
     parser.add_argument("--json", action="store_true", help="Include every metric and token count")
+    parser.add_argument("--all-studies", action="store_true", help="Build the combined chart with separate task scores")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    target = REPORT / "comparison.svg"
+    target = OVERVIEW if args.all_studies else REPORT / "comparison.svg"
     try:
-        data = measure((REPORT / "measurements.csv").read_bytes())
+        data = all_studies() if args.all_studies else measure((REPORT / "measurements.csv").read_bytes())
         payload = chart(data)
         if args.check:
             if target.read_bytes() != payload:
@@ -128,9 +212,8 @@ def main(argv: list[str] | None = None) -> int:
     except (*REPORT_ERRORS, csv.Error):
         print(json.dumps({"ok": False, "error": "Invalid measurements or stale chart"}))
         return 1
-    print(
-        json.dumps({"ok": True, "pairs": len(schedule()) // 2, **({"families": data} if args.json else {})}, indent=2)
-    )
+    count = sum(item["metrics"]["primary"]["measured_pairs"] for item in data.values())
+    print(json.dumps({"ok": True, "pairs": count, **({"families": data} if args.json else {})}, indent=2))
     return 0
 
 

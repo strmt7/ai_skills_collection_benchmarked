@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "da8f702192df100bb447a6a6583db2f1e75d3e7a",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-26/azure-pipeline-lint/README.md",
+      "sha256": "13953af5f5921e8508cb60c7436f449e2684a898c6d983a65f66c49b2b275003"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-validator-skill-md.json",
+      "sha256": "7dca7397818eeb35b50fed6fefd2ffbfd947e75b165c48ad5c8eff0b5da8b0f4"
+    },
+    {
+      "path": "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/SKILL.md",
+      "sha256": "23c3cb7c132590594b8c6d81eb05367d10b9fcc086043199702f2b2cf61b9c9e"
+    },
+    {
+      "path": "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/repair.json",
+      "sha256": "f02f69e4db926ec03747de46d804c188b69e2b3995a3f1375b8e8bc92cb264c1"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Five Azure Pipelines validator resources reviewed. Offline software controls only.",
+  "checks": [
+    "Verified five resources against the upstream commit. The three Git scripts matched exactly. The other two files differed only by a final newline.",
+    "Compared syntax, preflight and two lint modes on 15 documents. All 60 exit codes and the unexpected boolean-key exception agreed on Windows and Linux.",
+    "Verified both wrappers on Linux with isolated tools and paths containing spaces. Did not invoke the installation fallback. No Azure service calls."
+  ]
+}

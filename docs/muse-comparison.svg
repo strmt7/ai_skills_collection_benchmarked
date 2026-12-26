@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="628" viewBox="0 0 840 628" role="img">
+<title>Muse performance by task, with and without guidance</title>
+<rect width="840" height="628" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif" fill="#152d45" font-size="15">
+<text x="22" y="33" font-size="21" font-weight="bold">Muse · public development sample</text>
+<text x="22" y="59">Share correct on matched tasks</text>
+<rect x="464" y="46" width="14" height="14" fill="#405886"/>
+<text x="486" y="59">Without skills</text>
+<rect x="636" y="46" width="14" height="14" fill="#007868"/>
+<text x="658" y="59">With skill</text>
+<text x="22" y="101" font-weight="600">HumanEval+</text>
+<text x="22" y="120" fill="#536679">12 pairs · +0.00 pp</text>
+<rect x="210" y="82" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="82" width="485.00" height="17" rx="3" fill="#405886"/>
+<text x="709" y="96">100.00%</text>
+<rect x="210" y="104" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="104" width="485.00" height="17" rx="3" fill="#007868"/>
+<text x="709" y="118">100.00%</text>
+<text x="22" y="166" font-weight="600">MBPP+</text>
+<text x="22" y="185" fill="#536679">12 pairs · +0.00 pp</text>
+<rect x="210" y="147" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="147" width="444.58" height="17" rx="3" fill="#405886"/>
+<text x="709" y="161">91.67%</text>
+<rect x="210" y="169" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="169" width="444.58" height="17" rx="3" fill="#007868"/>
+<text x="709" y="183">91.67%</text>
+<text x="22" y="231" font-weight="600">GSM8K</text>
+<text x="22" y="250" fill="#536679">4 pairs · +0.00 pp</text>
+<rect x="210" y="212" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="212" width="485.00" height="17" rx="3" fill="#405886"/>
+<text x="709" y="226">100.00%</text>
+<rect x="210" y="234" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="234" width="485.00" height="17" rx="3" fill="#007868"/>
+<text x="709" y="248">100.00%</text>
+<text x="22" y="296" font-weight="600">BBH deduction</text>
+<text x="22" y="315" fill="#536679">4 pairs · +0.00 pp</text>
+<rect x="210" y="277" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="277" width="485.00" height="17" rx="3" fill="#405886"/>
+<text x="709" y="291">100.00%</text>
+<rect x="210" y="299" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="299" width="485.00" height="17" rx="3" fill="#007868"/>
+<text x="709" y="313">100.00%</text>
+<text x="22" y="361" font-weight="600">BBH arithmetic</text>
+<text x="22" y="380" fill="#536679">4 pairs · +0.00 pp</text>
+<rect x="210" y="342" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="342" width="485.00" height="17" rx="3" fill="#405886"/>
+<text x="709" y="356">100.00%</text>
+<rect x="210" y="364" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="364" width="485.00" height="17" rx="3" fill="#007868"/>
+<text x="709" y="378">100.00%</text>
+<text x="22" y="426" font-weight="600">BBH object tracking</text>
+<text x="22" y="445" fill="#536679">4 pairs · +0.00 pp</text>
+<rect x="210" y="407" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="407" width="485.00" height="17" rx="3" fill="#405886"/>
+<text x="709" y="421">100.00%</text>
+<rect x="210" y="429" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="429" width="485.00" height="17" rx="3" fill="#007868"/>
+<text x="709" y="443">100.00%</text>
+<text x="22" y="491" font-weight="600">IFEval · pilot</text>
+<text x="22" y="510" fill="#536679">12 pairs · -8.33 pp</text>
+<rect x="210" y="472" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="472" width="404.17" height="17" rx="3" fill="#405886"/>
+<text x="709" y="486">83.33%</text>
+<rect x="210" y="494" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="494" width="363.75" height="17" rx="3" fill="#007868"/>
+<text x="709" y="508">75.00%</text>
+<text x="22" y="556" font-weight="600">IFEval · follow-up</text>
+<text x="22" y="575" fill="#536679">28 pairs · +0.00 pp</text>
+<rect x="210" y="537" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="537" width="398.39" height="17" rx="3" fill="#405886"/>
+<text x="709" y="551">82.14%</text>
+<rect x="210" y="559" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="559" width="398.39" height="17" rx="3" fill="#007868"/>
+<text x="709" y="573">82.14%</text>
+<text x="22" y="614">One answer per condition · Separate task sets · No overall index</text>
+</g>
+</svg>

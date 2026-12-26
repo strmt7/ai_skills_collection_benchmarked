@@ -12,15 +12,14 @@ The [first paired run](../artifacts/research/2026-12-26/muse-pairs/README.md)
 recorded 40 ties and 46.1% higher total token use with guidance. All raw
 answers passed. On [12 separate IFEval tasks](../artifacts/research/2026-12-26/muse-ifeval/README.md),
 Muse completed 10 prompts without guidance and 9 with it. The one loss
-coincided with truncation. Keep these guides opt-in.
+coincided with truncation. On the [remaining 28 eligible prompts](../artifacts/research/2026-12-26/muse-ifeval-followup/README.md),
+the shorter guide tied at 23/28. It used 6.18% fewer total tokens once.
+Keep these guides opt-in. See the [evidence limits](benchmark-validity.md).
 
-Next, test whether budgeting output helps on independently selected
-long-form requests. Freeze the candidate before sampling, retain the
-same output limit and record incomplete responses. Check the original
-content requirements as well as instruction compliance. Separately
-qualify a multi-file edit with objective tests. Select neither study on
-the basis of past baseline errors. Earlier deployments below cannot
-serve as Muse baselines.
+Next, qualify a multi-file edit against independent publisher tests.
+Select the split before seeing any baseline results. Measure direct
+delivery separately from discovery and evaluate repeatability on fresh
+task families. Earlier deployments below cannot serve as Muse baselines.
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)
 tested the two packaged guides and shorter drafts on one exposed task.
 Neither draft met its advancement rule. Verify skill IDs against the actual

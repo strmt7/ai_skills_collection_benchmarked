@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "da8f702192df100bb447a6a6583db2f1e75d3e7a",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-26/muse-isolation/README.md",
+      "sha256": "c9f15b568ba31aa5e3d24626705ab420ab00eda05dde70d74f15b392ea2411ee"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/muse-isolation/cache.json",
+      "sha256": "fee0bcb507a981312b9aef32bd8eab0029a12b512503760c0a9280eb5707e78d"
+    },
+    {
+      "path": "tests/test_audit_muse_isolation.py",
+      "sha256": "14928fbf8f008d8df979a3b5424db4b9fc8a6158a13c88b50c2988c66eb568d6"
+    },
+    {
+      "path": "tools/audit_muse_isolation.py",
+      "sha256": "459bf15866f64a5e68d78205725064fd30340e8d1a0bf2c1fd9cb5218339acdf"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Retrospective audit of 160 submitted requests, plus four unscored controls. No additional inference. No proof of server-side erasure.",
+  "checks": [
+    "Reconstructed every request from publisher assets and verified the submitted body, assignment and paired input length differences.",
+    "Checked chronological starts, profile revision, response IDs within studies, raw digests and cache counter agreement.",
+    "Rejected changed metadata, injected history, sessions, extra guidance, repeated identifiers and inconsistent counters in offline controls."
+  ]
+}

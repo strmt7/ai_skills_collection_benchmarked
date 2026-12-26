@@ -44,8 +44,9 @@ On [40 paired Muse tasks](artifacts/research/2026-12-26/muse-pairs/README.md),
 giving the model a guide changed no outcomes and used 46.1% more tokens.
 On [12 IFEval prompts](artifacts/research/2026-12-26/muse-ifeval/README.md),
 Muse met every requirement on 10 prompts without guidance and 9 with a
-writing guide. These [development samples](docs/muse-benchmarks.md) give
-no reason to load these three guides automatically.
+writing guide. On [28 different prompts](artifacts/research/2026-12-26/muse-ifeval-followup/README.md),
+a shorter guide tied at 23/28 (82.14%) and used 6.18% fewer total tokens.
+[Compare scores by task](docs/muse-benchmarks.md) before choosing a guide.
 
 On 4,096 [SkillRet training requests](artifacts/research/2026-12-20/retrieval-depth/README.md),
 the first three results contained at least one labeled skill for 3,801

@@ -1,0 +1,144 @@
+"""Transport fixtures exercise accounting and evidence rejection. No fixture contributes a benchmark score."""
+
+from __future__ import annotations
+
+import json
+from collections import Counter
+from pathlib import Path
+
+import _muse_pair as paired
+import audit_muse_isolation as audit
+import pytest
+
+
+def test_reviewed_export_covers_every_pair() -> None:
+    directory = Path(__file__).resolve().parents[1] / "artifacts/research/2026-12-26/muse-isolation"
+    public = json.loads((directory / "cache.json").read_bytes())
+    assert [row["study"] for row in public] == ["python", "reasoning", "ifeval", "ifeval-followup"]
+    switches: Counter[str] = Counter()
+    for row in public:
+        key = row["study"]
+        assert row["messages_sha256"] == audit.EXPECTED[key]
+        assert row["plan_sha256"] == audit.PLANS[key]
+        assert row["server_reset_verified"] is False
+        assert sum(row["paired_prompt_token_deltas"].values()) * 2 == row["requests"]
+        for arm in paired.ARMS:
+            all_requests = Counter(row["cached_tokens_histogram"][arm])
+            assert all_requests.total() * 2 == row["requests"]
+            assert Counter(row["after_other_condition"][arm]) <= all_requests
+        switches.update(row["after_other_condition"]["default"])
+    assert sum(row["requests"] for row in public) == 160
+    assert switches == {"0": 18, "30": 1, "138": 27}
+
+
+@pytest.fixture
+def study(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    monkeypatch.setattr(paired, "MODEL_SHA256", paired.sha256(b"example"))
+    settings = paired.options("example")
+    tasks = [("one", False), ("two", True)]
+    guide = b"private-guide"
+    monkeypatch.setattr(audit, "inputs", lambda name, assets: (tasks, guide))
+    monkeypatch.setitem(audit.EXPECTED, "python", audit.fingerprint(tasks, guide))
+    control = {**settings, "messages": [{"role": "user", "content": "Reply with the single word READY."}]}
+    bodies = [json.dumps(control, separators=(",", ":")).encode()]
+    schedule = []
+    for i, arm in enumerate(("default", "collection", "collection", "default"), 1):
+        content = ("private-guide\n\n" if arm == "collection" else "") + tasks[(i - 1) // 2][0]
+        body = paired.encode({**settings, "messages": [{"role": "user", "content": content}]})
+        bodies.append(body)
+        schedule.append({"position": i, "condition": arm, "request_sha256": paired.sha256(body)})
+        (tmp_path / f"{i:03}.request.json").write_bytes(body)
+    plan = paired.encode({"options": settings, "schedule": schedule, "guide_sha256": paired.sha256(guide)})
+    (tmp_path / "plan.json").write_bytes(plan)
+    monkeypatch.setitem(audit.PLANS, "python", paired.sha256(plan))
+    for i, cached in enumerate([8, 0, 8, 15, 8]):
+        total = 20 if i in (0, 1, 4) else 30
+        message = {"role": "assistant", "content": "private-answer" if i else "READY"}
+        response = paired.encode(
+            {
+                "choices": [{"message": message, "finish_reason": "stop"}],
+                "id": f"private-id-{i}",
+                "model": "example",
+                "usage": {
+                    "prompt_tokens": total,
+                    "prompt_tokens_details": {"cached_tokens": cached},
+                    "completion_tokens": 2,
+                    "total_tokens": total + 2,
+                },
+                "timings": {"cache_n": cached, "prompt_n": total - cached, "predicted_n": 2},
+            }
+        )
+        meta = {
+            "request_sha256": paired.sha256(bodies[i]),
+            "response_sha256": paired.sha256(response),
+            "resolved": "example",
+            "plan_sha256": paired.sha256(plan),
+            "profile_revision": "private-revision",
+            "position": i,
+            "start": f"2026-01-01T12:00:0{i}+00:00",
+        }
+        (tmp_path / f"{i:03}.response.json").write_bytes(response)
+        (tmp_path / f"{i:03}.meta.json").write_bytes(paired.encode(meta))
+    return [
+        "--study",
+        "python",
+        "--assets",
+        str(tmp_path),
+        "--directory",
+        str(tmp_path),
+        "--responses",
+        str(tmp_path),
+        "--json",
+    ]
+
+
+def test_private_replay_has_no_text_or_identifiers(study: list[str], capsys: pytest.CaptureFixture[str]) -> None:
+    assert audit.main(study) == 0
+    text = capsys.readouterr().out
+    assert "private" not in text and "example" not in text
+    result = json.loads(text)
+    assert result["requests"] == 4 and result["server_reset_verified"] is False
+    assert result["paired_prompt_token_deltas"] == {"10": 2}
+    assert result["readiness_cached_tokens"] == 8
+    assert result["after_other_condition"] == {"default": {"8": 1}, "collection": {"8": 1}}
+    assert result["cached_tokens_histogram"]["collection"] == {"8": 1, "15": 1}
+
+
+@pytest.mark.parametrize(
+    "kind", ["cache", "fresh", "revision", "order", "session", "guide", "history", "control", "reuse"]
+)
+def test_failed_control_is_private(
+    study: list[str], tmp_path: Path, kind: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tag = "000" if kind == "control" else "004"
+    file = tmp_path / f"{tag}.response.json"
+    sidecar = tmp_path / f"{tag}.meta.json"
+    data, meta = json.loads(file.read_bytes()), json.loads(sidecar.read_bytes())
+    if kind == "cache":
+        data["timings"]["cache_n"] += 1
+    elif kind == "fresh":
+        data["timings"]["prompt_n"] += 1
+    elif kind == "revision":
+        meta["profile_revision"] = "other"
+    elif kind == "order":
+        meta["start"] = "2026-01-01T12:00:01+00:00"
+    elif kind == "reuse":
+        data["id"] = "private-id-1"
+    elif kind == "control":
+        data["choices"][0]["message"]["content"] = "wrong"
+    else:
+        body = tmp_path / "004.request.json"
+        request = json.loads(body.read_bytes())
+        if kind == "session":
+            request["session_id"] = "private"
+        elif kind == "history":
+            request["messages"].insert(0, {"role": "assistant", "content": "private"})
+        else:
+            request["messages"][0]["content"] = "private-guide\n\ntwo"
+        body.write_bytes(paired.encode(request))
+        meta["request_sha256"] = paired.sha256(body.read_bytes())
+    file.write_bytes(paired.encode(data))
+    meta["response_sha256"] = paired.sha256(file.read_bytes())
+    sidecar.write_bytes(paired.encode(meta))
+    assert audit.main(study) == 1
+    assert json.loads(capsys.readouterr().out) == {"ok": False}

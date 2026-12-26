@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "da8f702192df100bb447a6a6583db2f1e75d3e7a",
+  "source_records": [
+    {
+      "path": "README.md",
+      "sha256": "30ac1a9d94f2a612f4467281ce7459905f25dc5d6592f1ad8b99c75822a54c05"
+    },
+    {
+      "path": "docs/benchmark-validity.md",
+      "sha256": "b822959a31dc78d8f1c3b534ee0e4ceed3d3d287918047fe9e2627aae8fa551f"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "ac4b129b7438efc5f0b7df61693d622828c9186c689607494eaf9f81f09fb254"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "4d02b2fd20a0ddf11a6c780057f4343597fa20662697522fab1108400797bc68"
+    },
+    {
+      "path": "docs/muse-comparison.svg",
+      "sha256": "521524646fa0f2449cb25283f1621c1a08b23b4227127f994b5ce39fd3c14577"
+    },
+    {
+      "path": "tests/test_muse_ifeval.py",
+      "sha256": "98d823abd5fc1ef19776f924de03658ee31bc5abd3d7b0dec7760d6a0e40fae9"
+    },
+    {
+      "path": "tests/test_muse_scorecard.py",
+      "sha256": "451af871959410ecffd3290e64f1f5d6bd90ff0a37082855c92931cf6cf22483"
+    },
+    {
+      "path": "tests/test_verify_muse_inputs.py",
+      "sha256": "b85703604ae09730f0ccdd66d304474dd82e6b6dc1b706ca7fc4b993d29a5c17"
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "a7b74f97493d15d9facec9e97092423f6b11df64d2fa120095449e6805c6c95e"
+    },
+    {
+      "path": "tools/verify_muse_inputs.py",
+      "sha256": "88bc3197888f19f3f2c899951f99ca35dab5a3785ea168417dc3d3abf9fa7386"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Public task provenance and comparison by family. AIME assignments verified without counting any AIME outcomes.",
+  "checks": [
+    "Reconstructed 220 planned user messages from published sources. Checked the ordered fingerprints against all five private frozen plans.",
+    "Recomputed the original six-row chart unchanged, rendered the combined chart and checked the four outcome counts in every row.",
+    "Checked evaluation design against current public guidance and research. Recomputed the illustrative 30-pair power calculation independently by exact multinomial enumeration.",
+    "Focused tests passed on Windows (726) and Linux (726). Eight type-check configurations covered 561 Python files."
+  ]
+}

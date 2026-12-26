@@ -178,18 +178,29 @@ def test_invalid_prompt(plan: dict[str, Any]) -> None:
         study.campaign(rows, b"guide", "test")
 
 
-def test_published_results(plan: dict[str, Any]) -> None:
-    report = study.ROOT / "artifacts/research/2026-12-26/muse-ifeval"
+@pytest.mark.parametrize(("folder", "cohort"), [("muse-ifeval", study.PILOT), ("muse-ifeval-followup", study.FOLLOWUP)])
+def test_published_results(folder: str, cohort: study.Cohort, monkeypatch: pytest.MonkeyPatch) -> None:
+    report = study.ROOT / "artifacts/research/2026-12-26" / folder
+    size = cohort.stop - cohort.start
+    guide = cohort.guide.read_bytes()
+    monkeypatch.setattr(paired, "MODEL_SHA256", study.sha256(b"test"))
+    plan, _ = study.campaign(fixtures(size), guide, "test", cohort)
     data = json.loads((report / "grades.json").read_bytes())
     assert data["native_source"] == study.SOURCE
-    assert data["guide_sha256"] == study.sha256(study.GUIDE.read_bytes())
+    assert data["guide_sha256"] == study.sha256(guide)
     grades = data["grades_in_assignment_order"]
     summary = study.summarize(grades, plan)
     assert summary["strict_prompt"] == data["strict_prompt"]
     assert summary["strict_instruction"] == data["strict_instruction"]
     text = (report / "README.md").read_text(encoding="utf-8")
-    for row, n in [(data["strict_prompt"], 12), (data["strict_instruction"], 36)]:
+    for row, n in [(data["strict_prompt"], size), (data["strict_instruction"], 3 * size)]:
         counts = row.get("counts", row)
         rates = [f"{counts[k]}/{n} ({row['percent'][k]:.2f}%)" for k in study.ARMS]
         assert f"| {rates[0]} | {rates[1]} | {row['delta_pp']:+.2f} |" in text
     assert data["strict_prompt"]["unresolved"] == 0
+    if cohort == study.FOLLOWUP:
+        flags = data["truncated_in_assignment_order"]
+        assert all(type(v) is bool for v in flags)
+        pairs = list(zip(plan["schedule"], flags, strict=True))
+        for arm in study.ARMS:
+            assert sum(v for s, v in pairs if s["condition"] == arm) == data["usage"][arm]["truncated"]
