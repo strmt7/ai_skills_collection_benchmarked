@@ -51,9 +51,11 @@ Resolve resources from the checkout or explicit configuration. Declare supported
 platforms. Automatically provision missing declared dependencies in isolated owned
 caches with verified locked inputs and the latest compatible qualified stable
 releases. Use verified executable paths and validate installation and runtime
-behavior. Reuse verified tools and caches. Prefer configured scratch storage for bulky
-temporary files. Preserve unrelated apps, services, caches, global configuration
-and the supported OS. See the [development guide](docs/development.md) for setup,
+behavior. Reuse verified environments, tools and caches. Keep working workflows,
+agent configurations and indexes intact. Never rebuild them just to save space.
+Prefer the user's configured scratch volume for large downloads, temporary
+workspaces and test caches. Scope overrides to owned processes. Preserve
+unrelated apps, services, caches, global configuration and the supported OS. See the [development guide](docs/development.md) for setup,
 runtime conventions and qualification.
 
 Use owned foreground processes or bounded runners that own the first launch hop.

@@ -4,7 +4,7 @@ import json
 import tarfile
 
 import pytest
-from collect_testeval_reply import collect_reply, extract_reply
+from collect_testeval_reply import collect_reply, extract_reply, grade_export
 from grade_testeval_submission import sha256
 
 PROMPT = b"Return one test as the final message."
@@ -170,7 +170,16 @@ def test_verified_reply_creates_missing_capture_parents(native_turn, monkeypatch
 
     monkeypatch.setattr(replies, "prepare_subject", stop_after_capture)
     with pytest.raises(ValueError, match="controlled admission stop"):
-        collect_reply(root, root, execution, sha256(PROMPT), root, root, root, output)
+        collect_reply(
+            root / "plan",
+            root / "baseline",
+            execution,
+            sha256(PROMPT),
+            root / "defects",
+            root / "assets",
+            root / "runtime",
+            output,
+        )
 
 
 @pytest.mark.parametrize(
@@ -200,3 +209,27 @@ def test_native_reply_cli_distinguishes_incomplete_grading_and_collection_error(
         assert response["error"] == "controlled archive read failure"
     else:
         assert response["result"]["defects"]["synthetic"]["status"] == defect_status
+
+
+@pytest.mark.parametrize("reply", [b"", b"changed", REPLY.replace("\r\n", "\n").encode()])
+def test_grade_export_requires_exact_message_before_creating_evidence(tmp_path, monkeypatch, reply):
+    import collect_testeval_submission as submissions
+
+    monkeypatch.setattr(submissions, "ROOT", tmp_path)
+    output = tmp_path / ".venv" / "unused"
+    evidence = {"message_sha256": sha256(REPLY.encode())}
+    with pytest.raises(ValueError, match="message digest"):
+        grade_export(tmp_path, tmp_path, reply, evidence, tmp_path, tmp_path, tmp_path, output)
+    assert not output.exists()
+
+
+def test_grade_export_keeps_controller_output_outside_frozen_inputs(tmp_path, monkeypatch):
+    import collect_testeval_submission as submissions
+
+    monkeypatch.setattr(submissions, "ROOT", tmp_path)
+    frozen = tmp_path / ".venv" / "frozen"
+    evidence = {"message_sha256": sha256(REPLY.encode())}
+    for path, error in [(frozen / "nested", "separate"), (tmp_path / "outside", "ignored state")]:
+        with pytest.raises(ValueError, match=error):
+            grade_export(frozen / "plan", frozen, REPLY.encode(), evidence, frozen, frozen, frozen, path)
+        assert not path.exists()

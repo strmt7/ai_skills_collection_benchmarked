@@ -38,6 +38,16 @@ that separation to avoid finding the collection as a parent repository.
 .\dev.ps1 python --version
 ```
 
+For large runs, choose an existing private scratch directory on a volume
+with enough space. Set `TEMP` and `TMP` in the launching process to put
+temporary work there. Keep the existing tool cache if it still verifies.
+For a new installation, `.\dev.ps1 --cache-root $cacheRoot doctor` selects
+a writable cache location. Reuse that option for subsequent commands.
+Changing the cache root can download another toolchain. It does not move
+the temporary directory, container storage or controller evidence.
+See [cache and CLI qualification](../toolchains/bootstrap/README.md)
+before changing an admitted setup.
+
 The readiness probe requires the package directory created by setup, even for
 an empty graph. A failed probe exits without a JSON readiness record. When
 calling the Python probe in process, its temporary import path ends with the

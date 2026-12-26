@@ -1,0 +1,139 @@
+{
+  "scope": "TestEval public development tasks, one raw Python reply per assignment, local text model without tools",
+  "source": "286ae4629187b34f6fd164d728fc3e30ccd8c345",
+  "skill": "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+  "guide_sha256": {
+    "collection": "b21364bcb3e687a89a6132700d79474ebeefc96dbd6056875ddde3e181ecdbab",
+    "default": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "karpathy": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+  },
+  "publisher": {
+    "commit": "6f67dee71de6ccda1767b8c219a93f4ae0a7ce90",
+    "dataset_sha256": "a37bcaae5fd88c978254aff5633355c7c76a324ad90b8d965f6213e522e022bf",
+    "evaluator_sha256": "0bed65d444033cd33218e3a4c75bc0b65d12b1c6fe24d8939cfe96dca255f7e3",
+    "repository": "https://github.com/LLM4SoftwareTesting/TestEval"
+  },
+  "settings": {
+    "collector_sha256": "69b81cae074bfe829d7bf6d46b02f991098b60f7eb88109578d2d514737fd378",
+    "common": "You are a Python coding agent. Follow the user's output format. You have one response and no tools.",
+    "grade_sha256": "d1ce9b34ee16dadb5554720b56419e47c9b87c00d5a830a5cdae6257417db396",
+    "io_timeout_seconds": 225,
+    "keep_alive": 0,
+    "model": "qwen3.5:9b",
+    "model_digest": "c97eb11d70b1acdc88af01eef566c1fe4f7fbe93eb1afc06871132f293ff425a",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 1536,
+      "seed": 44020821,
+      "temperature": 0.2,
+      "top_p": 0.95
+    },
+    "profile_sha256": "a97da16e3271ed87664e25cb60d153dfc680bd0fc544465a3f1b35a5b7e4ee26",
+    "provider": "Ollama 0.40.26",
+    "response_byte_limit": 1048576,
+    "runner_sha256": "7bc8d1d7c5d94b39941a0de6524de208894107a52a5a01349ff1e196d56fc8f6",
+    "stream": false,
+    "subject_sha256": "a0f214f624bf6e9eab776d846ad8f9d13a8204981b78e6a4b2fabb158189cf61",
+    "think": false,
+    "tools": [],
+    "transport_sha256": "1276c9bf4a46d7178d07f23882e62f885cd9927e5c1cf9f2aeb130cd34eafac7"
+  },
+  "design_sha256": "33cd34379b9f52c20ea20ff85547a411a513dabb47b5b4be530ccf2baaaa5f41",
+  "analysis": {
+    "primary": "Count scheduled tasks with a passing reference and test failures on both result perturbations. Report paired wins, losses and ties vs each comparator. Distinguish missing measurements, never impute them or exclude attempts.",
+    "secondary": "Publisher mean metrics over measured rows, reference pass count, token totals, no inference beyond the sample. No retries, no output rewriting. Pairwise outcomes unresolved if either required measurement missing."
+  },
+  "controls": [
+    {
+      "capture_sha256": "1abe9c266e67b63f390bc7d6159ac91fc9e1c905a9abfbeeb03355fdefb95168",
+      "control": "exact",
+      "task_id": 2932
+    },
+    {
+      "capture_sha256": "d7a74ff03b16f54f40b9f32e815796a0adbca70e676c2c1d6d05bb43ed7b001c",
+      "control": "exact",
+      "task_id": 2850
+    },
+    {
+      "capture_sha256": "feacef52b46b0f114a5495b8258b6fd9a9589cfa6210f233820fd710c5b4986c",
+      "control": "exact",
+      "task_id": 2242
+    },
+    {
+      "capture_sha256": "bcfb5cd763b2c521327811a1444e6bb58458115731e3fdfc394edc52ae551d27",
+      "control": "exact",
+      "task_id": 2299
+    },
+    {
+      "capture_sha256": "a96b2706cac280a68e67b0b943f3872bb4393b224811e57e60db5278c313b940",
+      "control": "exact",
+      "task_id": 1976
+    },
+    {
+      "capture_sha256": "3dfb92f3d036d754c1ca99948cbfd84243f76b41a468278e4b9519e15c76cbf8",
+      "control": "exact",
+      "task_id": 3072
+    },
+    {
+      "capture_sha256": "346e02d9e2dc222151391283ec3a5d31a256c69f5f50e5eb01d36e29bf4bf031",
+      "control": "exact",
+      "task_id": 1805
+    },
+    {
+      "capture_sha256": "36ca2c6a8f7d8ae89fe8181436abe342ecb13e005d7c922908535538ed68d939",
+      "control": "wrong",
+      "task_id": 1805
+    },
+    {
+      "capture_sha256": "d38d57b26774b285001130707bf4cfd297f8b996413245361cc4cad7c62819a7",
+      "control": "shape",
+      "task_id": 1805
+    },
+    {
+      "capture_sha256": "875a1061da5fb760e5dc7c4cfd30bcdb482c4029db4bd6aa7a364510e33a40fb",
+      "control": "bound",
+      "task_id": 1805
+    },
+    {
+      "capture_sha256": "5b198198017d76809be7d3c376c8703c05634297b2df4a8cd97ddb92cf9dee9a",
+      "control": "exact",
+      "task_id": 777
+    },
+    {
+      "capture_sha256": "47d17e73ffa340df451444cc0e3a1d6caae087b64538d59fd212d058443ac659",
+      "control": "exact",
+      "task_id": 2977
+    },
+    {
+      "capture_sha256": "a66242637cc482ecef6c56f217e561bb581d06938fc2ef3cf118dcb56cae4f51",
+      "control": "exact",
+      "task_id": 3095
+    },
+    {
+      "capture_sha256": "06e45c0f5ca066d1afba657499d8b7e175522c6e047b598b26e0bd0dbeedc2db",
+      "control": "exact",
+      "task_id": 2086
+    },
+    {
+      "capture_sha256": "23ca6fc9d3725467981b3546847fc823f089dd3ce16aafb55ce443eb5db56785",
+      "control": "exact",
+      "task_id": 685
+    }
+  ],
+  "exploratory_class_definitions": {
+    "method": "Count replies with a ClassDef named Solution anywhere in the parsed syntax tree. This includes nested classes. Not a scoring rule or proof of use.",
+    "counts": {
+      "default": 7,
+      "karpathy": 6,
+      "collection": 9
+    }
+  },
+  "freeze_sha256": "cd52a7950eacd24a9523755ef73b79da6944107684a723a74b5773ae24465bd6",
+  "ledger_sha256": "3710d8992579edae7c48f84ab146a559c00650a4388cf7345b39b0629deac838",
+  "transport_controls": 12,
+  "retained_locally": [
+    "Exact requests and responses",
+    "Frozen task plans and assignment ledger",
+    "Publisher assets and raw grader captures"
+  ]
+}

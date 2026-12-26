@@ -235,6 +235,9 @@ def test_refresh_and_packaging_agree_on_maintained_metadata(refresh_workspace, c
 
 def test_refresh_writes_only_the_declared_maintained_hashes(refresh_workspace, capsys):
     manifest, package, old, skill_id = refresh_workspace
+    # File declaration order is intentional and may differ from alphabetic order.
+    old["package_file_sha256"] = dict(sorted(old["package_file_sha256"].items(), reverse=True))
+    manifest.write_bytes((json.dumps({"manifest_version": 1, "skills": [old]}, indent=2) + "\n").encode())
     changed = ("SKILL.md", "scripts/qualify_sdk.py")
     for path in changed:
         file = package / path
@@ -254,6 +257,7 @@ def test_refresh_writes_only_the_declared_maintained_hashes(refresh_workspace, c
         expected["package_file_sha256"][path] = sha256_file(package / path)
     expected["overlay_sha256"] = expected["package_file_sha256"]["SKILL.md"]
     assert item == expected
+    assert saved == (json.dumps({"manifest_version": 1, "skills": [expected]}, indent=2) + "\n").encode()
     assert overlays.main(action) == 0 and manifest.read_bytes() == saved
 
 

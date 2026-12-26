@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "e45df294661812956530aacd35acf40806d375e1c7067ec00337193f9318c5e3"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "83bd1a87a2f8dc01e3062bea5c7e934a6d05716e1a09eaaaa810d9d3dc9f7116"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "8e1a1dd35baa250ccc99f3bf53a3ddc8c7b2db08a5487f8ad487e9015082b0e9"
+    },
+    {
+      "path": "docs/development.md",
+      "sha256": "71fa83f827b61bac8444fffb81980ff842381e0e929fbdc78ef0f948158eea4b"
+    },
+    {
+      "path": "docs/recognized-skill-benchmarks.md",
+      "sha256": "90994b1157b8b74057661b66d5551fc26dcf4ee9893715ae56b54cfe99c018b5"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "sha256": "92bacef60671cb9adaa7bb2e387ccc15f0283ba799980c5ece6cb746212ccb18"
+    },
+    {
+      "path": "tests/test_collect_testeval_reply.py",
+      "sha256": "76cc0bedbd7e7a28e66d366d1e3bb16d03d152a1df90c14213cc02d8048c6f28"
+    },
+    {
+      "path": "tests/test_improved_skills.py",
+      "sha256": "6d28de8f38888ab5338afd78aeb2fced277808a51d98d3b6b7c3ae536233448e"
+    },
+    {
+      "path": "tests/test_summarize_testeval_pilot.py",
+      "sha256": "d54d5e955f5964fcb3946449bc3669c90d7b6b9e2ff558d83a66be7ce2c4ccb6"
+    },
+    {
+      "path": "tools/collect_testeval_reply.py",
+      "sha256": "69b81cae074bfe829d7bf6d46b02f991098b60f7eb88109578d2d514737fd378"
+    },
+    {
+      "path": "tools/summarize_testeval_pilot.py",
+      "sha256": "ee356f9001f809c40824d8ad359050c1681813facaa4d2c6520a8c249eaf695c"
+    },
+    {
+      "path": "tools/validate_improved_skills.py",
+      "sha256": "d493a41c8697f1c12f692f4f474824c3191eb6f9eb15e0d0a54dd727b13ed1cf"
+    }
+  ],
+  "artifacts": {
+    "plan.json": "b55f8edf5bf3288fb0d6b218e98d42d1f08a27a81c6e4d0ae5235932ecfb0844",
+    "observations.json": "a9385e6ea812a38f42c8bbd92331d0d90877216c77ed7edb3e82357ff4979c37"
+  },
+  "previous_revision": "286ae4629187b34f6fd164d728fc3e30ccd8c345",
+  "model_invocations": 36,
+  "checks": [
+    "Verified the pinned 12-task TestEval schedule, cached publisher assets and program digests. The 12 exact controls caught all 24 result changes. A type-only check missed both changes on a separate control run and a wrong assertion failed on the reference. Rechecked one exact control with digest binding enabled.",
+    "Ran 12 local transport controls before model use. Verified each first request against the packaged TDD entrypoint and the default request, and the Karpathy guidance against its recorded digest. Preserved all 36 positions in order and recorded raw messages without repairs.",
+    "Replayed every sealed submission with plugin evidence and checked the four closed container leases per assignment. Reconciled the public summary against the private ledger. Tested missing, duplicated, reordered and malformed observations. Ran 195 TestEval tests on each of Windows and Linux.",
+    "Kept the original TDD entrypoint available at the recorded commit. Reorganized the maintained experimental revision after the freeze. Verified package integrity separately. Reproduced unrelated manifest reordering and checked the refresh changes only two hashes. The revised instructions did not participate in this comparison."
+  ],
+  "scope": "Single-response local text model on public development tasks. No full benchmark, interactive agent, statistical superiority or release claim."
+}

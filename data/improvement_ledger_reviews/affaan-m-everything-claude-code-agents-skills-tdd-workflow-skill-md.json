@@ -20,7 +20,7 @@
         },
         {
           "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
-          "sha256": "b21364bcb3e687a89a6132700d79474ebeefc96dbd6056875ddde3e181ecdbab"
+          "sha256": "92bacef60671cb9adaa7bb2e387ccc15f0283ba799980c5ece6cb746212ccb18"
         },
         {
           "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
@@ -43,7 +43,7 @@
           "sha256": "67510fd685cc5914c0dfe949737ae4df60bd38ba6de6f916ebb5cc5c41964908"
         }
       ],
-      "disposition": "Separate path coverage, case execution and fault detection. Check contract-sensitive inputs and assertions with controlled changes, including order and quantity when required."
+      "disposition": "Separate tests of existing behavior from changes to production code. Check how the real component reaches the test and how the runner supplies its inputs. Keep assertions independent of the implementation and verify that the intended failure is observable."
     },
     "evaluation": {
       "status": "in_progress",
@@ -55,9 +55,17 @@
         {
           "path": "artifacts/research/2026-12-26/skill-comparison/observations.json",
           "sha256": "33bdc2ea22478f859527fd7e3c27fc1edc360cdc509ded4e903957ed4fb8147b"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/testeval-comparison/plan.json",
+          "sha256": "b55f8edf5bf3288fb0d6b218e98d42d1f08a27a81c6e4d0ae5235932ecfb0844"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/testeval-comparison/observations.json",
+          "sha256": "a9385e6ea812a38f42c8bbd92331d0d90877216c77ed7edb3e82357ff4979c37"
         }
       ],
-      "disposition": "The two SkillsBench runs use the same public task. Keep instruction delivery, functional checks and evidence of transfer separate."
+      "disposition": "SkillsBench used one repeated task. The separate TestEval comparison covered 12 public tasks with a single response per condition. Both studies predate the revised guidance for tests of existing behavior. Test the revision on fresh tasks before drawing conclusions about transfer."
     }
   }
 }

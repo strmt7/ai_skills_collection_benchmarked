@@ -195,10 +195,33 @@ def collect_reply(
     dict
         Publisher and independent grades with the observed stage outcomes.
     """
-    execution, output = checked_path(execution), capture_directory(output)
+    execution, output = checked_path(execution), checked_path(output)
     if not execution.is_relative_to(ROOT / ".venv") or output.is_relative_to(execution):
         raise ValueError("Native execution and grading evidence require disjoint controller-owned paths")
     reply, evidence = extract_reply(execution, prompt_sha256)
+    return grade_export(plan, baseline, reply, evidence, defects, assets, runtime, output)
+
+
+def grade_export(
+    plan: Path,
+    baseline: Path,
+    reply: bytes,
+    evidence: dict[str, Any],
+    defects: Path,
+    assets: Path,
+    runtime: Path,
+    output: Path,
+) -> dict[str, Any]:
+    """Seal and grade one exact, independently verified UTF-8 reply.
+
+    The controller must qualify the transport and bind the reply to its
+    request first. This operation neither launches nor attests a subject.
+    """
+    output = capture_directory(checked_path(output))
+    if evidence.get("message_sha256") != sha256(reply):
+        raise ValueError("The reply differs from its recorded message digest")
+    if any(output.is_relative_to(checked_path(path)) for path in (plan, baseline, defects, assets, runtime)):
+        raise ValueError("Grading evidence must be separate from the frozen inputs")
     snippet = reply.decode("utf-8")
     tests = (json.dumps([snippet], ensure_ascii=False) + "\n").encode("utf-8")
     load_test_snippets(tests)

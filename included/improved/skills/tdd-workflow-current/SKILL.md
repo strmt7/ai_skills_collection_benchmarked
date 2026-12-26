@@ -10,79 +10,64 @@ metadata:
 
 # Test-driven development
 
-## Define the contract and reproduce
+Start with observable behavior, input limits and the supported runtime.
+Check proposed steps against the request and project. Track each approved
+case and its before and after results, including any unmet criteria.
 
-- When given a plan, check its acceptance criteria against the current
-  request and project. Treat commands in the plan as suggestions to verify.
-  For each approved behavior, track the case ID and its before and after
-  results. Keep unmet criteria visible even when the suite passes.
-- Identify the behavior a caller can observe, the affected inputs and failure
-  boundaries, and the project's supported runtimes. For ports or compatibility
-  changes, derive expectations from the reference contract and compare the
-  same inputs against the reference implementation when practical.
-- Find the project's declared test commands and dependencies. Use its documented
-  setup with compatible versions and keep new caches and environments outside
-  deliverables. Choose the smallest relevant unit, integration, browser,
-  compiler, or documentation and configuration check. Preserve required gates.
-- Before changing production behavior, run a focused test or a concrete
-  reproducer. Confirm the intended case executed and failed on the expected
-  behavior. For a type contract, require the expected compiler diagnostic at
-  the intended call. Collection, setup, teardown, missing dependencies, skipped
-  or expected failures, and unrelated diagnostics require separate reporting.
-  Record any reason the baseline could not run.
+## Write a test that can distinguish a regression
 
-## Implement and verify
+Use the public interface and the project's test conventions. Work out the
+expected result independently. For a port, compare the same inputs with
+the reference implementation when available. Choose a case where plausible
+implementations disagree. If a queue promises order and duplicates, enqueue
+A, B, A and compare the sequence. A length check accepts A, A, B and a set
+comparison accepts A, B.
 
-- For a new feature with no implementation yet, a missing entrypoint can
-  explain the first failure. Once the interface exists, demonstrate a
-  behavioral failure before trusting the test. For example, a two-byte
-  unsigned field that rejects 65535 violates the inclusive upper bound.
-  Keep 65536 as a separate rejection case so removing the check entirely
-  cannot satisfy both requirements.
-- Fix the behavior with the smallest maintainable implementation. Run the same
-  case with the same input, assertion, configuration, and command. Confirm it
-  executes and passes. Expand to affected consumers, regressions, and required
-  gates. If a test needed correction, establish a new baseline when practical.
-- If the failing and repaired versions give the same surprising result,
-  confirm the runner loaded the file or build you changed. Restart watch
-  processes and repeat once with an empty, test-owned cache. Keep the
-  original observation. A result that depends on cache state needs a
-  separate reproduction before the regression is closed.
-- If a regression fails only in the suite, run it alone, then immediately
-  after the suspected predecessor. Reverse the pair in a fresh process.
-  Keep the program and inputs fixed. If the result follows the order,
-  identify the leaked state before changing production code. If the sequence
-  itself is the contract, express both operations in one test with explicit
-  setup. Recheck the original failure after fixing isolation.
-- Use deterministic data and test the important real integration boundaries.
-  Use mocks where isolation is useful and report which boundaries were exercised.
-  Register cleanup as each resource is acquired, including during partial setup.
-  For asynchronous work, wait for an observable milestone, enforce deadlines,
-  and release and join test-owned workers even when an assertion fails. For
-  browser checks, use supported selectors and wait for observable conditions.
-- Preserve behavioral checks during refactoring. For documentation or
-  configuration changes, verify the affected example, parser, or consuming
-  command. Prefer tests that distinguish credible regressions from correct
-  behavior over assertions that repeat implementation details.
+**Tests only.** Leave production behavior intact. Use the supplied component
+directly. A local substitute can pass even when the real component breaks.
+Verify how the runner calls your test and where each dependency comes from.
+Respect the requested output format. If execution is unavailable, trace the
+call and expected value by hand and leave execution unclaimed.
 
-## Add tests to unchanged behavior
+When running tests against unchanged behavior, resolve any discrepancy
+between contract and implementation first. Use a disposable fixture or
+mutation runner to vary one behavior at a time. Keep the case fixed and
+confirm the intended assertion fails. If it still passes, check whether the
+input exposes the difference and the assertion observes it. Restore and
+rerun the original. Report untested behavior and surviving faults separately.
 
-Choose an input where two plausible implementations disagree. Derive the
-expected result from the caller's contract before running the code. For
-example, if a queue preserves order and duplicates, enqueue A, B, A.
-Checking only the length accepts A, A, B. Comparing sets accepts A, B.
-Check the sequence when the contract guarantees both properties.
+## Change behavior
 
-1. Run the exact case against the unchanged program. Resolve any mismatch
-   with the contract before using the test to judge a change.
-2. With the project's mutation runner or a disposable fixture, vary one
-   behavior at a time. Keep the input and assertion fixed. Verify the same
-   case ran and the intended assertion caught the wrong result. A crash
-   during setup or an omitted case leaves the check inconclusive.
-3. If both versions pass, check whether the input exposes the fault and
-   whether the assertion observes its effect. Strengthen only what the
-   contract requires. Restore the original and rerun before reporting.
+1. Use the project's documented setup and compatible dependencies. Keep
+   caches and environments outside deliverables. Run a focused reproducer
+   before editing. Confirm the intended case failed for the expected reason.
+   For a type contract, verify the diagnostic at the intended call. Separate
+   collection, setup, teardown, skipped cases, expected failures and unrelated
+   diagnostics from behavioral failures. Record any barrier to a baseline.
+2. A missing entrypoint can explain the initial failure. Once it exists,
+   demonstrate a behavioral failure. For example, an unsigned two-byte
+   field must accept 65535 and reject 65536. Testing both catches a repair
+   that simply drops the limit.
+3. Make the smallest maintainable change. Rerun the same input, assertion,
+   configuration and command. If the test needed correction, reestablish
+   the baseline where practical. Refactor with passing checks, then verify
+   affected consumers and required gates. Follow the project's coverage
+   policy and identify gaps even when the suite passes.
 
-Follow the project's coverage policy. Report uncovered paths, missing cases
-and undetected faults separately. If a fault check was impractical, say
-which behavior remains unverified. Keep commands and outcomes concise.
+## Diagnose unexpected results
+
+- Same surprise before and after a fix? Confirm the runner loaded the
+  changed file or build. Restart test-owned watchers and retry once with
+  an empty test cache. Preserve both observations and reproduce any cache
+  dependency separately.
+- Suite-only failure? Run alone, after the suspected predecessor and in
+  reverse order in fresh processes. Hold inputs constant. Locate leaked
+  state before changing production code. If order is contractual, exercise
+  the sequence in one test. Recheck the failing order after repair.
+- Use deterministic data, exercise real integration boundaries where they
+  matter and identify mocked boundaries. Register cleanup on acquisition
+  so partial setup is covered. For async work, wait for an observable event
+  with a deadline. Release and join owned workers even on assertion failure.
+- Use supported browser selectors and observable conditions. For docs or
+  configuration, verify the example, parser or consuming command. Report
+  commands and outcomes concisely when the output format allows.

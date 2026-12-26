@@ -124,6 +124,55 @@ independent runner rejected all 12 incorrect suites on the reference. These
 controls qualify the measurement method with authored tests.
 [Public pilot grader review](../artifacts/research/2026-11-25/testeval-pilot-grading/review.json)
 
+### Did the TDD guide improve generated tests?
+
+**No advantage was established.** TestEval rated three TDD replies
+executable, yet none passed the reference tests. No condition caught
+both changes on any task. Against default guidance, nine comparisons
+tied and three were unresolved. Against Karpathy, ten tied and two were
+unresolved. Across all conditions, three reference runs had test errors
+and two did not finish normally. None earned a pass.
+
+Each row covers the same 12 public development tasks. The first four counts
+refer to independent grading and generation. Publisher percentages average
+only the measured replies. Token columns total all 12 requests and replies.
+
+| Guidance | Reference passes | Both faults caught | Unresolved | Output limit | Publisher measured | Syntax | Executable | Lines | Branches | Input tokens | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Default | 2 | 0 | 3 | 2 | 12 | 100.0% | 16.7% | 2.1% | 0.0% | 3,410 | 10,047 |
+| Karpathy | 1 | 0 | 1 | 2 | 12 | 100.0% | 8.3% | 1.4% | 0.0% | 10,946 | 9,164 |
+| TDD | 0 | 0 | 1 | 0 | 12 | 100.0% | 25.0% | 3.4% | 0.0% | 16,718 | 7,600 |
+
+The primary check required a reference pass and failures on both altered
+programs. Two controlled changes per task varied numeric results, boolean
+outcomes or list ordering and contents. These checks supplement TestEval.
+They do not estimate how often a test catches production defects.
+
+The controller sent the public description and method signature without
+the implementation. All 36 calls used Qwen3.5:9b through Ollama 0.40.26,
+one reply, no tools, the same seed and a 1,536-token output limit. Four tasks came
+from each difficulty level. Each of the six orders occurred twice. The only
+change was the appended system guidance. The controller delivered each
+reply verbatim, including truncated replies, in the frozen assignment order.
+This is a local text-model pilot. It does not evaluate interactive agents
+or establish a full-suite score.
+
+A follow-up syntax check found a class named `Solution` in 22 replies even
+though the runner supplied that class. This count includes nested definitions.
+It does not show which class ran. The experimental guide now addresses
+how to use an existing component and check runner inputs. The table covers
+[the earlier TDD guide](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/286ae4629187b34f6fd164d728fc3e30ccd8c345/included/improved/skills/tdd-workflow-current/SKILL.md).
+Evaluate the revision on fresh tasks before recommending it.
+
+Recompute the paired results from the [observations](../artifacts/research/2026-12-26/testeval-comparison/observations.json)
+and inspect the [configuration and controls](../artifacts/research/2026-12-26/testeval-comparison/plan.json).
+The command checks assignment order, grading plan consistency and arithmetic.
+Raw responses and runtime captures stay private.
+
+```text
+python tools/summarize_testeval_pilot.py artifacts/research/2026-12-26/testeval-comparison/observations.json
+```
+
 ### Prepare or verify the public pilot cache
 
 ```text

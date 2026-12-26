@@ -2598,6 +2598,7 @@
         "docs/development-history.md",
         "docs/development-status.md",
         "docs/recognized-skill-benchmarks.md",
+        "tests/test_collect_testeval_reply.py",
         "tests/test_collect_testeval_submission.py",
         "tools/collect_testeval_reply.py",
         "tools/collect_testeval_submission.py"
@@ -4822,7 +4823,8 @@
         "sha256": "999726fb096a07cf036f53445911e3e714df1f75184435520b578ca5b0e3cdf8"
       },
       "superseded_sources": [
-        "docs/recognized-skill-benchmarks.md"
+        "docs/recognized-skill-benchmarks.md",
+        "tools/collect_testeval_reply.py"
       ]
     },
     {
@@ -6127,6 +6129,7 @@
       "superseded_sources": [
         "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "docs/installation.md",
+        "docs/recognized-skill-benchmarks.md",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_installed_search.py",
@@ -7091,6 +7094,7 @@
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
         "tests/test_azure_pipeline_sequence_preflight.py",
         "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
@@ -7708,6 +7712,7 @@
         ".github/workflows/offline-validation.yml",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-validator-skill-md.json",
+        "docs/development.md",
         "included/improved/skills/ansible-validator-current/SKILL.md",
         "included/improved/skills/ansible-validator-current/examples/site.yml",
         "included/improved/skills/ansible-validator-current/references/validation.md",
@@ -8240,8 +8245,29 @@
         "sha256": "b57260ffb81f27098508aa85953aa3cbb3e17ac35e2226c02d23f7c29cd56475"
       },
       "superseded_sources": [
+        "AGENTS.md",
         "docs/development-status.md",
         "docs/research-skillsbench-native.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/github-readonly/review.json",
+        "sha256": "24d75da5a567f0c5180ad2812c09ebc37ef2df58a066b15e6eaee41ec3124cd2"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/skill-comparison/review.json",
+        "sha256": "90b4a8312f3edb23381eec5b868b4d9d6a756db52a74f8357a753edd20c9e676"
+      },
+      "superseded_sources": [
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "tests/test_improved_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     }
   ]

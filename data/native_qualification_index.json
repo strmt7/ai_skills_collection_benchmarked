@@ -1023,16 +1023,6 @@
       ]
     },
     {
-      "id": "testeval-collector-incomplete-results",
-      "review": {
-        "path": "artifacts/research/2026-12-04/testeval-collector-incomplete-results/review.json",
-        "sha256": "5af966e7c6a493dfa47eabc0c9907c5b469b6c70a13fffadb7ab3cb92c0b8148"
-      },
-      "sources": [
-        "tests/test_collect_testeval_reply.py"
-      ]
-    },
-    {
       "id": "strategic-compact-handoff-and-tokens",
       "review": {
         "path": "artifacts/research/2026-12-04/strategic-compact-handoff-and-tokens/review.json",
@@ -2116,8 +2106,7 @@
       },
       "sources": [
         "tests/test_audit_testeval_assignments.py",
-        "tools/audit_testeval_assignments.py",
-        "tools/collect_testeval_reply.py"
+        "tools/audit_testeval_assignments.py"
       ]
     },
     {
@@ -2607,7 +2596,6 @@
         "sha256": "1834170a32dfd5f3e2c69ef9d43db28cdc06343f079f105da2ade8188a04925d"
       },
       "sources": [
-        "docs/recognized-skill-benchmarks.md",
         "tests/test_installed_search.py"
       ]
     },
@@ -3863,7 +3851,6 @@
         "included/improved/skills/support-tone-rewrite/SKILL.md",
         "included/improved/skills/support-weekly-report/SKILL.md",
         "included/improved/skills/support-whatsapp-queue/SKILL.md",
-        "included/improved/skills/tdd-workflow-current/SKILL.md",
         "included/improved/skills/webapp-testing-current/SKILL.md",
         "included/improved/skills/workflow-call-inputs/SKILL.md",
         "included/improved/skills/zendesk-queue-review/SKILL.md",
@@ -4496,7 +4483,6 @@
         "artifacts/research/2026-12-21/ansible-convergence/ansible-generator.json",
         "artifacts/research/2026-12-21/ansible-convergence/ansible-validator.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-ansible-generator-skill-md.json",
-        "docs/development.md",
         "included/improved/skills/ansible-generator-current/LICENSE",
         "included/improved/skills/ansible-generator-current/NOTICE.md",
         "included/improved/skills/ansible-generator-current/SKILL.md",
@@ -4916,7 +4902,6 @@
         "sha256": "24d75da5a567f0c5180ad2812c09ebc37ef2df58a066b15e6eaee41ec3124cd2"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/trailofbits-skills-codex-skills-gh-cli-skill-md.json",
         "included/improved/skills/github-readonly/LICENSE",
         "included/improved/skills/github-readonly/NOTICE.md",
@@ -5000,7 +4985,6 @@
         "sha256": "b57260ffb81f27098508aa85953aa3cbb3e17ac35e2226c02d23f7c29cd56475"
       },
       "sources": [
-        "AGENTS.md",
         "docs/installation.md",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
@@ -5016,16 +5000,34 @@
         "sha256": "90b4a8312f3edb23381eec5b868b4d9d6a756db52a74f8357a753edd20c9e676"
       },
       "sources": [
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
         "docs/agent-trial-protocol.md",
         "docs/development-status.md",
         "docs/research-skillsbench-native.md",
-        "tests/test_improved_skills.py",
-        "tools/validate_improved_skills.py",
         "tools/verify_skill_intervention.py"
+      ]
+    },
+    {
+      "id": "testeval-comparison",
+      "review": {
+        "path": "artifacts/research/2026-12-26/testeval-comparison/review.json",
+        "sha256": "2599c6aa0aa4cd8d72eda6d5943afc3554964f8ee509bb303c35e8670943fdea"
+      },
+      "sources": [
+        "AGENTS.md",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "docs/development.md",
+        "docs/recognized-skill-benchmarks.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "tests/test_collect_testeval_reply.py",
+        "tests/test_improved_skills.py",
+        "tests/test_summarize_testeval_pilot.py",
+        "tools/collect_testeval_reply.py",
+        "tools/summarize_testeval_pilot.py",
+        "tools/validate_improved_skills.py"
       ]
     }
   ],
-  "history_sha256": "eb7929e6c920b62ff6ec5a50a8edf07145c86eb62825c5c918a6760743a68286"
+  "history_sha256": "1a3f1c4fa0085bea47d30808ca8c94f9d7574469e082f362cd6ececeb60ccfa2"
 }

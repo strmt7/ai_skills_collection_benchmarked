@@ -15,7 +15,7 @@ from typing import Any
 
 from _catalog_publication import _writer_guard, checked_path
 from _lib_b.frontmatter_utils import parse
-from _lib_b.io_utils import read_json, write_json
+from _lib_b.io_utils import read_json, write_text
 from _overlay_inventory import (
     MANIFEST_PATH,
     canonical_package_path,
@@ -425,7 +425,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(json.dumps({"errors": [], **report}, indent=2, sort_keys=True))
                 return 0
             if args.refresh_package is not None and not errors and candidate != manifest:
-                write_json(manifest_path, candidate)
+                # Preserve the manifest's declaration order, including untouched packages.
+                write_text(manifest_path, json.dumps(candidate, indent=2, ensure_ascii=False) + "\n")
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         errors = [str(exc)]
     if args.compare_original is not None and not args.json:
