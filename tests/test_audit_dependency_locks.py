@@ -62,6 +62,10 @@ def test_complete_audit_and_cleanup_after_a_finding(locks, monkeypatch, capsys):
         assert {"--disable-pip", "--require-hashes", "--strict"} <= set(command)
         assert "--ignore-vuln" not in command and kwargs["timeout"] > 0
         path = Path(command[-1])
+        cache = Path(command[command.index("--cache-dir") + 1])
+        assert cache == path.parent / "cache"
+        cache.mkdir(exist_ok=True)
+        (cache / "response").write_bytes(b"cached")
         inputs.append(path)
         records = []
         for line in path.read_text(encoding="utf-8").splitlines():
@@ -73,7 +77,14 @@ def test_complete_audit_and_cleanup_after_a_finding(locks, monkeypatch, capsys):
         return response(command, int(any(row["vulns"] for row in records)), records)
 
     monkeypatch.setattr(subprocess, "run", run)
-    assert audit.main(["--json"]) == 1
+    report = locks / "summary.md"
+    report.write_bytes(b"Previous check\n")
+    assert audit.main(["--json", "--summary", str(report)]) == 1
+    text = report.read_text(encoding="utf-8")
+    assert text.startswith("Previous check\n## Dependency audit")
+    assert "Checked 3 distinct locked versions." in text
+    assert "test-advisory" in text and "<code>2</code>" in text
+    assert "requirements-lock.txt, toolchains/sample/requirements-build.txt" in text
     result = json.loads(capsys.readouterr().out)
     assert result["checked"] == 3 and not result["errors"]
     assert result["findings"] == [
@@ -84,10 +95,14 @@ def test_complete_audit_and_cleanup_after_a_finding(locks, monkeypatch, capsys):
             "locks": ["requirements-lock.txt", "toolchains/sample/requirements-build.txt"],
         }
     ]
-    assert len(inputs) == 2 and not any(path.parent.exists() for path in inputs)
+    assert len(inputs) == 2 and inputs[0].parent == inputs[1].parent
+    assert not inputs[0].parent.exists()
 
 
-@pytest.mark.parametrize("failure", ["missing", "extra", "duplicate", "skipped", "status", "timeout", "malformed"])
+@pytest.mark.parametrize(
+    "failure",
+    ["missing", "extra", "duplicate", "skipped", "status", "timeout", "malformed", "bad-version", "bad-fixes", "no-id"],
+)
 def test_incomplete_audit_fails_but_still_checks_later_versions(locks, monkeypatch, capsys, failure):
     def run(command, **kwargs):
         if Path(command[-1]).stem == "2":
@@ -107,15 +122,44 @@ def test_incomplete_audit_fails_but_still_checks_later_versions(locks, monkeypat
             rows.append(rows[0])
         elif failure == "skipped":
             rows[0]["skip_reason"] = "fixture"
-        return response(command, int(failure == "status"), rows)
+        elif failure == "bad-version":
+            rows[0]["version"] = None
+        elif failure == "bad-fixes":
+            rows[0]["vulns"] = [{"id": "test", "fix_versions": "2"}]
+        elif failure == "no-id":
+            rows[0]["vulns"] = [{"id": " ", "fix_versions": []}]
+        return response(command, int(failure in {"status", "bad-fixes", "no-id"}), rows)
 
     monkeypatch.setattr(subprocess, "run", run)
-    assert audit.main(["--json"]) == 1
+    report = locks / "summary.md"
+    assert audit.main(["--json", "--summary", str(report)]) == 1
     result = json.loads(capsys.readouterr().out)
     assert result["checked"] == 1 and len(result["errors"]) == 1 and not result["ok"]
+    if failure in {"bad-fixes", "no-id"}:
+        assert "Malformed advisory" in result["errors"][0]
+    text = report.read_text(encoding="utf-8")
+    assert "Incomplete audit" in text and "No known advisories" not in text and str(locks) not in text
+
+
+def test_summary_preserves_unfixed_findings_in_incomplete_results():
+    issue = {"pin": "sample==1", "id": "test|id\n<x>", "fix_versions": [], "locks": ["requirements-lock.txt"]}
+    text = audit.summary(2, [issue], incomplete=True)
+    assert "Incomplete audit" in text and "None listed" in text
+    assert "test&#124;id &lt;x&gt;" in text and "requirements-lock.txt" in text
+    assert "No known advisories" not in text
+
+
+def test_unwritable_summary_fails_without_losing_audit_status(locks, monkeypatch, capsys):
+    monkeypatch.setattr(audit, "audit_batch", lambda group, path: [])
+    assert audit.main(["--json", "--summary", str(locks)]) == 1
+    result = json.loads(capsys.readouterr().out)
+    assert result["checked"] == 3 and not result["ok"]
+    assert result["errors"] == ["Could not write dependency audit summary"]
 
 
 def test_clean_audit(locks, monkeypatch, capsys):
     monkeypatch.setattr(audit, "audit_batch", lambda group, path: [])
-    assert audit.main([]) == 0
+    report = locks / "summary.md"
+    assert audit.main(["--summary", str(report)]) == 0
+    assert "No known advisories reported." in report.read_text(encoding="utf-8")
     assert "Checked 3 distinct versions" in capsys.readouterr().out

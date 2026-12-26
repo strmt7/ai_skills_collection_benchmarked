@@ -13,8 +13,15 @@ python tools/audit_dependency_locks.py
 The audit checks every exact package version in `requirements*-lock.txt` and
 `toolchains/*/requirements*.txt`, including pins for other Python versions
 and operating systems. It reports the advisory, available fixes and each
-affected lockfile. Use `--json` for automation. A finding, incomplete result
-or tool failure returns a nonzero exit code.
+affected lockfile. Each run uses a temporary advisory cache and removes it
+on exit. A finding, incomplete result or tool failure returns a nonzero
+exit code.
+
+Open the job summary for the affected packages and lockfiles. “None listed”
+means the advisory service supplied no fixed version. An incomplete audit
+requires checking the failed batches in the log, even if the table is empty.
+Use `--json` for automation or `--summary PATH` to append the same Markdown
+report locally.
 
 ## Updating a lock
 

@@ -5049,20 +5049,6 @@
       ]
     },
     {
-      "id": "locked-version-audit",
-      "review": {
-        "path": "artifacts/research/2026-12-26/locked-version-audit/review.json",
-        "sha256": "7e5af6a051729f6942a9e29511b90f8825e21591d8c648d93723d530b74f3856"
-      },
-      "sources": [
-        ".github/workflows/pip-audit.yml",
-        "docs/toolchain-maintenance.md",
-        "tests/test_audit_dependency_locks.py",
-        "tests/test_dependency_lock.py",
-        "tools/audit_dependency_locks.py"
-      ]
-    },
-    {
       "id": "provider-dependency-compatibility",
       "review": {
         "path": "artifacts/research/2026-12-26/provider-dependency-compatibility/review.json",
@@ -5126,7 +5112,21 @@
         "tools/observe_testeval_reference.py",
         "tools/testeval_workspace.py"
       ]
+    },
+    {
+      "id": "dependency-audit-reports",
+      "review": {
+        "path": "artifacts/research/2026-12-26/dependency-audit-reports/review.json",
+        "sha256": "05de242dac1cd5885998e6e9e9e1f886600f941cb5378b65a200e5f438a0c65b"
+      },
+      "sources": [
+        ".github/workflows/pip-audit.yml",
+        "docs/toolchain-maintenance.md",
+        "tests/test_audit_dependency_locks.py",
+        "tests/test_dependency_lock.py",
+        "tools/audit_dependency_locks.py"
+      ]
     }
   ],
-  "history_sha256": "d90131b08a4aba5491293188f7372f204e2982985249304d2fe27593146b8043"
+  "history_sha256": "13b0cf7ba6122c7e7fb19da86b11d37c12630b65249a495d66a5e1ca2bc9f880"
 }

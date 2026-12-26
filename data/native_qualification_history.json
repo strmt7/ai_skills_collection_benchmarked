@@ -8379,6 +8379,19 @@
       "superseded_sources": [
         "tests/test_package_skills.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/locked-version-audit/review.json",
+        "sha256": "7e5af6a051729f6942a9e29511b90f8825e21591d8c648d93723d530b74f3856"
+      },
+      "superseded_sources": [
+        ".github/workflows/pip-audit.yml",
+        "docs/toolchain-maintenance.md",
+        "tests/test_audit_dependency_locks.py",
+        "tests/test_dependency_lock.py",
+        "tools/audit_dependency_locks.py"
+      ]
     }
   ]
 }

@@ -135,7 +135,7 @@ def test_dependency_audit_runs_even_if_resolution_fails():
     assert "--require-hashes -r requirements-lock.txt" in setup["run"]
     assert "--dry-run --ignore-installed --require-hashes" in resolution["run"]
     assert audit["if"] == "${{ !cancelled() && steps.audit_setup.outcome == 'success' }}"
-    assert audit["run"] == "python tools/audit_dependency_locks.py"
+    assert audit["run"] == 'python tools/audit_dependency_locks.py --summary "$GITHUB_STEP_SUMMARY"'
     assert not any(step.get("continue-on-error") for step in (setup, resolution, audit))
 
 

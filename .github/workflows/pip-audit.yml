@@ -37,7 +37,7 @@ jobs:
 
       - name: Audit every locked version across all supported platforms
         if: ${{ !cancelled() && steps.audit_setup.outcome == 'success' }}
-        run: python tools/audit_dependency_locks.py
+        run: python tools/audit_dependency_locks.py --summary "$GITHUB_STEP_SUMMARY"
 
   lock-consistency:
     # Reproduce pip-tools' resolution in the Windows environment that seeded the locks.

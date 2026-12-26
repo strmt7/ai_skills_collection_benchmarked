@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "7f45206b83e1caff2311eb0d707664c6352eea9c",
+  "source_records": [
+    {
+      "path": ".github/workflows/pip-audit.yml",
+      "sha256": "c4e5dcaf6f1a25a91f852272323c11193b449aaf5c2123fef0c8b116a38a4274"
+    },
+    {
+      "path": "docs/toolchain-maintenance.md",
+      "sha256": "fb647caf0295deec90c3dd26b2d77f62d014cc3e9d8fb26035474457853e3aa4"
+    },
+    {
+      "path": "tests/test_audit_dependency_locks.py",
+      "sha256": "d988d1f2aa88885952dc49e36e6a97c2e6798877b3ab8ff3232796002832d249"
+    },
+    {
+      "path": "tests/test_dependency_lock.py",
+      "sha256": "3a944c72cb0e26fe55c3d88ff9f0a7a82d41c432bffddcdd6503becc1afd7dd0"
+    },
+    {
+      "path": "tools/audit_dependency_locks.py",
+      "sha256": "c9678818c7b1571c9fe5a867875aa48ddefeaeff331755e449e308465d476915"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Fresh dependency audit and GitHub job summary. The remaining advisory blocks the audit.",
+  "checks": [
+    "Ran the workflow command with CPython 3.14.11 on Windows and Linux against all 195 locked versions. Both Markdown reports matched byte for byte. Each audit exited 1.",
+    "The live finding was CVE-2026-137940 in Pillow 13.0.0. The report listed all three affected locks and no fixed version. No advisory was excluded.",
+    "Each audit used its own temporary cache. The temporary directory was absent after the failed run on both platforms.",
+    "39 checks passed on each platform, including malformed responses, incomplete batches, absent and available fixes, summary write failure, job ordering and cleanup."
+  ]
+}

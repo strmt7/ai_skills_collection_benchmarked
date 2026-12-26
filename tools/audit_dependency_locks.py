@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import subprocess
@@ -86,6 +87,9 @@ def audit_batch(group: dict[str, Pin], path: Path) -> list[dict[str, Any]]:
             "pip_audit",
             "--strict",
             "--disable-pip",
+            # Share fresh advisory responses across batches, never across runs or user profiles.
+            "--cache-dir",
+            str(path.parent / "cache"),
             "--require-hashes",
             "--progress-spinner",
             "off",
@@ -104,11 +108,21 @@ def audit_batch(group: dict[str, Pin], path: Path) -> list[dict[str, Any]]:
     seen: set[str] = set()
     findings = []
     for record in records:
+        if not isinstance(record, dict) or not all(isinstance(record.get(k), str) for k in ("name", "version")):
+            raise ValueError("Malformed package identity in audit response")
         key = f"{canonicalize_name(record['name'])}=={Version(record['version'])}"
         if key in seen or key not in group or "skip_reason" in record or not isinstance(record.get("vulns"), list):
             raise ValueError(f"Unexpected, skipped or duplicate audit record for {key}")
         seen.add(key)
         for issue in record["vulns"]:
+            if (
+                not isinstance(issue, dict)
+                or not isinstance(issue.get("id"), str)
+                or not issue["id"].strip()
+                or not isinstance(issue.get("fix_versions"), list)
+                or not all(isinstance(v, str) and v.strip() for v in issue["fix_versions"])
+            ):
+                raise ValueError(f"Malformed advisory for {key}")
             findings.append(
                 {
                     "pin": key,
@@ -124,9 +138,27 @@ def audit_batch(group: dict[str, Pin], path: Path) -> list[dict[str, Any]]:
     return findings
 
 
+def summary(checked: int, findings: list[dict[str, Any]], *, incomplete: bool) -> str:
+    """Keep local paths and raw subprocess diagnostics out of the hosted summary."""
+    lines = ["## Dependency audit", "", f"Checked {checked} distinct locked versions."]
+    if incomplete:
+        lines.extend(["", "**Incomplete audit.** Inspect the failed batches in the job log."])
+    elif not findings:
+        lines.extend(["", "No known advisories reported."])
+    if findings:
+        lines.extend(["", "| Package | Advisory | Listed fixes | Affected locks |", "| --- | --- | --- | --- |"])
+        for issue in findings:
+            fixes = ", ".join(issue["fix_versions"]) or "None listed"
+            cells = (issue["pin"], issue["id"], fixes, ", ".join(issue["locks"]))
+            safe = [html.escape(" ".join(cell.splitlines())).replace("|", "&#124;") for cell in cells]
+            lines.append("| " + " | ".join(f"<code>{cell}</code>" for cell in safe) + " |")
+    return "\n".join(lines) + "\n"
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Print a machine-readable summary")
+    parser.add_argument("--summary", type=Path, help="Append a Markdown job summary")
     return parser
 
 
@@ -146,6 +178,12 @@ def main(argv: list[str] | None = None) -> int:
                     errors.append(f"Batch {index} failed: {error}")
     except (OSError, ValueError) as error:
         errors.append(str(error))
+    if args.summary is not None:
+        try:
+            with args.summary.open("a", encoding="utf-8", newline="\n") as stream:
+                stream.write(summary(checked, findings, incomplete=bool(errors)))
+        except OSError:
+            errors.append("Could not write dependency audit summary")
     ok = not (errors or findings)
     if args.json:
         print(json.dumps({"ok": ok, "checked": checked, "findings": findings, "errors": errors}))
