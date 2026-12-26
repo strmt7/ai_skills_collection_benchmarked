@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from argparse import Namespace
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
@@ -12,10 +13,10 @@ import muse_ifeval as study
 import pytest
 
 
-def fixtures() -> list[dict[str, Any]]:
+def fixtures(count: int = study.COUNT) -> list[dict[str, Any]]:
     return [
         {"key": i, "instruction_id_list": ["a", "b", "c"], "kwargs": [{}, {}, {}], "prompt": f"Write example {i}"}
-        for i in range(study.COUNT)
+        for i in range(count)
     ]
 
 
@@ -23,6 +24,50 @@ def fixtures() -> list[dict[str, Any]]:
 def plan(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     monkeypatch.setattr(paired, "MODEL_SHA256", study.sha256(b"test"))
     return study.campaign(fixtures(), b"guide", "test")[0]
+
+
+def test_disjoint_cohorts_cover_the_eligible_frame(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    rows = fixtures(541)
+    for i, row in enumerate(rows[40:]):
+        row["instruction_id_list"] = [["a"], ["b", "c", "language:x"], ["change_case:english_x", "d", "e"]][i % 3]
+    target = tmp_path / "input_data.jsonl"
+
+    def save_frame() -> None:
+        raw = b"".join(study.encode(row) + b"\n" for row in reversed(rows))
+        target.write_bytes(raw)
+        monkeypatch.setattr(study, "FRAME", study.sha256(raw))
+
+    save_frame()
+    ordered = sorted(rows[:40], key=lambda x: study.sha256(f"parallel-constraints-v1/{x['key']}".encode()))
+    assert study.select(tmp_path) == ordered[:12]
+    assert study.select(tmp_path, study.FOLLOWUP) == ordered[12:]
+    rows[0]["key"] = rows[1]["key"]
+    save_frame()
+    with pytest.raises(ValueError, match="frame"):
+        study.select(tmp_path, study.FOLLOWUP)
+
+
+def test_cohort_cli_and_followup_schedule(monkeypatch: pytest.MonkeyPatch) -> None:
+    opts = ["--assets", "assets", "--directory", "out", "--tokenizers", "resources"]
+    action = ["freeze", "--model-file", "id"]
+    parse = study.build_parser().parse_args
+    assert parse(opts + action).cohort == "pilot"
+    cohort = study.COHORTS[parse(opts + ["--cohort", "followup"] + action).cohort]
+    monkeypatch.setattr(paired, "MODEL_SHA256", study.sha256(b"test"))
+    guide = cohort.guide.read_bytes()
+    rows = fixtures(28)
+    frozen, bodies = study.campaign(rows, guide, "test", cohort)
+    assert frozen["skill"] == "budgeted-writing"
+    assert frozen["guide_sha256"] == study.sha256(guide) != study.sha256(study.GUIDE.read_bytes())
+    assert len(set(bodies)) == len(bodies) == 56
+    assert [s["condition"] for s in frozen["schedule"]] == ["default", "collection", "collection", "default"] * 14
+    grades = [[True] * 3 for _ in bodies]
+    grades[-1][0] = False
+    report = study.summarize(grades, frozen)
+    assert report["strict_prompt"]["delta_pp"] == 3.57
+    assert report["strict_instruction"]["counts"] == {"default": 83, "collection": 84}
+    with pytest.raises(ValueError, match="sample"):
+        study.campaign(rows, guide, "test")
 
 
 def test_assignment_matches_identical_prompt(plan: dict[str, Any]) -> None:
@@ -40,6 +85,26 @@ def test_assignment_matches_identical_prompt(plan: dict[str, Any]) -> None:
         prefix = "guide\n\n" if expected == "collection" else ""
         assert raw.pop("messages") == [{"role": "user", "content": prefix + rows[i // 2]["prompt"]}]
         assert raw == actual["options"]
+
+
+@pytest.mark.parametrize("cohort", ["pilot", "followup"])
+def test_frozen_plan_rejects_another_cohort(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, cohort: str) -> None:
+    monkeypatch.setattr(paired, "MODEL_SHA256", study.sha256(b"test"))
+    monkeypatch.setattr(study, "qualify", lambda scorer: None)
+    monkeypatch.setattr(study, "select", lambda assets, c: fixtures(40)[c.start : c.stop])
+    monkeypatch.setattr(study, "strict", lambda scorer, row, text: [False] * 3)
+    model = tmp_path / "model"
+    model.write_bytes(b"test")
+    args = Namespace(cohort=cohort, assets=tmp_path, action="freeze", model_file=model, directory=tmp_path / "frozen")
+    saved = study.run(args, None)
+    args.action = "progress"
+    args.responses = tmp_path
+    args.plan_sha256 = saved["plan_sha256"]
+    progress = study.run(args, None)
+    assert progress["missing_positions"] == list(range(1, saved["requests"] + 1))
+    args.cohort = "pilot" if cohort == "followup" else "followup"
+    with pytest.raises(ValueError, match="Plan mismatch"):
+        study.run(args, None)
 
 
 def test_prompt_and_constraint_denominators(plan: dict[str, Any]) -> None:

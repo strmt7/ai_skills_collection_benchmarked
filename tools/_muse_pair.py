@@ -45,6 +45,49 @@ def encode(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"), sort_keys=True).encode()
 
 
+def pinned(path: Path, expected: str) -> bytes:
+    with checked_path(path).open("rb") as stream:
+        raw = stream.read(8 * 1024**2 + 1)
+    if len(raw) > 8 * 1024**2 or sha256(raw) != expected:
+        raise ValueError("Unbound input")
+    return raw
+
+
+def bound_replies(
+    directory: Path, responses: Path, plan: dict[str, Any], requests: list[bytes], *, allow_missing: bool = False
+) -> dict[int, bytes]:
+    """Bind each original response to its exact position, request, plan and deployment."""
+    plan_hash = sha256(encode(plan))
+    seen: set[str] = set()
+    replies = {}
+    for n, body in enumerate(requests, 1):
+        digest = sha256(body)
+        pinned(directory / f"{n:03d}.request.json", digest)
+        item = responses / f"{n:03d}.meta.json"
+        response = responses / f"{n:03d}.response.json"
+        if allow_missing and not item.exists():
+            if response.exists():
+                raise ValueError("Missing response metadata")
+            continue
+        with checked_path(item).open("rb") as stream:
+            data = stream.read(8193)
+        if len(data) > 8192:
+            raise ValueError("Excessive metadata")
+        meta = strict_json(data)
+        if (
+            type(meta["position"]) is not int
+            or meta["position"] != n
+            or meta["plan_sha256"] != plan_hash
+            or meta["request_sha256"] != digest
+            or meta["resolved"] != plan["options"]["model"]
+            or meta["response_sha256"] in seen
+        ):
+            raise ValueError("Unexpected or reused response")
+        replies[n] = pinned(response, meta["response_sha256"])
+        seen.add(meta["response_sha256"])
+    return replies
+
+
 def completion(raw: bytes) -> tuple[bytes, dict[str, Any]]:
     """Only final text reaches the isolated evaluator. Retain truncated and empty replies."""
     response = strict_json(raw)
@@ -74,6 +117,35 @@ def completion(raw: bytes) -> tuple[bytes, dict[str, Any]]:
         "prompt_tokens": prompt,
         "generated_tokens": generated,
         "transcript_sha256": sha256(raw),
+    }
+
+
+def progress(plan: dict[str, Any], replies: dict[int, bytes]) -> dict[str, Any]:
+    """Track gaps without revealing grades during collection. Both studies use adjacent pairs."""
+    schedule = plan["schedule"]
+    missing = []
+    pairs = 0
+    usage = {a: Counter(received=0, prompt_tokens=0, generated_tokens=0, truncated=0) for a in ARMS}
+    for slot in schedule:
+        n = slot["position"]
+        if n not in replies:
+            missing.append(n)
+            continue
+        _, meta = completion(replies[n])
+        counts = usage[slot["condition"]]
+        counts["received"] += 1
+        counts["truncated"] += meta["finish_reason"] == "length"
+        for key in ("prompt_tokens", "generated_tokens"):
+            counts[key] += meta[key]
+        if n % 2 == 0 and n - 1 in replies:
+            pairs += 1
+    return {
+        "plan_sha256": sha256(encode(plan)),
+        "assigned_pairs": len(schedule) // 2,
+        "complete_pairs": pairs,
+        "complete": not missing,
+        "missing_positions": missing,
+        "usage": usage,
     }
 
 

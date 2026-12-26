@@ -9,7 +9,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from _muse_pair import ARMS, Pair, compare, completion, encode, options, read_model, save, sha256
+from _muse_pair import ARMS, Pair, bound_replies, compare, completion, encode, options, pinned, read_model, save, sha256
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
@@ -32,14 +32,6 @@ PROMPTS = (
     "Return only the letter of the correct option enclosed in parentheses.",
 )
 SAMPLE = 4
-
-
-def pinned(path: Path, expected: str) -> bytes:
-    with checked_path(path).open("rb") as stream:
-        raw = stream.read(8 * 1024**2 + 1)
-    if len(raw) > 8 * 1024**2 or sha256(raw) != expected:
-        raise ValueError("Unbound input")
-    return raw
 
 
 def numeric(answer: str) -> str | None:
@@ -171,26 +163,7 @@ def replay(args: argparse.Namespace) -> dict[str, Any]:
     plan, requests, answers = campaign(select(args.assets), SKILL.read_bytes(), recorded["options"]["model"])
     if encode(plan) != raw:
         raise ValueError("Different plan or candidate")
-    replies = {}
-    for n, body in enumerate(requests, 1):
-        pinned(directory / f"{n:03d}.request.json", sha256(body))
-        item = args.responses / f"{n:03d}.meta.json"
-        if not item.exists():
-            continue
-        with checked_path(item).open("rb") as stream:
-            raw_meta = stream.read(8193)
-        if len(raw_meta) > 8192:
-            raise ValueError("Excessive metadata")
-        meta = strict_json(raw_meta)
-        if (
-            type(meta["position"]) is not int
-            or meta["position"] != n
-            or meta["plan_sha256"] != args.plan_sha256
-            or meta["request_sha256"] != sha256(body)
-            or meta["resolved"] != plan["options"]["model"]
-        ):
-            raise ValueError("Response belongs to another request")
-        replies[n] = pinned(args.responses / f"{n:03d}.response.json", meta["response_sha256"])
+    replies = bound_replies(directory, args.responses, plan, requests, allow_missing=True)
     return summarize(plan, answers, replies)
 
 

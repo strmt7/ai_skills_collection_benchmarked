@@ -7,16 +7,28 @@ import json
 import sys
 import tempfile
 from collections import Counter
+from dataclasses import dataclass
 from importlib import import_module
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
-from _muse_pair import ARMS, Pair, compare, completion, encode, options, read_model, save, sha256
+from _muse_pair import (
+    ARMS,
+    Pair,
+    bound_replies,
+    compare,
+    completion,
+    encode,
+    options,
+    pinned,
+    progress,
+    read_model,
+    save,
+    sha256,
+)
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
-from _windows_appcontainer import checked_path
-from muse_reasoning import pinned
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "benchmarks/agent-effectiveness/development/muse-ifeval-v1/deliver-to-spec/SKILL.md"
@@ -29,6 +41,23 @@ MODULES = {
     "instructions_util.py": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b",
 }
 COUNT = 12
+ELIGIBLE = 40
+
+
+@dataclass(frozen=True)
+class Cohort:
+    """Keep guide assignment and task ranges inseparable for study replay."""
+
+    start: int
+    stop: int
+    guide: Path
+
+
+PILOT = Cohort(0, COUNT, GUIDE)
+FOLLOWUP = Cohort(
+    COUNT, ELIGIBLE, ROOT / "benchmarks/agent-effectiveness/development/muse-ifeval-v2/budgeted-writing/SKILL.md"
+)
+COHORTS = {"pilot": PILOT, "followup": FOLLOWUP}
 PUNKT = {
     "abbrev_types.txt": "92a3e070f43d9b4c5534758ca40ad7343b04e7e29bfe0c2eb658a39445a4f779",
     "collocations.tab": "8e2da1225e4dd2cc9dba261ee231ccb134859e21b46006e7f472c5ee269af0cf",
@@ -38,7 +67,7 @@ PUNKT = {
 PACKAGES = {"absl-py": "2.5.1", "langdetect": "1.0.9", "nltk": "3.10.4", "immutabledict": "4.3.1"}
 
 
-def select(assets: Path) -> list[dict[str, Any]]:
+def select(assets: Path, cohort: Cohort = PILOT) -> list[dict[str, Any]]:
     """Freeze three-constraint prompts without probabilistic language identification."""
     raw = pinned(assets / "input_data.jsonl", FRAME)
     rows = [strict_json(line) for line in raw.splitlines()]
@@ -48,14 +77,18 @@ def select(assets: Path) -> list[dict[str, Any]]:
         if len(row["instruction_id_list"]) == 3
         and not any(k.startswith(("change_case:english", "language:")) for k in row["instruction_id_list"])
     ]
-    if len(rows) != 541 or len(eligible) != 40:
+    if len(rows) != 541 or len(eligible) != ELIGIBLE or len({r["key"] for r in eligible}) != ELIGIBLE:
         raise ValueError("Unexpected frame")
-    return sorted(eligible, key=lambda x: sha256(f"parallel-constraints-v1/{x['key']}".encode()))[:COUNT]
+    ordered = sorted(eligible, key=lambda x: sha256(f"parallel-constraints-v1/{x['key']}".encode()))
+    return ordered[cohort.start : cohort.stop]
 
 
-def campaign(rows: list[dict[str, Any]], guide: bytes, model: str) -> tuple[dict[str, Any], list[bytes]]:
+def campaign(
+    rows: list[dict[str, Any]], guide: bytes, model: str, cohort: Cohort = PILOT
+) -> tuple[dict[str, Any], list[bytes]]:
     settings = options(model)
-    if not guide.strip() or len({x["key"] for x in rows}) != COUNT or len(rows) != COUNT:
+    count = cohort.stop - cohort.start
+    if not guide.strip() or len({x["key"] for x in rows}) != count or len(rows) != count:
         raise ValueError("Invalid sample")
     requests = []
     schedule = []
@@ -77,7 +110,7 @@ def campaign(rows: list[dict[str, Any]], guide: bytes, model: str) -> tuple[dict
         "modules": MODULES,
         "options": settings,
         "guide_sha256": sha256(guide),
-        "skill": GUIDE.parent.name,
+        "skill": cohort.guide.parent.name,
         "available_tools": [],
         "primary": "strict_prompt",
         "secondary": "strict_instruction",
@@ -140,39 +173,27 @@ def summarize(grades: list[list[bool]], plan: dict[str, Any]) -> dict[str, Any]:
 
 def run(args: argparse.Namespace, scorer: Any) -> dict[str, Any]:
     qualify(scorer)
-    rows = select(args.assets)
+    cohort = COHORTS[args.cohort]
+    rows = select(args.assets, cohort)
+    guide = cohort.guide.read_bytes()
     for row in rows:
         if any(strict(scorer, row, "")):
             raise ValueError("Unexpected empty response score")
     if args.action == "freeze":
-        plan, requests = campaign(rows, GUIDE.read_bytes(), read_model(args.model_file))
+        plan, requests = campaign(rows, guide, read_model(args.model_file), cohort)
         return save(plan, requests, args.directory)
     raw = pinned(args.directory / "plan.json", args.plan_sha256)
     model = strict_json(raw)["options"]["model"]
-    plan, requests = campaign(rows, GUIDE.read_bytes(), model)
+    plan, requests = campaign(rows, guide, model, cohort)
     if encode(plan) != raw:
         raise ValueError("Plan mismatch")
     grades = []
-    seen = set()
-    for i, request in enumerate(requests, 1):
-        pinned(args.directory / f"{i:03d}.request.json", sha256(request))
-        metadata = checked_path(args.responses / f"{i:03d}.meta.json")
-        with metadata.open("rb") as stream:
-            data = stream.read(8193)
-        if len(data) > 8192:
-            raise ValueError("Excessive metadata")
-        meta = strict_json(data)
-        if (
-            type(meta["position"]) is not int
-            or meta["position"] != i
-            or meta["plan_sha256"] != args.plan_sha256
-            or meta["request_sha256"] != sha256(request)
-            or meta["resolved"] != model
-            or meta["response_sha256"] in seen
-        ):
-            raise ValueError("Response mismatch")
-        text, observed = completion(pinned(args.responses / f"{i:03d}.response.json", meta["response_sha256"]))
-        seen.add(observed["transcript_sha256"])
+    tracking = args.action == "progress"
+    replies = bound_replies(args.directory, args.responses, plan, requests, allow_missing=tracking)
+    if tracking:
+        return progress(plan, replies)
+    for i, raw in replies.items():
+        text, _ = completion(raw)
         grades.append(strict(scorer, rows[(i - 1) // 2], text.decode()))
     return {"plan_sha256": args.plan_sha256, "scope": "public_development", "grades": grades, **summarize(grades, plan)}
 
@@ -182,11 +203,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--assets", required=True, type=Path)
     parser.add_argument("--directory", required=True, type=Path)
     parser.add_argument("--tokenizers", required=True, type=Path)
+    parser.add_argument("--cohort", choices=tuple(COHORTS), default="pilot", help="Fixed task range and guide")
     modes = parser.add_subparsers(dest="action", required=True)
     modes.add_parser("freeze").add_argument("--model-file", type=Path, required=True)
-    replay = modes.add_parser("summarize")
-    replay.add_argument("--responses", required=True, type=Path)
-    replay.add_argument("--plan-sha256", required=True)
+    for mode in ("summarize", "progress"):
+        replay = modes.add_parser(mode)
+        replay.add_argument("--responses", required=True, type=Path)
+        replay.add_argument("--plan-sha256", required=True)
     return parser
 
 

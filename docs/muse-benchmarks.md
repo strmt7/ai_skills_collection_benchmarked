@@ -6,7 +6,8 @@ more successes per hundred matched tasks. Small samples have coarse resolution.
 One changed answer moves a four-task result by 25 points.
 
 [Results and costs](../artifacts/research/2026-12-26/muse-pairs/README.md) ·
-[How the tasks were chosen](#development-samples) · [Research](#which-benchmarks-are-worth-running)
+[Task selection](#development-samples) · [Full AIME 2025 protocol](#aime-2025-protocol) ·
+[Research](#which-benchmarks-are-worth-running)
 
 ## How to read the comparison
 
@@ -20,7 +21,10 @@ One changed answer moves a four-task result by 25 points.
 - A truncated reply is scored as delivered. A transport or grader failure stays
   unresolved. Show measured and assigned counts. For incomplete samples, the
   JSON gives the range if every unresolved pair were a loss or a win. This
-  range describes missing data, not statistical uncertainty.
+  conservative range describes missing data. It does not measure statistical
+  uncertainty. AIME and IFEval withhold scores until every response is
+  available. Replace `summarize` with `progress` to check missing positions,
+  complete pairs, costs and truncations without seeing interim grades.
 - Report input and generated token counts separately. Elapsed time includes
   local serving effects. Queueing, caching and other work can affect speed.
   No speed conclusion follows from a single run on a shared machine.
@@ -122,6 +126,54 @@ is a reference score for this study.
   illustrates the value of independent expert evaluation where automated
   checks are insufficient.
 
+### AIME 2025 protocol
+
+This plan fixes the test set, skill and reporting rules **before the first
+AIME model request**. It uses all 30 problems in the [published test
+split](https://huggingface.co/datasets/math-ai/aime25/tree/563bb8404243c5f09de6ec262f2db674fe5bce9b)
+in file order. No sampling, author-written tasks, examples, tools, retries
+for better answers or model judge. The [reasoning guide](../benchmarks/agent-effectiveness/development/muse-reasoning-v1/check-a-derived-answer/SKILL.md)
+already existed before this study. It remains unchanged.
+
+Use the [EleutherAI task template](https://github.com/EleutherAI/lm-evaluation-harness/blob/65a25f43a712bceced763bcb2a1e31e16936253f/lm_eval/tasks/aime/aime25.yaml)
+verbatim for the baseline. For the other condition, prepend the guide
+bytes and two newlines. Alternate which condition goes first, starting
+without a skill. Both get a fresh request and the same Muse settings.
+Grade the delivered text, including truncated replies, with the original
+[process_results function](https://github.com/EleutherAI/lm-evaluation-harness/blob/65a25f43a712bceced763bcb2a1e31e16936253f/lm_eval/tasks/aime/utils.py).
+Report exact matches out of 30 per condition, the percentage-point change,
+wins, losses, ties, token counts and truncations. Report any interruption
+separately. A missing reply prevents a complete score.
+
+Analyze once after collection. Split ties into both correct and both
+incorrect. Report each condition's total input and generated tokens.
+Keep timing descriptive because the host is shared. Each net win moves
+this score by 3.33 points. The fixed alternating order balances starts
+but is not randomized. One draw per condition cannot separate sampling
+variation from a guide effect. Do not infer statistical significance,
+repeatability or transfer from this run.
+
+**Local protocol differences.** This uses one chat message and the shared
+Muse decoding defaults with a 4,096-token cap including reasoning. The
+harness configuration specifies greedy generation, stop strings and a
+32,768-token cap. Its generation settings are not applied here. This is
+a full public split under a local protocol. Public exposure and training
+overlap are unknown. No leaderboard equivalence or claim of general
+intelligence follows.
+
+The private plan SHA-256 is
+`1a59dcb831d191900d32b97ec6fb0cf8486897dd03c517934e1fed9ec3a2eae0`.
+It binds all 60 requests, settings, source hashes and condition order.
+The [controller](../tools/muse_aime.py) pins each asset independently.
+Put the original `test.jsonl`, `aime25.yaml` and `utils.py` from the linked
+revisions in one private folder. Use a fresh study directory and the
+[private collection procedure](#offline-replay) between commands.
+
+```powershell
+python tools/muse_aime.py --assets $inputs --directory $study freeze --model-file $modelFile
+python tools/muse_aime.py --assets $inputs --directory $study summarize --plan-sha256 $planHash --responses $responses
+```
+
 ### IFEval protocol
 
 The [strict instruction-following comparison](../artifacts/research/2026-12-26/muse-ifeval/README.md)
@@ -132,8 +184,17 @@ lowest SHA-256 digests of `parallel-constraints-v1/<original key>`. Alternate
 the leading condition, starting without guidance. The guide was fixed
 before inspecting the selected prompts. No answer influenced selection.
 
+The follow-up takes **all 28 remaining eligible prompts** in that same
+order. It uses a [shorter writing guide](../benchmarks/agent-effectiveness/development/muse-ifeval-v2/budgeted-writing/SKILL.md)
+that asks the writer to reserve space for the complete answer. The
+follow-up plan SHA-256 is
+`99efbf19ed0f106c179166807cd47775218b2381bdf4ce59a82956d60c138f1e`.
+These are different cohorts. Compare conditions within each cohort only.
+Neither run covers the full IFEval benchmark.
+
 The primary unit is the prompt. A single missed instruction fails it.
-Also report the fraction of all 36 requirements met per condition. They
+Also report the fraction of requirements met per condition, out of 36
+in the pilot and 84 in the follow-up. They
 are clustered within prompts. These checks do not grade factual accuracy
 or usefulness. The native scorer always receives the original prompt,
 even for the condition that received a guide.
@@ -152,7 +213,9 @@ temporary directory. The private environment used Python 3.14.11,
 Use the [same private collection protocol](#offline-replay) as for
 reasoning, with the original user message and the numbered metadata
 and response files. Run the following in separate processes, with the
-authorized collection step between them.
+authorized collection step between them. The default is the pilot.
+For the follow-up, insert `--cohort followup` before both `freeze` and
+`summarize`, using separate private paths for each cohort.
 
 ```powershell
 python tools/muse_ifeval.py --assets $inputs --tokenizers $resources --directory $study freeze --model-file $modelFile

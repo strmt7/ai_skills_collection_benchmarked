@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "68801f485aebe74eb4f2f98eae6c956bb808943a",
+  "source_records": [
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-ifeval-v2/budgeted-writing/SKILL.md",
+      "sha256": "b306c0ab0b90ed1e8484b80575297ac6c37786c44e90b2095dbe671aaf26a623"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "613703bb157138527b37fa48c4ce46a2cb8540e8d74a7a9c5e570df30cf6a8dd"
+    },
+    {
+      "path": "tests/test_muse_aime.py",
+      "sha256": "ddc2c56d763d1b7b8f5e53503f09adf80561c0bb0f7ef243f43b46c5f3994ea0"
+    },
+    {
+      "path": "tests/test_muse_ifeval.py",
+      "sha256": "fa62898f223ecca2cc5a8658795ffb731633009330dc2518d9c6c1a2f7ec46dd"
+    },
+    {
+      "path": "tools/_muse_pair.py",
+      "sha256": "cbb66842f6905fcb60cf888217979c0ef019aad4364451ec0f4e55b652587d42"
+    },
+    {
+      "path": "tools/muse_aime.py",
+      "sha256": "6d9754cabb56cc71f578b2bc1877c1e99e817c2179085d026a1cb205b79e0f5e"
+    },
+    {
+      "path": "tools/muse_ifeval.py",
+      "sha256": "25a7d263d38cd86de76f1d84c4c61ef4ee8d95fae87b1699b402570567f08ade"
+    },
+    {
+      "path": "tools/muse_reasoning.py",
+      "sha256": "7fbb90890b629a8bad97fdedb34d870c25dd207c6734f39899603fda58a4e5b7"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "AIME 2025 pre-registration before submission and offline qualification of shared replay and IFEval cohort selection. No model outcomes are counted in this record. The IFEval follow-up was already collecting against its fixed plan.",
+  "checks": [
+    "Verified the full 30-row published test file, harness configuration and native scorer. Checked correct, boxed, incorrect and empty answers for each row. The original scorer emits a Python warning about an escape sequence. No source was changed.",
+    "Independently parsed the harness YAML. Compared every frozen request against the original template and the guide from the parent revision. The local protocol uses the shared chat settings and a 4096-token budget.",
+    "Reconstructed both disjoint IFEval samples from the original dataset and reproduced the 12-prompt pilot summary byte for byte from the retained evidence.",
+    "Focused tests passed on Windows (508) and Linux (508). Eight type-check configurations covered 557 Python files."
+  ],
+  "aime_plan_sha256": "1a59dcb831d191900d32b97ec6fb0cf8486897dd03c517934e1fed9ec3a2eae0",
+  "ifeval_followup_plan_sha256": "99efbf19ed0f106c179166807cd47775218b2381bdf4ce59a82956d60c138f1e"
+}

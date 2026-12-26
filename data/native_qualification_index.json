@@ -5141,9 +5141,7 @@
         "tests/test_muse_evalplus.py",
         "tests/test_muse_reasoning.py",
         "tests/test_muse_scorecard.py",
-        "tools/_muse_pair.py",
         "tools/muse_evalplus.py",
-        "tools/muse_reasoning.py",
         "tools/muse_scorecard.py"
       ]
     },
@@ -5159,12 +5157,26 @@
         "artifacts/research/2026-12-26/muse-ifeval/grades.json",
         "benchmarks/agent-effectiveness/development/muse-ifeval-v1/deliver-to-spec/SKILL.md",
         "docs/benchmark-execution-plan.md",
-        "docs/development-status.md",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "id": "muse-protocols",
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-protocols/review.json",
+        "sha256": "9f30ddd2c64cf17b2c8c5599b4be54b6e9ca7d7437401963028ad2ab05ae1b13"
+      },
+      "sources": [
+        "benchmarks/agent-effectiveness/development/muse-ifeval-v2/budgeted-writing/SKILL.md",
         "docs/muse-benchmarks.md",
+        "tests/test_muse_aime.py",
         "tests/test_muse_ifeval.py",
-        "tools/muse_ifeval.py"
+        "tools/_muse_pair.py",
+        "tools/muse_aime.py",
+        "tools/muse_ifeval.py",
+        "tools/muse_reasoning.py"
       ]
     }
   ],
-  "history_sha256": "349eaf74167fe2e0d60477a1399db01dab8dc9befbbf309456c5ade25dc60859"
+  "history_sha256": "4e6d3e56a37fa1fa0fa990cb6ffab40703499632bbdd086c9b9ee770fc899dc3"
 }

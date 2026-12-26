@@ -8484,7 +8484,20 @@
         "README.md",
         "docs/benchmark-execution-plan.md",
         "docs/development-status.md",
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "tools/_muse_pair.py",
+        "tools/muse_reasoning.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-ifeval/review.json",
+        "sha256": "1eb2d9116a0b5aeeaedb23633ac2944476aa290cc1f497ed610a9f1e2871c096"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_ifeval.py",
+        "tools/muse_ifeval.py"
       ]
     }
   ]
