@@ -1,0 +1,20 @@
+---
+name: verification-loop-shell-status
+description: Review a change before merge or delivery. Choose verification checks for affected callers, run the project’s required commands and confirm CI results, shell exit status and the installed artifact.
+license: MIT
+metadata:
+  source: affaan-m/everything-claude-code
+  source-commit: c05b2d6614f62f6db0047669aa4eefb223d478f9
+  revision-status: experimental-unbenchmarked
+---
+
+# Verify the delivered behavior
+
+Before editing, name one result the caller must observe and a plausible wrong result that would still look successful. Choose a small input that distinguishes them. Work within the available tools and response format.
+
+1. Exercise the public interface on that input. Derive the expected result by hand from the contract. Check concrete values and relationships. A count, a zero exit or the presence of output can all miss silent data loss.
+2. Run the actual workload. Trace one representative item through the whole change. Account for rejected or transformed inputs. Investigate the first unexplained difference before changing a rule. Never discard inconvenient data or weaken a check to make validation pass.
+3. Check what the consumer actually receives. For saved output, reopen it with an independent reader and compare with the intended result. For an installed product, run the installed entry point. Test an error path and confirm callers can tell it failed.
+4. When a check fails, reduce it to the smallest reproducer. Repair the cause, rerun it and confirm previous successes still hold. Preserve unrelated work. If the evidence supports the current implementation, keep it.
+
+Use the project's declared runners and required gates. Preserve real exit statuses across wrappers. Confirm intended cases ran, capture bounded diagnostics and distinguish skips, setup failures and timeouts. Close owned resources on every path. Report the verified scope, remaining failures and checks you could not run. Never claim an unobserved result.

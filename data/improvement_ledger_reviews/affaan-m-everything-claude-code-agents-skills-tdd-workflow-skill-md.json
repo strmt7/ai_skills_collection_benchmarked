@@ -44,6 +44,20 @@
         }
       ],
       "disposition": "Separate path coverage, case execution and fault detection. Check contract-sensitive inputs and assertions with controlled changes, including order and quantity when required."
+    },
+    "evaluation": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-25/go-development-comparison/completed-block.json",
+          "sha256": "cb3b619b8fccbb530519b8a92e3528aa1e9f48b550bf281aba7a332f1faaaa3f"
+        },
+        {
+          "path": "artifacts/research/2026-12-26/skill-comparison/observations.json",
+          "sha256": "33bdc2ea22478f859527fd7e3c27fc1edc360cdc509ded4e903957ed4fb8147b"
+        }
+      ],
+      "disposition": "The two SkillsBench runs use the same public task. Keep instruction delivery, functional checks and evidence of transfer separate."
     }
   }
 }

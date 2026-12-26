@@ -1,15 +1,64 @@
 # SkillsBench native evaluator qualification
 
-Two maintained skills scored below the unguided agent on one public
-`dialogue-parser` task. This pilot gives no estimate for the full suite.
+No guide beat both controls on the public `dialogue-parser` task. The
+shorter verification draft beat the unguided agent on the second seed
+and tied Karpathy. It lost to both on the first seed. This comparison
+cannot establish an advantage across tasks.
 
 ## Did either skill improve the result?
 
 Qwen3.5 9B had two turns per condition. It generated a Python program,
 received its exit status, bounded console output and file inventory, then
 could keep or replace it. The original SkillsBench v1.1 verifier graded
-the final outputs in a separate container. Each condition had the same task,
-seed, tools and budget. Only the added instructions changed.
+the final outputs in a separate container. Within a seed, each condition had
+the same task, tools and budget. Only the added instructions changed.
+
+### Packaged guides and shorter drafts
+
+Both shorter drafts missed the [predeclared threshold](../artifacts/research/2026-12-26/skill-comparison/plan.json).
+To advance, a draft had to finish successfully and beat its packaged guide
+and both controls on each seed. Neither draft replaces a package.
+
+Each row shows the publisher reward, passing cases out of 35, final exit and
+input / generated tokens across both turns. A and B are seeds 44020821 and
+44020822 on the **same task**. A reused the original unguided, Karpathy and
+TDD runs after verifying the requests. B used fresh attempts in reverse order.
+
+| Guidance | A reward | A cases | A exit | A tokens | B reward | B cases | B exit | B tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| No added guidance | 0.500 | 24 | 1 | 17,122 / 4,920 | 0.000 | 23 | 0 | 17,144 / 4,161 |
+| Pinned Karpathy | 0.167 | 8 | 0 | 19,296 / 3,922 | 0.167 | 15 | 0 | 18,793 / 3,933 |
+| `verification-loop-shell-status` | 0.000 | 0 | 1 | 20,425 / 8,192 | 0.000 | 11 | 0 | 20,037 / 5,585 |
+| Verification draft | 0.000 | 21 | 0 | 19,096 / 4,219 | 0.167 | 27 | 0 | 18,647 / 3,924 |
+| `tdd-workflow-current` | 0.000 | 21 | 0 | 18,186 / 3,020 | 0.167 | 25 | 1 | 18,827 / 4,173 |
+| TDD draft | 0.000 | 23 | 0 | 18,770 / 5,877 | 0.000 | 0 | 1 | 18,135 / 5,796 |
+
+In run B, the packaged TDD program wrote files but exited with an
+error. The shorter verification draft passed 27 cases on B and earned
+the same grouped reward as Karpathy with 15 cases. Individual cases
+within one task cannot serve as separate observations of skill benefit.
+
+The packaged verification guide reached the 4,096-token response limit
+twice on A. Neither reply contained a complete code block. The harness
+ran its invalid placeholder and sent no files to the verifier, which
+reported 31 errors and four skips. On B, the shorter TDD draft tried to
+import its own module under isolated Python and also produced no files.
+The shorter TDD system message increased total input on A because the
+first reply and execution diagnostics also entered the second request.
+
+[Outcomes and evidence hashes](../artifacts/research/2026-12-26/skill-comparison/observations.json)
+include both turns and all grades. The [verification draft](../artifacts/research/2026-12-26/skill-comparison/VR.txt)
+and [TDD draft](../artifacts/research/2026-12-26/skill-comparison/TR.txt) are
+experimental inputs. The agent received each entrypoint explicitly. This
+does not measure skill selection or the benefit of checks during code review.
+
+### First pilot and correction
+
+The first pilot used `verification-loop-current`, an earlier overlay.
+The manifest already selected `verification-loop-shell-status`. The table
+preserves the original scores. Only the TDD arm used its selected package.
+The [request check](agent-trial-protocol.md#verify-the-actual-skill-before-sending-a-request)
+rejects the earlier verification payload for the catalog ID at that commit.
 
 | Added instructions | Official reward | Groups passed | Cases passed | Program exit | Input tokens | Generated tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -18,7 +67,7 @@ seed, tools and budget. Only the added instructions changed.
 | `verification-loop-current` | 0.000 | 0/6 | 12/35 | 0 | 19,795 | 4,848 |
 | `tdd-workflow-current` | 0.000 | 0/6 | 21/35 | 0 | 18,186 | 3,020 |
 
-The highest-scoring program wrote files and then exited with an error.
+The pilot's highest-scoring program wrote files and then exited with an error.
 The verifier grades those files. In a separate follow-up, we called
 `parse_script` with the supplied input. Only the verification-loop run
 failed to return two nonempty lists for nodes and edges. This check

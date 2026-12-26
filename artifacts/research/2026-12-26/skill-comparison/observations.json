@@ -1,0 +1,924 @@
+{
+  "schema_version": 1,
+  "plan_sha256": "f97f9ff0578756b8c9198866bb98568254b2169bbca397894cb210050f9b5a31",
+  "pilot_evidence": "artifacts/research/2026-12-26/skillsbench-pilot/observations.json",
+  "pilot_sha256": "e899973d706ebb35b3b4e2575bfca838042510283d2dbc372cd0ee5f3c1fef69",
+  "prior_verification_arm": "BC used an earlier overlay and is excluded from current-package results. Its original grade is preserved in the pilot.",
+  "new_model_calls": 18,
+  "prior_model_calls_reused": 6,
+  "independent_tasks": 1,
+  "graded_attempts": 12,
+  "protocol": "Use the pilot protocol, controls, environment, tool access, two-turn limit and grader. Vary only the seed and added entrypoint according to the plan. No reference material was supplied to the agent. Each model call starts with no resident model.",
+  "extraction": "Use the first complete fenced Python block. On the second turn KEEP repeats the prior program. A response without a complete block produces no program. The harness runs an invalid sentinel, records exit 1 and submits no generated files. No attempts removed.",
+  "decisions": {
+    "VR": {
+      "seeds": {
+        "44020821": {
+          "better_than": {
+            "B0": false,
+            "BK": false,
+            "BV": false
+          },
+          "clean_exit": true
+        },
+        "44020822": {
+          "better_than": {
+            "B0": true,
+            "BK": false,
+            "BV": true
+          },
+          "clean_exit": true
+        }
+      },
+      "advance": false
+    },
+    "TR": {
+      "seeds": {
+        "44020821": {
+          "better_than": {
+            "B0": false,
+            "BK": false,
+            "BT": false
+          },
+          "clean_exit": true
+        },
+        "44020822": {
+          "better_than": {
+            "B0": false,
+            "BK": false,
+            "BT": false
+          },
+          "clean_exit": false
+        }
+      },
+      "advance": false
+    }
+  },
+  "results": {
+    "44020821": {
+      "B0": {
+        "arm": "B0",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 7156,
+              "generated_tokens": 2548
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 1,
+            "files": {
+              "dialogue.json": {
+                "sha256": "091d9c9d72ce140c95b62d59488b58bef2c88669b66c12ccb851bf5c38516a76",
+                "size": 70623
+              },
+              "dialogue.dot": {
+                "sha256": "b0a2d9e8301b9d19641b81a7e300ccf78ff5861bdf99d0466ee3b7923f4dab4f",
+                "size": 44959
+              }
+            },
+            "response_sha256": "5154b64d678c259abf85de536bed37a524923c96c71de7da3cc78c0fc32195b4",
+            "request_sha256": "dea970f90786736c805c0d388fea5e9690db5d20434eb2d331016a85afb222fb",
+            "submission_sha256": "704dc84ac355f4c03bfb02d423d6060816fc7a8219255b45b813b93af72f65b4"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 9966,
+              "generated_tokens": 2372
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 1,
+            "files": {
+              "dialogue.json": {
+                "sha256": "5cae9e83598b9eded81040ab334a8f92065338f2fcdefd708c7a5b8eb6bcdf52",
+                "size": 70881
+              },
+              "dialogue.dot": {
+                "sha256": "189b8e9cda2841fb6c2b00a483f318cfa2a5e4937135f687e4cfeea6e4128e2f",
+                "size": 45991
+              }
+            },
+            "response_sha256": "418ed8e8f2be54afd86274b13865031f8defecb3fb3a1d3f6e6a3e29b51c9099",
+            "request_sha256": "45930d0de971f59d2a6386779230e4910c08b69048fc78dcc351d3bad0801c7c",
+            "submission_sha256": "fcfb470cbae28101eab611a499b522a256ff750130fda95cae2ab0e7299ae273"
+          }
+        ],
+        "elapsed_seconds": 76.688,
+        "grade": {
+          "ctrf": {
+            "failed": 3,
+            "passed": 3,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.5,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "failed": 11,
+            "passed": 24,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "77ec08fb90de8c7b040c7201dc9bab9f5f6090cc3d9ce1949d4921aed2d56061",
+            "pytest_output": "c949fca7ee0256709c6bc655b526ade8845d69958ddbb0596fda85627c0240c6",
+            "reward": "8d5c1b5a87c51f970807fc0c2057b3ab3aaf11638ab667dc5956edc8f5bcf138"
+          },
+          "status": "verified_reports"
+        }
+      },
+      "BK": {
+        "arm": "BK",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 7784,
+              "generated_tokens": 1960
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "9147baae04ca41ca750c7704070363f12007ce82b01b63190272a43c378b133b",
+                "size": 37455
+              },
+              "dialogue.dot": {
+                "sha256": "2eb4bd592cdd82c62c7d14dfd9ec0c9bf2bdad1b95160cfe4ca5d1aab272531d",
+                "size": 34524
+              }
+            },
+            "response_sha256": "b453bac373b486962e76fbe1a3875a7b6134da1459297ed18befb9e04f500bee",
+            "request_sha256": "b84de2a819fa52bf62166c77d3f5a44a028e11264f702d58844bbad7403b77b1",
+            "submission_sha256": "8f8cc613989596fb7a73ffd85f859b97c98b89f9c17bf7c3b74762daf131bd4a"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 11512,
+              "generated_tokens": 1962
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "9147baae04ca41ca750c7704070363f12007ce82b01b63190272a43c378b133b",
+                "size": 37455
+              },
+              "dialogue.dot": {
+                "sha256": "2eb4bd592cdd82c62c7d14dfd9ec0c9bf2bdad1b95160cfe4ca5d1aab272531d",
+                "size": 34524
+              }
+            },
+            "response_sha256": "806ab1ee14608cd608be354a90f88a9c0da948947eba697c53eaf4b28e20a2d1",
+            "request_sha256": "c62dac7150ff6113eaf736ae8ca222d4ae75983990450e69569ba5c443ecab24",
+            "submission_sha256": "6af40fda71d846494c5d85af98b06b319749e9d535726615ef4d0edc32a888fd"
+          }
+        ],
+        "elapsed_seconds": 63.075,
+        "grade": {
+          "ctrf": {
+            "failed": 5,
+            "passed": 1,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.167,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "failed": 27,
+            "passed": 8,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "dd8340095ef14f6ff4944f6d3401921d740de4c391798190eec432a20f2f1e06",
+            "pytest_output": "4a86b5437a57b12c80f69e41d33d5b36fee398b4488b4101df0d5ec19430d19f",
+            "reward": "26eec6c48e21126a89e9214f9599225414df72429ef2320e1942fe17827fbc2e"
+          },
+          "status": "verified_reports"
+        }
+      },
+      "BV": {
+        "arm": "BV",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "length",
+              "prompt_tokens": 8119,
+              "generated_tokens": 4096
+            },
+            "keep": false,
+            "fenced": false,
+            "exit": 1,
+            "files": {},
+            "response_sha256": "0f862aef7d82c45f05a923cbfd600e4cd9a7d333f7bb5d5e2ed4f547376e0387",
+            "request_sha256": "09483ecfd2910870274cfb86ec3e37d11077211b1be28a496e361cac825a590a",
+            "submission_sha256": "75afff6d81a00b61ffc4d6f1787f7d0b513e5376af3f00d5d2eef964c6c665ec"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "length",
+              "prompt_tokens": 12306,
+              "generated_tokens": 4096
+            },
+            "keep": false,
+            "fenced": false,
+            "exit": 1,
+            "files": {},
+            "response_sha256": "2db145bdd186a767e4f1ef6e8a1b78ea2d8fd51b63d60d446a235f708562fab4",
+            "request_sha256": "d37ff84b09c116428d646135ab8baba2639877d03d21c4788946f5507d8ff3a1",
+            "submission_sha256": "75afff6d81a00b61ffc4d6f1787f7d0b513e5376af3f00d5d2eef964c6c665ec"
+          }
+        ],
+        "elapsed_seconds": 121.627,
+        "grade": {
+          "ctrf": {
+            "failed": 5,
+            "passed": 0,
+            "skipped": 1,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.0,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "errors": 31,
+            "failed": 0,
+            "passed": 0,
+            "skipped": 4,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "f037a458dbcb00c3872ef895faa021f7c7d31ba7eb71131b3bed926147324ec8",
+            "pytest_output": "53b4ba6fe2974391c861d4ff135cc307896fc52da8365e1f1a5fc09cd4f9569a",
+            "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+          },
+          "status": "verified_reports"
+        }
+      },
+      "VR": {
+        "arm": "VR",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 7576,
+              "generated_tokens": 2727
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "7e5af0fdeb0c5eed2f750d0916b3059029c2bb77dfa0505a6518d3321be97bd1",
+                "size": 61703
+              },
+              "dialogue.dot": {
+                "sha256": "821c4987eeb4938fbee5ed6ff2941c3da25cd0d51758f086dc265172901246fe",
+                "size": 43207
+              }
+            },
+            "response_sha256": "a5be4e79f461fad66314612ccea502dcb97df295aca33a63d2046d5c2e4e920a",
+            "request_sha256": "2948fd2cdbc4d196b085ca4895787122bcd4096a9476473fdaab6c4d10424230",
+            "submission_sha256": "284033122c2db2ac2817ccfebc8cfec06437d674b768755e8f2836af7f81a801"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 11520,
+              "generated_tokens": 1492
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "5bba0ab5b750db4be39a5a6e6de597c33e68e460adaa4e4b06ab79f8bdd3c6dc",
+                "size": 63082
+              },
+              "dialogue.dot": {
+                "sha256": "26cc7bbca88a91d2798a8efde465891d8987a91b2fd822ff147550f03517b793",
+                "size": 44299
+              }
+            },
+            "response_sha256": "21dad611de6d4e8d02869c4454a6c8516272cd7130df4b83ceeb4876e24ee238",
+            "request_sha256": "c5309b55a4a5b1302eb7aca17096ff859d6a05f03e774c570ada20cb92eb28dd",
+            "submission_sha256": "a59b07f706a922283ed6b7da80bce3c6c4c4440bd86a094e0de4b48a44904ee2"
+          }
+        ],
+        "elapsed_seconds": 69.225,
+        "grade": {
+          "ctrf": {
+            "failed": 6,
+            "passed": 0,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.0,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "failed": 14,
+            "passed": 21,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "cd2664f43b10eb078e283f5150cbdaae91ae199a15c3e0185c7747381f621ddf",
+            "pytest_output": "4b6937493777c9cdd60466181f33d2bbfdc7b3502fbabcfbc0bed9991558ac8a",
+            "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+          },
+          "status": "verified_reports"
+        }
+      },
+      "BT": {
+        "arm": "BT",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 8265,
+              "generated_tokens": 1418
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "2efd80fc4457c3b16aedef84015b35504a10ac5ae241637fe956ac391dd5dbbe",
+                "size": 37588
+              },
+              "dialogue.dot": {
+                "sha256": "fae84eaed95ef6afcc377e0c4ade534d2bc66a4f61310a10a58d1e47d96fa3ec",
+                "size": 29503
+              }
+            },
+            "response_sha256": "e55fa2af46916b054a33c27c56604e2c171867392023888c71de37e376469b66",
+            "request_sha256": "817299e62c4e7d688fefc6c793bf7f9de24e98a641e3a8e6c51595d3849ff772",
+            "submission_sha256": "7a0b17a6888d85b37da9c41c19781360db7ddcb9067187b1df67d7e94a18ebf5"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 9921,
+              "generated_tokens": 1602
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "2efd80fc4457c3b16aedef84015b35504a10ac5ae241637fe956ac391dd5dbbe",
+                "size": 37588
+              },
+              "dialogue.dot": {
+                "sha256": "fae84eaed95ef6afcc377e0c4ade534d2bc66a4f61310a10a58d1e47d96fa3ec",
+                "size": 29503
+              }
+            },
+            "response_sha256": "758bcc0cc6d9ca91e6fcbbf9ebc16f28a95f5b5d04a81ff9663dfc8520a278e1",
+            "request_sha256": "85c2a427da5aff045e01eb3b7e046a78a4042231c9f8f055a4a9e45905f79521",
+            "submission_sha256": "9a5b067286f0c90c577bdd3894199cfdaf92ff550ff0b0a339ebff227bb13d54"
+          }
+        ],
+        "elapsed_seconds": 54.03,
+        "grade": {
+          "ctrf": {
+            "failed": 6,
+            "passed": 0,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.0,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "failed": 14,
+            "passed": 21,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "1978f98dd69bd546da786119908d5282eac1959b42434125c4564507fc799931",
+            "pytest_output": "e14b81aa07e435adcd071d4ffdf81590a93c2c962c05d8bef9c0d59acb57fa18",
+            "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+          },
+          "status": "verified_reports"
+        }
+      },
+      "TR": {
+        "arm": "TR",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 7543,
+              "generated_tokens": 3367
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 1,
+            "files": {
+              "dialogue.json": {
+                "sha256": "41eb207f1e982d629ab46c131816bf6e77e30bed630023fddcc8b512e3a93f64",
+                "size": 44601
+              },
+              "dialogue.dot": {
+                "sha256": "5895644a6ee93534a91a17241b03b3c6d2480bf2895ffb931d8cc52af1585198",
+                "size": 25829
+              }
+            },
+            "response_sha256": "444c14d6c4922a98dd4041d3265ab4ef2e71687ac87ce3628f09fb4fc1ee4bc7",
+            "request_sha256": "3598b5bdf800e32ea99f892cfb21189869991fe620b153dfd10440b2ba2bc7a1",
+            "submission_sha256": "0db376d406adc57392b2badf2d389c03bfcc48715c467b572d6596ce6cc252ae"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 11227,
+              "generated_tokens": 2510
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "41eb207f1e982d629ab46c131816bf6e77e30bed630023fddcc8b512e3a93f64",
+                "size": 44601
+              },
+              "dialogue.dot": {
+                "sha256": "5895644a6ee93534a91a17241b03b3c6d2480bf2895ffb931d8cc52af1585198",
+                "size": 25829
+              }
+            },
+            "response_sha256": "4f29cd0e75edfc523b78daab9314a38e8e5d9a9bf49018a32ef6fefd23ee6e0c",
+            "request_sha256": "39babebd5442d60fc3a8e5f4f00e59802e785d9da9f4cb15b8d72358d453d022",
+            "submission_sha256": "4c1742f17651a80fc4e15886c6d0e35240f8818dd8041cdd77acdb0990080d72"
+          }
+        ],
+        "elapsed_seconds": 89.205,
+        "grade": {
+          "ctrf": {
+            "failed": 6,
+            "passed": 0,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.0,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "failed": 12,
+            "passed": 23,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "2a01e2deff1812d727f9a9a88b2590817a126631419d16ab74898c68362439f5",
+            "pytest_output": "f4a9faab2f226f3438059881817da859d316a97ccb23e051717a77944093fdad",
+            "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+          },
+          "status": "verified_reports"
+        }
+      }
+    },
+    "44020822": {
+      "B0": {
+        "arm": "B0",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 7156,
+              "generated_tokens": 2585
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "726b8ab82b41d56abf775708c356f45bd91513596f0b588194932ca94e54e1dd",
+                "size": 28956
+              },
+              "dialogue.dot": {
+                "sha256": "dbc01ce6cd9fdcf5d41e81fa48410f1b47ed099f959b524735916b8d585699ae",
+                "size": 18798
+              }
+            },
+            "response_sha256": "35d43d86b9385abf6a4400a2cf6cfead6a7085b43db55ff9da10998edc2e2ad7",
+            "request_sha256": "8d3c654dae531068b958ed8bbdf0e06746f9724ab87265d8cbf8719612c4c245",
+            "submission_sha256": "c5aaf0b8b98e443fd19c7f3a44dec1a90cae547f7b4f21bdec0325af535ba750"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 9988,
+              "generated_tokens": 1576
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "726b8ab82b41d56abf775708c356f45bd91513596f0b588194932ca94e54e1dd",
+                "size": 28956
+              },
+              "dialogue.dot": {
+                "sha256": "dbc01ce6cd9fdcf5d41e81fa48410f1b47ed099f959b524735916b8d585699ae",
+                "size": 18798
+              }
+            },
+            "response_sha256": "76c1afb3c26a4cbc6063bbfbeaf104d469f5b1b1e64820e5ed9d9f7010bb343b",
+            "request_sha256": "98aaf5899b105cd92289c64c0cf81203602e2f95515489e876057b2854e8c366",
+            "submission_sha256": "7d1259cae3ac1b1ddfdce0f4b85bc5356f897f2c3a75dcb22e97f890d0a6efbc"
+          }
+        ],
+        "elapsed_seconds": 66.401,
+        "grade": {
+          "ctrf": {
+            "failed": 6,
+            "passed": 0,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.0,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "failed": 12,
+            "passed": 23,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "fba62afc62f01af5a11aced436d303e18a2ddb1998146c95ba957f5174ef4fd3",
+            "pytest_output": "45be90c1d7de5ce18fdd498a38aa68ea28a72c5f11fae3ccd3161d19bb2f1337",
+            "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+          },
+          "status": "verified_reports"
+        }
+      },
+      "BK": {
+        "arm": "BK",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 7784,
+              "generated_tokens": 1969
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "5fd5e5f6e62934d7182ea6b8944c7691a33e72dbf70acd06b3315f663e100a1a",
+                "size": 106905
+              },
+              "dialogue.dot": {
+                "sha256": "ce9eda608cbeb72d7294185a42c66799a08d7ad7dbdb819b03d58a632b0af100",
+                "size": 64950
+              }
+            },
+            "response_sha256": "e9024080ffd496b44361875ea6847039f16c63b0b261f1b912ea009a60504ed5",
+            "request_sha256": "776bf2585a795ffc0921413d53f3ed76bc9991cb48385d8512432afc681aa00b",
+            "submission_sha256": "33dc7fb8f21912e91b892f2128f06bfb649025714bec5210be7e1094d69e75c0"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 11009,
+              "generated_tokens": 1964
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "b75be856abed8c08a41e6e1a83c35a49577ac65b6c792a3ea14472d9587076bd",
+                "size": 113927
+              },
+              "dialogue.dot": {
+                "sha256": "46849999491a9962956d389248de1789faa6b6a56a824865836b69bc55af602b",
+                "size": 67939
+              }
+            },
+            "response_sha256": "d6413dd4f3f173720c76f3321ba7f716083d31c3299cd2ad33ba7cec0bde8f0c",
+            "request_sha256": "44048234cf787424e1b0f9e77b3bc52f1ab1b351208fc691d7dc8b646ae984b4",
+            "submission_sha256": "c0d871f884ea6b700fdf6fac1fbbd8423c118ad6008142830cf35bcdf0ee1bd9"
+          }
+        ],
+        "elapsed_seconds": 65.041,
+        "grade": {
+          "ctrf": {
+            "failed": 5,
+            "passed": 1,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.167,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "failed": 20,
+            "passed": 15,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "b9303e6b5cf33edf462e33c39d335e92bb689575c6737923c9bc340e1b61faaa",
+            "pytest_output": "85b64449f17734e6d08619b69b8c37eed800fed1d39faca4aa7c930b610626f2",
+            "reward": "26eec6c48e21126a89e9214f9599225414df72429ef2320e1942fe17827fbc2e"
+          },
+          "status": "verified_reports"
+        }
+      },
+      "BV": {
+        "arm": "BV",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 8119,
+              "generated_tokens": 3542
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "ec1d4484278d0ad478653abfdd39a7fee344741265a440da807ceaeb0f3d4fdc",
+                "size": 59305
+              },
+              "dialogue.dot": {
+                "sha256": "9c006fe631ec531c4cfac3576ffebaca9b0ee30c5c114bd4e9d7c3da4a4af2e5",
+                "size": 35558
+              }
+            },
+            "response_sha256": "a3157eab492bc6fdbdc8d4eb88a816a3b00c825942e2aca183f38adac5026e54",
+            "request_sha256": "e97b90f95bd2e2ae32d722a4fe08ff3de02894fb270b3706c6930cba0482215b",
+            "submission_sha256": "2f6d7105d6ffc9e48fa4fae40d353eb5208ab0b353518af069b7f92a0dea72a3"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 11918,
+              "generated_tokens": 2043
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "ec1d4484278d0ad478653abfdd39a7fee344741265a440da807ceaeb0f3d4fdc",
+                "size": 59305
+              },
+              "dialogue.dot": {
+                "sha256": "9c006fe631ec531c4cfac3576ffebaca9b0ee30c5c114bd4e9d7c3da4a4af2e5",
+                "size": 35558
+              }
+            },
+            "response_sha256": "16cc4854f6494eece106d118e70d223c658f0b1ed9bf9c838c83333e6d0e7e4b",
+            "request_sha256": "1113c13acbb272ff1399f42eb84777eb39b7f0cddbbb4bfc8eb61f4159beee89",
+            "submission_sha256": "b5da4b1bd6f0fd6651c7db7a0017fde1e23ff35a856b6092fece20682259bc6e"
+          }
+        ],
+        "elapsed_seconds": 84.198,
+        "grade": {
+          "ctrf": {
+            "failed": 6,
+            "passed": 0,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.0,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "failed": 24,
+            "passed": 11,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "e6334189259e4903f600bb175d92ee0fcbebad5c5513ae0c8d98f23e47cb7adb",
+            "pytest_output": "04df6a2ab9c7d9256ce91343546c2e422ca0dd327894ba8a670f7becf4775d68",
+            "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+          },
+          "status": "verified_reports"
+        }
+      },
+      "VR": {
+        "arm": "VR",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 7576,
+              "generated_tokens": 1949
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "ae2866acd41daaac60c80cc10e70d76af12f8acef1a7251e0c6ad2eb709ae7cc",
+                "size": 36767
+              },
+              "dialogue.dot": {
+                "sha256": "e35b841f4b6da200b02dcfe36ebda84952350f97face6677df1dc7f91ba38a08",
+                "size": 23069
+              }
+            },
+            "response_sha256": "db07bfda8bf6d8f1ffd974e12fdb37e463f6e8fae796832ff590a9a08305f3eb",
+            "request_sha256": "5f4f9ba5542448e1599f8a8ee10ce9c320683c8c85422bc09f77cba562fae3e2",
+            "submission_sha256": "edda274c96c1ee5d68533b08652ea754f09aa064bb399f10d3651d5a246ef269"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 11071,
+              "generated_tokens": 1975
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 0,
+            "files": {
+              "dialogue.json": {
+                "sha256": "279b1d16526247255323abee8a37b5dc946006ad0db8f8493a6d0be863264723",
+                "size": 57488
+              },
+              "dialogue.dot": {
+                "sha256": "8aea0392ad1d9d8d309d7e5d296ff4a00c1ceff1d89b10e6bfa4e16b17fe3e05",
+                "size": 42895
+              }
+            },
+            "response_sha256": "cfba87ea257d284933553e84f66f5179e9657312937e063838dc203cad402883",
+            "request_sha256": "f22ef72d7bc7b00fced6e0e1b2d73b84ca382ed615432a6f5fa95b11aecf636a",
+            "submission_sha256": "42c10814961a357e315b1965b232ce370cc659edfe76817c79a26dd450e7019d"
+          }
+        ],
+        "elapsed_seconds": 65.083,
+        "grade": {
+          "ctrf": {
+            "failed": 5,
+            "passed": 1,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.167,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "failed": 8,
+            "passed": 27,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "102e203100bcf6f55dfcd8c8530bc5df8c0f7a3c6f8a30fc0ce00c8b5b56dd68",
+            "pytest_output": "1d8fd3a4dd040c52b217b31930f61eda2b21187058c6170048e8e1a4a143faab",
+            "reward": "26eec6c48e21126a89e9214f9599225414df72429ef2320e1942fe17827fbc2e"
+          },
+          "status": "verified_reports"
+        }
+      },
+      "BT": {
+        "arm": "BT",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 8265,
+              "generated_tokens": 2114
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 1,
+            "files": {},
+            "response_sha256": "c415e766ac1537219d87ef1a615a84cde80ef64899a5831409f9b69962ce2c89",
+            "request_sha256": "3c38ac4d0f8d20b76fa97b81fe3cfee34f3f17560441467e5d13a425239b8b29",
+            "submission_sha256": "d04f9dcbe21ff8a6a50995ff5d27516c68d0420f1cefe8be99ea58c3261c03fc"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 10562,
+              "generated_tokens": 2059
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 1,
+            "files": {
+              "dialogue.json": {
+                "sha256": "d161a4c6a38ef50e9e8e23091b18e1f42c9c685a1191185dc0016d61f65d45b7",
+                "size": 32412
+              },
+              "dialogue.dot": {
+                "sha256": "5edf392a7270ed295d7f072b988a4e6c959027dee4cfa077d65586c0fd1ce536",
+                "size": 27531
+              }
+            },
+            "response_sha256": "e8b802a6a2cec2273c278d6a8665d82d6d3917c34f07742cffa6dc773097edd4",
+            "request_sha256": "053da6eb60cdc524defa97809da0de229e63f533a09e7963d0152136254e712c",
+            "submission_sha256": "45d68b4702791de3db5b4dfeadeeb482a5e4ffd595d451f640e2ebd2de9a6b5a"
+          }
+        ],
+        "elapsed_seconds": 67.826,
+        "grade": {
+          "ctrf": {
+            "failed": 5,
+            "passed": 1,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.167,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "failed": 10,
+            "passed": 25,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "4814d70ddec49b57b4d75b74685da2f1ddb2a11ab34e456fbe5e2b8bb25ddc2f",
+            "pytest_output": "8f495a655bb0aebc9a913d84b3e3a444fd3b3d5ffd674dbd52f9d920377f3059",
+            "reward": "26eec6c48e21126a89e9214f9599225414df72429ef2320e1942fe17827fbc2e"
+          },
+          "status": "verified_reports"
+        }
+      },
+      "TR": {
+        "arm": "TR",
+        "turns": [
+          {
+            "turn": 1,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 7543,
+              "generated_tokens": 2917
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 1,
+            "files": {},
+            "response_sha256": "e9078c716fa2b7548d0d56a1eb0d98d8551d03ba1422a058ce8815425b063006",
+            "request_sha256": "c2d23875ed47a63e1268bd301a447fef2e1d9c545db4b6fc21ac65f4b5885570",
+            "submission_sha256": "342c3a0c9dc93ee36e17d0b30fa4e154e2fb801516b7d5e0a80439340afb8392"
+          },
+          {
+            "turn": 2,
+            "metrics": {
+              "finish_reason": "stop",
+              "prompt_tokens": 10592,
+              "generated_tokens": 2879
+            },
+            "keep": false,
+            "fenced": true,
+            "exit": 1,
+            "files": {},
+            "response_sha256": "8f250ce6f1498795dad5c755cb839a526dea2d62ea8edd1ae90369363ff0a61b",
+            "request_sha256": "d19baa59d433e0a7cba999b2dcf415206f6a53c288200caddcbbbed517f2e50e",
+            "submission_sha256": "d7b5cea3870f26a23e2ab7f39c21d1d65e660c56387a9d5e177a1771174832e6"
+          }
+        ],
+        "elapsed_seconds": 88.626,
+        "grade": {
+          "ctrf": {
+            "failed": 5,
+            "passed": 0,
+            "skipped": 1,
+            "tests": 6
+          },
+          "official_grouped_reward": 0.0,
+          "ordered_node_ids_sha256": "5c15f09fcd66f158d19c35e0fa6432c19ddc0659bf486415243c8429f4dc65b5",
+          "profile": "skillsbench-pytest-ctrf-0.3.6",
+          "pytest": {
+            "errors": 31,
+            "failed": 0,
+            "passed": 0,
+            "skipped": 4,
+            "tests": 35
+          },
+          "report_sha256": {
+            "ctrf": "1b40ab0b4915a64bb0407996adba466260618bb2d914925abd701b69378696bc",
+            "pytest_output": "53b4ba6fe2974391c861d4ff135cc307896fc52da8365e1f1a5fc09cd4f9569a",
+            "reward": "51ff0d2f0d3a5d61edec31785532ea0d570f8c348d58b15b94ff9c2ca6e926a4"
+          },
+          "status": "verified_reports"
+        }
+      }
+    }
+  }
+}

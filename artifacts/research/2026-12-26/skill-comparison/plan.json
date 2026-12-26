@@ -1,0 +1,81 @@
+{
+  "first_registration_sha256": "e1044d846452aef2ef0391fefb189f0866478d92552549c6a2763adf399da7bb",
+  "collection_commit": "5a86034bf2e2d79d2838347b8d977cf3a78eb936",
+  "control_receipt_sha256": "cd6be86e4d7f543ab6f2e00fc71b5289806afe4f2c1142464a5bd6a228c4d409",
+  "loop": {
+    "transport.py": "1276c9bf4a46d7178d07f23882e62f885cd9927e5c1cf9f2aeb130cd34eafac7",
+    "produce.py": "05a8330e6e8e551e1622675cdbb50546237a3221f101931c08150795935f9d10",
+    "runtime.py": "7bb5f5000ce4aed53844b7460fd5c06a726670c0b32311d2e0337c5f0371dfac",
+    "agent.py": "7b6e9f8a32ff405c028ee0952767ccdf40b709a4b18366126803a93f3070d3ce"
+  },
+  "followup_sha256": "0658030e122729c3de51be31a883e74b6e34ecb0b85b44fa58612881ffbac00a",
+  "packaged": {
+    "BV": {
+      "catalog_id": "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
+      "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
+      "blob": "98ff3602d5982c134c769fded4748f8702c3a827"
+    },
+    "BT": {
+      "catalog_id": "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "blob": "b7834a183e04ebeaa5c053afbd05ec1867286785"
+    }
+  },
+  "skill_sha256": {
+    "B0": null,
+    "BK": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+    "BT": "b21364bcb3e687a89a6132700d79474ebeefc96dbd6056875ddde3e181ecdbab",
+    "BV": "9d474f9577a9038f88a2466ece193b51bf1ee151ce92ea41a1b35972a6e012df",
+    "VR": "949b212770e4a6b34f2d6c912307f16c2e13e0d1c7613892847cb22060a7b727",
+    "TR": "7dd585e3c147da2dc05b33d027e76ccb10c9db3721d9c1595387deca6212595d"
+  },
+  "requests": {
+    "44020821": {
+      "B0": "dea970f90786736c805c0d388fea5e9690db5d20434eb2d331016a85afb222fb",
+      "BK": "b84de2a819fa52bf62166c77d3f5a44a028e11264f702d58844bbad7403b77b1",
+      "BT": "817299e62c4e7d688fefc6c793bf7f9de24e98a641e3a8e6c51595d3849ff772",
+      "BV": "09483ecfd2910870274cfb86ec3e37d11077211b1be28a496e361cac825a590a",
+      "VR": "2948fd2cdbc4d196b085ca4895787122bcd4096a9476473fdaab6c4d10424230",
+      "TR": "3598b5bdf800e32ea99f892cfb21189869991fe620b153dfd10440b2ba2bc7a1"
+    },
+    "44020822": {
+      "B0": "8d3c654dae531068b958ed8bbdf0e06746f9724ab87265d8cbf8719612c4c245",
+      "BK": "776bf2585a795ffc0921413d53f3ed76bc9991cb48385d8512432afc681aa00b",
+      "BT": "3c38ac4d0f8d20b76fa97b81fe3cfee34f3f17560441467e5d13a425239b8b29",
+      "BV": "e97b90f95bd2e2ae32d722a4fe08ff3de02894fb270b3706c6930cba0482215b",
+      "VR": "5f4f9ba5542448e1599f8a8ee10ce9c320683c8c85422bc09f77cba562fae3e2",
+      "TR": "c2d23875ed47a63e1268bd301a447fef2e1d9c545db4b6fc21ac65f4b5885570"
+    }
+  },
+  "order": {
+    "44020821": [
+      "BV",
+      "VR",
+      "TR"
+    ],
+    "44020822": [
+      "TR",
+      "VR",
+      "BV",
+      "BT",
+      "BK",
+      "B0"
+    ]
+  },
+  "reused": {
+    "44020821": [
+      "B0",
+      "BK",
+      "BT"
+    ]
+  },
+  "conditions": {
+    "BV": "verification-loop-shell-status",
+    "BT": "tdd-workflow-current",
+    "VR": "short verification candidate",
+    "TR": "short TDD candidate",
+    "B0": "no added guidance",
+    "BK": "pinned Karpathy"
+  },
+  "scope": "Development comparison on one exposed task. Two seeds, never two independent tasks. Official grouped reward is primary. Compare each candidate to its parent, B0 and BK within seed. Require a win over all three on both seeds and successful final execution for advancement to transfer testing. No promotion. Missing grades prevent advancement. Secondary outcomes include individual cases, exits and both token counts. Reuse earlier controls only for identical initial requests and configuration. No model or task selection from outcomes."
+}

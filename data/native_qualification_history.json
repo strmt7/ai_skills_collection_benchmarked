@@ -5089,7 +5089,9 @@
         "sha256": "3dfdb9d59109b563228b10e9dafe0881a29bcfe952272ab7626c2c75390e8866"
       },
       "superseded_sources": [
-        "docs/skill-improvement-method.md"
+        "docs/skill-improvement-method.md",
+        "tests/test_improved_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -5874,10 +5876,12 @@
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
         "included/improved/skills/python-config-precedence/SKILL.md",
         "included/improved/skills/python-config-precedence/examples/settings.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_python_delivery.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -5894,6 +5898,7 @@
         "tests/fixtures/check_book_media.py",
         "tests/fixtures/check_web_numbers.py",
         "tests/skill_sdk_replay.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py"
       ]
     },
@@ -5953,6 +5958,7 @@
         "tests/fixtures/check_interval_state.py",
         "tests/fixtures/check_web_numbers.py",
         "tests/skill_sdk_replay.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py"
       ]
     },
@@ -5965,7 +5971,9 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md.json",
         "included/improved/skills/context-budget-current/SKILL.md",
-        "tests/test_improvement_ledger.py"
+        "tests/test_improved_skills.py",
+        "tests/test_improvement_ledger.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -5992,8 +6000,10 @@
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
-        "tests/test_skill_contract_examples.py"
+        "tests/test_skill_contract_examples.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6006,8 +6016,10 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md.json",
         "included/improved/skills/azure-table-writes/SKILL.md",
         "included/improved/skills/azure-table-writes/examples/quantity.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
-        "tools/manage_improvement_ledger.py"
+        "tools/manage_improvement_ledger.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6101,8 +6113,10 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-data-tables-py-skill-md.json",
         "included/improved/skills/azure-table-writes/SKILL.md",
         "included/improved/skills/azure-table-writes/examples/quantity.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
-        "tools/manage_improvement_ledger.py"
+        "tools/manage_improvement_ledger.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6143,6 +6157,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_skills.py"
       ]
@@ -6157,6 +6172,7 @@
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_skill_contract_examples.py",
         "tools/package_skills.py"
@@ -6209,6 +6225,7 @@
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
         "included/improved/skills/pytest-split-coverage/SKILL.md",
         "included/improved/skills/pytest-split-coverage/scripts/partition.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_python_delivery.py",
         "tools/package_skills.py"
@@ -6225,6 +6242,7 @@
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
         "included/improved/skills/python-config-precedence/SKILL.md",
         "included/improved/skills/python-config-precedence/examples/settings.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_python_delivery.py",
         "tools/package_skills.py"
@@ -6240,6 +6258,7 @@
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "included/improved/skills/python-ordered-work/SKILL.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_skill_contract_examples.py",
         "tools/package_skills.py"
@@ -6279,6 +6298,7 @@
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_skill_contract_examples.py",
         "tools/package_skills.py"
@@ -6346,6 +6366,7 @@
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_skill_contract_examples.py",
         "tools/package_skills.py"
@@ -6363,6 +6384,7 @@
         "included/improved/skills/fastapi-router-contracts/examples/books.py",
         "tests/fixtures/check_book_media.py",
         "tests/skill_sdk_replay.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_skill_contract_examples.py",
         "tools/package_skills.py"
@@ -6389,6 +6411,7 @@
         "included/improved/skills/pydantic-partial-updates/examples/bounds.py",
         "tests/fixtures/check_interval_state.py",
         "tests/skill_sdk_replay.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_skill_contract_examples.py",
         "tools/package_skills.py"
@@ -6417,11 +6440,13 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_python_delivery.py",
         "tests/test_skill_contract_examples.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6431,10 +6456,12 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_skill_contract_examples.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6461,11 +6488,13 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "included/improved/skills/pytest-required-cases/SKILL.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
-        "tools/summarize_multi_task_trials.py"
+        "tools/summarize_multi_task_trials.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6489,6 +6518,7 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "docs/installation.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
@@ -6514,11 +6544,13 @@
         "included/improved/skills/support-queue-triage/SKILL.md",
         "included/improved/skills/support-shift-handoff/SKILL.md",
         "included/improved/skills/support-ticket-summary/SKILL.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6538,11 +6570,13 @@
         "included/improved/skills/support-satisfaction-followup/SKILL.md",
         "included/improved/skills/support-survey-analysis/SKILL.md",
         "included/improved/skills/support-weekly-report/SKILL.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6593,11 +6627,13 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-explain-this-pr-skill-md.json",
         "included/improved/skills/explain-pull-request/SKILL.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6607,13 +6643,15 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
-        "tools/summarize_multi_task_trials.py"
+        "tools/summarize_multi_task_trials.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6637,12 +6675,14 @@
         "included/improved/skills/support-thread-reply/SKILL.md",
         "included/improved/skills/support-ticket-translation/SKILL.md",
         "included/improved/skills/support-tone-rewrite/SKILL.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6670,12 +6710,14 @@
         "included/improved/skills/support-tag-review/SKILL.md",
         "included/improved/skills/zendesk-queue-review/SKILL.md",
         "included/improved/skills/zoho-department-triage/SKILL.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6709,12 +6751,14 @@
         "included/improved/skills/support-refund-review/SKILL.md",
         "included/improved/skills/support-retention-review/SKILL.md",
         "included/improved/skills/support-whatsapp-queue/SKILL.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6728,12 +6772,14 @@
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
         "included/improved/skills/makefile-generator-cpp/test_generator.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6757,12 +6803,14 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6776,12 +6824,14 @@
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "included/improved/skills/azure-eventgrid-python/examples/publish.py",
         "included/improved/skills/azure-eventgrid-python/examples/test_publish.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
-        "tools/package_skills.py"
+        "tools/package_skills.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -6834,6 +6884,7 @@
         "data/improved_skills_manifest.json",
         "tests/fixtures/check_table_writes.py",
         "tests/skill_sdk_replay.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py"
       ]
     },
@@ -6848,6 +6899,7 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-blob-py-skill-md.json",
         "tests/fixtures/check_blob_publication.py",
         "tests/skill_sdk_replay.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py"
       ]
     },
@@ -6862,6 +6914,7 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-storage-file-datalake-py-skill-md.json",
         "tests/fixtures/check_lake_recovery.py",
         "tests/skill_sdk_replay.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py"
       ]
     },
@@ -6985,6 +7038,7 @@
         "included/improved/skills/azure-files-directory/examples/inventory.py",
         "tests/fixtures/check_files_resume.py",
         "tests/skill_sdk_replay.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py"
       ]
     },
@@ -7026,6 +7080,7 @@
         ".github/workflows/offline-validation.yml",
         "AGENTS.md",
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
@@ -7037,6 +7092,7 @@
         "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
         "tests/test_azure_pipeline_sequence_preflight.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_skills.py",
         "tests/test_worker_requests.py",
@@ -7127,6 +7183,7 @@
         "docs/security-publication-checkpoint.md",
         "tests/fixtures/check_files_resume.py",
         "tests/skill_sdk_replay.py",
+        "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py"
       ]
     },
@@ -8166,6 +8223,25 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/installation.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-21/native-grade-binding/review.json",
+        "sha256": "3413acf55ffe0d525191eb605f982772ad37898e96db54afb4aaf74facca0514"
+      },
+      "superseded_sources": [
+        "docs/agent-trial-protocol.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/skillsbench-pilot/review.json",
+        "sha256": "b57260ffb81f27098508aa85953aa3cbb3e17ac35e2226c02d23f7c29cd56475"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/research-skillsbench-native.md"
       ]
     }
   ]

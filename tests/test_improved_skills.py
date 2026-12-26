@@ -9,6 +9,7 @@ from pathlib import Path
 import package_skills
 import pytest
 import validate_improved_skills as overlays
+import verify_skill_intervention as intervention
 import yaml
 from _lib_b.frontmatter_utils import parse
 from _lib_b.io_utils import read_json
@@ -16,9 +17,8 @@ from archive_catalog_source import git_bytes
 from build_catalog import sha256_file
 
 
-def test_experimental_overlays_preserve_original_sources():
-    manifest = read_json(overlays.ROOT / "data/improved_skills_manifest.json")
-    catalog = read_json(overlays.ROOT / "data/skills_catalog.json")
+def test_experimental_overlays_preserve_original_sources(overlay_inputs):
+    manifest, catalog = overlay_inputs
     assert not overlays.validate(manifest, catalog, overlays.ROOT)
 
 
@@ -29,6 +29,26 @@ def test_frozen_trials_keep_their_original_instruction_bytes(version):
     assert skills
     for skill in skills:
         assert sha256_file(overlays.ROOT / skill["path"]) == skill["sha256"]
+
+
+@pytest.fixture(scope="module")
+def overlay_inputs():
+    root = overlays.ROOT
+    return read_json(root / "data/improved_skills_manifest.json"), read_json(root / "data/skills_catalog.json")
+
+
+@pytest.fixture
+def single_overlay(overlay_inputs):
+    """Isolate a field mutation without rescanning every unrelated package."""
+    manifest, catalog = overlay_inputs
+    return {**manifest, "skills": [copy.deepcopy(manifest["skills"][0])]}, catalog
+
+
+def test_all_overlay_diagnostics_survive_earlier_failures(overlay_inputs):
+    manifest, catalog = overlay_inputs
+    invalid = [{**item, "source_url": ""} for item in manifest["skills"]]
+    report = overlays.validate({**manifest, "skills": invalid}, catalog, overlays.ROOT)
+    assert report == [f"{item['skill_id']}: provenance URL differs from the recorded source" for item in invalid]
 
 
 @pytest.mark.parametrize(
@@ -48,11 +68,12 @@ def test_frozen_trials_keep_their_original_instruction_bytes(version):
         ("package_file_sha256", {"../escaped.py": "0" * 64}, "invalid package hash record"),
     ],
 )
-def test_fabricated_or_stale_overlay_evidence_is_rejected(field, value, message):
-    manifest = copy.deepcopy(read_json(overlays.ROOT / "data/improved_skills_manifest.json"))
-    manifest["skills"][0][field] = value
-    catalog = read_json(overlays.ROOT / "data/skills_catalog.json")
-    assert any(message in error for error in overlays.validate(manifest, catalog, overlays.ROOT))
+def test_fabricated_or_stale_overlay_evidence_is_rejected(single_overlay, field, value, message):
+    manifest, catalog = single_overlay
+    (item,) = manifest["skills"]
+    item[field] = value
+    errors = overlays.validate(manifest, catalog, overlays.ROOT)
+    assert any(error.startswith(item["skill_id"] + ":") and message in error for error in errors)
 
 
 def test_absolute_manifest_paths_rejected(tmp_path):
@@ -70,10 +91,9 @@ def test_noncanonical_relative_manifest_paths_rejected(tmp_path, path):
 
 
 @pytest.mark.parametrize("version", [True, 1.0])
-def test_manifest_version_requires_the_declared_integer(version):
-    manifest = read_json(overlays.ROOT / "data/improved_skills_manifest.json")
+def test_manifest_version_requires_the_declared_integer(single_overlay, version):
+    manifest, catalog = single_overlay
     manifest["manifest_version"] = version
-    catalog = read_json(overlays.ROOT / "data/skills_catalog.json")
     assert overlays.validate(manifest, catalog, overlays.ROOT) == ["unsupported manifest_version"]
     with pytest.raises(ValueError, match="unsupported overlay manifest version"):
         overlays.committed_overlay(manifest, manifest["skills"][0]["skill_id"])
@@ -457,3 +477,142 @@ def test_overlay_accepts_validated_historical_source_and_checks_current_mirror(t
     )
     snapshot.write_bytes(raw + b"tampered")
     assert any("snapshot bytes changed" in error for error in overlays.validate(selected, [current], tmp_path))
+
+
+def _chat_request(system: str, user: str = "private task", seed: int | bool = 1) -> bytes:
+    return json.dumps(
+        {
+            "model": "fixture",
+            "options": {"seed": seed},
+            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+        },
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode()
+
+
+def test_intervention_matches_historical_package_only(package_checkout, monkeypatch, capsys):
+    manifest, package, _, skill_id, commit = package_checkout
+    monkeypatch.setattr(intervention, "ROOT", overlays.ROOT)
+    original = (package / "SKILL.md").read_bytes()
+    revision = commit()
+    payload = original.decode()
+    base = _chat_request("Tool rules β")
+    guided = _chat_request("Tool rules β\n\n" + payload)
+    # Subsequent commits and local edits must not change the replay identity.
+    manifest.write_bytes(b"{}")
+    later = commit()
+    baseline = package.parent / "private-baseline.json"
+    baseline.write_bytes(base)
+    added = package.parent / "private-intervention.json"
+    added.write_bytes(guided)
+    args = ["--check", "--skill", skill_id, "--baseline", str(baseline), "--guided", str(added), "--json", "--commit"]
+    assert intervention.main([*args, revision]) == 0
+    text = capsys.readouterr().out
+    result = json.loads(text)
+    assert result["ok"] and result["collection_commit"] == revision and result["skill_id"] == skill_id
+    assert result["entrypoint"] == (package / "SKILL.md").relative_to(overlays.ROOT).as_posix()
+    assert result["git_blob"] == _blob_id(original)
+    for name, value in (("instruction", original), ("baseline", base), ("guided", guided)):
+        assert result[name + "_sha256"] == hashlib.sha256(value).hexdigest()
+    assert "private" not in text and "Tool rules" not in text
+    assert intervention.main([*args, later]) == 1
+    assert not json.loads(capsys.readouterr().out)["ok"]
+    for change in (payload.rstrip(), payload.replace("\n", "\r\n"), "earlier revision", payload + " more"):
+        assert change != payload
+        with pytest.raises(ValueError, match="committed skill"):
+            intervention.verify_pair(
+                overlays.ROOT, revision, skill_id, base, _chat_request("Tool rules β\n\n" + change)
+            )
+    with pytest.raises(ValueError, match="full collection commit"):
+        intervention.verify_pair(overlays.ROOT, "HEAD", skill_id, base, guided)
+
+
+@pytest.mark.parametrize(
+    "guided",
+    [
+        _chat_request("other\n\nexample"),
+        _chat_request("rules\n\nexample", "different task"),
+        _chat_request("rules\n\nexample", seed=True),
+        _chat_request("rules\n\nexample").replace(b'"fixture"', b'"other"'),
+        _chat_request("rules\n\nprivate task"),
+        _chat_request("rules\n\n"),
+        _chat_request("rules\n\nexample").replace(b'"user"', b'"system"'),
+        _chat_request("rules\n\nexample").replace(b'"seed":1', b'"seed":1,"seed":1'),
+        _chat_request("rules\n\nexample").replace(b'"seed":1', b'"seed":1.00000000000000001'),
+        _chat_request("rules\n\nexample").replace(b'"seed":1', b'"seed":NaN'),
+        _chat_request("rules\n\nexample").replace(b'"content":', b'"images":[],"content":'),
+        b'{"model":"fixture","messages":[]}',
+        b'{"model":false}',
+        b"\xff",
+        b"x" * (intervention.MAX_REQUEST_BYTES + 1),
+    ],
+    ids=[
+        "prefix",
+        "task",
+        "typed-seed",
+        "model",
+        "already-present",
+        "blank",
+        "role",
+        "duplicate",
+        "precision",
+        "nonfinite",
+        "hidden-media",
+        "empty",
+        "bad-model",
+        "encoding",
+        "oversize",
+    ],
+)
+def test_intervention_rejects_drift_before_package_access(tmp_path, monkeypatch, guided):
+    def unexpected(*args, **kwargs):
+        pytest.fail("A mismatched request reached the package lookup")
+
+    monkeypatch.setattr(intervention, "package_inventory", unexpected)
+    with pytest.raises(ValueError):
+        intervention.verify_pair(tmp_path, "e" * 40, "fixture", _chat_request("rules"), guided)
+
+
+def test_intervention_cli_omits_private_inputs(tmp_path, capsys):
+    private = tmp_path / "private-file"
+    args = [
+        "--check",
+        "--skill",
+        "private-id",
+        "--commit",
+        "a" * 40,
+        "--baseline",
+        str(private),
+        "--guided",
+        str(private),
+    ]
+    for content in (None, b"private-input", _chat_request("same")):
+        if content is not None:
+            private.write_bytes(content)
+        assert intervention.main([*args, "--json"]) == 1
+        output = capsys.readouterr()
+        assert "private" not in output.out and not output.err
+        assert json.loads(output.out)["ok"] is False
+
+
+def test_intervention_diagnostics_distinguish_mismatches_without_echoing_arguments(tmp_path, capsys):
+    baseline, guided = tmp_path / "private-baseline", tmp_path / "private-guided"
+    baseline.write_bytes(_chat_request("private instructions"))
+    guided.write_bytes(_chat_request("private instructions\n\nexample", "different private task"))
+    args = [
+        "--check",
+        "--skill",
+        "private-id",
+        "--commit",
+        "a" * 40,
+        "--baseline",
+        str(baseline),
+        "--guided",
+        str(guided),
+    ]
+    assert intervention.main(args) == 1
+    assert capsys.readouterr().out.strip() == "Other request fields changed"
+    with pytest.raises(SystemExit):
+        intervention.main([*args, "--unexpected-private-option"])
+    assert "private" not in capsys.readouterr().err

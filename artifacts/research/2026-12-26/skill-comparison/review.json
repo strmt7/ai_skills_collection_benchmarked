@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "source_records": [
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "63f5fa786847a605f7363d6460e21d57990c67971bbdc68973239fb7911d1e2e"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+      "sha256": "e76cefd2256fe29b4daf803d1c92ae9a60394c79b45ef00ffb9a1cfca5cbc1cf"
+    },
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "788de3db4e8e413a8993784dd99aec264fb010fd3b7d8b1caad8fb6a80680a38"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "153778286e56f0eb3d97fc007009b62bdc23e77c7fa71df611eea067bc044d7f"
+    },
+    {
+      "path": "docs/research-skillsbench-native.md",
+      "sha256": "002720baffa29d6606a410b4cb6b406b9181ffe4c354b80c176e221d123d5d98"
+    },
+    {
+      "path": "tests/test_improved_skills.py",
+      "sha256": "56f22e951173bb1f67edbb626431ff430c528ef4e082d2c7c99805b5ed786bcf"
+    },
+    {
+      "path": "tools/validate_improved_skills.py",
+      "sha256": "46ded23268426f2e5ec63e112365cce01298b972cb47d7aef51601aad72bb3bd"
+    },
+    {
+      "path": "tools/verify_skill_intervention.py",
+      "sha256": "ffa25120e61d619e7cd1eb05c185f3164911d176125302483b255ab435d4a2b7"
+    }
+  ],
+  "artifacts": {
+    "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+    "VR.txt": "949b212770e4a6b34f2d6c912307f16c2e13e0d1c7613892847cb22060a7b727",
+    "TR.txt": "7dd585e3c147da2dc05b33d027e76ccb10c9db3721d9c1595387deca6212595d",
+    "plan.json": "f97f9ff0578756b8c9198866bb98568254b2169bbca397894cb210050f9b5a31",
+    "observations.json": "33bdc2ea22478f859527fd7e3c27fc1edc360cdc509ded4e903957ed4fb8147b"
+  },
+  "previous_revision": "5a86034bf2e2d79d2838347b8d977cf3a78eb936",
+  "model_invocations": 18,
+  "checks": [
+    "Verified the pinned Karpathy revision against the upstream default branch. Confirmed all four packaged request pairs against the catalog and committed bytes. The earlier verification-loop-current payload failed the package comparison and remains recorded separately.",
+    "Reconciled 24 model responses, 12 final inventories and all 12 SkillsBench reports with the same pinned 35-case inventory. Three earlier attempts used identical requests and six reused responses. Neither experimental draft qualified for transfer testing.",
+    "Checked isolated field mutations, all valid overlays and simultaneous invalid records in every overlay. Verified rejection of altered settings, wrong guidance and invalid JSON. CLI errors omitted private inputs. The same two test modules passed on Windows and Linux. Isolating individual mutations and adding a full-catalog diagnostic check changed 112 tests to 113. Local wall times went from 27.44 to 16.36 seconds on Windows and from 478.66 to 87.04 seconds on Linux with the checkout on a Windows volume. Each is a single observation, not an estimate of CI speed."
+  ],
+  "scope": "Single public development task with two seeds. No independent task replication, selection, full-suite, cross-model or release claim."
+}

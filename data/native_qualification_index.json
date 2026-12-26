@@ -2249,9 +2249,7 @@
         "sha256": "3dfdb9d59109b563228b10e9dafe0881a29bcfe952272ab7626c2c75390e8866"
       },
       "sources": [
-        "artifacts/research/2026-12-18/overlay-source-comparison/comparison.json",
-        "tests/test_improved_skills.py",
-        "tools/validate_improved_skills.py"
+        "artifacts/research/2026-12-18/overlay-source-comparison/comparison.json"
       ]
     },
     {
@@ -3083,7 +3081,6 @@
         ".agents/skills/cocoindex-code-search/SKILL.md",
         ".agents/skills/crawl4ai-research/SKILL.md",
         "CONTRIBUTING.md",
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md.json",
         "data/improvement_ledger_reviews/anthropics-skills-skills-webapp-testing-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-angry-customer-playbook-skill-md.json",
@@ -4742,7 +4739,6 @@
         "sha256": "3413acf55ffe0d525191eb605f982772ad37898e96db54afb4aaf74facca0514"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
         "tests/test_native_trial_runner.py",
         "tools/grade_swe_skills_submission.py",
         "tools/run_swe_skills_trial.py"
@@ -5005,16 +5001,31 @@
       },
       "sources": [
         "AGENTS.md",
-        "docs/development-status.md",
         "docs/installation.md",
-        "docs/research-skillsbench-native.md",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_windows_baseline.py",
         "tools/_package_search.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "skill-comparison",
+      "review": {
+        "path": "artifacts/research/2026-12-26/skill-comparison/review.json",
+        "sha256": "90b4a8312f3edb23381eec5b868b4d9d6a756db52a74f8357a753edd20c9e676"
+      },
+      "sources": [
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+        "docs/agent-trial-protocol.md",
+        "docs/development-status.md",
+        "docs/research-skillsbench-native.md",
+        "tests/test_improved_skills.py",
+        "tools/validate_improved_skills.py",
+        "tools/verify_skill_intervention.py"
+      ]
     }
   ],
-  "history_sha256": "94d1f174ad4923ff043ce9aa712690ea253b6258d751b71820e127816ab60f36"
+  "history_sha256": "eb7929e6c920b62ff6ec5a50a8edf07145c86eb62825c5c918a6760743a68286"
 }

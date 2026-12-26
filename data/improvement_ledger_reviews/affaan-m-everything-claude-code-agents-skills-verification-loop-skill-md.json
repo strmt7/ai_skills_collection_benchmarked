@@ -40,6 +40,16 @@
       ],
       "status": "complete",
       "disposition": "Check the caller and any delegated runtime separately. Verify automatic cleanup and the absence of partial results after interruption."
+    },
+    "evaluation": {
+      "status": "in_progress",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-26/skill-comparison/observations.json",
+          "sha256": "33bdc2ea22478f859527fd7e3c27fc1edc360cdc509ded4e903957ed4fb8147b"
+        }
+      ],
+      "disposition": "The two SkillsBench runs use the same public task. Keep instruction delivery, functional checks and evidence of transfer separate."
     }
   }
 }

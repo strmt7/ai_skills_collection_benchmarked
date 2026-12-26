@@ -1,0 +1,19 @@
+---
+name: tdd-workflow-current
+description: Use test-driven development for a feature or bug fix. Start with a failing test, implement the smallest behavior change, then refactor. Also use when adding regression tests to existing code.
+license: MIT
+metadata:
+  source: affaan-m/everything-claude-code
+  source-commit: c05b2d6614f62f6db0047669aa4eefb223d478f9
+  revision-status: experimental-unbenchmarked
+---
+
+# Test one behavior at a time
+
+Start with the user's contract. Choose a small realistic example whose exact result you can work out without the implementation. Write the test against the public interface using the project's runner. If execution is constrained, keep a runnable check with the implementation where the delivery format allows it.
+
+- **Red.** State the expected outcome first. Check that the test fails for the intended missing behavior. If it already passes, confirm it exercises the right code and choose the next unmet requirement. Fix setup errors separately.
+- **Green.** Make the smallest general change that satisfies the example. Keep the assertion fixed. Add a contrasting example that would break a shortcut. For instance, a receipt with two identical purchases must charge twice, while a cancelled purchase must contribute nothing.
+- **Refactor.** Keep the examples passing. Check the original workload through the same public interface. Confirm that the final delivered result agrees with the tested behavior. Resolve differences before declaring success.
+
+When adding tests to unchanged behavior, demonstrate that a plausible wrong implementation would fail the intended assertion in isolation. Restore the original and rerun. Use deterministic inputs, clean up owned resources even on failure and bound waits. Run the project's relevant integration and required regression checks. Report failures, skipped checks and limits accurately.

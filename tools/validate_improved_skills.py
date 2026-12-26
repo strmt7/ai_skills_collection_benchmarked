@@ -126,7 +126,7 @@ def refresh_packages(manifest: Any, skill_ids: list[str], root: Path) -> dict[st
     return candidate
 
 
-def package_inventory(manifest_path: Path, skill_id: str, root: Path) -> dict[str, Any]:
+def package_inventory(manifest_path: Path, skill_id: str, root: Path, *, commit: str | None = None) -> dict[str, Any]:
     """Report the byte identities of a selected committed overlay.
 
     Parameters
@@ -137,6 +137,8 @@ def package_inventory(manifest_path: Path, skill_id: str, root: Path) -> dict[st
         Exact catalog ID to report.
     root : Path
         Collection Git checkout.
+    commit : str or None
+        Full commit ID to replay. Defaults to the current HEAD.
 
     Returns
     -------
@@ -151,12 +153,18 @@ def package_inventory(manifest_path: Path, skill_id: str, root: Path) -> dict[st
         If Git cannot read a required commit or blob.
     """
     from _trial_protocol import relative_path
+    from _trial_transcript import strict_json
     from archive_catalog_source import git_bytes
     from package_skills import snapshot
 
     manifest_name = relative_path(manifest_path.absolute().relative_to(root).as_posix())
-    revision = git_bytes(root, "rev-parse", "--verify", "HEAD^{commit}").decode().strip()
-    item = committed_overlay(json.loads(git_bytes(root, "show", f"{revision}:{manifest_name}")), skill_id)
+    if commit is not None and not re.fullmatch(r"[a-f0-9]{40}", commit):
+        raise ValueError("A full collection commit ID is required")
+    target = commit if commit is not None else "HEAD"
+    revision = git_bytes(root, "rev-parse", "--verify", "--end-of-options", target + "^{commit}").decode().strip()
+    if commit is not None and revision != commit:
+        raise ValueError("A tag or reference cannot stand in for the collection commit")
+    item = committed_overlay(strict_json(git_bytes(root, "show", f"{revision}:{manifest_name}")), skill_id)
     overlay = item["overlay_path"]
     prefix = overlay + "/"
     files = {

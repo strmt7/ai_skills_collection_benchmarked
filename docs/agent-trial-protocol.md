@@ -32,6 +32,36 @@ enter candidate skills or tools. Record public-example exposure and keep it
 outside untouched evaluation. Freeze practical thresholds and analysis before
 outcomes; retain neutral, harmful and failed results.
 
+## Verify the actual skill before sending a request
+
+Select the [committed package](skill-improvement-method.md#preserve-the-original-file)
+by catalog ID. A directory can outlive its selection in the manifest. For
+the two-message chat protocol, save the exact first request for each arm
+outside the checkout. Run this check before inference and repeat it on the
+recorded requests during analysis.
+
+```sh
+python tools/verify_skill_intervention.py --check --json \
+  --commit "$collection_commit" --skill "$catalog_id" \
+  --baseline "$baseline_request" --guided "$guided_request"
+```
+
+Use a full commit ID. Each file must contain one compact UTF-8 JSON object
+of at most 1 MiB, encoded with
+`json.dumps(request, ensure_ascii=False, separators=(",", ":")).encode()`.
+Use a nonempty model name and exactly two text messages, system then user.
+The only permitted change is two line feeds followed by the complete raw
+`SKILL.md` at the end of the system message. Preserve the final newline,
+key order, task, options and model. The checker rejects a copy already in
+either baseline message. Reference files are outside this intervention.
+
+Keep the resulting request digests with the study. On failure, stop and
+resolve the mismatch. Preserve historical attempts under their original
+identities. Test draft instructions as separate experimental conditions.
+The check establishes what the request contains. It cannot establish
+delivery, hidden context, natural selection, model compliance or efficacy.
+Other harnesses need checks for their own instruction delivery format.
+
 ## Declared provider authentication
 
 A version-4 plan may declare `provider` with exactly `base_url` and
