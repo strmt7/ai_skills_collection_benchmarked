@@ -8252,7 +8252,11 @@
       "superseded_sources": [
         "AGENTS.md",
         "docs/development-status.md",
-        "docs/research-skillsbench-native.md"
+        "docs/installation.md",
+        "docs/research-skillsbench-native.md",
+        "tests/test_package_skills.py",
+        "tools/_package_search.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -8312,6 +8316,17 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/recognized-skill-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/evalplus-sequences/review.json",
+        "sha256": "66c17ce0cb0813e78caa20a160c12475f92bfb27d6426c99a90dd7b44a5c9bfe"
+      },
+      "superseded_sources": [
+        "docs/evalplus.md",
+        "tests/test_evalplus_pilot.py",
+        "tools/evalplus_pilot.py"
       ]
     }
   ]

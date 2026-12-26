@@ -104,15 +104,29 @@ def varied_order(index: _Ranking, words: list[str]) -> list[str]:
     return selected + pool + order[50:]
 
 
+class TaskBatch:
+    """Rank and explain independent requests from a single pass over the documents."""
+
+    def __init__(self, documents: Iterable[Document], queries: tuple[str, ...]) -> None:
+        self._requests = [_tokens(query) for query in queries]
+        terms: set[_Term] = set()
+        for words in self._requests:
+            terms.update(words)
+            terms.update(pairwise(words))
+        self._index = _Ranking(documents, terms)
+
+    def rank(self, *, varied: bool) -> list[list[str]]:
+        """Keep each request's original terms and ordering independent of the batch."""
+        return [varied_order(self._index, words) if varied else self._index.rank(words) for words in self._requests]
+
+    def explain(self, position: int, visible: list[str]) -> dict[str, dict[str, int]]:
+        """Count distinct task words for the visible representatives only."""
+        return self._index.explain(self._requests[position], visible)
+
+
 def rank_queries(documents: Iterable[Document], queries: tuple[str, ...], *, varied: bool) -> list[list[str]]:
-    """Read each document once and keep only postings used by at least one request."""
-    requests = [_tokens(query) for query in queries]
-    terms: set[_Term] = set()
-    for words in requests:
-        terms.update(words)
-        terms.update(pairwise(words))
-    index = _Ranking(documents, terms)
-    return [varied_order(index, words) if varied else index.rank(words) for words in requests]
+    """Return all rankings without retaining the shared index."""
+    return TaskBatch(documents, queries).rank(varied=varied)
 
 
 def rank_varied(documents: Iterable[Document], query: str) -> list[str]:

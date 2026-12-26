@@ -4980,12 +4980,8 @@
         "sha256": "b57260ffb81f27098508aa85953aa3cbb3e17ac35e2226c02d23f7c29cd56475"
       },
       "sources": [
-        "docs/installation.md",
         "tests/test_package_ranking.py",
-        "tests/test_package_skills.py",
-        "tests/test_windows_baseline.py",
-        "tools/_package_search.py",
-        "tools/package_skills.py"
+        "tests/test_windows_baseline.py"
       ]
     },
     {
@@ -5055,18 +5051,40 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "docs/development-status.md",
-        "docs/evalplus.md",
         "docs/recognized-skill-benchmarks.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/python-ordered-work/references/ordered-streams.md",
-        "tests/test_evalplus_pilot.py",
         "tools/_evalplus_extract_worker.py",
         "tools/_evalplus_extraction.py",
         "tools/_evalplus_pilot.py",
-        "tools/_evalplus_worker.py",
+        "tools/_evalplus_worker.py"
+      ]
+    },
+    {
+      "id": "checkout-search",
+      "review": {
+        "path": "artifacts/research/2026-12-26/checkout-search/review.json",
+        "sha256": "f6098618dc2e4a220c6683f7b0331f4cdc1b977acfd1efff5674c33f80e89cab"
+      },
+      "sources": [
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/_package_search.py",
+        "tools/package_skills.py"
+      ]
+    },
+    {
+      "id": "evalplus-transitions",
+      "review": {
+        "path": "artifacts/research/2026-12-26/evalplus-transitions/review.json",
+        "sha256": "f1d59adfb31de54f78d566011e5b0e53057fdc3c68dd4c24e56e1db8748097f3"
+      },
+      "sources": [
+        "docs/evalplus.md",
+        "tests/test_evalplus_pilot.py",
         "tools/evalplus_pilot.py"
       ]
     }
   ],
-  "history_sha256": "65634b474f1ced41a817db29e36e5d05cff301ddf2c0136baf7eeb206a70389a"
+  "history_sha256": "adf26e7021ee43db54070d0a8250627c1c8d49d507f2ab396953be3a638dc132"
 }

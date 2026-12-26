@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "789288cf50e21ecec0fdf9b1430dc07b81ee3d96",
+  "source_records": [
+    {
+      "path": "docs/evalplus.md",
+      "sha256": "63b05fca6a0894073dc9abffc8c52148cf8fd7128712fc97c4831051a2f6fc9b"
+    },
+    {
+      "path": "tests/test_evalplus_pilot.py",
+      "sha256": "5eff6e79f15447335a4cd97124f148e8a00a3bad154ecb059fea25b083a08fb0"
+    },
+    {
+      "path": "tools/evalplus_pilot.py",
+      "sha256": "56ce3d2c0cca322d2b3f5dac2e228b149396a2a9224f0c6462d3665ade768b61"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "platforms": {
+    "Windows": "CPython 3.14.10",
+    "Linux": "CPython 3.14.11"
+  },
+  "checks": [
+    "Replayed all 72 frozen requests and both grade records per response from the EvalPlus sequence pilot. Independently counted outcome pairs by condition and dataset and reconciled all three table rows. The primary totals and publisher-extracted totals are unchanged.",
+    "Exercised offsetting pass changes, unchanged bytes with a different verdict, missing records and both interruption statuses. Confirmed an interruption cannot be replaced with a grade or omitted from the denominator.",
+    "All 54 EvalPlus tests and 59 documentation and agent routing tests passed on each platform."
+  ],
+  "scope": "Offline analysis of the previously published pilot. No additional inference, execution of candidate solutions or new claim about skill effectiveness."
+}

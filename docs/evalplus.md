@@ -63,7 +63,18 @@ to fence removal alone.
 | MBPP | Ordered work | 8 | 8 |
 
 All ten original successes still passed. The 42 additional successes
-came from fenced replies. On HumanEval+ the guide gained one task and
+came from fenced replies. The remaining 20 failed in both forms.
+The table pairs each reply with its own extraction across both datasets.
+
+| Guidance | Both passed | Raw only | Extracted only | Neither passed | Replies changed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Default | 5 | 0 | 13 | 6 | 21 |
+| Karpathy | 4 | 0 | 13 | 7 | 24 |
+| Ordered work | 1 | 0 | 16 | 7 | 23 |
+
+No unchanged reply switched between success and failure.
+
+On HumanEval+ the guide gained one task and
 lost one against each control. On MBPP+ it gained one and lost two
 against default and gained one and lost one against Karpathy.
 The [extracted results](../artifacts/research/2026-12-26/evalplus-sequences/extracted.json)
@@ -137,6 +148,19 @@ against the plan and verifies the native result digests. The optional
 and the exact guide from the Git commit in the plan. Omit the option for
 an archive or shallow checkout missing that commit. Checking model delivery and raw execution requires
 the private records described in the [review](../artifacts/research/2026-12-26/evalplus-sequences/review.json).
+
+When you supply `--extracted`, read `transitions` for each dataset and
+condition. Sum `both_pass`, `raw_only`, `extracted_only`, `neither_pass` and
+`unresolved` to recover the number of assignments. Check `raw_only` even
+if the extracted total looks better. It counts original successes lost
+during the second evaluation. The other two counters overlap these groups.
+`changed_replies` counts changed source bytes. Investigate any
+`flips_without_byte_change` before attributing a difference to extraction.
+
+For a replay with an interrupted request, preserve its slot in the secondary
+records using just its original `position` and `status` (`client_failed` or
+`timed_out`). It stays unresolved in both views. A timeout returned by the
+grader on a completed reply counts as a failed test.
 
 ## Grade a separate submission
 

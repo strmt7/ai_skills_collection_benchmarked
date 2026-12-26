@@ -83,6 +83,11 @@ def require_digest(value: Any) -> None:
         raise ValueError("Missing or invalid evidence digest")
 
 
+def _passed(result: dict[str, Any]) -> bool:
+    """An extended success requires both native splits to pass."""
+    return result["base"] == result["plus"] == "pass"
+
+
 def outcome(row: dict[str, Any], problem: dict[str, Any]) -> bool | None:
     """Only native passes on both splits count. Missing measurements stay unresolved."""
     common = {"position", "request_sha256", "status"}
@@ -118,7 +123,7 @@ def outcome(row: dict[str, Any], problem: dict[str, Any]) -> bool | None:
     }
     if sha256((json.dumps(native) + "\n").encode()) != row["native_sha256"]:
         raise ValueError("Native result differs from the published digest")
-    return result["base"] == result["plus"] == "pass"
+    return _passed(result)
 
 
 Suite = dict[str, dict[str, Counter[str]]]
@@ -252,6 +257,41 @@ def verify_requests(tasks: dict[str, dict[str, Any]], plan: dict[str, Any], skil
             raise ValueError("Reconstructed request differs from the frozen schedule")
 
 
+def _transitions(
+    schedule_rows: list[dict[str, Any]], raw: list[dict[str, Any]], extracted: list[dict[str, Any]]
+) -> dict[str, dict[str, Counter[str]]]:
+    """Pair validated grades to expose gains and regressions hidden by equal totals."""
+    changes: dict[str, dict[str, Counter[str]]] = defaultdict(dict)
+    for slot, before, after in zip(schedule_rows, raw, extracted, strict=True):
+        suite = changes[slot["task_id"].split("/")[0]]
+        arm = slot["condition"]
+        if arm not in suite:
+            suite[arm] = Counter(
+                both_pass=0,
+                raw_only=0,
+                extracted_only=0,
+                neither_pass=0,
+                unresolved=0,
+                changed_replies=0,
+                flips_without_byte_change=0,
+            )
+        counts = suite[arm]
+        if before["status"] != "completed":
+            counts["unresolved"] += 1
+            continue
+        left = _passed(before["result"])
+        right = _passed(after["result"])
+        if left == right:
+            counts["both_pass" if left else "neither_pass"] += 1
+        else:
+            counts["raw_only" if left else "extracted_only"] += 1
+        if before["solution_sha256"] != after["solution_sha256"]:
+            counts["changed_replies"] += 1
+        elif left != right:
+            counts["flips_without_byte_change"] += 1
+    return changes
+
+
 def compare_extraction(
     tasks: dict[str, dict[str, Any]], plan: dict[str, Any], raw: dict[str, Any], extraction: dict[str, Any]
 ) -> dict[str, Any]:
@@ -266,15 +306,24 @@ def compare_extraction(
         raise ValueError("Unbound extraction study")
     attempts = []
     for row, update in zip(raw["attempts"], extraction["records"], strict=True):
+        if row["status"] != "completed":
+            if update != {"position": row["position"], "status": row["status"]} or type(update["position"]) is not int:
+                raise ValueError("An interrupted request must keep its position and status without a grade")
+            attempts.append(row)
+            continue
         if (
-            row["status"] != "completed"
+            not isinstance(update, dict)
             or set(update) != {"position", "original_sha256", "solution_sha256", "native_sha256", "result"}
             or update["original_sha256"] != row["solution_sha256"]
         ):
             raise ValueError("Expected one extraction for each completed reply")
         attempts.append({**row, **{k: v for k, v in update.items() if k != "original_sha256"}})
     secondary = summarize(tasks, plan, dict(plan_sha256=raw["plan_sha256"], attempts=attempts))
-    return {"raw": primary, "publisher_extraction": secondary}
+    return {
+        "raw": primary,
+        "publisher_extraction": secondary,
+        "transitions": _transitions(plan["schedule"], raw["attempts"], attempts),
+    }
 
 
 def build_parser() -> argparse.ArgumentParser:

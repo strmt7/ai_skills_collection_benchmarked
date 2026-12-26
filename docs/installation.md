@@ -59,6 +59,20 @@ It ignores most punctuation and common English words when forming pairs.
 A match can still miss a constraint or negation. Check the supported
 platforms and inputs before you follow a suggestion.
 
+When a result looks unrelated, add `--explain` to see which parts of the
+skill matched. This works with `--compact`, `--also` and both variants.
+
+```powershell
+.\dev.ps1 python tools/package_skills.py find --maintained --compact --explain --limit 3 --task "Audit spreadsheet formulas and preserve formatting when migrating a report"
+```
+
+Check the `overlap` counts for each result. A guide can mention a word
+in an example (`instructions_only`) without listing it in its name or
+description (`scope`). If important words are missing, try a more specific
+phrase or repeat the search without `--maintained` to check the original
+catalog. Read the warnings before using a guide. The counts explain word
+matches and do not change the ranking.
+
 For a task with several goals, try `--varied` if the first page repeats
 one topic. This checkout option keeps the top result and favors different
 topics across the next eight positions. It runs before grouping and paging.
@@ -80,11 +94,13 @@ more alternatives on one page.
 ```
 
 This groups matching entries by the exact bytes of the selected `SKILL.md`
-before pagination. Each result shows the highest-ranked source and lists the
-other matching IDs in `same_instruction_ids`. Check their supporting files,
-licenses and provenance separately. Use an exact ID lookup to inspect a
-different source. With this option, `total` and `--offset` count groups and
-`matched_entries` counts all matches. Omit the option for one row per source.
+before pagination. Files that differ only in whitespace stay separate.
+With `--explain`, the counts describe the displayed source. Each result
+shows the highest-ranked source and lists the other matching IDs in
+`same_instruction_ids`. Check their supporting files, licenses and provenance
+separately. Use an exact ID lookup to inspect a different source. With this
+option, `total` and `--offset` count groups and `matched_entries` counts all
+matches. Omit the option for one row per source.
 
 For overlapping testing skills, choose by the decision you need to make.
 
@@ -477,8 +493,9 @@ with previews or `--details`. The ranking and number of results stay the same.
 python -I -B library/find --task "debug React hydration" --explain
 ```
 
-The `overlap` object counts distinct words after normalization and removal
-of common words. Each word goes into exactly one group.
+In both checkout and library task search, the `overlap` object counts
+distinct words after normalization and removal of common words. Each word
+goes into exactly one group.
 
 | Field | Where the word appeared |
 | --- | --- |

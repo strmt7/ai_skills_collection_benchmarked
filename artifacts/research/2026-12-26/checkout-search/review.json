@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "789288cf50e21ecec0fdf9b1430dc07b81ee3d96",
+  "source_records": [
+    {
+      "path": "docs/installation.md",
+      "sha256": "ced5193671f580ac23200b870abe3655aa40e4617671910a211b1d1692a9b7d0"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "aaf1eb72fa1a9b1ea2c59fcfa0152bea43922fb851bc418067f42445215e68f7"
+    },
+    {
+      "path": "tools/_package_search.py",
+      "sha256": "bec9a8f23f9ad822ce97663a86d27cbb1c5f2151d29774fcf5a261d324a6a6ee"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "e38dfa2a44669b0edb695caf77b1a06027a649a20a5e3a73d2f1d7750fd3fd03"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "platforms": {
+    "Windows": "CPython 3.14.10",
+    "Linux": "CPython 3.14.11"
+  },
+  "checks": [
+    "Reproduced three Git blobs incorrectly counted as a single instruction group after whitespace normalization. Rechecked two groups and both pages with the original normalized source admission in place.",
+    "Checked query-specific overlap for repeated, absent and shared terms, both variants, compact previews and offset pages. Tested a metadata directory and mismatched license. The search no longer renders installation wrappers.",
+    "Package, search and ranking tests passed on Windows (309 passed and two POSIX-only skips) and Linux (311 passed). Replayed both retrieval-tradeoffs panels against the original SkillRet training files. Both prediction digests and both hit tables matched across 8,192 requests and 10,123 external documents."
+  ],
+  "timing_method": "Local Windows elapsed seconds. Compared the two lookup modules before and after the change on the same parent catalog. Each call started a fresh Python process and ran find --compact --task --varied --distinct --limit 3 with the other three queries supplied via --also. Added --maintained for the maintained variant. After one warmup per arm, alternated which ran first for six pairs. Process counts measure Git launches per call. Matched stdout bytes across versions and checked that --explain adds only the expected counts.",
+  "queries": [
+    "Preserve the order of duplicates when processing a Python generator",
+    "Test a parser with generated inputs and round-trip properties",
+    "Audit spreadsheet formulas and preserve formatting when migrating a report",
+    "Check that a failed build reports missing tests"
+  ],
+  "measurements": {
+    "maintained": {
+      "parent": [
+        0.6885,
+        0.6686,
+        0.6721,
+        0.6369,
+        0.6479,
+        0.646
+      ],
+      "revised": [
+        0.6248,
+        0.5875,
+        0.626,
+        0.595,
+        0.5472,
+        0.5621
+      ],
+      "processes": {
+        "parent": 8,
+        "revised": 6
+      },
+      "output_bytes": 5738,
+      "output_sha256": "87b4d796057b715b6449206ae1dcbb833862e4717c2ee80ef06c2c240fdbb8a0",
+      "explained_bytes": 6410
+    },
+    "original": {
+      "parent": [
+        1.6242,
+        1.6991,
+        1.7826,
+        1.7188,
+        1.7028,
+        1.7096
+      ],
+      "revised": [
+        1.5433,
+        1.5824,
+        1.6064,
+        1.5871,
+        1.6476,
+        1.6669
+      ],
+      "processes": {
+        "parent": 18,
+        "revised": 16
+      },
+      "output_bytes": 5973,
+      "output_sha256": "660e93cea70a573f66ca320706ec8d988a81472754a920f164ac9875bd65cb7d",
+      "explained_bytes": 6645
+    }
+  },
+  "scope": "Checkout lookup, grouping and diagnostics. The timings are host observations. External retrieval replay checks for ranking drift and provides no evidence of improved agent task performance."
+}

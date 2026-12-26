@@ -426,8 +426,13 @@ def _mirror_stream(
     return _resource_stream(root, revision, runtime, groups)
 
 
+CATALOG = "data/skills_catalog.json"
+SOURCE_LOCK = "data/source_lock.json"
+MIRROR_AUDIT = "data/skill_risk_audit.json"
+
+
 def selected_rows(
-    root: Path, revision: str, identifiers: list[str] | None
+    root: Path, revision: str, identifiers: list[str] | None, *, metadata: dict[str, bytes] | None = None
 ) -> list[tuple[dict[str, Any], dict[str, Any]]]:
     """Select catalog rows and validate their committed source lock entries.
 
@@ -439,6 +444,8 @@ def selected_rows(
         Git revision containing the catalog and its source lock.
     identifiers : list[str] or None
         Exact catalog IDs, deduplicated. None selects the committed catalog.
+    metadata : dict or None
+        Files already verified together against this revision during discovery.
 
     Returns
     -------
@@ -451,8 +458,10 @@ def selected_rows(
         If selection is empty, an ID has ambiguous or missing records, or its
         committed source identity fails admission.
     """
-    catalog: list[dict[str, Any]] = strict_json(git_bytes(root, "show", f"{revision}:data/skills_catalog.json"))
-    lock = strict_json(git_bytes(root, "show", f"{revision}:data/source_lock.json"))
+    if metadata is None:
+        metadata = {name: git_bytes(root, "show", f"{revision}:{name}") for name in (CATALOG, SOURCE_LOCK)}
+    catalog: list[dict[str, Any]] = strict_json(metadata[CATALOG])
+    lock = strict_json(metadata[SOURCE_LOCK])
     selected = {row["id"] for row in catalog} if identifiers is None else set(identifiers)
     catalog_matches: dict[str, list[dict[str, Any]]] = {identifier: [] for identifier in selected}
     locked_matches: dict[str, list[tuple[dict[str, Any], dict[str, Any]]]] = {identifier: [] for identifier in selected}
@@ -854,6 +863,18 @@ def _select_maintained(
     return details
 
 
+def _maintained_content(text: str, details: dict[str, Any]) -> tuple[dict[str, Any], str]:
+    """Validate the same frontmatter for search and export without rendering a wrapper for search."""
+    metadata, body = parse(text)
+    installed = PurePosixPath(details["entrypoint"]).parent
+    errors = frontmatter_errors(metadata, installed.name)
+    if metadata.get("license") != details["license"]:
+        errors.append("license differs from the recorded package")
+    if errors:
+        raise ValueError(f"{details['id']}: " + "; ".join(errors))
+    return metadata, body
+
+
 def _maintained_wrapper(
     data: bytes, details: dict[str, Any], *, inline: bool = False, manual_only: bool = False
 ) -> tuple[bytes, str]:
@@ -880,13 +901,8 @@ def _maintained_wrapper(
     ValueError
         If the entrypoint's frontmatter differs from its manifest.
     """
-    metadata, body = parse(data.decode("utf-8"))
+    metadata, body = _maintained_content(data.decode("utf-8"), details)
     installed = PurePosixPath(details["entrypoint"]).parent
-    errors = frontmatter_errors(metadata, installed.name)
-    if metadata.get("license") != details["license"]:
-        errors.append("license differs from the recorded package")
-    if errors:
-        raise ValueError(f"{details['id']}: " + "; ".join(errors))
     description = metadata["description"]
     frontmatter: dict[str, Any] = {
         "name": installed.name,
@@ -1053,15 +1069,9 @@ def _source_references(source: bytes, folder: str, files: dict[str, Any]) -> lis
     return ["Packaged references for `{baseDir}` links", "", *links, ""] if links else []
 
 
-def _mirror_audits(
-    root: Path, revision: str, rows: list[tuple[dict[str, Any], dict[str, Any]]]
-) -> dict[str, dict[str, Any]]:
-    """Verify the selected mirror findings against the committed catalog.
-
-    The archive may be assembled with unpublished edits in the checkout.
-    Read the audit once from the same commit as the catalog and wrappers.
-    """
-    audit = strict_json(git_bytes(root, "show", f"{revision}:data/skill_risk_audit.json"))
+def _mirror_audits(raw: bytes, rows: list[tuple[dict[str, Any], dict[str, Any]]]) -> dict[str, dict[str, Any]]:
+    """Verify findings from the same committed revision as the selected catalog rows."""
+    audit = strict_json(raw)
     if audit["audit_version"] != 1 or not isinstance(audit["skills"], list):
         raise ValueError("Unsupported mirror audit format")
     entries = {entry["id"]: entry for entry, _ in rows}
@@ -1125,7 +1135,8 @@ def _mirror_findings(
 ) -> dict[str, list[str]]:
     """Render the admitted findings as literal offline text for the ZIP."""
     notes = {}
-    for identity, expected in _mirror_audits(root, revision, rows).items():
+    raw = git_bytes(root, "show", f"{revision}:{MIRROR_AUDIT}")
+    for identity, expected in _mirror_audits(raw, rows).items():
         findings = expected["findings"]
         lines = [f"    [{item['severity']}] {' '.join(item['detail'].split())}" for item in findings]
         notes[identity] = [f"Static audit `{expected['risk_level']}`", "", *lines]
@@ -1138,7 +1149,7 @@ def _task_documents(
     rows: list[tuple[dict[str, Any], dict[str, Any]]],
     packages: dict[str, tuple[dict[str, Any], dict[str, Any]]],
     maintained: bool,
-) -> Iterator[Document]:
+) -> Iterator[tuple[Document, str]]:
     """Read only the chosen variant's instructions. Bound Git argument length on Windows."""
     requested: dict[str, tuple[dict[str, Any], str]] = {}
     for entry, _ in rows:
@@ -1158,19 +1169,21 @@ def _task_documents(
 
     total = 0
     for paths in _path_batches((path,) for path in requested):
-        for name, _, _, raw in snapshot(root, revision, *paths):
+        for name, _, oid, raw in snapshot(root, revision, *paths):
             entry, digest = requested[name]
             if build_catalog.sha256_normalized_bytes(raw) != digest:
                 raise ValueError(f"Instruction digest mismatch: {name}")
             total += len(raw)
             if total > 64 * 1024**2:
                 raise ValueError("Skill instructions exceed the search budget")
+            text = raw.decode("utf-8")
             title, summary = entry["name"], entry["description"]
             if maintained:
                 item, details = packages[entry["id"]]
                 title = PurePosixPath(item["overlay_path"]).name
-                _, summary = _maintained_wrapper(raw, details)
-            yield Document(entry["id"], title, summary, raw.decode("utf-8"))
+                metadata, _ = _maintained_content(text, details)
+                summary = metadata["description"]
+            yield Document(entry["id"], title, summary, text), oid
 
 
 def _distinct_instructions(matches: list[dict[str, Any]], digests: dict[str, str]) -> list[dict[str, Any]]:
@@ -1201,7 +1214,7 @@ def _compact_lookup(page: dict[str, Any], maintained: bool) -> dict[str, Any]:
         }
         if maintained:
             item["performance_status"] = selected["performance_status"]
-        for field in ("compatibility", "same_instruction_ids"):
+        for field in ("compatibility", "same_instruction_ids", "overlap"):
             if field in row:
                 item[field] = row[field]
         matches.append(item)
@@ -1238,9 +1251,12 @@ def find(
     task: bool = False,
     distinct: bool = False,
     varied: bool = False,
+    explain: bool = False,
     tree: str | None = None,
 ) -> dict[str, Any]:
     """Look up metadata or rank a task against verified instructions from HEAD or an explicit Git tree."""
+    if explain and not task:
+        raise ValueError("--explain requires --task")
     if varied and not task:
         raise ValueError("--varied requires --task")
     if distinct and not task:
@@ -1258,9 +1274,15 @@ def find(
         _require_tree(root, tree)
         revision = tree
         identity_field = "collection_tree"
-    rows = selected_rows(root, revision, None)
-    audits = _mirror_audits(root, revision, rows)
-    packages = _select_maintained(root, revision, rows, portable_subset=True)
+    names = (CATALOG, SOURCE_LOCK, MIRROR_AUDIT, OVERLAY_MANIFEST)
+    metadata = {name: data for name, _, _, data in snapshot(root, revision, *names)}
+    if metadata.keys() != set(names):
+        raise ValueError("Expected regular files for all discovery metadata")
+    rows = selected_rows(root, revision, None, metadata=metadata)
+    audits = _mirror_audits(metadata[MIRROR_AUDIT], rows)
+    manifest = strict_json(metadata[OVERLAY_MANIFEST].decode("utf-8"))
+    packages = _select_maintained(root, revision, rows, portable_subset=True, manifest=manifest)
+    del metadata
     entries = []
     for entry, _ in rows:
         identity = entry["id"]
@@ -1285,27 +1307,30 @@ def find(
         )
     by_id = {item["id"]: item for item in entries}
 
+    # Catalog digests normalize whitespace. Only identical Git blobs are exact copies.
+    blobs: dict[str, str] | None = {} if distinct else None
+
     def indexed() -> Iterator[Document]:
-        for doc in _task_documents(root, revision, rows, packages, maintained):
+        for doc, oid in _task_documents(root, revision, rows, packages, maintained):
+            if blobs is not None:
+                blobs[doc.identifier] = oid
             if maintained:
                 by_id[doc.identifier]["maintained"]["description"] = doc.description
             yield doc
 
     if task:
-        rankings = _package_search.rank_queries(indexed(), queries, varied=varied)
-        digests = None
-        if distinct:
-            digests = (
-                {key: item["package_file_sha256"]["SKILL.md"] for key, (item, _) in packages.items()}
-                if maintained
-                else {entry["id"]: entry["skill_file_sha256"] for entry, _ in rows}
+        batch = _package_search.TaskBatch(indexed(), queries)
+        pages = []
+        for position, keys in enumerate(batch.rank(varied=varied)):
+            results = _task_page(
+                [by_id[key] for key in keys], blobs, maintained=maintained, varied=varied, limit=limit, offset=offset
             )
-        pages = [
-            _task_page(
-                [by_id[key] for key in keys], digests, maintained=maintained, varied=varied, limit=limit, offset=offset
-            )
-            for keys in rankings
-        ]
+            if explain:
+                matches = results["matches"]
+                overlap = batch.explain(position, [row["id"] for row in matches])
+                # The same entry can occur on multiple pages with different overlap.
+                results["matches"] = [{**row, "overlap": overlap[row["id"]]} for row in matches]
+            pages.append(results)
     else:
         if maintained:
             entries = [by_id[doc.identifier] for doc in indexed()]
@@ -2353,6 +2378,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="Rank a task description using the selected revision of the skill instructions",
     )
     lookup.add_argument(
+        "--explain", action="store_true", help="Count distinct --task words by match location for each visible skill"
+    )
+    lookup.add_argument(
         "--varied", action="store_true", help="Diversify the first nine --task results for multi-part requests"
     )
     lookup.add_argument(
@@ -2427,6 +2455,7 @@ def main(argv: list[str] | None = None) -> int:
                 task=args.task,
                 distinct=args.distinct,
                 varied=args.varied,
+                explain=args.explain,
                 tree=args.tree,
             )
             if args.compact:

@@ -2577,3 +2577,120 @@ def test_varied_cli_preserves_single_match_and_grouping(published_source, monkey
     alternate = json.loads(capsys.readouterr().out)
     assert alternate.pop("varied") is True
     assert alternate == original
+
+
+def test_distinct_uses_exact_git_bytes_even_if_the_source_digest_is_normalized(published_source):
+    _maintained_fixture(published_source)
+    catalog = "data/skills_catalog.json"
+    lock = "data/source_lock.json"
+    audit = "data/skill_risk_audit.json"
+
+    def read(name):
+        return json.loads((published_source / name).read_bytes())
+
+    entries, sources, reports = read(catalog), read(lock), read(audit)
+    first = entries[0]
+    raw = package_skills.git_bytes(published_source, "show", f"HEAD:{first['mirrored_path']}/SKILL.md")
+    paths = [catalog, lock, audit]
+    for key, data in [("copy", raw), ("padded", raw + b"\n")]:
+        assert package_skills.build_catalog.sha256_normalized_bytes(data) == first["skill_file_sha256"]
+        folder = first["mirrored_path"].rsplit("/", 1)[0] + "/" + key
+        entry = dict(first, id=key, install_name=key, mirrored_path=folder, source_path=f"skills/{key}/SKILL.md")
+        entries.append(entry)
+        sources["sources"][0]["skills"].append(entry)
+        reports["skills"].append(package_skills.audit_record(entry, []))
+        paths.append(folder + "/SKILL.md")
+        target = published_source / paths[-1]
+        target.parent.mkdir()
+        target.write_bytes(data)
+    for path, obj in [(catalog, entries), (lock, sources), (audit, reports)]:
+        (published_source / path).write_bytes(package_skills.json_bytes(obj))
+    _commit_fixture_paths(published_source, paths)
+    page = package_skills.find(published_source, "portable", task=True, distinct=True, limit=1)
+    assert (page["matched_entries"], page["total"], page["next_offset"]) == (3, 2, 1)
+    assert page["matches"][0]["id"] == "copy"
+    assert page["matches"][0]["same_instruction_ids"] == [first["id"]]
+    second = package_skills.find(published_source, "portable", task=True, distinct=True, offset=1)
+    assert second["matches"][0]["id"] == "padded"
+    assert second["matches"][0]["same_instruction_ids"] == []
+    explained = package_skills.find(published_source, "portable", task=True, distinct=True, offset=1, explain=True)
+    assert explained["matches"][0].pop("overlap") == {"scope": 1, "instructions_only": 0, "missing": 0}
+    assert explained == second
+
+
+def test_explain_requires_task_before_reading_sources(tmp_path):
+    with pytest.raises(ValueError, match="--explain requires --task"):
+        package_skills.find(tmp_path, "instructions", explain=True)
+
+
+@pytest.mark.parametrize("maintained", [False, True])
+def test_explain_keeps_overlap_local_to_each_query_and_selected_page(published_source, monkeypatch, capsys, maintained):
+    _compatibility_fixture(published_source)
+    monkeypatch.setattr(package_skills, "ROOT", published_source)
+    heading, body = ("maintained", "fixture") if maintained else ("portable", "name")
+    args = ["find", "--task", "--varied", "--compact", "--also", body, "--also", "absentword", "--also", heading]
+    if maintained:
+        args.append("--maintained")
+    args.append(f"{heading} {heading} absentword {body}")
+    assert package_skills.main(args) == 0
+    reference = json.loads(capsys.readouterr().out)
+    assert package_skills.main([*args, "--explain"]) == 0
+    batch = json.loads(capsys.readouterr().out)
+    first, second, empty, fourth = [page["matches"] for page in batch["pages"]]
+    assert not empty
+    assert first[0].pop("overlap") == {"scope": 1, "instructions_only": 1, "missing": 1}
+    assert second[0].pop("overlap") == {"scope": 0, "instructions_only": 1, "missing": 0}
+    assert fourth[0].pop("overlap") == {"scope": 1, "instructions_only": 0, "missing": 0}
+    assert batch == reference
+    assert package_skills.main([*args, "--explain", "--distinct", "--offset", "1"]) == 0
+    assert all(not page["matches"] for page in json.loads(capsys.readouterr().out)["pages"])
+
+
+def test_lookup_shares_metadata_and_validates_frontmatter_without_rendering(published_source, monkeypatch):
+    item = _maintained_fixture(published_source)
+    calls = []
+    original = package_skills.snapshot
+
+    def observe(root, revision, *paths, **kwargs):
+        calls.append((revision, paths))
+        yield from original(root, revision, *paths, **kwargs)
+
+    def unexpected_render(*args, **kwargs):
+        pytest.fail("Discovery does not need to render a wrapper")
+
+    monkeypatch.setattr(package_skills, "snapshot", observe)
+    monkeypatch.setattr(package_skills, "_maintained_wrapper", unexpected_render)
+    page = package_skills.find(published_source, "fixture", also=("instructions",), task=True, maintained=True)
+    revision = page["collection_commit"]
+    source = f"{OVERLAY}/SKILL.md"
+    (meta_revision, metadata), inputs = calls
+    assert meta_revision == revision and inputs == (revision, (source,))
+    assert set(metadata) == {
+        "data/skills_catalog.json",
+        "data/source_lock.json",
+        "data/skill_risk_audit.json",
+        package_skills.OVERLAY_MANIFEST,
+    }
+
+    path = published_source / source
+    data = path.read_bytes().replace(b"license: MIT", b"license: BSD")
+    path.write_bytes(data)
+    item["overlay_sha256"] = item["package_file_sha256"]["SKILL.md"] = hashlib.sha256(data).hexdigest()
+    manifest = package_skills.OVERLAY_MANIFEST
+    (published_source / manifest).write_bytes(package_skills.json_bytes({"manifest_version": 1, "skills": [item]}))
+    _commit_fixture_paths(published_source, [source, manifest])
+    with pytest.raises(ValueError, match="license differs"):
+        package_skills.find(published_source, "fixture", task=True, maintained=True)
+
+
+def test_lookup_rejects_directory_instead_of_metadata(published_source):
+    _maintained_fixture(published_source)
+    name = "data/skill_risk_audit.json"
+    target = published_source / name
+    raw = target.read_bytes()
+    target.unlink()
+    target.mkdir()
+    (target / "nested").write_bytes(raw)
+    _commit_fixture_paths(published_source, [name])
+    with pytest.raises(ValueError, match="regular files"):
+        package_skills.find(published_source, "portable")

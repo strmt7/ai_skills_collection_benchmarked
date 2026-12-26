@@ -387,3 +387,71 @@ def test_runtime_failure_still_closes_lease(tmp_path, monkeypatch, study):
     with pytest.raises(RuntimeError, match="start failed"):
         pilot.grade(tmp_path, tmp_path, tmp_path / ".venv" / "fresh", "HumanEval/0", b"")
     assert closed == [True]
+
+
+def test_extraction_reports_offsetting_changes_even_when_totals_agree(study):
+    tasks, plan, report = study
+    positions = [
+        i
+        for i, slot in enumerate(plan["schedule"])
+        if slot["task_id"].startswith("HumanEval/") and slot["condition"] == "default"
+    ]
+    first, second, third = positions[:3]
+    for i in (first, third):
+        row = report["attempts"][i]
+        row["result"]["plus"] = "timeout"
+        row["native_sha256"] = native(row["result"])
+    other = extraction(report)
+    for i, split, verdict in [(first, "plus", "pass"), (second, "base", "fail")]:
+        update = other["records"][i]
+        update["result"][split] = verdict
+        update["native_sha256"] = native(update["result"])
+    # The second grade changed with identical input, so it cannot be credited to a text edit.
+    update = other["records"][second]
+    update["solution_sha256"] = update["original_sha256"]
+    result = cli.compare_extraction(tasks, plan, report, other)
+    for view in ("raw", "publisher_extraction"):
+        assert result[view]["HumanEval"]["arms"]["default"]["extended"] == 10
+    assert result["transitions"]["HumanEval"]["default"] == {
+        "both_pass": 9,
+        "raw_only": 1,
+        "extracted_only": 1,
+        "neither_pass": 1,
+        "unresolved": 0,
+        "changed_replies": 11,
+        "flips_without_byte_change": 1,
+    }
+    assert result["transitions"]["Mbpp"]["default"]["both_pass"] == 12
+    assert result["transitions"]["HumanEval"]["collection"]["both_pass"] == 12
+
+
+@pytest.mark.parametrize("status", ["client_failed", "timed_out"])
+def test_secondary_retains_interruptions_but_refuses_a_replacement(study, status):
+    tasks, plan, report = study
+    other = extraction(report)
+    row = report["attempts"][0]
+    assert plan["schedule"][0]["condition"] == "default"
+    report["attempts"][0] = dict(position=1, request_sha256=row["request_sha256"], status=status)
+    other["raw_sha256"] = cli.fingerprint(report)
+    with pytest.raises(ValueError):
+        cli.compare_extraction(tasks, plan, report, other)
+    records = other["records"]
+    for invalid in [
+        {"position": True, "status": status},
+        {"position": 1, "status": "completed"},
+        {"position": 1, "status": status, "result": None},
+        {"position": 2, "status": status},
+    ]:
+        records[0] = invalid
+        with pytest.raises(ValueError):
+            cli.compare_extraction(tasks, plan, report, other)
+    records[0] = {"position": 1, "status": status}
+    summary = cli.compare_extraction(tasks, plan, report, other)
+    assert summary["raw"] == summary["publisher_extraction"]
+    assert summary["raw"]["HumanEval"]["collection_vs"]["default"]["unresolved"] == 1
+    changes = summary["transitions"]["HumanEval"]["default"]
+    assert changes["unresolved"] == 1
+    assert changes["both_pass"] == changes["changed_replies"] == 11
+    records.pop(0)
+    with pytest.raises(ValueError):
+        cli.compare_extraction(tasks, plan, report, other)
