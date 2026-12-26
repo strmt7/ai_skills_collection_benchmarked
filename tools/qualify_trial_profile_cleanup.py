@@ -109,6 +109,16 @@ def observe_released_handle(observation: dict[str, Any]) -> None:
             shutil.rmtree(root)
 
 
+def is_fixture_lock(error: PermissionError, fixture: Path) -> bool:
+    """Match only the held fixture, including Windows short names returned by cleanup."""
+    if getattr(error, "winerror", None) != 32 or not error.filename:
+        return False
+    try:
+        return Path(error.filename).resolve(strict=True) == fixture.resolve(strict=True)
+    except OSError:
+        return False
+
+
 def observe(controls: dict[str, Any]) -> None:
     owned: dict[str, Any] = {}
     controls["job_owned_handle"] = owned
@@ -139,13 +149,7 @@ def observe(controls: dict[str, Any]) -> None:
                     handles.enter_context(locked_file.open("rb"))
                     external["process"] = run_exiting_child(context)
             except PermissionError as error:
-                if (
-                    locked_file is None
-                    or getattr(error, "winerror", None) != 32
-                    or not error.filename
-                    or Path(error.filename) != locked_file
-                    or "process" not in external
-                ):
+                if locked_file is None or "process" not in external or not is_fixture_lock(error, locked_file):
                     raise
                 external["profile_cleanup_winerror"] = 32
                 external["locked_file_present"] = locked_file.is_file()

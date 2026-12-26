@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "684024ea5c31a9d37440c817753299e0aa12e3e9",
+  "source_records": [
+    {
+      "path": ".github/workflows/pip-audit.yml",
+      "sha256": "38d19f828c7582a6cd90ce4752a802b7236335f8155bc4d3d3bf892928a32f70"
+    },
+    {
+      "path": "docs/toolchain-maintenance.md",
+      "sha256": "91ce954548b168f7f1e824ab0cbcec473bbd417dcb2f2aa0fc68fce27dfb174d"
+    },
+    {
+      "path": "tests/test_audit_dependency_locks.py",
+      "sha256": "6dec945704d80758ad3192fb58a6c5653814da5104960ed37506dda57a26d4ad"
+    },
+    {
+      "path": "tests/test_dependency_lock.py",
+      "sha256": "7ef063c152472a94343f6b52b4e93c38d481c4749fb0d08ab9b75b2f03528132"
+    },
+    {
+      "path": "tools/audit_dependency_locks.py",
+      "sha256": "8a59bf704691c8ae0acf6ea4456d3c6f14da69939a7f2f7b8ee4681c95ec1ebb"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Advisory coverage for Python locks. Findings keep the workflow failing.",
+  "checks": [
+    "Ran pip-audit 2.10.1 on Windows and Ubuntu with CPython 3.14.11. The same 195 distinct versions from 14 locks were checked on both hosts. Each response matched the requested versions, including conditional and Windows-only pins.",
+    "Verified both seeded locks on Windows. The Ubuntu validation environment installed with hash checking, passed pip check and resolved the combined validation, reports and coverage requirements.",
+    "Tested missing, duplicate, skipped and unexpected results, inconsistent exit status, invalid JSON, timeouts, conditional dependencies, repeated owners and continued checks after a failed batch."
+  ],
+  "audit": {
+    "ok": false,
+    "checked": 195,
+    "findings": [
+      {
+        "pin": "pillow==13.0.0",
+        "id": "CVE-2026-137940",
+        "fix_versions": [],
+        "locks": [
+          "requirements-reports-lock.txt",
+          "toolchains/crawl4ai/requirements.txt",
+          "toolchains/pptx-native/requirements.txt"
+        ]
+      }
+    ],
+    "errors": []
+  }
+}

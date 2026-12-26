@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "684024ea5c31a9d37440c817753299e0aa12e3e9",
+  "source_records": [
+    {
+      "path": "toolchains/cocoindex-code/requirements.txt",
+      "sha256": "4fce22e907dcfe9586bd446d6e57d01953f4243bda2d143184a04af022620b46"
+    },
+    {
+      "path": "toolchains/cocoindex-code/source.json",
+      "sha256": "922c7bbbeb6d7733073582b993304a05efb92faa1059969cabd1a2663d73fe58"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Dependency and file checks only. The provider was not invoked.",
+  "checks": [
+    "Verified the pinned provider wheel and derived locks. Installed all 78 Windows distributions into an isolated CPython 3.13.18 environment with hashes. pip check passed and 126 installed provider files matched their admitted bytes.",
+    "Imported Transformers 5.27.1, kernels 0.19.3 and sentence-transformers 6.2.0 offline. Resolved 76 Linux distributions with the CPU wheel substitution in a dry run. The updated runtime returned no findings in the dependency audit."
+  ]
+}

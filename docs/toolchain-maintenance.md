@@ -1,54 +1,41 @@
 # Toolchain maintenance
 
-The October 25, 2026 update resolves both Python dependency graphs afresh with
-pip-tools 7.6.2, installs them together with hash checking in a new isolated
-environment, and verifies their dependency compatibility. The retained
-[audit](../artifacts/research/2026-10-25/python-dependency-audit.json) reports no
-known vulnerabilities across its 58 dependency records. This does not cover npm
-graphs, historical secret findings or source-code vulnerabilities.
+## Checking Python dependencies
 
-The validation lock now selects certifi 2026.10.23, filelock 4.2.4, setuptools
-84.2.1 and Ruff 0.17.2. The report lock selects Pillow 13.0.0. These versions
-include fixes beyond the minimum releases requested by the outstanding bot PRs.
-The report dependencies previously escaped the job labeled "all extras"; CI now
-audits both graphs and checks each against its actual project extras.
-
-Regenerate a graph in its intended interpreter and operating system, then verify
-the existing pins without upgrading them:
+Use a fresh virtual environment with the Python version in the
+[pip-audit workflow](../.github/workflows/pip-audit.yml). From the repository root, run
 
 ```sh
-python -m piptools compile --upgrade --generate-hashes --allow-unsafe --no-emit-index-url --no-emit-trusted-host --extra=test --extra=lint --extra=security --output-file=requirements-lock.txt pyproject.toml
-python -m piptools compile --upgrade --generate-hashes --allow-unsafe --no-emit-index-url --no-emit-trusted-host --extra=reports --output-file=requirements-reports-lock.txt pyproject.toml
-python tools/verify_dependency_lock.py --json
-python tools/verify_dependency_lock.py --lock requirements-reports-lock.txt --extra reports --json
-pip-audit --strict --requirement requirements-lock.txt --requirement requirements-reports-lock.txt
+python -m pip install --require-hashes -r requirements-lock.txt
+python tools/audit_dependency_locks.py
 ```
 
-The current locks were resolved and installed on Windows with CPython 3.14.8.
-They are not universal lockfiles. CI uses the supported Python release lines,
-including the newly available 3.13.17 and 3.14.9 patches. Hosted acceptance must
-be checked against the exact pushed commit.
+The audit checks every exact package version in `requirements*-lock.txt` and
+`toolchains/*/requirements*.txt`, including pins for other Python versions
+and operating systems. It reports the advisory, available fixes and each
+affected lockfile. Use `--json` for automation. A finding, incomplete result
+or tool failure returns a nonzero exit code.
+
+## Updating a lock
+
+Regenerate the affected lock in its target environment. Preserve the Python
+version markers in the shared report lock. For validation and reports,
+check that the resolver reproduces the selected versions and hashes.
+
+```sh
+python tools/verify_dependency_lock.py --json
+python tools/verify_dependency_lock.py --lock requirements-reports-lock.txt --extra reports --json
+python -m pip install --dry-run --ignore-installed --require-hashes -r requirements-lock.txt -r requirements-reports-lock.txt -r requirements-coverage-lock.txt
+```
+
+For a provider, verify its source manifest, derived installation lock and
+native consumer separately. Repeat the audit after each update. When there
+is no compatible fixed release, keep the advisory visible and the check
+failing. Historical reports describe only the revisions they tested.
+
+## GitHub Actions
 
 GitHub Actions use full commit pins, resolved from all published stable release
-pages by [the release auditor](../tools/audit_workflow_versions.py). This update
-selects setup-python 7.1.0 and CodeQL Action 4.39.1. A release lookup proves
-version provenance; successful execution is a separate requirement.
-
-The current FlitzZip integrations were inspected as a source of general
-engineering practices: bounded source windows, explicit unread ranges,
-source-bound query receipts, isolated CPU indexes, and dependency plus consumer
-qualification. See the [tool guide](agent-tools.md) for current choices.
-No other repository was modified.
-
-The release review also found Caveman 4.0.1, Crawl4AI 0.9.5 and CocoIndex 1.0.26.
-Their release numbers do not qualify their runtimes here. The local Caveman
-overlay remains internal-only; the inspected upstream runtime adds hooks,
-proxying and synchronization that this overlay does not require. The retained
-research used the reviewed Crawl4AI 0.9.4 portable source build and CocoIndex
-Code 0.2.42 with CocoIndex 1.0.25. New runtime cohorts require isolated admission
-and real consumer checks before being represented as qualified.
-
-These are dependency and evidence improvements. They do not establish that
-skills outperform an agent without skills or instructions. That requires
-independently defined coding tasks, matched resources, retained agent outputs,
-and measured quality, cost and regressions.
+pages by [the release auditor](../tools/audit_workflow_versions.py).
+Verify each updated action in the affected workflows on the exact commit.
+For provider setup and qualification, see the [tool guide](agent-tools.md).

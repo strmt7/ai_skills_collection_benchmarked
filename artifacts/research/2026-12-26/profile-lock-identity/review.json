@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "684024ea5c31a9d37440c817753299e0aa12e3e9",
+  "source_records": [
+    {
+      "path": "tests/test_trial_context.py",
+      "sha256": "e5a491c4b5dd665bb93b974f8ec250d8f1ba7ccd7b38cc1a43ce483737850b98"
+    },
+    {
+      "path": "tools/qualify_trial_profile_cleanup.py",
+      "sha256": "8b54d601d36f83f725c5b4e29ce8727836f35f85485e73a2f764375fc3a446eb"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Native job and temporary profile cleanup only.",
+  "checks": [
+    "Reproduced WinError 32 with an 8.3 temporary directory alias before the change. On Windows with CPython 3.14.11, both the short and ordinary directory spellings passed the job-owned, controller-owned and transient handle controls. Each job ended with zero active processes.",
+    "Verified the held fixture remains during a persistent sharing violation and is removed after handle closure. Other errors and unrelated paths remain failures."
+  ]
+}

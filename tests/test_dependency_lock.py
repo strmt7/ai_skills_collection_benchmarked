@@ -127,6 +127,18 @@ def _workflow_jobs(name: str) -> dict[str, Any]:
     return jobs
 
 
+def test_dependency_audit_runs_even_if_resolution_fails():
+    job = _workflow_jobs("pip-audit")["audit"]
+    assert not job.get("continue-on-error")
+    setup, resolution, audit = job["steps"][-3:]
+    assert setup["id"] == "audit_setup"
+    assert "--require-hashes -r requirements-lock.txt" in setup["run"]
+    assert "--dry-run --ignore-installed --require-hashes" in resolution["run"]
+    assert audit["if"] == "${{ !cancelled() && steps.audit_setup.outcome == 'success' }}"
+    assert audit["run"] == "python tools/audit_dependency_locks.py"
+    assert not any(step.get("continue-on-error") for step in (setup, resolution, audit))
+
+
 def test_python_matrix_matches_validation_bootstrap_and_coverage():
     jobs = _workflow_jobs("offline-validation")
     matrix = jobs["validate"]["strategy"]["matrix"]
@@ -143,6 +155,11 @@ def test_python_matrix_matches_validation_bootstrap_and_coverage():
     bootstrap = json.loads((lockcheck.ROOT / "toolchains/bootstrap/manifest.json").read_bytes())
     runtime = bootstrap["profiles"]["validation"]["python"]
     assert runtime == versions[-1] == bootstrap["pythons"][runtime]["version"]
+    for job in _workflow_jobs("pip-audit").values():
+        (audit_python,) = (
+            step["with"]["python-version"] for step in job["steps"] if "python-version" in step.get("with", {})
+        )
+        assert audit_python == runtime
     assert matrix["os"] == ["ubuntu-latest"]
     for job in ("validate", "latest-test-dependencies"):
         includes = jobs[job]["strategy"]["matrix"]["include"]

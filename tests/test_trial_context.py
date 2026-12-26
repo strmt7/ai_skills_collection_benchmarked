@@ -9,6 +9,7 @@ from pathlib import Path
 
 import _trial_context as context
 import pytest
+import qualify_trial_profile_cleanup as profile_cleanup
 from _agent_tool_runtime import profile_environment
 from _windows_trial_process import run_owned
 
@@ -169,6 +170,27 @@ def test_trial_temp_rejects_resolution_to_a_different_directory(tmp_path, monkey
         pytest.fail("A different directory must not become the trial root")
     assert list(tmp_path.iterdir()) == [other]
     assert not list(other.iterdir())
+
+
+def test_profile_control_matches_only_the_resolved_locked_path(tmp_path, monkeypatch):
+    profile = tmp_path / "profile"
+    profile.mkdir()
+    fixture = profile / "fixture.bin"
+    fixture.write_bytes(b"fixture")
+    other = tmp_path / "fixture.bin"
+    other.write_bytes(b"fixture")
+
+    def matches(path, code=32):
+        error = PermissionError(13, "fixture", str(path))
+        monkeypatch.setattr(error, "winerror", code, raising=False)
+        return profile_cleanup.is_fixture_lock(error, fixture)
+
+    assert matches(fixture)
+    assert matches(profile / ".." / "profile" / fixture.name)
+    assert not matches(other)
+    assert not matches(tmp_path / "missing")
+    assert not matches(fixture, 5)
+    assert not profile_cleanup.is_fixture_lock(PermissionError(), fixture)
 
 
 def test_trial_cleanup_retries_a_transient_sharing_violation(tmp_path, monkeypatch):

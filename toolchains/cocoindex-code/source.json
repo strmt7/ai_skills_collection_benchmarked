@@ -6,7 +6,8 @@
     }
   },
   "advisory_floors": {
-    "filelock": "4.3.0"
+    "filelock": "4.3.0",
+    "transformers": "5.25.0"
   },
   "archive_bytes": 105496,
   "archive_members": 27,
@@ -499,7 +500,7 @@
   },
   "qualification_scope": "Local CPU source-bound index/search software qualification; no cloud embedding support or agent-efficacy score",
   "qualified_platform": "Windows x64 CPython 3.13.18",
-  "qualified_runtime_lock_sha256": "859ed452bbf7f8e1bfc92fcf67394a2ae4fabde4f47256a1fe937ff19fee9553",
+  "qualified_runtime_lock_sha256": "2d1f7ee3a4c64b763aab7be52540b7df2ae83811340ae26ab1d0d031b12f722e",
   "qualified_wheel_name": "cocoindex_code-0.2.44+catalog.local1-py3-none-any.whl",
   "qualified_wheel_sha256": "1862155df5d576043ea589747e752cf05cbd6962ac9db8e66c6004cae35e5752",
   "runtime_files": [
@@ -621,6 +622,7 @@
     "joblib": "1.6.0",
     "jsonschema": "4.26.0",
     "jsonschema-specifications": "2025.9.1",
+    "kernels": "0.19.3",
     "markdown-it-py": "4.2.0",
     "markupsafe": "3.0.4",
     "mcp": "2.3.0",
@@ -663,9 +665,10 @@
     "sympy": "1.14.0",
     "threadpoolctl": "3.8.0",
     "tokenizers": "0.23.3",
+    "tomlkit": "0.15.3",
     "torch": "2.15.0",
     "tqdm": "4.70.1",
-    "transformers": "5.22.2",
+    "transformers": "5.27.1",
     "truststore": "0.10.5",
     "typer": "0.29.0",
     "typing-extensions": "4.16.0",

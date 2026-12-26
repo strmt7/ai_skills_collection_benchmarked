@@ -3565,7 +3565,9 @@
       },
       "superseded_sources": [
         ".github/workflows/release.yml",
-        "requirements-lock.txt"
+        "requirements-lock.txt",
+        "toolchains/cocoindex-code/requirements.txt",
+        "toolchains/cocoindex-code/source.json"
       ]
     },
     {
@@ -5457,6 +5459,7 @@
       },
       "superseded_sources": [
         "tools/check_benchmark_artifact.py",
+        "tools/qualify_trial_profile_cleanup.py",
         "tools/report_development_plan.py",
         "tools/report_publisher_cohort.py",
         "tools/transfer_benchmark_topology.py"
@@ -6958,6 +6961,7 @@
         ".github/workflows/release.yml",
         "CONTRIBUTING.md",
         "docs/development.md",
+        "tests/test_dependency_lock.py",
         "tests/test_workflow_call_input_controls.py"
       ]
     },
@@ -7096,6 +7100,7 @@
         "docs/development-handoff.md",
         "docs/improvement-plan.md",
         "docs/installation.md",
+        "docs/toolchain-maintenance.md",
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
@@ -8233,7 +8238,8 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/installation.md"
+        "docs/installation.md",
+        "tests/test_trial_context.py"
       ]
     },
     {

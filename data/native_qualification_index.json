@@ -1520,8 +1520,6 @@
         "sha256": "dbf86214c3268c51bcaa7c7378091dc2ee7e2666cab60d4e7ff37e8559ea4cba"
       },
       "sources": [
-        "toolchains/cocoindex-code/requirements.txt",
-        "toolchains/cocoindex-code/source.json",
         "toolchains/crawl4ai/linux.json",
         "toolchains/crawl4ai/requirements.txt"
       ]
@@ -2024,7 +2022,6 @@
         "tools/build_crawl4ai_wheel_linux.py",
         "tools/cocoindex_linux_search.py",
         "tools/normalize_release_sdist.py",
-        "tools/qualify_trial_profile_cleanup.py",
         "tools/report_workflow_contracts.py",
         "tools/setup_cocoindex_linux.py",
         "tools/setup_crawl4ai_linux.py",
@@ -2757,7 +2754,6 @@
         ".github/workflows/pptx-retention-controls.yml",
         ".github/workflows/ruff.yml",
         ".github/workflows/slides-navigation.yml",
-        "tests/test_dependency_lock.py",
         "toolchains/bootstrap/bootstrap.ps1",
         "toolchains/bootstrap/manifest.json"
       ]
@@ -3119,7 +3115,6 @@
         "docs/agent-tools.md",
         "docs/benchmark-subject-policy.md",
         "docs/development-implementation-guide.md",
-        "docs/toolchain-maintenance.md",
         "included/agent-ready/README.md",
         "included/agent-ready/by-category/agent-infrastructure-skill-creation/official-reference/mcp-builder-anthropics/SKILL.md",
         "included/agent-ready/by-category/agent-infrastructure-skill-creation/reddit-verified-gtm-registry/show-hn-writer/SKILL.md",
@@ -4958,7 +4953,6 @@
         "docs/development-handoff.md",
         "docs/native-benchmark-controller.md",
         "tests/test_package_activation.py",
-        "tests/test_trial_context.py",
         "tests/test_worker_requests.py",
         "tests/test_worker_shutdown.py",
         "toolchains/bootstrap/README.md",
@@ -5093,7 +5087,43 @@
         "data/skill_compatibility.json",
         "tests/test_package_skills.py"
       ]
+    },
+    {
+      "id": "locked-version-audit",
+      "review": {
+        "path": "artifacts/research/2026-12-26/locked-version-audit/review.json",
+        "sha256": "7e5af6a051729f6942a9e29511b90f8825e21591d8c648d93723d530b74f3856"
+      },
+      "sources": [
+        ".github/workflows/pip-audit.yml",
+        "docs/toolchain-maintenance.md",
+        "tests/test_audit_dependency_locks.py",
+        "tests/test_dependency_lock.py",
+        "tools/audit_dependency_locks.py"
+      ]
+    },
+    {
+      "id": "provider-dependency-compatibility",
+      "review": {
+        "path": "artifacts/research/2026-12-26/provider-dependency-compatibility/review.json",
+        "sha256": "ca5546cdc397dcf94b845a7deffa12c3a93aa21bfacfc45905fec1f21db7579a"
+      },
+      "sources": [
+        "toolchains/cocoindex-code/requirements.txt",
+        "toolchains/cocoindex-code/source.json"
+      ]
+    },
+    {
+      "id": "profile-lock-identity",
+      "review": {
+        "path": "artifacts/research/2026-12-26/profile-lock-identity/review.json",
+        "sha256": "5498b62ed15482e4f3e9d49ea3f1723107cbdab975c51f4542ed1dba6fda4f15"
+      },
+      "sources": [
+        "tests/test_trial_context.py",
+        "tools/qualify_trial_profile_cleanup.py"
+      ]
     }
   ],
-  "history_sha256": "813508c902db60b93abaeddb04e1e483c8d37bf3951dfb404cce7aa83eb36691"
+  "history_sha256": "a0d2320d0486d2727c058d0309f6825b73c0deec89cfdd7979976f558aa03f67"
 }
