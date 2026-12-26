@@ -5,11 +5,17 @@ Each row measures one kind of task. A gain of five percentage points means five
 more successes per hundred matched tasks. Small samples have coarse resolution.
 One changed answer moves a four-task result by 25 points.
 
-[Results and costs](../artifacts/research/2026-12-26/muse-pairs/README.md) ·
+[AIME results](../artifacts/research/2026-12-26/muse-aime/README.md) ·
 [Task selection](#development-samples) · [Full AIME 2025 protocol](#aime-2025-protocol) ·
 [Research](#which-benchmarks-are-worth-running) · [How to verify a gain](benchmark-validity.md)
 
-![Share correct on the same Muse deployment, with both conditions shown separately for each study](muse-comparison.svg)
+![Share passing on the same Muse deployment, with both conditions shown separately for each study](muse-comparison.svg)
+
+**AIME 2025 measured exact match.** On the full 30-problem split under
+local settings, Muse passed 10 without guidance and 17 with it. All nine
+guide-only passes had baseline replies whose last digit sequence matched
+the answer key. The [format analysis](../artifacts/research/2026-12-26/muse-aime/README.md#what-changed-in-the-replies)
+explains why this cannot establish a reasoning gain.
 
 The [coding and reasoning sample](../artifacts/research/2026-12-26/muse-pairs/README.md)
 recorded 40 ties. On IFEval, the [first guide](../artifacts/research/2026-12-26/muse-ifeval/README.md)
@@ -28,9 +34,9 @@ The original six-row report remains available without `--all-studies`.
   conversation history, developer memory, test cases, solutions or tools are
   attached. Examples already present in an original prompt remain intact.
   The [isolation audit](../artifacts/research/2026-12-26/muse-isolation/README.md)
-  verified request contents and cache accounting for these 80 pairs.
+  verified recorded request contents and cache accounting for all 110 pairs.
   It cannot certify server-side erasure.
-- A win means the skill changed a failure to a pass. A loss is the reverse.
+- A win means only the guided reply passed. A loss means only the baseline passed.
   The change in percentage points is 100 × (wins − losses) / matched pairs.
   Report ties too. If no pair is complete, the percentage is pending.
 - A truncated reply is scored as delivered. A transport or grader failure stays

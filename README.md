@@ -40,6 +40,12 @@ to search the original collection, or [browse online](docs/catalog/index.md).
 
 ## Review the evidence
 
+On all 30 [AIME 2025 problems](artifacts/research/2026-12-26/muse-aime/README.md),
+Muse scored 33.33% without a guide and 56.67% with one under local
+settings. **Formatting may explain the gain.** In all nine guide-only
+passes, the last digit sequence in the rejected baseline reply already
+matched the answer key. Better reasoning remains unproven.
+
 On [40 paired Muse tasks](artifacts/research/2026-12-26/muse-pairs/README.md),
 giving the model a guide changed no outcomes and used 46.1% more tokens.
 On [12 IFEval prompts](artifacts/research/2026-12-26/muse-ifeval/README.md),

@@ -135,5 +135,43 @@
     "requests": 56,
     "server_reset_verified": false,
     "study": "ifeval-followup"
+  },
+  {
+    "after_other_condition": {
+      "collection": {
+        "0": 9,
+        "138": 4,
+        "30": 2
+      },
+      "default": {
+        "0": 8,
+        "138": 4,
+        "30": 3
+      }
+    },
+    "cached_tokens_histogram": {
+      "collection": {
+        "0": 18,
+        "138": 4,
+        "30": 4,
+        "312": 4
+      },
+      "default": {
+        "0": 15,
+        "138": 5,
+        "140": 4,
+        "30": 6
+      }
+    },
+    "messages_sha256": "7a645e487e8df0c0a7e7082578b90a233a467614243a70789bb857c732dc9218",
+    "ok": true,
+    "paired_prompt_token_deltas": {
+      "172": 30
+    },
+    "plan_sha256": "1a59dcb831d191900d32b97ec6fb0cf8486897dd03c517934e1fed9ec3a2eae0",
+    "readiness_cached_tokens": 0,
+    "requests": 60,
+    "server_reset_verified": false,
+    "study": "aime25"
   }
 ]

@@ -8522,7 +8522,37 @@
       },
       "superseded_sources": [
         "docs/muse-benchmarks.md",
-        "tests/test_muse_ifeval.py"
+        "tests/test_muse_aime.py",
+        "tests/test_muse_ifeval.py",
+        "tools/_muse_pair.py",
+        "tools/muse_aime.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-isolation/review.json",
+        "sha256": "e0b82a7d2dc45b9ab92cd5a16c68481f1f08ed67a8f997121bc179b7b316d9d0"
+      },
+      "superseded_sources": [
+        "artifacts/research/2026-12-26/muse-isolation/README.md",
+        "artifacts/research/2026-12-26/muse-isolation/cache.json",
+        "tests/test_audit_muse_isolation.py",
+        "tools/audit_muse_isolation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-measurement/review.json",
+        "sha256": "7ad4436be9db4c56ab2abb453274fea8b0120950549ebbb1fb52b3d4c24d555d"
+      },
+      "superseded_sources": [
+        "README.md",
+        "docs/benchmark-validity.md",
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md",
+        "docs/muse-comparison.svg",
+        "tests/test_muse_scorecard.py",
+        "tools/muse_scorecard.py"
       ]
     }
   ]

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "f7d2870efd67c645be7198d85fe7608a7504d35d",
+  "source_records": [
+    {
+      "path": "README.md",
+      "sha256": "d9764b3065c43cabaa41236fc22b434ef3d18db2ef0b057a60a83315f1ec523a"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/muse-isolation/README.md",
+      "sha256": "7a6cb9c823c0c27e2fdf79728aad51375ce8bd67ca36cc6c55efc1793ea1e7ba"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/muse-isolation/cache.json",
+      "sha256": "4d07f1ceaf107656e9b8c3a8468cf63bff7e48fdb4fade759be13a816e1d9ebb"
+    },
+    {
+      "path": "docs/benchmark-validity.md",
+      "sha256": "a3a1d33716cfd9c10aa06d5e3374bc589677c54b2ead20c95179b365fd58160b"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "489fcb0749febc0e93728551f119454798ae3d092b60de85fe5b8f901c87d25e"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "99a732b865ec8a374fdab9128f9a5a72769dcc6b18efe43da3858a79c5a9444a"
+    },
+    {
+      "path": "docs/muse-comparison.svg",
+      "sha256": "9031b1267c0ac672554283c65981a0833c0e380131888a3facde2d4ba1cbcab2"
+    },
+    {
+      "path": "tests/test_audit_muse_isolation.py",
+      "sha256": "90dadbf8c3492d0d6669c3920918cba79076927266cdf8c6f6d01887aa7c2df3"
+    },
+    {
+      "path": "tests/test_muse_aime.py",
+      "sha256": "97a516a171c648f34c3dc19166d9720ec5c76e75cfb3ecd028c575b4503e48a5"
+    },
+    {
+      "path": "tests/test_muse_scorecard.py",
+      "sha256": "36d556903cf12df6e8c74193a8389987f895a82ad223cf9e1c52b4b4076b52a6"
+    },
+    {
+      "path": "tools/_muse_pair.py",
+      "sha256": "a4a8fb97f9c6e9e91cdfcca484ba624a340722e8f5229ece3658a2f33f8d31e2"
+    },
+    {
+      "path": "tools/audit_muse_isolation.py",
+      "sha256": "2a3491eb2af1de0cd5c3dab10c5f83ad2866d1d20df0dc0b2d868b8a872ae425"
+    },
+    {
+      "path": "tools/muse_aime.py",
+      "sha256": "3a0544d24402d4525d6f0cd779c7311c5773db4abdf6843298ec071f68b1c2d6"
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "380de06b8d0fb598a8937a57754eb37de92ffce4f17415a3266154f009068abe"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Public score verification and audit of recorded request boundaries. No new model calls for these checks. The AIME study has a separate execution record.",
+  "checks": [
+    "Rebuilt all 220 request bodies, confirmed the four earlier audit summaries unchanged and reconciled counters across 124 changes of condition. Server reset and cache contents remain unverified.",
+    "Recomputed the original six-row SVG unchanged. Confirmed paired outcomes, costs and truncation checks for the extended comparison. Rendered and inspected the nine-row SVG.",
+    "The original AIME controller from da8f702192df100bb447a6a6583db2f1e75d3e7a and the current controller produced byte-identical summaries. The optional retrospective diagnostic reproduces every published digit flag without changing grades.",
+    "Focused tests passed on Windows (745) and Linux (745). Eight type-check configurations covered 561 Python files."
+  ]
+}

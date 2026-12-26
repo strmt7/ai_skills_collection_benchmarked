@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import importlib.util
 import json
+import re
 import tempfile
 from collections import Counter
 from collections.abc import Callable
@@ -138,6 +139,19 @@ def summarize(
     }
 
 
+def format_checks(rows: list[dict[str, Any]], replies: dict[int, bytes], grades: list[bool]) -> dict[str, list[bool]]:
+    """Post hoc diagnostics on the delivered text only. Never assign a grade from a digit match."""
+    plain = []
+    hits = []
+    for i, passed in zip(range(2 * len(rows)), grades, strict=True):
+        body, _ = completion(replies[i + 1])
+        text = body.decode().strip()
+        digits = re.findall("[0-9]+", text)
+        plain.append(re.fullmatch("[0-9]+", text) is not None)
+        hits.append(not passed and bool(digits) and digits[-1] == str(rows[i // 2]["answer"]))
+    return {"ascii_digits_only": plain, "failed_last_digit_run_matches_target": hits}
+
+
 def run(args: argparse.Namespace) -> dict[str, Any]:
     assets = {k: pinned(args.assets / k, v) for k, v in FILES.items()}
     rows = frame(assets["test.jsonl"])
@@ -158,7 +172,10 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     replies = bound_replies(args.directory, args.responses, plan, requests, allow_missing=tracking)
     if tracking:
         return progress(plan, replies)
-    return summarize(rows, plan, replies, score)
+    result = summarize(rows, plan, replies, score)
+    if args.format_diagnostics:
+        result["exploratory_format_checks"] = format_checks(rows, replies, result["grades_in_assignment_order"])
+    return result
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -171,6 +188,8 @@ def build_parser() -> argparse.ArgumentParser:
         replay = modes.add_parser(mode)
         replay.add_argument("--responses", required=True, type=Path)
         replay.add_argument("--plan-sha256", required=True)
+        if mode == "summarize":
+            replay.add_argument("--format-diagnostics", action="store_true", help="Include post hoc format flags")
     return parser
 
 

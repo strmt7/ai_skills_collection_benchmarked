@@ -16,7 +16,14 @@ coincided with truncation. On the [remaining 28 eligible prompts](../artifacts/r
 the shorter guide tied at 23/28. It used 6.18% fewer total tokens once.
 Keep these guides opt-in. See the [evidence limits](benchmark-validity.md).
 
-Next, qualify a multi-file edit against independent publisher tests.
+The [AIME 2025 comparison](../artifacts/research/2026-12-26/muse-aime/README.md)
+recorded 10/30 versus 17/30 exact matches under local settings. The last
+digit sequence in each of the nine corresponding baseline misses already
+matched the key. Test a fresh external split with identical explicit
+delivery requirements in both arms before attributing this to reasoning.
+Keep the original plan and grades intact.
+
+Separately, qualify a multi-file edit against independent publisher tests.
 Select the split before seeing any baseline results. Measure direct
 delivery separately from discovery and evaluate repeatability on fresh
 task families. Earlier deployments below cannot serve as Muse baselines.

@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import muse_aime as aime
 import muse_ifeval as writing
 from _muse_pair import ARMS, MAX_TOKENS, Pair, compare, encode, sha256
 from _trial_report_cli import REPORT_ERRORS, ReportParser
@@ -32,6 +33,7 @@ WRITING = (
     ),
 )
 OVERVIEW = writing.ROOT / "docs/muse-comparison.svg"
+AIME_PLAN = "1a59dcb831d191900d32b97ec6fb0cf8486897dd03c517934e1fed9ec3a2eae0"
 HEADER = "family,pair,condition,pass,base,raw_plus,raw_base,truncated,prompt_tokens,generated_tokens,elapsed_ms"
 
 
@@ -97,6 +99,15 @@ def reviewed_grades(path: Path, plan_hash: str) -> dict[str, Any]:
     data: dict[str, Any] = strict_json(raw)
     if data["plan_sha256"] != plan_hash or data["scope"] != "public_development":
         raise ValueError("Unexpected study")
+    # The original pilot retained aggregate truncations only.
+    if plan_hash != WRITING[0][3]:
+        flags = data["truncated_in_assignment_order"]
+        if len(flags) != len(data["grades_in_assignment_order"]) or any(type(f) is not bool for f in flags):
+            raise ValueError("Invalid truncation flags")
+        for arm in ARMS:
+            count = sum(f for i, f in enumerate(flags) if (i % 4 in (0, 3)) == (arm == "default"))
+            if count != data["usage"][arm]["truncated"]:
+                raise ValueError("Inconsistent truncations")
     return data
 
 
@@ -120,11 +131,44 @@ def writing_report(path: Path, cohort: writing.Cohort, plan_hash: str) -> dict[s
     }
 
 
+def original_studies() -> dict[str, Any]:
+    """Include the secondary metrics and resource counts in the reviewed CSV binding."""
+    raw = (REPORT / "measurements.csv").read_bytes()
+    review = strict_json((REPORT / "review.json").read_bytes())
+    if review["public_measurements_sha256"] != sha256(raw):
+        raise ValueError("Unreviewed comparison")
+    return measure(raw)
+
+
+def math_report(path: Path) -> dict[str, Any]:
+    """Recover every match from file order, preserving a miss even if the answer was truncated."""
+    data = reviewed_grades(path, AIME_PLAN)
+    if (
+        data["native_source"] != aime.HARNESS
+        or data["dataset_revision"] != aime.DATASET
+        or data["guide_sha256"] != aime.GUIDE
+        or sha256(aime.SKILL.read_bytes()) != aime.GUIDE
+    ):
+        raise ValueError("Unexpected math study")
+    grades = data["grades_in_assignment_order"]
+    pairs: list[Pair] = [{} for _ in range(aime.SIZE)]
+    for i, passed in zip(range(2 * aime.SIZE), grades, strict=True):
+        if type(passed) is not bool:
+            raise ValueError("Invalid match grade")
+        arm = "default" if i % 4 in (0, 3) else "collection"
+        pairs[i // 2][arm] = {"match": passed}
+    result = compare(pairs, "match")
+    if encode(result) != encode(data["exact_match"]):
+        raise ValueError("Inconsistent match counts")
+    return {"arms": data["usage"], "metrics": {"primary": result}}
+
+
 def all_studies() -> dict[str, Any]:
     """Retain separate denominators and reconstruct the four possible outcomes for each task family."""
-    data = measure((REPORT / "measurements.csv").read_bytes())
+    data = original_studies()
     for name, folder, cohort, digest in WRITING:
         data[name] = writing_report(REPORT.parent / folder / "grades.json", cohort, digest)
+    data["AIME 2025"] = math_report(REPORT.parent / "muse-aime" / "grades.json")
     for entry in data.values():
         score = entry["metrics"]["primary"]
         n = score["measured_pairs"]
@@ -153,13 +197,20 @@ def all_studies() -> dict[str, Any]:
 def chart(report: dict[str, Any]) -> bytes:
     """Fixed 0–100 scale and labels for both conditions. No embedded scripts or external assets."""
     height = 108 + 65 * len(report)
+    has_aime = "AIME 2025" in report
+    subtitle = "Pass rate on matched tasks" if has_aime else "Share correct on matched tasks"
+    footer = (
+        "AIME uses exact match. Formatting may explain the increase. One reply per condition."
+        if has_aime
+        else "One answer per condition · Separate task sets · No overall index"
+    )
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{height}" viewBox="0 0 840 {height}" role="img">',
         "<title>Muse performance by task, with and without guidance</title>",
         f'<rect width="840" height="{height}" fill="#ffffff"/>',
         '<g font-family="system-ui, sans-serif" fill="#152d45" font-size="15">',
         '<text x="22" y="33" font-size="21" font-weight="bold">Muse · public development sample</text>',
-        '<text x="22" y="59">Share correct on matched tasks</text>',
+        f'<text x="22" y="59">{subtitle}</text>',
         '<rect x="464" y="46" width="14" height="14" fill="#405886"/>',
         '<text x="486" y="59">Without skills</text>',
         '<rect x="636" y="46" width="14" height="14" fill="#007868"/>',
@@ -182,7 +233,7 @@ def chart(report: dict[str, Any]) -> bytes:
             y += 22
     out.extend(
         [
-            f'<text x="22" y="{height - 14}">One answer per condition · Separate task sets · No overall index</text>',
+            f'<text x="22" y="{height - 14}">{footer}</text>',
             "</g>",
             "</svg>",
         ]
@@ -202,7 +253,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     target = OVERVIEW if args.all_studies else REPORT / "comparison.svg"
     try:
-        data = all_studies() if args.all_studies else measure((REPORT / "measurements.csv").read_bytes())
+        data = all_studies() if args.all_studies else original_studies()
         payload = chart(data)
         if args.check:
             if target.read_bytes() != payload:

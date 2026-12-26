@@ -76,6 +76,18 @@ def test_same_original_task_and_only_the_guide_changes(tmp_path: Path, frozen: l
     assert report["usage"]["default"]["truncated"] == 1
     assert report["exact_match"]["measured_pairs"] == 30
     assert report["exact_match"]["delta_pp"] == 3.33
+    with_diagnostics = study.run(study.build_parser().parse_args([*frozen, "--format-diagnostics"]))
+    flags = with_diagnostics.pop("exploratory_format_checks")
+    assert with_diagnostics == report
+    assert flags["ascii_digits_only"] == [False] + [True] * 59
+    assert not any(flags["failed_last_digit_run_matches_target"])
+    reply = json.loads((tmp_path / "002.response.json").read_bytes())
+    reply["choices"][0]["message"]["content"] = "Discard 100."
+    # A rejected number can be explicitly disclaimed. A match earns no credit.
+    raw = study.encode(reply)
+    evidence = study.format_checks([{"answer": 100}], {1: raw, 2: raw}, [False, False])
+    assert evidence["failed_last_digit_run_matches_target"] == [True, True]
+    assert evidence["ascii_digits_only"] == [False, False]
     gap = tmp_path / "003.meta.json"
     response = tmp_path / "003.response.json"
     original, raw_reply = gap.read_bytes(), response.read_bytes()

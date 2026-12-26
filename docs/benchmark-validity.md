@@ -11,8 +11,8 @@ selection need a separate test.
 | Check | What a reader can verify | What could still go wrong |
 |---|---|---|
 | Origin | Follow the source revision to the publisher's tasks, answer keys and scorer. Check file hashes and exact task coverage. | A familiar benchmark name can hide a custom prompt, subset or extraction rule. |
-| Assignment | Check that the guide existed before the run. Compare the plan hash, condition order, attempt count and budgets with the results. | A digest binds data. By itself it proves neither the date of a decision nor that a model ran. |
-| Delivery | Confirm that only the guide differed. Keep tool access, history, decoder, output cap and grader identical across conditions. | More input can crowd out output. Truncation counts even when an answer appears almost complete. |
+| Assignment | Rebuild the message sequence. Check which plans were published before collection. | A digest binds data. Actual invocation dates and delivery still depend on private records. |
+| Delivery | Compare the planned requests. Check tool access, history, decoder, output cap and grader across conditions. | More input can crowd out output. Truncation counts even when an answer appears almost complete. |
 | Scoring | Recompute the table from the released grades. Check wins, losses, both correct and both incorrect. | Public arithmetic cannot independently authenticate private responses. Native regrading needs those originals. |
 | Coverage | Compare reported and assigned pairs. Keep all assigned tasks, including failures and ties. | Missing infrastructure records cannot be counted as wrong answers or quietly removed. |
 | Applicability | Look for repeat runs and fresh task families before adopting a guide by default. | One attempt per condition does not measure repeatability. Public data may be in training. |
@@ -55,7 +55,7 @@ document where local delivery departs from a published harness.
 
 ## Read percentages as paired outcomes
 
-A win changes an incorrect answer to a correct one. A loss does the reverse.
+A win means only the guided reply passed. A loss means only the baseline passed.
 Subtract losses from wins, divide by **all matched tasks** and multiply by
 100 for the change in percentage points. Count each task once even when
 it has several test suites or instructions. Show disagreements even if

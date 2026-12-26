@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 import _muse_pair as paired
 import audit_muse_isolation as audit
@@ -14,21 +16,32 @@ import pytest
 def test_reviewed_export_covers_every_pair() -> None:
     directory = Path(__file__).resolve().parents[1] / "artifacts/research/2026-12-26/muse-isolation"
     public = json.loads((directory / "cache.json").read_bytes())
-    assert [row["study"] for row in public] == ["python", "reasoning", "ifeval", "ifeval-followup"]
+    assert [row["study"] for row in public] == ["python", "reasoning", "ifeval", "ifeval-followup", "aime25"]
     switches: Counter[str] = Counter()
-    for row in public:
+    labels = ["EvalPlus", "GSM8K and BBH", "IFEval pilot", "IFEval follow-up", "AIME 2025"]
+    table = (directory / "README.md").read_text(encoding="utf-8")
+    for row, label, expected in zip(public, labels, [(17, 18), (9, 10), (6, 6), (14, 14), (15, 15)], strict=True):
         key = row["study"]
+        assert row["ok"] is True
         assert row["messages_sha256"] == audit.EXPECTED[key]
         assert row["plan_sha256"] == audit.PLANS[key]
         assert row["server_reset_verified"] is False
         assert sum(row["paired_prompt_token_deltas"].values()) * 2 == row["requests"]
-        for arm in paired.ARMS:
+        for arm, transitions in zip(paired.ARMS, expected, strict=True):
             all_requests = Counter(row["cached_tokens_histogram"][arm])
             assert all_requests.total() * 2 == row["requests"]
-            assert Counter(row["after_other_condition"][arm]) <= all_requests
-        switches.update(row["after_other_condition"]["default"])
-    assert sum(row["requests"] for row in public) == 160
-    assert switches == {"0": 18, "30": 1, "138": 27}
+            changed = Counter(row["after_other_condition"][arm])
+            assert changed.total() == transitions and changed <= all_requests
+            assert max(map(int, changed)) <= 138
+            for counts in (changed, all_requests, row["paired_prompt_token_deltas"]):
+                assert all(k.isdecimal() and type(v) is int and v > 0 for k, v in counts.items())
+        baseline = row["after_other_condition"]["default"]
+        switches.update(baseline)
+        ((tokens, pairs),) = row["paired_prompt_token_deltas"].items()
+        line = f"| {label} | {pairs} | {tokens} in {pairs} | {expected[0]} | {baseline['0']} | "
+        assert line + f"{max(map(int, baseline))} | {row['readiness_cached_tokens']} |" in table
+    assert sum(row["requests"] for row in public) == 220
+    assert switches == {"0": 26, "30": 4, "138": 31}
 
 
 @pytest.fixture
@@ -102,6 +115,41 @@ def test_private_replay_has_no_text_or_identifiers(study: list[str], capsys: pyt
     assert result["readiness_cached_tokens"] == 8
     assert result["after_other_condition"] == {"default": {"8": 1}, "collection": {"8": 1}}
     assert result["cached_tokens_histogram"]["collection"] == {"8": 1, "15": 1}
+
+
+def test_audit_uses_the_bound_metadata_snapshot(
+    study: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    original = paired.bound_records
+
+    def records(*args: Any) -> Iterator[tuple[int, bytes, dict[str, Any]]]:
+        for n, raw, meta in original(*args):
+            (tmp_path / f"{n:03}.meta.json").write_bytes(b"replaced")
+            yield n, raw, meta
+
+    monkeypatch.setattr(audit, "bound_records", records)
+    assert audit.main(study) == 0
+    assert audit.main(study) == 1
+
+
+@pytest.mark.parametrize("kind", ["oversized", "id", "revision", "position"])
+@pytest.mark.parametrize("n", [0, 1])
+def test_all_positions_reject_malformed_records(study: list[str], tmp_path: Path, kind: str, n: int) -> None:
+    sidecar = tmp_path / f"{n:03}.meta.json"
+    meta = json.loads(sidecar.read_bytes())
+    if kind == "id":
+        path = tmp_path / f"{n:03}.response.json"
+        data = json.loads(path.read_bytes())
+        data["id"] = " "
+        path.write_bytes(paired.encode(data))
+        meta["response_sha256"] = paired.sha256(path.read_bytes())
+    elif kind == "position":
+        meta["position"] = bool(n)
+    elif kind == "revision":
+        meta["profile_revision"] = 1
+    payload = paired.encode(meta)
+    sidecar.write_bytes(payload.ljust(8193) if kind == "oversized" else payload)
+    assert audit.main(study) == 1
 
 
 @pytest.mark.parametrize(

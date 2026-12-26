@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -53,13 +54,23 @@ def pinned(path: Path, expected: str) -> bytes:
     return raw
 
 
-def bound_replies(
+def read_metadata(path: Path) -> dict[str, Any]:
+    with checked_path(path).open("rb") as stream:
+        data = stream.read(8193)
+    if len(data) > 8192:
+        raise ValueError("Excessive metadata")
+    meta = strict_json(data)
+    if not isinstance(meta, dict) or type(meta["position"]) is not int:
+        raise ValueError("Invalid metadata")
+    return meta
+
+
+def bound_records(
     directory: Path, responses: Path, plan: dict[str, Any], requests: list[bytes], *, allow_missing: bool = False
-) -> dict[int, bytes]:
+) -> Iterator[tuple[int, bytes, dict[str, Any]]]:
     """Bind each original response to its exact position, request, plan and deployment."""
     plan_hash = sha256(encode(plan))
     seen: set[str] = set()
-    replies = {}
     for n, body in enumerate(requests, 1):
         digest = sha256(body)
         pinned(directory / f"{n:03d}.request.json", digest)
@@ -69,23 +80,24 @@ def bound_replies(
             if response.exists():
                 raise ValueError("Missing response metadata")
             continue
-        with checked_path(item).open("rb") as stream:
-            data = stream.read(8193)
-        if len(data) > 8192:
-            raise ValueError("Excessive metadata")
-        meta = strict_json(data)
+        meta = read_metadata(item)
         if (
-            type(meta["position"]) is not int
-            or meta["position"] != n
+            meta["position"] != n
             or meta["plan_sha256"] != plan_hash
             or meta["request_sha256"] != digest
             or meta["resolved"] != plan["options"]["model"]
             or meta["response_sha256"] in seen
         ):
             raise ValueError("Unexpected or reused response")
-        replies[n] = pinned(response, meta["response_sha256"])
         seen.add(meta["response_sha256"])
-    return replies
+        yield n, pinned(response, meta["response_sha256"]), meta
+
+
+def bound_replies(
+    directory: Path, responses: Path, plan: dict[str, Any], requests: list[bytes], *, allow_missing: bool = False
+) -> dict[int, bytes]:
+    records = bound_records(directory, responses, plan, requests, allow_missing=allow_missing)
+    return {n: raw for n, raw, _ in records}
 
 
 def completion(raw: bytes) -> tuple[bytes, dict[str, Any]]:

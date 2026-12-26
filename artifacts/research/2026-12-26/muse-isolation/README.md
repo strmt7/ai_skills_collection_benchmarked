@@ -1,11 +1,12 @@
 # Did the baseline receive any skill text?
 
-**We verified the requests. Server memory erasure remains unverified.**
+**We verified the recorded request bodies. Server memory erasure remains unverified.**
 Each baseline request contains one user message built from the publisher's
 task and its recorded delivery instructions. The other condition prepends
 one guide and two newlines. No previous answer, assistant message,
-conversation handle, tool definition or extra instruction was sent.
-No guide was installed into the serving system.
+conversation handle, tool definition or extra instruction appears in the
+recorded requests. This audit cannot inspect server configuration or
+attest independently to the bytes received by the server.
 
 The [private audit](../../../../tools/audit_muse_isolation.py) reconstructed
 each complete request from the original assets and guide. It checked the
@@ -28,13 +29,14 @@ reports cached tokens on the separate one-word readiness control.
 | GSM8K and BBH | 16 | 172 in 16 | 9 | 1 | 138 | 138 |
 | IFEval pilot | 12 | 141 in 12 | 6 | 4 | 138 | 0 |
 | IFEval follow-up | 28 | 127 in 28 | 14 | 8 | 138 | 0 |
+| AIME 2025 | 30 | 172 in 30 | 15 | 8 | 138 | 0 |
 
 [Public counters](cache.json) include both directions and all requests.
 Histogram keys are token counts. Values are the number of observations.
-Across 46 switches, 18 baseline requests reported no cache reuse,
-one reported 30 tokens and 27 reported 138 tokens. The readiness
-control also reported 138 tokens twice. Larger counts occurred on
-consecutive requests in the same condition. The guide added the same
+Across 61 switches, 26 baseline requests reported no cache reuse,
+four reported 30 tokens and 31 reported 138 tokens. The readiness
+control also reported 138 tokens twice. None of the 124 switches in
+either direction exceeded 138 cached tokens. The guide added the same
 number of input tokens on every pair within a study.
 
 ## What remains unknown

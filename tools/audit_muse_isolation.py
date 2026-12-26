@@ -10,10 +10,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from _muse_pair import ARMS, bound_replies, completion, encode, options, pinned, sha256
+from _muse_pair import ARMS, bound_records, completion, encode, options, pinned, read_metadata, sha256
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
-from _windows_appcontainer import checked_path
 from verify_muse_inputs import EXPECTED, fingerprint, inputs
 
 PLANS = {
@@ -79,8 +78,7 @@ def readiness(settings: dict[str, Any], plan_hash: str, responses: Path) -> tupl
     header = {k: settings[k] for k in ("model", "reasoning_effort", "stream", "max_tokens")}
     header["messages"] = [{"role": "user", "content": "Reply with the single word READY."}]
     request = json.dumps(header, separators=(",", ":")).encode()
-    with checked_path(responses / "000.meta.json").open("rb") as stream:
-        meta = strict_json(stream.read(8193))
+    meta = read_metadata(responses / "000.meta.json")
     raw = pinned(responses / "000.response.json", meta["response_sha256"])
     text, info = completion(raw)
     if (
@@ -95,36 +93,35 @@ def readiness(settings: dict[str, Any], plan_hash: str, responses: Path) -> tupl
     return strict_json(raw), meta
 
 
+def identifier(value: Any) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("Expected a nonempty identifier")
+    return value
+
+
 def audit(study: str, assets: Path, directory: Path, responses: Path) -> dict[str, Any]:
     plan = strict_json(pinned(directory / "plan.json", PLANS[study]))
     requests = messages(study, plan, assets)
-    replies = bound_replies(directory, responses, plan, requests)
     control, start_meta = readiness(plan["options"], PLANS[study], responses)
-    ids = {control["id"]}
+    ids = {identifier(control["id"])}
     counts: dict[str, Counter[int]] = {arm: Counter() for arm in ARMS}
     switches: dict[str, Counter[int]] = {arm: Counter() for arm in ARMS}
-    revisions = {start_meta["profile_revision"]}
+    revision = identifier(start_meta["profile_revision"])
     deltas: Counter[int] = Counter()
     lengths: dict[str, int] = {}
     previous = ""
     last = datetime.fromisoformat(start_meta["start"])
-    for i, raw in replies.items():
+    for i, raw, meta in bound_records(directory, responses, plan, requests):
         completion(raw)
         response = strict_json(raw)
-        identifier = response["id"]
-        path = checked_path(responses / f"{i:03d}.meta.json")
-        with path.open("rb") as stream:
-            meta = strict_json(stream.read(8193))
-        if meta["response_sha256"] != sha256(raw) or meta["request_sha256"] != sha256(requests[i - 1]):
-            raise ValueError("Evidence changed")
+        identity = identifier(response["id"])
         start = datetime.fromisoformat(meta["start"])
         if start.tzinfo is None or start <= last:
             raise ValueError("Unordered starts")
         last = start
-        if not isinstance(identifier, str) or not identifier or identifier in ids or not meta["profile_revision"]:
+        if identity in ids or identifier(meta["profile_revision"]) != revision:
             raise ValueError("Invalid response identity")
-        ids.add(identifier)
-        revisions.add(meta["profile_revision"])
+        ids.add(identity)
         n = cached(response)
         arm = plan["schedule"][i - 1]["condition"]
         lengths[arm] = response["usage"]["prompt_tokens"]
@@ -135,11 +132,9 @@ def audit(study: str, assets: Path, directory: Path, responses: Path) -> dict[st
         if previous and previous != arm:
             switches[arm][n] += 1
         previous = arm
-    if len(revisions) != 1:
-        raise ValueError("Profile changed")
     return {
         "study": study,
-        "requests": len(replies),
+        "requests": len(requests),
         "messages_sha256": EXPECTED[study],
         "plan_sha256": PLANS[study],
         "readiness_cached_tokens": cached(control),

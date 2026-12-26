@@ -5161,9 +5161,6 @@
       },
       "sources": [
         "benchmarks/agent-effectiveness/development/muse-ifeval-v2/budgeted-writing/SKILL.md",
-        "tests/test_muse_aime.py",
-        "tools/_muse_pair.py",
-        "tools/muse_aime.py",
         "tools/muse_ifeval.py",
         "tools/muse_reasoning.py"
       ]
@@ -5193,37 +5190,51 @@
       ]
     },
     {
-      "id": "muse-isolation",
-      "review": {
-        "path": "artifacts/research/2026-12-26/muse-isolation/review.json",
-        "sha256": "e0b82a7d2dc45b9ab92cd5a16c68481f1f08ed67a8f997121bc179b7b316d9d0"
-      },
-      "sources": [
-        "artifacts/research/2026-12-26/muse-isolation/README.md",
-        "artifacts/research/2026-12-26/muse-isolation/cache.json",
-        "tests/test_audit_muse_isolation.py",
-        "tools/audit_muse_isolation.py"
-      ]
-    },
-    {
       "id": "muse-measurement",
       "review": {
         "path": "artifacts/research/2026-12-26/muse-measurement/review.json",
         "sha256": "7ad4436be9db4c56ab2abb453274fea8b0120950549ebbb1fb52b3d4c24d555d"
       },
       "sources": [
+        "tests/test_muse_ifeval.py",
+        "tests/test_verify_muse_inputs.py",
+        "tools/verify_muse_inputs.py"
+      ]
+    },
+    {
+      "id": "muse-aime",
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-aime/review.json",
+        "sha256": "3464c0d29088b0ca35f4d143ce06926a2fce0b900dc77190d4a4f3bd1a207d19"
+      },
+      "sources": [
+        "artifacts/research/2026-12-26/muse-aime/README.md",
+        "artifacts/research/2026-12-26/muse-aime/grades.json"
+      ]
+    },
+    {
+      "id": "muse-evidence-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-evidence-replay/review.json",
+        "sha256": "8f6235a9c4171ac81cae04de41efe585215cedd8ad82ddc08c2bac36a471b6c2"
+      },
+      "sources": [
         "README.md",
+        "artifacts/research/2026-12-26/muse-isolation/README.md",
+        "artifacts/research/2026-12-26/muse-isolation/cache.json",
         "docs/benchmark-validity.md",
         "docs/development-status.md",
         "docs/muse-benchmarks.md",
         "docs/muse-comparison.svg",
-        "tests/test_muse_ifeval.py",
+        "tests/test_audit_muse_isolation.py",
+        "tests/test_muse_aime.py",
         "tests/test_muse_scorecard.py",
-        "tests/test_verify_muse_inputs.py",
-        "tools/muse_scorecard.py",
-        "tools/verify_muse_inputs.py"
+        "tools/_muse_pair.py",
+        "tools/audit_muse_isolation.py",
+        "tools/muse_aime.py",
+        "tools/muse_scorecard.py"
       ]
     }
   ],
-  "history_sha256": "a3e897137793024ccf3bf9fb7c0125c6e88585980b8dd54db45bfa0862a47930"
+  "history_sha256": "089e9ff2bd45dc73775ae007ef81b55fad6248c4bd176e3b8aff6b7e235cd9d9"
 }

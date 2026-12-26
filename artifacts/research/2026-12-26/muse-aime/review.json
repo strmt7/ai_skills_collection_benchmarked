@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "f7d2870efd67c645be7198d85fe7608a7504d35d",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-26/muse-aime/README.md",
+      "sha256": "9ed91a0694c70ce9b2591d9b967a21304f018c1863554acd07b20dbc3d450622"
+    },
+    {
+      "path": "artifacts/research/2026-12-26/muse-aime/grades.json",
+      "sha256": "d9c88f0671d2c4748d0812aceb9191cdb8493ba7ab108f02e40343bcd65ac054"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 61,
+  "scope": "Full public AIME 2025 test split under local chat generation settings. One unscored readiness control and 60 scored requests. No model judge.",
+  "checks": [
+    "Committed the plan hash, guide identity, external source pins and scoring rules on main before the first AIME request.",
+    "Verified the full dataset, YAML template and original scorer. Ran 120 positive and negative checks. Reconstructed every baseline and guided request independently.",
+    "Replayed all 60 delivered answers in reverse order with the unmodified EleutherAI scorer. Verified individual grades, usage, truncations, order, digests and paired totals. The frozen and current default summaries matched byte for byte. Post hoc digit flags were checked separately and never used to assign credit."
+  ],
+  "plan_sha256": "1a59dcb831d191900d32b97ec6fb0cf8486897dd03c517934e1fed9ec3a2eae0",
+  "public_grades_sha256": "d9c88f0671d2c4748d0812aceb9191cdb8493ba7ab108f02e40343bcd65ac054"
+}
