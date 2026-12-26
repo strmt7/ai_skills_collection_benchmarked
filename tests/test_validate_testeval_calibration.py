@@ -83,6 +83,36 @@ def test_instrumented_pass_requires_one_consistent_observation(markers):
         calibration.ordered_pytest_report(report.encode(), b"0", require_plugin=True)
 
 
+@pytest.mark.parametrize(
+    ("event", "call", "kind", "status"),
+    [
+        ("", "passed", "passed", 0),
+        ("", "xpass", "xpass", 0),
+        ("<failure/>", "failed", "failure", 1),
+        ("<failure>[XPASS(strict)] reason</failure>", "failed", "strict_xpass", 1),
+        ("<error/>", None, "error", 1),
+        ("<error/>", "passed", "error", 1),
+        ('<skipped type="pytest.skip"/>', None, "skipped", 0),
+        ('<skipped type="pytest.skip"/>', "skipped", "skipped", 0),
+        ('<skipped type="pytest.xfail"/>', "skipped", "xfail", 0),
+    ],
+)
+def test_case_report_preserves_the_native_outcome_and_call_phase(event, call, kind, status):
+    marker = f'<properties><property name="testeval.call" value="{call}"/></properties>' if call else ""
+    xml = (
+        f'<testsuite tests="1" failures="{int(event.startswith("<failure"))}" '
+        f'errors="{int(event.startswith("<error"))}" skipped="{int(event.startswith("<skipped"))}">'
+        f'<testcase classname="mod.Suite" name="test_read[a::b]">{marker}{event}</testcase></testsuite>'
+    ).encode()
+    code = str(status).encode()
+    counts, cases = calibration.pytest_case_report(xml, code, require_plugin=True)
+    assert cases == (calibration.PytestCase(("mod.Suite", "test_read[a::b]"), kind, call),)
+    assert calibration.ordered_pytest_report(xml, code, require_plugin=True) == (
+        counts,
+        ("mod.Suite::test_read[a::b]",),
+    )
+
+
 def test_reconciles_optional_totals_and_preserves_ordinary_failures() -> None:
     raw = (
         b'<testsuites tests="1"><testsuite tests="1" failures="1" errors="0" skipped="0">'

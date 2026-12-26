@@ -47,6 +47,12 @@ the native reports offline. Four
 deliberately stale submissions were rejected before private grading.
 [Scripted control results](../artifacts/research/2026-12-26/testeval-sealed-workspace/review.json)
 
+The [case comparison](testeval-reference-feedback.md#compare-two-public-attempts)
+found changes in failure identity, case order, method calls and case membership
+that left the aggregate feedback unchanged. The controller now checks each
+case in order before accepting a sealed grade. All 12 earlier receipts
+[replayed successfully](../artifacts/research/2026-12-26/testeval-case-comparison/review.json).
+
 Before spending a fresh cohort, verify that an isolated agent can inspect
 the component, run tests and revise its work using public feedback. Capture
 the worker's tool calls and shutdown independently. Keep the altered programs

@@ -158,3 +158,60 @@ def test_output_must_be_controller_owned_and_separate(trial):
     with pytest.raises(ValueError):
         workspace.run(4, assets, worker, output, output)
     assert not output.exists()
+
+
+def test_compare_admits_both_attempts_and_reports_only_anonymous_transitions(trial, monkeypatch, capsys):
+    assets, worker, output = trial
+    workspace.prepare(4, assets, worker)
+    before = ("lost", "a", "b", "c", "d")
+    after = ("b", "a", "added", "c", "d")
+    orders = iter((before, after))
+
+    def stage(*_args):
+        names = next(orders)
+        cases = []
+        for name in names:
+            uncalled = name == ("a" if names == before else "b")
+            skipped = name == ("c" if names == before else "d")
+            call = "skipped" if skipped else "passed"
+            target = "unobserved" if uncalled else "observed"
+            event = '<skipped type="pytest.skip"/>' if skipped else ""
+            cases.append(
+                f'<testcase classname="test_subject_01" name="private-{name}"><properties>'
+                f'<property name="testeval.call" value="{call}"/>'
+                f'<property name="testeval.reference" value="{target}"/></properties>'
+                f"<system-out>private-output</system-out>{event}</testcase>"
+            )
+        xml = '<testsuite tests="5" failures="0" errors="0" skipped="1">' + "".join(cases) + "</testsuite>"
+        return "completed", 0, xml.encode()
+
+    monkeypatch.setattr(observer, "run_stage", stage)
+    args = ["compare", "--task-id", "4", "--assets", str(assets)]
+    for index, key in enumerate(("before", "after")):
+        (worker / MODULE).write_bytes(IMPORT + BODY + b"\n" * index)
+        folder = output.with_name(key)
+        result = workspace.run(4, assets, worker, worker.parent / "runtime", folder)
+        args.extend(["--" + key, str(folder), result["capture_sha256"]])
+    monkeypatch.setattr(observer, "DockerClient", lambda *_: pytest.fail("offline comparison started Docker"))
+    assert workspace.main(args) == 0
+    line = capsys.readouterr().out
+    assert "private" not in line and str(output.parent) not in line
+    report = json.loads(line)
+    assert report["ok"] and report["reordered"]
+    assert report["before"] == report["after"] == 5
+    assert report["added"] == report["removed"] == 1
+    assert report["lost_passes"] == report["lost_observed_calls"] == 2
+    assert sum(report["changes"].values()) == 6
+    assert report["changes"]["passed/passed/observed -> passed/passed/unobserved"] == 1
+    assert report["changes"]["passed/passed/observed -> skipped/skipped/observed"] == 1
+    for key in ("--before", "--after"):
+        invalid = args.copy()
+        invalid[args.index(key) + 2] = "0" * 64
+        assert workspace.main(invalid) == 1
+        assert json.loads(capsys.readouterr().out) == {"ok": False, "error": "TestEval workspace compare failed"}
+
+
+def test_public_comparison_cannot_guess_missing_observations():
+    incomplete = workspace.ReferenceTrace((workspace.PytestCase(("mod", "name"), "passed", "passed"),), ())
+    with pytest.raises(ValueError):
+        workspace.compare_cases(incomplete, incomplete)

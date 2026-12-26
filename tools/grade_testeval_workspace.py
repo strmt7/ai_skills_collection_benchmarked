@@ -174,7 +174,13 @@ def receipt_for(
             worker.read_file(folder / "handoff.json")
         ):
             raise ValueError("Restored tests or handoff differ from grade")
-    consistent = public["feedback"]["status"] == result["reference"]["status"]
+    # Equal statuses and totals can conceal a substituted case or a different failing test.
+    consistent = (
+        public["feedback"]["status"] == result["reference"]["status"]
+        and result["reference"]["counts"] is not None
+        and worker.reference_trace(attempt / "reference", capture_sha256).cases
+        == worker.reference_trace(folder, result["capture_sha256"], graded=True).cases
+    )
     return {
         "schema_version": 1,
         "task_id": task_id,

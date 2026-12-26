@@ -9,7 +9,7 @@ import math
 import re
 import sys
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 from xml.etree import ElementTree
 
 from _trial_transcript import strict_json
@@ -141,17 +141,17 @@ def _strict_xpass(failure: ElementTree.Element) -> bool:
     )
 
 
-def _unexpected_pass(case: ElementTree.Element, outcome: ElementTree.Element | None, required: bool) -> bool:
+def _call_status(case: ElementTree.Element, outcome: ElementTree.Element | None, required: bool) -> str | None:
     """Reconcile the call phase with JUnit. Setup errors and skips may have no call."""
     calls = case.findall("./properties/property[@name='testeval.call']")
     legacy = case.findall("./properties/property[@name='testeval.non_strict_xpass']")
     if legacy:
         if required or calls or len(legacy) != 1 or legacy[0].get("value") != "1" or outcome is not None:
             raise ValueError("Inconsistent unexpected pass marker")
-        return True
+        return "xpass"
     tag = outcome.tag if outcome is not None else "pass"
     if not calls and (not required or tag in {"skipped", "error"}):
-        return False
+        return None
     allowed = {
         "pass": {"passed", "xpass"},
         "failure": {"failed"},
@@ -160,12 +160,20 @@ def _unexpected_pass(case: ElementTree.Element, outcome: ElementTree.Element | N
     }
     if len(calls) != 1 or calls[0].get("value") not in allowed[tag]:
         raise ValueError("Missing or inconsistent pytest call outcome")
-    return calls[0].get("value") == "xpass" and tag == "pass"
+    return calls[0].attrib["value"]
 
 
-def ordered_pytest_report(
+class PytestCase(NamedTuple):
+    """Keep the original JUnit identity and the two independent outcome signals."""
+
+    identity: tuple[str, str]
+    outcome: str
+    call: str | None
+
+
+def pytest_case_report(
     content: bytes, status_text: bytes, *, require_plugin: bool = False
-) -> tuple[dict[str, int], tuple[str, ...]]:
+) -> tuple[dict[str, int], tuple[PytestCase, ...]]:
     """Reconcile native case outcomes, suite counts, and process exit.
 
     Parameters
@@ -180,7 +188,7 @@ def ordered_pytest_report(
     Returns
     -------
     tuple of dict and tuple
-        Counts and exit status followed by unique case identifiers in JUnit order.
+        Counts and exit status followed by unique case records in JUnit order.
         Strict unexpected passes are included in native failures. Non-strict
         unexpected passes, when annotated by the collector, are included in passes.
 
@@ -199,7 +207,7 @@ def ordered_pytest_report(
         raise ValueError("Independent pytest evidence must be JUnit XML")
     suites = [document] if document.tag == "testsuite" else document.findall("testsuite")
     counts = dict(tests=0, failures=0, errors=0, skipped=0)
-    seen: dict[str, None] = {}
+    seen: dict[str, PytestCase] = {}
     strict_xpasses = non_strict_xpasses = 0
     for suite in suites:
         measured = dict.fromkeys(counts, 0)
@@ -210,14 +218,20 @@ def ordered_pytest_report(
             identifier = f"{module}::{name}"
             if identifier in seen:
                 raise ValueError(f"Duplicate independent test case {identifier}")
-            seen[identifier] = None
             outcome = _case_outcome(case, identifier)
-            if _unexpected_pass(case, outcome, require_plugin):
+            call = _call_status(case, outcome, require_plugin)
+            result = "passed" if outcome is None else outcome.tag
+            if outcome is None and call == "xpass":
                 non_strict_xpasses += 1
+                result = "xpass"
             if outcome is not None:
                 measured[OUTCOMES[outcome.tag]] += 1
                 if outcome.tag == "failure" and _strict_xpass(outcome):
                     strict_xpasses += 1
+                    result = "strict_xpass"
+                elif outcome.tag == "skipped" and outcome.get("type") == "pytest.xfail":
+                    result = "xfail"
+            seen[identifier] = PytestCase((module, name), result, call)
             measured["tests"] += 1
         if any(int(suite.attrib[key]) != value for key, value in measured.items()):
             raise ValueError("JUnit totals disagree with the individual test cases")
@@ -237,7 +251,15 @@ def ordered_pytest_report(
         counts["non_strict_xpasses"] = non_strict_xpasses
     if strict_xpasses:
         counts["strict_xpasses"] = strict_xpasses
-    return {**counts, "passed": passed, "exit": status}, tuple(seen)
+    return {**counts, "passed": passed, "exit": status}, tuple(seen.values())
+
+
+def ordered_pytest_report(
+    content: bytes, status_text: bytes, *, require_plugin: bool = False
+) -> tuple[dict[str, int], tuple[str, ...]]:
+    """Project the verified case records onto the grader's original inventory format."""
+    counts, cases = pytest_case_report(content, status_text, require_plugin=require_plugin)
+    return counts, tuple("::".join(case.identity) for case in cases)
 
 
 def pytest_report(content: bytes, status_text: bytes) -> tuple[dict[str, int], set[str]]:

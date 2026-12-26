@@ -248,6 +248,56 @@ def test_different_reference_outcome_is_inconclusive_even_when_all_stages_ran(pr
     assert controller.verify(**offline(prepared, result["receipt_sha256"])) == result
 
 
+def test_different_passing_test_cannot_confirm_the_public_reference(prepared, monkeypatch):
+    def substituted(*args, **kwargs):
+        state, code, report = stage(*args, **kwargs)
+        if args[2].startswith("pytest-"):
+            report = report.replace(b'name="test_read"', b'name="test_other"')
+        return state, code, report
+
+    monkeypatch.setattr(collector, "run_stage", substituted)
+    result = controller.finish(**prepared)
+    grade = json.loads((prepared["output"] / "grade/grade.json").read_bytes())["result"]
+    assert collector.grade_complete(grade) and grade["reference"]["status"] == "passed"
+    assert not result["complete"]
+    assert not json.loads((prepared["output"] / "receipt.json").read_bytes())["reference_consistent"]
+    assert controller.verify(**offline(prepared, result["receipt_sha256"])) == result
+
+
+@pytest.mark.parametrize("change", ["order", "failure", "timing"])
+def test_reference_must_reproduce_order_and_failing_identity_but_not_timing(prepared, monkeypatch, change):
+    def paired(*args, **kwargs):
+        if args[2] == "publisher":
+            return stage(*args, **kwargs)
+        private = args[2] != "reference"
+        names = ["a", "b"]
+        if private and change == "order":
+            names.reverse()
+        failing = "b" if private and change == "failure" else "a"
+        rows = []
+        for name in names:
+            call, outcome = ("failed", "<failure/>") if name == failing else ("passed", "")
+            rows.append(
+                f'<testcase classname="test_subject_01" name="test_{name}" time="{int(private)}">'
+                f'<properties><property name="testeval.call" value="{call}"/>'
+                f'<property name="testeval.reference" value="observed"/></properties>{outcome}</testcase>'
+            )
+        xml = '<testsuite tests="2" failures="1" errors="0" skipped="0">' + "".join(rows) + "</testsuite>"
+        return "completed", 1, xml.encode()
+
+    for module in (collector, observer):
+        monkeypatch.setattr(module, "run_stage", paired)
+    prepared["attempt"] = prepared["attempt"].with_name("paired")
+    public = worker.run(4, prepared["assets"], prepared["workspace"], prepared["runtime"], prepared["attempt"])
+    assert public["feedback"]["status"] == "test_failed"
+    prepared["capture_sha256"] = public["capture_sha256"]
+    result = controller.finish(**prepared)
+    grade = json.loads((prepared["output"] / "grade/grade.json").read_bytes())["result"]
+    assert collector.grade_complete(grade) and grade["reference"]["status"] == "test_failed"
+    assert result["complete"] == (change == "timing")
+    assert controller.verify(**offline(prepared, result["receipt_sha256"])) == result
+
+
 def test_changed_during_native_collection_is_not_sent_to_the_grader(prepared, monkeypatch):
     def edited(folder, *args):
         path = folder / worker.MODULE

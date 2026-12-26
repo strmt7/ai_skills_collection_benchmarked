@@ -73,20 +73,26 @@ def plugin(method: str) -> bytes:
     return XPASS_PLUGIN + OBSERVER.replace(b"METHOD", ascii(method).encode("ascii"))
 
 
-def observations(report: bytes) -> dict[str, int]:
-    """Count call markers in a validated JUnit inventory without returning case text."""
+def case_observations(report: bytes) -> tuple[str, ...]:
+    """Keep target-call observations aligned with the validated JUnit case order."""
     root = SafeXML.fromstring(report.decode("utf-8"), forbid_dtd=True)
-    totals = {"observed": 0, "unobserved": 0, "unknown": 0}
+    markers = []
     for case in root.iter("testcase"):
         props = case.findall("./properties/property[@name='testeval.reference']")
         called = case.findall("./properties/property[@name='testeval.call']")
         if not called and not props:
-            totals["unknown"] += 1
+            markers.append("unknown")
             continue
-        if len(props) != 1 or len(called) != 1 or props[0].get("value") not in totals:
+        if len(props) != 1 or len(called) != 1 or props[0].get("value") not in ("observed", "unobserved", "unknown"):
             raise ValueError("Inconsistent reference observations")
-        totals[props[0].attrib["value"]] += 1
-    return totals
+        markers.append(props[0].attrib["value"])
+    return tuple(markers)
+
+
+def observations(report: bytes) -> dict[str, int]:
+    """Count call markers in a validated JUnit inventory without returning case text."""
+    markers = case_observations(report)
+    return {key: markers.count(key) for key in ("observed", "unobserved", "unknown")}
 
 
 def feedback(output: Path, capture: dict[str, Any]) -> dict[str, Any]:

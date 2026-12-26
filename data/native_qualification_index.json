@@ -2179,10 +2179,8 @@
         "tests/test_collect_testeval_submission.py",
         "tests/test_grade_testeval_submission.py",
         "tests/test_testeval_worker.py",
-        "tests/test_validate_testeval_calibration.py",
         "tools/grade_testeval_submission.py",
-        "tools/qualify_testeval_worker.py",
-        "tools/validate_testeval_calibration.py"
+        "tools/qualify_testeval_worker.py"
       ]
     },
     {
@@ -5063,10 +5061,7 @@
         "sha256": "4cd0b2c23db8aec16cd262120cc988e352bb490e6f719dcee951068f83bf134e"
       },
       "sources": [
-        "tests/test_testeval_workspace.py",
-        "tools/collect_testeval_submission.py",
-        "tools/observe_testeval_reference.py",
-        "tools/testeval_workspace.py"
+        "tools/collect_testeval_submission.py"
       ]
     },
     {
@@ -5084,18 +5079,6 @@
       ]
     },
     {
-      "id": "testeval-sealed-workspace",
-      "review": {
-        "path": "artifacts/research/2026-12-26/testeval-sealed-workspace/review.json",
-        "sha256": "563bc3bba03c284ac0dcf847f5e76a563deafe918414cab603898b89ad0e7b06"
-      },
-      "sources": [
-        "docs/testeval-reference-feedback.md",
-        "tests/test_grade_testeval_workspace.py",
-        "tools/grade_testeval_workspace.py"
-      ]
-    },
-    {
       "id": "testing-guidance",
       "review": {
         "path": "artifacts/research/2026-12-26/testing-guidance/review.json",
@@ -5110,7 +5093,6 @@
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
         "data/package_recovery.json",
-        "docs/development-status.md",
         "docs/installation.md",
         "included/improved/skills/cover-image-workflow-current/provenance/original-SKILL.md",
         "included/improved/skills/makefile-generator-cpp/provenance/original-SKILL.md",
@@ -5129,7 +5111,25 @@
         "tests/test_pytest_inventory_skill.py",
         "tools/_package_recovery.py"
       ]
+    },
+    {
+      "id": "testeval-case-comparison",
+      "review": {
+        "path": "artifacts/research/2026-12-26/testeval-case-comparison/review.json",
+        "sha256": "49d070b4cd6deb3189d8c685e09b7ac1806380fe8cae633dd0920557605d4292"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "docs/testeval-reference-feedback.md",
+        "tests/test_grade_testeval_workspace.py",
+        "tests/test_testeval_workspace.py",
+        "tests/test_validate_testeval_calibration.py",
+        "tools/grade_testeval_workspace.py",
+        "tools/observe_testeval_reference.py",
+        "tools/testeval_workspace.py",
+        "tools/validate_testeval_calibration.py"
+      ]
     }
   ],
-  "history_sha256": "505c908e7d9da32ff75353de7989b65d438465ffa65fbfcf62251ebd961d9a48"
+  "history_sha256": "2b30ac58463898f00d46377469f8978b70411a149f6cb2d49cc62ace10ccd827"
 }

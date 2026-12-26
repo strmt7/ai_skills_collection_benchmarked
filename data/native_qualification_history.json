@@ -5024,6 +5024,7 @@
         "tests/test_package_skills.py",
         "tests/test_python_delivery.py",
         "tests/test_trial_account_readiness.py",
+        "tests/test_validate_testeval_calibration.py",
         "tests/test_worker_discovery.py",
         "tools/_package_citations.py",
         "tools/_package_library.py",
@@ -5033,7 +5034,8 @@
         "tools/grade_swe_skills_submission.py",
         "tools/package_skills.py",
         "tools/qualify_native_trial_boundary.py",
-        "tools/qualify_worker_discovery.py"
+        "tools/qualify_worker_discovery.py",
+        "tools/validate_testeval_calibration.py"
       ]
     },
     {
@@ -8413,7 +8415,10 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/testeval-reference-feedback.md"
+        "docs/testeval-reference-feedback.md",
+        "tests/test_testeval_workspace.py",
+        "tools/observe_testeval_reference.py",
+        "tools/testeval_workspace.py"
       ]
     },
     {
@@ -8430,6 +8435,18 @@
       "review": {
         "path": "artifacts/research/2026-12-26/testeval-sealed-workspace/review.json",
         "sha256": "563bc3bba03c284ac0dcf847f5e76a563deafe918414cab603898b89ad0e7b06"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/testeval-reference-feedback.md",
+        "tests/test_grade_testeval_workspace.py",
+        "tools/grade_testeval_workspace.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/testing-guidance/review.json",
+        "sha256": "cfacd5da74d436af573d0f55715829482ec9778e7480f449e0071ec81f655c91"
       },
       "superseded_sources": [
         "docs/development-status.md"

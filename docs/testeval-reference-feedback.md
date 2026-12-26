@@ -159,6 +159,30 @@ This rehearsal checks file transfer and public test execution. It does
 not attest to what an agent saw, seal a submission or score fault detection.
 Keep all revisions in order. Never select the best revision after grading.
 
+### Compare two public attempts
+
+On the controller, check each consecutive pair against the capture digests
+you saved at execution time. This comparison works offline.
+
+```powershell
+python tools/testeval_workspace.py compare --task-id 1582 --assets $assets `
+    --before $firstAttempt $firstDigest --after $nextAttempt $nextDigest
+```
+
+Read `added`, `removed` and `reordered` together. The order check considers
+only cases present in both attempts. A rename counts as a removal and an
+addition. `lost_passes` includes removed passing cases. A lost observation
+means the earlier case called the target and that call was no longer
+confirmed for the same case. A removed test or interrupted observation
+can also cause this.
+
+Each entry in `changes` counts a transition in the JUnit outcome, pytest
+call phase and target observation, in that order. For example,
+`failure/failed/observed -> skipped/no_call/unknown` means the failing
+test now skips before its body runs. The command returns zero when both
+inventories were verified, even if the comparison reveals a regression.
+It omits case names and logs. Keep these diagnostics on the controller.
+
 ## Seal and grade the final tested file
 
 This controller procedure is for custodians of the original 12 follow-up
@@ -202,8 +226,11 @@ python tools/grade_testeval_workspace.py verify --packet $packet --assets $asset
     --output $output --check $receiptDigest
 ```
 
-An exit code of zero means the measurements completed and the two reference
-statuses agreed. A failed test can meet both conditions. A missing stage or
-disagreement returns `complete: false` and a nonzero exit code. Invalid
-evidence returns `ok: false`. These checks cannot prove a worker stopped,
-followed the intended interaction sequence or improved because of a skill.
+An exit code of zero means all measurements completed and both reference
+runs agreed on status, ordered case identities, outcomes and pytest call
+phases. A failed test can meet those conditions. Timings and diagnostic
+text can differ. The private grader lacks the public target-call observer,
+so agreement cannot establish that the test exercised the method.
+A missing stage or disagreement returns `complete: false` and a nonzero exit
+code. Invalid evidence returns `ok: false`. These checks cannot prove a worker
+stopped, followed the intended interaction sequence or improved because of a skill.

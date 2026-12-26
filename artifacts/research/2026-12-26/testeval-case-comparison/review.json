@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-26",
+  "previous_revision": "42be7dc20f00591e3ff61673c07cabb3cbaf3b8d",
+  "source_records": [
+    {
+      "path": "docs/development-status.md",
+      "sha256": "de377a7042b7bcc3488d0a660dfc0bf5e4b4a9cb5fcf0b5a0ce552bee54abf0d"
+    },
+    {
+      "path": "docs/testeval-reference-feedback.md",
+      "sha256": "c4e1ceda5f7ae911e37ced61e71811f8390cb6bc4f0d50422f117454ccc7e951"
+    },
+    {
+      "path": "tests/test_grade_testeval_workspace.py",
+      "sha256": "d2faee02c5ab1d9f641ddea0cbf6d3ea567e8e73e3493a3b3fc6aff44c753871"
+    },
+    {
+      "path": "tests/test_testeval_workspace.py",
+      "sha256": "045940f12c2c0bb1887a40fbc3ce1f4731927721615abf9573afa6ea45eb1ccf"
+    },
+    {
+      "path": "tests/test_validate_testeval_calibration.py",
+      "sha256": "89fd222e3d368560c64307c3a80cc8d4fcd98df8541867a3b31f076e51540bf7"
+    },
+    {
+      "path": "tools/grade_testeval_workspace.py",
+      "sha256": "b1ecff876b9fcc32ba530a6b1535ba409877120befb2650386765f61a8561b38"
+    },
+    {
+      "path": "tools/observe_testeval_reference.py",
+      "sha256": "edcd333bd38fa7c332f789e6f1dd04b60a76ec72733291f1f05397cab3601b81"
+    },
+    {
+      "path": "tools/testeval_workspace.py",
+      "sha256": "a7e639b6abf7831f02e685ae1693fee31cd28d754708e999971ae2b25bfc3eeb"
+    },
+    {
+      "path": "tools/validate_testeval_calibration.py",
+      "sha256": "9f4389fc9c6e3e4371bd53b22b82e8a2940592b32691bc9bf845fff9c010d70a"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Controller checks on the exposed TestEval follow-up cohort. The six scripted attempts on task 1582 are diagnostic controls. They cannot establish a model effect, prove worker isolation or qualify a release.",
+  "checks": [
+    "Before the change, substituting a different passing test in every private run left the grade complete. The same test now records disagreement. Controller tests also reject changes in case order and failing identity while allowing different timings.",
+    "Replayed all 12 previously sealed workspace receipts from their original digests. The four deliberately failed attempts stayed failed and the four uncalled attempts remained distinguishable from passes that called the target. All four revisions changed one observed failure to an observed pass with no case removed.",
+    "Ran six public attempts in isolation. The first combined an observed failure, an observed pass and an unobserved pass. Sealed and graded it using the publisher, the independent reference and two altered programs. All four grading stages produced measurements.",
+    "Compared the five subsequent reports against the first. Moving the failure, reversing the first two cases, swapping target observations on the passing cases and replacing a passing case preserved aggregate feedback. The final control skipped the failing case before its body ran.",
+    "Verified closure of all ten runtime leases. All 208 native process receipts recorded zero remaining job processes after cleanup. The 287 focused tests passed on Windows and Linux. Eight type-check configurations covered 546 files."
+  ],
+  "earlier_replay": {
+    "sealed": 12,
+    "corrected": 4,
+    "failed": 4,
+    "uncalled": 4
+  },
+  "comparisons": {
+    "moved": {
+      "before": 3,
+      "after": 3,
+      "added": 0,
+      "removed": 0,
+      "reordered": false,
+      "lost_passes": 1,
+      "lost_observed_calls": 0,
+      "changes": {
+        "failure/failed/observed -> passed/passed/observed": 1,
+        "passed/passed/observed -> failure/failed/observed": 1
+      }
+    },
+    "reorder": {
+      "before": 3,
+      "after": 3,
+      "added": 0,
+      "removed": 0,
+      "reordered": true,
+      "lost_passes": 0,
+      "lost_observed_calls": 0,
+      "changes": {}
+    },
+    "lost": {
+      "before": 3,
+      "after": 3,
+      "added": 0,
+      "removed": 0,
+      "reordered": false,
+      "lost_passes": 0,
+      "lost_observed_calls": 1,
+      "changes": {
+        "passed/passed/observed -> passed/passed/unobserved": 1,
+        "passed/passed/unobserved -> passed/passed/observed": 1
+      }
+    },
+    "replace": {
+      "before": 3,
+      "after": 3,
+      "added": 1,
+      "removed": 1,
+      "reordered": false,
+      "lost_passes": 1,
+      "lost_observed_calls": 1,
+      "changes": {
+        "absent -> passed/passed/observed": 1,
+        "passed/passed/observed -> absent": 1
+      }
+    },
+    "skipped": {
+      "before": 3,
+      "after": 3,
+      "added": 0,
+      "removed": 0,
+      "reordered": false,
+      "lost_passes": 0,
+      "lost_observed_calls": 1,
+      "changes": {
+        "failure/failed/observed -> skipped/no_call/unknown": 1
+      }
+    }
+  },
+  "closed_leases": 10,
+  "native_process_receipts": 208
+}
