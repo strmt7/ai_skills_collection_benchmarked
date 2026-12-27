@@ -51,9 +51,7 @@
         "sha256": "3242a3b7f850ed467d8f95b5081b54d54f1d7ae7f2c223746b88ce8260afa725"
       },
       "sources": [
-        "benchmarks/component-controls/native-testing/run_native.py",
         "benchmarks/component-controls/native-testing/source.json",
-        "benchmarks/component-controls/native-testing/result.json",
         "docs/research-native-testing-contracts.md",
         "included/repaired/skills/address-sanitizer-current/references/qualification.md",
         "included/repaired/skills/fuzzing-dictionary-current/references/qualification.md"
@@ -4839,13 +4837,9 @@
         "benchmarks/component-controls/backend/README.md",
         "benchmarks/component-controls/backend/environment.json",
         "benchmarks/component-controls/backend/native/go-version.stdout.log",
-        "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
         "benchmarks/component-controls/backend/native/node-version.stdout.log",
-        "benchmarks/component-controls/backend/native/source-go.stdout.log",
         "benchmarks/component-controls/backend/prepare_backend.py",
-        "benchmarks/component-controls/backend/result.json",
         "benchmarks/component-controls/backend/run_backend_native.py",
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
         "tests/test_backend_control_evidence.py"
       ]
     },
@@ -5612,7 +5606,6 @@
         "artifacts/research/2026-12-27/issue-reproduction/README.md",
         "artifacts/research/2026-12-27/issue-reproduction/observations.json",
         "artifacts/research/2026-12-27/issue-reproduction/plan.json",
-        "docs/development-status.md",
         "tests/test_replay_muse_examples.py",
         "tools/_muse_examples.py",
         "tools/replay_muse_examples.py"
@@ -5629,13 +5622,52 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "docs/installation.md",
-        "docs/skill-effectiveness.md",
         "included/improved/skills/tdd-workflow-current/NOTICE.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "included/improved/skills/tdd-workflow-current/references/actions.json",
         "tests/test_installed_search.py"
       ]
+    },
+    {
+      "id": "windows-capture",
+      "review": {
+        "path": "artifacts/research/2026-12-27/windows-capture/review.json",
+        "sha256": "6937da74283bed511ec7f485e46ef1ee03adfcdd09369ea67b6b3c92e99e3b56"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/windows-capture/README.md",
+        "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+        "benchmarks/component-controls/backend/native/source-go.stdout.log",
+        "benchmarks/component-controls/backend/result.json",
+        "benchmarks/component-controls/native-testing/result.json",
+        "benchmarks/component-controls/native-testing/run_native.py",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+        "tests/test_native_component_paths.py",
+        "tests/test_windows_owned_python.py",
+        "tools/_windows_owned_python.py"
+      ]
+    },
+    {
+      "id": "muse-review",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-review/review.json",
+        "sha256": "602bc092d594ae1d84ca516a083ec52332cff491898496d5a7185bce343f3a65"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/muse-review/README.md",
+        "artifacts/research/2026-12-27/muse-review/final-checks.json",
+        "artifacts/research/2026-12-27/muse-review/observations.json",
+        "artifacts/research/2026-12-27/muse-review/summary.json",
+        "benchmarks/agent-effectiveness/development/muse-review/README.md",
+        "benchmarks/agent-effectiveness/development/muse-review/inputs.json",
+        "docs/development-status.md",
+        "docs/skill-effectiveness.md",
+        "tests/test_muse_review.py",
+        "tests/test_report_muse_review.py",
+        "tools/muse_review.py",
+        "tools/report_muse_review.py"
+      ]
     }
   ],
-  "history_sha256": "f0c7a487067f4989c22fba7e15033b7dfd336cac26d811241c42aec638612ef4"
+  "history_sha256": "4e118a382a67686e22be7bac14fba7de1f5af813d7b8c4cc376489bd41017f92"
 }

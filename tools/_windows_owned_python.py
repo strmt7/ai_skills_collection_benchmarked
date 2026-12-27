@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ctypes
+import os
 import subprocess
 import sys
 import time
@@ -110,6 +111,12 @@ def run_python(
         raise ValueError("native Python process controls require Windows")
     if Path(interpreter).resolve() != Path(sys.executable).resolve():
         raise ValueError("owned controls require the current admitted interpreter")
+
+    def over_limit() -> bool:
+        # Windows duplicates the file handles into the child. Even tell() can
+        # rewind a concurrent writer. Inspect lengths without touching either cursor.
+        return os.fstat(stdout.fileno()).st_size + os.fstat(stderr.fileno()).st_size > output_limit
+
     kernel = ctypes.WinDLL("kernel32", use_last_error=True)
     create = kernel.CreateJobObjectW
     create.argtypes, create.restype = (ctypes.c_void_p, wintypes.LPCWSTR), wintypes.HANDLE
@@ -164,13 +171,10 @@ def run_python(
             if time.monotonic() - started > timeout:
                 reason = "timeout"
                 break
-            if stdout.tell() + stderr.tell() > output_limit:
+            if over_limit():
                 reason = "output_limit"
                 break
             time.sleep(0.02)
-        if stdout.tell() + stderr.tell() > output_limit:
-            reason = "output_limit"
-        exit_code = child.returncode if reason is None else (124 if reason == "timeout" else 125)
         if not terminate(job, 124 if reason else 0):
             raise ctypes.WinError(ctypes.get_last_error())
         deadline = time.monotonic() + 5
@@ -183,10 +187,13 @@ def run_python(
             if time.monotonic() > deadline:
                 raise RuntimeError("owned interpreter descendants did not terminate")
             time.sleep(0.02)
-        child.wait(timeout=5)
-        if exit_code is None:
-            raise RuntimeError("owned interpreter exited without a native status")
-        return int(exit_code), {
+        exit_code = child.wait(timeout=5)
+        # Descendants may still have written after the last poll of the parent.
+        if over_limit():
+            reason = "output_limit"
+        if reason is not None:
+            exit_code = 124 if reason == "timeout" else 125
+        return exit_code, {
             "windows_job": True,
             "real_interpreter_gated_before_site": True,
             "kill_on_close": True,

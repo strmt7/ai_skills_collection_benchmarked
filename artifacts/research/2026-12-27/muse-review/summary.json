@@ -1,0 +1,70 @@
+{
+  "scope": "exposed_common_draft_review",
+  "primary": "submitted_and_publisher_resolved",
+  "observations_sha256": "f7479637307ee8306265460fcd5ef2de479fe2c2a8b46862c94af7de8b7707ce",
+  "plan_sha256": "2d96fccbba76cd74e7055785ab40b8190bbdb50edce5760e71894b40f9272b15",
+  "assigned": 4,
+  "held": 6,
+  "outcomes": {
+    "wins": 0,
+    "losses": 0,
+    "ties": 4,
+    "unresolved": 0,
+    "default": 1,
+    "collection": 1,
+    "measured_pairs": 4,
+    "percent": {
+      "default": 25.0,
+      "collection": 25.0
+    },
+    "delta_pp": 0.0,
+    "possible_full_delta_pp": [
+      0.0,
+      0.0
+    ],
+    "possible_full_percent": {
+      "default": [
+        25.0,
+        25.0
+      ],
+      "collection": [
+        25.0,
+        25.0
+      ]
+    }
+  },
+  "diagnostics": {
+    "default": {
+      "submitted": 3,
+      "no_submission": 1,
+      "unresolved": 0,
+      "kept": 0,
+      "regressions": 0,
+      "truncated": 1,
+      "same_patch": 0,
+      "cached_requests": 3,
+      "prompt_tokens": 65382,
+      "generated_tokens": 15600,
+      "native_verdicts": 3,
+      "previously_passing": 321,
+      "skipped": 0,
+      "nonzero_test_exit": 2
+    },
+    "collection": {
+      "submitted": 3,
+      "no_submission": 1,
+      "unresolved": 0,
+      "kept": 2,
+      "regressions": 0,
+      "truncated": 1,
+      "same_patch": 2,
+      "cached_requests": 1,
+      "prompt_tokens": 67118,
+      "generated_tokens": 14199,
+      "native_verdicts": 3,
+      "previously_passing": 321,
+      "skipped": 0,
+      "nonzero_test_exit": 2
+    }
+  }
+}

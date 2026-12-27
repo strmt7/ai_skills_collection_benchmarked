@@ -76,6 +76,18 @@ def provision(archive: Path, destination: Path, source: dict[str, Any]) -> Path:
     return compiler
 
 
+def recorded_command(args: list[str], compiler: Path, workspace: Path) -> list[str]:
+    """Describe the executable without publishing the private installation or work directory."""
+    executable = Path(args[0])
+    if executable == compiler:
+        name = "<compiler>"
+    elif executable.parent == workspace:
+        name = f"<workspace>/{executable.name}"
+    else:
+        raise ValueError("Unexpected native executable")
+    return [name, *args[1:]]
+
+
 def execute(compiler: Path, workspace: Path, output: Path, source: dict[str, Any]) -> dict[str, Any]:
     snapshot = inputs()
     sys.path.insert(0, str(ROOT / "tools"))
@@ -133,7 +145,7 @@ def execute(compiler: Path, workspace: Path, output: Path, source: dict[str, Any
         controls.append(
             {
                 "label": label,
-                "arguments": ["<compiler>" if a == str(compiler) else a for a in args],
+                "arguments": recorded_command(args, compiler, workspace),
                 "exit_code": code,
                 "expected_zero_exit": zero,
                 "required_diagnostics": list(required),
@@ -235,6 +247,9 @@ def check() -> int:
         or not all(row["passed"] for row in recorded["controls"])
     ):
         raise ValueError("Published native component evidence is incomplete")
+    allowed = {"<compiler>", "<workspace>/allocation-boundary.exe", "<workspace>/dictionary-loader.exe"}
+    if any(row["arguments"][0] not in allowed for row in recorded["controls"]):
+        raise ValueError("Published native commands must use portable executable names")
     print(json.dumps({"errors": [], "controls": 11, "agent_performance_claim": False}))
     return 0
 

@@ -1,0 +1,82 @@
+{
+  "php-cs-fixer__php-cs-fixer-7523": {
+    "first": "default",
+    "base_review_sha256": "58db766a40091ebc70c7032b164e911569a3fbb605e17fe62be3a08e83d0b3c8",
+    "draft": {
+      "files_sha256": "86c3f7960ae799f50cf647a9877c3ea5f59c262b7761980ee5dbee6c9c0ddaaa",
+      "patch_sha256": "b00ce32d4050070406b41d3edc4705f1eab657b09016ae6a24ed6356eba14d71",
+      "runner_sha256": "01d745bb03ad870405a98aca40ff4c045880f6de381ed1b71b1c577df83f302f",
+      "sources": [
+        "src/Fixer/Operator/BinaryOperatorSpacesFixer.php"
+      ]
+    },
+    "files": {
+      "navigation": "761318a2dce522fb85fc2053617b41fa5d56d268425263bcb57fb06a985a8676",
+      "draft": "04b3964190289ea63578031f48accd14ce35fd975a0beb99eb641b65c9f9ffbb",
+      "project_unchanged": "f3ac267613169e882a5096ed96dca4deca0984e31f7c93745b6be4f4c2ceaa41",
+      "project_edited": "f3ac267613169e882a5096ed96dca4deca0984e31f7c93745b6be4f4c2ceaa41",
+      "public_unchanged": "92b771be77ed518e4e559b5eaef831be295eababb4624c6fc025a16fe5802f79",
+      "public_edited": "92b771be77ed518e4e559b5eaef831be295eababb4624c6fc025a16fe5802f79"
+    }
+  },
+  "php-cs-fixer__php-cs-fixer-7998": {
+    "first": "collection",
+    "base_review_sha256": "465f9b07ec5574e416d5c6fb8e031aea8906bc0816cd9b56fe4cc8e8e32c7a96",
+    "draft": {
+      "files_sha256": "858b5066b27a489ac2cae444e9eca97cd6123ad080b57cb1bc2a5bfb16d7d610",
+      "patch_sha256": "d6ec01745f766fc9f3a05e58253fb15f5d3751fd719a739d5545005e1f88c65e",
+      "runner_sha256": "51f5961c0857ddc2e967e120a4fd3093fed01dbc9037a0961262d46365c80094",
+      "sources": [
+        "src/Fixer/Casing/ConstantCaseFixer.php"
+      ]
+    },
+    "files": {
+      "navigation": "cbb43c477aff02588cc7596cb44d4a15db3a96c163f48bad1be408d2b98d11b5",
+      "draft": "9f33c10710aed5b1362817810a060b7b067994e0499e9b8ed90c113eabfead3a",
+      "project_unchanged": "557ec451c57d35075f7027ebba9a27afa5bc7ea182d92956f3fc1ec70c3d3647",
+      "project_edited": "557ec451c57d35075f7027ebba9a27afa5bc7ea182d92956f3fc1ec70c3d3647",
+      "public_unchanged": "8401c1dce5f84cc5196c114aca6fba09eae5ee1b26df32f972325b9dd7b20b64",
+      "public_edited": "932261d8c5e065dabb19665c06a078f501c51b542cc580ed733df4642611b05d"
+    }
+  },
+  "php-cs-fixer__php-cs-fixer-8064": {
+    "first": "default",
+    "base_review_sha256": "c6f272b56f6e4acee448e0048fcdd80cd537c9425e994128db2f0883053178f8",
+    "draft": {
+      "files_sha256": "d5305eb75dfe063f348dc4c219b095ba5cef784a70351686c041ce385d43dff8",
+      "patch_sha256": "c335180964de7f9fb9ea4f5a21c03edda27ed937616a7c4da11174d31ee566ea",
+      "runner_sha256": "573bc1dd3739d2895a8b0396d5e7c590f2e7686b5b052bce1976666f5d45bc9a",
+      "sources": [
+        "src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php"
+      ]
+    },
+    "files": {
+      "navigation": "871e54c95cf670a8ec91750d6e2d55d6081351e2780d186ff3c0100251c426df",
+      "draft": "1207600b13b9185ac707d0a1521e06578d8a7b3ad9b7c9e2bc2d36fc443ae4db",
+      "project_unchanged": "2b0e24f2a31cff9b7060d77c1138f76a93598ae6d37b7d670faf2d9db1cc7b3c",
+      "project_edited": "0300746cd9d6c09eb6c4ac22a013f7702a5e204cee8d080de0cde6d7577599e5",
+      "public_unchanged": "f7305ea9b46afc0040c58ede44debb402bec2b00a2b7f38b4d8dfbf4ae4e50f5",
+      "public_edited": "d8070395bb1079837dbb92dce4cd2e2c8abe6cfbedecba042e03b0040a44bc35"
+    }
+  },
+  "php-cs-fixer__php-cs-fixer-8075": {
+    "first": "collection",
+    "base_review_sha256": "896a94d52165670a465712e264e8036ef319e0b85fbc98206d2d398fae3be7ce",
+    "draft": {
+      "files_sha256": "035ff203fc871bc4dc35bb45b8494f86cacb6329f1b5f42fb7a94daaf8fe0758",
+      "patch_sha256": "429a20bd7809728421ace30f350370ecdbe07267af5c153a0fb2510040c6600b",
+      "runner_sha256": "edcdbb6b707a74bd352a565c3b9d9e0b88fb9ebe81b1a43037e1d1b37b1c9d8a",
+      "sources": [
+        "src/Fixer/PhpUnit/PhpUnitAttributesFixer.php"
+      ]
+    },
+    "files": {
+      "navigation": "f82f4ec924eab087d942114e696a667c0b35846d35042ab6061d1e19782a4d4f",
+      "draft": "e603dcef04dacb906ffd911bfb8c10ffa4333a67bf746bb4af39fa23e6119754",
+      "project_unchanged": "a584588f0cb3bf6351055e579686dd9b48f5ea355a3504653d1134572f083987",
+      "project_edited": "33ba809756a156d5dd659cd2905882f4756f9997afcc9b2df4e5347e17c227ae",
+      "public_unchanged": "f883a41311ff1c9d2e890183ee2113ec13dfa6f094b2e170c6932d83a708c795",
+      "public_edited": "84365ba4a696fb615a3b2ac62ef0cfbb09fe21543c67b0eaca2c7d4997f3a23b"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "65860e4986a087f6d83d36bd74a422894a3b9a67",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-review/README.md",
+      "sha256": "92ada9f39600ff2b9fc1656d639409cf958ebf1fb28e4b15f8a04e035f62509a"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-review/final-checks.json",
+      "sha256": "610b7f69cb8b108292edcf9dfa435bee1319aaeae4834ae6822eaf17cb835a8a"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-review/observations.json",
+      "sha256": "2ee2a071a808c51c5f02999809459d1e5cf0f409901f54eec429a4ad14d2ef76"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-review/summary.json",
+      "sha256": "93c317667ced3b1668941e3ebbe39b726c01bb3da1ffec0bd49c02b0306f9fa8"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-review/README.md",
+      "sha256": "6892da52aa4fc1e6951bd380c4a67a4747c70bd7a8e878eca8c728767af0c791"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-review/inputs.json",
+      "sha256": "1696a2be2aa6e2a280e718d95c476894df7bcb186374e2bf647ccce0399e1734"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "bbac3a90b6f3d0d0c8077a0269cbf2b85ddac6cc3dafa587c1499e9d7a3c1b14"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "02a2e4bbc41fb8b8cff8baaabfd597ff24ac14b88a909cfcefde909a270218f7"
+    },
+    {
+      "path": "tests/test_muse_review.py",
+      "sha256": "7fbc69abf89163014d1224ebbfebb251f53547045d86845cf484ba2b04579766"
+    },
+    {
+      "path": "tests/test_report_muse_review.py",
+      "sha256": "5644331c26d9fd8f764a40136ef1fcbfcffe920d9a0c8d761dbd5fc75274c2d3"
+    },
+    {
+      "path": "tools/muse_review.py",
+      "sha256": "468bfd8863a1187526fce784c6e7985f23b4462539fd09fd04cb209c36a17f74"
+    },
+    {
+      "path": "tools/report_muse_review.py",
+      "sha256": "48edc8388dca01483f494feed6b6b4e4536e194d0f85698f5f7e6cbbfe344c38"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 9,
+  "scope": "Development comparison on four exposed SWE-bench Multilingual issues. One readiness request and eight isolated reviews of common drafts. No new confirmation tasks.",
+  "checks": [
+    "Bound the original unguided drafts and both sources of test feedback before inference. Removing the guide restored all four baseline requests byte for byte. Removing the public outcomes restored all four ordinary feedback hashes. Verified readiness, deployment consistency, distinct responses, serial intervals and one answer per assignment. Four requests reported cached input. No server reset was verified.",
+    "Neutral edits reproduced publisher failures. Invalid edits produced no submissions. Verified the publisher reference and grader controls. Two independent executions of the captured answers agreed on every submitted byte, rejection, test status and grade. Only reported elapsed times differed in the six submission logs.",
+    "Both conditions solved one of four issues. Both truncated answers on the fourth issue failed the edit format and stayed in the denominator. The public summary and a separate private replay of the plan, audit and grading reproduced the paired totals. Missing-outcome bounds matched exhaustive completions of all 81 two-pair patterns.",
+    "Retested all six final edits twice. All 26 supplemental logs matched across runs. All six passed ordinary tests, four passed public examples and two resolved the issue. Verified 104 control and grading process receipts and 72 supplemental receipts. No owned containers remained.",
+    "936 affected tests passed on Windows. Linux passed 923 and skipped 13 Windows-specific cases. Eight Python files passed Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_muse_review.py",
+      "sha256": "7fbc69abf89163014d1224ebbfebb251f53547045d86845cf484ba2b04579766",
+      "first_line": 1,
+      "last_line": 140
+    },
+    {
+      "path": "tests/test_report_muse_review.py",
+      "sha256": "5644331c26d9fd8f764a40136ef1fcbfcffe920d9a0c8d761dbd5fc75274c2d3",
+      "first_line": 1,
+      "last_line": 156
+    },
+    {
+      "path": "tools/muse_review.py",
+      "sha256": "468bfd8863a1187526fce784c6e7985f23b4462539fd09fd04cb209c36a17f74",
+      "first_line": 1,
+      "last_line": 250
+    },
+    {
+      "path": "tools/report_muse_review.py",
+      "sha256": "48edc8388dca01483f494feed6b6b4e4536e194d0f85698f5f7e6cbbfe344c38",
+      "first_line": 1,
+      "last_line": 139
+    }
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2602.07900",
+      "native_result_sha256": "9c0bbd1c78ba8e5bf453caac1ee017b02472db28489c1731252e7108d7005faf"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2612.41320",
+      "native_result_sha256": "0bdbba04accc5de67b19526e6eb4e747471c015e7a41589cabf92eadb8530d72"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.05197",
+      "native_result_sha256": "3eb0dd90adb468890813a6788a0413caf9af4e7f1294a680398f1d27e1c5878c"
+    }
+  ]
+}

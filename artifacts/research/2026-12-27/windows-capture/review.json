@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "65860e4986a087f6d83d36bd74a422894a3b9a67",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/windows-capture/README.md",
+      "sha256": "378a223e74e185a4802f4eb7b666f59662d794f45ed830fcd9fa1f6577dd43eb"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+      "sha256": "ef99169f8e65bb8dee6c93f5321069866d75f600fd917e32faf4a1c286fdb867"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/native/source-go.stdout.log",
+      "sha256": "764d3cbd3e22b8ddea1ae09e1ba4896f0882c7030ca25109d5c894c63225d9ae"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/result.json",
+      "sha256": "3a46f3098705b47f15dc5397132b632ce2b3a3ce7f361a319b27570641442bb8"
+    },
+    {
+      "path": "benchmarks/component-controls/native-testing/result.json",
+      "sha256": "5dabdb118ae1170469fa8739687f6efed9dbdc9393f22d2438131b2e3864dff3"
+    },
+    {
+      "path": "benchmarks/component-controls/native-testing/run_native.py",
+      "sha256": "01a22ce672b6f435a3bff3f82ca2e039c136395e9024ecff7886b8f9f84b6411"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+      "sha256": "f6ced4c9410391a851722149dafa3389f03d6b75af010c1cf8d4dff4c4a152cc"
+    },
+    {
+      "path": "tests/test_native_component_paths.py",
+      "sha256": "26247c9833e31cc871e317d7050c065a94c14744a4d6de63aa5fec7d06ac1ee5"
+    },
+    {
+      "path": "tests/test_windows_owned_python.py",
+      "sha256": "1a523b3ee73286d6bd704838dbe411fc0823636219b9f7acc72e99aa1484051c"
+    },
+    {
+      "path": "tools/_windows_owned_python.py",
+      "sha256": "ec9c62de4d985f478ada9390066dc9d3911824e04281e380010d6e488c8c2757"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Preserve complete process output while monitoring Windows job limits. Fixed component controls only.",
+  "checks": [
+    "Verified the hosted backend artifact digest. The source Go log contained a partial exit message. The parser still rejects malformed JSON. Two regression tests failed on the previous runner. All six process controls passed after the change.",
+    "Compared both versions at the original 20 ms polling interval. The previous runner lost bytes in all four trials. All four updated captures matched the full 1,426,000 bytes. Active process counts returned to zero.",
+    "Verified the pinned Node, npm, Go and LLVM cohort. npm ci, ls and audit passed. Both backend runs preserved all 44 Node and Go outcomes. Only the changed input digest failed the first comparison. The second matched the updated evidence. Both native runs passed all 11 controls. Live Python 3.11 to 3.14 runs preserved the output and detected excess bytes after a rewind. Verified the portable command labels and raw log digests.",
+    "936 affected tests passed on Windows. Linux passed 923 and skipped 13 Windows-specific cases. Eight Python files passed Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "benchmarks/component-controls/native-testing/run_native.py",
+      "sha256": "01a22ce672b6f435a3bff3f82ca2e039c136395e9024ecff7886b8f9f84b6411",
+      "first_line": 1,
+      "last_line": 290
+    },
+    {
+      "path": "tests/test_native_component_paths.py",
+      "sha256": "26247c9833e31cc871e317d7050c065a94c14744a4d6de63aa5fec7d06ac1ee5",
+      "first_line": 1,
+      "last_line": 36
+    },
+    {
+      "path": "tests/test_windows_owned_python.py",
+      "sha256": "1a523b3ee73286d6bd704838dbe411fc0823636219b9f7acc72e99aa1484051c",
+      "first_line": 1,
+      "last_line": 94
+    },
+    {
+      "path": "tools/_windows_owned_python.py",
+      "sha256": "ec9c62de4d985f478ada9390066dc9d3911824e04281e380010d6e488c8c2757",
+      "first_line": 1,
+      "last_line": 208
+    }
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfilepointerex",
+      "native_result_sha256": "b8fdbc105cd19c4b9897435cebc4be464e6d39a867544f3f8a364e8a61874b3d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.python.org/3/library/os.html",
+      "native_result_sha256": "0ef17632992f9c280fb2bcc6e0d4d25ab29bd09afeffcb2375375a8b7500a48d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-duplicatehandle",
+      "native_result_sha256": "483fb3ab09e57738b2ebeefda90c3ca0fd206374322ebb25472bad0289845e49"
+    }
+  ]
+}

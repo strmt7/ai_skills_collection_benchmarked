@@ -106,7 +106,7 @@
     "included/improved/skills/backend-patterns-current/references/boundaries.ts": "5b35c0dbfcb17c26b55954ef7753da946bb09b56bc2f1b36cbaedb50c3431bb9",
     "included/improved/skills/repository-conventions-current/SKILL.md": "d73bb686455ab25fe451a9a46dd32dc9669a9a926bba328bc33b1e224739d253",
     "included/improved/skills/repository-conventions-current/provenance/original-SKILL.md": "f3d3984ea3d05a632379408dfe91974ab0c7d890e0a86115650b48b47274cbfc",
-    "tools/_windows_owned_python.py": "acf5b4e2d94758065cef125e5d6386ff741fe75e80bde2e66e0e67ac5e4a2651"
+    "tools/_windows_owned_python.py": "ec9c62de4d985f478ada9390066dc9d3911824e04281e380010d6e488c8c2757"
   },
   "measurement_kind": "component_contract_controls",
   "native_sha256": {
@@ -119,7 +119,7 @@
     "maintained-go-vet.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "maintained-go-vet.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "maintained-go.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "maintained-go.stdout.log": "1006ac1702a8474257b698c45c8963d6a1e14ce9d4fa0a57cd6d3c8db202d4c8",
+    "maintained-go.stdout.log": "ef99169f8e65bb8dee6c93f5321069866d75f600fd917e32faf4a1c286fdb867",
     "maintained-node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "maintained-node.stdout.log": "5ad140b413919903fed7fb63b18a737ecca1ff6a560d5f0a95218d193ff02749",
     "node-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -130,7 +130,7 @@
     "source-compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "source-compile.stdout.log": "4733550ede1adebf5b37f7db3153b370a4945c2afccec0b6297bad815416d8f0",
     "source-go.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "source-go.stdout.log": "969cccb15c46c6476ea1dbb7cdcb72b8cc7fe790e6626948c07722d682ca4f39",
+    "source-go.stdout.log": "764d3cbd3e22b8ddea1ae09e1ba4896f0882c7030ca25109d5c894c63225d9ae",
     "source-node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "source-node.stdout.log": "e08e0b9231318bbd7b74deb6f0a011564539f3a3ed785c8cf2f173456a994c1f"
   }

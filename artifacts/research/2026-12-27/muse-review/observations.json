@@ -1,0 +1,222 @@
+{
+  "isolation": {
+    "readiness_cached_tokens": 30,
+    "records_sha256": "3db4ba49f4b59c10c9f3bf1522d4a91d40197ec162a437aa3d274c9efb478e74",
+    "server_reset_verified": false,
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "generated_tokens": 3847,
+        "prompt_tokens": 15580,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "generated_tokens": 3080,
+        "prompt_tokens": 16014,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "generated_tokens": 3080,
+        "prompt_tokens": 16833,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "generated_tokens": 3675,
+        "prompt_tokens": 16399,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "generated_tokens": 3982,
+        "prompt_tokens": 17381,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "generated_tokens": 3943,
+        "prompt_tokens": 17815,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "generated_tokens": 4096,
+        "prompt_tokens": 16456,
+        "truncated": true
+      },
+      {
+        "cached_tokens": 0,
+        "generated_tokens": 4096,
+        "prompt_tokens": 16022,
+        "truncated": true
+      }
+    ]
+  },
+  "plan_sha256": "2d96fccbba76cd74e7055785ab40b8190bbdb50edce5760e71894b40f9272b15",
+  "results": {
+    "php-cs-fixer__php-cs-fixer-7523": {
+      "collection": {
+        "edited_files": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "kept": true,
+        "native": {
+          "case_status_sha256": "b928049e5b6ad5e7c1a697ed1fbe7a9db5d8bdde73746d3f879fb8144a95d760",
+          "executed": 237,
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "resolved": false,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 236
+          },
+          "test_exit": 1
+        },
+        "patch_sha256": "b00ce32d4050070406b41d3edc4705f1eab657b09016ae6a24ed6356eba14d71",
+        "preservation_cases": {
+          "PASSED": 236
+        },
+        "submitted": true
+      },
+      "default": {
+        "edited_files": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "kept": false,
+        "native": {
+          "case_status_sha256": "b928049e5b6ad5e7c1a697ed1fbe7a9db5d8bdde73746d3f879fb8144a95d760",
+          "executed": 237,
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "resolved": false,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 236
+          },
+          "test_exit": 1
+        },
+        "patch_sha256": "9d27a2548860cfdb9fbd2fb86d2dfe39a59db6b4e5ef6ff26d9a3d78386c3f3e",
+        "preservation_cases": {
+          "PASSED": 236
+        },
+        "submitted": true
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-7998": {
+      "collection": {
+        "edited_files": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "kept": true,
+        "native": {
+          "case_status_sha256": "9e7b8f1bf8f22f3b1cef38361f915e2240bdef3f40807469752dacb1569dff08",
+          "executed": 69,
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "resolved": false,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 68
+          },
+          "test_exit": 1
+        },
+        "patch_sha256": "d6ec01745f766fc9f3a05e58253fb15f5d3751fd719a739d5545005e1f88c65e",
+        "preservation_cases": {
+          "PASSED": 68
+        },
+        "submitted": true
+      },
+      "default": {
+        "edited_files": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "kept": false,
+        "native": {
+          "case_status_sha256": "9e7b8f1bf8f22f3b1cef38361f915e2240bdef3f40807469752dacb1569dff08",
+          "executed": 69,
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "resolved": false,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 68
+          },
+          "test_exit": 1
+        },
+        "patch_sha256": "4f9f5251909ad992c59678f4f1fbfe860689c1a9e3964aff4f7b9f5a1795ded2",
+        "preservation_cases": {
+          "PASSED": 68
+        },
+        "submitted": true
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8064": {
+      "collection": {
+        "edited_files": 1,
+        "fix_cases": {
+          "PASSED": 1
+        },
+        "kept": false,
+        "native": {
+          "case_status_sha256": "ddf31968c06b20e4dfcb472d367fa2f32362f204284c0729f1ba8992c655304a",
+          "executed": 18,
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "resolved": true,
+          "statuses": {
+            "PASSED": 18
+          },
+          "test_exit": 0
+        },
+        "patch_sha256": "36d82a86caea8af7f415e7c9aa68823c47ecd3324686828d9cabab19c82f916e",
+        "preservation_cases": {
+          "PASSED": 17
+        },
+        "submitted": true
+      },
+      "default": {
+        "edited_files": 1,
+        "fix_cases": {
+          "PASSED": 1
+        },
+        "kept": false,
+        "native": {
+          "case_status_sha256": "ddf31968c06b20e4dfcb472d367fa2f32362f204284c0729f1ba8992c655304a",
+          "executed": 18,
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "resolved": true,
+          "statuses": {
+            "PASSED": 18
+          },
+          "test_exit": 0
+        },
+        "patch_sha256": "40c1028e1e04142f71bd5482587dd635a3a0e5635cfed6924c2c9f9ae3dc94c1",
+        "preservation_cases": {
+          "PASSED": 17
+        },
+        "submitted": true
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8075": {
+      "collection": {
+        "kept": false,
+        "native": null,
+        "reason": "format",
+        "submitted": false
+      },
+      "default": {
+        "kept": false,
+        "native": null,
+        "reason": "format",
+        "submitted": false
+      }
+    }
+  }
+}

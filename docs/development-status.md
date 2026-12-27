@@ -77,11 +77,17 @@ A [separate reproduction](../artifacts/research/2026-12-27/issue-reproduction/RE
 caught two failed final repairs that passed ordinary tests. A third
 failure passed both checks. Independent grading remains essential.
 
-Before fresh inference, qualify a review that gives both conditions
-the same access to public examples and ordinary tests. Preserve the
-original review as a control. Keep publisher inputs out of that path.
-Recheck changed final edits. Verify test selection separately for
-each new project.
+A [review of the same four drafts](../artifacts/research/2026-12-27/muse-review/README.md)
+gave both conditions identical ordinary test and public example feedback.
+Both solved 1/4. Guided Muse kept two drafts that failed grading.
+Unguided revisions on both also failed. Both answers on the remaining
+unsolved issue hit the output limit. Keep the guide experimental.
+
+Before another comparison, qualify each new project's test selection,
+failure reproduction and edit format. Verify the review can distinguish
+a known failure from missing evidence. Freeze the delivery method and
+budget for both conditions. Use fresh tasks for transfer and reserve
+the confirmation set. Keep publisher inputs separate from review.
 Earlier deployments below cannot serve as Muse baselines.
 
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)
@@ -172,15 +178,13 @@ cannot silently repair submissions or change the scoring rules.
 
 ## Current position
 
-On [e1033cb1](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e1033cb173c13692db9941604d95641edbfc49b7),
-seven of ten push workflows passed, including
-[offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52131514771).
-Its stable action check and coverage job passed. The optional latest
-compatible dependency job was skipped. Three gates failed on this commit.
+At [65860e49](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/65860e4986a087f6d83d36bd74a422894a3b9a67)
+six of ten push workflows passed. Four failed.
 
-- [pip-audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52131514842) reported one advisory in one locked package.
-- [Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52131514761) failed during Git history scanning.
-- [CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52131514765) failed its open alert budget.
+- [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52158923650/job/161287053123) stopped on malformed Windows Go output. The [capture fix](../artifacts/research/2026-12-27/windows-capture/README.md) preserved all outcomes in two local backend replays. Verify the hosted job on the new revision.
+- [pip-audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52158923749/job/161286995031) reported Pillow 13.0.0. On December 27 the [PyPI record](https://pypi.org/pypi/pillow/json) still listed no fixed version. See [dependency maintenance](#p7-dependency-and-workflow-maintenance).
+- [Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52158923751/job/161286994453) failed during Git history scanning.
+- [CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52158923703/job/161289146087) failed its open alert budget.
 
 Keep the gates enabled and the remediation hold in place. Recheck all
 applicable jobs against the release candidate. An earlier workflow pass

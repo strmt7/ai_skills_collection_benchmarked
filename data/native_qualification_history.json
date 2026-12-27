@@ -54,6 +54,7 @@
         "tools/_trial_workspace_changes.py",
         "tools/_windows_appcontainer.py",
         "tools/_windows_directory_reader.py",
+        "tools/_windows_owned_python.py",
         "tools/_windows_storage_budget.py",
         "tools/_windows_trial_process.py",
         "tools/check_native_trial_readiness.py",
@@ -93,6 +94,7 @@
         "tools/_trial_workspace_changes.py",
         "tools/_windows_appcontainer.py",
         "tools/_windows_directory_reader.py",
+        "tools/_windows_owned_python.py",
         "tools/_windows_storage_budget.py",
         "tools/_windows_trial_process.py",
         "tools/check_native_trial_readiness.py",
@@ -985,6 +987,7 @@
       "superseded_sources": [
         ".github/workflows/appcontainer-controls.yml",
         "tools/_trial_context.py",
+        "tools/_windows_owned_python.py",
         "tools/_windows_trial_process.py",
         "tools/qualify_trial_profile_cleanup.py"
       ]
@@ -3409,6 +3412,7 @@
         ".github/workflows/appcontainer-controls.yml",
         "tests/test_trial_context.py",
         "tools/_trial_context.py",
+        "tools/_windows_owned_python.py",
         "tools/_windows_trial_process.py",
         "tools/qualify_trial_profile_cleanup.py"
       ]
@@ -4082,7 +4086,8 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
-        "included/improved/skills/webapp-testing-current/SKILL.md"
+        "included/improved/skills/webapp-testing-current/SKILL.md",
+        "tools/_windows_owned_python.py"
       ]
     },
     {
@@ -7121,6 +7126,7 @@
         "toolchains/bootstrap/codex.json",
         "tools/_trial_context.py",
         "tools/_trial_rpc.py",
+        "tools/_windows_owned_python.py",
         "tools/qualify_skill_inventory.py",
         "tools/qualify_trial_context.py"
       ]
@@ -8700,7 +8706,11 @@
         "sha256": "a83e1382062bba8e01c7dddd4073f1638e7efd368246a91f037047506d8ef10f"
       },
       "superseded_sources": [
-        ".github/workflows/offline-validation.yml"
+        ".github/workflows/offline-validation.yml",
+        "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+        "benchmarks/component-controls/backend/native/source-go.stdout.log",
+        "benchmarks/component-controls/backend/result.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json"
       ]
     },
     {
@@ -8924,6 +8934,28 @@
       "review": {
         "path": "artifacts/research/2026-12-27/issue-reproduction/review.json",
         "sha256": "dbfae59d85e57038bb76ae8a5355c0ebf02a69f65079215bd48e04d1517c2a92"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/skill-effectiveness.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-11-17/llvm-toolchain-refresh/review.json",
+        "sha256": "3242a3b7f850ed467d8f95b5081b54d54f1d7ae7f2c223746b88ce8260afa725"
+      },
+      "superseded_sources": [
+        "benchmarks/component-controls/native-testing/result.json",
+        "benchmarks/component-controls/native-testing/run_native.py",
+        "data/improved_skills_manifest.json",
+        "tools/_windows_owned_python.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/existing-test-repair/review.json",
+        "sha256": "2fae743b6348b4a8699aa829d546abb0b7808361a734bccf1d6e31ff28a6861f"
       },
       "superseded_sources": [
         "docs/skill-effectiveness.md"

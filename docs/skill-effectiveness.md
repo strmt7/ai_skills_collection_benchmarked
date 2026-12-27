@@ -175,10 +175,19 @@ on the fourth. Describe the operation narrowly and inspect the match.
 
 The [test-driven guide](../included/improved/skills/tdd-workflow-current/SKILL.md)
 already asks for these checks. A text change cannot grant execution.
-Give both conditions equivalent feedback before review and repeat
-the checks when the final edit changes. Keep the independent evaluation
-separate. A model that sees feedback may behave differently. These
-offline replays cannot predict the direction or size of that effect.
+In a [paired review](../artifacts/research/2026-12-27/muse-review/README.md)
+both conditions saw the same original draft, ordinary test results and
+public issue outcomes. Each solved 1/4. The guided reviewer kept two
+drafts. One still exhibited the reported failure. The other passed
+both checks but failed an independent case. Rewriting both drafts
+without guidance also failed. Both reviewers solved the third issue.
+On the fourth both reached the token limit without an applicable edit.
+
+Separate these problems in future trials. Record whether the reviewer
+acted on an observed failure, whether the proposed edit applied and
+whether independent tests passed. Recheck the delivered bytes even
+when a draft passed. Give both conditions the same tools and budget.
+The comparison cannot establish whether feedback itself helped.
 
 ### Does search surface the assigned Python guide?
 
