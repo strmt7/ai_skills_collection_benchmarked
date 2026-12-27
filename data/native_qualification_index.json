@@ -5501,7 +5501,6 @@
         "sha256": "7b3bb0155367302a1e7b3477e0d6a3839d8d07b9e9204e2a6ec8ab20b5576872"
       },
       "sources": [
-        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "artifacts/research/2026-12-27/skill-actions/observations.json",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
@@ -5526,12 +5525,7 @@
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "included/improved/skills/tdd-workflow-current/references/actions.json",
         "tests/test_improved_skills.py",
-        "tests/test_installed_search.py",
-        "tests/test_package_ranking.py",
-        "tests/test_package_skills.py",
-        "tools/_installed_search.py",
         "tools/_overlay_inventory.py",
-        "tools/_package_library.py",
         "tools/validate_improved_skills.py"
       ]
     },
@@ -5553,8 +5547,6 @@
         "benchmarks/agent-effectiveness/development/muse-lookup/plans.json",
         "docs/development-history.md",
         "docs/improvement-plan.md",
-        "docs/installation.md",
-        "docs/muse-lookup.md",
         "docs/skill-effectiveness.md",
         "tests/test_muse_lookup.py",
         "tests/test_muse_lookup_evidence.py",
@@ -5580,7 +5572,29 @@
         "tools/capture_muse_submissions.py",
         "tools/report_muse_lookup.py"
       ]
+    },
+    {
+      "id": "skill-routing",
+      "review": {
+        "path": "artifacts/research/2026-12-27/skill-routing/review.json",
+        "sha256": "51836a6c07a90f2a61a7f12182b6ac01831e62a77070634ce7ae24e7729fcf0b"
+      },
+      "sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "artifacts/research/2026-12-27/skill-routing/README.md",
+        "artifacts/research/2026-12-27/skill-routing/pairs.txt",
+        "artifacts/research/2026-12-27/skill-routing/scores.json",
+        "artifacts/research/2026-12-27/skill-routing/study.md",
+        "artifacts/research/2026-12-27/skill-routing/verify.py",
+        "docs/installation.md",
+        "docs/muse-lookup.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
+      ]
     }
   ],
-  "history_sha256": "a7199e612951f914b78656c7c6817e80ca4da1d1059746b26dc552fbd81c024b"
+  "history_sha256": "62bfd7a2dbf9205ead45bba89cae800853df52e320bd4d8dd4df438d0e5a81c4"
 }

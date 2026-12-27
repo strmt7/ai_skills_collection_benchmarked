@@ -1802,7 +1802,12 @@ def test_action_search_in_verified_installation(published_source, tmp_path, manu
     assert query("--task", "maintained")["matches"]
     limited = query("--task", "maintained", "--can", "read-code")
     assert not limited["matches"]
-    complete = query("--task", "maintained", "--can", "read-code", "--can", "run-tests")
+    assert query("--task", "maintained", "--can", "read-code", "--recommend")["decision"] == "unavailable"
+    args = ("--task", "maintained", "--can", "read-code", "--can", "run-tests")
+    complete = query(*args)
+    expected = {**complete, "decision": "unavailable" if manual else "candidate"}
+    assert query(*args, "--recommend") == expected
+    assert query(*args, "--recommend", "--limit", "1") == expected
     if manual:
         assert complete["availability"]["manual_only"] == 1 and not complete["matches"]
     else:
@@ -1810,19 +1815,28 @@ def test_action_search_in_verified_installation(published_source, tmp_path, manu
         assert complete["matches"][0]["procedures"] == ["check"]
 
 
-def test_previous_varied_library_retains_its_search_instructions(published_source, tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    ("build", "instructions", "unsupported"),
+    [
+        (library_layout._VARIED_SEARCH, library_layout.VARIED_INSTRUCTIONS, "--can"),
+        (library_layout._ACTIONS_SEARCH, library_layout.ACTIONS_INSTRUCTIONS, "--recommend"),
+    ],
+)
+def test_previous_library_retains_its_search_instructions(
+    published_source, tmp_path, monkeypatch, build, instructions, unsupported
+):
     launcher = "tools/_installed_search.py"
-    source = b"# historical varied launcher fixture\n"
+    source = b"# historical launcher fixture\n"
     (published_source / launcher).write_bytes(source)
     _commit_fixture_paths(published_source, [launcher])
-    monkeypatch.setitem(library_layout._VARIED_SEARCH, "library/find/__main__.py", hashlib.sha256(source).hexdigest())
-    path = tmp_path / "varied.zip"
+    monkeypatch.setitem(build, "library/find/__main__.py", hashlib.sha256(source).hexdigest())
+    path = tmp_path / "previous.zip"
     package_skills.export(published_source, None, path, library=True)
     root = tmp_path / "previous"
     package_skills.extract(path, root)
     package_skills.verify(path, installed=root, rebuild_from=published_source)
-    assert (root / library_layout.ROUTER).read_bytes() == library_layout.VARIED_INSTRUCTIONS.encode()
-    assert "--can" not in (root / "README.md").read_text(encoding="utf-8")
+    assert (root / library_layout.ROUTER).read_bytes() == instructions.encode()
+    assert unsupported not in (root / "README.md").read_text(encoding="utf-8")
 
 
 def test_router_keeps_discovery_paths_within_context_budget():

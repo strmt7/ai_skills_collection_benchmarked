@@ -64,6 +64,9 @@ model behavior and cannot replace the primary outcome.
 
 ## Reproduce the comparison
 
+For private replay use the [controller revision that reproduced both captures](https://github.com/strmt7/ai_skills_collection_benchmarked/tree/072a25700b5e597892e9a5b6abe8a5d9fdacc202).
+Later library launchers support additional options and fail the frozen
+byte comparison. Keep the original search command unchanged.
 Use the [qualified publisher environment](muse-transfer.md#replay-privately).
 Rebuild the library from [the frozen package revision](https://github.com/strmt7/ai_skills_collection_benchmarked/tree/e1033cb173c13692db9941604d95641edbfc49b7)
 using the [maintained library instructions](installation.md).

@@ -111,6 +111,76 @@ def test_action_filter_excludes_manual_and_undeclared_guides_before_diversificat
         lookup.search(tmp_path, "example-alpha", exact=True, limit=1, can=["read-code"])
 
 
+def first_result(root: Path, query: str, *, restrict: bool = True, recommend: bool = False) -> dict[str, Any]:
+    return lookup.search(
+        root,
+        query,
+        exact=False,
+        limit=1,
+        explain=True,
+        details=True,
+        can=["read-code"] if restrict else None,
+        recommend=recommend,
+    )
+
+
+def test_recommendation_returns_only_the_available_winner(tmp_path, library):
+    for name in ("alpha", "beta"):
+        declare_actions(tmp_path, library, name, {"review": ["read-code"], "check": ["run-tests"]})
+    save(tmp_path, library)
+    ordinary = first_result(tmp_path, "shared beta")
+    assert ordinary["more"] and "decision" not in ordinary
+    result = first_result(tmp_path, "shared beta", recommend=True)
+    assert result == {**ordinary, "more": False, "decision": "candidate"}
+    (winner,) = result["matches"]
+    assert winner["id"] == "example-beta" and winner["procedures"] == ["review"]
+    assert winner["overlap"]["scope"] == 2
+
+
+@pytest.mark.parametrize("reason", ["manual_only", "missing_actions", "undeclared"])
+def test_recommendation_does_not_promote_a_weaker_match(tmp_path, library, reason):
+    declare_actions(tmp_path, library, "alpha", {"read": ["read-code"]})
+    if reason == "manual_only":
+        declare_actions(tmp_path, library, "beta", {"read": ["read-code"]})
+        install_record(
+            tmp_path, library, library["skills"][1]["entrypoint"], b"---\ndisable-model-invocation: true\n---\n"
+        )
+    elif reason == "missing_actions":
+        declare_actions(tmp_path, library, "beta", {"test": ["run-tests"]})
+    save(tmp_path, library)
+    query = "beta shared"
+    assert first_result(tmp_path, query, restrict=False)["matches"][0]["id"] == "example-beta"
+    ordinary = first_result(tmp_path, query)
+    assert ordinary["matches"][0]["id"] == "example-alpha"
+    result = first_result(tmp_path, query, recommend=True)
+    assert result == {"availability": ordinary["availability"], "decision": "unavailable", "matches": [], "more": False}
+    assert result["availability"][reason]
+    (tmp_path / library["skills"][1]["maintained_entrypoint"]).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        first_result(tmp_path, query, recommend=True)
+
+
+@pytest.mark.parametrize(("text", "reason"), [("hiddenbeta", "no_scope"), ("unrelated", "no_match")])
+def test_recommendation_requires_scope_overlap(tmp_path, library, text, reason):
+    for name in ("alpha", "beta", "gamma", "delta"):
+        declare_actions(tmp_path, library, name, {"review": ["read-code"]})
+    save(tmp_path, library)
+    result = lookup.search(tmp_path, text, exact=False, limit=1, can=["read-code"], recommend=True)
+    assert result["decision"] == reason and not result["matches"] and not result["more"]
+
+
+@pytest.mark.parametrize("flags", ["--varied", "--distinct", "--focused", "--limit 2", "--offset 0", "--limit 0"])
+def test_recommendation_rejects_list_options_before_io(capsys, flags):
+    assert lookup.main(["--recommend", "--can", "read-code", "--task", "lookup", *flags.split()]) == 2
+    assert "--recommend" in json.loads(capsys.readouterr().err)["error"]
+
+
+def test_recommendation_requires_a_task_and_explicit_actions(capsys):
+    for args in (["--task", "lookup"], ["--id", "example-alpha", "--can", "read-code"]):
+        assert lookup.main(["--recommend", *args]) == 2
+        assert "--recommend" in json.loads(capsys.readouterr().err)["error"]
+
+
 def test_action_filter_has_no_implicit_fallback_or_probe(tmp_path, library, monkeypatch, capsys):
     save(tmp_path, library)
     monkeypatch.setattr(lookup, "__file__", str(tmp_path / "library/find/__main__.py"))
@@ -361,6 +431,35 @@ def test_refuse_duplicate_json_and_over_budget_reads(tmp_path, library, monkeypa
 def test_bad_arguments_refused_before_file_access(tmp_path, query, limit):
     with pytest.raises(ValueError, match="4096"):
         lookup.search(tmp_path, query, exact=False, limit=limit)
+
+
+def test_eligibility_study_preserves_conditions_and_charges_misses():
+    root = Path(__file__).resolve().parents[1]
+    study = runpy.run_path(str(root / "artifacts/research/2026-12-27/skill-routing/verify.py"))
+    scores = study["verify"]()
+    for panel in scores.values():
+        combined = panel["all"]
+        assert combined["conditions"] == panel["available"]["conditions"] + panel["unavailable"]["conditions"]
+        for method in ("filtered", "recommend"):
+            assert sum(combined[method].values()) == combined["conditions"]
+            assert panel["unavailable"][method]["hits"] == 0
+        assert combined["filtered"]["hits"] - combined["recommend"]["hits"] == combined["losses"] - combined["gains"]
+    example = study["summarize"](["+HX-UU", "+UH+HX", "+HB-UX"])["both"]
+    assert example["all"]["losses"] == 3 and example["all"]["gains"] == 1
+    assert example["all"]["filtered"] == {"hits": 3, "unjudged": 3, "abstained": 0}
+    assert example["all"]["recommend"] == {"hits": 1, "unjudged": 1, "abstained": 4}
+    assert example["break_even"] == 1
+
+
+@pytest.mark.parametrize(
+    ("pair", "labels", "hit"),
+    [("+HH", 1, 1), ("-HH+UX", 1, 1), ("+HU-UU", 1, 0), ("+UX+UH", 1, 1), ("+HH-UX", 1, 0), ("+UX-UU", 1, 1)],
+)
+def test_eligibility_study_rejects_impossible_pairs(pair, labels, hit):
+    root = Path(__file__).resolve().parents[1]
+    study = runpy.run_path(str(root / "artifacts/research/2026-12-27/skill-routing/verify.py"))
+    with pytest.raises(ValueError):
+        study["validate"](pair, (labels, 0, hit))
 
 
 def test_focused_study_recognizes_only_replayed_launchers(monkeypatch):

@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "072a25700b5e597892e9a5b6abe8a5d9fdacc202",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "97596416a98dc5eff4796f16765e5fef47da12affac6abcea5c9316d4a95b794"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/skill-routing/README.md",
+      "sha256": "f4e0b024ac0a8608dd941c59892f194ab417004deaeed9f4aa721f114cb213ef"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/skill-routing/pairs.txt",
+      "sha256": "85b0f5fe4b90d572cd4c96f4455efedf0e49d16e07350448ef6c8a6284a60c6c"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/skill-routing/scores.json",
+      "sha256": "192a2c999f8b857c2faead8a88ec461e79f62c044d7d2946770a53421ca2e2c0"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/skill-routing/study.md",
+      "sha256": "5acf4481cd46532fd234e0da649be03c58a4d389bd8ccef2fd44b8d841a47c05"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/skill-routing/verify.py",
+      "sha256": "789f564faeb3961ed5ebbfed8ef0c5b349adfdc5ad6792becbeef05493b6a30f"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "d39220a9b3f8e970864b653585ca7bc72e1230c12b74e9d4941dae5696409182"
+    },
+    {
+      "path": "docs/muse-lookup.md",
+      "sha256": "3cbd82dcc3014bed29ed0386aa03add05025b9948c7fb7f42b78aa59f9fb5e53"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "51447add83b02e0912068c333b47fde208e3a595df74bc4271dda6f00c75bc3c"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "5055f0bf7e098dcbdccc36b1865216303a24d47ad43968a0094516adbc326faa"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "f51d1b9ef7efaf73733546c2df735787f99af25a477504aeb266f05f1e22cb98"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "dfc8d8ba003e1921bc501c03e1b2809a3e52251e47f0c3c69f06f0d2901ad50c"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "9fd918a9f572ae8b702e90e544f5a0ca51b5246e1a261ec4de3baae99cbd07c4"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Optional single-candidate lookup in maintained libraries with explicit actions. Paired external retrieval diagnostics only. No new model requests or efficacy claims.",
+  "checks": [
+    "Verified the previous private comparison before changing the launcher. Checked the public result again after the change. The original controller revision remains required for raw evidence.",
+    "Rebuilt the earlier 128-guide installation from its pinned source and checked the new search against its installed content. Replayed 60 standalone math requests and four project issues. Ordinary filtering returned the one eligible procedure on all 64. The optional rule declined all 64. All six declared guide names produced candidates when every action was available.",
+    "Checked all 256 action sets internally against the six declared guides. Unfiltered name queries picked each expected guide. The eligibility decision retained 256 matches and declined 1,280 across these combinations.",
+    "Verified the 128-guide layout in a temporary Git tree. Checked extracted installations including manual-only skills, missing requirements, digest changes, older launchers, unsupported flags, empty results and selected procedures.",
+    "Replayed the earlier focused rankings byte for byte and verified the varied search comparison against its pinned training inputs. Rebuilt all 16,384 availability outcomes on Windows and Linux for 8,192 external training requests. Counted 1,120 lost labeled hits and 12 gains. A missing label does not establish irrelevance.",
+    "1,481 affected tests passed and two skipped on Windows. All 1,483 passed on Linux. Seven Python files passed Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "artifacts/research/2026-12-27/skill-routing/verify.py",
+      "sha256": "789f564faeb3961ed5ebbfed8ef0c5b349adfdc5ad6792becbeef05493b6a30f",
+      "first_line": 1,
+      "last_line": 179
+    },
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "97596416a98dc5eff4796f16765e5fef47da12affac6abcea5c9316d4a95b794",
+      "first_line": 17,
+      "last_line": 63
+    },
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "97596416a98dc5eff4796f16765e5fef47da12affac6abcea5c9316d4a95b794",
+      "first_line": 125,
+      "last_line": 148
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "dfc8d8ba003e1921bc501c03e1b2809a3e52251e47f0c3c69f06f0d2901ad50c",
+      "first_line": 7,
+      "last_line": 15
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "dfc8d8ba003e1921bc501c03e1b2809a3e52251e47f0c3c69f06f0d2901ad50c",
+      "first_line": 237,
+      "last_line": 435
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "9fd918a9f572ae8b702e90e544f5a0ca51b5246e1a261ec4de3baae99cbd07c4",
+      "first_line": 44,
+      "last_line": 59
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "9fd918a9f572ae8b702e90e544f5a0ca51b5246e1a261ec4de3baae99cbd07c4",
+      "first_line": 110,
+      "last_line": 130
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "9fd918a9f572ae8b702e90e544f5a0ca51b5246e1a261ec4de3baae99cbd07c4",
+      "first_line": 426,
+      "last_line": 463
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "9fd918a9f572ae8b702e90e544f5a0ca51b5246e1a261ec4de3baae99cbd07c4",
+      "first_line": 478,
+      "last_line": 493
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "9fd918a9f572ae8b702e90e544f5a0ca51b5246e1a261ec4de3baae99cbd07c4",
+      "first_line": 516,
+      "last_line": 520
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "9fd918a9f572ae8b702e90e544f5a0ca51b5246e1a261ec4de3baae99cbd07c4",
+      "first_line": 569,
+      "last_line": 575
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "51447add83b02e0912068c333b47fde208e3a595df74bc4271dda6f00c75bc3c",
+      "first_line": 114,
+      "last_line": 178
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "51447add83b02e0912068c333b47fde208e3a595df74bc4271dda6f00c75bc3c",
+      "first_line": 436,
+      "last_line": 461
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "f51d1b9ef7efaf73733546c2df735787f99af25a477504aeb266f05f1e22cb98",
+      "first_line": 1772,
+      "last_line": 1840
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "5055f0bf7e098dcbdccc36b1865216303a24d47ad43968a0094516adbc326faa",
+      "first_line": 134,
+      "last_line": 169
+    }
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/skill-creation/optimizing-descriptions",
+      "native_result_sha256": "869ead59e7fa7fc712c2d9be8b37e7ba8416e4503d7a6258cc87a8a2a9062127"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/skill-creation/evaluating-skills",
+      "native_result_sha256": "d018900e961185f2e30d4c98eca13ee6eb575be683959c49dd7fa2e433a31732"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2605.05726",
+      "native_result_sha256": "c890d34c5219fabaf915774e4e3a86db8ca489ced031cf95e898a0bfcb752de8"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2602.12670",
+      "native_result_sha256": "074caa3643d48c2d1f1817dfffd56be1c6e803c6df6e42997755621857fa29e3"
+    }
+  ]
+}

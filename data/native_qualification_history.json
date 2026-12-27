@@ -8861,8 +8861,14 @@
         "sha256": "7b3bb0155367302a1e7b3477e0d6a3839d8d07b9e9204e2a6ec8ab20b5576872"
       },
       "superseded_sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "docs/installation.md",
-        "docs/skill-effectiveness.md"
+        "docs/skill-effectiveness.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     },
     {
@@ -8872,7 +8878,9 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "docs/installation.md",
         "docs/muse-benchmarks.md",
+        "docs/muse-lookup.md",
         "tools/_muse_lookup_evidence.py",
         "tools/report_muse_lookup.py"
       ]

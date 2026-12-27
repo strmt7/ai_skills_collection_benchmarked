@@ -434,6 +434,19 @@ only a source search guide met the action filter. It appeared even on
 standalone math questions. The first result alone is a poor trigger for
 automatic use.
 
+If you prefer no suggestion to a substitute, check `--help` for
+`--recommend`. Add it to the example above to consider only the best
+match across the whole maintained library. It must have an eligible
+procedure and share a normalized task word with its name or description.
+The program reads all guides before deciding, even those it cannot offer.
+
+`decision` is `candidate` for one result. Otherwise the list is empty
+with `no_match` (no matching words), `unavailable` (no eligible procedure
+for the first result) or `no_scope` (matched only in instructions).
+You can add `--details` or `--explain`. For paging, alternative matches
+or other filters, omit `--recommend`. In an [external retrieval study](../artifacts/research/2026-12-27/skill-routing/README.md)
+this option also skipped useful guides.
+
 #### Compare the suggestions
 
 Task search ranks the selected skills using their names, descriptions and

@@ -27,7 +27,7 @@ def replay(data, output):
     original = v["outcomes"](folder / "hits.tsv")
     require(v["file_digest"](folder / "hits.tsv") == report["hits_sha256"], "prior evidence")
     require([k[:16] for k in queries] == list(original), "order")
-    terms = set()
+    terms: set[str | tuple[str, str]] = set()
     for query in queries.values():
         words = r._tokens(query)
         terms.update(words)
@@ -51,7 +51,7 @@ def replay(data, output):
         if num % 1024 == 0:
             print("ranked", num, flush=True)
     del index
-    truth = {key: set() for key in queries}
+    truth: dict[str, set[str]] = {key: set() for key in queries}
     for row in v["records"](data, "qrels", inputs):
         key = v["digest"](row["query_id"])
         if key in truth:
@@ -138,6 +138,7 @@ def verify():
         "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84",
         "df9d983e40e04bc3089616927282c4007673b1cc5a5d6f4c68383e1ce2db2181",
         "cd0233730e31aa9912a13e5d4263c8b9f1ccdf3b7ced7bff80915a6b36d56272",
+        "dfc8d8ba003e1921bc501c03e1b2809a3e52251e47f0c3c69f06f0d2901ad50c",
     }
     require(result["files"].pop(launcher) in builds, "Unverified search launcher")
     require(json.dumps(result, sort_keys=True) == json.dumps(expected, sort_keys=True), "Retrieval evidence changed")

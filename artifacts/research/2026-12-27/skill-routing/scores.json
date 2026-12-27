@@ -1,0 +1,146 @@
+{
+  "first": {
+    "all": {
+      "conditions": 8192,
+      "filtered": {
+        "hits": 4081,
+        "unjudged": 4111,
+        "abstained": 0
+      },
+      "recommend": {
+        "hits": 3507,
+        "unjudged": 562,
+        "abstained": 4123
+      },
+      "gains": 8,
+      "losses": 582
+    },
+    "available": {
+      "conditions": 5831,
+      "filtered": {
+        "hits": 4081,
+        "unjudged": 1750,
+        "abstained": 0
+      },
+      "recommend": {
+        "hits": 3507,
+        "unjudged": 392,
+        "abstained": 1932
+      },
+      "gains": 8,
+      "losses": 582
+    },
+    "unavailable": {
+      "conditions": 2361,
+      "filtered": {
+        "hits": 0,
+        "unjudged": 2361,
+        "abstained": 0
+      },
+      "recommend": {
+        "hits": 0,
+        "unjudged": 170,
+        "abstained": 2191
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "break_even": 0.161736
+  },
+  "second": {
+    "all": {
+      "conditions": 8192,
+      "filtered": {
+        "hits": 3994,
+        "unjudged": 4198,
+        "abstained": 0
+      },
+      "recommend": {
+        "hits": 3460,
+        "unjudged": 608,
+        "abstained": 4124
+      },
+      "gains": 4,
+      "losses": 538
+    },
+    "available": {
+      "conditions": 5832,
+      "filtered": {
+        "hits": 3994,
+        "unjudged": 1838,
+        "abstained": 0
+      },
+      "recommend": {
+        "hits": 3460,
+        "unjudged": 426,
+        "abstained": 1946
+      },
+      "gains": 4,
+      "losses": 538
+    },
+    "unavailable": {
+      "conditions": 2360,
+      "filtered": {
+        "hits": 0,
+        "unjudged": 2360,
+        "abstained": 0
+      },
+      "recommend": {
+        "hits": 0,
+        "unjudged": 182,
+        "abstained": 2178
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "break_even": 0.148747
+  },
+  "both": {
+    "all": {
+      "conditions": 16384,
+      "filtered": {
+        "hits": 8075,
+        "unjudged": 8309,
+        "abstained": 0
+      },
+      "recommend": {
+        "hits": 6967,
+        "unjudged": 1170,
+        "abstained": 8247
+      },
+      "gains": 12,
+      "losses": 1120
+    },
+    "available": {
+      "conditions": 11663,
+      "filtered": {
+        "hits": 8075,
+        "unjudged": 3588,
+        "abstained": 0
+      },
+      "recommend": {
+        "hits": 6967,
+        "unjudged": 818,
+        "abstained": 3878
+      },
+      "gains": 12,
+      "losses": 1120
+    },
+    "unavailable": {
+      "conditions": 4721,
+      "filtered": {
+        "hits": 0,
+        "unjudged": 4721,
+        "abstained": 0
+      },
+      "recommend": {
+        "hits": 0,
+        "unjudged": 352,
+        "abstained": 4369
+      },
+      "gains": 0,
+      "losses": 0
+    },
+    "break_even": 0.155204
+  }
+}

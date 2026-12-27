@@ -42,7 +42,7 @@ ROUTING_VERSION = 3
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "cd0233730e31aa9912a13e5d4263c8b9f1ccdf3b7ced7bff80915a6b36d56272",
+        "dfc8d8ba003e1921bc501c03e1b2809a3e52251e47f0c3c69f06f0d2901ad50c",
     ),
     "tools/_package_ranking.py": (
         "library/find/_package_ranking.py",
@@ -52,6 +52,10 @@ SEARCH_FILES = {
 
 # Preserve complete version 3 builds. The single-request launcher works
 # with both the original single-request ranker and its phrase-aware successor.
+_ACTIONS_SEARCH = {
+    "library/find/__main__.py": "cd0233730e31aa9912a13e5d4263c8b9f1ccdf3b7ced7bff80915a6b36d56272",
+    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+}
 _VARIED_SEARCH = {
     "library/find/__main__.py": "df9d983e40e04bc3089616927282c4007673b1cc5a5d6f4c68383e1ce2db2181",
     "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
@@ -105,6 +109,7 @@ class SearchVersion(Enum):
     PAGED = "paged"
     VARIED = "varied"
     ACTIONS = "actions"
+    RECOMMEND = "recommend"
 
 
 def verify_search_program(files: dict[str, Any]) -> SearchVersion:
@@ -117,6 +122,8 @@ def verify_search_program(files: dict[str, Any]) -> SearchVersion:
             raise ValueError(f"Package library search program differs: {path}")
         observed[path] = record.get("sha256")
     if observed == current:
+        return SearchVersion.RECOMMEND
+    if observed == _ACTIONS_SEARCH:
         return SearchVersion.ACTIONS
     if observed == _VARIED_SEARCH:
         return SearchVersion.VARIED
@@ -416,6 +423,45 @@ Check [limits](../../../docs/benchmark-results.md). Honor
 Open a relevant guide before acting. Verify results. Skip it if none fits.
 """
 
+RECOMMEND_HELP = """
+### When you would rather skip a suggestion
+
+Add `--recommend` to a maintained task search with `--can`. This checks
+the whole library first. It offers at most one candidate and never
+substitutes a lower match. It can miss useful alternatives.
+
+- `candidate` means the first result has an available procedure and a
+  normalized task word in its name or description. Read it to check fit.
+- `no_match` means the search found no matching words.
+- `unavailable` means the first result has no eligible procedure.
+- `no_scope` means the first result matched only in its instructions.
+
+Only `candidate` returns a guide. Use `--details` or `--explain` for more
+context. For a list, paging or other filters, omit `--recommend`.
+"""
+
+RECOMMEND_INSTRUCTIONS = """---
+name: skill-library
+description: Find installed skills by task, name or ID.
+---
+
+[Agent tools](../../../docs/agent-tools.md) are optional.
+Open `../../../library/skills/<name>/SKILL.md`, browse the [index](../../../library/index.md)
+or run from [root](../../../README.md):
+
+`python -I -B library/find --task "task"` or `--id ID`.
+
+Start with unfiltered results. Use `--offset 3` for more, `--details` for IDs, `--explain` for overlap,
+`--distinct` for copies or `--varied` for several goals. A nonempty filtered list can omit
+the right guide with `--focused`.
+In maintained libraries repeat `--can` for available actions. Coverage is partial.
+Add `--recommend` to skip substitutes.
+
+Check [limits](../../../docs/benchmark-results.md). Honor
+`disable-model-invocation: true` unless the user explicitly requests that skill.
+Read a relevant guide first. Skip if none fits. Verify results.
+"""
+
 
 class LegacyRouter(Enum):
     """Earlier router instructions paired with their original search programs."""
@@ -433,14 +479,16 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
     """Rebuild the help shipped with each verified launcher."""
     details = LOOKUP_HELP + DETAILS_HELP
     overlap = details + OVERLAP_HELP
+    varied = overlap + FOCUSED_HELP + PAGING_HELP + VARIED_HELP
     return {
         SearchVersion.PREVIEW: LOOKUP_HELP,
         SearchVersion.DETAILS: details,
         SearchVersion.OVERLAP: overlap,
         SearchVersion.FOCUSED: overlap + (PREVIOUS_FOCUSED_HELP if legacy is LegacyRouter.FIRST else FOCUSED_HELP),
         SearchVersion.PAGED: overlap + FOCUSED_HELP + PAGING_HELP,
-        SearchVersion.VARIED: overlap + FOCUSED_HELP + PAGING_HELP + VARIED_HELP,
-        SearchVersion.ACTIONS: overlap + FOCUSED_HELP + PAGING_HELP + VARIED_HELP + ACTIONS_HELP,
+        SearchVersion.VARIED: varied,
+        SearchVersion.ACTIONS: varied + ACTIONS_HELP,
+        SearchVersion.RECOMMEND: varied + ACTIONS_HELP + RECOMMEND_HELP,
     }[search]
 
 
@@ -468,7 +516,7 @@ def directory(
     skills: list[dict[str, Any]],
     *,
     version: int = ROUTING_VERSION,
-    search: SearchVersion = SearchVersion.ACTIONS,
+    search: SearchVersion = SearchVersion.RECOMMEND,
     legacy: LegacyRouter | None = None,
 ) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
@@ -521,6 +569,7 @@ def directory(
             else INSTRUCTIONS,
             SearchVersion.VARIED: VARIED_INSTRUCTIONS,
             SearchVersion.ACTIONS: ACTIONS_INSTRUCTIONS,
+            SearchVersion.RECOMMEND: RECOMMEND_INSTRUCTIONS,
         }[search]
         files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else instructions).encode()
         files.update(_name_index(pages))

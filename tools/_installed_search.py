@@ -7,7 +7,7 @@ import hashlib
 import json
 import re
 import sys
-from collections.abc import Iterable, Iterator
+from collections.abc import Collection, Iterable, Iterator
 from itertools import pairwise
 from pathlib import Path
 from typing import Any
@@ -237,7 +237,7 @@ def procedures(raw: bytes) -> dict[str, list[str]]:
 def eligible(
     root: Path, manifest: dict[str, Any], rows: dict[str, dict[str, str]], available: set[str]
 ) -> tuple[dict[str, list[str]], dict[str, int]]:
-    """Filter before ranking. Never infer permissions or available tools from the host."""
+    """Identify usable procedures. Never infer permissions or available tools from the host."""
     if manifest["variant"] != "maintained":
         raise ValueError("--can requires a maintained library")
     allowed: dict[str, list[str]] = {}
@@ -262,6 +262,17 @@ def eligible(
     return allowed, counts
 
 
+def recommendation(best: str | None, allowed: Collection[str], scope: int) -> str:
+    """Consider only the unfiltered winner. Never promote a substitute."""
+    if best is None:
+        return "no_match"
+    if best not in allowed:
+        return "unavailable"
+    if not scope:
+        return "no_scope"
+    return "candidate"
+
+
 def search(
     root: Path,
     query: str,
@@ -275,9 +286,12 @@ def search(
     varied: bool = False,
     distinct: bool = False,
     can: Iterable[str] | None = None,
+    recommend: bool = False,
 ) -> dict[str, Any]:
     """Return a short list of entrypoints. An unknown ID never falls back to ranking."""
     available = None if can is None else set(can)
+    if recommend and (exact or not available or offset is not None or varied or focused or distinct or limit != 1):
+        raise ValueError("--recommend requires --task, --can and a single result without paging or other filters")
     if available is not None and (exact or not available or not available <= ACTIONS):
         raise ValueError("--can requires --task and known actions")
     if offset is not None and (exact or offset < 0):
@@ -307,7 +321,8 @@ def search(
     usable: dict[str, list[str]] = {}
     if available is not None:
         usable, excluded = eligible(root, manifest, rows, available)
-        rows = {key: rows[key] for key in usable}
+        if not recommend:
+            rows = {key: rows[key] for key in usable}
         result["availability"] = {"eligible": len(usable), **excluded}
     start = offset or 0
     end = start + limit
@@ -328,8 +343,13 @@ def search(
                 digests = {key: digests[key] + ":" + ",".join(usable[key]) for key in keys}
             groups = instruction_groups(keys, digests)
             keys = list(groups)
-        if explain and not focused:
+        if (explain or recommend) and not focused:
             overlap = batch.explain(0, keys[start:end])
+        if recommend:
+            best = keys[0] if keys else None
+            decision = recommendation(best, usable, overlap[best]["scope"] if best is not None else 0)
+            result["decision"] = decision
+            keys = keys[:1] if decision == "candidate" else []
     matches = []
     for key in keys[start:end]:
         row = rows[key]
@@ -364,7 +384,12 @@ def build_parser() -> argparse.ArgumentParser:
         choices=sorted(ACTIONS),
         help="Repeat for each available action. Limit maintained task search to declared procedures that fit.",
     )
-    parser.add_argument("--limit", type=int, default=3, help="Return 1 to 5 matches (default 3)")
+    parser.add_argument(
+        "--recommend",
+        action="store_true",
+        help="With --can, offer only the full library's first match if available and matched by name or description",
+    )
+    parser.add_argument("--limit", type=int, help="Return 1 to 5 matches (default 3, only 1 with --recommend)")
     parser.add_argument("--offset", type=int, help="Skip this many matching --task results after filtering")
     parser.add_argument(
         "--details", action="store_true", help="Show catalog IDs and full descriptions instead of previews"
@@ -397,7 +422,8 @@ def main(argv: list[str] | None = None) -> int:
             Path(__file__).resolve().parents[2],
             args.id if exact else args.task,
             exact=exact,
-            limit=args.limit,
+            limit=args.limit if args.limit is not None else (1 if args.recommend else 3),
+            recommend=args.recommend,
             offset=args.offset,
             details=args.details,
             explain=args.explain,
