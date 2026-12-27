@@ -1,0 +1,57 @@
+{
+  "base_phases_sha256": "3b8673144ee4b00f35d10e0b7d8b259851580db7e0026d9e7689156fffd405f7",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-category-routing.md",
+          "sha256": "ebb12eeb2087d52667592165a53e37ec144ead27ab2f83e994dd857e371d1958"
+        },
+        {
+          "path": "artifacts/research/2026-12-27/review-local-branches/observations.json",
+          "sha256": "b674497cafe4f4d5c4104f948cd31e5a462ab94fee5f144a7ec8a68e6030cc04"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Read all phases, grouping rules, examples, action gates and force-delete advice. Compared with the current command and analysis workflow. Tested ancestry, ignored content and linked worktree handling against Git.",
+          "sha256": "e8cfa4498fc16db656a9ec3a116c385dc38afd2ff22e0949884cc1dbb4ef8b07",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-27/review-local-branches/observations.json",
+          "sha256": "b674497cafe4f4d5c4104f948cd31e5a462ab94fee5f144a7ec8a68e6030cc04"
+        },
+        {
+          "path": "included/improved/skills/review-local-branches/LICENSE",
+          "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
+        },
+        {
+          "path": "included/improved/skills/review-local-branches/NOTICE.md",
+          "sha256": "1b15771a3b77cfa885e59e67f75dd314e32ae750ee89ecf1b13d3431c6712563"
+        },
+        {
+          "path": "included/improved/skills/review-local-branches/SKILL.md",
+          "sha256": "13852f9e41220a3ce24c3e4a03d90e8b23e79434e131b5d560871fbc864ee04b"
+        },
+        {
+          "path": "included/improved/skills/review-local-branches/provenance/original-SKILL.md",
+          "sha256": "e8cfa4498fc16db656a9ec3a116c385dc38afd2ff22e0949884cc1dbb4ef8b07"
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "skill_dir_sha256": "a91a032826558ce63253134a115789a197d557756f3f652fbe94701b41dc7d30",
+    "skill_file_sha256": "e8cfa4498fc16db656a9ec3a116c385dc38afd2ff22e0949884cc1dbb4ef8b07"
+  }
+}

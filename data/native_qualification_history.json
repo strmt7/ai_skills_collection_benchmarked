@@ -4951,7 +4951,9 @@
         "path": "artifacts/research/2026-12-18/reference-input/review.json",
         "sha256": "ee62e5f45d3a1af9c752b65e8301a9c928c3a0fb17d181ac2cf610adb45c7a18"
       },
-      "superseded_sources": []
+      "superseded_sources": [
+        "docs/karpathy-upstream-review.md"
+      ]
     },
     {
       "review": {
@@ -8624,7 +8626,10 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/muse-benchmarks.md",
-        "tests/test_muse_aime_isolation.py"
+        "docs/muse-comparison.svg",
+        "tests/test_muse_aime_isolation.py",
+        "tests/test_muse_scorecard.py",
+        "tools/muse_scorecard.py"
       ]
     },
     {
@@ -8716,7 +8721,8 @@
         "sha256": "a8ef31d0a40599657503bcabeabc7d7919d6fbd08ddb149f23ad4307e3331d2e"
       },
       "superseded_sources": [
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json"
       ]
     },
     {
@@ -8745,7 +8751,47 @@
         "sha256": "d6e5dac830427c2e4e93a1a0cc593b8d104a93f2598febd7eb49068f1978fda6"
       },
       "superseded_sources": [
+        "docs/development-status.md",
         "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/improve-a-skill/review.json",
+        "sha256": "0cecbe226fd6d886467c3c798d8e58151d1d112f6512b1d292bda707e49d9806"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-exposure/review.json",
+        "sha256": "021013af62beb2ac2a970d7b7f5ecd21650fdf78be4c4865e31c70f41bbf8bd7"
+      },
+      "superseded_sources": [
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-delivery/review.json",
+        "sha256": "da6821de299631630674a1e78aea82de1efee5742effc67b5572524880dbf009"
+      },
+      "superseded_sources": [
+        "docs/skill-effectiveness.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-installed-protocol/review.json",
+        "sha256": "96987ac06f364b32fb23cfe51910d0d5f91962cbbfd081cf41059ac84e5419e1"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md",
+        "docs/muse-installed.md",
+        "tests/test_muse_installed.py"
       ]
     }
   ]

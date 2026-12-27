@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "2ddf4cced4cbc07dafc1c7f1817e27ebbf6631bc",
+  "source_records": [
+    {
+      "path": "data/muse_development_content.json",
+      "sha256": "f2d4ae92348a7475c16d6e69941c53b693f5ff678e4f919ed67d3c413cdd98b2"
+    },
+    {
+      "path": "tests/test_check_muse_exposure.py",
+      "sha256": "0ff6287f492866ab4ee57ba22f5e14cd5cb913036b83aee81f3723f73e343449"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "3b0e5bc47cdceffd4bbc6346aa40fa625e14d64027900076b51e7c3cc62a8b20"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "1f423729df52ba4cb1454d6211dfa7b3ae7edbb3f149e4c20a244688c803a162"
+    },
+    {
+      "path": "tools/check_muse_exposure.py",
+      "sha256": "5216871ac9e54c070980b3bb2f9171cadaa3f39a5e1bc9b2f24d9d971d4bf6f4"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Exact publisher text exclusion. No semantic deduplication or confirmation credit.",
+  "checks": [
+    "Regenerated hashes of all 264 reserved task statements from pinned publisher inputs across seven sources without adding prompts or solutions.",
+    "Rejected relabelled content from each family and malformed or incomplete inventories. Confirmed no current enrollment earns credit.",
+    "Affected tests on Linux and Windows. Linux 920 passed. Windows 918 passed, 2 skipped. Checked ten Python files with Ruff, compilation and eight mypy configurations. Validated routing for 673 catalog entries and ten source receipts."
+  ]
+}

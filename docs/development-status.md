@@ -42,10 +42,20 @@ the original failure on two independent checkouts. Retire this issue.
 On the [seven subsequent Carbon issues](muse-navigation.md), unguided
 Muse solved one and guided Muse solved none. The [PHP-CS-Fixer study](../artifacts/research/2026-12-27/muse-transfer/README.md)
 recorded 1/4 versus 0/4 with a revised guide. Six environments remain
-on hold. Retire both projects from new efficacy claims. Next qualify
-edit feedback that can check names and preserve working cases using
-only ordinary project inputs. Keep capabilities equal on new paired
-tasks. Earlier deployments below cannot serve as Muse baselines.
+on hold. Retire both projects from new efficacy claims.
+
+The [installed guide replay](../artifacts/research/2026-12-27/muse-installed/README.md)
+added optional selection and mechanical review to the same four tasks.
+Only one of four final guided edits applied. Without guides, all four
+applied and one resolved the issue. Two grading runs agreed on the same
+captured bytes. Muse selected the test-driven guide every time without
+access to a runner. Keep this menu experimental.
+
+Before using fresh development tasks, qualify source access after
+selection and a way to exercise ordinary project tests equally in both
+conditions. Keep hidden grading separate. See [when the model can act
+on the advice](skill-effectiveness.md#can-the-agent-act-on-the-advice).
+Earlier deployments below cannot serve as Muse baselines.
 
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)
 tested the two packaged guides and shorter drafts on one exposed task.

@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 MIN_TASKS = 2_000
 MIN_BENCHMARKS = 4
 DEVELOPMENT = ROOT / "data/muse_development_tasks.json"
+CONTENT = ROOT / "data/muse_development_content.json"
+CONTENT_SHA256 = "f2d4ae92348a7475c16d6e69941c53b693f5ff678e4f919ed67d3c413cdd98b2"
 DEVELOPMENT_SHA256 = "48c37e663233411e80353922e96f363fa6caccedbbc56d3afe52e1ff815a2938"
 
 # Commit before inference. Each plan digest maps to its enrollment_digest.
@@ -56,8 +58,31 @@ def development_tasks() -> dict[str, list[str]]:
     return groups
 
 
+def _exposure() -> tuple[set[str], set[str]]:
+    """Bind the same development allocation by exact publisher task text, independent of its identifier."""
+    groups = development_tasks()
+    raw = CONTENT.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != CONTENT_SHA256:
+        raise ValueError("Development content changed")
+    records = strict_json(raw)
+    if not isinstance(records, dict) or set(records) != set(groups):
+        raise ValueError("Development content families differ")
+    excluded: set[str] = set()
+    for name, ids in groups.items():
+        rows = records[name]
+        if not isinstance(rows, dict) or set(rows) != set(ids):
+            raise ValueError("Development content IDs differ")
+        excluded.update(_digest(value) for value in rows.values())
+    reserved = {publisher_digest(origin, task) for origin, ids in groups.items() for task in ids}
+    return reserved, excluded
+
+
 def enrollment_digest(study: dict[str, Any]) -> str:
     """Bind the frozen population and protocol without reading any model outcomes."""
+    return _enrollment(study, *_exposure())
+
+
+def _enrollment(study: dict[str, Any], reserved: set[str], excluded: set[str]) -> str:
     benchmark = study.get("benchmark")
     pairs = study.get("pairs")
     if not isinstance(benchmark, str) or not benchmark or not isinstance(pairs, list) or not pairs:
@@ -72,7 +97,6 @@ def enrollment_digest(study: dict[str, Any]) -> str:
         "exposure_review_sha256",
     )
     inputs = {field: _digest(study.get(field)) for field in fields}
-    reserved = {publisher_digest(origin, task) for origin, ids in development_tasks().items() for task in ids}
     tasks: dict[str, str] = {}
     for pair in pairs:
         if not isinstance(pair, dict):
@@ -82,7 +106,10 @@ def enrollment_digest(study: dict[str, Any]) -> str:
             raise ValueError("Development task cannot confirm a skill")
         if key in tasks:
             raise ValueError("Duplicate publisher ID")
-        tasks[key] = _digest(pair.get("task_sha256"))
+        content = _digest(pair.get("task_sha256"))
+        if content in excluded:
+            raise ValueError("Development task content cannot confirm a skill")
+        tasks[key] = content
     if len(set(tasks.values())) != len(tasks):
         raise ValueError("Repeated task content")
     manifest = {"benchmark": benchmark, "inputs": inputs, "tasks": tasks}
@@ -96,6 +123,7 @@ def coverage() -> dict[str, Any]:
     records: set[str] = set()
     contents: set[str] = set()
     suites: set[str] = set()
+    exposure = _exposure()
     pending = set(ENROLLMENTS)
     for path, (suite, digest) in REVIEWS.items():
         raw = (ROOT / path).read_bytes()
@@ -114,7 +142,7 @@ def coverage() -> dict[str, Any]:
             raise ValueError("Repeated confirmation records")
         records.add(record)
         plan = _digest(study.get("plan_sha256"))
-        if plan not in pending or enrollment_digest(study) != ENROLLMENTS[plan]:
+        if plan not in pending or _enrollment(study, *exposure) != ENROLLMENTS[plan]:
             raise ValueError("Comparison does not match a pending preregistration")
         pending.remove(plan)
         suites.add(suite)

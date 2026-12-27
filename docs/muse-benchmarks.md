@@ -11,7 +11,12 @@ One changed answer moves a four-task result by 25 points.
 [Research](#which-benchmarks-are-worth-running) · [How to verify a gain](benchmark-validity.md) ·
 [Which trials used a packaged guide?](skill-effectiveness.md)
 
-![Share passing on the same Muse deployment, with both conditions shown separately for each study](muse-comparison.svg)
+![Muse pass rates and counts of shared passes, guide-only passes, baseline-only passes and shared failures](muse-comparison.svg)
+
+Read the four counts from left to right. **Both pass** leaves no room
+for an additional pass. **Skill only** shows gains. **Baseline only**
+shows losses. **Both fail** identifies work that neither condition solved.
+Equal percentages can hide changes on individual tasks.
 
 **AIME 2026 tied at 53.33%.** Both conditions received the same explicit
 integer-only instruction. Each scored 16/30, with two guide-only passes
@@ -48,9 +53,11 @@ On [four PHP-CS-Fixer issues](../artifacts/research/2026-12-27/muse-transfer/REA
 Muse solved 1/4 without guidance and 0/4 with a revised guide. Keep
 these separate. The project, guide and task mix changed together.
 
-The [installed skill study](muse-installed.md) reuses the four PHP-CS-Fixer
-development issues to check optional guide selection and mechanical feedback
-before submission. It cannot provide fresh confirmation evidence.
+In the [installed guide replay](../artifacts/research/2026-12-27/muse-installed/README.md)
+on the same four issues, Muse selected the test-driven guide four times.
+Without skills it solved 1/4. With two installed choices it solved 0/4.
+Three guided edits failed to apply. This [different protocol](muse-installed.md)
+reused the same issues and adds no confirmation tasks.
 
 To recheck the chart and see all four paired outcomes, run
 `python tools/muse_scorecard.py --all-studies --check --json`.
@@ -336,6 +343,30 @@ The [development inventory](../data/muse_development_tasks.json) excludes
 [how the inventory was reconstructed](../artifacts/research/2026-12-27/muse-exposure/README.md)
 for ID conventions and limits. Extend it before using new development
 tasks. Reserve a fresh population for confirmation.
+
+The checker also excludes the [exact original task text](../data/muse_development_content.json)
+from all seven development groups. A renamed copy of the same prompt
+remains ineligible. Hash the decoded publisher field as UTF-8 preserving
+whitespace and line endings, before adding any formatting instructions.
+Use `prompt` for HumanEval+, MBPP+ and IFEval, `question` for GSM8K,
+`input` for BBH, `problem` for AIME and `problem_statement` for SWE-bench.
+Exact hashes cannot detect paraphrases, translations or changed formatting.
+Review overlap separately and keep the original ID across variants.
+
+Reproduce the inventory with the original assets and a Python environment
+with PyArrow. Supply directories for the first five inputs and the pinned
+SWE-bench Multilingual Parquet file for the last. The projection requests
+only the development IDs and issue statements from that split.
+
+```powershell
+python tools/check_muse_exposure.py --check --json --evalplus $evalplus `
+  --reasoning $reasoning --ifeval $ifeval --aime25 $aime25 --aime26 $aime26 `
+  --parquet $parquet
+```
+
+For a new development allocation, update its ID inventory and recheck
+the upstream selection. Use `--output` with a new private file in place
+of `--check`. Review the changes and pin both inventories before inference.
 
 For each final study, commit the following record **before the first
 request** using [the coverage checker](../tools/_confirmation.py).

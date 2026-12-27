@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="758" viewBox="0 0 840 758" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="758" viewBox="0 0 1140 758" role="img">
 <title>Muse performance by task, with and without guidance</title>
-<rect width="840" height="758" fill="#ffffff"/>
+<rect width="1140" height="758" fill="#ffffff"/>
 <g font-family="system-ui, sans-serif" fill="#152d45" font-size="15">
 <text x="22" y="33" font-size="21" font-weight="bold">Muse · public development sample</text>
 <text x="22" y="59">Pass rate on matched tasks</text>
@@ -8,7 +8,28 @@
 <text x="486" y="59">Without skills</text>
 <rect x="636" y="46" width="14" height="14" fill="#007868"/>
 <text x="658" y="59">With skill</text>
+<text x="952" y="24" text-anchor="middle" font-weight="bold">Task counts</text>
+<g text-anchor="middle" font-weight="600">
+<text x="832" y="48">Both</text>
+<text x="832" y="66">pass</text>
+<text x="912" y="48">Skill</text>
+<text x="912" y="66">only</text>
+<text x="992" y="48">Baseline</text>
+<text x="992" y="66">only</text>
+<text x="1072" y="48">Both</text>
+<text x="1072" y="66">fail</text>
+</g>
 <text x="22" y="101" font-weight="600">HumanEval+</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="82" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="107">12</text>
+<rect x="878" y="82" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="912" y="107">0</text>
+<rect x="958" y="82" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="992" y="107">0</text>
+<rect x="1038" y="82" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="1072" y="107">0</text>
+</g>
 <text x="22" y="120" fill="#536679">12 pairs · +0.00 pp</text>
 <rect x="210" y="82" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="82" width="485.00" height="17" rx="3" fill="#405886"/>
@@ -17,6 +38,16 @@
 <rect x="210" y="104" width="485.00" height="17" rx="3" fill="#007868"/>
 <text x="709" y="118">100.00%</text>
 <text x="22" y="166" font-weight="600">MBPP+</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="147" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="172">11</text>
+<rect x="878" y="147" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="912" y="172">0</text>
+<rect x="958" y="147" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="992" y="172">0</text>
+<rect x="1038" y="147" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="1072" y="172">1</text>
+</g>
 <text x="22" y="185" fill="#536679">12 pairs · +0.00 pp</text>
 <rect x="210" y="147" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="147" width="444.58" height="17" rx="3" fill="#405886"/>
@@ -25,6 +56,16 @@
 <rect x="210" y="169" width="444.58" height="17" rx="3" fill="#007868"/>
 <text x="709" y="183">91.67%</text>
 <text x="22" y="231" font-weight="600">GSM8K</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="212" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="237">4</text>
+<rect x="878" y="212" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="912" y="237">0</text>
+<rect x="958" y="212" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="992" y="237">0</text>
+<rect x="1038" y="212" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="1072" y="237">0</text>
+</g>
 <text x="22" y="250" fill="#536679">4 pairs · +0.00 pp</text>
 <rect x="210" y="212" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="212" width="485.00" height="17" rx="3" fill="#405886"/>
@@ -33,6 +74,16 @@
 <rect x="210" y="234" width="485.00" height="17" rx="3" fill="#007868"/>
 <text x="709" y="248">100.00%</text>
 <text x="22" y="296" font-weight="600">BBH deduction</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="277" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="302">4</text>
+<rect x="878" y="277" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="912" y="302">0</text>
+<rect x="958" y="277" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="992" y="302">0</text>
+<rect x="1038" y="277" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="1072" y="302">0</text>
+</g>
 <text x="22" y="315" fill="#536679">4 pairs · +0.00 pp</text>
 <rect x="210" y="277" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="277" width="485.00" height="17" rx="3" fill="#405886"/>
@@ -41,6 +92,16 @@
 <rect x="210" y="299" width="485.00" height="17" rx="3" fill="#007868"/>
 <text x="709" y="313">100.00%</text>
 <text x="22" y="361" font-weight="600">BBH arithmetic</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="342" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="367">4</text>
+<rect x="878" y="342" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="912" y="367">0</text>
+<rect x="958" y="342" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="992" y="367">0</text>
+<rect x="1038" y="342" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="1072" y="367">0</text>
+</g>
 <text x="22" y="380" fill="#536679">4 pairs · +0.00 pp</text>
 <rect x="210" y="342" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="342" width="485.00" height="17" rx="3" fill="#405886"/>
@@ -49,6 +110,16 @@
 <rect x="210" y="364" width="485.00" height="17" rx="3" fill="#007868"/>
 <text x="709" y="378">100.00%</text>
 <text x="22" y="426" font-weight="600">BBH object tracking</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="407" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="432">4</text>
+<rect x="878" y="407" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="912" y="432">0</text>
+<rect x="958" y="407" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="992" y="432">0</text>
+<rect x="1038" y="407" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="1072" y="432">0</text>
+</g>
 <text x="22" y="445" fill="#536679">4 pairs · +0.00 pp</text>
 <rect x="210" y="407" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="407" width="485.00" height="17" rx="3" fill="#405886"/>
@@ -57,6 +128,16 @@
 <rect x="210" y="429" width="485.00" height="17" rx="3" fill="#007868"/>
 <text x="709" y="443">100.00%</text>
 <text x="22" y="491" font-weight="600">IFEval · pilot</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="472" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="497">9</text>
+<rect x="878" y="472" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="912" y="497">0</text>
+<rect x="958" y="472" width="68" height="39" rx="4" fill="#ffe4cc"/>
+<text x="992" y="497">1</text>
+<rect x="1038" y="472" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="1072" y="497">2</text>
+</g>
 <text x="22" y="510" fill="#536679">12 pairs · -8.33 pp</text>
 <rect x="210" y="472" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="472" width="404.17" height="17" rx="3" fill="#405886"/>
@@ -65,6 +146,16 @@
 <rect x="210" y="494" width="363.75" height="17" rx="3" fill="#007868"/>
 <text x="709" y="508">75.00%</text>
 <text x="22" y="556" font-weight="600">IFEval · follow-up</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="537" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="562">22</text>
+<rect x="878" y="537" width="68" height="39" rx="4" fill="#d7f3eb"/>
+<text x="912" y="562">1</text>
+<rect x="958" y="537" width="68" height="39" rx="4" fill="#ffe4cc"/>
+<text x="992" y="562">1</text>
+<rect x="1038" y="537" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="1072" y="562">4</text>
+</g>
 <text x="22" y="575" fill="#536679">28 pairs · +0.00 pp</text>
 <rect x="210" y="537" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="537" width="398.39" height="17" rx="3" fill="#405886"/>
@@ -73,6 +164,16 @@
 <rect x="210" y="559" width="398.39" height="17" rx="3" fill="#007868"/>
 <text x="709" y="573">82.14%</text>
 <text x="22" y="621" font-weight="600">AIME 2025</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="602" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="627">8</text>
+<rect x="878" y="602" width="68" height="39" rx="4" fill="#d7f3eb"/>
+<text x="912" y="627">9</text>
+<rect x="958" y="602" width="68" height="39" rx="4" fill="#ffe4cc"/>
+<text x="992" y="627">2</text>
+<rect x="1038" y="602" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="1072" y="627">11</text>
+</g>
 <text x="22" y="640" fill="#536679">30 pairs · +23.33 pp</text>
 <rect x="210" y="602" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="602" width="161.67" height="17" rx="3" fill="#405886"/>
@@ -81,6 +182,16 @@
 <rect x="210" y="624" width="274.83" height="17" rx="3" fill="#007868"/>
 <text x="709" y="638">56.67%</text>
 <text x="22" y="686" font-weight="600">AIME 2026</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="667" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="692">14</text>
+<rect x="878" y="667" width="68" height="39" rx="4" fill="#d7f3eb"/>
+<text x="912" y="692">2</text>
+<rect x="958" y="667" width="68" height="39" rx="4" fill="#ffe4cc"/>
+<text x="992" y="692">2</text>
+<rect x="1038" y="667" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="1072" y="692">12</text>
+</g>
 <text x="22" y="705" fill="#536679">30 pairs · +0.00 pp</text>
 <rect x="210" y="667" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="667" width="258.67" height="17" rx="3" fill="#405886"/>

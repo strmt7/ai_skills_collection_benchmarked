@@ -41,6 +41,12 @@ def test_complete_chart_reconciles_every_pair() -> None:
     svg = ET.fromstring(cards.OVERVIEW.read_bytes())
     labels = [node.text for node in svg.iter("{http://www.w3.org/2000/svg}text")]
     assert all(family in labels for family in report)
+    assert "Task counts" in labels
+    assert [int(label) for label in labels if label and label.isdecimal()] == [
+        row["outcomes"][key]
+        for row in report.values()
+        for key in ("both_pass", "skill_only", "baseline_only", "both_fail")
+    ]
     assert any(label and "Formatting may explain" in label for label in labels)
     assert len([text for text in labels if text and text.endswith("%")]) == 2 * len(report)
 

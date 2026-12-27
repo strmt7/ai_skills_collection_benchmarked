@@ -1,0 +1,476 @@
+{
+  "issues": {
+    "php-cs-fixer__php-cs-fixer-7523": {
+      "plan_sha256": "7b6791623e6260028ad14bc09dc981ffab45e74dd28027924e5a9cb9dd91ee4a",
+      "first": "default",
+      "records_sha256": "c0ce120f34a4a207ddcb88ed06253b2635c0dc8a0f81bb081b99162154324f7d",
+      "server_reset_verified": false,
+      "readiness_cached_tokens": 30,
+      "usage": [
+        {
+          "cached_tokens": 138,
+          "prompt_tokens": 3082,
+          "generated_tokens": 3103,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15061,
+          "generated_tokens": 3307,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 15483,
+          "generated_tokens": 3080,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 3196,
+          "generated_tokens": 3111,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15896,
+          "generated_tokens": 3281,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 16209,
+          "generated_tokens": 3080,
+          "truncated": false
+        }
+      ],
+      "results": {
+        "default": {
+          "selection": "unavailable",
+          "delivered": null,
+          "navigation": {
+            "requested": 3,
+            "recognized": 3,
+            "matched": 1,
+            "requested_windows": 3,
+            "shown_files": 35,
+            "shown_bytes": 61974
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 3,
+            "unmatched": 0
+          },
+          "kept": true,
+          "submitted": true,
+          "patch_sha256": "b00ce32d4050070406b41d3edc4705f1eab657b09016ae6a24ed6356eba14d71",
+          "edited_files": 1,
+          "native": {
+            "resolved": false,
+            "test_exit": 1,
+            "executed": 237,
+            "statuses": {
+              "FAILED": 1,
+              "PASSED": 236
+            },
+            "extra_cases": 0,
+            "extra_nonpasses": 0,
+            "case_status_sha256": "b928049e5b6ad5e7c1a697ed1fbe7a9db5d8bdde73746d3f879fb8144a95d760"
+          },
+          "fix_cases": {
+            "FAILED": 1
+          },
+          "preservation_cases": {
+            "PASSED": 236
+          }
+        },
+        "collection": {
+          "selection": "delivered",
+          "delivered": {
+            "name": "tdd-workflow-current",
+            "wrapper_sha256": "162614b501d5fca0a11ce41fdccc4b5a0c0e1b07bbda5cfe4cb3088f3b027dfd",
+            "guide_sha256": "5ff5603df8eb42f4ce9481c2ab00169e7ab3fcd30f680058b4a626b936e89635"
+          },
+          "navigation": {
+            "requested": 3,
+            "recognized": 3,
+            "matched": 1,
+            "requested_windows": 3,
+            "shown_files": 35,
+            "shown_bytes": 61974
+          },
+          "draft": {
+            "applicable": false,
+            "reason": "unseen_or_unchanged"
+          },
+          "kept": true,
+          "submitted": false,
+          "reason": "unseen_or_unchanged",
+          "native": null
+        }
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-7998": {
+      "plan_sha256": "5ffae0b22afee560d435ed86cf45137cefb10506816604e2673461b55af653d2",
+      "first": "collection",
+      "records_sha256": "9e1cf1dcaddcdb347ec9d1da47bca1cf42e79e769e817de1403254bff3d44c91",
+      "server_reset_verified": false,
+      "readiness_cached_tokens": 0,
+      "usage": [
+        {
+          "cached_tokens": 138,
+          "prompt_tokens": 3286,
+          "generated_tokens": 3155,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 16240,
+          "generated_tokens": 3285,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 16604,
+          "generated_tokens": 3192,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 3172,
+          "generated_tokens": 3103,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15592,
+          "generated_tokens": 3621,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 16303,
+          "generated_tokens": 3612,
+          "truncated": false
+        }
+      ],
+      "results": {
+        "default": {
+          "selection": "unavailable",
+          "delivered": null,
+          "navigation": {
+            "requested": 4,
+            "recognized": 4,
+            "matched": 3,
+            "requested_windows": 7,
+            "shown_files": 36,
+            "shown_bytes": 62011
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 3,
+            "unmatched": 1
+          },
+          "kept": false,
+          "submitted": true,
+          "patch_sha256": "d8eb8f1218980b8ddc0cffbe0786ac5df8b3dc7cc3349e9abed00db22d1d9e71",
+          "edited_files": 1,
+          "native": {
+            "resolved": false,
+            "test_exit": 1,
+            "executed": 69,
+            "statuses": {
+              "FAILED": 1,
+              "PASSED": 68
+            },
+            "extra_cases": 0,
+            "extra_nonpasses": 0,
+            "case_status_sha256": "9e7b8f1bf8f22f3b1cef38361f915e2240bdef3f40807469752dacb1569dff08"
+          },
+          "fix_cases": {
+            "FAILED": 1
+          },
+          "preservation_cases": {
+            "PASSED": 68
+          }
+        },
+        "collection": {
+          "selection": "delivered",
+          "delivered": {
+            "name": "tdd-workflow-current",
+            "wrapper_sha256": "162614b501d5fca0a11ce41fdccc4b5a0c0e1b07bbda5cfe4cb3088f3b027dfd",
+            "guide_sha256": "5ff5603df8eb42f4ce9481c2ab00169e7ab3fcd30f680058b4a626b936e89635"
+          },
+          "navigation": {
+            "requested": 6,
+            "recognized": 2,
+            "matched": 1,
+            "requested_windows": 1,
+            "shown_files": 38,
+            "shown_bytes": 62036
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 2,
+            "unmatched": 0
+          },
+          "kept": false,
+          "submitted": true,
+          "patch_sha256": "d141b1fc30ff55c6d802620d9f13253f6dd56c9b98bc9e6a30c6ea61d41fd29b",
+          "edited_files": 1,
+          "native": {
+            "resolved": false,
+            "test_exit": 1,
+            "executed": 69,
+            "statuses": {
+              "FAILED": 1,
+              "PASSED": 68
+            },
+            "extra_cases": 0,
+            "extra_nonpasses": 0,
+            "case_status_sha256": "9e7b8f1bf8f22f3b1cef38361f915e2240bdef3f40807469752dacb1569dff08"
+          },
+          "fix_cases": {
+            "FAILED": 1
+          },
+          "preservation_cases": {
+            "PASSED": 68
+          }
+        }
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8064": {
+      "plan_sha256": "3917854193922f9b710cbcfc3798c65d869e5c30a3b5695cd9bf6cb7cadd010c",
+      "first": "default",
+      "records_sha256": "b40ec3b944d96ecc83ece58f3d1a7bdefcaa5e51c49d141c9ae5895d45f664c1",
+      "server_reset_verified": false,
+      "readiness_cached_tokens": 30,
+      "usage": [
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 3552,
+          "generated_tokens": 3173,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 16070,
+          "generated_tokens": 3987,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 17276,
+          "generated_tokens": 4001,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 3666,
+          "generated_tokens": 1557,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 16923,
+          "generated_tokens": 3330,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 17368,
+          "generated_tokens": 3428,
+          "truncated": false
+        }
+      ],
+      "results": {
+        "default": {
+          "selection": "unavailable",
+          "delivered": null,
+          "navigation": {
+            "requested": 6,
+            "recognized": 5,
+            "matched": 4,
+            "requested_windows": 3,
+            "shown_files": 39,
+            "shown_bytes": 61972
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 7,
+            "unmatched": 1
+          },
+          "kept": false,
+          "submitted": true,
+          "patch_sha256": "b791652f821f151fcb62f1b00da1da96c6409af178eb5aa4055c5b84551f2e91",
+          "edited_files": 1,
+          "native": {
+            "resolved": true,
+            "test_exit": 0,
+            "executed": 18,
+            "statuses": {
+              "PASSED": 18
+            },
+            "extra_cases": 0,
+            "extra_nonpasses": 0,
+            "case_status_sha256": "ddf31968c06b20e4dfcb472d367fa2f32362f204284c0729f1ba8992c655304a"
+          },
+          "fix_cases": {
+            "PASSED": 1
+          },
+          "preservation_cases": {
+            "PASSED": 17
+          }
+        },
+        "collection": {
+          "selection": "delivered",
+          "delivered": {
+            "name": "tdd-workflow-current",
+            "wrapper_sha256": "162614b501d5fca0a11ce41fdccc4b5a0c0e1b07bbda5cfe4cb3088f3b027dfd",
+            "guide_sha256": "5ff5603df8eb42f4ce9481c2ab00169e7ab3fcd30f680058b4a626b936e89635"
+          },
+          "navigation": {
+            "requested": 2,
+            "recognized": 2,
+            "matched": 1,
+            "requested_windows": 1,
+            "shown_files": 41,
+            "shown_bytes": 61948
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 3,
+            "unmatched": 0
+          },
+          "kept": false,
+          "submitted": false,
+          "reason": "unseen_or_unchanged",
+          "native": null
+        }
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8075": {
+      "plan_sha256": "fa548c8cf66eed81a0d135ac98b46763959f6594a7becbc4b648ca7cf6386054",
+      "first": "collection",
+      "records_sha256": "7a2b477dcbfba33b9d74fa8b5421b3f4fb0a9c3399af3ace2baca721c7cb9025",
+      "server_reset_verified": false,
+      "readiness_cached_tokens": 30,
+      "usage": [
+        {
+          "cached_tokens": 138,
+          "prompt_tokens": 3410,
+          "generated_tokens": 2062,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 16256,
+          "generated_tokens": 3179,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 16467,
+          "generated_tokens": 3175,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 3296,
+          "generated_tokens": 3172,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 15078,
+          "generated_tokens": 3700,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15924,
+          "generated_tokens": 3080,
+          "truncated": false
+        }
+      ],
+      "results": {
+        "default": {
+          "selection": "unavailable",
+          "delivered": null,
+          "navigation": {
+            "requested": 6,
+            "recognized": 6,
+            "matched": 5,
+            "requested_windows": 10,
+            "shown_files": 32,
+            "shown_bytes": 61815
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 4,
+            "unmatched": 0
+          },
+          "kept": true,
+          "submitted": true,
+          "patch_sha256": "429a20bd7809728421ace30f350370ecdbe07267af5c153a0fb2510040c6600b",
+          "edited_files": 1,
+          "native": {
+            "resolved": false,
+            "test_exit": 1,
+            "executed": 72,
+            "statuses": {
+              "FAILED": 6,
+              "PASSED": 66
+            },
+            "extra_cases": 0,
+            "extra_nonpasses": 0,
+            "case_status_sha256": "4eaab941204c152f8775ec0fb4de08bcaad46c76553b32551a70c5592853eea6"
+          },
+          "fix_cases": {
+            "PASSED": 1
+          },
+          "preservation_cases": {
+            "PASSED": 65,
+            "FAILED": 6
+          }
+        },
+        "collection": {
+          "selection": "delivered",
+          "delivered": {
+            "name": "tdd-workflow-current",
+            "wrapper_sha256": "162614b501d5fca0a11ce41fdccc4b5a0c0e1b07bbda5cfe4cb3088f3b027dfd",
+            "guide_sha256": "5ff5603df8eb42f4ce9481c2ab00169e7ab3fcd30f680058b4a626b936e89635"
+          },
+          "navigation": {
+            "requested": 6,
+            "recognized": 4,
+            "matched": 3,
+            "requested_windows": 6,
+            "shown_files": 36,
+            "shown_bytes": 61930
+          },
+          "draft": {
+            "applicable": false,
+            "reason": "unseen_or_unchanged"
+          },
+          "kept": false,
+          "submitted": false,
+          "reason": "unseen_or_unchanged",
+          "native": null
+        }
+      }
+    }
+  },
+  "offers": [
+    {
+      "guide_sha256": "52e59dcf1f8ceccaf95305ecab5f2e1de5cde80fec21c59bad56388a0e7484f9",
+      "name": "search-first-current",
+      "wrapper_sha256": "7f1b3c9a95185865ece456e3cc5d1cc02d84f6e4188e6e0308273e7b9af78c7a"
+    },
+    {
+      "guide_sha256": "5ff5603df8eb42f4ce9481c2ab00169e7ab3fcd30f680058b4a626b936e89635",
+      "name": "tdd-workflow-current",
+      "wrapper_sha256": "162614b501d5fca0a11ce41fdccc4b5a0c0e1b07bbda5cfe4cb3088f3b027dfd"
+    }
+  ]
+}

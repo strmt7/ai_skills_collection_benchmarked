@@ -250,10 +250,34 @@ def all_studies() -> dict[str, Any]:
     return data
 
 
+# Counts, left to right. Preserve the historical chart for the original six families.
+OUTCOME_COLUMNS = (
+    ("both_pass", "Both", "pass", "#edf1f4"),
+    ("skill_only", "Skill", "only", "#d7f3eb"),
+    ("baseline_only", "Baseline", "only", "#ffe4cc"),
+    ("both_fail", "Both", "fail", "#edf1f4"),
+)
+
+
+def outcome_cells(counts: dict[str, int] | None = None, y: int = 0) -> list[str]:
+    cells = ['<g text-anchor="middle" font-weight="600">']
+    for i, (key, first, last, fill) in enumerate(OUTCOME_COLUMNS):
+        x = 832 + i * 80
+        if counts is None:
+            cells.append(f'<text x="{x}" y="48">{first}</text>')
+            cells.append(f'<text x="{x}" y="66">{last}</text>')
+        else:
+            color = fill if counts[key] else "#f7f9fa"
+            cells.append(f'<rect x="{x - 34}" y="{y}" width="68" height="39" rx="4" fill="{color}"/>')
+            cells.append(f'<text x="{x}" y="{y + 25}">{counts[key]}</text>')
+    return [*cells, "</g>"]
+
+
 def chart(report: dict[str, Any]) -> bytes:
     """Fixed 0–100 scale and labels for both conditions. No embedded scripts or external assets."""
     height = 108 + 65 * len(report)
     has_aime = "AIME 2025" in report
+    canvas = 1140 if has_aime else 840
     subtitle = "Pass rate on matched tasks" if has_aime else "Share correct on matched tasks"
     footer = (
         "AIME uses exact match. Formatting may explain the AIME 2025 increase. One reply per condition."
@@ -261,9 +285,10 @@ def chart(report: dict[str, Any]) -> bytes:
         else "One answer per condition · Separate task sets · No overall index"
     )
     out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="840" height="{height}" viewBox="0 0 840 {height}" role="img">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{canvas}" height="{height}" '
+        f'viewBox="0 0 {canvas} {height}" role="img">',
         "<title>Muse performance by task, with and without guidance</title>",
-        f'<rect width="840" height="{height}" fill="#ffffff"/>',
+        f'<rect width="{canvas}" height="{height}" fill="#ffffff"/>',
         '<g font-family="system-ui, sans-serif" fill="#152d45" font-size="15">',
         '<text x="22" y="33" font-size="21" font-weight="bold">Muse · public development sample</text>',
         f'<text x="22" y="59">{subtitle}</text>',
@@ -272,12 +297,16 @@ def chart(report: dict[str, Any]) -> bytes:
         '<rect x="636" y="46" width="14" height="14" fill="#007868"/>',
         '<text x="658" y="59">With skill</text>',
     ]
+    if has_aime:
+        out.append('<text x="952" y="24" text-anchor="middle" font-weight="bold">Task counts</text>')
+        out.extend(outcome_cells())
     for i, (name, entry) in enumerate(report.items()):
         row = entry["metrics"]["primary"]
         y = 82 + i * 65
         out.append(f'<text x="22" y="{y + 19}" font-weight="600">{name}</text>')
         detail = f"{row['measured_pairs']} pairs"
-        if "outcomes" in entry:
+        if has_aime:
+            out.extend(outcome_cells(entry["outcomes"], y))
             detail += f" · {row['delta_pp']:+.2f} pp"
         out.append(f'<text x="22" y="{y + 38}" fill="#536679">{detail}</text>')
         for arm, color in zip(ARMS, ("#405886", "#007868"), strict=True):

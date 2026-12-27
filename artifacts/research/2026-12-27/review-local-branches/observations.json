@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "scope": "Local branch and worktree review. No model evaluation.",
+  "source": {
+    "catalog_sha256": "e8cfa4498fc16db656a9ec3a116c385dc38afd2ff22e0949884cc1dbb4ef8b07",
+    "comparison": "exact",
+    "credential_policy_version": 1,
+    "errors": [],
+    "historical": false,
+    "preserved_sha256": "e8cfa4498fc16db656a9ec3a116c385dc38afd2ff22e0949884cc1dbb4ef8b07",
+    "skill_id": "trailofbits-skills-plugins-git-cleanup-skills-git-cleanup-skill-md",
+    "source_commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "source_url": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/git-cleanup/skills/git-cleanup/SKILL.md",
+    "upstream_blob": "879385edab089ca8f76a4e9155c6b2c252abae3f",
+    "upstream_sha256": "e8cfa4498fc16db656a9ec3a116c385dc38afd2ff22e0949884cc1dbb4ef8b07"
+  },
+  "license_blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+  "upstream": {
+    "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+    "repository": "trailofbits/skills",
+    "files": {
+      "plugins/git-cleanup/commands/git-cleanup.md": "8453bc63015cade277be815e9a3298769bfc728a",
+      "plugins/git-cleanup/workflows/analyze-branches.js": "58972a6c64c72a16316d39786fe67eb404408ae6"
+    }
+  },
+  "documentation": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-branch",
+      "native_result_sha256": "b0e357e4e5b4b6816698f4d9594cf22e3c8c719f075e53bf118cdd41d08877e9"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-worktree",
+      "native_result_sha256": "0dc5b918bb2726b6e0b57b04c24154a171f958bb67e1d9ed4f2f208e09c840da"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-merge-base",
+      "native_result_sha256": "2b1441e87b2782542d838f623e2495f3f2d790806c1d2ebfdec83a2d443094c0"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-for-each-ref",
+      "native_result_sha256": "d50bcbdbdf23ba86d4c3e33455107cc2d945450bd3d98ae4febc5cd6826b8f5e"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-status",
+      "native_result_sha256": "9403541edd92c84ba4aec95683c768194ba66b4ea0da807efd0b9eda4a5051ec"
+    }
+  ],
+  "findings": [
+    "Read the entire pinned procedure. It uses a guessed default if origin is unavailable and infers supersession from pull request history. The upstream command now checks ancestry for ordinary deletions and still proposes force deletion for some classifications. It also depends on a separate workflow.",
+    "Git checks ordinary branch deletion against its upstream or HEAD. The upstream may be the topic branch itself on another remote. Deletion success would not establish integration into the requested target.",
+    "Keep an unverified squash, recent local additions, dirty or locked worktrees and uncertain cases. Inspect ignored files. Keep the two explicit selection and command review steps. Require manual invocation and leave remote refs unchanged."
+  ],
+  "controls": {
+    "runtime": "git version 2.56.1.windows.2",
+    "context": "Disposable local test data. No changes to the development repository's branches or worktrees.",
+    "observed": [
+      "On adjacent revisions, merge-base --is-ancestor returned 0 for the parent and 1 in reverse. Self-comparison returned 0. A missing ref exited 128 and remained an error.",
+      "Parsed full local refs with embedded NUL separators. Distinguished the primary checkout from a locked detached worktree with spaces in the path.",
+      "An ignored local file was absent from ordinary porcelain status. The expanded check reported it and a separate untracked file by distinct NUL-delimited entries.",
+      "Git refused removal of an unpopulated tracked checkout. After sparse checkout and a clean check it removed that disposable detached worktree without force. The locked worktree and branch inventory remained unchanged. Deletion of a nonexistent branch returned 1."
+    ]
+  },
+  "layouts": {
+    "direct": {
+      "files": 72,
+      "skills": 1,
+      "checkout_targets": 0
+    },
+    "inline": {
+      "files": 72,
+      "skills": 1,
+      "checkout_targets": 0
+    },
+    "library": {
+      "files": 77,
+      "skills": 1,
+      "checkout_targets": 0
+    }
+  },
+  "limitations": "These controls test Git behavior. They do not prove an agent will select the intended target, avoid concurrent changes or make correct cleanup decisions. No real branch was deleted. Keep experimental."
+}

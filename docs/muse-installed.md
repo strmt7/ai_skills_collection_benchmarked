@@ -49,6 +49,12 @@ rejections, truncation, changed drafts, regressions and paired outcomes
 separately. A missing request or invalid environment leaves the comparison
 incomplete. One issue accounts for 25 percentage points here.
 
+When comparing regressions, also show the cases from issues where **both**
+edits received a native grade. A rejected edit ran no tests. Comparing
+total failures across unequal sets can reward a condition for failing to
+submit. This subset depends on model behavior and cannot estimate the
+effect of offering a guide. Keep every rejection in the primary outcome.
+
 ## Reproduce the installation
 
 The package comes from [the revision before this study](https://github.com/strmt7/ai_skills_collection_benchmarked/tree/7f6efd2c9bcbda54fe21c962928f2fbc2c2a6efa).
@@ -109,13 +115,37 @@ for collection. Keep the run and its execution evidence private.
   for each condition is frozen at positions 1 and 4. Use `advance` at
   positions 2, 3, 5 and 6. Each step reconstructs and checks the full
   preceding record before writing a new request.
-- Run `audit` for every issue. Verify unique response identities across
-  the cohort, one profile revision, no repeated attempts and no overlap.
-  Report cache counters. These cannot certify erasure of server memory.
+- Run `audit` for every issue. Then run the cross-issue check below.
+  Keep the cache counters. These cannot certify erasure of server memory.
 - Use `grade` with the reviewed record digest for each issue. Reproduce
   the controls and score the final submissions with the unmodified
   publisher evaluator. Repeat grading on the same captured bytes.
   Resolve any disagreement before reporting results.
 
-A positive result here would justify a fresh development study. A
-claim about improvement requires [independent confirmation](benchmark-validity.md).
+### Verify the whole cohort before grading
+
+Use one directory per issue under `$sessions`, named by the full issue ID.
+Retain the JSON receipt from each `advance` next to the responses, for
+example `002.receipt`. Store the original production archives as
+`<issue-id>.tar.gz` under `$archives`. The checks use the same local model
+identifier file and pinned dataset as `freeze`. No model runs during replay.
+
+```powershell
+python tools/audit_muse_installed.py --sessions $sessions --archives $archives `
+  --package $package --installed $installed --model-file $modelFile --parquet $parquet --json
+```
+
+The audit reconstructs every request, checks each recorded response against
+its input and verifies the preceding record digest for each dependent step.
+It rejects incorrect guide delivery, repeated response or session identities,
+overlap between issues and changes in profile revision. Use the resulting
+record digests for grading. A failed audit leaves the comparison incomplete.
+
+The post-run `edit_checks` distinguish an identical replacement from
+source text that exists outside an excerpt or never occurs verbatim in
+the file. For a multi-edit rejection only the first editor error is
+reported. These details are unavailable during inference. They never
+change the submitted edit or the publisher score.
+
+See the [development results](../artifacts/research/2026-12-27/muse-installed/README.md)
+and [requirements for independent confirmation](benchmark-validity.md).

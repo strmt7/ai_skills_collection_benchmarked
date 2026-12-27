@@ -1,19 +1,19 @@
 # Karpathy upstream review
 
 The collection's pinned general coding baseline is a third-party adaptation of
-Karpathy's observations. GitHub redirects the historical repository name to
-`multica-ai/andrej-karpathy-skills`. Its current default HEAD remains
-`2c606141936f1eeef17fa3043a72095b4765b9c2`, matching the existing pin.
-The [18 December 2026 recheck](../artifacts/research/2026-12-18/reference-input/upstream.json)
-confirmed that same head and all three official-source heads listed below.
-The generated README badge now targets the canonical repository directly.
-The standalone skill declares MIT in frontmatter. It is not a repository
-maintained by Karpathy.
+Karpathy's observations maintained at `multica-ai/andrej-karpathy-skills`.
+On 27 December 2026, the GitHub connector resolved its default HEAD and
+the three official repositories below to the [same four revisions recorded
+on 18 December](../artifacts/research/2026-12-18/reference-input/upstream.json).
+The pinned file at `2c606141936f1eeef17fa3043a72095b4765b9c2` and the
+local reference both matched Git blob `6a62d0441753157ca6ca50479e490c2948033adb`.
+The adaptation declares MIT in frontmatter.
 
-## Prepare the reference input
+## Reproduce a historical reference
 
-From the checkout root, restore the pinned comparison file once and verify it
-offline before a run.
+The [current Muse comparison](muse-benchmarks.md) has only two conditions.
+Neither receives this historical reference. To check the older protocols,
+restore and verify the input from the checkout root.
 
 ~~~powershell
 .\dev.ps1 python tools/prepare_karpathy_baseline.py --json
@@ -33,9 +33,9 @@ alone cannot prove what a model saw or how well it performed.
 
 ## Primary sources
 
-The public repository metadata listing for Karpathy's own GitHub account contains
-63 repositories. That listing does not establish an absence of instruction files
-inside them. Relevant primary sources were checked separately:
+The 18 December metadata snapshot listed 63 repositories on Karpathy's
+account. The latest check covered only the heads below and the adaptation.
+It cannot establish the absence of other instruction files.
 
 | Official source | Resolved default HEAD | Relevant observation |
 |---|---|---|

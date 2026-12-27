@@ -421,3 +421,36 @@ def test_summary_requirements_are_independent_of_the_source_plan(plan: dict[str,
     assert plan["tasks"][2]["requirements"] == ["R1", "R2"]
     plan["tasks"][2]["requirements"].clear()
     assert result["tasks"][0]["requirements"] == ["R1", "R2", "R3"]
+
+
+@pytest.mark.parametrize("origin", ["aime", "bbh", "gsm8k", "humaneval", "ifeval", "mbpp", "swe-bench"])
+def test_development_prompt_cannot_be_relabelled(receipts: Path, origin: str) -> None:
+    content = json.loads(confirmation.CONTENT.read_bytes())
+    original = next(iter(content[origin].values()))
+    with pytest.raises(ValueError, match="Development task content"):
+        _register(receipts, "independent-variant", 0, 1, task_sha256=original)
+    assert not confirmation.ENROLLMENTS
+
+
+@pytest.mark.parametrize("change", ["hash", "missing", "extra", "invalid", "renamed"])
+def test_content_exclusion_checks_inventory_without_results(
+    receipts: Path, monkeypatch: pytest.MonkeyPatch, change: str
+) -> None:
+    content = json.loads(confirmation.CONTENT.read_bytes())
+    assert sum(map(len, content.values())) == 264
+    if change == "missing":
+        del content["bbh"]
+    elif change == "extra":
+        content["aime"]["other"] = "a" * 64
+    elif change == "invalid":
+        content["aime"]["2025/0"] = "unknown"
+    elif change == "renamed":
+        content["aime"]["different"] = content["aime"].pop("2025/0")
+    data = json.dumps(content).encode()
+    file = receipts / "candidate.json"
+    file.write_bytes(data)
+    monkeypatch.setattr(confirmation, "CONTENT", file)
+    if change != "hash":
+        monkeypatch.setattr(confirmation, "CONTENT_SHA256", hashlib.sha256(data).hexdigest())
+    with pytest.raises(ValueError):
+        confirmation.coverage()

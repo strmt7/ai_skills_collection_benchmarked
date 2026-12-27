@@ -52,6 +52,37 @@ connects each of the 140 charted pairs to the exact guide bytes.
   The [repair protocol](muse-navigation.md) separately lets the model
   request production sources. It still assigns the guide directly.
 
+### Can the agent act on the advice?
+
+Check **when** the guide arrives and **which actions remain**. The
+[installed study](muse-installed.md) narrows the delivery gap but
+exposes an important limitation even before looking at outcomes.
+
+| What the package asks for | What Muse can do in that study | How to test the missing step |
+|---|---|---|
+| [Search first](../included/improved/skills/search-first-current/SKILL.md) asks the agent to trace callers before choosing a helper. | At navigation time it can see a description. It receives the selected procedure **after** committing its only source requests. It can compare visible implementations and see a limited declaration check after drafting. | Let both conditions inspect more source after selection. Freeze the same number of lookups and byte limit. Check whether requests reach relevant definitions and whether the edit uses them correctly. |
+| [Test-driven development](../included/improved/skills/tdd-workflow-current/SKILL.md) asks for a failing case and a rerun. | Muse can reason about inputs and intended behavior. It cannot inspect nearby tests or execute a case. Matching a replacement to a source file says nothing about test behavior. | Give both conditions the same isolated runner for ordinary project checks. Keep publisher tests and reference changes hidden. Verify actual execution and the original failure separately from the publisher score. |
+
+The current comparison measures the offer of two guides under those
+limits. The agent sees descriptions even if it declines both. Comparing
+only issues where it opened a guide would discard part of the treatment
+and would also select issues based on the model's own decisions.
+
+In the [completed replay](../artifacts/research/2026-12-27/muse-installed/README.md),
+Muse opened the test-driven guide all four times. It could follow the
+guide's suggestion to trace a call by hand. It could not verify the
+result by execution. Three guided edits never reached the publisher.
+Two quoted text absent from the source file and one made no change.
+All four baseline edits applied and one passed. No response was truncated.
+This locates the first observed failure on the lost issue. It does
+not show that the guide caused the mismatch or that another guide would help.
+
+For new work, map each promised action to an available operation before
+choosing a guide. If a necessary operation is missing, qualify that
+operation or narrow the claim. A model that can only read excerpts can
+check visible definitions. It cannot certify repository-wide reuse or
+test coverage. Never put missing task facts in the skill as compensation.
+
 ### Does search surface the assigned Python guide?
 
 We replayed all 24 original unassisted Python requests through the
@@ -100,6 +131,16 @@ hypotheses and keep their numbers separate from local outcomes.
 | Why can more context hurt? | [Web development experiments](https://arxiv.org/abs/2608.23067) distinguish distraction from misleading content. [Repository context experiments](https://arxiv.org/abs/2602.11988) find little general success benefit, while [an efficiency study](https://arxiv.org/abs/2601.20404) reports shorter median runtime. [A controlled comparison](https://arxiv.org/abs/2607.27250) describes implementation failures despite adequate repository knowledge. Treat speed and correctness separately. |
 | How can we diagnose a skill? | [SkillEval](https://arxiv.org/abs/2608.06891), [Skill Coverage](https://arxiv.org/abs/2606.20659) and [large-scale skill evaluation](https://arxiv.org/abs/2606.17819) examine document properties, exercised instructions and behavior. These can guide an edit. They cannot substitute for an independent task outcome. |
 | What transfers? | [AFTER](https://arxiv.org/abs/2606.23127) separates local improvement from transfer. [A component ablation](https://arxiv.org/abs/2612.12725) attributes large gains partly to task-specific location hints. Keep such hints out of reusable guides. |
+| Should a model revise its own edit? | [Self-repair experiments](https://arxiv.org/abs/2306.09896) find variable returns from model-generated feedback. [Repair-loop experiments](https://arxiv.org/abs/2607.05197) show sensitivity to feedback design and iteration limits. Freeze both before collecting responses. |
+| What can a failed edit teach us? | [PAIR-Bench](https://arxiv.org/abs/2607.01360) tracks progress and regressions across revisions. In the [installed guide study](muse-installed.md), both conditions see only production-source feedback. Keep improvements in edit applicability separate from the publisher's final verdict. |
+
+Two findings qualify how to interpret failures. [The Regression Tax](https://arxiv.org/abs/2607.22520)
+reports that even an unused description can change behavior in office
+automation. [A study of skill-induced failures](https://arxiv.org/abs/2608.11888)
+found cases where relevant guidance displaced task requirements. These
+are possible explanations to test here. A paired loss alone cannot
+distinguish them from ordinary variation. Keep baseline-only successes
+separate from failures shared by both conditions.
 
 ## Development priorities
 

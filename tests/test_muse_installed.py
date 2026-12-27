@@ -8,6 +8,7 @@ from typing import Any
 
 import _muse_installed as skills
 import _muse_pair as paired
+import audit_muse_installed as cohort
 import muse_installed as study
 import pytest
 
@@ -38,6 +39,24 @@ def test_explicit_choice_or_nothing(reply: bytes, outcome: str) -> None:
     assert skills.selection("default", MENU, reply)[:2] == (None, "unavailable")
     with pytest.raises(ValueError):
         skills.selection("collection", MENU, b"x" * 65537)
+
+
+def test_post_run_diagnosis_keeps_the_frozen_edit_decision() -> None:
+    shown = {"src/Run.php": ["call();\n"]}
+    files = {**TREE, "src/Run.php": "first();\ncall();\n"}
+    assert cohort.edit_status(EDIT, files, shown) == "applicable"
+    assert cohort.edit_status(b"invalid", files, shown) == "format"
+    assert cohort.edit_status(EDIT.replace(b"Run.php", b"Missing.php"), files, shown) == "absent_path"
+    assert cohort.edit_status(EDIT.replace(b"call();\n", b""), files, shown) == "empty_search"
+    same = EDIT.replace(b"$obj->existing();\nFoo::absent();", b"call();")
+    assert cohort.edit_status(same, files, shown) == "identical_replacement"
+    hidden = EDIT.replace(b"call();", b"first();")
+    wrong = EDIT.replace(b"call();", b"  call();")
+    assert cohort.edit_status(hidden, files, shown) == "outside_excerpt"
+    assert cohort.edit_status(wrong, files, shown) == "absent_source_text"
+    assert cohort.edit_status(EDIT + wrong + same, files, shown) == "absent_source_text"
+    for draft in (hidden, wrong, same):
+        assert skills.draft_check(draft, files, shown)[1]["reason"] == "unseen_or_unchanged"
 
 
 def test_same_source_access_and_feedback() -> None:
@@ -215,3 +234,64 @@ def test_replay_preserves_exposed_population() -> None:
     assert len(cases) == 10 and len(protocol["plans"]) == 4
     assert list(protocol["plans"]) == [key for key, slot in assignments.items() if slot]
     assert all(not cases[key]["observed"]["holds"] for key in protocol["plans"])
+
+
+@pytest.mark.parametrize("reply", ["GUIDE helper", "GUIDE unavailable", ""])
+def test_verify_all_prefix_receipts(tmp_path: Path, replay: study.Study, reply: str) -> None:
+    respond(tmp_path, replay, 0, "READY")
+    digest = paired.sha256(paired.encode(replay.plan))
+    for pos, slot in enumerate(replay.plan["schedule"], 1):
+        if slot["stage"] != "navigate":
+            receipt = {
+                "ok": True,
+                "task": replay.plan["task"],
+                "scope": replay.plan["scope"],
+                "plan_sha256": digest,
+                **replay.advance(tmp_path, pos),
+            }
+            (tmp_path / f"{pos:03}.receipt").write_bytes(paired.encode(receipt))
+        respond(tmp_path, replay, pos, reply if slot["stage"] == "navigate" else "draft")
+    verified = cohort.audit_issue(tmp_path, replay, digest)
+    observed = cohort.verify_sequence([(tmp_path, 6, verified["records_sha256"])])
+    assert observed == {"issues": 1, "responses": 7, "profile_revisions": 1, "server_reset_verified": False}
+    failed = tmp_path / "003.receipt"
+    record = paired.read_metadata(failed)
+    failed.write_bytes(paired.encode({**record, "prefix_sha256": "a" * 64}))
+    with pytest.raises(ValueError, match="prefix"):
+        cohort.audit_issue(tmp_path, replay, digest)
+
+
+@pytest.mark.parametrize(
+    "change", ["identity", "metadata", "profile", "reuse", "overlap", "digest", "sequence", "valid"]
+)
+def test_verify_across_issue_boundaries(tmp_path: Path, change: str) -> None:
+    runs = []
+    for j in range(2):
+        folder = tmp_path / str(j)
+        folder.mkdir()
+        entries = []
+        for i in range(2):
+            stamp = j * 2 + i
+            when = 1 if change == "overlap" and stamp == 2 else stamp
+            rid = 0 if change == "identity" and stamp == 3 else stamp
+            raw = paired.encode({"id": str(rid), "position": stamp})
+            meta = {
+                "position": i,
+                "start": f"2026-02-01T10:00:0{when}Z",
+                "end": f"2026-02-01T10:00:0{when}.1Z",
+                "profile_revision": str(j) if change == "profile" else "fixed",
+                "run_id": "duplicate" if change == "reuse" else str(j),
+                "response_sha256": paired.sha256(raw),
+            }
+            entries.append(meta)
+            if change == "digest" and stamp == 2:
+                raw += b"\n"
+            (folder / f"{i:03}.response.json").write_bytes(raw)
+            (folder / f"{i:03}.meta.json").write_bytes(paired.encode(meta))
+        digest = paired.sha256(paired.encode(entries))
+        runs.append((folder, 1, "f" * 64 if change == "metadata" else digest))
+    if change == "valid":
+        assert cohort.verify_sequence(runs)["responses"] == 4
+    else:
+        with pytest.raises(ValueError):
+            cohort.verify_sequence(runs[::-1] if change == "sequence" else runs)

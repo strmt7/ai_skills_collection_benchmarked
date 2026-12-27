@@ -91,9 +91,13 @@
         {
           "path": "artifacts/research/2026-12-26/testeval-feedback/calls.json",
           "sha256": "bfb856470e04c1b73974e70dd45741d008fbb40ae8bb0099be765640527d1131"
+        },
+        {
+          "path": "artifacts/research/2026-12-27/muse-installed/observations.json",
+          "sha256": "a8402e0aab7e7fb63b628093f682ff570357bbebe16a28bac66e605692ec3a11"
         }
       ],
-      "disposition": "Experimental. Neither initial public study established a fault-detection advantage. After one public feedback turn on the second cohort the revised guide used more tokens than either control, with nine ties and three unresolved pairs against each. No passing final test had an observed test-body call to the supplied method. Qualify an interactive agent on exposed tasks before testing on new tasks. The new sensitivity guidance still needs a fresh comparison."
+      "disposition": "Experimental. Neither initial public study established a fault-detection advantage. After one public feedback turn on the second cohort the revised guide used more tokens than either control, with nine ties and three unresolved pairs against each. No passing final test had an observed test-body call to the supplied method. Qualify an interactive agent on exposed tasks before testing on new tasks. The new sensitivity guidance still needs a fresh comparison. In a separate replay of four exposed repairs, Muse selected this installed guide on all four. It solved none against one baseline success. Three final guided edits failed to apply. No test runner was available to Muse. This cannot isolate the effect of this guide."
     }
   }
 }

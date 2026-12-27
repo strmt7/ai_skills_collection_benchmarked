@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "2ddf4cced4cbc07dafc1c7f1817e27ebbf6631bc",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/review-local-branches/observations.json",
+      "sha256": "b674497cafe4f4d5c4104f948cd31e5a462ab94fee5f144a7ec8a68e6030cc04"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "8e754ee6a75852e6f6a53358f3675459a61d87d670bb3e232388ea7d0cf7700b"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-git-cleanup-skills-git-cleanup-skill-md.json",
+      "sha256": "cdeee01551fca15a5894319bcd0a613590a9e3acbca809ee08bfdc5ce7797149"
+    },
+    {
+      "path": "included/improved/skills/review-local-branches/LICENSE",
+      "sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297"
+    },
+    {
+      "path": "included/improved/skills/review-local-branches/NOTICE.md",
+      "sha256": "1b15771a3b77cfa885e59e67f75dd314e32ae750ee89ecf1b13d3431c6712563"
+    },
+    {
+      "path": "included/improved/skills/review-local-branches/SKILL.md",
+      "sha256": "13852f9e41220a3ce24c3e4a03d90e8b23e79434e131b5d560871fbc864ee04b"
+    },
+    {
+      "path": "included/improved/skills/review-local-branches/provenance/original-SKILL.md",
+      "sha256": "e8cfa4498fc16db656a9ec3a116c385dc38afd2ff22e0949884cc1dbb4ef8b07"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Manual branch review and package controls. No model evaluation.",
+  "checks": [
+    "Compared the original text to the pinned source. Verified the upstream license and the manual invocation setting.",
+    "Exercised ancestry checks, missing revisions, linked worktrees and status handling with a disposable repository. Checked all three package layouts without changing user branches.",
+    "Affected tests on Linux and Windows. Linux 920 passed. Windows 918 passed, 2 skipped. Checked ten Python files with Ruff, compilation and eight mypy configurations. Validated routing for 673 catalog entries and ten source receipts."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-branch",
+      "native_result_sha256": "b0e357e4e5b4b6816698f4d9594cf22e3c8c719f075e53bf118cdd41d08877e9"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-worktree",
+      "native_result_sha256": "0dc5b918bb2726b6e0b57b04c24154a171f958bb67e1d9ed4f2f208e09c840da"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-merge-base",
+      "native_result_sha256": "2b1441e87b2782542d838f623e2495f3f2d790806c1d2ebfdec83a2d443094c0"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-for-each-ref",
+      "native_result_sha256": "d50bcbdbdf23ba86d4c3e33455107cc2d945450bd3d98ae4febc5cd6826b8f5e"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-status",
+      "native_result_sha256": "9403541edd92c84ba4aec95683c768194ba66b4ea0da807efd0b9eda4a5051ec"
+    }
+  ]
+}

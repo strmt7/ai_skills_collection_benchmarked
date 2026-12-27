@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "2ddf4cced4cbc07dafc1c7f1817e27ebbf6631bc",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-installed/README.md",
+      "sha256": "d4e8ae430edd393356e9777df1e6808554abe1aa75741410da8b7d9089ecf272"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-installed/observations.json",
+      "sha256": "a8402e0aab7e7fb63b628093f682ff570357bbebe16a28bac66e605692ec3a11"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-installed/summary.json",
+      "sha256": "27abf3891e7dced6953733608ea3c5c0cd1c5b354c98f34936d718a0ffc4bbf1"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "2acbf89b683d5edb58ec385f5eea73c45dc5b7d27de9700fd65f941f6a4828c0"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "92739a409f1e14c51863654404ba39d69e15db57990172367750942c9ad77ebd"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "6ecb4426b5fdde65cad44577558a88d40a8932bdedcd4f659f5a2147774ab7f6"
+    },
+    {
+      "path": "docs/muse-installed.md",
+      "sha256": "7a7a4cc02120ddd0e7c384c41cb2a158470203b2b3574a55374f0b09e0da307e"
+    },
+    {
+      "path": "tests/test_muse_installed.py",
+      "sha256": "e0884aea6aaa042117966f57c162dad554f18dea2fdf071c164711a324c1fd27"
+    },
+    {
+      "path": "tests/test_report_muse_installed.py",
+      "sha256": "9fc43ec3941cc8bf80df7154890eabbc15d43e2999aa3784a5801b7c69fa0b1b"
+    },
+    {
+      "path": "tools/audit_muse_installed.py",
+      "sha256": "b85d30b54b973f62e0d9b62ab8579afa5142574609663821c4342e12db95963e"
+    },
+    {
+      "path": "tools/report_muse_installed.py",
+      "sha256": "d987faac2200de718d60d0f52dfd15ab2bd8a2fc22969436b3fed7e7235ffa90"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 28,
+  "scope": "Previously exposed SWE-bench Multilingual development replay. No independent confirmation credit or server-reset claim.",
+  "checks": [
+    "Collected four readiness checks and 24 subject responses using one profile and no retries. Verified frozen inputs, request reconstruction, session order, distinct response IDs and delivery. Cross-checked the per-issue record digests before and after adding retrospective editor diagnostics.",
+    "Repeated the native controls and all five submitted edits twice without further model requests. Recomputed publisher verdicts and per-case statuses from both sets of logs. Verified cleanup of 68 native process jobs and absence of owned containers.",
+    "Retained all three rejected final answers as failures. Counted shared preservation cases only where both submissions received grades. Kept all four issues in the primary denominator.",
+    "Affected tests on Linux and Windows. Linux 920 passed. Windows 918 passed, 2 skipped. Checked ten Python files with Ruff, compilation and eight mypy configurations. Validated routing for 673 catalog entries and ten source receipts."
+  ],
+  "edit_checks": {
+    "php-cs-fixer__php-cs-fixer-7523": {
+      "collection": {
+        "draft": "absent_source_text",
+        "final": "absent_source_text"
+      },
+      "default": {
+        "draft": "applicable",
+        "final": "applicable"
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-7998": {
+      "collection": {
+        "draft": "applicable",
+        "final": "applicable"
+      },
+      "default": {
+        "draft": "applicable",
+        "final": "applicable"
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8064": {
+      "collection": {
+        "draft": "applicable",
+        "final": "absent_source_text"
+      },
+      "default": {
+        "draft": "applicable",
+        "final": "applicable"
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8075": {
+      "collection": {
+        "draft": "identical_replacement",
+        "final": "identical_replacement"
+      },
+      "default": {
+        "draft": "applicable",
+        "final": "applicable"
+      }
+    }
+  }
+}

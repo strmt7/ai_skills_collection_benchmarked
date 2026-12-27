@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "2ddf4cced4cbc07dafc1c7f1817e27ebbf6631bc",
+  "source_records": [
+    {
+      "path": "docs/karpathy-upstream-review.md",
+      "sha256": "2f4035bc51468f10f6931610c851f3b494bb85dc7768a0c1fc235ef09ab2554d"
+    },
+    {
+      "path": "docs/muse-comparison.svg",
+      "sha256": "89ffef0ad7a3d9df77e7e0e06c3d8c0c15d09b5c610cc862639d5f5bfc6be89f"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "f264776dd1547241d5c78a52d2cd7cbcccd9f39a3c302183783a496b19099d62"
+    },
+    {
+      "path": "tests/test_muse_scorecard.py",
+      "sha256": "5bff5fe89911288e6d41f5c04fb02e792bfb8853e2e7d0902b8a0c1c7dd082ca"
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "9911f8db0ceb38f175f3d071c34fceb8b9023481d10f78c7e983b4bf8da9215d"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Reconciliation of existing public results, general research and upstream review. No new efficacy claims.",
+  "checks": [
+    "Reconstructed all four outcome counts in each of ten separate families covering 140 paired observations. Verified the original chart byte for byte and rendered the expanded overview.",
+    "Compared the actions described in two installed guides with the operations available before and after selection. Kept findings from external studies separate from local outcomes.",
+    "Affected tests on Linux and Windows. Linux 920 passed. Windows 918 passed, 2 skipped. Checked ten Python files with Ruff, compilation and eight mypy configurations. Validated routing for 673 catalog entries and ten source receipts."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.05197",
+      "native_result_sha256": "81b8272c7743a45d51fb2bb4485a33505ec2f31d6e781bef964b363aab9b81cd"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.01360",
+      "native_result_sha256": "c533c25164eea1381b42762b2c94fb7e3179ff9f4d6b0978141f00c5ce1abc31"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2306.09896",
+      "native_result_sha256": "28c40b5e9a3a8b3f2ae93a3f0e7356d9d3ed8639531f204443abbdd0a046a16f"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.22520",
+      "native_result_sha256": "1d7e66c09407723e1f438c5cdd204e2d16c2fb7a2f44b89e0a0bd3973252278c"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2608.11888",
+      "native_result_sha256": "ae2ca4a2b7966b4a23ca5ac66d417cc7caa0038a5b9a42429b256aed8577ee8e"
+    }
+  ]
+}

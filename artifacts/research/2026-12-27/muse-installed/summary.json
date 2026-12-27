@@ -1,0 +1,89 @@
+{
+  "scope": "exposed_development_replay",
+  "primary": "submitted_and_publisher_resolved",
+  "plans_sha256": "e6d667d3dee053bed9e32a1fae5ebb804584866a3eafc332f5c1fbff35151b1b",
+  "observations_sha256": "2a6470d4b47e9b79c258f6092ef1b4573366907cd0f37f4d8642644f54b73df6",
+  "population": 10,
+  "held": 6,
+  "assigned": 4,
+  "outcomes": {
+    "wins": 0,
+    "losses": 1,
+    "ties": 3,
+    "unresolved": 0,
+    "default": 1,
+    "collection": 0,
+    "measured_pairs": 4,
+    "percent": {
+      "default": 25.0,
+      "collection": 0.0
+    },
+    "delta_pp": -25.0,
+    "possible_full_delta_pp": [
+      -25.0,
+      -25.0
+    ]
+  },
+  "diagnostics": {
+    "default": {
+      "submitted": 4,
+      "no_submission": 0,
+      "regressions": 6,
+      "kept": 2,
+      "applicable_drafts": 4,
+      "unresolved": 0,
+      "recovered_submissions": 0,
+      "lost_submissions": 0,
+      "truncated": 0,
+      "cached_requests": 9,
+      "prompt_tokens": 139889,
+      "generated_tokens": 40939,
+      "unavailable": 4,
+      "names_searched": 17,
+      "names_without_hits": 2,
+      "native_verdicts": 4,
+      "previously_passing": 392,
+      "skipped": 0,
+      "nonzero_test_exit": 3
+    },
+    "collection": {
+      "submitted": 1,
+      "no_submission": 3,
+      "regressions": 0,
+      "kept": 1,
+      "applicable_drafts": 2,
+      "unresolved": 0,
+      "recovered_submissions": 0,
+      "lost_submissions": 1,
+      "truncated": 0,
+      "cached_requests": 8,
+      "prompt_tokens": 145521,
+      "generated_tokens": 35835,
+      "tdd-workflow-current": 4,
+      "delivered": 4,
+      "names_searched": 5,
+      "names_without_hits": 0,
+      "native_verdicts": 1,
+      "previously_passing": 68,
+      "skipped": 0,
+      "nonzero_test_exit": 1
+    }
+  },
+  "both_grades_available": {
+    "issues": 1,
+    "required_fixes": 1,
+    "previously_passing": 68,
+    "by_arm": {
+      "default": {
+        "fixes": 0,
+        "regressions": 0,
+        "skipped_existing": 0
+      },
+      "collection": {
+        "fixes": 0,
+        "regressions": 0,
+        "skipped_existing": 0
+      }
+    }
+  }
+}
