@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import runpy
 from pathlib import Path
@@ -58,6 +59,28 @@ def declare_actions(root: Path, manifest: dict[str, Any], name: str, rules: dict
     path = f"included/improved/skills/{name}/references/actions.json"
     install_record(root, manifest, path, json.dumps(rules).encode())
     return root / path
+
+
+def test_existing_failure_repair_does_not_require_test_writes(tmp_path, library):
+    """Check all independent combinations of the five relevant permissions."""
+    actions = ("read-code", "read-tests", "edit-code", "run-tests", "write-tests")
+    path = "included/improved/skills/tdd-workflow-current/references/actions.json"
+    rules = lookup.procedures((Path(__file__).resolve().parents[1] / path).read_bytes())
+    declare_actions(tmp_path, library, "alpha", rules)
+    rows = lookup.entries(library)
+    for flags in itertools.product((False, True), repeat=len(actions)):
+        code, tests, edit, run, write = flags
+        expected = []
+        if code and tests:
+            if write:
+                expected.append("write-regression-tests")
+            if edit and run:
+                expected.append("repair-existing-failure")
+                if write:
+                    expected.append("red-green-refactor")
+        available = {name for name, enabled in zip(actions, flags, strict=True) if enabled}
+        actual, _ = lookup.eligible(tmp_path, library, rows, available)
+        assert actual.get("example-alpha", []) == sorted(expected), available
 
 
 def test_actions_apply_before_ranking_grouping_and_paging(tmp_path, library):

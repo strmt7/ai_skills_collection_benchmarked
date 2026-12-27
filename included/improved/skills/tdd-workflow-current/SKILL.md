@@ -1,7 +1,7 @@
 ---
 name: tdd-workflow-current
-description: Write regression tests or drive a code change from a failing test. Use when you can supply tests. Use the full cycle when you can run them.
-compatibility: Test design needs the caller and nearby tests. Changing behavior through a failing test needs a working test runner and permission to change code.
+description: Write a regression test or repair code against a failing test. Use an existing failing case when tests must stay unchanged.
+compatibility: Read the caller and nearby tests. Test design needs permission to supply tests. A repair needs a working runner, permission to edit code and an existing failing case or permission to write one.
 license: MIT
 metadata:
   source: affaan-m/everything-claude-code
@@ -11,10 +11,15 @@ metadata:
 
 # Test-driven development
 
-First check the deliverable. For a test-only request, keep production
-code intact. If the task excludes test changes and you cannot run an
-existing check, skip this workflow. Follow the requested edit contract.
-A proposed test is not a recorded failure.
+Choose the path that fits the request.
+
+- **Tests only.** Keep production code intact. A proposed test is not
+  a recorded failure.
+- **Repair with fixed tests.** Identify an existing case that exercises
+  the reported behavior. Run it unchanged. If it passes or cannot run,
+  stop this cycle and report the gap. Leave the tests intact.
+- **New failing test and repair.** Write the smallest case that exposes
+  the defect. Confirm the failure before changing production code.
 
 Find the public entry point and one nearby test. Identify the input, the
 observable result and a plausible wrong result. Derive the expectation
@@ -63,9 +68,14 @@ unclaimed. If an observed failure is required, report the missing check.
    demonstrate the behavioral failure once the call is possible.
 2. Locate where behavior first diverges. Check a neighboring input that
    must keep working. Fix the cause and repeat the same command, inputs
-   and assertions. If the test was wrong, correct it and reestablish
-   the baseline where possible.
-3. Refactor with passing checks. Exercise affected callers, run required
+   and assertions. If the test contradicts the contract, explain why.
+   Correct it only when permitted and establish a new baseline.
+3. Check both the reported example and existing behavior. If the example
+   passes but a previously passing case fails, compare their inputs at
+   the changed decision. If only the example fails, trace the path the
+   suite missed. If both pass, check a different boundary from the
+   contract. With fixed tests, trace it by hand if no case covers it.
+4. Refactor with passing checks. Exercise affected callers, run required
    gates and report failures, skips and gaps in coverage.
 
 Before submitting, compare the final change with the version you tested.

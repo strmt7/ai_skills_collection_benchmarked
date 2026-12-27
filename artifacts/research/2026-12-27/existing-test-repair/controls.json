@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "previous_revision": "3e0c8e8c7fc6212471e9f5d5fb21958e350374f1",
+  "scope": "Installed procedure availability only. No model evaluation.",
+  "model_invocations": 0,
+  "skill": "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+  "previous_skill_sha256": "10d627015c6536dac81612d2cd4b494706186f6cb1a8182c94b982fcd9fdcc89",
+  "skill_sha256": "8ae0fefdd5fa743f4fe67efa50195397422066f94e8c63ad519d1b53f2c992ee",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.pytest.org/en/stable/how-to/usage.html",
+      "native_result_sha256": "1465d28c6dad25ab8371edefb35df25050b4ddfe6ff2186ab574102319ef827a"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/specification",
+      "native_result_sha256": "4b6c6360ff0af10277d19215c389310d908bc43c1a6f966093e700610529013d"
+    }
+  ],
+  "source_records": [
+    {
+      "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
+      "sha256": "15c7baf9dffe6a82a494949c2f82c047605d8d32995fee6812ee1391616b0ba1"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "sha256": "8ae0fefdd5fa743f4fe67efa50195397422066f94e8c63ad519d1b53f2c992ee"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/references/actions.json",
+      "sha256": "0511e0c012880d0d5f50b63eef75db93faa4a9b6989ba1e2914afa6c47ddf542"
+    }
+  ],
+  "checks": {
+    "combinations": 256,
+    "previous_eligible": 32,
+    "current_eligible": 40,
+    "additional_procedure_on_eligible_guide": 8,
+    "newly_eligible": 8,
+    "previous_query": [],
+    "current_query": [
+      "repair-existing-failure"
+    ],
+    "query": "Fix the defect revealed by a failing existing regression test",
+    "available": [
+      "read-code",
+      "edit-code",
+      "read-tests",
+      "run-tests"
+    ],
+    "maintained_guide_counts": [
+      6,
+      128
+    ],
+    "limits": "Eligibility requires reading code and tests, editing code and running the project tests. The procedure also needs an actual relevant failing case. The filter cannot establish that precondition. A read-only test suite does not enable test writing."
+  },
+  "routing": {
+    "scope": "Queries from the exposed AIME 2025 and 2026 tasks and four earlier repair reports, using the same four declared actions. No answers, model requests or outcome labels.",
+    "method": "First result with the action filter and first result in recommendation mode. Counts show any result and the maintained test-driven guide separately. No ranking changes were fitted to these queries.",
+    "previous": {
+      "aime25": {
+        "count": 30,
+        "query_inventory_sha256": "a59b0130d7f8c569905ddc577a9374cdf710defee692adf6f688e85484a45862",
+        "list": {
+          "nonempty": 28,
+          "guide": 0
+        },
+        "recommend": {
+          "nonempty": 0,
+          "guide": 0
+        }
+      },
+      "aime26": {
+        "count": 30,
+        "query_inventory_sha256": "769f2cd12053461a01c5e9ce983c9a24f0f01eaf64ec2904d845828fc175a5a8",
+        "list": {
+          "nonempty": 28,
+          "guide": 0
+        },
+        "recommend": {
+          "nonempty": 0,
+          "guide": 0
+        }
+      },
+      "issues": {
+        "count": 4,
+        "query_inventory_sha256": "ecd8bbaa923a2e42e5c92ec9e07a658ad703e349ade5a10618657aae33fbd89a",
+        "list": {
+          "nonempty": 4,
+          "guide": 0
+        },
+        "recommend": {
+          "nonempty": 1,
+          "guide": 0
+        }
+      }
+    },
+    "candidate": {
+      "aime25": {
+        "count": 30,
+        "query_inventory_sha256": "a59b0130d7f8c569905ddc577a9374cdf710defee692adf6f688e85484a45862",
+        "list": {
+          "nonempty": 30,
+          "guide": 24
+        },
+        "recommend": {
+          "nonempty": 0,
+          "guide": 0
+        }
+      },
+      "aime26": {
+        "count": 30,
+        "query_inventory_sha256": "769f2cd12053461a01c5e9ce983c9a24f0f01eaf64ec2904d845828fc175a5a8",
+        "list": {
+          "nonempty": 30,
+          "guide": 22
+        },
+        "recommend": {
+          "nonempty": 0,
+          "guide": 0
+        }
+      },
+      "issues": {
+        "count": 4,
+        "query_inventory_sha256": "ecd8bbaa923a2e42e5c92ec9e07a658ad703e349ade5a10618657aae33fbd89a",
+        "list": {
+          "nonempty": 4,
+          "guide": 1
+        },
+        "recommend": {
+          "nonempty": 1,
+          "guide": 0
+        }
+      }
+    }
+  }
+}

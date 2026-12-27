@@ -16,4 +16,6 @@ that hides a defect and an assertion that ignores the changed result.
 
 The 27 December 2026 update distinguishes what can be assessed from
 source alone and what requires execution. The optional library filter
-uses the procedures in `references/actions.json`.
+uses the procedures in `references/actions.json`. A separate repair procedure
+covers an existing failing case when tests must stay unchanged. It asks
+the agent to reconcile the reported example with prior behavior.

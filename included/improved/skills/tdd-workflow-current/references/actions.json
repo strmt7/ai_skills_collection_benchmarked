@@ -1,4 +1,5 @@
 {
   "write-regression-tests": ["read-code", "read-tests", "write-tests"],
+  "repair-existing-failure": ["read-code", "read-tests", "edit-code", "run-tests"],
   "red-green-refactor": ["read-code", "read-tests", "write-tests", "edit-code", "run-tests"]
 }

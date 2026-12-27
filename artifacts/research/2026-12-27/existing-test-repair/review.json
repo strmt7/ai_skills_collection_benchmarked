@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "3e0c8e8c7fc6212471e9f5d5fb21958e350374f1",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/existing-test-repair/controls.json",
+      "sha256": "c9f706255b912010ddd2b13eef8713e10ddfc582472adacdecb9f966ed541d0b"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "f4c94400196232de6a8c14a2b5af82f9d4b82fa2395ef3285d03059d2271a79d"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "3f1fbf61f0ae0490759219bb1451bb11f0c53229a86ddf1f5c3d583f52e0c769"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "0a14d29ebce2a745ad1685fadf7b612ea06f4809ff713f7a5611643efb6b3a0f"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "3be74a32ca0fa6bd7fe66b0ba5125e7d51c34b996700ae8bccb48f887527aa34"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
+      "sha256": "15c7baf9dffe6a82a494949c2f82c047605d8d32995fee6812ee1391616b0ba1"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "sha256": "8ae0fefdd5fa743f4fe67efa50195397422066f94e8c63ad519d1b53f2c992ee"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/references/actions.json",
+      "sha256": "0511e0c012880d0d5f50b63eef75db93faa4a9b6989ba1e2914afa6c47ddf542"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "c92ee8449e27252bb9f9b4b775db8e8ab3981236ddfc1ce6591d092e5c94362c"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Installed test-driven repair procedure for an existing failure with fixed tests. Routing and regression checks only. The revised guide remains experimental.",
+  "checks": [
+    "Reproduced the omission in a fresh installation of the previous revision on Windows and Linux. The focused test failed on the missing procedure before the change. The same test passed afterward.",
+    "Compared all 256 action sets with an independent permission checklist in rendered libraries of six and 128 maintained guides. Exercised six procedure queries and checked the repair query with and without test writing, source access or a runner. The ranking algorithm did not change.",
+    "Checked both versions against 60 unrelated math questions and four earlier issue reports. The updated guide appeared first on 46 math queries in ordinary search. Recommendation mode returned no candidate for any math problem and the same one candidate on the four reports in each version.",
+    "Verified direct, inline and library layouts. Only the maintained instructions, notice and procedure declaration changed in the skill package. Confirmed the source and evaluation status were preserved.",
+    "Rebuilt the earlier issue replay plan from original private inputs and the original installation. It retained the published digest. No new model requests or score changes.",
+    "Affected tests on Linux and Windows. Linux 1368 passed. Windows 1366 passed with two platform skips. After documenting a retrieval limitation, repeated 395 checks per platform covering routing, publication, documentation and ledger integrity. Verified Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "c92ee8449e27252bb9f9b4b775db8e8ab3981236ddfc1ce6591d092e5c94362c",
+      "first_line": 1,
+      "last_line": 85
+    }
+  ]
+}

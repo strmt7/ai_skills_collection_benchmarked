@@ -419,6 +419,18 @@ before the relevant decision. A test author may be able to supply a
 regression test without running it. Only report execution when observed.
 These flags neither inspect your host nor grant access.
 
+If you can change production code but must keep tests intact, try
+
+```sh
+python -I -B library/find --task "fix a defect revealed by a failing existing regression test" --can read-code --can read-tests --can edit-code --can run-tests --recommend
+```
+
+Choose `repair-existing-failure` only if a relevant case already exists.
+Run that case before editing. Check why it fails and repeat the same
+case on the final code. If it passes before editing, you still need a
+reproduction. Leave the tests intact. The `write-regression-tests` and
+`red-green-refactor` procedures require permission to supply tests.
+
 Coverage starts with six maintained guides for code reuse and testing.
 `availability` counts entries before ranking. Undeclared guides, procedures
 with missing actions and manual-only guides are excluded. An empty result
@@ -434,9 +446,9 @@ only a source search guide met the action filter. It appeared even on
 standalone math questions. The first result alone is a poor trigger for
 automatic use.
 
-If you prefer no suggestion to a substitute, check `--help` for
-`--recommend`. Add it to the example above to consider only the best
-match across the whole maintained library. It must have an eligible
+For automated selection, first decide whether the task calls for a
+procedure. Use `--recommend` to consider only the best match across
+the whole maintained library. It must have an eligible
 procedure and share a normalized task word with its name or description.
 The program reads all guides before deciding, even those it cannot offer.
 

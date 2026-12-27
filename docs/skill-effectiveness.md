@@ -90,8 +90,11 @@ lets an agent describe its remaining actions before choosing a procedure.
 For example, the caller can offer source lookup while that operation is
 available and omit it after the last lookup. If the task excludes test
 changes and no runner exists, the filter will not offer test-driven
-development. This is an optional client decision. It does not change
-the inputs or results of the earlier experiment.
+development. When an existing test fails and the agent can inspect
+and run it, the [repair procedure](installation.md#choose-a-procedure-before-acting)
+can surface if production edits are authorized. The filter cannot know
+whether the failure is relevant. Check that before editing.
+These options do not change the inputs or results of the earlier experiment.
 
 Six maintained guides now describe which steps require execution.
 The [routing checks](../artifacts/research/2026-12-27/skill-actions/observations.json)
@@ -159,6 +162,16 @@ on the exact same edits. Two of those three unresolved edits still
 exhibited the reported behavior. The third passed its example, an
 adjacent case and all targeted tests. It failed the publisher's new
 case. Even the combined checks missed a real failure.
+
+**Avoid automatic activation from a list.** We [repeated the routing
+check](../artifacts/research/2026-12-27/existing-test-repair/controls.json)
+with permissions to read code and tests, edit production code and run
+tests. Ordinary search returned a first result on 56 of 60 unrelated
+math questions before the update and all 60 afterward. The newly
+eligible test-driven guide came first on 46. With `--recommend`, both
+versions returned nothing on all 60. That mode also abstained on
+three of four complete repair reports and offered a different guide
+on the fourth. Describe the operation narrowly and inspect the match.
 
 The [test-driven guide](../included/improved/skills/tdd-workflow-current/SKILL.md)
 already asks for these checks. A text change cannot grant execution.
