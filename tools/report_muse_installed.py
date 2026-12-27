@@ -92,9 +92,22 @@ def common_edits(rows: dict[str, Any]) -> dict[str, Any]:
 
 def summarize(data: dict[str, Any]) -> dict[str, Any]:
     protocol, assignments, cases = study.cohort(PLANS)
-    rows, offers = data["issues"], data["offers"]
-    if list(rows) != list(protocol["plans"]) or sha256(encode(offers)) != OFFERS:
+    if sha256(encode(data["offers"])) != OFFERS:
         raise ValueError("Changed cohort or installed guides")
+    return summarize_pairs(data, protocol, assignments, cases, PLANS)
+
+
+def summarize_pairs(
+    data: dict[str, Any],
+    protocol: dict[str, Any],
+    assignments: dict[str, Any],
+    cases: dict[str, Any],
+    plan_digest: str,
+) -> dict[str, Any]:
+    """Apply the same scoring, assignment and attrition rules after each study verifies its own route."""
+    rows, offers = data["issues"], data["offers"]
+    if list(rows) != list(protocol["plans"]):
+        raise ValueError("Missing or reordered issues")
     seen = set()
     pairs: list[Pair] = []
     totals = {
@@ -147,7 +160,7 @@ def summarize(data: dict[str, Any]) -> dict[str, Any]:
     return {
         "scope": "exposed_development_replay",
         "primary": "submitted_and_publisher_resolved",
-        "plans_sha256": PLANS,
+        "plans_sha256": plan_digest,
         "observations_sha256": sha256(encode(data)),
         "population": len(cases),
         "held": len(cases) - len(rows),

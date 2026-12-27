@@ -1,0 +1,109 @@
+{
+  "scope": "exposed_development_replay",
+  "primary": "submitted_and_publisher_resolved",
+  "plans_sha256": "162f4a9eb31c26a415747fb1cc417a1892c466fd619bf6ca5d1311ea63536c20",
+  "observations_sha256": "4f7ef3249ec48c5d5ae443838157908d5bccf1d4d5d14b36a49f1679e23b2028",
+  "population": 10,
+  "held": 6,
+  "assigned": 4,
+  "outcomes": {
+    "wins": 0,
+    "losses": 0,
+    "ties": 2,
+    "unresolved": 2,
+    "default": 1,
+    "collection": 1,
+    "measured_pairs": 2,
+    "percent": {
+      "default": 50.0,
+      "collection": 50.0
+    },
+    "delta_pp": 0.0,
+    "possible_full_delta_pp": [
+      -50.0,
+      50.0
+    ]
+  },
+  "diagnostics": {
+    "default": {
+      "submitted": 3,
+      "no_submission": 1,
+      "regressions": 6,
+      "kept": 2,
+      "applicable_drafts": 2,
+      "unresolved": 1,
+      "recovered_submissions": 1,
+      "lost_submissions": 0,
+      "truncated": 0,
+      "cached_requests": 7,
+      "prompt_tokens": 138437,
+      "generated_tokens": 38369,
+      "unavailable": 4,
+      "names_searched": 7,
+      "names_without_hits": 1,
+      "native_verdicts": 2,
+      "previously_passing": 88,
+      "skipped": 0,
+      "nonzero_test_exit": 1,
+      "requested": 19,
+      "recognized": 16,
+      "matched": 11,
+      "requested_windows": 17,
+      "shown_files": 144,
+      "shown_bytes": 247797
+    },
+    "collection": {
+      "submitted": 3,
+      "no_submission": 1,
+      "regressions": 0,
+      "kept": 3,
+      "applicable_drafts": 3,
+      "unresolved": 1,
+      "recovered_submissions": 0,
+      "lost_submissions": 0,
+      "truncated": 0,
+      "cached_requests": 9,
+      "prompt_tokens": 143171,
+      "generated_tokens": 37594,
+      "search-first-current": 4,
+      "delivered": 4,
+      "names_searched": 16,
+      "names_without_hits": 1,
+      "native_verdicts": 2,
+      "previously_passing": 85,
+      "skipped": 0,
+      "nonzero_test_exit": 1,
+      "requested": 24,
+      "recognized": 21,
+      "matched": 15,
+      "requested_windows": 36,
+      "shown_files": 145,
+      "shown_bytes": 248209
+    }
+  },
+  "both_grades_available": {
+    "issues": 1,
+    "required_fixes": 1,
+    "previously_passing": 17,
+    "by_arm": {
+      "default": {
+        "fixes": 1,
+        "regressions": 0,
+        "skipped_existing": 0
+      },
+      "collection": {
+        "fixes": 1,
+        "regressions": 0,
+        "skipped_existing": 0
+      }
+    }
+  },
+  "same": {
+    "lookup_reply": 0,
+    "draft_request": 0,
+    "draft_reply": 0,
+    "review_request": 0,
+    "review_reply": 1,
+    "submission": 0
+  }
+}

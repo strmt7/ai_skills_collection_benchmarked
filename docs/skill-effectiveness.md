@@ -99,12 +99,65 @@ cover all combinations of eight actions in that six-guide installation.
 They test declared requirements. They cannot demonstrate that the model
 will choose an appropriate guide, follow it, or solve more tasks.
 
-For a new paired study, establish task permissions before reading any
-answers. Use the same ordinary tools and time limits on both sides.
-Offer only eligible procedures before the first relevant action. Track
-the menu, selection, delivered instructions and actual operations. If
-neither guide applies, retain the assigned pair. Test a new editor or
-source budget in a separate comparison.
+### Can an eligible guide still be the wrong choice?
+
+Yes. A worker may have source search available even when the issue
+already contains everything needed to decide. A requirements filter
+can exclude an unusable procedure. It cannot establish that the remaining
+procedure helps with this task.
+
+The [early lookup study](muse-lookup.md) uses the issue as the query
+and limits the guide to the navigation step. Check the subsequent
+draft requests. If they match byte for byte, the edit stage saw the
+same evidence on both sides. A difference in later replies cannot
+demonstrate that one agent found better evidence. If the requests
+differ, verify what changed and retain the publisher score. Finding
+a different excerpt alone earns no credit.
+
+In the [four-issue replay](../artifacts/research/2026-12-27/muse-lookup/README.md)
+draft requests differed on every issue. The guide led to 15 matched
+lookups from 24 requests, versus 11 from 19 without it. Both conditions
+produced three applicable submissions and solved the same one of the
+two fully scored issues. Two pairs had incomplete records. In a separate
+check across studies, three identical unassisted draft requests yielded
+different replies. Do not infer an effect from one change in behavior.
+
+For future trials include tasks where no guide applies. Establish
+acceptable procedures independently, before seeing search results.
+Measure how often the system offers the wrong procedure as well as
+how often it finds a useful one. Retain every assigned pair, including
+an empty search. Test a new editor or source budget separately.
+
+A [negative control](../artifacts/research/2026-12-27/muse-lookup/routing.md)
+makes the distinction visible. With reading and searching enabled, the
+installed library recommended the caller-tracing guide on **60/60
+standalone math problems** and 4/4 project issues. Only one guide was
+eligible. The stricter `--focused` mode returned nothing for either
+group. These are offline search results. They did not affect the
+earlier math trials. Use the operation the user needs to decide whether
+to offer a procedure at all.
+
+### Would running existing tests solve the repair problem?
+
+Only partly. We replayed [all five applicable edits](../artifacts/research/2026-12-27/ordinary-tests/README.md#would-those-tests-have-caught-muses-earlier-mistakes)
+from the installed study against unmodified project tests. A targeted
+suite detected six regressions in one edit. The other three unresolved
+edits passed every targeted check. Muse received none of this feedback.
+These results expose two distinct needs.
+
+- **Reproduce the reported behavior.** Trace the contract to a failing
+  assertion on the original code. Check a neighboring case that a
+  superficially plausible fix could break. If reproduction fails,
+  keep that uncertainty visible.
+- **Preserve working behavior.** Check the same relevant project tests
+  before and after the edit. Retain the identity of the tested code
+  and tests. A green run cannot establish that the reported defect
+  is gone.
+
+The [test-driven guide](../included/improved/skills/tdd-workflow-current/SKILL.md)
+already asks for these checks. A text change cannot grant execution.
+The next experiment needs to make that feedback available equally to
+both conditions, while keeping the publisher's tests private.
 
 ### Does search surface the assigned Python guide?
 
@@ -150,11 +203,14 @@ hypotheses and keep their numbers separate from local outcomes.
 |---|---|
 | Can guidance help? | [SkillsBench](https://arxiv.org/abs/2602.12670) reports a 16.6 percentage point average gain with curated skills. [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) found no statistically significant effect for 92 of 98 skills. The latter derives requirements from each skill. Neither result predicts the effect of browsing this catalog. |
 | Does discovery matter? | [Skill usage in the wild](https://arxiv.org/abs/2604.04323) reports weaker gains under realistic retrieval. [SkillRouter](https://arxiv.org/abs/2603.22455) finds useful evidence in skill bodies. [Demystifying Agent Skills](https://arxiv.org/abs/2608.14036) distinguishes selection from actual use. Record all three steps. |
+| What should ranking consider? | [Downstream utility](https://arxiv.org/abs/2610.08875) found that support for operations required by a task mattered beyond topical relevance. Separate what the task needs from what the agent can do. Verify the effect in the target application. |
+| Does efficiency imply a better result? | [Coding agent experiments](https://arxiv.org/abs/2609.30725) found that the cost effects of extra retrieval and generated procedures varied across configurations. Keep token counts and repeated work as diagnostics. Judge quality on the submitted artifact. |
 | What if the model is smaller? | [Skill Transfer](https://arxiv.org/abs/2611.18624) reports missing implicit steps for some weaker models. [Cross-task transfer](https://arxiv.org/abs/2608.20274) favors procedures for recurring subtasks in its setting. Give observable decision criteria. A smaller model can also struggle to follow a guide. |
 | Why can more context hurt? | [Web development experiments](https://arxiv.org/abs/2608.23067) distinguish distraction from misleading content. [Repository context experiments](https://arxiv.org/abs/2602.11988) find little general success benefit, while [an efficiency study](https://arxiv.org/abs/2601.20404) reports shorter median runtime. [A controlled comparison](https://arxiv.org/abs/2607.27250) describes implementation failures despite adequate repository knowledge. Treat speed and correctness separately. |
 | How can we diagnose a skill? | [SkillEval](https://arxiv.org/abs/2608.06891), [Skill Coverage](https://arxiv.org/abs/2606.20659) and [large-scale skill evaluation](https://arxiv.org/abs/2606.17819) examine document properties, exercised instructions and behavior. These can guide an edit. They cannot substitute for an independent task outcome. |
 | What transfers? | [AFTER](https://arxiv.org/abs/2606.23127) separates local improvement from transfer. [A component ablation](https://arxiv.org/abs/2612.12725) attributes large gains partly to task-specific location hints. Keep such hints out of reusable guides. |
 | Should a model revise its own edit? | [Self-repair experiments](https://arxiv.org/abs/2306.09896) find variable returns from model-generated feedback. [Repair-loop experiments](https://arxiv.org/abs/2607.05197) show sensitivity to feedback design and iteration limits. Freeze both before collecting responses. |
+| What should a test establish? | [SWT-Bench](https://arxiv.org/abs/2406.12952) studies reproducing real issues. [TestPrune](https://arxiv.org/abs/2510.18270) uses existing tests for reproduction and patch validation. [Beyond Fail-to-Pass](https://arxiv.org/abs/2607.19843) finds cases where a generated test and fix share the same mistake. Keep independent grading even after a test changes from failing to passing. |
 | What can a failed edit teach us? | [PAIR-Bench](https://arxiv.org/abs/2607.01360) tracks progress and regressions across revisions. In the [installed guide study](muse-installed.md), both conditions see only production-source feedback. Keep improvements in edit applicability separate from the publisher's final verdict. |
 
 Two findings qualify how to interpret failures. [The Regression Tax](https://arxiv.org/abs/2607.22520)

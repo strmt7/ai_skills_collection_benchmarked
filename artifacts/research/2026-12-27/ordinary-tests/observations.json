@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "scope": "Existing project tests in four exposed environments. No model or publisher test patch.",
+  "previous_revision": "e1033cb173c13692db9941604d95641edbfc49b7",
+  "model_invocations": 0,
+  "implementation_sha256": "66c7c19232223972042c1684a7fe8757999bd685e9cc8e6859bf538bf97549f8",
+  "study_plans_sha256": "e6d667d3dee053bed9e32a1fae5ebb804584866a3eafc332f5c1fbff35151b1b",
+  "full_suite_probe": {
+    "task": "php-cs-fixer__php-cs-fixer-7523",
+    "timeout_seconds": 120,
+    "exit": 124,
+    "total": 34846,
+    "last_reported": 10620,
+    "native_junit_complete": false
+  },
+  "targeted": {
+    "php-cs-fixer__php-cs-fixer-7523": {
+      "neutral": {
+        "base_commit": "10fb65e3e8b8645f74f6ab099dfa11ce5ac5cfcd",
+        "issue_sha256": "2b803da06d1e3510b0c8de74e39069af3885301e79d065c35a58c41e7c530b7c",
+        "archive_sha256": "201bff2a7aa1f98a9164600172e76f5ec02d4bccf7e03caf717c8d62efc96e5f",
+        "edit_sha256": "501c0b658e75543e9c4f7dc719c92f454078048a001876c227a0a53230504b38",
+        "runner_sha256": "ef8c2bb7d882b6c19d1c29d2a340db98787223663b3d8b68a13973030e16456d",
+        "unchanged": {
+          "version": "9.6.34",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 3,
+              "counts": {
+                "pass": 3
+              },
+              "identities_sha256": "98e2248f7eead7edd945f31018f6a74205f5835949c8876b41081cfe6e97f141",
+              "cases_sha256": "6e401e1824f3fea333c165d6eb2b510aaa24e1bb4dcdd551b8977381ffd06b32"
+            },
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 7,
+              "counts": {
+                "pass": 7
+              },
+              "identities_sha256": "162c9fec68cd435f398246e367b8b0ce804e6b7e6d40a54054b1c46a7b3967b0",
+              "cases_sha256": "676a65d4c53102fadef4c23c0e10e6a38535b91dcf7cc0e314343eeb519bd6f1"
+            }
+          ]
+        },
+        "same": true,
+        "all_clean": true
+      },
+      "format": {
+        "base_commit": "10fb65e3e8b8645f74f6ab099dfa11ce5ac5cfcd",
+        "issue_sha256": "2b803da06d1e3510b0c8de74e39069af3885301e79d065c35a58c41e7c530b7c",
+        "archive_sha256": "201bff2a7aa1f98a9164600172e76f5ec02d4bccf7e03caf717c8d62efc96e5f",
+        "edit_sha256": "079924d5512807596be756c816c6fa9116b8963af22ea632639103161d818cd5",
+        "runner_sha256": "9d55c50a7af2de5e98bee0b4b8ed5c48e8e3063c5d4340c65de86ce1777b029a",
+        "unchanged": {
+          "version": "9.6.34",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 3,
+              "counts": {
+                "pass": 3
+              },
+              "identities_sha256": "98e2248f7eead7edd945f31018f6a74205f5835949c8876b41081cfe6e97f141",
+              "cases_sha256": "6e401e1824f3fea333c165d6eb2b510aaa24e1bb4dcdd551b8977381ffd06b32"
+            },
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 7,
+              "counts": {
+                "pass": 7
+              },
+              "identities_sha256": "162c9fec68cd435f398246e367b8b0ce804e6b7e6d40a54054b1c46a7b3967b0",
+              "cases_sha256": "676a65d4c53102fadef4c23c0e10e6a38535b91dcf7cc0e314343eeb519bd6f1"
+            }
+          ]
+        },
+        "edited": {
+          "version": "9.6.34",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 3,
+              "counts": {
+                "pass": 3
+              },
+              "identities_sha256": "98e2248f7eead7edd945f31018f6a74205f5835949c8876b41081cfe6e97f141",
+              "cases_sha256": "6e401e1824f3fea333c165d6eb2b510aaa24e1bb4dcdd551b8977381ffd06b32"
+            },
+            {
+              "state": "observed",
+              "exit": 1,
+              "tests": 7,
+              "counts": {
+                "failure": 1,
+                "pass": 6
+              },
+              "identities_sha256": "162c9fec68cd435f398246e367b8b0ce804e6b7e6d40a54054b1c46a7b3967b0",
+              "cases_sha256": "b9ac681b9e86e957790cb9de66e8180738621311d6e9d14fd2b835d493e60d82"
+            }
+          ]
+        },
+        "same": false,
+        "detected": true
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-7998": {
+      "neutral": {
+        "base_commit": "efe7a396a3e5434123011a808cf8d57681713530",
+        "issue_sha256": "6e9a4cecc0eeadfb89b18c251a3085bc0d6057b4f2e953ee7b7f9726c35d9d7f",
+        "archive_sha256": "6a3c0f1466dbd402755ba904a4a373e8f00127b4d412e0145a27dd95de1c4980",
+        "edit_sha256": "a4880a5b1f6bf529bd04cf5e8583acb9738ca4481b3791f7b3bf7625fd941329",
+        "runner_sha256": "36003913d1ec0c48774ee68778d9c9ab8c2fcb977c9d3ce5c821f563b3c619c1",
+        "unchanged": {
+          "version": "10.5.63",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 3,
+              "counts": {
+                "pass": 3
+              },
+              "identities_sha256": "15119dafffb6238a492c7c42989dba1d10c76e2a09fccaec8a90c119f1d1f1fe",
+              "cases_sha256": "e803c3ba794aafc5ab769a4888011de95404288ee845ec218fdb0d9acbe5b0a4"
+            },
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 4,
+              "counts": {
+                "pass": 4
+              },
+              "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+              "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+            }
+          ]
+        },
+        "same": true,
+        "all_clean": true
+      },
+      "format": {
+        "base_commit": "efe7a396a3e5434123011a808cf8d57681713530",
+        "issue_sha256": "6e9a4cecc0eeadfb89b18c251a3085bc0d6057b4f2e953ee7b7f9726c35d9d7f",
+        "archive_sha256": "6a3c0f1466dbd402755ba904a4a373e8f00127b4d412e0145a27dd95de1c4980",
+        "edit_sha256": "392df9aed93f2f134cf2335b43b2f10220ec068664ebc248598c85d2d5188f84",
+        "runner_sha256": "4e279bcbcef209bd7e9618abc7722afc2df379d09715fc4292a29da3edeb2ac6",
+        "unchanged": {
+          "version": "10.5.63",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 4,
+              "counts": {
+                "pass": 4
+              },
+              "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+              "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+            },
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 8,
+              "counts": {
+                "pass": 8
+              },
+              "identities_sha256": "8b078ea3964d7b8860983d172903d3952f0c5eadb451f322054d03401f40587f",
+              "cases_sha256": "5f083ea48b425d79c06456096bdcf22b9180825fba849aa8766e715523b10201"
+            }
+          ]
+        },
+        "edited": {
+          "version": "10.5.63",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 4,
+              "counts": {
+                "pass": 4
+              },
+              "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+              "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+            },
+            {
+              "state": "observed",
+              "exit": 1,
+              "tests": 8,
+              "counts": {
+                "failure": 1,
+                "pass": 7
+              },
+              "identities_sha256": "8b078ea3964d7b8860983d172903d3952f0c5eadb451f322054d03401f40587f",
+              "cases_sha256": "f14bc0f99458a0db8c65dbf6537948b1fafb4ffe976715d442a4fdd1ef57ae04"
+            }
+          ]
+        },
+        "same": false,
+        "detected": true
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8064": {
+      "neutral": {
+        "base_commit": "c3dbbcfd7f9a8a7cd38d2107790f29479a33ad78",
+        "issue_sha256": "e5267ac20ea190ff4864516b985dd3809098c2072475adacd5521ce78fdc48dc",
+        "archive_sha256": "ad8c375cd10bd2ae2926eff9f74e5e88fb0972ab497b0dc7ff1a75dd5d6b5d39",
+        "edit_sha256": "f9a29a439297ce8515e39870b6e25b6ce3f6372370c66d8ab12b8a3e805a5e6d",
+        "runner_sha256": "7a3483e63b8ebcef311e8644a28c139481d26ad9a7724a25230ecf4f5f16c700",
+        "unchanged": {
+          "version": "10.5.63",
+          "files": [
+            {
+              "state": "missing"
+            },
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 6,
+              "counts": {
+                "pass": 6
+              },
+              "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+              "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+            }
+          ]
+        },
+        "same": true,
+        "all_clean": false
+      },
+      "format": {
+        "base_commit": "c3dbbcfd7f9a8a7cd38d2107790f29479a33ad78",
+        "issue_sha256": "e5267ac20ea190ff4864516b985dd3809098c2072475adacd5521ce78fdc48dc",
+        "archive_sha256": "ad8c375cd10bd2ae2926eff9f74e5e88fb0972ab497b0dc7ff1a75dd5d6b5d39",
+        "edit_sha256": "392df9aed93f2f134cf2335b43b2f10220ec068664ebc248598c85d2d5188f84",
+        "runner_sha256": "ba487d0b2ab351ddc46173e8ddc1dab2f4d4518d91c8aab3d231e5605c9a3035",
+        "unchanged": {
+          "version": "10.5.63",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 6,
+              "counts": {
+                "pass": 6
+              },
+              "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+              "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+            },
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 8,
+              "counts": {
+                "pass": 8
+              },
+              "identities_sha256": "8b078ea3964d7b8860983d172903d3952f0c5eadb451f322054d03401f40587f",
+              "cases_sha256": "5f083ea48b425d79c06456096bdcf22b9180825fba849aa8766e715523b10201"
+            }
+          ]
+        },
+        "edited": {
+          "version": "10.5.63",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 6,
+              "counts": {
+                "pass": 6
+              },
+              "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+              "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+            },
+            {
+              "state": "observed",
+              "exit": 1,
+              "tests": 8,
+              "counts": {
+                "failure": 1,
+                "pass": 7
+              },
+              "identities_sha256": "8b078ea3964d7b8860983d172903d3952f0c5eadb451f322054d03401f40587f",
+              "cases_sha256": "f14bc0f99458a0db8c65dbf6537948b1fafb4ffe976715d442a4fdd1ef57ae04"
+            }
+          ]
+        },
+        "same": false,
+        "detected": true
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8075": {
+      "neutral": {
+        "base_commit": "f0a95a77782538eafca6c4d2f2f2792be3dbbfcf",
+        "issue_sha256": "5316b00e03ad5f38e3c2aad95934c327ab113a27b5001abab1316ff0e0cc7b8d",
+        "archive_sha256": "8fcdaf3f2a84500ba006f7e8a03d554f58923cce3d08d43de3ba85cc235be351",
+        "edit_sha256": "527cd022406854a21f55927d5a0ee72fa02b4a2de9bc32aee5a2bd9b0838d2ab",
+        "runner_sha256": "a79debc5d7b518763e9dafbcdd85532841e20e79d9fc3d3393c3cafb4e99c260",
+        "unchanged": {
+          "version": "11.5.55",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 5,
+              "counts": {
+                "pass": 5
+              },
+              "identities_sha256": "a6f9d573cee85865929dedaa63203b431fa31d216cc43fcbb79d833408b419d7",
+              "cases_sha256": "ca2e76da7b5d0e8b41697ecc34765f797fb5b69e953bbc28eb31db0e61ee38fc"
+            },
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 8,
+              "counts": {
+                "pass": 8
+              },
+              "identities_sha256": "8b078ea3964d7b8860983d172903d3952f0c5eadb451f322054d03401f40587f",
+              "cases_sha256": "5f083ea48b425d79c06456096bdcf22b9180825fba849aa8766e715523b10201"
+            }
+          ]
+        },
+        "same": true,
+        "all_clean": true
+      },
+      "format": {
+        "base_commit": "f0a95a77782538eafca6c4d2f2f2792be3dbbfcf",
+        "issue_sha256": "5316b00e03ad5f38e3c2aad95934c327ab113a27b5001abab1316ff0e0cc7b8d",
+        "archive_sha256": "8fcdaf3f2a84500ba006f7e8a03d554f58923cce3d08d43de3ba85cc235be351",
+        "edit_sha256": "392df9aed93f2f134cf2335b43b2f10220ec068664ebc248598c85d2d5188f84",
+        "runner_sha256": "ba487d0b2ab351ddc46173e8ddc1dab2f4d4518d91c8aab3d231e5605c9a3035",
+        "unchanged": {
+          "version": "11.5.55",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 6,
+              "counts": {
+                "pass": 6
+              },
+              "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+              "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+            },
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 8,
+              "counts": {
+                "pass": 8
+              },
+              "identities_sha256": "8b078ea3964d7b8860983d172903d3952f0c5eadb451f322054d03401f40587f",
+              "cases_sha256": "5f083ea48b425d79c06456096bdcf22b9180825fba849aa8766e715523b10201"
+            }
+          ]
+        },
+        "edited": {
+          "version": "11.5.55",
+          "files": [
+            {
+              "state": "observed",
+              "exit": 0,
+              "tests": 6,
+              "counts": {
+                "pass": 6
+              },
+              "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+              "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+            },
+            {
+              "state": "observed",
+              "exit": 1,
+              "tests": 8,
+              "counts": {
+                "failure": 1,
+                "pass": 7
+              },
+              "identities_sha256": "8b078ea3964d7b8860983d172903d3952f0c5eadb451f322054d03401f40587f",
+              "cases_sha256": "f14bc0f99458a0db8c65dbf6537948b1fafb4ffe976715d442a4fdd1ef57ae04"
+            }
+          ]
+        },
+        "same": false,
+        "detected": true
+      }
+    }
+  },
+  "summary": {
+    "issues": 4,
+    "observed_files": 7,
+    "missing_files": 1,
+    "case_observations_per_condition": 36,
+    "complete_clean_pairs": 3,
+    "detected": 4
+  }
+}

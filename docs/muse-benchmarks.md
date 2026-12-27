@@ -59,6 +59,13 @@ Without skills it solved 1/4. With two installed choices it solved 0/4.
 Three guided edits failed to apply. This [different protocol](muse-installed.md)
 reused the same issues and adds no confirmation tasks.
 
+The [early search comparison](../artifacts/research/2026-12-27/muse-lookup/README.md)
+offered one guide before source lookup on the same four issues. Each
+condition had three applicable edits. Both solved the same one of the
+two fully scored pairs. One parser inventory omitted a case and a
+second log contained non-UTF-8 data. **Two pairs remain incomplete.**
+The study cannot establish a gain.
+
 To recheck the chart and see all four paired outcomes, run
 `python tools/muse_scorecard.py --all-studies --check --json`.
 The original six-row report remains available without `--all-studies`.

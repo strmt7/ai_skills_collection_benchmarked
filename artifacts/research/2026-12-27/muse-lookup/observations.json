@@ -1,0 +1,562 @@
+{
+  "route": {
+    "stage": "navigate",
+    "actions": [
+      "read-code",
+      "search-code"
+    ],
+    "lookup_sha256": "bb010feab3a09cf077d860459463bd4a0fed938db262c60013f02ff6a92daa1b",
+    "availability": {
+      "eligible": 1,
+      "undeclared": 122,
+      "missing_actions": 5,
+      "manual_only": 0
+    },
+    "procedures": [
+      "trace-callers"
+    ]
+  },
+  "offers": [
+    {
+      "name": "search-first-current",
+      "wrapper_sha256": "3d1aa28115f21346f64147c9f56226fdcef01057e8ef0e943390fe7d5047e1f7",
+      "guide_sha256": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9"
+    }
+  ],
+  "issues": {
+    "php-cs-fixer__php-cs-fixer-7523": {
+      "plan_sha256": "07bbad0aefac72bb6cf7cb9520cc390677162ec93c0945270aff7abe3f5f5699",
+      "first": "default",
+      "records_sha256": "7a7e7981a06e29cf7518938ad481c27d92019b62c65c42fb8341f56f5388fe8d",
+      "server_reset_verified": false,
+      "readiness_cached_tokens": 0,
+      "usage": [
+        {
+          "cached_tokens": 138,
+          "prompt_tokens": 3082,
+          "generated_tokens": 3103,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 15061,
+          "generated_tokens": 3118,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15211,
+          "generated_tokens": 3242,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 3922,
+          "generated_tokens": 3118,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15088,
+          "generated_tokens": 3397,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 15512,
+          "generated_tokens": 3080,
+          "truncated": false
+        }
+      ],
+      "edit_checks": {
+        "default": {
+          "draft": "identical_replacement",
+          "final": "applicable"
+        },
+        "collection": {
+          "draft": "ambiguous",
+          "final": "ambiguous"
+        }
+      },
+      "same": {
+        "lookup_reply": false,
+        "draft_request": false,
+        "draft_reply": false,
+        "review_request": false,
+        "review_reply": false,
+        "submission": false
+      },
+      "results": {
+        "default": {
+          "selection": "unavailable",
+          "delivered": null,
+          "navigation": {
+            "requested": 3,
+            "recognized": 3,
+            "matched": 1,
+            "requested_windows": 3,
+            "shown_files": 35,
+            "shown_bytes": 61974
+          },
+          "draft": {
+            "applicable": false,
+            "reason": "unseen_or_unchanged"
+          },
+          "kept": false,
+          "submitted": true,
+          "patch_sha256": "856ee3eea596f3d50b8483d84e0a91e9e9705becd06f5a7594e49652edb2b943",
+          "edited_files": 1,
+          "native": null,
+          "reason": "incomplete_grader_record",
+          "partial": {
+            "publisher_resolved": false,
+            "test_exit": 2,
+            "executed": 237,
+            "parsed": 236,
+            "statuses": {
+              "FAILED": 236
+            },
+            "missing_fixes": 0,
+            "missing_preservation": 1,
+            "case_status_sha256": "f5ee117116c36deb28a430e053bd7f10ffb8e92292202b2f73256ba2067a48f1"
+          }
+        },
+        "collection": {
+          "selection": "delivered",
+          "delivered": {
+            "name": "search-first-current",
+            "wrapper_sha256": "3d1aa28115f21346f64147c9f56226fdcef01057e8ef0e943390fe7d5047e1f7",
+            "guide_sha256": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9"
+          },
+          "navigation": {
+            "requested": 6,
+            "recognized": 6,
+            "matched": 4,
+            "requested_windows": 12,
+            "shown_files": 33,
+            "shown_bytes": 62180
+          },
+          "draft": {
+            "applicable": false,
+            "reason": "ambiguous"
+          },
+          "kept": true,
+          "submitted": false,
+          "native": null,
+          "reason": "ambiguous"
+        }
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-7998": {
+      "plan_sha256": "e9b1937ba274bccf2dfadab46bfd958a416790b311e59d7cc1d5e6dc0759f1ce",
+      "first": "collection",
+      "records_sha256": "e291bd9c2fbcd8a4010399f06f4db59105f28e4d26e339e629ec62bf6b64dea1",
+      "server_reset_verified": false,
+      "readiness_cached_tokens": 0,
+      "usage": [
+        {
+          "cached_tokens": 138,
+          "prompt_tokens": 4012,
+          "generated_tokens": 3133,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15577,
+          "generated_tokens": 3642,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 16395,
+          "generated_tokens": 3660,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 3172,
+          "generated_tokens": 2386,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 15405,
+          "generated_tokens": 3357,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 15794,
+          "generated_tokens": 3080,
+          "truncated": false
+        }
+      ],
+      "edit_checks": {
+        "collection": {
+          "draft": "applicable",
+          "final": "applicable"
+        },
+        "default": {
+          "draft": "absent_source_text",
+          "final": "absent_source_text"
+        }
+      },
+      "same": {
+        "lookup_reply": false,
+        "draft_request": false,
+        "draft_reply": false,
+        "review_request": false,
+        "review_reply": false,
+        "submission": false
+      },
+      "results": {
+        "collection": {
+          "selection": "delivered",
+          "delivered": {
+            "name": "search-first-current",
+            "wrapper_sha256": "3d1aa28115f21346f64147c9f56226fdcef01057e8ef0e943390fe7d5047e1f7",
+            "guide_sha256": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9"
+          },
+          "navigation": {
+            "requested": 6,
+            "recognized": 4,
+            "matched": 3,
+            "requested_windows": 7,
+            "shown_files": 38,
+            "shown_bytes": 62036
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 6,
+            "unmatched": 1
+          },
+          "kept": false,
+          "submitted": true,
+          "patch_sha256": "ef07365fa493908b7a315613590524daf261ddc351f4ab44ca9cf52fde324209",
+          "edited_files": 1,
+          "native": {
+            "resolved": false,
+            "test_exit": 1,
+            "executed": 69,
+            "statuses": {
+              "FAILED": 1,
+              "PASSED": 68
+            },
+            "extra_cases": 0,
+            "extra_nonpasses": 0,
+            "case_status_sha256": "9e7b8f1bf8f22f3b1cef38361f915e2240bdef3f40807469752dacb1569dff08"
+          },
+          "fix_cases": {
+            "FAILED": 1
+          },
+          "preservation_cases": {
+            "PASSED": 68
+          }
+        },
+        "default": {
+          "selection": "unavailable",
+          "delivered": null,
+          "navigation": {
+            "requested": 4,
+            "recognized": 2,
+            "matched": 1,
+            "requested_windows": 1,
+            "shown_files": 38,
+            "shown_bytes": 62036
+          },
+          "draft": {
+            "applicable": false,
+            "reason": "unseen_or_unchanged"
+          },
+          "kept": true,
+          "submitted": false,
+          "native": null,
+          "reason": "unseen_or_unchanged"
+        }
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8064": {
+      "plan_sha256": "810567835b6ccc634b402d1a273bacbcdf85a72ff11af9223cb04a5fa2ba644c",
+      "first": "default",
+      "records_sha256": "a0fdd1e5faaf5814954171f6988293fb010bf396f6dd46eeb99566f8b3b3482b",
+      "server_reset_verified": false,
+      "readiness_cached_tokens": 0,
+      "usage": [
+        {
+          "cached_tokens": 138,
+          "prompt_tokens": 3552,
+          "generated_tokens": 3173,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 16070,
+          "generated_tokens": 3986,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 17265,
+          "generated_tokens": 3080,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 4392,
+          "generated_tokens": 3093,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15870,
+          "generated_tokens": 4029,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 17156,
+          "generated_tokens": 3080,
+          "truncated": false
+        }
+      ],
+      "edit_checks": {
+        "default": {
+          "draft": "applicable",
+          "final": "applicable"
+        },
+        "collection": {
+          "draft": "applicable",
+          "final": "applicable"
+        }
+      },
+      "same": {
+        "lookup_reply": false,
+        "draft_request": false,
+        "draft_reply": false,
+        "review_request": false,
+        "review_reply": true,
+        "submission": false
+      },
+      "results": {
+        "default": {
+          "selection": "unavailable",
+          "delivered": null,
+          "navigation": {
+            "requested": 6,
+            "recognized": 5,
+            "matched": 4,
+            "requested_windows": 3,
+            "shown_files": 39,
+            "shown_bytes": 61972
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 6,
+            "unmatched": 0
+          },
+          "kept": true,
+          "submitted": true,
+          "patch_sha256": "46c5859353c5fd3073796c640a0499952a2d00d7f72f32be0b2bac503a0f2d7d",
+          "edited_files": 1,
+          "native": {
+            "resolved": true,
+            "test_exit": 0,
+            "executed": 18,
+            "statuses": {
+              "PASSED": 18
+            },
+            "extra_cases": 0,
+            "extra_nonpasses": 0,
+            "case_status_sha256": "ddf31968c06b20e4dfcb472d367fa2f32362f204284c0729f1ba8992c655304a"
+          },
+          "fix_cases": {
+            "PASSED": 1
+          },
+          "preservation_cases": {
+            "PASSED": 17
+          }
+        },
+        "collection": {
+          "selection": "delivered",
+          "delivered": {
+            "name": "search-first-current",
+            "wrapper_sha256": "3d1aa28115f21346f64147c9f56226fdcef01057e8ef0e943390fe7d5047e1f7",
+            "guide_sha256": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9"
+          },
+          "navigation": {
+            "requested": 6,
+            "recognized": 6,
+            "matched": 4,
+            "requested_windows": 8,
+            "shown_files": 40,
+            "shown_bytes": 61913
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 8,
+            "unmatched": 0
+          },
+          "kept": true,
+          "submitted": true,
+          "patch_sha256": "4ea18328344b5c85455c3629e26e8e0c4ac26d97d0c00b2d04bb54345b82e9a4",
+          "edited_files": 1,
+          "native": {
+            "resolved": true,
+            "test_exit": 0,
+            "executed": 18,
+            "statuses": {
+              "PASSED": 18
+            },
+            "extra_cases": 0,
+            "extra_nonpasses": 0,
+            "case_status_sha256": "ddf31968c06b20e4dfcb472d367fa2f32362f204284c0729f1ba8992c655304a"
+          },
+          "fix_cases": {
+            "PASSED": 1
+          },
+          "preservation_cases": {
+            "PASSED": 17
+          }
+        }
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8075": {
+      "plan_sha256": "d2e1beec15c8caec521b70cf6a013dc83fe95aae6d506794fed541cb0ae1bc28",
+      "first": "collection",
+      "records_sha256": "4131fb35c3c205da1f68375b8149ce203ad790fab4eab4f397c16ef8bba575b5",
+      "server_reset_verified": false,
+      "readiness_cached_tokens": 0,
+      "usage": [
+        {
+          "cached_tokens": 138,
+          "prompt_tokens": 4136,
+          "generated_tokens": 1019,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 0,
+          "prompt_tokens": 15383,
+          "generated_tokens": 3263,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15728,
+          "generated_tokens": 3080,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 3296,
+          "generated_tokens": 3172,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15078,
+          "generated_tokens": 3336,
+          "truncated": false
+        },
+        {
+          "cached_tokens": 30,
+          "prompt_tokens": 15451,
+          "generated_tokens": 3336,
+          "truncated": false
+        }
+      ],
+      "edit_checks": {
+        "collection": {
+          "draft": "applicable",
+          "final": "applicable"
+        },
+        "default": {
+          "draft": "applicable",
+          "final": "applicable"
+        }
+      },
+      "same": {
+        "lookup_reply": false,
+        "draft_request": false,
+        "draft_reply": false,
+        "review_request": false,
+        "review_reply": false,
+        "submission": false
+      },
+      "results": {
+        "collection": {
+          "selection": "delivered",
+          "delivered": {
+            "name": "search-first-current",
+            "wrapper_sha256": "3d1aa28115f21346f64147c9f56226fdcef01057e8ef0e943390fe7d5047e1f7",
+            "guide_sha256": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9"
+          },
+          "navigation": {
+            "requested": 6,
+            "recognized": 5,
+            "matched": 4,
+            "requested_windows": 9,
+            "shown_files": 34,
+            "shown_bytes": 62080
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 2,
+            "unmatched": 0
+          },
+          "kept": true,
+          "submitted": true,
+          "patch_sha256": "5c0e103a979f590153b2d3054b11d0acab89525affd965009ecd93a319c1aa62",
+          "edited_files": 1,
+          "native": null,
+          "reason": "incomplete_grader_record",
+          "partial": {
+            "test_exit": 1,
+            "executed": 72,
+            "invalid_lines": 4,
+            "invalid_lines_sha256": "3a9dc2bfb457abaa37ccf9014ac6b6ea6f357b7827ea76cc83a205b2d9b48571"
+          }
+        },
+        "default": {
+          "selection": "unavailable",
+          "delivered": null,
+          "navigation": {
+            "requested": 6,
+            "recognized": 6,
+            "matched": 5,
+            "requested_windows": 10,
+            "shown_files": 32,
+            "shown_bytes": 61815
+          },
+          "draft": {
+            "applicable": true,
+            "searched": 1,
+            "unmatched": 1
+          },
+          "kept": false,
+          "submitted": true,
+          "patch_sha256": "64f763067141bb9892689809b1fa2bc37624671fde53684d2baeef39bf96e1ff",
+          "edited_files": 1,
+          "native": {
+            "resolved": false,
+            "test_exit": 2,
+            "executed": 72,
+            "statuses": {
+              "FAILED": 7,
+              "PASSED": 65
+            },
+            "extra_cases": 0,
+            "extra_nonpasses": 0,
+            "case_status_sha256": "2761571c928860d5edd1a0842ca4621de760b25d0845842d5439a2a5e0c20305"
+          },
+          "fix_cases": {
+            "FAILED": 1
+          },
+          "preservation_cases": {
+            "PASSED": 65,
+            "FAILED": 6
+          }
+        }
+      }
+    }
+  }
+}

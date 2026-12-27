@@ -86,8 +86,8 @@ def edit_status(reply: bytes, files: dict[str, str], shown: dict[str, list[str]]
     return "applicable"
 
 
-def audit_issue(run: Path, trial: study.Study, expected: str) -> dict[str, Any]:
-    """Check optional delivery and prefix receipts against the exact recorded messages."""
+def replay(run: Path, trial: study.Study, expected: str) -> tuple[list[bytes], list[str], dict[str, Any]]:
+    """Verify the common transcript, dependent receipts and edit checks before testing delivery."""
     if sha256(encode(trial.plan)) != expected:
         raise ValueError("Unexpected issue plan")
     slots = trial.plan["schedule"]
@@ -96,19 +96,13 @@ def audit_issue(run: Path, trial: study.Study, expected: str) -> dict[str, Any]:
     records = [read_metadata(run / f"{i:03}.meta.json") for i in range(len(slots) + 1)]
     if sha256(encode(records)) != audit["records_sha256"]:
         raise ValueError("Changed serial run")
-    names = {}
+    texts = []
     for pos, slot in enumerate(slots, 1):
-        arm = slot["condition"]
         body = pinned(directory / f"{pos:03}.request.json", records[pos]["request_sha256"])
-        text = strict_json(body)["messages"][0]["content"]
+        texts.append(strict_json(body)["messages"][0]["content"])
         if slot["stage"] == "navigate":
             if slot["request_sha256"] != sha256(body):
                 raise ValueError("Changed menu")
-            for guide in trial.task.menu.values():
-                if (guide.description in text) != (arm == "collection"):
-                    raise ValueError("Unexpected guide description")
-            selected, _, _ = selection(arm, trial.task.menu, answers[pos - 1])
-            names[arm] = selected.name if selected else None
         else:
             receipt = read_metadata(run / f"{pos:03}.receipt")
             required = {
@@ -122,10 +116,6 @@ def audit_issue(run: Path, trial: study.Study, expected: str) -> dict[str, Any]:
             }
             if encode(receipt) != encode(required):
                 raise ValueError("Unexpected prefix receipt")
-        for guide in trial.task.menu.values():
-            visible = slot["stage"] != "navigate" and names[arm] == guide.name
-            if text.count(guide.body) != int(visible) or text.count(guide.wrapper) != int(visible):
-                raise ValueError("Unexpected guide content")
     checks = {}
     steps = len(study.STAGES)
     for start in range(0, len(slots), steps):
@@ -136,7 +126,26 @@ def audit_issue(run: Path, trial: study.Study, expected: str) -> dict[str, Any]:
             "draft": edit_status(history[1], trial.task.files, shown),
             "final": edit_status(final, trial.task.files, shown),
         }
-    return {**audit, "edit_checks": checks}
+    return answers, texts, {**audit, "edit_checks": checks}
+
+
+def audit_issue(run: Path, trial: study.Study, expected: str) -> dict[str, Any]:
+    """Check optional delivery and prefix receipts against the exact recorded messages."""
+    answers, texts, audit = replay(run, trial, expected)
+    names = {}
+    for pos, (slot, text) in enumerate(zip(trial.plan["schedule"], texts, strict=True), 1):
+        arm = slot["condition"]
+        if slot["stage"] == "navigate":
+            for guide in trial.task.menu.values():
+                if (guide.description in text) != (arm == "collection"):
+                    raise ValueError("Unexpected guide description")
+            selected, _, _ = selection(arm, trial.task.menu, answers[pos - 1])
+            names[arm] = selected.name if selected else None
+        for guide in trial.task.menu.values():
+            visible = slot["stage"] != "navigate" and names[arm] == guide.name
+            if text.count(guide.body) != int(visible) or text.count(guide.wrapper) != int(visible):
+                raise ValueError("Unexpected guide content")
+    return audit
 
 
 def execute(args: argparse.Namespace) -> dict[str, Any]:

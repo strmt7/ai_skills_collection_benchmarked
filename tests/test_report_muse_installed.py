@@ -9,6 +9,7 @@ from typing import Any
 
 import pytest
 import report_muse_installed as report
+import report_muse_lookup as early_report
 
 
 @pytest.fixture
@@ -202,3 +203,105 @@ def test_cli_checks_published_arithmetic(
     (tmp_path / "summary.json").write_bytes(b"{}")
     assert report.main(["--check", "--json"]) == 1
     assert json.loads(capsys.readouterr().out) == {"ok": False}
+
+
+@pytest.fixture
+def early(evidence: dict[str, Any], monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    plans, _, _ = early_report.lookup.cohort(early_report.PLANS)
+    binding = {"route": {"stage": "navigate"}, "offers": evidence["offers"]}
+    monkeypatch.setattr(early_report, "ROUTE", report.sha256(report.encode(binding)))
+    for key, row in evidence["issues"].items():
+        row["plan_sha256"] = plans["plans"][key]
+        row["same"] = dict.fromkeys(early_report.STEPS, False)
+        row["edit_checks"] = {arm: {"draft": "applicable", "final": "applicable"} for arm in report.ARMS}
+    return {**binding, "issues": evidence["issues"]}
+
+
+def test_early_comparison_keeps_losses_and_context_changes(early: dict[str, Any]) -> None:
+    first = next(iter(early["issues"].values()))
+    first["same"].update(lookup_reply=True, draft_request=True)
+    stats = early_report.summarize(early)
+    assert (stats["outcomes"]["wins"], stats["outcomes"]["losses"], stats["outcomes"]["ties"]) == (1, 1, 2)
+    assert stats["same"]["draft_request"] == 1
+    assert stats["same"]["review_request"] == 0
+    assert stats["diagnostics"]["collection"]["matched"] == 4
+
+
+@pytest.mark.parametrize(
+    "bad", ["route", "omitted", "diagnosis", "lookup", "draft", "review", "value", "final", "patch"]
+)
+def test_impossible_route_or_feedback(early: dict[str, Any], bad: str) -> None:
+    row = next(iter(early["issues"].values()))
+    collection = row["results"]["collection"]
+    if bad == "route":
+        early["route"]["stage"] = "draft"
+    elif bad == "omitted":
+        collection.update(selection="omitted", delivered=None)
+    elif bad == "diagnosis":
+        row["edit_checks"]["default"]["draft"] = "oversize"
+    elif bad == "lookup":
+        row["same"]["lookup_reply"] = True
+    elif bad == "draft":
+        row["same"].update(draft_request=True, draft_reply=True, submission=True)
+    elif bad == "review":
+        row["same"]["review_reply"] = True
+        collection["kept"] = False
+    elif bad == "final":
+        row["same"]["submission"] = True
+    elif bad == "patch":
+        row["same"].update(submission=True, draft_reply=True, review_request=True, draft_request=True)
+        collection["patch_sha256"] = "f" * 64
+    else:
+        row["same"]["lookup_reply"] = 0
+    with pytest.raises(ValueError):
+        early_report.summarize(early)
+
+
+def test_partial_replay_and_output_privacy(
+    tmp_path: Path, early: dict[str, Any], monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(early_report, "DIRECTORY", tmp_path)
+    (tmp_path / "observations.json").write_bytes(report.encode(early))
+    (tmp_path / "summary.json").write_bytes(report.encode(early_report.summarize(early)))
+    assert early_report.main(["--check", "--json"]) == 0
+    assert json.loads(capsys.readouterr().out)["private_replay"] is False
+    assert early_report.main(["--json", "--controls", str(tmp_path)]) == 1
+    assert capsys.readouterr().out == '{"ok":false}\n'
+    paths = [arg for option in early_report.PRIVATE for arg in ("--" + option.replace("_", "-"), str(tmp_path))]
+    monkeypatch.setattr(early_report.evidence, "collect", lambda *a, **k: early)
+    assert early_report.main(["--check", "--json", *paths]) == 0
+    assert json.loads(capsys.readouterr().out)["private_replay"] is True
+    monkeypatch.setattr(early_report.evidence, "collect", lambda *a, **k: {"invalid": str(tmp_path)})
+    assert early_report.main(["--json", *paths]) == 1
+    assert capsys.readouterr().out == '{"ok":false}\n'
+
+
+@pytest.mark.parametrize("kind", ["encoding", "inventory"])
+def test_missing_cases_remain_unresolved_in_full_cohort(early: dict[str, Any], kind: str) -> None:
+    issue = next(iter(early["issues"].values()))
+    outcome = issue["results"]["default"]
+    size = outcome["native"]["executed"]
+    gap: dict[str, Any] = {"executed": size, "test_exit": 1}
+    if kind == "encoding":
+        gap.update(invalid_lines=1, invalid_lines_sha256="b" * 64)
+    else:
+        gap.update(
+            parsed=size - 1,
+            publisher_resolved=False,
+            missing_fixes=0,
+            missing_preservation=1,
+            statuses={"FAILED": size - 1},
+            case_status_sha256="a" * 64,
+        )
+    outcome.update(native=None, reason="incomplete_grader_record", partial=gap)
+    for field in ("fix_cases", "preservation_cases"):
+        del outcome[field]
+    result = early_report.summarize(early)
+    assert result["outcomes"]["measured_pairs"] == 3 and result["outcomes"]["unresolved"] == 1
+    assert result["both_grades_available"]["issues"] == 3
+    if kind == "encoding":
+        gap["publisher_resolved"] = False
+    else:
+        gap["missing_preservation"] = 0
+    with pytest.raises(ValueError):
+        early_report.summarize(early)

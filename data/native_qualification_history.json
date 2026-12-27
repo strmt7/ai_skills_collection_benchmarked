@@ -3182,6 +3182,7 @@
         "sha256": "7af83053273872392ef40d66898c5e452760aaf3075dce93805e612fccadfa79"
       },
       "superseded_sources": [
+        "docs/development-history.md",
         "docs/development-status.md",
         "tools/validate_catalog.py"
       ]
@@ -8807,6 +8808,7 @@
         "sha256": "da6821de299631630674a1e78aea82de1efee5742effc67b5572524880dbf009"
       },
       "superseded_sources": [
+        "docs/improvement-plan.md",
         "docs/skill-effectiveness.md"
       ]
     },
@@ -8845,7 +8847,22 @@
         "sha256": "fde13d3b8eb235dac1e74912c9adee4eaf7ca480ee34995373b6e480c1254e65"
       },
       "superseded_sources": [
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json"
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_report_muse_installed.py",
+        "tools/audit_muse_installed.py",
+        "tools/report_muse_installed.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/skill-actions/review.json",
+        "sha256": "7b3bb0155367302a1e7b3477e0d6a3839d8d07b9e9204e2a6ec8ab20b5576872"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "docs/skill-effectiveness.md"
       ]
     }
   ]

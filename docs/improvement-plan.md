@@ -34,8 +34,8 @@ and evaluates artifacts. These functions must remain distinguishable to users.
 | Packaging repairs | 34 repair-manifest records plus two separate native-testing experiments | Keep packaging repair, functional correctness and model efficacy separate |
 | Scenario definitions | 718 templates across 19 dataset tracks | Independent executable tasks, original evaluators and actual runs |
 | Benchmark discovery | 18 registry methods at declared-source-probe stage | Qualified adapters and suite executions; historical smoke results are not suite scores |
-| Model evidence | The [delivery audit](skill-effectiveness.md) found one portable guide among the 140 charted pairs. Only 24 received its text. | Test the installed package and check discovery separately. |
-| Repository repairs | [Carbon](muse-navigation.md) scored 1/7 versus 0/7. [PHP-CS-Fixer](muse-transfer.md) scored 1/4 versus 0/4 with a different guide. | Qualify ordinary edit feedback on both sides. Track applicability, resolution and regressions. |
+| Model evidence | The [delivery audit](skill-effectiveness.md) found one portable guide among the 140 charted pairs. Only 24 received its text. | Distinguish automatic routing, voluntary selection and execution. Compare the delivered bytes with the installed package. |
+| Repository repairs | [Carbon](muse-navigation.md) scored 1/7 versus 0/7. [PHP-CS-Fixer](muse-transfer.md) scored 1/4 versus 0/4 with a different guide. | The [installed replay](muse-installed.md) added mechanical edit feedback. Qualify ordinary test execution for both conditions before trying fresh issues. |
 | Setup and ownership | Isolated managed environments, native process ownership and component controls | Complete supported fresh-host, relocation, recovery and dependency-graph qualification |
 | Quality | Extensive tests, typing, deterministic validators and hosted controls | All applicable workflows accepted on the published revision, unresolved integration failures and held findings closed |
 | Release | Explicit hold; no release authorized | All readiness gates, then an owner decision |
@@ -73,84 +73,13 @@ Do not infer permission to relicense upstream material.
 
 ### Exact-revision quality observations
 
-Use the [checkpoint table](development-history.md#published-development-checkpoints)
-for exact local results and the [integration evidence](development-history.md#integration-evidence)
-for hosted acceptance. The dated results below describe their named commits.
+See the [current handoff](development-status.md#current-position),
+[checkpoint table](development-history.md#published-development-checkpoints)
+and [earlier qualifications](development-history.md#earlier-qualification-evidence).
+Compare jobs by commit and trigger. A skipped job supplies no execution
+evidence.
 
-On 20 December 2026, GitHub `main` was still at
-[513d6f62](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/513d6f6223924c2e05d534a9f62de498f3203b26).
-Seven of ten push workflows passed. In
-[Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49516907131),
-17 jobs passed, one was skipped and the stable-actions job flagged the
-CodeQL pins. CodeQL and Secret scan also failed. Keep the security hold
-and recheck the published candidate separately. Local results cannot
-establish hosted acceptance.
-
-The launcher stream repair, app-local LLVM deployment, and setup-go pin passed
-20 local gates at [b20d0e1c](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b20d0e1c6a1195a1784ca21290fbf141bec078c1).
-Seventeen of its 19 completed runs passed. CodeQL and Secret scan failed under
-the existing hold. Codecov reported 70.19% on that commit.
-
-At [626519bb](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/626519bbf141883689a9cc2c5115c04e5ac8bd8c),
-all 32 triggered workflow runs completed. Twenty-nine passed. The code-scanning
-alert budget and secret-history scan failed. Offline validation completed its
-runtime matrix and its coverage upload. Its stable-actions check flagged the
-held CodeQL pin. Codecov processed the exact commit with 19,987 tracked lines
-and 70.27% coverage. The five native test reports cover the supported hosted
-Python matrix and measure tooling behavior.
-
-The current Windows runtime passed all 17 isolation controls and 13 packaging
-checks without model inference. The original Prometheus build passed in a
-larger isolated resource profile and its build score was independently checked.
-The native unit-test stage and trial admission remain pending. Its upstream
-instruction file and oversized fixture need documented admission before running
-a subject. See [native observations](../artifacts/research/2026-11-24/development-qualification/observations.json).
-
-The following observations describe the 17 November assessment.
-
-All **16** workflow runs observed for 8be77acf are terminal: **10 succeeded and
-6 failed**. This is not a claim that all 46 workflow definitions ran. Failures
-were CocoIndex setup-output binding, Crawl4AI setup-output binding, the offline
-stable-action check, LLVM freshness, the code-scanning budget and secret-history
-scanning. The first four are ordinary P7 integration work. Scanner remediation
-remains held under P8.
-
-The preceding local publication qualification passed all 19 nonheld checks,
-including 3,459 tests with 18 expected skips, on unchanged inputs. Hosted runs
-nevertheless found a real launcher regression: console writes bypassed
-PowerShell assignments, pipelines and redirection. The follow-up reproduces six
-consumer failures and passes all nine frontend ownership/stream controls after
-repair. Actual public CocoIndex and Crawl4AI commands also return valid JSON
-through pipelines while reusing their admitted profiles. These focused results
-do not establish hosted acceptance of the follow-up revision.
-
-The follow-up also resolves actions/setup-go v7.1.0 to its official commit.
-LLVM 23.1.6 Windows assets appeared during this round. The verified archive and
-matching compiler/runtime pass all 11 unchanged native outcomes after the
-runner stages its matching DLL app-locally. The original 266-character DLL-path
-startup failure is retained. These are native component controls, not AI scores.
-The Windows compiler controls still use discovered MSVC/Windows SDK prerequisites;
-this does not establish automatic setup of those prerequisites on a fresh host.
-
-Codecov's API reports the exact 8be77acf commit complete, with 70.19% coverage,
-158 files and 19,958 tracked lines. Reconcile its metric with the exact uploaded
-reports and local representation. The tracked-lines “deactivated” UI has not
-been verified resolved. Coverage measures exercised tooling code, not skill
-intelligence. DeepSource's exact-commit check was skipped with **“Analysis quota
-is exhausted.”** This does not establish a current findings total or an API/auth
-block. The CodeQL budget reported 86 open alerts against a limit of two; its
-snapshot was not atomic. Do not treat that observation as a new reconciled
-inventory or an approved exception list.
-
-Fresh public GitHub reads confirm main as the only branch, no tag refs, no open
-pull requests and no releases. Three active public rulesets restrict non-main
-branch creation/update, all tag creation/update, and main deletion/history
-replacement. Their observed rules have no bypass actors. Classic protection
-and the complete effective required-check policy still require verification;
-a prior administrative read was denied to the integration. Never extrapolate
-that endpoint limitation to all API access or attribute it to the owner.
-
-On 21 December 2026, the community baseline's main branch still matched
+On 27 December 2026, the community baseline's main branch still matched
 2c606141936f1eeef17fa3043a72095b4765b9c2 in
 [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills),
 formerly forrestchang/andrej-karpathy-skills. This is a community Karpathy-inspired
@@ -206,16 +135,14 @@ Prioritize the 524 entries on different revisions as follows.
    programs, dependencies, examples, licenses and failure behavior need their own
    dispositions. An inventory is not a review, and a passing example is not a
    complete skill evaluation.
-3. **Counted model trials remain unqualified.** The scripted native packaging
-   boundary passed its context and execution controls. The live Qwen3 1.7B
-   probe loaded the pinned CPU model at a 16,384-token context. The official
-   harness completed the turn and delivered one command, which exited 1 because
-   the model chose a placeholder script path. The required file was absent.
-   Retain the raw trace and failed, unscored attempt. The earlier gpt-oss:20b run
-   timed out after 180.089 seconds with a missing required `cmd` field. Its later
-   preflights also stopped before inference. The official signed-in CLI lists
-   GPT-6.1 Sol and high effort, and reports ordinary usage allowed. Model
-   execution awaits a clean, isolated authenticated context.
+3. **No confirmed effect on new tasks.** The Muse controller can reconstruct
+   requests and replay real publisher verdicts. The [installed study](muse-installed.md)
+   offered guides after navigation, when source search was over and tests
+   were unavailable. Separate three questions. Can the agent use the
+   procedure now? Does the procedure change an observable action? Does
+   that change improve the independent outcome? The [lookup comparison](muse-lookup.md)
+   isolates the search step on exposed tasks. Reserve new material for
+   transfer and confirmation under separately frozen conditions.
 4. **Original task graphs are incomplete.** Node file-loader metadata access,
    Go, Faiss/CUDA, Nx/pnpm and complete original build/test/collection stages need
    qualification. An AMD GPU does not establish CUDA compatibility. Preserve the
@@ -320,9 +247,11 @@ Do not wait on a supposed publisher job without an actual job identity.
 
 ### Immediate work sequence
 
-1. Advance CPU-ready P2, P3, and P7 work. Exercise original evaluators with
-   verified public source and pinned runtime graphs. Qualify public commands
-   for installation, ordinary behavior, and failure handling.
+1. Verify [early lookup](muse-lookup.md) against the frozen requests,
+   two publisher runs and the full cohort. Check whether source selection,
+   edit applicability and task resolution changed. Use a separate comparison
+   to test new ordinary tools. Keep their access, limits and failure handling
+   identical on both sides. Never expose the hidden evaluator to a subject.
 2. Freeze each P9 checkpoint with its Git modes. Run focused controls and the
    serial CPU suite, then publish through an expected-head update. Match
    available hosted coverage to the exact tooling blobs and retain failures.
@@ -459,23 +388,40 @@ completed work.
 
 ### Complete category work queue
 
-| Category | Skills |
-| --- | ---: |
-| Agent infrastructure & skill creation | 8 |
-| Cloud, Azure & Microsoft SDKs | 178 |
-| Coding, refactoring & repository automation | 30 |
-| Communication, productivity & support | 59 |
-| Creative, media & design | 30 |
-| DevOps, cloud & operations | 40 |
-| Documents, spreadsheets & presentations | 12 |
-| Finance, commerce & forecasting | 2 |
-| Frontend, UI & browser automation | 3 |
-| Game, mobile & visual QA | 25 |
-| OMERO, Django, Docker & lab infrastructure | 46 |
-| Science, research & data analysis | 148 |
-| Search, retrieval & web automation | 16 |
-| Security, compliance & risk | 57 |
-| Testing, QA & benchmarking | 19 |
+At [the measured revision](https://github.com/strmt7/ai_skills_collection_benchmarked/tree/e1033cb173c13692db9941604d95641edbfc49b7),
+the ledger check applied 169 individual review records over the base
+ledger. Reading the base JSON alone misses those reviews. The table
+joins the effective ledger and maintained manifest to the
+[installed library](../artifacts/research/2026-12-27/muse-lookup/routing.md)
+by catalog ID. Research and revision count completed work. Evaluation
+counts work **in progress**. None was complete. A maintained candidate
+can exist before a review closes. Columns overlap.
+
+| Category | Skills | Research | Revision | Maintained | Portable | Actions declared | Evaluation started |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Agent infrastructure & skill creation | 8 | 6 | 1 | 5 | 5 | 0 | 1 |
+| Cloud, Azure & Microsoft SDKs | 178 | 16 | 9 | 17 | 17 | 0 | 0 |
+| Coding, refactoring & repository automation | 30 | 11 | 7 | 14 | 12 | 0 | 3 |
+| Communication, productivity & support | 59 | 40 | 36 | 40 | 40 | 0 | 0 |
+| Creative, media & design | 30 | 4 | 0 | 4 | 4 | 0 | 0 |
+| DevOps, cloud & operations | 40 | 9 | 1 | 10 | 10 | 0 | 1 |
+| Documents, spreadsheets & presentations | 12 | 2 | 0 | 1 | 1 | 0 | 0 |
+| Finance, commerce & forecasting | 2 | 1 | 0 | 1 | 1 | 0 | 0 |
+| Frontend, UI & browser automation | 3 | 2 | 0 | 2 | 2 | 0 | 0 |
+| Game, mobile & visual QA | 25 | 0 | 0 | 1 | 1 | 0 | 0 |
+| OMERO, Django, Docker & lab infrastructure | 46 | 16 | 7 | 7 | 7 | 3 | 1 |
+| Science, research & data analysis | 148 | 9 | 0 | 0 | 0 | 0 | 0 |
+| Search, retrieval & web automation | 16 | 3 | 0 | 3 | 3 | 0 | 0 |
+| Security, compliance & risk | 57 | 9 | 2 | 9 | 9 | 0 | 0 |
+| Testing, QA & benchmarking | 19 | 10 | 8 | 16 | 16 | 3 | 3 |
+| **Total** | 673 | 138 | 71 | 130 | 128 | 6 | 9 |
+
+There are 664 pending evaluations, 509 pending revisions and nine
+revisions marked inapplicable. All 130 maintained candidates still
+carry the unbenchmarked label. Preserve those distinctions when
+planning work. Category labels follow the catalog. For example, a
+reusable source search procedure can reside in a project-specific
+category. Route by the task and supported actions.
 
 The current category counts are workload denominators, not effectiveness claims.
 Security-affecting work in the 57-entry security category remains held; other
@@ -972,13 +918,29 @@ independent change sets and keep release publication disabled.
 
 ### Next bounded CPU review queue
 
-At [`e30ad872`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e30ad8726ebfa0479acfc3eef6927b39a094286c),
-the inventory covered 24,008 tracked blobs and 3,890,305 text lines. Recorded
-ranges matched 39,480 of 568,441 recognized source lines. Within that total,
-tools had 23,905 of 62,101 lines reviewed,
-tests for 9,423 of 49,259 and immutable mirrors for 858 of 392,499.
-Another 2,544 matched lines were outside the recognized source class.
-These are review counts, not test coverage or defect counts.
+At [e1033cb1](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e1033cb173c13692db9941604d95641edbfc49b7),
+the inventory contained 25,612 tracked files and 4,073,188 text lines.
+The review index matched 25,593 of 625,557 lines classified as source
+or build configuration. It covered all lines in 129 of 2,376 such files.
+Another 1,579 matching lines were outside that classification.
+
+| Area | Exact matching lines | Source and build lines |
+| --- | ---: | ---: |
+| Tools | 12,870 | 80,472 |
+| Tests | 5,942 | 75,536 |
+| Benchmark definitions and graders | 191 | 10,847 |
+| Maintained overlays | 1,153 | 11,783 |
+| Repair overlays | 0 | 9,087 |
+| Immutable mirrors | 1,650 | 392,499 |
+| Workflows and other GitHub files | 48 | 4,993 |
+| Toolchains | 0 | 1,128 |
+| Stored evidence and replay code | 3,730 | 38,873 |
+| Other | 9 | 339 |
+
+These figures measure recorded review ranges matching the exact file
+bytes. One edit changes the file digest and can retire all its prior
+ranges. A lower count on a new revision does not show that testing got
+worse. Automated tests and syntax checks cannot close a review gap.
 
 Recompute the queue against the working revision before each review. Use
 the following order to prioritize work that affects the most users.

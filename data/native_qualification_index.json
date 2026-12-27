@@ -1356,7 +1356,6 @@
         "sha256": "7af83053273872392ef40d66898c5e452760aaf3075dce93805e612fccadfa79"
       },
       "sources": [
-        "docs/development-history.md",
         "tests/test_catalog_validator_contracts.py"
       ]
     },
@@ -5407,7 +5406,6 @@
         "artifacts/research/2026-12-27/muse-delivery/README.md",
         "artifacts/research/2026-12-27/muse-delivery/delivery.json",
         "docs/benchmark-validity.md",
-        "docs/improvement-plan.md",
         "tests/test_report_muse_delivery.py",
         "tools/report_muse_delivery.py"
       ]
@@ -5492,13 +5490,8 @@
         "artifacts/research/2026-12-27/muse-installed/README.md",
         "artifacts/research/2026-12-27/muse-installed/observations.json",
         "artifacts/research/2026-12-27/muse-installed/summary.json",
-        "docs/development-status.md",
-        "docs/muse-benchmarks.md",
         "docs/muse-installed.md",
-        "tests/test_muse_installed.py",
-        "tests/test_report_muse_installed.py",
-        "tools/audit_muse_installed.py",
-        "tools/report_muse_installed.py"
+        "tests/test_muse_installed.py"
       ]
     },
     {
@@ -5517,8 +5510,6 @@
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md.json",
-        "docs/installation.md",
-        "docs/skill-effectiveness.md",
         "included/improved/skills/mutation-testing-current/NOTICE.md",
         "included/improved/skills/mutation-testing-current/SKILL.md",
         "included/improved/skills/mutation-testing-current/references/actions.json",
@@ -5543,7 +5534,42 @@
         "tools/_package_library.py",
         "tools/validate_improved_skills.py"
       ]
+    },
+    {
+      "id": "muse-lookup",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-lookup/review.json",
+        "sha256": "b89d765374c6ec1db69037408df24c8497399b45199d8241734187f9349cd8f1"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/muse-lookup/README.md",
+        "artifacts/research/2026-12-27/muse-lookup/observations.json",
+        "artifacts/research/2026-12-27/muse-lookup/routing.json",
+        "artifacts/research/2026-12-27/muse-lookup/routing.md",
+        "artifacts/research/2026-12-27/muse-lookup/summary.json",
+        "artifacts/research/2026-12-27/ordinary-tests/README.md",
+        "artifacts/research/2026-12-27/ordinary-tests/observations.json",
+        "artifacts/research/2026-12-27/ordinary-tests/submissions.json",
+        "benchmarks/agent-effectiveness/development/muse-lookup/plans.json",
+        "docs/development-history.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "docs/muse-benchmarks.md",
+        "docs/muse-lookup.md",
+        "docs/skill-effectiveness.md",
+        "tests/test_muse_lookup.py",
+        "tests/test_muse_lookup_evidence.py",
+        "tests/test_qualify_muse_feedback.py",
+        "tests/test_report_muse_installed.py",
+        "tools/_muse_lookup_evidence.py",
+        "tools/audit_muse_installed.py",
+        "tools/muse_lookup.py",
+        "tools/qualify_muse_feedback.py",
+        "tools/report_muse_installed.py",
+        "tools/report_muse_lookup.py"
+      ]
     }
   ],
-  "history_sha256": "5241a10bed8ac5bee67cf73f0269bb7f7a4b2bdde4af8e6ff72656e5269f6a40"
+  "history_sha256": "f9acc523b10365d6c6d6d822b2778efb291df8ccf41cb243404ac19e672d45e9"
 }

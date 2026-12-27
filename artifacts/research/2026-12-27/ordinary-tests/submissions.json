@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "scope": "Retrospective check of all applicable final edits from the installed study. No new model requests or hidden tests.",
+  "study_observations_sha256": "a8402e0aab7e7fb63b628093f682ff570357bbebe16a28bac66e605692ec3a11",
+  "implementation_sha256": "66c7c19232223972042c1684a7fe8757999bd685e9cc8e6859bf538bf97549f8",
+  "sentinel": "src/Console/Command/FixCommand.php",
+  "excluded_unapplied": 3,
+  "observations": [
+    {
+      "task": "php-cs-fixer__php-cs-fixer-7523",
+      "condition": "default",
+      "patch_sha256": "b00ce32d4050070406b41d3edc4705f1eab657b09016ae6a24ed6356eba14d71",
+      "source": "src/Fixer/Operator/BinaryOperatorSpacesFixer.php",
+      "runner_sha256": "01d745bb03ad870405a98aca40ff4c045880f6de381ed1b71b1c577df83f302f",
+      "unchanged": {
+        "version": "9.6.34",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 3,
+            "counts": {
+              "pass": 3
+            },
+            "identities_sha256": "98e2248f7eead7edd945f31018f6a74205f5835949c8876b41081cfe6e97f141",
+            "cases_sha256": "6e401e1824f3fea333c165d6eb2b510aaa24e1bb4dcdd551b8977381ffd06b32"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 236,
+            "counts": {
+              "pass": 236
+            },
+            "identities_sha256": "0e4adb2e6d6355b6b4c5f2dcb637f18d60b319afb4c3e2d01b6616ce85592c31",
+            "cases_sha256": "823dad550b78f742bbbcdb6a7e4486b3566b491afdd59b69c19c601947d069ba"
+          }
+        ]
+      },
+      "edited": {
+        "version": "9.6.34",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 3,
+            "counts": {
+              "pass": 3
+            },
+            "identities_sha256": "98e2248f7eead7edd945f31018f6a74205f5835949c8876b41081cfe6e97f141",
+            "cases_sha256": "6e401e1824f3fea333c165d6eb2b510aaa24e1bb4dcdd551b8977381ffd06b32"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 236,
+            "counts": {
+              "pass": 236
+            },
+            "identities_sha256": "0e4adb2e6d6355b6b4c5f2dcb637f18d60b319afb4c3e2d01b6616ce85592c31",
+            "cases_sha256": "823dad550b78f742bbbcdb6a7e4486b3566b491afdd59b69c19c601947d069ba"
+          }
+        ]
+      },
+      "same": true,
+      "all_clean": true,
+      "publisher_resolved": false
+    },
+    {
+      "task": "php-cs-fixer__php-cs-fixer-7998",
+      "condition": "default",
+      "patch_sha256": "d8eb8f1218980b8ddc0cffbe0786ac5df8b3dc7cc3349e9abed00db22d1d9e71",
+      "source": "src/Fixer/Casing/ConstantCaseFixer.php",
+      "runner_sha256": "28c3ac8fd4afd996d6bb3ccbd56ee0608dc86811c37533f99a7f610257f22415",
+      "unchanged": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 4,
+            "counts": {
+              "pass": 4
+            },
+            "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+            "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 68,
+            "counts": {
+              "pass": 68
+            },
+            "identities_sha256": "b026f4a54d8296e5d328200ed6813c9a10989e4cf6ec58818260cb7fa569ac98",
+            "cases_sha256": "0dafc06950b41e762704b6036fa4b000f5222c94952c4a93d561cf697ed09786"
+          }
+        ]
+      },
+      "edited": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 4,
+            "counts": {
+              "pass": 4
+            },
+            "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+            "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 68,
+            "counts": {
+              "pass": 68
+            },
+            "identities_sha256": "b026f4a54d8296e5d328200ed6813c9a10989e4cf6ec58818260cb7fa569ac98",
+            "cases_sha256": "0dafc06950b41e762704b6036fa4b000f5222c94952c4a93d561cf697ed09786"
+          }
+        ]
+      },
+      "same": true,
+      "all_clean": true,
+      "publisher_resolved": false
+    },
+    {
+      "task": "php-cs-fixer__php-cs-fixer-7998",
+      "condition": "collection",
+      "patch_sha256": "d141b1fc30ff55c6d802620d9f13253f6dd56c9b98bc9e6a30c6ea61d41fd29b",
+      "source": "src/Fixer/Casing/ConstantCaseFixer.php",
+      "runner_sha256": "5a92b5ab58c33aab3d12f86f74606d54d6b7e4bd9391a4f8c9e0615b40548680",
+      "unchanged": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 4,
+            "counts": {
+              "pass": 4
+            },
+            "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+            "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 68,
+            "counts": {
+              "pass": 68
+            },
+            "identities_sha256": "b026f4a54d8296e5d328200ed6813c9a10989e4cf6ec58818260cb7fa569ac98",
+            "cases_sha256": "0dafc06950b41e762704b6036fa4b000f5222c94952c4a93d561cf697ed09786"
+          }
+        ]
+      },
+      "edited": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 4,
+            "counts": {
+              "pass": 4
+            },
+            "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+            "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 68,
+            "counts": {
+              "pass": 68
+            },
+            "identities_sha256": "b026f4a54d8296e5d328200ed6813c9a10989e4cf6ec58818260cb7fa569ac98",
+            "cases_sha256": "0dafc06950b41e762704b6036fa4b000f5222c94952c4a93d561cf697ed09786"
+          }
+        ]
+      },
+      "same": true,
+      "all_clean": true,
+      "publisher_resolved": false
+    },
+    {
+      "task": "php-cs-fixer__php-cs-fixer-8064",
+      "condition": "default",
+      "patch_sha256": "b791652f821f151fcb62f1b00da1da96c6409af178eb5aa4055c5b84551f2e91",
+      "source": "src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php",
+      "runner_sha256": "e60786953f14413497df6c85601164dd203f725bbaca37ba320d24c9a91ef30f",
+      "unchanged": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 6,
+            "counts": {
+              "pass": 6
+            },
+            "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+            "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 17,
+            "counts": {
+              "pass": 17
+            },
+            "identities_sha256": "f715c677c95bd0af9e0951290fa7135e46346a1a60ecd9141c43f84bebb582ea",
+            "cases_sha256": "4d29f33b12c7391f887b1b9af48efd41b68c434c6e8fe73da44a1c58cc49f7bf"
+          }
+        ]
+      },
+      "edited": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 6,
+            "counts": {
+              "pass": 6
+            },
+            "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+            "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 17,
+            "counts": {
+              "pass": 17
+            },
+            "identities_sha256": "f715c677c95bd0af9e0951290fa7135e46346a1a60ecd9141c43f84bebb582ea",
+            "cases_sha256": "4d29f33b12c7391f887b1b9af48efd41b68c434c6e8fe73da44a1c58cc49f7bf"
+          }
+        ]
+      },
+      "same": true,
+      "all_clean": true,
+      "publisher_resolved": true
+    },
+    {
+      "task": "php-cs-fixer__php-cs-fixer-8075",
+      "condition": "default",
+      "patch_sha256": "429a20bd7809728421ace30f350370ecdbe07267af5c153a0fb2510040c6600b",
+      "source": "src/Fixer/PhpUnit/PhpUnitAttributesFixer.php",
+      "runner_sha256": "edcdbb6b707a74bd352a565c3b9d9e0b88fb9ebe81b1a43037e1d1b37b1c9d8a",
+      "unchanged": {
+        "version": "11.5.55",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 6,
+            "counts": {
+              "pass": 6
+            },
+            "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+            "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 71,
+            "counts": {
+              "pass": 71
+            },
+            "identities_sha256": "322f063464fe62b0659c0b7812336100033b769a227945599889a1acf686c37f",
+            "cases_sha256": "bb536916f61afb11280af6398de41065f55e2ed1925dc9239c6d33290cc661c1"
+          }
+        ]
+      },
+      "edited": {
+        "version": "11.5.55",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 6,
+            "counts": {
+              "pass": 6
+            },
+            "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+            "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+          },
+          {
+            "state": "observed",
+            "exit": 1,
+            "tests": 71,
+            "counts": {
+              "failure": 6,
+              "pass": 65
+            },
+            "identities_sha256": "322f063464fe62b0659c0b7812336100033b769a227945599889a1acf686c37f",
+            "cases_sha256": "4a67fea75e8dbba24cbb746cf3673d069cbafa8f8686b2a04565f8d1ccf28a51"
+          }
+        ]
+      },
+      "same": false,
+      "all_clean": false,
+      "publisher_resolved": false
+    }
+  ]
+}

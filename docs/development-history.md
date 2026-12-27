@@ -510,6 +510,106 @@ The archived coverage command reproduced the four available Linux reports agains
 
 The packaging suite created the baseline Git fixture once compared with 40 times before the change. The serial Linux suite made 493 Git calls compared with 725 and passed the isolated copy regression. The work-order report rejects duplicate JSON fields and retains six existing command behaviors. [Validation controls](../artifacts/research/2026-12-04/release-validation-inputs/controls.json) · [Coverage guide](coverage.md#run-tests-with-coverage) · [Work order](improvement-plan.md)
 
+## Earlier qualification evidence
+
+These observations belong to earlier revisions and runner configurations.
+Use the [current handoff](development-status.md#current-position) when
+choosing the next check.
+
+### Earlier hosted jobs
+
+On [`e30ad872`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e30ad8726ebfa0479acfc3eef6927b39a094286c),
+all eight Windows and Linux Python validation jobs passed. The
+[action version check](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49464334409/job/152268929930)
+failed on the two CodeQL action pins.
+[CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49464334426)
+and [Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49464334417)
+also failed. Scanner work is held. Release readiness remains unproven.
+
+On 20 December 2026, GitHub `main` was still at
+[513d6f62](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/513d6f6223924c2e05d534a9f62de498f3203b26).
+Seven of ten push workflows passed. In
+[Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49516907131),
+17 jobs passed, one was skipped and the stable-actions job flagged the
+CodeQL pins. CodeQL and Secret scan also failed. Keep the security hold
+and recheck the published candidate separately. Local results cannot
+establish hosted acceptance.
+
+The launcher stream repair, app-local LLVM deployment, and setup-go pin passed
+20 local gates at [b20d0e1c](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b20d0e1c6a1195a1784ca21290fbf141bec078c1).
+Seventeen of its 19 completed runs passed. CodeQL and Secret scan failed under
+the existing hold. Codecov reported 70.19% on that commit.
+
+At [626519bb](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/626519bbf141883689a9cc2c5115c04e5ac8bd8c),
+all 32 triggered workflow runs completed. Twenty-nine passed. The code-scanning
+alert budget and secret-history scan failed. Offline validation completed its
+runtime matrix and its coverage upload. Its stable-actions check flagged the
+held CodeQL pin. Codecov processed the exact commit with 19,987 tracked lines
+and 70.27% coverage. The five native test reports cover the supported hosted
+Python matrix and measure tooling behavior.
+
+The Windows runtime at that revision passed all 17 isolation controls and 13 packaging
+checks without model inference. The original Prometheus build passed in a
+larger isolated resource profile and its build score was independently checked.
+The native unit-test stage and trial admission remain pending. Its upstream
+instruction file and oversized fixture need documented admission before running
+a subject. See [native observations](../artifacts/research/2026-11-24/development-qualification/observations.json).
+
+The following observations describe the 17 November assessment.
+
+All **16** workflow runs observed for 8be77acf are terminal: **10 succeeded and
+6 failed**. This is not a claim that all 46 workflow definitions ran. Failures
+were CocoIndex setup-output binding, Crawl4AI setup-output binding, the offline
+stable-action check, LLVM freshness, the code-scanning budget and secret-history
+scanning. The first four are ordinary P7 integration work. Scanner remediation
+remains held under P8.
+
+The preceding local publication qualification passed all 19 nonheld checks,
+including 3,459 tests with 18 expected skips, on unchanged inputs. Hosted runs
+nevertheless found a real launcher regression: console writes bypassed
+PowerShell assignments, pipelines and redirection. The follow-up reproduces six
+consumer failures and passes all nine frontend ownership/stream controls after
+repair. Actual public CocoIndex and Crawl4AI commands also return valid JSON
+through pipelines while reusing their admitted profiles. These focused results
+do not establish hosted acceptance of the follow-up revision.
+
+The follow-up also resolves actions/setup-go v7.1.0 to its official commit.
+LLVM 23.1.6 Windows assets appeared during this round. The verified archive and
+matching compiler/runtime pass all 11 unchanged native outcomes after the
+runner stages its matching DLL app-locally. The original 266-character DLL-path
+startup failure is retained. These are native component controls, not AI scores.
+The Windows compiler controls still use discovered MSVC/Windows SDK prerequisites;
+this does not establish automatic setup of those prerequisites on a fresh host.
+
+Codecov's API reports the exact 8be77acf commit complete, with 70.19% coverage,
+158 files and 19,958 tracked lines. Reconcile its metric with the exact uploaded
+reports and local representation. The tracked-lines “deactivated” UI has not
+been verified resolved. Coverage measures exercised tooling code, not skill
+intelligence. DeepSource's exact-commit check was skipped with **“Analysis quota
+is exhausted.”** This does not establish a current findings total or an API/auth
+block. The CodeQL budget reported 86 open alerts against a limit of two; its
+snapshot was not atomic. Do not treat that observation as a new reconciled
+inventory or an approved exception list.
+
+At the time of this assessment, public GitHub reads showed main as the only branch, no tag refs, no open
+pull requests and no releases. Three active public rulesets restrict non-main
+branch creation/update, all tag creation/update, and main deletion/history
+replacement. Their observed rules have no bypass actors. Classic protection
+and the complete effective required-check policy still require verification;
+a prior administrative read was denied to the integration. Never extrapolate
+that endpoint limitation to all API access or attribute it to the owner.
+
+### Historical runner attempts
+
+The scripted native packaging
+boundary passed its context and execution controls. The live Qwen3 1.7B
+probe loaded the pinned CPU model at a 16,384-token context. The official
+harness completed the turn and delivered one command, which exited 1 because
+the model chose a placeholder script path. The required file was absent.
+Retain the raw trace and failed, unscored attempt. The earlier gpt-oss:20b run
+timed out after 180.089 seconds with a missing required `cmd` field. Its later
+preflights also stopped before inference. The CLI listing and usage status supplied no evidence of an isolated model run. These earlier attempts remain historical. Only Muse is active.
+
 ## Integration evidence
 
 The first Windows run at `c3abfef8` reported six Java compiler timeouts and three Git fixture timeouts. A targeted retry on the same commit passed 3,992 tests and produced its coverage shard. The collector verified all five shards against 189 source files. [Initial Windows job](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47356013742/job/145120609684) · [Retry](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47356013742/job/145138116604)

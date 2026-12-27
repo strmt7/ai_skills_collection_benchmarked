@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "e1033cb173c13692db9941604d95641edbfc49b7",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-lookup/README.md",
+      "sha256": "16fe36a8b7af5d02523b3923458444bfb8d572950478fa885f00e91ebef5cc9a"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-lookup/observations.json",
+      "sha256": "548058c1be630f59aaf578e97036c2df5233508296762c4a5ca190b1aad0cc54"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-lookup/routing.json",
+      "sha256": "3b5ecfeb30ce1c903a849e9606a8cbc40891ad0b2912e0f7b7e901127ccbf10c"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-lookup/routing.md",
+      "sha256": "d0f033ced331ee94e8c7bb3cca4137332bd29477f59fe0ee80c705d45afa5fec"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-lookup/summary.json",
+      "sha256": "38bde78a48de703cf5c9addfb5484cd7326c28db25fad91f760011dc9788f40e"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/ordinary-tests/README.md",
+      "sha256": "4690fe5ef3263e6bea2f00dfafbbfbe3497ea81fc6b49b12278573d44b6bb574"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/ordinary-tests/observations.json",
+      "sha256": "49575d35b08e9e61c59474158f1a9bf3bf9443d871ba5e7e3f650f04cd0588fa"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/ordinary-tests/submissions.json",
+      "sha256": "89ad88973663003309058a9128e9b2a9374e682208c1886b242d7d9fe7c40a5c"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-lookup/plans.json",
+      "sha256": "162f4a9eb31c26a415747fb1cc417a1892c466fd619bf6ca5d1311ea63536c20"
+    },
+    {
+      "path": "docs/development-history.md",
+      "sha256": "e8811c2c6318da82cf9471aab7c883509d06a07046f72fb0887b658eee1af217"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "21f831bd9289c1cce44004435e2d6be8bb0628c89e543d3a185bf5e0258fbd6b"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "83a5986aa35de8285bbfb7b3160c13d353bebc662336a2edf369a5ea4404a4de"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "b28274b98622279cc2fad411c249c78fe91ef1b9e134ef35aca4268e1bfef28a"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "c1c67ac7031a7f69041e8c1690ad5ea8311d6130f35e777b0ae8aea9d50448cf"
+    },
+    {
+      "path": "docs/muse-lookup.md",
+      "sha256": "47081b0231aa518b067c5f82f1ce6693a7aaced85b2f9891f20d67c85c053c46"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "059c9dcf3de341c18ba4a94edcb5dbd6ef1ee1e5d02431533e495254d300f965"
+    },
+    {
+      "path": "tests/test_muse_lookup.py",
+      "sha256": "f6d2a7db69ace7ced54f7995f58d7cddf0632a9bc057e991ae41ae84ff66652f"
+    },
+    {
+      "path": "tests/test_muse_lookup_evidence.py",
+      "sha256": "47d34682da7ea53c331870e2023143498ff90ea3f843f60441227e8a40100730"
+    },
+    {
+      "path": "tests/test_qualify_muse_feedback.py",
+      "sha256": "0d4f61e67ad462c4a71d776a5768df59f69be4e962b354a636f9e8f18425fd97"
+    },
+    {
+      "path": "tests/test_report_muse_installed.py",
+      "sha256": "fca8295b80971d48251ce17af3128b53b92b6cd5fc3e6bcc2eac714d5f00df8c"
+    },
+    {
+      "path": "tools/_muse_lookup_evidence.py",
+      "sha256": "711db1ca94d11f670a9461c36f671e7109b892ee7a8b2f7c3c4889df7a999862"
+    },
+    {
+      "path": "tools/audit_muse_installed.py",
+      "sha256": "aebac08ce54868f8ce63a6fae5d3985dbb51bfcd493bd42c54257ec9ab726b91"
+    },
+    {
+      "path": "tools/muse_lookup.py",
+      "sha256": "12eef27798d28e51b090124fe7d8c5c3cc4c19729a60b3ffc5e81d98e43446ab"
+    },
+    {
+      "path": "tools/qualify_muse_feedback.py",
+      "sha256": "66c7c19232223972042c1684a7fe8757999bd685e9cc8e6859bf538bf97549f8"
+    },
+    {
+      "path": "tools/report_muse_installed.py",
+      "sha256": "bd957c8ed6780d77a9af10c6bf3f9a3a2516e604c1495daa0883aecebdc44d76"
+    },
+    {
+      "path": "tools/report_muse_lookup.py",
+      "sha256": "4dab0c1615160b966e1bad28309a30b8b319f8b1d3a046f68edddd99286eb640"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 28,
+  "scope": "Exposed development issues and offline routing diagnostics. Four readiness controls and twenty-four subject requests. No new confirmation tasks.",
+  "checks": [
+    "Before inference, froze the package, controller, allocation and four task plans. Reconstructed each message against the plain controller. Verified distinct response identities, request order and one deployment revision. Server cache erasure is unverified.",
+    "Recomputed the original installed comparison. Repeated the new grading run and verified native logs, controls and exact pending submissions in both directories. Two parser gaps reproduced. Ran the interrupted second condition separately on both occasions. Two fully scored pairs and two incomplete pairs. No retries of model requests.",
+    "Verified 128 installed command results against direct search for 60 standalone math problems and four project issues in two modes. This tests matching only. No model received search results from the math control.",
+    "Ran original project tests under neutral changes and one deliberate defect on four checkouts. Replayed all five previously submitted edits with the same project-test selection rule and verified closed jobs. Retained the earlier full-suite timeout as incomplete.",
+    "Affected tests on Linux and Windows. Each system passed 607 tests. Ten Python files passed Ruff, formatting, compilation and mypy for Linux and Windows targets on Python 3.11 through 3.14. Reconciled all 673 catalog IDs and 169 active review records. Checked six research receipts."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_muse_lookup.py",
+      "sha256": "f6d2a7db69ace7ced54f7995f58d7cddf0632a9bc057e991ae41ae84ff66652f",
+      "first_line": 1,
+      "last_line": 172
+    },
+    {
+      "path": "tests/test_muse_lookup_evidence.py",
+      "sha256": "47d34682da7ea53c331870e2023143498ff90ea3f843f60441227e8a40100730",
+      "first_line": 1,
+      "last_line": 173
+    },
+    {
+      "path": "tests/test_qualify_muse_feedback.py",
+      "sha256": "0d4f61e67ad462c4a71d776a5768df59f69be4e962b354a636f9e8f18425fd97",
+      "first_line": 1,
+      "last_line": 170
+    },
+    {
+      "path": "tests/test_report_muse_installed.py",
+      "sha256": "fca8295b80971d48251ce17af3128b53b92b6cd5fc3e6bcc2eac714d5f00df8c",
+      "first_line": 1,
+      "last_line": 307
+    },
+    {
+      "path": "tools/_muse_lookup_evidence.py",
+      "sha256": "711db1ca94d11f670a9461c36f671e7109b892ee7a8b2f7c3c4889df7a999862",
+      "first_line": 1,
+      "last_line": 288
+    },
+    {
+      "path": "tools/audit_muse_installed.py",
+      "sha256": "aebac08ce54868f8ce63a6fae5d3985dbb51bfcd493bd42c54257ec9ab726b91",
+      "first_line": 1,
+      "last_line": 202
+    },
+    {
+      "path": "tools/muse_lookup.py",
+      "sha256": "12eef27798d28e51b090124fe7d8c5c3cc4c19729a60b3ffc5e81d98e43446ab",
+      "first_line": 1,
+      "last_line": 269
+    },
+    {
+      "path": "tools/qualify_muse_feedback.py",
+      "sha256": "66c7c19232223972042c1684a7fe8757999bd685e9cc8e6859bf538bf97549f8",
+      "first_line": 1,
+      "last_line": 244
+    },
+    {
+      "path": "tools/report_muse_installed.py",
+      "sha256": "bd957c8ed6780d77a9af10c6bf3f9a3a2516e604c1495daa0883aecebdc44d76",
+      "first_line": 1,
+      "last_line": 195
+    },
+    {
+      "path": "tools/report_muse_lookup.py",
+      "sha256": "4dab0c1615160b966e1bad28309a30b8b319f8b1d3a046f68edddd99286eb640",
+      "first_line": 1,
+      "last_line": 147
+    }
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2610.08875",
+      "native_result_sha256": "24995af95226549d26563e4dfa70ecd3120e414312e45f6c411ba732fed3a484"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2609.30725",
+      "native_result_sha256": "ab10355c69042bae588d17f9aaa55308bf8936e7a95a3cd41f76a52d9d3460e5"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2604.04323",
+      "native_result_sha256": "efcd0ac7ba6f7a7254d684d463be1aa20311fe89977f491b22fa52b9543e5a92"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2510.18270",
+      "native_result_sha256": "4414333f3cfb377cdbe14a2af5af27af7bbaf525e8c05f2bb17de8d366558791"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.19843",
+      "native_result_sha256": "3bb41ce51a2d450e98863f55a940e49b4e6a82a7dbe9727bdb284b67856bb46b"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2406.12952",
+      "native_result_sha256": "8623d2db77d5b39351b824fb5646469e07e7fe349ffc25320f6cbdfa8cd9f322"
+    }
+  ]
+}

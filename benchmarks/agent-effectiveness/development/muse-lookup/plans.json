@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "replay_of": "e6d667d3dee053bed9e32a1fae5ebb804584866a3eafc332f5c1fbff35151b1b",
+  "package_manifest_sha256": "41ffc58d6f011b377dc061b0ceaa27c1b98da2f8efef17ed8a9cecdadbda14ab",
+  "plans": {
+    "php-cs-fixer__php-cs-fixer-7523": "07bbad0aefac72bb6cf7cb9520cc390677162ec93c0945270aff7abe3f5f5699",
+    "php-cs-fixer__php-cs-fixer-7998": "e9b1937ba274bccf2dfadab46bfd958a416790b311e59d7cc1d5e6dc0759f1ce",
+    "php-cs-fixer__php-cs-fixer-8064": "810567835b6ccc634b402d1a273bacbcdf85a72ff11af9223cb04a5fa2ba644c",
+    "php-cs-fixer__php-cs-fixer-8075": "d2e1beec15c8caec521b70cf6a013dc83fe95aae6d506794fed541cb0ae1bc28"
+  }
+}

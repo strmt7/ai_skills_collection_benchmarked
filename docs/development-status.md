@@ -51,10 +51,24 @@ applied and one resolved the issue. Two grading runs agreed on the same
 captured bytes. Muse selected the test-driven guide every time without
 access to a runner. Keep this menu experimental.
 
-Before using fresh development tasks, qualify source access after
-selection and a way to exercise ordinary project tests equally in both
-conditions. Keep hidden grading separate. See [when the model can act
-on the advice](skill-effectiveness.md#can-the-agent-act-on-the-advice).
+The [source lookup comparison](../artifacts/research/2026-12-27/muse-lookup/README.md)
+moved one eligible procedure ahead of source selection. Both arms
+solved the same one of two fully scored issues. Two pairs remained
+incomplete on repeated grading. Qualify independent per-condition
+grading and preservation of non-text logs before new inference.
+A separate [project test control](../artifacts/research/2026-12-27/ordinary-tests/README.md)
+found seven of eight expected test files on neutral edits. All four
+checkouts detected a known incorrect format name. The same selection
+rule caught six regressions on one of four unresolved [earlier
+submissions](../artifacts/research/2026-12-27/ordinary-tests/submissions.json).
+The other three passed. Require separate reproduction of the reported
+behavior before treating feedback as evidence for a fix.
+
+Before trying fresh issues, qualify the feedback path for an actual
+draft. Keep hidden grading separate. Give both conditions identical
+operations and limits, including explicit outcomes for missing tests,
+timeouts and inconsistent case inventories. Verify the final submission
+against the exact tested bytes or record it as untested.
 Earlier deployments below cannot serve as Muse baselines.
 
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)
@@ -145,13 +159,19 @@ cannot silently repair submissions or change the scoring rules.
 
 ## Current position
 
-On [`e30ad872`](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e30ad8726ebfa0479acfc3eef6927b39a094286c),
-all eight Windows and Linux Python validation jobs passed. The
-[action version check](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49464334409/job/152268929930)
-failed on the two CodeQL action pins.
-[CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49464334426)
-and [Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/49464334417)
-also failed. Scanner work is held. Release readiness remains unproven.
+On [e1033cb1](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e1033cb173c13692db9941604d95641edbfc49b7),
+seven of ten push workflows passed, including
+[offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52131514771).
+Its stable action check and coverage job passed. The optional latest
+compatible dependency job was skipped. Three gates failed on this commit.
+
+- [pip-audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52131514842) reported one advisory in one locked package.
+- [Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52131514761) failed during Git history scanning.
+- [CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52131514765) failed its open alert budget.
+
+Keep the gates enabled and the remediation hold in place. Recheck all
+applicable jobs against the release candidate. An earlier workflow pass
+cannot establish that a later revision passes.
 
 - Run `python tools/manage_improvement_ledger.py --check --json` for current research, revision and evaluation counts under `phase_totals`. The [maintained manifest](../data/improved_skills_manifest.json) tracks packaged work separately. A packaged skill may still need evaluation.
 - Four maintained Azure Storage examples cover blob downloads, file listings, byte offsets and queue receipt renewal. [Example checks](../artifacts/research/2026-12-18/storage-examples/README.md) [Findings and SDK replay](../artifacts/research/2026-12-18/storage-contracts/README.md)

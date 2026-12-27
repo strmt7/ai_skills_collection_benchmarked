@@ -426,6 +426,14 @@ can mean no declared procedure fits. Omit the filter for ordinary search
 or use `--id` separately. The checkout's `package_skills.py find` and older
 installations do not offer this filter.
 
+Having a tool available does not mean the task needs it. Before adding
+instructions, name the operation you need and check the suggested
+procedure against it. Skip a suggestion that does not apply. In one
+[offline check](../artifacts/research/2026-12-27/muse-lookup/routing.md),
+only a source search guide met the action filter. It appeared even on
+standalone math questions. The first result alone is a poor trigger for
+automatic use.
+
 #### Compare the suggestions
 
 Task search ranks the selected skills using their names, descriptions and

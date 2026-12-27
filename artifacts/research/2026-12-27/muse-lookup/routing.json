@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "scope": "Offline routing diagnostic. Original problem statements only. No model calls.",
+  "manifest_sha256": "41ffc58d6f011b377dc061b0ceaa27c1b98da2f8efef17ed8a9cecdadbda14ab",
+  "plans_sha256": "162f4a9eb31c26a415747fb1cc417a1892c466fd619bf6ca5d1311ea63536c20",
+  "actions": [
+    "read-code",
+    "search-code"
+  ],
+  "availability": {
+    "eligible": 1,
+    "undeclared": 122,
+    "missing_actions": 5,
+    "manual_only": 0
+  },
+  "only_eligible": "search-first-current",
+  "observations": {
+    "aime25": {
+      "queries": 30,
+      "inputs_sha256": "1b500cfe1b82b83c7a291c0c16e2c9c1cb54d4d996944acd8fbada11f4c53364",
+      "matches": 30,
+      "focused_matches": 0,
+      "results_sha256": "5b34ab6e1d92922c0b7444b1de78a67e44c10c6682cda44abca9e43f0d7c091e"
+    },
+    "aime26": {
+      "queries": 30,
+      "inputs_sha256": "38f5a80637a0ae39e13b93fad81bfd4f8d2daec9c60381474222d56043994cfb",
+      "matches": 30,
+      "focused_matches": 0,
+      "results_sha256": "aa1fe77ea0b86c98b225a701befbc77bb76268ba11f1ba6505cd2fb08c7596ab"
+    },
+    "issues": {
+      "queries": 4,
+      "inputs_sha256": "576e558d9706fe5d38b8355695924ab0b885a7800192d51e5dfeb1fc50af8e2e",
+      "matches": 4,
+      "focused_matches": 0,
+      "results_sha256": "42d78f4b247dbea78ee62f65638e0716e48628cfd687154b2dd5540a19409001"
+    }
+  }
+}
