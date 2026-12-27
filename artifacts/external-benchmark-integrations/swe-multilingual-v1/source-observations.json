@@ -1,0 +1,59 @@
+{
+  "control_sha256": "5a28df1247fad9357efa3d3d44b54ed3770f3c46ead66c42eb9f612a4fecb7a1",
+  "dataset": "SWE-bench/SWE-bench_Multilingual",
+  "harness": "swebench==5.0.2",
+  "harness_wheel_sha256": "b7f0416a1e686eca22c2f749b5f816685a202835032f6683080e2b53545bbb62",
+  "image_metadata": {
+    "distinct_platform_manifests": 300,
+    "media_types": {
+      "application/vnd.oci.image.index.v1+json": 300
+    },
+    "platform": "linux/amd64",
+    "records_sha256": "239ebddc06120acebe5e8b5608f8e87dab86cba2d1a7dcf12edee0b5ebf845aa",
+    "reported_bytes_before_deduplication": 186262435231,
+    "source": "https://hub.docker.com/v2/namespaces/swebench/repositories/{repository}/tags/latest",
+    "tag_count": 300
+  },
+  "images_sha256": "172910c06d38c3436ad4872ab7520252fd63fbc79a605b057f8725cdea31f0b6",
+  "observed_on": "2026-12-27",
+  "result_sha256": "d0de77c9d51da8962b3e2df688be8490fdbe3424a37a77ee17d6c57f9703e5b6",
+  "source_revision": "846e647b9f33c0b51b739d005d13d85493c9af09",
+  "sources": [
+    {
+      "native_result_sha256": "5681e8bd5f5647263620f6f4c0e97fe3263918c1ae6cb2e2b2f010a4ead77f4c",
+      "provider_version": "0.9.6+catalog.portable1",
+      "url": "https://www.swebench.com/multilingual.html"
+    },
+    {
+      "native_result_sha256": "3da9e8e83a05f56cf3203db5cf4005add9ad2af8838a3699136e2f25b03a4831",
+      "provider_version": "0.9.6+catalog.portable1",
+      "url": "https://www.swebench.com/SWE-bench/guides/datasets/"
+    },
+    {
+      "native_result_sha256": "c59c580fa1fb23f69b5838d9fdfa9ba4b8951066a644f451bc30f0ddbf993779",
+      "provider_version": "0.9.6+catalog.portable1",
+      "url": "https://www.swebench.com/SWE-bench/guides/evaluation/"
+    },
+    {
+      "native_result_sha256": "d4fb67aa1a00a883b6f223c072d60a1d4e71b12b7acb24920d9e369cc0e69aed",
+      "provider_version": "0.9.6+catalog.portable1",
+      "url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/tree/846e647b9f33c0b51b739d005d13d85493c9af09"
+    },
+    {
+      "native_result_sha256": "91b123e85f068545877470196a22e6e461a3509776b9740c829d136795ec8194",
+      "provider_version": "0.9.6+catalog.portable1",
+      "url": "https://docs.docker.com/reference/api/hub/latest/operations/GetRepositoryTag/"
+    },
+    {
+      "native_result_sha256": "48ae1ca106a2dc087fe484fff49569e9fe8eb63a2b257bfe375019c507d71386",
+      "provider_version": "0.9.6+catalog.portable1",
+      "url": "https://docs.docker.com/reference/api/hub/latest/"
+    },
+    {
+      "native_result_sha256": "0bab0e7e9b8c58a8f7b6b5a4b9ae53ba4a11538213ac24fb75782ee1ea1cb758",
+      "provider_version": "0.9.6+catalog.portable1",
+      "url": "https://docs.docker.com/reference/cli/docker/image/pull/"
+    }
+  ],
+  "split": "test"
+}

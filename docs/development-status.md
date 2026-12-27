@@ -9,22 +9,30 @@ before applying any dated result.
 **Hold release.** The current evidence supports local package and SDK behavior.
 Only [Muse without skills vs. Muse with a skill](muse-benchmarks.md) is active.
 The [first paired run](../artifacts/research/2026-12-26/muse-pairs/README.md)
-recorded 40 ties and 46.1% higher total token use with guidance. All raw
+recorded 40 ties. All raw
 answers passed. On [12 separate IFEval tasks](../artifacts/research/2026-12-26/muse-ifeval/README.md),
 Muse completed 10 prompts without guidance and 9 with it. The one loss
 coincided with truncation. On the [remaining 28 eligible prompts](../artifacts/research/2026-12-26/muse-ifeval-followup/README.md),
-the shorter guide tied at 23/28. It used 6.18% fewer total tokens once.
+the shorter guide tied at 23/28.
 Keep these guides opt-in. See the [evidence limits](benchmark-validity.md).
 
 The [AIME 2025 comparison](../artifacts/research/2026-12-26/muse-aime/README.md)
 recorded 10/30 versus 17/30 exact matches under local settings. The last
 digit sequence in each of the nine corresponding baseline misses already
-matched the key. Test a fresh external split with identical explicit
-delivery requirements in both arms before attributing this to reasoning.
-Keep the original plan and grades intact.
+matched the key. On [AIME 2026](../artifacts/research/2026-12-27/muse-aime26/README.md)
+both arms had the same explicit format. Each scored 16/30.
+The complete replacement after a restart
+missed its advancement rule. The first two questions may have been
+seen before. Keep the guide experimental. Avoid further tuning on either year.
 
-Separately, qualify a multi-file edit against independent publisher tests.
-Select the split before seeing any baseline results. Measure direct
+All 140 pairs are development evidence. None counts toward the
+[final benchmark requirement](muse-benchmarks.md#final-benchmark-coverage).
+Next qualify a multi-file edit against independent publisher tests.
+The [SWE-bench Multilingual check](../artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md)
+reserved 27 repositories and pinned 300 platform manifests. Start with
+development repositories. Verify actual image identity, unchanged and
+reference runs, and parsed test results before model trials. Report new
+skips and the 26 tasks lacking regression cases separately. Measure direct
 delivery separately from discovery and evaluate repeatability on fresh
 task families. Earlier deployments below cannot serve as Muse baselines.
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)

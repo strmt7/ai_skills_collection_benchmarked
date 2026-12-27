@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "source_revision": "b58316bfe718ba898b4a6f332624186b17140061",
+  "input_sha256": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49",
+  "packages": {
+    "absl-py": "2.5.1",
+    "langdetect": "1.0.9",
+    "nltk": "3.10.4",
+    "immutabledict": "4.3.1"
+  },
+  "seed": 0,
+  "publisher_tests_passed": 48,
+  "model_invocations": 0,
+  "prompts": 541,
+  "instructions": 834,
+  "instruction_types": 25,
+  "requested_languages": 22,
+  "blank_requirements_accepted": 0,
+  "numeric_prompts_accepted": 96,
+  "numeric_instruction_grades_sha256": "3670bf3e0ffb33742700b5603a3fafdae5d55f190a0985ad2518afc6cb0edf5f",
+  "numeric_language_only_prompts_accepted": 17,
+  "by_type": {
+    "change_case:capital_word_frequency": {
+      "total": 25,
+      "numeric_accepted": 7
+    },
+    "change_case:english_capital": {
+      "total": 25,
+      "numeric_accepted": 0
+    },
+    "change_case:english_lowercase": {
+      "total": 39,
+      "numeric_accepted": 0
+    },
+    "combination:repeat_prompt": {
+      "total": 41,
+      "numeric_accepted": 0
+    },
+    "combination:two_responses": {
+      "total": 24,
+      "numeric_accepted": 0
+    },
+    "detectable_content:number_placeholders": {
+      "total": 27,
+      "numeric_accepted": 0
+    },
+    "detectable_content:postscript": {
+      "total": 26,
+      "numeric_accepted": 0
+    },
+    "detectable_format:constrained_response": {
+      "total": 10,
+      "numeric_accepted": 0
+    },
+    "detectable_format:json_format": {
+      "total": 17,
+      "numeric_accepted": 17
+    },
+    "detectable_format:multiple_sections": {
+      "total": 14,
+      "numeric_accepted": 0
+    },
+    "detectable_format:number_bullet_lists": {
+      "total": 31,
+      "numeric_accepted": 0
+    },
+    "detectable_format:number_highlighted_sections": {
+      "total": 48,
+      "numeric_accepted": 0
+    },
+    "detectable_format:title": {
+      "total": 37,
+      "numeric_accepted": 0
+    },
+    "keywords:existence": {
+      "total": 39,
+      "numeric_accepted": 0
+    },
+    "keywords:forbidden_words": {
+      "total": 49,
+      "numeric_accepted": 49
+    },
+    "keywords:frequency": {
+      "total": 42,
+      "numeric_accepted": 11
+    },
+    "keywords:letter_frequency": {
+      "total": 33,
+      "numeric_accepted": 11
+    },
+    "language:response_language": {
+      "total": 31,
+      "numeric_accepted": 31
+    },
+    "length_constraints:nth_paragraph_first_word": {
+      "total": 12,
+      "numeric_accepted": 0
+    },
+    "length_constraints:number_paragraphs": {
+      "total": 27,
+      "numeric_accepted": 0
+    },
+    "length_constraints:number_sentences": {
+      "total": 52,
+      "numeric_accepted": 29
+    },
+    "length_constraints:number_words": {
+      "total": 52,
+      "numeric_accepted": 18
+    },
+    "punctuation:no_comma": {
+      "total": 66,
+      "numeric_accepted": 66
+    },
+    "startend:end_checker": {
+      "total": 26,
+      "numeric_accepted": 0
+    },
+    "startend:quotation": {
+      "total": 41,
+      "numeric_accepted": 0
+    }
+  }
+}

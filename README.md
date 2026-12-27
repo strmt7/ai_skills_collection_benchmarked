@@ -40,18 +40,18 @@ to search the original collection, or [browse online](docs/catalog/index.md).
 
 ## Review the evidence
 
-On all 30 [AIME 2025 problems](artifacts/research/2026-12-26/muse-aime/README.md),
-Muse scored 33.33% without a guide and 56.67% with one under local
-settings. **Formatting may explain the gain.** In all nine guide-only
-passes, the last digit sequence in the rejected baseline reply already
-matched the answer key. Better reasoning remains unproven.
+**Keep guidance opt-in.** On [AIME 2026](artifacts/research/2026-12-27/muse-aime26/README.md),
+Muse scored 16/30 (53.33%) both ways with the same explicit answer format.
+On [AIME 2025](artifacts/research/2026-12-26/muse-aime/README.md),
+the score rose from 33.33% to 56.67%, but formatting may explain the gain.
+Neither comparison establishes better reasoning.
 
 On [40 paired Muse tasks](artifacts/research/2026-12-26/muse-pairs/README.md),
-giving the model a guide changed no outcomes and used 46.1% more tokens.
+giving the model a guide changed no outcomes.
 On [12 IFEval prompts](artifacts/research/2026-12-26/muse-ifeval/README.md),
 Muse met every requirement on 10 prompts without guidance and 9 with a
 writing guide. On [28 different prompts](artifacts/research/2026-12-26/muse-ifeval-followup/README.md),
-a shorter guide tied at 23/28 (82.14%) and used 6.18% fewer total tokens.
+a shorter guide tied at 23/28 (82.14%).
 [Compare scores by task](docs/muse-benchmarks.md) before choosing a guide.
 
 On 4,096 [SkillRet training requests](artifacts/research/2026-12-20/retrieval-depth/README.md),

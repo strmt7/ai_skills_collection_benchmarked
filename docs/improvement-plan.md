@@ -262,7 +262,7 @@ Use these boundaries to decide which work to run next.
 | Host to runner (P1) | On a clean worker record the effective instructions and skill inventory for each condition. Only the assigned intervention may differ. | If host skills appear, discard the preflight and correct worker isolation before invoking a model. |
 | Task to grader (P2) | Replay the frozen publisher build and tests on original and reference states. Record the expected difference and identical resource limits for all arms. | Keep failed setup distinct from solution failure. Retain the selected task and reason in the admission report. |
 | Runner to analysis (P4) | Complete one matched Muse development pair with publisher grades, task and environment digests, elapsed time and token usage. | Investigate missing evidence before scaling. Keep pilot outcomes out of confirmation. |
-| Analysis to package (P5–P6) | Reproduce an observed failure on an independent development example. Change the maintained layer, rerun controls and freeze the candidate before confirmation. | If the held-out comparison misses the prespecified effect or cost criterion, withhold the improvement claim. |
+| Analysis to package (P5–P6) | Reproduce an observed failure on an independent development example. Change the maintained layer, rerun controls and freeze the candidate before confirmation. | Withhold an improvement claim if the held-out quality gain misses the prespecified criteria. |
 
 The pilot proves that the measurement path works. A release recommendation
 also requires the full P11 review on the same candidate.
@@ -688,15 +688,21 @@ the next independent model comparison.
    revisions. Retain all earlier results; never combine changing candidates into
    one pass rate. Check new independent development tasks for transfer before
    freezing confirmation.
-6. Select a candidate using a documented objective that prioritizes quality,
-   practical reliability and bounded cost. Stop revising for effects inside
-   noise; a favorable seed or token reduction alone is insufficient. Record null,
-   negative and domain-specific effects as supported limits.
+6. Select candidates for correctness, completeness and reliability. Preserve
+   null, adverse and domain-specific effects. Track token use and latency for
+   diagnosis. Neither changes a grade or breaks a tie.
 
 **Exit evidence:** source-bound general improvements, ablation/transfer results,
 regression accounting and a frozen final candidate ready for P6 selection.
 
 ## P6 — confirm meaningful gains on untouched material
+
+Require at least **2,000 distinct matched tasks across four or more
+established external benchmarks** for the final assessment. Raise the
+sample size when the power analysis requires it. Count only original
+publisher tasks. Apply the [admission rules](muse-benchmarks.md#final-benchmark-coverage)
+and inspect `python tools/report_development_plan.py --task P6 --json`.
+Meeting the breadth requirement alone cannot establish an improvement.
 
 1. Define the exact claim population: task domains, supported skill scopes,
    model families/configurations, agent harnesses and operating environments.
@@ -716,9 +722,9 @@ regression accounting and a frozen final candidate ready for P6 selection.
    Keep the same deployment in both conditions. Leave transfer to other
    agents and models unestablished.
 5. Require quality improvement over the baseline under the declared
-   practical and statistical criteria, with acceptable regressions and costs.
-   Report task/cluster-level paired intervals and appropriate exact/bootstrap or
-   other justified methods; seeds do not inflate the independent sample size.
+   practical and statistical criteria, with acceptable regression bounds.
+   Report paired intervals by task or cluster and justify the inference method.
+   Extra seeds do not increase the independent task count.
    An inadequate or unfavorable result reopens development rather than shifting
    thresholds, dropping tasks or tuning the same holdout.
 6. Generate plots only from validated real artifacts. Show native resolution or

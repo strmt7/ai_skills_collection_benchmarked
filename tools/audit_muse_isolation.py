@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+import muse_aime as aime
 from _muse_pair import ARMS, bound_records, completion, encode, options, pinned, read_metadata, sha256
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
@@ -100,7 +101,65 @@ def identifier(value: Any) -> str:
     return value
 
 
-def audit(study: str, assets: Path, directory: Path, responses: Path) -> dict[str, Any]:
+def verify_run(responses: Path, records: list[dict[str, Any]]) -> str:
+    """Bind the control and all completions to one serial run, including failed-attempt detection."""
+    for kind in ("attempt", "meta", "response"):
+        expected = {f"{i:03}.{kind}.json" for i in range(len(records))}
+        if {path.name for path in responses.glob(f"*.{kind}.json")} != expected:
+            raise ValueError("Unexpected record inventory")
+    if any(responses.glob("*.retry")):
+        raise ValueError("Unexpected retry")
+    run_id = identifier(records[0]["run_id"])
+    fields = ("run_id", "position", "start", "plan_sha256", "profile_revision", "request_sha256")
+    previous_end = None
+    for position, meta in enumerate(records):
+        attempt = read_metadata(responses / f"{position:03}.attempt.json")
+        if meta["run_id"] != run_id or encode(attempt) != encode({key: meta[key] for key in fields}):
+            raise ValueError("Inconsistent attempt")
+        start = datetime.fromisoformat(meta["start"])
+        end = datetime.fromisoformat(meta["end"])
+        if start.tzinfo is None or end.tzinfo is None or end < start or (previous_end and start < previous_end):
+            raise ValueError("Invalid request interval")
+        elapsed = meta["elapsed_ms"]
+        if type(elapsed) is not int or not 0 <= elapsed <= 900000:
+            raise ValueError("Invalid request duration")
+        previous_end = end
+    # Each record includes the original request, response and plan hashes.
+    return sha256(encode(records))
+
+
+def grade_aime26(
+    assets: Path, plan: dict[str, Any], replies: dict[int, bytes], records: list[dict[str, Any]], digest: str
+) -> dict[str, Any]:
+    """Pass the already audited bytes to the frozen scorer. Never re-open a response file."""
+    dataset, revision, files = aime.sources("aime26")
+    rows = aime.frame(pinned(assets / dataset, files[dataset]))
+    score = aime.publisher(pinned(assets / "utils.py", files["utils.py"]))
+    result = aime.summarize(rows, plan, replies, score)
+    elapsed: Counter[str] = Counter()
+    truncated = []
+    for slot, meta in zip(plan["schedule"], records[1:], strict=True):
+        elapsed[slot["condition"]] += meta["elapsed_ms"]
+        _, usage = completion(replies[slot["position"]])
+        truncated.append(usage["finish_reason"] == "length")
+    for arm in ARMS:
+        result["usage"][arm]["elapsed_ms"] = elapsed[arm]
+    return {
+        "schema_version": 1,
+        "scope": plan["scope"],
+        "native_source": aime.HARNESS,
+        "dataset_revision": revision,
+        "guide_sha256": plan["guide_sha256"],
+        "guided_first_rows": plan["guided_first_rows"],
+        "records_sha256": digest,
+        "truncated_in_assignment_order": truncated,
+        **result,
+    }
+
+
+def audit(study: str, assets: Path, directory: Path, responses: Path, *, score: bool = False) -> dict[str, Any]:
+    if score and study != "aime26":
+        raise ValueError("Scoring requires the 2026 run records")
     plan = strict_json(pinned(directory / "plan.json", PLANS[study]))
     requests = messages(study, plan, assets)
     control, start_meta = readiness(plan["options"], PLANS[study], responses)
@@ -112,6 +171,8 @@ def audit(study: str, assets: Path, directory: Path, responses: Path) -> dict[st
     lengths: dict[str, int] = {}
     previous = ""
     last = datetime.fromisoformat(start_meta["start"])
+    records = [start_meta]
+    replies: dict[int, bytes] = {}
     for i, raw, meta in bound_records(directory, responses, plan, requests):
         completion(raw)
         response = strict_json(raw)
@@ -133,7 +194,11 @@ def audit(study: str, assets: Path, directory: Path, responses: Path) -> dict[st
         if previous and previous != arm:
             switches[arm][n] += 1
         previous = arm
-    return {
+        if study == "aime26":
+            records.append(meta)
+            if score:
+                replies[i] = raw
+    result: dict[str, Any] = {
         "study": study,
         "requests": len(requests),
         "messages_sha256": EXPECTED[study],
@@ -144,6 +209,12 @@ def audit(study: str, assets: Path, directory: Path, responses: Path) -> dict[st
         "after_other_condition": switches,
         "server_reset_verified": False,
     }
+    if study == "aime26":
+        digest = verify_run(responses, records)
+        result["records_sha256"] = digest
+        if score:
+            result["grades"] = grade_aime26(assets, plan, replies, records, digest)
+    return result
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -152,13 +223,16 @@ def build_parser() -> argparse.ArgumentParser:
     for arg in ("assets", "directory", "responses"):
         parser.add_argument("--" + arg, required=True, type=Path)
     parser.add_argument("--json", action="store_true", help="Include aggregate cache counters")
+    parser.add_argument("--score", action="store_true", help="With --json, score the same audited AIME 2026 replies")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        result = audit(args.study, args.assets, args.directory, args.responses)
+        if args.score and not args.json:
+            raise ValueError("Scoring requires JSON output")
+        result = audit(args.study, args.assets, args.directory, args.responses, score=args.score)
     except (*REPORT_ERRORS, RuntimeError, subprocess.SubprocessError):
         print(json.dumps({"ok": False}) if args.json else "Request audit failed or evidence incomplete.")
         return 1

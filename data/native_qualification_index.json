@@ -2325,10 +2325,8 @@
       "sources": [
         "docs/repository-architecture-review.md",
         "tests/fixtures/run_offline_checks.py",
-        "tests/test_development_plan_report.py",
         "tests/test_offline_checks.py",
-        "tests/test_summarize_agent_trials.py",
-        "tools/report_development_plan.py"
+        "tests/test_summarize_agent_trials.py"
       ]
     },
     {
@@ -4733,7 +4731,6 @@
         "sha256": "425ec77eb159dc3d7d966e04cf9a6596d2fb6705e36ec2d49e4500264598890b"
       },
       "sources": [
-        ".gitattributes",
         "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/compare_hooks.py",
         "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/linux-hooks.json",
         "artifacts/repaired-skill-readiness/azure-pipeline-sequence-preflight-v2/linux.json",
@@ -4966,7 +4963,6 @@
       },
       "sources": [
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
-        "docs/recognized-skill-benchmarks.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/python-ordered-work/references/ordered-streams.md",
         "tools/_evalplus_extract_worker.py",
@@ -5132,9 +5128,7 @@
         "artifacts/research/2026-12-26/muse-pairs/comparison.svg",
         "artifacts/research/2026-12-26/muse-pairs/measurements.csv",
         "benchmarks/agent-effectiveness/development/muse-reasoning-v1/check-a-derived-answer/SKILL.md",
-        "data/development_plan.json",
         "docs/benchmark-subject-policy.md",
-        "docs/improvement-plan.md",
         "tests/test_muse_evalplus.py",
         "tests/test_muse_reasoning.py",
         "tools/muse_evalplus.py"
@@ -5161,7 +5155,6 @@
       },
       "sources": [
         "benchmarks/agent-effectiveness/development/muse-ifeval-v2/budgeted-writing/SKILL.md",
-        "tools/muse_ifeval.py",
         "tools/muse_reasoning.py"
       ]
     },
@@ -5218,16 +5211,11 @@
         "sha256": "8f6235a9c4171ac81cae04de41efe585215cedd8ad82ddc08c2bac36a471b6c2"
       },
       "sources": [
-        "README.md",
         "artifacts/research/2026-12-26/muse-isolation/README.md",
         "artifacts/research/2026-12-26/muse-isolation/cache.json",
         "docs/benchmark-validity.md",
-        "docs/development-status.md",
-        "docs/muse-comparison.svg",
         "tests/test_audit_muse_isolation.py",
-        "tests/test_muse_scorecard.py",
-        "tools/_muse_pair.py",
-        "tools/muse_scorecard.py"
+        "tools/_muse_pair.py"
       ]
     },
     {
@@ -5237,17 +5225,89 @@
         "sha256": "bfaa8ca4a44ed3a85e12a74267bfaaa91c10650d127faa39d1226af04310fb24"
       },
       "sources": [
-        "docs/muse-aime-2026.md",
-        "docs/muse-benchmarks.md",
         "tests/test_muse_aime.py",
-        "tests/test_muse_aime_isolation.py",
         "tests/test_paired_randomization.py",
         "tools/_paired_randomization.py",
-        "tools/audit_muse_isolation.py",
         "tools/muse_aime.py",
         "tools/verify_muse_inputs.py"
       ]
+    },
+    {
+      "id": "muse-aime26",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-aime26/review.json",
+        "sha256": "fc7cbbb79d36db607a549aee4e17aa0005ca5845b888f1f266014faa7bb7e3bf"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/muse-aime26/README.md",
+        "artifacts/research/2026-12-27/muse-aime26/grades.json",
+        "artifacts/research/2026-12-27/muse-aime26/isolation.json",
+        "artifacts/research/2026-12-27/muse-aime26/recovery.md"
+      ]
+    },
+    {
+      "id": "swe-multilingual-controls",
+      "review": {
+        "path": "artifacts/research/2026-12-27/swe-multilingual-controls/review.json",
+        "sha256": "c1f25f65f94b623c1d49cfc7b5a4a9c4140103e1ba3ff4c327b0d19a1e2fe018"
+      },
+      "sources": [
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/linux-amd64.txt",
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/reproduce.py",
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/result.json",
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/source-observations.json",
+        "docs/recognized-skill-benchmarks.md",
+        "tests/test_swebench_multilingual.py"
+      ]
+    },
+    {
+      "id": "ifeval-strict-controls",
+      "review": {
+        "path": "artifacts/research/2026-12-27/ifeval-strict-controls/review.json",
+        "sha256": "e949a104f4ea196adc18c4a77b10bfd83b1cda4b546d65a737f09d9dfb1dc51b"
+      },
+      "sources": [
+        ".gitattributes",
+        "artifacts/external-benchmark-integrations/ifeval-strict-v1/README.md",
+        "artifacts/external-benchmark-integrations/ifeval-strict-v1/result.json",
+        "tests/test_check_ifeval_coverage.py",
+        "tools/check_ifeval_coverage.py",
+        "tools/muse_ifeval.py"
+      ]
+    },
+    {
+      "id": "muse-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-replay/review.json",
+        "sha256": "d667039161bd13b04b7f82efe161e053d1046b072f7641909430730d031e0ad4"
+      },
+      "sources": [
+        "README.md",
+        "docs/development-status.md",
+        "docs/muse-aime-2026.md",
+        "docs/muse-benchmarks.md",
+        "docs/muse-comparison.svg",
+        "tests/test_muse_aime_isolation.py",
+        "tests/test_muse_scorecard.py",
+        "tools/audit_muse_isolation.py",
+        "tools/muse_scorecard.py"
+      ]
+    },
+    {
+      "id": "publisher-confirmation",
+      "review": {
+        "path": "artifacts/research/2026-12-27/publisher-confirmation/review.json",
+        "sha256": "c0516ebb28b382cbb4a7c3730377ef72224dbda898c5b42201abaccda612e9dd"
+      },
+      "sources": [
+        "data/development_plan.json",
+        "docs/improvement-plan.md",
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py",
+        "tools/report_development_plan.py"
+      ]
     }
   ],
-  "history_sha256": "c23229fd63fa798571797c1015794756fc554f11632867166c6281c7c92cec0e"
+  "history_sha256": "eedbbbc20f2789cf9cc115ef929a59b0ac28e63712bea2e89ca1fba5a2360dbc"
 }

@@ -9,6 +9,7 @@ from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from typing import Any
 
+from _confirmation import coverage
 from _trial_transcript import strict_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -123,6 +124,12 @@ def summarize(plan: object, task_id: str | None = None, *, blocking: bool = Fals
             for name, task in selected.items()
         ],
     }
+    if "P6" in by_id or "P11" in by_id:
+        breadth = coverage()
+        if not breadth["breadth_met"] and any(by_id.get(k, {}).get("status") == "complete" for k in ("P6", "P11")):
+            raise ValueError("Final publisher benchmark coverage is insufficient")
+        if task_id in (None, "P6", "P11"):
+            result["confirmation"] = breadth
     if blocking:
         if task_id is None:
             raise ValueError("Select one task to show its blocking paths")
@@ -215,6 +222,11 @@ def main(argv: list[str] | None = None) -> int:
     else:
         if report["release_hold"]:
             print("Release publication is held.")
+        if breadth := report.get("confirmation"):
+            print(
+                f"Final paired tasks {breadth['distinct_tasks']:,}/{breadth['minimum_tasks']:,} · "
+                f"publisher benchmarks {len(breadth['benchmarks'])}/{breadth['minimum_benchmarks']}"
+            )
         for task in report["tasks"]:
             print(f"{task['id']}  {task['status']}  {task['title']}")
             if pending := [ref for ref in task["depends_on"] if ref["status"] != "complete"]:

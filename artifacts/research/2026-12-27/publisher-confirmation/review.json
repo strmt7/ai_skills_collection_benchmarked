@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "f7b53f417b20a679d0800c92212cc49cd885e09d",
+  "source_records": [
+    {
+      "path": "data/development_plan.json",
+      "sha256": "889d557df9262ceb247f91fd84f107a0d3229adaac9b2ff8445944411d95de2f"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "ebe7abba319fe536585fb4ab1f6d40c28fcbb2e8e02a46db0555e67b71a8174a"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "1267f37ee976519b1162a25571bf0cc45042f7cefe04496543b72a5bb5d4d530"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "fe9a38f2f19093ff20ecbdff510b56c89b094c67c62fa4719c49e953858f2249"
+    },
+    {
+      "path": "tools/report_development_plan.py",
+      "sha256": "5d280d12788d7d16fceba700b0b16a18b1324245939d78efa6b0e50bb17fb9c0"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Final evaluation policy and progress reporting only. No final benchmark results admitted.",
+  "checks": [
+    "Confirmed that every development observation remains outside the final count. Blocked completion below 2,000 distinct tasks across four canonical benchmarks.",
+    "Exercised duplicate publisher identities and task content, repeated suite names, changed receipts, non-final studies, missing verifiers and incomplete grades.",
+    "Confirmed that adverse paired outcomes count toward breadth. Quality claims require separate review. Token use and latency are diagnostic.",
+    "815 focused tests passed on Windows and Linux. Eight type-check configurations covered 568 source files."
+  ]
+}

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="693" viewBox="0 0 840 693" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="758" viewBox="0 0 840 758" role="img">
 <title>Muse performance by task, with and without guidance</title>
-<rect width="840" height="693" fill="#ffffff"/>
+<rect width="840" height="758" fill="#ffffff"/>
 <g font-family="system-ui, sans-serif" fill="#152d45" font-size="15">
 <text x="22" y="33" font-size="21" font-weight="bold">Muse · public development sample</text>
 <text x="22" y="59">Pass rate on matched tasks</text>
@@ -80,6 +80,14 @@
 <rect x="210" y="624" width="485" height="17" rx="3" fill="#edf1f4"/>
 <rect x="210" y="624" width="274.83" height="17" rx="3" fill="#007868"/>
 <text x="709" y="638">56.67%</text>
-<text x="22" y="679">AIME uses exact match. Formatting may explain the increase. One reply per condition.</text>
+<text x="22" y="686" font-weight="600">AIME 2026</text>
+<text x="22" y="705" fill="#536679">30 pairs · +0.00 pp</text>
+<rect x="210" y="667" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="667" width="258.67" height="17" rx="3" fill="#405886"/>
+<text x="709" y="681">53.33%</text>
+<rect x="210" y="689" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="689" width="258.67" height="17" rx="3" fill="#007868"/>
+<text x="709" y="703">53.33%</text>
+<text x="22" y="744">AIME uses exact match. Formatting may explain the AIME 2025 increase. One reply per condition.</text>
 </g>
 </svg>

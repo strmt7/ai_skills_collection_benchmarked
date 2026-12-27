@@ -109,12 +109,22 @@ Add the linked `aime25.yaml`. The message verifier needs only these two
 files. Put the linked `utils.py` beside them for all controller commands,
 including freeze and progress. Use separate directories for each year.
 
-Run the [AIME replay commands](muse-benchmarks.md#aime-2025-protocol)
-with `--study aime26` before the subcommand. Check both fingerprints
-above before collection. Withhold results unless the isolation audit
-and scoring use the same intact, ordered records.
+Use the [AIME controller](muse-benchmarks.md#aime-2025-protocol) with
+`--study aime26` for `freeze` and `progress`. Check both fingerprints
+above before collection. For the [replacement run](../artifacts/research/2026-12-27/muse-aime26/recovery.md),
+use the combined audit and scorer below. Adding `--score` grades the
+same response bytes only after the entire audit passes.
+
+Keep the readiness control at position 000 and the 60 assignments
+at 001 through 060. Each `NNN.attempt.json` records `run_id`,
+`position`, `plan_sha256`, `request_sha256`, `profile_revision`
+and `start`. The corresponding `NNN.meta.json` repeats these fields
+and adds `end`, `elapsed_ms`, `resolved` and `response_sha256` for
+`NNN.response.json`. Use timezone-aware timestamps. Keep all records
+private. Extra attempts, retries, missing records, mixed runs or
+overlapping requests invalidate the comparison.
 
 ```powershell
 python tools/verify_muse_inputs.py --study aime26 --assets $inputs --json
-python tools/audit_muse_isolation.py --study aime26 --assets $inputs --directory $study --responses $responses --json
+python tools/audit_muse_isolation.py --study aime26 --assets $inputs --directory $study --responses $responses --json --score
 ```

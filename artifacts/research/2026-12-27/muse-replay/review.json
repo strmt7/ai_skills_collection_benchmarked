@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "f7b53f417b20a679d0800c92212cc49cd885e09d",
+  "source_records": [
+    {
+      "path": "README.md",
+      "sha256": "3e5bb68e0093f2973780734b2e2ac644382d61f3a63cce92a6273a327059cc8e"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "17919a072a6957e7a00ca3cfaa8ca62e5a23bcd3715aea9a651ff8bbd204187d"
+    },
+    {
+      "path": "docs/muse-aime-2026.md",
+      "sha256": "c2f71975f53be24db81acb4dde44d490c9da3c0736247cb6da783f780c2c36db"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "d6a49e559932802111301cbceacb5f217d6e80ebd40895666b46a42a435bb3f1"
+    },
+    {
+      "path": "docs/muse-comparison.svg",
+      "sha256": "80d9ae38cf0d6af38df233764849bd1937c51c59147622d33bec30fd1396b235"
+    },
+    {
+      "path": "tests/test_muse_aime_isolation.py",
+      "sha256": "c74787e3dbd204698c2489c13376a31864c0ea2252ab8ff34245cbd72f84cd0b"
+    },
+    {
+      "path": "tests/test_muse_scorecard.py",
+      "sha256": "27833fabf489b6e24925f159dd391553ae26c57feab8d6d9f1530e83720346b2"
+    },
+    {
+      "path": "tools/audit_muse_isolation.py",
+      "sha256": "c0e4fe1cfb0323063768f6c5f62ce9b53475f5a60b93879534ecee6c6b13f9c0"
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "d1420e2f3adb9805e2bbaa0581830dbbe8045b5ad65c4ffca627f56908293725"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Isolated request audit, private scoring and public replay of paired comparisons. The AIME 2026 run has a separate receipt.",
+  "checks": [
+    "Verified rejection of extra or incomplete records, cross-run substitutions, retries and overlapping requests before grading.",
+    "Reconstructed ten rows from 140 matched pairs. Kept each denominator separate and checked the SVG and both chart modes.",
+    "Checked the published audit and grades against the same run digest. Reconciled cache counts and condition switches with the frozen order.",
+    "815 focused tests passed on Windows and Linux. Eight type-check configurations covered 568 source files."
+  ]
+}

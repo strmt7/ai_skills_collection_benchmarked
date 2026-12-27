@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "f7b53f417b20a679d0800c92212cc49cd885e09d",
+  "source_records": [
+    {
+      "path": ".gitattributes",
+      "sha256": "9c1fbec5034269934a37f4d5d0b2222132e42cd0ab6497d3f1159544029c924f"
+    },
+    {
+      "path": "artifacts/external-benchmark-integrations/ifeval-strict-v1/README.md",
+      "sha256": "b0814a1a4bed21b6e2974cdbad8ebb0377c6fb70021b23df54dcb5ddf487a8ca"
+    },
+    {
+      "path": "artifacts/external-benchmark-integrations/ifeval-strict-v1/result.json",
+      "sha256": "d734dfa6846a21518df4b9e44716cec95b79b1ecb3bea1ef93728bf454a27448"
+    },
+    {
+      "path": "tests/test_check_ifeval_coverage.py",
+      "sha256": "66e7d13d88dd9e52d58e5ebb342c926e6fdd37fa9c74b8922c724da04937b36c"
+    },
+    {
+      "path": "tools/check_ifeval_coverage.py",
+      "sha256": "e6fd013682332ff93b068df8b1057efeeda01a170add4761a54584f44fe0f84e"
+    },
+    {
+      "path": "tools/muse_ifeval.py",
+      "sha256": "7d61e81615a5e3e89b8d17f0c2973de729e0bca58fc47b21dbe40dbeb8767872"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Strict scorer controls on the complete IFEval prompt file. Replayed both existing Muse cohorts without new model requests.",
+  "checks": [
+    "Ran 48 publisher tests and the numeric and blank controls across 541 prompts. Confirmed the ordered numeric grades against Google's evaluation_main strict JSONL and verified 31 detector errors for 31 language requirements.",
+    "The numeric control met 239 of 834 requirements and passed all checks on 96 prompts, none of them among the 40 previously measured prompts.",
+    "Verified both frozen IFEval cohorts after sharing the publisher loader. All 240 instruction grades and prompt summaries matched.",
+    "815 focused tests passed on Windows and Linux. Eight type-check configurations covered 568 source files."
+  ]
+}

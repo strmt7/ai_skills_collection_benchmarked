@@ -12,6 +12,7 @@ from typing import Any
 import muse_aime as aime
 import muse_ifeval as writing
 from _muse_pair import ARMS, MAX_TOKENS, Pair, compare, encode, sha256
+from _paired_randomization import balanced_test
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
 from muse_reasoning import NAMES, SAMPLE
@@ -33,7 +34,9 @@ WRITING = (
     ),
 )
 OVERVIEW = writing.ROOT / "docs/muse-comparison.svg"
+AIME26_REPORT = REPORT.parent.parent / "2026-12-27/muse-aime26"
 AIME_PLAN = "1a59dcb831d191900d32b97ec6fb0cf8486897dd03c517934e1fed9ec3a2eae0"
+AIME26_PLAN = "41ab3218230fc72d136c597a17625cb09eb5de4bf1ea1c8aeebffb679c934457"
 HEADER = "family,pair,condition,pass,base,raw_plus,raw_base,truncated,prompt_tokens,generated_tokens,elapsed_ms"
 
 
@@ -90,37 +93,70 @@ def measure(raw: bytes) -> dict[str, Any]:
     }
 
 
-def reviewed_grades(path: Path, plan_hash: str) -> dict[str, Any]:
+def flags(values: Any, size: int) -> list[bool]:
+    if not isinstance(values, list) or len(values) != size or any(type(v) is not bool for v in values):
+        raise ValueError("Expected one Boolean per assignment")
+    return values
+
+
+def reviewed_grades(path: Path, plan_hash: str, order: list[str]) -> dict[str, Any]:
     """Aggregates alone cannot detect a reordering that preserves win and loss counts."""
     raw = path.read_bytes()
     review = strict_json(path.with_name("review.json").read_bytes())
-    if review["plan_sha256"] != plan_hash or review["public_grades_sha256"] != sha256(raw):
+    if (
+        not isinstance(review, dict)
+        or review.get("plan_sha256") != plan_hash
+        or review.get("public_grades_sha256") != sha256(raw)
+    ):
         raise ValueError("Unreviewed assignment or grade order")
     data: dict[str, Any] = strict_json(raw)
-    if data["plan_sha256"] != plan_hash or data["scope"] != "public_development":
+    if not isinstance(data, dict) or data.get("plan_sha256") != plan_hash or data.get("scope") != "public_development":
         raise ValueError("Unexpected study")
+    if plan_hash == AIME26_PLAN:
+        digest = data.get("records_sha256")
+        if (
+            not isinstance(digest, str)
+            or len(digest) != 64
+            or any(c not in "0123456789abcdef" for c in digest)
+            or digest != review.get("records_sha256")
+        ):
+            raise ValueError("Unbound run records")
+    grades = data.get("grades_in_assignment_order")
+    usage = data.get("usage")
+    if not isinstance(grades, list) or len(grades) != len(order):
+        raise ValueError("Incomplete assignments")
+    if not isinstance(usage, dict) or set(usage) != set(ARMS):
+        raise ValueError("Unexpected usage conditions")
     # The original pilot retained aggregate truncations only.
-    if plan_hash != WRITING[0][3]:
-        flags = data["truncated_in_assignment_order"]
-        if len(flags) != len(data["grades_in_assignment_order"]) or any(type(f) is not bool for f in flags):
-            raise ValueError("Invalid truncation flags")
-        for arm in ARMS:
-            count = sum(f for i, f in enumerate(flags) if (i % 4 in (0, 3)) == (arm == "default"))
-            if count != data["usage"][arm]["truncated"]:
+    truncated = None if plan_hash == WRITING[0][3] else flags(data.get("truncated_in_assignment_order"), len(order))
+    for arm in ARMS:
+        n = order.count(arm)
+        counts = usage[arm]
+        limits = {
+            "truncated": (0, n),
+            "prompt_tokens": (n, n * 524288),
+            "generated_tokens": (0, n * MAX_TOKENS),
+            "elapsed_ms": (0, n * 900000),
+        }
+        if not isinstance(counts, dict) or counts.keys() != limits.keys():
+            raise ValueError("Unexpected resource totals")
+        for key, (low, high) in limits.items():
+            if type(counts[key]) is not int or not low <= counts[key] <= high:
+                raise ValueError("Invalid resource totals")
+        if truncated is not None:
+            count = sum(flag for a, flag in zip(order, truncated, strict=True) if a == arm)
+            if count != counts["truncated"]:
                 raise ValueError("Inconsistent truncations")
     return data
 
 
 def writing_report(path: Path, cohort: writing.Cohort, plan_hash: str) -> dict[str, Any]:
     """Recover the publisher's strict prompt and instruction counts in alternating order."""
-    data = reviewed_grades(path, plan_hash)
+    order = [arm for i in range(cohort.stop - cohort.start) for arm in (ARMS if i % 2 == 0 else ARMS[::-1])]
+    data = reviewed_grades(path, plan_hash, order)
     if data["native_source"] != writing.SOURCE or data["guide_sha256"] != sha256(cohort.guide.read_bytes()):
         raise ValueError("Unexpected writing study")
-    assignments = [
-        {"key": i, "condition": arm}
-        for i in range(cohort.stop - cohort.start)
-        for arm in (ARMS if i % 2 == 0 else ARMS[::-1])
-    ]
+    assignments = [{"key": i // 2, "condition": arm} for i, arm in enumerate(order)]
     grades = data["grades_in_assignment_order"]
     result = writing.summarize(grades, {"schedule": assignments})
     if any(encode(data[key]) != encode(value) for key, value in result.items()):
@@ -140,27 +176,56 @@ def original_studies() -> dict[str, Any]:
     return measure(raw)
 
 
-def math_report(path: Path) -> dict[str, Any]:
+def math_report(path: Path, *, study: str = "aime25") -> dict[str, Any]:
     """Recover every match from file order, preserving a miss even if the answer was truncated."""
-    data = reviewed_grades(path, AIME_PLAN)
+    _, revision, _ = aime.sources(study)
+    randomized = study == "aime26"
+    guided_first = [i in aime.GUIDED_FIRST if randomized else bool(i % 2) for i in range(aime.SIZE)]
+    order = [arm for lead in guided_first for arm in (ARMS[::-1] if lead else ARMS)]
+    data = reviewed_grades(path, AIME26_PLAN if randomized else AIME_PLAN, order)
     if (
-        data["native_source"] != aime.HARNESS
-        or data["dataset_revision"] != aime.DATASET
-        or data["guide_sha256"] != aime.GUIDE
+        data.get("native_source") != aime.HARNESS
+        or data.get("dataset_revision") != revision
+        or data.get("guide_sha256") != aime.GUIDE
         or sha256(aime.SKILL.read_bytes()) != aime.GUIDE
     ):
         raise ValueError("Unexpected math study")
-    grades = data["grades_in_assignment_order"]
+    grades = flags(data["grades_in_assignment_order"], len(order))
+    columns = {"primary": grades}
+    delivery = data.get("delivery")
+    if randomized:
+        if encode(data.get("guided_first_rows")) != encode(list(aime.GUIDED_FIRST)) or not isinstance(delivery, dict):
+            raise ValueError("Unexpected math assignment or delivery")
+        columns["format"] = flags(delivery.get("format_compliant"), len(order))
+        columns["literal"] = flags(delivery.get("literal_correct"), len(order))
+    elif any(key in data for key in ("guided_first_rows", "randomization", "delivery")):
+        raise ValueError("Unexpected randomized fields")
     pairs: list[Pair] = [{} for _ in range(aime.SIZE)]
-    for i, passed in zip(range(2 * aime.SIZE), grades, strict=True):
-        if type(passed) is not bool:
-            raise ValueError("Invalid match grade")
-        arm = "default" if i % 4 in (0, 3) else "collection"
-        pairs[i // 2][arm] = {"match": passed}
-    result = compare(pairs, "match")
-    if encode(result) != encode(data["exact_match"]):
+    for i, arm in enumerate(order):
+        scores = {key: values[i] for key, values in columns.items()}
+        # Literal comparison strips more outer whitespace than the native scorer.
+        if randomized and (
+            (scores["literal"] and not scores["format"])
+            or (scores["format"] and scores["primary"] and not scores["literal"])
+        ):
+            raise ValueError("Inconsistent delivery grades")
+        pairs[i // 2][arm] = scores
+    metrics = {key: compare(pairs, key) for key in columns}
+    if encode(metrics["primary"]) != encode(data.get("exact_match")):
         raise ValueError("Inconsistent match counts")
-    return {"arms": data["usage"], "metrics": {"primary": result}}
+    result: dict[str, Any] = {"arms": data["usage"], "metrics": metrics}
+    if randomized:
+        test = balanced_test(list(zip(grades[::2], grades[1::2], strict=True)), guided_first)
+        expected = {
+            "format_compliant": columns["format"],
+            "literal_correct": columns["literal"],
+            "format": metrics["format"],
+            "literal": metrics["literal"],
+        }
+        if encode(test) != encode(data.get("randomization")) or encode(expected) != encode(delivery):
+            raise ValueError("Inconsistent randomization or delivery results")
+        result["randomization"] = test
+    return result
 
 
 def all_studies() -> dict[str, Any]:
@@ -169,6 +234,7 @@ def all_studies() -> dict[str, Any]:
     for name, folder, cohort, digest in WRITING:
         data[name] = writing_report(REPORT.parent / folder / "grades.json", cohort, digest)
     data["AIME 2025"] = math_report(REPORT.parent / "muse-aime" / "grades.json")
+    data["AIME 2026"] = math_report(AIME26_REPORT / "grades.json", study="aime26")
     for entry in data.values():
         score = entry["metrics"]["primary"]
         n = score["measured_pairs"]
@@ -181,16 +247,6 @@ def all_studies() -> dict[str, Any]:
             "baseline_only": score["losses"],
             "both_fail": score["ties"] - both,
         }
-        for arm in ARMS:
-            usage = entry["arms"][arm]
-            for key, low, high in (
-                ("truncated", 0, n),
-                ("prompt_tokens", n, n * 524288),
-                ("generated_tokens", 0, n * MAX_TOKENS),
-                ("elapsed_ms", 0, n * 900000),
-            ):
-                if type(usage[key]) is not int or not low <= usage[key] <= high:
-                    raise ValueError("Invalid resource totals")
     return data
 
 
@@ -200,7 +256,7 @@ def chart(report: dict[str, Any]) -> bytes:
     has_aime = "AIME 2025" in report
     subtitle = "Pass rate on matched tasks" if has_aime else "Share correct on matched tasks"
     footer = (
-        "AIME uses exact match. Formatting may explain the increase. One reply per condition."
+        "AIME uses exact match. Formatting may explain the AIME 2025 increase. One reply per condition."
         if has_aime
         else "One answer per condition · Separate task sets · No overall index"
     )

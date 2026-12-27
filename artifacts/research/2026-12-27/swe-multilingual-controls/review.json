@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "f7b53f417b20a679d0800c92212cc49cd885e09d",
+  "source_records": [
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+      "sha256": "80b4b61e126df58e89421ac9eeda5f1fc3d2b767af74ec9cd91995d70a5b3c2c"
+    },
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/linux-amd64.txt",
+      "sha256": "172910c06d38c3436ad4872ab7520252fd63fbc79a605b057f8725cdea31f0b6"
+    },
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/reproduce.py",
+      "sha256": "5a28df1247fad9357efa3d3d44b54ed3770f3c46ead66c42eb9f612a4fecb7a1"
+    },
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/result.json",
+      "sha256": "d0de77c9d51da8962b3e2df688be8490fdbe3424a37a77ee17d6c57f9703e5b6"
+    },
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/source-observations.json",
+      "sha256": "0931583c8cd1b7208957f6d02db70feb3b7d5a02a69e8f1f7aab9f3b90006074"
+    },
+    {
+      "path": "docs/recognized-skill-benchmarks.md",
+      "sha256": "9f52f4026b4eb1a683fb99b3a11124796febfaff6b381e26e73b92f2acc45165"
+    },
+    {
+      "path": "tests/test_swebench_multilingual.py",
+      "sha256": "fa3aedec5352e5393fe5ef16b718ee153286a2ab4f248b73cfaad49a2f41c923"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "SWE-bench Multilingual dataset, official grader and platform manifest checks. No execution of task scripts, containers or model requests.",
+  "checks": [
+    "Verified the pinned Parquet source, installed harness Python files against the 5.0.2 wheel, 300 test specifications and 19 registered log parsers. Compared repository counts with the publisher table.",
+    "Replayed 1,748 grading controls and verified disjoint repository assignments before using reference patch header counts.",
+    "Matched all 300 original task image names to distinct active Linux/AMD64 manifests in the Docker Hub tag responses. Verified assignment digests with the original harness. No image layers downloaded.",
+    "815 focused tests passed on Windows and Linux. Eight type-check configurations covered 568 source files."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "f7b53f417b20a679d0800c92212cc49cd885e09d",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-aime26/README.md",
+      "sha256": "e18f88ef78c6346b286f52456773748a5fe97287a2f2bd15694e4440f4a04fd1"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-aime26/grades.json",
+      "sha256": "3db31c93342f92e3bfe58e73a32d0c0d5438c4fb71fce551b2ddcbde9b477543"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-aime26/isolation.json",
+      "sha256": "489576bba0b72cdcf4a02c71ea7d7ed1e0fb045867ff462bb682e3ce2b5d2a6d"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-aime26/recovery.md",
+      "sha256": "3d0b07ace1674ba863d56db689c7524061f36e3a4118cb887d441eec541f6e31"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 61,
+  "plan_sha256": "41ab3218230fc72d136c597a17625cb09eb5de4bf1ea1c8aeebffb679c934457",
+  "public_grades_sha256": "3db31c93342f92e3bfe58e73a32d0c0d5438c4fb71fce551b2ddcbde9b477543",
+  "records_sha256": "e2964b483cc0a550397c5dd682883b1b8be8dc83563ba4bf956992708d0249d2",
+  "scope": "One complete AIME 2026 replacement with 60 scored requests and one unscored readiness control. First two problems possibly exposed in the earlier interrupted run. No replies from it used.",
+  "checks": [
+    "Rechecked the interrupted run inventory against the prior recovery record without evaluating it. Verified all replacement request hashes against the preregistered plan.",
+    "Bound each submitted position to one attempt, reply and completion in a single nonoverlapping run. Reconciled cache counters and usage. Server-side erasure unverified.",
+    "Ran the original scorer on the audited bytes. Recomputed the exact randomization tail independently by dynamic programming across all 155,117,520 balanced assignments.",
+    "Kept both secondary delivery measures separate from the primary grade. No retries for score or post-hoc exclusions."
+  ]
+}

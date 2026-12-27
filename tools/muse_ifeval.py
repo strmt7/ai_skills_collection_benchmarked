@@ -7,6 +7,8 @@ import json
 import sys
 import tempfile
 from collections import Counter
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from importlib import import_module
 from importlib.metadata import version
@@ -213,41 +215,47 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+@contextmanager
+def publisher(assets: Path, tokenizers: Path) -> Iterator[Any]:
+    """Load verified IFEval code and tokenizer tables only inside a fresh process."""
+    name = "instruction_following_eval"
+    if any(k == name or k.startswith(name + ".") for k in sys.modules):
+        raise ValueError("Publisher already loaded")
+    if any(version(package_name) != expected for package_name, expected in PACKAGES.items()):
+        raise ValueError("Unexpected scorer environment")
+    with tempfile.TemporaryDirectory() as work:
+        package = Path(work) / name
+        package.mkdir()
+        (package / "__init__.py").write_bytes(b"")
+        for file, digest in MODULES.items():
+            (package / file).write_bytes(pinned(assets / file, digest))
+        relative = Path("tokenizers/punkt_tab/english")
+        tokenizer = Path(work) / relative
+        tokenizer.mkdir(parents=True)
+        for file, digest in PUNKT.items():
+            (tokenizer / file).write_bytes(pinned(tokenizers / relative / file, digest))
+        nltk = import_module("nltk")
+        original = nltk.data.path[:]
+        nltk.data.path[:] = [work]
+        sys.path.insert(0, work)
+        try:
+            scorer = import_module(name + ".evaluation_lib")
+            if not scorer.__file__ or Path(scorer.__file__) != package / "evaluation_lib.py":
+                raise ValueError("Unexpected scorer")
+            yield scorer
+        finally:
+            sys.path.remove(work)
+            nltk.data.path[:] = original
+            for key in list(sys.modules):
+                if key == name or key.startswith(name + "."):
+                    del sys.modules[key]
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        # Keep publisher imports confined to verified files in a fresh process.
-        name = "instruction_following_eval"
-        if any(k == name or k.startswith(name + ".") for k in sys.modules):
-            raise ValueError("Publisher already loaded")
-        if any(version(package_name) != expected for package_name, expected in PACKAGES.items()):
-            raise ValueError("Unexpected scorer environment")
-        with tempfile.TemporaryDirectory() as work:
-            package = Path(work) / name
-            package.mkdir()
-            (package / "__init__.py").write_bytes(b"")
-            for file, digest in MODULES.items():
-                (package / file).write_bytes(pinned(args.assets / file, digest))
-            relative = Path("tokenizers/punkt_tab/english")
-            tokenizer = Path(work) / relative
-            tokenizer.mkdir(parents=True)
-            for file, digest in PUNKT.items():
-                (tokenizer / file).write_bytes(pinned(args.tokenizers / relative / file, digest))
-            nltk = import_module("nltk")
-            original = nltk.data.path[:]
-            nltk.data.path[:] = [work]
-            sys.path.insert(0, work)
-            try:
-                scorer = import_module(name + ".evaluation_lib")
-                if not scorer.__file__ or Path(scorer.__file__) != package / "evaluation_lib.py":
-                    raise ValueError("Unexpected scorer")
-                result = run(args, scorer)
-            finally:
-                sys.path.remove(work)
-                nltk.data.path[:] = original
-                for key in list(sys.modules):
-                    if key == name or key.startswith(name + "."):
-                        del sys.modules[key]
+        with publisher(args.assets, args.tokenizers) as scorer:
+            result = run(args, scorer)
     except (*REPORT_ERRORS, RuntimeError, AttributeError, AssertionError):
         print(json.dumps({"ok": False, "error": "IFEval control or replay failed"}))
         return 1

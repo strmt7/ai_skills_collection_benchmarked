@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "study": "aime26",
+  "requests": 60,
+  "messages_sha256": "8317d194557c053e550cf43dd62d3f05e82e40f6f6822a637fdcf4b1e9c7be3e",
+  "plan_sha256": "41ab3218230fc72d136c597a17625cb09eb5de4bf1ea1c8aeebffb679c934457",
+  "readiness_cached_tokens": 138,
+  "paired_prompt_token_deltas": {
+    "172": 30
+  },
+  "cached_tokens_histogram": {
+    "default": {
+      "138": 4,
+      "140": 2,
+      "0": 22,
+      "30": 2
+    },
+    "collection": {
+      "138": 6,
+      "0": 20,
+      "30": 3,
+      "313": 1
+    }
+  },
+  "after_other_condition": {
+    "default": {
+      "138": 4,
+      "0": 20
+    },
+    "collection": {
+      "138": 5,
+      "30": 3,
+      "0": 16
+    }
+  },
+  "server_reset_verified": false,
+  "records_sha256": "e2964b483cc0a550397c5dd682883b1b8be8dc83563ba4bf956992708d0249d2"
+}

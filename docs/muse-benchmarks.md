@@ -6,11 +6,18 @@ more successes per hundred matched tasks. Small samples have coarse resolution.
 One changed answer moves a four-task result by 25 points.
 
 [AIME 2025 results](../artifacts/research/2026-12-26/muse-aime/README.md) ·
-[AIME 2026 study plan](muse-aime-2026.md) ·
+[AIME 2026 results](../artifacts/research/2026-12-27/muse-aime26/README.md) ·
 [Task selection](#development-samples) · [Full AIME 2025 protocol](#aime-2025-protocol) ·
 [Research](#which-benchmarks-are-worth-running) · [How to verify a gain](benchmark-validity.md)
 
 ![Share passing on the same Muse deployment, with both conditions shown separately for each study](muse-comparison.svg)
+
+**AIME 2026 tied at 53.33%.** Both conditions received the same explicit
+integer-only instruction. Each scored 16/30, with two guide-only passes
+and two baseline-only passes.
+The [study plan](muse-aime-2026.md) set a threshold that this result missed.
+We scored one full replacement after an interruption. The first two
+problems may have been seen before.
 
 **AIME 2025 measured exact match.** On the full 30-problem split under
 local settings, Muse passed 10 without guidance and 17 with it. All nine
@@ -34,9 +41,10 @@ The original six-row report remains available without `--all-studies`.
   **With a skill** receives the same request with one guide prepended. No
   conversation history, developer memory, test cases, solutions or tools are
   attached. Examples already present in an original prompt remain intact.
-  The [isolation audit](../artifacts/research/2026-12-26/muse-isolation/README.md)
-  verified recorded request contents and cache accounting for all 110 pairs.
-  It cannot certify server-side erasure.
+  We verified recorded messages and cache accounting for the [first 110
+  pairs](../artifacts/research/2026-12-26/muse-isolation/README.md) and
+  [30 additional pairs](../artifacts/research/2026-12-27/muse-aime26/isolation.json).
+  These checks cannot certify server-side erasure.
 - A win means only the guided reply passed. A loss means only the baseline passed.
   The change in percentage points is 100 × (wins − losses) / matched pairs.
   Report ties too. If no pair is complete, the percentage is pending.
@@ -217,10 +225,15 @@ Neither run covers the full IFEval benchmark.
 
 The primary unit is the prompt. A single missed instruction fails it.
 Also report the fraction of requirements met per condition, out of 36
-in the pilot and 84 in the follow-up. They
-are clustered within prompts. These checks do not grade factual accuracy
+in the pilot and 84 in the follow-up. They are clustered within prompts.
+These checks do not grade factual accuracy
 or usefulness. The native scorer always receives the original prompt,
 even for the condition that received a guide.
+
+In a [full-split scorer check](../artifacts/external-benchmark-integrations/ifeval-strict-v1/README.md),
+the fixed reply `12345` passed 96 of 541 prompts, including 17 where a
+language detection error counted as success. It passed none of the 40
+prompts above. Keep compliance and answer quality separate.
 
 For private replay, use the [pinned source directory](https://github.com/google-research/google-research/tree/b58316bfe718ba898b4a6f332624186b17140061/instruction_following_eval).
 Place `data/input_data.jsonl`, `evaluation_lib.py`, `instructions.py`,
@@ -260,6 +273,52 @@ stopping rules. Use paired intervals, clustering where related tasks share
 a source, and multiplicity correction across primary claims. Keep public
 development items out of confirmation. Repeated answers, extra splits and
 alternate extraction rules do not increase the independent task count.
+
+### Final benchmark coverage
+
+The final assessment requires **at least 2,000 distinct tasks from at
+least four established external benchmarks**. One matched task gives
+one observation, even though it takes at least two model responses.
+Power each claim separately and enlarge samples where needed. Choose
+guidance for task quality. Token use and latency are diagnostic only.
+Keep the same output budget in both conditions.
+
+1. Choose original, independently published tasks with a reproducible
+   native grader and appropriate usage rights. Cover different kinds of
+   work. Consider [SWE-bench](https://www.swebench.com/) for repository
+   repair, [LiveCodeBench](https://livecodebench.github.io/) for dated
+   programming tasks, [IFEval](#ifeval-protocol) for instruction following
+   and [MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro) for
+   reasoning by subject. These are candidates. Each still needs a qualified
+   task population and scoring path.
+2. Freeze the suite revisions, selection rule and disjoint task identities
+   before opening held-out content. Exclude local or rewritten tasks,
+   development items, reference controls and known overlaps. Check for
+   aliases, translations, near duplicates and shared repositories. Keep
+   related items in one partition and account for clustering. Never drop
+   a valid loss or fill a gap with an easier item.
+3. Use the same Muse deployment, one fresh request history per condition
+   and identical task instructions. Verify all attempts and grade with
+   the original evaluator. Report each suite's percentages, wins, losses,
+   ties, uncertainty and unresolved work separately. A task count is
+   neither an intelligence index nor proof that any guide helps.
+
+`python tools/report_development_plan.py --task P6 --json` reports
+reviewed coverage. Both P6 and P11 require that minimum. The check reads
+only [registered receipts](../tools/_confirmation.py). No pilot, plan
+total or user-supplied score file earns credit. Admission requires
+independent review of the upstream source, prior exposure, frozen plan,
+execution records and native replay. A digest alone cannot prove these.
+
+For each reviewed binary outcome study, pin the receipt path, canonical
+benchmark name and SHA-256 in the registry. The receipt records
+`scope` as `muse_publisher_confirmation`, `benchmark`, `conditions`
+as `["default", "collection"]`, and SHA-256 commitments to the plan,
+source, grader and records. Its `pairs` hold the canonical publisher ID
+and task content hashes plus the two Boolean outcomes. Hash the original
+task before adding guidance. Benchmark variants share a name. Repeats
+contribute to within-task uncertainty only. Resolve any missing grades
+before admitting a study. Preserve its full attempt history.
 
 ### How much confirmation is enough?
 

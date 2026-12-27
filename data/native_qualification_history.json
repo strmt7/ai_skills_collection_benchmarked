@@ -5509,6 +5509,7 @@
         "tests/fixtures/messaging.in",
         "tests/fixtures/messaging.lock",
         "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_development_plan_report.py",
         "tests/test_eventhub_delivery.py",
         "tests/test_plan_paired_task_power.py",
         "tests/test_python_delivery.py",
@@ -5519,7 +5520,8 @@
         "tools/_paired_interval.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py",
-        "tools/qualify_skill_inventory.py"
+        "tools/qualify_skill_inventory.py",
+        "tools/report_development_plan.py"
       ]
     },
     {
@@ -6976,6 +6978,7 @@
       "superseded_sources": [
         "docs/improvement-plan.md",
         "tests/test_compare_upstream_skill_trees.py",
+        "tests/test_development_plan_report.py",
         "tools/compare_upstream_skill_trees.py"
       ]
     },
@@ -8131,6 +8134,7 @@
         "sha256": "425ec77eb159dc3d7d966e04cf9a6596d2fb6705e36ec2d49e4500264598890b"
       },
       "superseded_sources": [
+        ".gitattributes",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-azure-pipelines-validator-skill-md.json",
         "docs/research-azure-pipelines-syntax.md",
         "included/repaired/skills/by-category/cloud-azure-microsoft-sdks/latest-release-devops/azure-pipelines-sequence-preflight/SKILL.md",
@@ -8375,6 +8379,7 @@
         "data/improved_skills_manifest.json",
         "docs/development-status.md",
         "docs/evalplus.md",
+        "docs/recognized-skill-benchmarks.md",
         "tests/test_evalplus_pilot.py",
         "tools/evalplus_pilot.py"
       ]
@@ -8482,8 +8487,10 @@
       },
       "superseded_sources": [
         "README.md",
+        "data/development_plan.json",
         "docs/benchmark-execution-plan.md",
         "docs/development-status.md",
+        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_muse_scorecard.py",
         "tools/_muse_pair.py",
@@ -8525,7 +8532,8 @@
         "tests/test_muse_aime.py",
         "tests/test_muse_ifeval.py",
         "tools/_muse_pair.py",
-        "tools/muse_aime.py"
+        "tools/muse_aime.py",
+        "tools/muse_ifeval.py"
       ]
     },
     {
@@ -8562,10 +8570,27 @@
         "sha256": "8f6235a9c4171ac81cae04de41efe585215cedd8ad82ddc08c2bac36a471b6c2"
       },
       "superseded_sources": [
+        "README.md",
+        "docs/development-status.md",
         "docs/muse-benchmarks.md",
+        "docs/muse-comparison.svg",
         "tests/test_muse_aime.py",
+        "tests/test_muse_scorecard.py",
         "tools/audit_muse_isolation.py",
-        "tools/muse_aime.py"
+        "tools/muse_aime.py",
+        "tools/muse_scorecard.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/muse-aime26-plan/review.json",
+        "sha256": "bfaa8ca4a44ed3a85e12a74267bfaaa91c10650d127faa39d1226af04310fb24"
+      },
+      "superseded_sources": [
+        "docs/muse-aime-2026.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_aime_isolation.py",
+        "tools/audit_muse_isolation.py"
       ]
     }
   ]

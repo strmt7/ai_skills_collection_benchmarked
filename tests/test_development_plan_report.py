@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
 
+import _confirmation as confirmation
 import pytest
 from report_development_plan import PLAN, main, summarize
 
@@ -79,6 +81,108 @@ def test_current_work_order_reconciles_every_requirement() -> None:
     audit = summarize(order, "P11")["tasks"][0]
     actual = {task["id"]: task["status"] for task in order["tasks"]}
     assert all(actual[item["id"]] == item["status"] for item in audit["depends_on"])
+
+
+def test_current_pilots_never_count_toward_final_breadth(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["--task", "P6", "--json"]) == 0
+    expected = json.loads(capsys.readouterr().out)["confirmation"]
+    assert expected == dict(
+        distinct_tasks=0, minimum_tasks=2000, benchmarks=[], minimum_benchmarks=4, breadth_met=False
+    )
+    assert main(["--task", "P11"]) == 0
+    assert "Final paired tasks 0/2,000" in capsys.readouterr().out
+    order = json.loads(PLAN.read_bytes())
+    for task in order["tasks"]:
+        task["status"] = "complete"
+    order["confirmation"] = {"distinct_tasks": 50000, "breadth_met": True}
+    with pytest.raises(ValueError, match="coverage is insufficient"):
+        summarize(order)
+
+
+def _register(tmp_path: Path, suite: str, offset: int, n: int, **overrides: Any) -> None:
+    def digest(text: str) -> str:
+        return hashlib.sha256(text.encode()).hexdigest()
+
+    record = {
+        "scope": "muse_publisher_confirmation",
+        "benchmark": suite,
+        "conditions": ["default", "collection"],
+        "plan_sha256": digest("plan"),
+        "source_sha256": digest("source"),
+        "grader_sha256": digest("grader"),
+        "records_sha256": digest("records"),
+        "pairs": [
+            {
+                "publisher_id_sha256": digest(f"id-{i}"),
+                "task_sha256": digest(f"content-{i}"),
+                "default": True,
+                "collection": False,
+                **overrides,
+            }
+            for i in range(offset, offset + n)
+        ],
+    }
+    path = f"{suite}-{offset}.json"
+    body = json.dumps(record)
+    (tmp_path / path).write_bytes(body.encode())
+    confirmation.REVIEWS[path] = (suite, digest(body))
+
+
+@pytest.fixture
+def receipts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    monkeypatch.setattr(confirmation, "REVIEWS", {})
+    monkeypatch.setattr(confirmation, "ROOT", tmp_path)
+    return tmp_path
+
+
+def test_breadth_requires_tasks_and_separate_benchmarks(receipts: Path) -> None:
+    for i in range(4):
+        _register(receipts, f"suite{i}", i * 500, 500)
+    # All pairs are losses. Counting coverage must never select on outcomes.
+    result = confirmation.coverage()
+    assert result["breadth_met"] and result["distinct_tasks"] == 2000
+    _register(receipts, "suite3", 1500, 499)
+    assert not confirmation.coverage()["breadth_met"]
+    del confirmation.REVIEWS["suite3-1500.json"]
+    _register(receipts, "suite2", 1500, 500)
+    assert not confirmation.coverage()["breadth_met"]
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("scope", "public_development"),
+        ("benchmark", "unregistered"),
+        ("conditions", ["collection", "collection"]),
+        ("grader_sha256", None),
+        ("pairs", []),
+    ],
+)
+def test_approved_digest_alone_cannot_admit_a_pilot(receipts: Path, field: str, value: object) -> None:
+    _register(receipts, "suite", 0, 1)
+    path = receipts / "suite-0.json"
+    report = json.loads(path.read_bytes())
+    report[field] = value
+    raw = json.dumps(report).encode()
+    path.write_bytes(raw)
+    confirmation.REVIEWS[path.name] = ("suite", hashlib.sha256(raw).hexdigest())
+    with pytest.raises(ValueError):
+        confirmation.coverage()
+
+
+@pytest.mark.parametrize("defect", ["content", "id", "missing", "token_count", "changed"])
+def test_reject_invalid_confirmation(receipts: Path, defect: str) -> None:
+    _register(receipts, "suite", 0, 1)
+    if defect == "content":
+        _register(receipts, "another", 0, 1)
+    elif defect == "id":
+        _register(receipts, "suite", 1, 1, publisher_id_sha256=hashlib.sha256(b"id-0").hexdigest())
+    elif defect == "changed":
+        (receipts / "suite-0.json").write_bytes(b"{}")
+    else:
+        _register(receipts, "suite", 1, 1, collection=None if defect == "missing" else 123)
+    with pytest.raises(ValueError):
+        confirmation.coverage()
 
 
 def test_blocking_paths_keep_one_shortest_route_and_skip_completed_tasks(plan: dict[str, Any]) -> None:

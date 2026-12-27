@@ -1,0 +1,41 @@
+{
+  "dataset_revision": "846e647b9f33c0b51b739d005d13d85493c9af09",
+  "executed_tests": false,
+  "groups": {
+    "development": {
+      "assignments_sha256": "bed1620e66f29599cc5d4bcad61d9ccffff22d5716354187e303d05b949c1a38",
+      "multiple_reference_file_headers": 41,
+      "repositories": 14,
+      "tasks": 124
+    },
+    "holdout": {
+      "assignments_sha256": "18dd2acc78919e8fc0ae85663accde579226031802c8b95b7242ed146eeee088",
+      "multiple_reference_file_headers": 70,
+      "repositories": 27,
+      "tasks": 176
+    }
+  },
+  "harness": "5.0.2",
+  "harness_sources_sha256": "1e5be5d16f15fdf59cc6538d24dd5dbd3a9482143d34e058899d284b872fc906",
+  "identity_sha256": "21598c1fb82a0535423beecebfa21da9e135867ce650b5e0b34dec9b2da14208",
+  "model_invocations": 0,
+  "parquet_sha256": "92abca7cb527b41a9f66d03a26ce441ff7319e3a49f985998fd56be4bb9b08b2",
+  "registered_parsers": 19,
+  "status_map_controls": {
+    "all_pass": 300,
+    "no_results": 300,
+    "one_fix_missing": 300,
+    "one_fix_skipped": 300,
+    "one_regression": 274,
+    "one_regression_skipped": 274
+  },
+  "task_image_sha256": "ea8052cc7c661f2008a74b0bd7a271986aeb051cab1bbe69742c9d505f52d0c2",
+  "totals": {
+    "fail_to_pass": 433,
+    "images_with_latest_tag": 300,
+    "images_without_digest": 300,
+    "pass_to_pass": 10207,
+    "specifications": 300,
+    "without_regression_cases": 26
+  }
+}

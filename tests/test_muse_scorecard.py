@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import json
 import xml.etree.ElementTree as ET
+from math import comb
 from pathlib import Path
+from typing import Any
 
+import muse_aime as aime
 import muse_scorecard as cards
 import pytest
 
@@ -24,8 +27,9 @@ def test_published_comparison() -> None:
 
 def test_complete_chart_reconciles_every_pair() -> None:
     report = cards.all_studies()
-    assert sum(row["metrics"]["primary"]["measured_pairs"] for row in report.values()) == 110
+    assert sum(row["metrics"]["primary"]["measured_pairs"] for row in report.values()) == 140
     assert report["AIME 2025"]["metrics"]["primary"]["measured_pairs"] == 30
+    assert report["AIME 2026"]["metrics"]["primary"]["measured_pairs"] == 30
     for row in report.values():
         counts = row["outcomes"]
         score = row["metrics"]["primary"]
@@ -151,6 +155,117 @@ def test_reject_inconsistent_math_export(tmp_path: Path, kind: str) -> None:
     path.write_bytes(body)
     with pytest.raises(ValueError):
         cards.math_report(path)
+
+
+@pytest.fixture
+def randomized_math() -> dict[str, Any]:
+    def metric(default: set[int], collection: set[int]) -> dict[str, Any]:
+        return cards.compare(
+            [{"default": {"hit": i in default}, "collection": {"hit": i in collection}} for i in range(30)], "hit"
+        )
+
+    # Collection leads row 0 and follows on row 1. Both win, but only row 1 is literal.
+    # The third response is the only truncation. Alternation would charge it to collection.
+    # Either choice of opposite orders gives a net of ±2. Split the 28 ties evenly.
+    extreme = 2 * comb(28, 14)
+    total = comb(30, 15)
+    return {
+        "scope": "public_development",
+        "plan_sha256": cards.AIME26_PLAN,
+        "records_sha256": cards.sha256(b"synthetic serial run"),
+        "native_source": aime.HARNESS,
+        "dataset_revision": aime.AIME26_DATASET,
+        "guide_sha256": aime.GUIDE,
+        "guided_first_rows": list(aime.GUIDED_FIRST),
+        "grades_in_assignment_order": [True, False, False, True] + [False] * 56,
+        "truncated_in_assignment_order": [False, False, True] + [False] * 57,
+        "exact_match": metric(set(), {0, 1}),
+        "usage": {
+            "default": dict(truncated=1, prompt_tokens=300, generated_tokens=4386, elapsed_ms=9000),
+            "collection": dict(truncated=0, prompt_tokens=900, generated_tokens=300, elapsed_ms=1000),
+        },
+        "randomization": {
+            "observed_net": 2,
+            "as_extreme": extreme,
+            "assignments": total,
+            "p_two_sided": extreme / total,
+        },
+        "delivery": {
+            "format_compliant": [False] * 3 + [True, True] + [False] * 55,
+            "literal_correct": [False] * 3 + [True] + [False] * 56,
+            "format": metric({2}, {1}),
+            "literal": metric(set(), {1}),
+        },
+    }
+
+
+def write_randomized_math(tmp_path: Path, data: dict[str, Any]) -> Path:
+    path = tmp_path / "grades.json"
+    body = cards.encode(data)
+    path.write_bytes(body)
+    review = {
+        "plan_sha256": cards.AIME26_PLAN,
+        "records_sha256": cards.sha256(b"synthetic serial run"),
+        "public_grades_sha256": cards.sha256(body),
+    }
+    (tmp_path / "review.json").write_bytes(cards.encode(review))
+    return path
+
+
+def test_randomized_math_replay(tmp_path: Path, randomized_math: dict[str, Any]) -> None:
+    path = write_randomized_math(tmp_path, randomized_math)
+    report = cards.math_report(path, study="aime26")
+    assert report["arms"] == randomized_math["usage"]
+    assert report["randomization"] == randomized_math["randomization"]
+    assert report["metrics"] == {
+        "primary": randomized_math["exact_match"],
+        "format": randomized_math["delivery"]["format"],
+        "literal": randomized_math["delivery"]["literal"],
+    }
+    with pytest.raises(ValueError):
+        cards.math_report(path)
+    review = {"plan_sha256": cards.AIME_PLAN, "public_grades_sha256": cards.sha256(path.read_bytes())}
+    (tmp_path / "review.json").write_bytes(cards.encode(review))
+    with pytest.raises(ValueError):
+        cards.math_report(path, study="aime26")
+    write_randomized_math(tmp_path, randomized_math)
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(ValueError):
+        cards.math_report(path, study="aime26")
+
+
+@pytest.mark.parametrize(
+    ("keys", "value"),
+    [
+        (("dataset_revision",), aime.DATASET),
+        (("records_sha256",), cards.sha256(b"different records")),
+        (("plan_sha256",), cards.AIME_PLAN),
+        (("guided_first_rows",), list(range(1, 30, 2))),
+        (("guided_first_rows", 0), False),
+        (("grades_in_assignment_order", 0), False),
+        (("grades_in_assignment_order", 0), 1),
+        (("usage", "default", "truncated"), True),
+        (("truncated_in_assignment_order", 2), False),
+        (("randomization", "p_two_sided"), 1.0),
+        (("randomization", "observed_net"), 2.0),
+        (("delivery", "literal_correct", 3), False),
+        (("delivery", "format_compliant", 4), False),
+        (("delivery", "literal_correct", 3), 1),
+        (("delivery", "format_compliant", 4), 1),
+        (("delivery", "literal", "wins"), 0),
+        (("delivery", "format", "losses"), 0),
+    ],
+)
+def test_reject_inconsistent_randomized_math(
+    tmp_path: Path, randomized_math: dict[str, Any], keys: tuple[str | int, ...], value: object
+) -> None:
+    field: Any = randomized_math
+    for key in keys[:-1]:
+        field = field[key]
+    field[keys[-1]] = value
+    path = write_randomized_math(tmp_path, randomized_math)
+    with pytest.raises(ValueError):
+        cards.math_report(path, study="aime26")
 
 
 def test_math_table_matches_public_pairs() -> None:

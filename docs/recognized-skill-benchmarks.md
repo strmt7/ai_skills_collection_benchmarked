@@ -8,6 +8,7 @@ Start with the results for the kind of work you want to measure.
 | Test generation | [TestEval](#testeval-for-python-test-generation) | Two public cohorts and [one revision opportunity](testeval-reference-feedback.md) |
 | Project tasks | [SkillsBench](research-skillsbench-native.md) | One exposed task with the publisher verifier |
 | Repository changes | [SWE-Skills-Bench](#swe-skills-bench-and-its-public-results) | Frozen cohort and execution prerequisites |
+| Multilingual patches | [SWE-bench Multilingual](../artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md) | 300 task specifications, native grading controls and repository holdouts |
 
 A registered adapter or a successful reference control alone does not
 establish an improvement in agent performance.
@@ -381,11 +382,10 @@ after seeing model results.
 
 Integration must preserve pinned tasks and independent outcomes, keep oracles
 and verifiers outside solver access, review actual container isolation, and
-record every attempt. Freeze category/task sampling before evaluation. Compare
-default, original Karpathy-attributed instructions, upstream curated skills and
-this collection's revised skills with the same model and reasoning effort.
-The [development work order](../data/development_plan.json) records the current
-official target. Distinguish unavailable resolved model identity, actual skill
+record every attempt. Freeze category and task selection before evaluation.
+For new comparisons use [the same Muse deployment](muse-benchmarks.md)
+without skills and with one specified guide. Hold effort, tools, feedback
+and output limits constant. Distinguish unavailable resolved model identity, actual skill
 invocation, input/output/cache usage, infrastructure failures and task failures.
 Use task-level paired uncertainty across repetitions; do not publish only the
 best run. Include new owner-inspired cases and untouched holdouts so public

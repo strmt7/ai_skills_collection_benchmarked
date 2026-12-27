@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_date": "2026-12-26",
+  "plan_date": "2026-12-27",
   "objective_status": "active_and_incomplete",
   "controller_mode": "single_development_session",
   "benchmark_subject_mode": "serial_isolated_conditions_under_approved_exception",
@@ -12,7 +12,7 @@
     "R1": "Verify upstream source, current compatible stable dependencies and the community Karpathy-derived baseline.",
     "R2": "Review every skill and resource with source-bound category and per-entry tracking.",
     "R3": "Redesign maintained skills and tools from general research and independent evidence while preserving immutable mirrors.",
-    "R4": "Test on independent external benchmarks whether the same Muse deployment improves with collection skills over no skills.",
+    "R4": "Measure task quality on the same Muse deployment with and without a skill. Reserve at least 2,000 distinct publisher tasks across four or more established benchmarks for final confirmation. Record tokens and time as diagnostics.",
     "R5": "Use prior authorized cross-repository inspiration without modifying other owner repositories or creating owner-repository-specific skills.",
     "R6": "Perform the complete structural refactor and short end-user README pass after substantive requirements are addressed.",
     "R7": "Keep tools and setup host-, installation- and agent-agnostic on declared OS/architecture; provision missing qualified dependencies safely.",
@@ -429,15 +429,16 @@
       ],
       "next_action": "Confirm each frozen candidate on untouched tasks when its P3 package and resource evidence and its P5 development comparison pass. Do not wait on unrelated catalog entries. P11 still requires all per-skill dispositions and repository-level release evidence.",
       "deliverables": [
-        "Held-out cross-model and cross-task results",
+        "Paired results by task family on one Muse deployment with and without skills",
         "Paired uncertainty and sensitivity analysis",
         "Reproducible graphs from valid artifacts"
       ],
       "acceptance": [
         "Previously exposed development/research material is excluded from the untouched designation and fully recorded",
         "Candidate, selection, environments, practical thresholds, power assumptions, multiplicity, missingness and stopping rules are frozen before confirmation outcomes",
-        "Native paired quality evidence meets declared practical/statistical criteria against B0, with regressions and costs accounted for",
-        "Repetitions do not inflate independent task counts; broad claims require qualified distinct models and harnesses",
+        "At least 2,000 distinct held-out publisher tasks from at least four established benchmarks have complete native paired grades. Exclude local tasks, controls, exposed development items and repeats",
+        "Native paired quality evidence meets declared practical and statistical criteria against B0 with regressions accounted for. Token and timing observations carry no weight in quality",
+        "No collection-wide or cross-model inference from a single skill, suite or deployment",
         "Validated native artifacts support all tables/graphs and bounded claims; changed candidates require new untouched evaluation"
       ],
       "evidence": [],
