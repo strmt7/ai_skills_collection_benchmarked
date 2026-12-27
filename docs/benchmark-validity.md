@@ -79,6 +79,31 @@ python tools/plan_paired_task_power.py --tasks 30 --candidate-only .15 --baselin
 
 ## Before making a stronger claim
 
+### Learn from a failed trial
+
+1. Compare both directions of disagreement. Identify what the model
+   saw, what it changed and which behavior broke. Keep failures of
+   delivery, retrieval and reasoning separate. A [study of skill use](https://arxiv.org/abs/2608.14036)
+   found that invoking the intended skill did not reliably predict success.
+2. Describe a pattern that could recur in unrelated work. Explain why
+   a proposed change should help, when it might hurt and how to tell.
+   Never add a benchmark's file location, example answer or test-specific
+   shortcut. [An ablation study](https://arxiv.org/abs/2612.12725)
+   reported large gains when task-specific instructions directed agents
+   to the right file. That design cannot establish the value of a
+   reusable guide on unfamiliar repositories.
+3. Check that the advice can be followed with the tools actually given
+   to the agent. Freeze it before looking at the next tasks. Run the
+   same comparison on a different project or task family. The
+   [AFTER study](https://arxiv.org/abs/2606.23127) distinguishes gains
+   on familiar workflows from transfer to new ones.
+4. Record the decision even when a draft loses. Keep the prior result
+   available. Multiple promising iterations increase the chance of
+   selecting a lucky one. Only the frozen candidate and untouched
+   tasks belong in the [final assessment](muse-benchmarks.md#final-benchmark-coverage).
+
+### Plan a confirmation study
+
 1. Specify the population, minimum useful gain, acceptable overhead,
    primary outcomes, number of comparisons and stopping rule before
    collection. [Power analysis](https://aclanthology.org/2020.emnlp-main.745/) can reveal

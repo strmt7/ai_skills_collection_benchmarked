@@ -13,6 +13,8 @@ from _trial_transcript import strict_json
 ROOT = Path(__file__).resolve().parents[1]
 MIN_TASKS = 2_000
 MIN_BENCHMARKS = 4
+DEVELOPMENT = ROOT / "data/muse_development_tasks.json"
+DEVELOPMENT_SHA256 = "48c37e663233411e80353922e96f363fa6caccedbbc56d3afe52e1ff815a2938"
 
 # Commit before inference. Each plan digest maps to its enrollment_digest.
 ENROLLMENTS: dict[str, str] = {}
@@ -38,6 +40,22 @@ def publisher_digest(origin: str, identifier: str) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def development_tasks() -> dict[str, list[str]]:
+    """Include the entire development allocation even if only some tasks have been run."""
+    raw = DEVELOPMENT.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != DEVELOPMENT_SHA256:
+        raise ValueError("Development inventory changed")
+    groups = strict_json(raw)
+    if not isinstance(groups, dict) or not groups:
+        raise ValueError("Missing development inventory")
+    for tasks in groups.values():
+        if not isinstance(tasks, list) or not tasks or any(not isinstance(task, str) for task in tasks):
+            raise ValueError("Invalid development assignments")
+        if len(set(tasks)) != len(tasks):
+            raise ValueError("Repeated development assignment")
+    return groups
+
+
 def enrollment_digest(study: dict[str, Any]) -> str:
     """Bind the frozen population and protocol without reading any model outcomes."""
     benchmark = study.get("benchmark")
@@ -54,11 +72,14 @@ def enrollment_digest(study: dict[str, Any]) -> str:
         "exposure_review_sha256",
     )
     inputs = {field: _digest(study.get(field)) for field in fields}
+    reserved = {publisher_digest(origin, task) for origin, ids in development_tasks().items() for task in ids}
     tasks: dict[str, str] = {}
     for pair in pairs:
         if not isinstance(pair, dict):
             raise ValueError("Invalid task identity")
         key = _digest(pair.get("publisher_id_sha256"))
+        if key in reserved:
+            raise ValueError("Development task cannot confirm a skill")
         if key in tasks:
             raise ValueError("Duplicate publisher ID")
         tasks[key] = _digest(pair.get("task_sha256"))

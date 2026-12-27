@@ -1,0 +1,186 @@
+{
+  "scope": "public_development",
+  "catalog_revision": "2ac255f302dc0977c214b973a32de4c018abb4c2",
+  "model_invocations": 0,
+  "search": {
+    "manifest_entries": 128,
+    "original": {
+      "entries": 673,
+      "distinct_files": 659,
+      "distinct_names_casefolded": 625,
+      "python_requests": {
+        "queries": 24,
+        "assigned_id_positions": [
+          1,
+          2,
+          4,
+          5,
+          25,
+          5,
+          3,
+          10,
+          5,
+          2,
+          5,
+          4,
+          11,
+          22,
+          16,
+          16,
+          31,
+          30,
+          2,
+          7,
+          1,
+          9,
+          8,
+          1
+        ],
+        "first": 3,
+        "first_five": 13,
+        "first_changes_without_decimal_terms": 12
+      }
+    },
+    "maintained": {
+      "entries": 126,
+      "distinct_files": 126,
+      "distinct_names_casefolded": 126,
+      "python_requests": {
+        "queries": 24,
+        "assigned_id_positions": [
+          14,
+          15,
+          33,
+          22,
+          11,
+          36,
+          10,
+          14,
+          32,
+          9,
+          48,
+          27,
+          62,
+          16,
+          54,
+          25,
+          16,
+          20,
+          25,
+          11,
+          21,
+          28,
+          34,
+          34
+        ],
+        "first": 0,
+        "first_five": 0,
+        "first_changes_without_decimal_terms": 11
+      }
+    }
+  },
+  "chart": {
+    "HumanEval+": {
+      "body_sha256": "afc01c855d042e02f8656a2b16acae46cc06de558d2b879a869b73797e32ae47",
+      "portable_body_match": true,
+      "measured_pairs": 12,
+      "default": 12,
+      "collection": 12,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 0
+    },
+    "MBPP+": {
+      "body_sha256": "afc01c855d042e02f8656a2b16acae46cc06de558d2b879a869b73797e32ae47",
+      "portable_body_match": true,
+      "measured_pairs": 12,
+      "default": 11,
+      "collection": 11,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 0
+    },
+    "GSM8K": {
+      "body_sha256": "691ac03b4605be4045f2776045ce4abe855b7b4aa0e2d33940cd3436b68e4f33",
+      "portable_body_match": false,
+      "measured_pairs": 4,
+      "default": 4,
+      "collection": 4,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 0
+    },
+    "BBH deduction": {
+      "body_sha256": "691ac03b4605be4045f2776045ce4abe855b7b4aa0e2d33940cd3436b68e4f33",
+      "portable_body_match": false,
+      "measured_pairs": 4,
+      "default": 4,
+      "collection": 4,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 0
+    },
+    "BBH arithmetic": {
+      "body_sha256": "691ac03b4605be4045f2776045ce4abe855b7b4aa0e2d33940cd3436b68e4f33",
+      "portable_body_match": false,
+      "measured_pairs": 4,
+      "default": 4,
+      "collection": 4,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 0
+    },
+    "BBH object tracking": {
+      "body_sha256": "691ac03b4605be4045f2776045ce4abe855b7b4aa0e2d33940cd3436b68e4f33",
+      "portable_body_match": false,
+      "measured_pairs": 4,
+      "default": 4,
+      "collection": 4,
+      "wins": 0,
+      "losses": 0,
+      "unresolved": 0
+    },
+    "IFEval · pilot": {
+      "body_sha256": "8c9ab5af37f63b818a1726bf2df4946e4a67f19a048b80e1924520b1081ee9cc",
+      "portable_body_match": false,
+      "measured_pairs": 12,
+      "default": 10,
+      "collection": 9,
+      "wins": 0,
+      "losses": 1,
+      "unresolved": 0
+    },
+    "IFEval · follow-up": {
+      "body_sha256": "b306c0ab0b90ed1e8484b80575297ac6c37786c44e90b2095dbe671aaf26a623",
+      "portable_body_match": false,
+      "measured_pairs": 28,
+      "default": 23,
+      "collection": 23,
+      "wins": 1,
+      "losses": 1,
+      "unresolved": 0
+    },
+    "AIME 2025": {
+      "body_sha256": "691ac03b4605be4045f2776045ce4abe855b7b4aa0e2d33940cd3436b68e4f33",
+      "portable_body_match": false,
+      "measured_pairs": 30,
+      "default": 10,
+      "collection": 17,
+      "wins": 9,
+      "losses": 2,
+      "unresolved": 0
+    },
+    "AIME 2026": {
+      "body_sha256": "691ac03b4605be4045f2776045ce4abe855b7b4aa0e2d33940cd3436b68e4f33",
+      "portable_body_match": false,
+      "measured_pairs": 30,
+      "default": 16,
+      "collection": 16,
+      "wins": 2,
+      "losses": 2,
+      "unresolved": 0
+    }
+  },
+  "paired_tasks": 140,
+  "matched_body_pairs": 24
+}

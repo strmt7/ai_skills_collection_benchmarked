@@ -89,7 +89,8 @@ def record(root: Path, position: int, request: bytes, plan_hash: str, tokens: in
 
 @pytest.fixture
 def followup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> list[str]:
-    rows = [compact({"id": i, "problem": f"synthetic π {i}", "answer": 100 + i}) for i in range(30)]
+    # Publisher IDs start at one. The assignment schedule uses zero-based positions.
+    rows = [compact({"id": i + 1, "problem": f"synthetic π {i}", "answer": 100 + i}) for i in range(30)]
     split = b"\n".join(rows)
     assets = {
         "aime25.yaml": b'doc_to_text: "Question: {{problem}}\\nAnswer:"\n',

@@ -51,6 +51,26 @@ def test_complete_split_and_changed_delivery(
     assert verify.main(opts) == 1
 
 
+def test_identical_questions_cannot_hide_a_changed_publisher_id(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    config = b'doc_to_text: "Question: {{problem}}\\nAnswer:"\n'
+    (tmp_path / "aime25.yaml").write_bytes(config)
+    monkeypatch.setitem(verify.math.FILES, "aime25.yaml", verify.sha256(config))
+    for offset in (1, 0):
+        body = b"\n".join(
+            json.dumps({"id": i + offset, "problem": f"item {i}", "answer": i}).encode() for i in range(30)
+        )
+        (tmp_path / "aime2026.jsonl").write_bytes(body)
+        monkeypatch.setattr(verify.math, "AIME26_SHA256", verify.sha256(body))
+        if offset:
+            tasks, _ = verify.inputs("aime26", tmp_path)
+            assert len(tasks) == 30
+        else:
+            with pytest.raises(ValueError, match="Unexpected mathematics tasks"):
+                verify.inputs("aime26", tmp_path)
+
+
 @pytest.mark.parametrize("name", list(verify.EXPECTED))
 def test_no_asset_or_machine_details(
     name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]

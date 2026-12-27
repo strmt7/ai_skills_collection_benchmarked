@@ -1,5 +1,7 @@
 # Does a repair guide transfer to another project?
 
+[Results and replay evidence](../artifacts/research/2026-12-27/muse-transfer/README.md)
+
 The [first navigation study](../artifacts/research/2026-12-27/muse-navigation/README.md)
 found a regression and an inapplicable edit with the guide. The
 [revision](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/192de69e6992eb137772e5603289cd973ae1fb2d/benchmarks/agent-effectiveness/development/muse-repair-v3/coordinated-change/SKILL.md)

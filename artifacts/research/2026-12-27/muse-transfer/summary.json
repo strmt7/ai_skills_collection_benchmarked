@@ -1,0 +1,65 @@
+{
+  "scope": "public_development",
+  "environments": 10,
+  "held": 6,
+  "assigned": 4,
+  "primary": "submitted_and_publisher_resolved",
+  "outcomes": {
+    "wins": 0,
+    "losses": 1,
+    "ties": 3,
+    "unresolved": 0,
+    "default": 1,
+    "collection": 0,
+    "measured_pairs": 4,
+    "percent": {
+      "default": 25.0,
+      "collection": 0.0
+    },
+    "delta_pp": -25.0,
+    "possible_full_delta_pp": [
+      -25.0,
+      -25.0
+    ],
+    "both": 0,
+    "neither": 3
+  },
+  "diagnostics": {
+    "default": {
+      "submitted": 3,
+      "no_submission": 1,
+      "unresolved": 0,
+      "native_verdicts": 3,
+      "previously_passing": 324,
+      "regressions": 1,
+      "skipped": 0,
+      "nonzero_test_exit": 2,
+      "matched_queries": 15,
+      "reference_files_shown": 3
+    },
+    "collection": {
+      "submitted": 3,
+      "no_submission": 1,
+      "unresolved": 0,
+      "native_verdicts": 3,
+      "previously_passing": 156,
+      "regressions": 31,
+      "skipped": 0,
+      "nonzero_test_exit": 3,
+      "matched_queries": 9,
+      "reference_files_shown": 3
+    }
+  },
+  "reference_files": {
+    "mentioned": 6,
+    "available": 5,
+    "lexical": 2
+  },
+  "complete_context_regions": {
+    "hunks": 9,
+    "lexical": 0,
+    "default": 3,
+    "collection": 5
+  },
+  "observations_sha256": "0668233d523d51bd5ba585504425ca8280ba17279afd8e819396dd54c45f170c"
+}

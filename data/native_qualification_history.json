@@ -8569,6 +8569,7 @@
         "docs/muse-benchmarks.md",
         "docs/muse-comparison.svg",
         "tests/test_muse_scorecard.py",
+        "tests/test_verify_muse_inputs.py",
         "tools/muse_scorecard.py",
         "tools/verify_muse_inputs.py"
       ]
@@ -8580,6 +8581,7 @@
       },
       "superseded_sources": [
         "README.md",
+        "docs/benchmark-validity.md",
         "docs/development-status.md",
         "docs/muse-benchmarks.md",
         "docs/muse-comparison.svg",
@@ -8600,7 +8602,8 @@
         "docs/muse-aime-2026.md",
         "docs/muse-benchmarks.md",
         "tests/test_muse_aime_isolation.py",
-        "tools/audit_muse_isolation.py"
+        "tools/audit_muse_isolation.py",
+        "tools/verify_muse_inputs.py"
       ]
     },
     {
@@ -8620,7 +8623,8 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_aime_isolation.py"
       ]
     },
     {
@@ -8629,6 +8633,8 @@
         "sha256": "c0516ebb28b382cbb4a7c3730377ef72224dbda898c5b42201abaccda612e9dd"
       },
       "superseded_sources": [
+        "data/development_plan.json",
+        "docs/improvement-plan.md",
         "tests/test_development_plan_report.py",
         "tools/_confirmation.py",
         "tools/report_development_plan.py"
@@ -8673,6 +8679,7 @@
       },
       "superseded_sources": [
         "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+        "docs/development-status.md",
         "docs/muse-benchmarks.md",
         "tests/test_muse_repair.py",
         "tools/_swebench_editor.py",
@@ -8698,7 +8705,38 @@
         "sha256": "05160b6c37a02fb75c57488c9bdeffd948698d2fc051d042b63368af61054981"
       },
       "superseded_sources": [
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "tests/test_report_muse_navigation.py",
+        "tools/report_muse_navigation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/testing-sensitivity/review.json",
+        "sha256": "a8ef31d0a40599657503bcabeabc7d7919d6fbd08ddb149f23ad4307e3331d2e"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/swe-task-overlap/review.json",
+        "sha256": "19e6841577182d97c5babdac9240aa1592c3c1eec3bf8b6b1ddd5e0713f3faff"
+      },
+      "superseded_sources": [
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-transfer/review.json",
+        "sha256": "b949fda0d7de5bc0c2d1b4076693c0eb9a5b206a5a4cfee9ebc98a13853d75e6"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md",
+        "docs/muse-transfer.md"
       ]
     }
   ]

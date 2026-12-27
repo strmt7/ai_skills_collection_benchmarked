@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "scope": "Maintained skill revision and package controls only. No agent performance claim.",
+  "model_invocations": 0,
+  "source": {
+    "catalog_sha256": "5dea4986150c4583edcca2c61443587b9f2bfce9c374a3b62aa139ca9e921584",
+    "comparison": "exact",
+    "credential_policy_version": 1,
+    "errors": [],
+    "historical": false,
+    "preserved_sha256": "5dea4986150c4583edcca2c61443587b9f2bfce9c374a3b62aa139ca9e921584",
+    "skill_id": "trailofbits-skills-plugins-skill-improver-skills-skill-improver-skill-md",
+    "source_commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "source_url": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/skill-improver/skills/skill-improver/SKILL.md",
+    "upstream_blob": "6e54af322af142b6fa5857dd38dbd5edce04c4be",
+    "upstream_sha256": "5dea4986150c4583edcca2c61443587b9f2bfce9c374a3b62aa139ca9e921584"
+  },
+  "license_blob": "3b7b82d0da2db857eda1a798dbd908ea136f07b5",
+  "guide_sha256": "7e9d6c6f9131544fb56ad5c43367b05a9dcfc285d30d1058558de7e64669cb6f",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2612.12725",
+      "native_result_sha256": "cd14b7cbc1896dcf4b61ed85aed213c4d9e2453005a43b78afeaa3f1f770306d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2608.14036",
+      "native_result_sha256": "7348989f7e4e5ea8e7d4bddcd2eac2561bee68f42db7f72bf94fc314ac35e7d9"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2606.23127",
+      "native_result_sha256": "2910bd6eff68132101d6239dc1ca4ae3c7f1812fcf479a77c9b8c98675eebc66"
+    }
+  ],
+  "checks": [
+    "Read the entire original. Its mandatory external reviewer and stop hook cannot establish independent task performance or operate in a single-session environment without the plugin.",
+    "Matched the preserved original to the upstream Git blob and the catalog. Verified the license blob at the same source commit. The maintained text has no reviewer, plugin or stop-hook dependency.",
+    "Rendered direct, inline and library layouts against a temporary tree containing only the package and manifest changes. No checkout-specific targets.",
+    "Checked the worked example. AAB and ABB have equal row totals and key sets but different multiplicities. BAA preserves AAB under reordering. AB is valid under a one-row-per-key grouping contract."
+  ],
+  "preflight": {
+    "direct": {
+      "skills": 1,
+      "files": 72,
+      "checkout_targets": 0
+    },
+    "inline": {
+      "skills": 1,
+      "files": 72,
+      "checkout_targets": 0
+    },
+    "library": {
+      "skills": 1,
+      "files": 77,
+      "checkout_targets": 0
+    }
+  },
+  "decision": "Keep experimental. The change separates a delivery failure from a bad instruction and asks for an unaffected case. It can add unnecessary evaluation work to a simple edit. Test selection, preserved behavior and downstream performance on fresh independent tasks before recommending it."
+}

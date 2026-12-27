@@ -1,4 +1,4 @@
-"""Recompute paired repair outcomes from the seven public development records."""
+"""Recompute a single preregistered Muse repair comparison from public development records."""
 
 from __future__ import annotations
 
@@ -8,12 +8,16 @@ from collections import Counter
 from typing import Any
 
 import muse_navigation as study
+import muse_transfer
 from _muse_pair import ARMS, Pair, compare, encode, pinned, sha256
+from _swebench_editor import CONTEXT_BYTES
+from _swebench_navigation import MAX_QUERIES
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
 
 DIRECTORY = study.publisher.ROOT / "artifacts/research/2026-12-27/muse-navigation"
 PLANS_SHA256 = "145059db3425c2d945e72982107ec71f2e6b7787cb7d4acd2de55cb90ac72153"
+TRANSFER_SHA256 = "643a84042e860a86248f876599008b8c8c24f954c11d210bc94c8f94be80f69e"
 
 
 def digest(value: str) -> str:
@@ -82,10 +86,20 @@ def score(row: dict[str, Any], inputs: dict[str, Any], totals: Counter[str]) -> 
     return native["resolved"]
 
 
-def summarize(rows: dict[str, Any]) -> dict[str, Any]:
+def assignments(transfer: bool) -> tuple[dict[str, Any], dict[str, Any]]:
+    if transfer:
+        protocol, cases = muse_transfer.cohort(TRANSFER_SHA256)
+        return {key: slot for key, slot in protocol["assignments"].items() if slot is not None}, cases
     plans = strict_json(pinned(study.MANIFEST, PLANS_SHA256))
     controls = strict_json(pinned(study.publisher.NAVIGATION_REPORT, study.REPORT_SHA256))["cases"]
-    if tuple(rows) != study.publisher.NAVIGATION_CASES or tuple(rows) != tuple(plans):
+    if tuple(plans) != study.publisher.NAVIGATION_CASES:
+        raise ValueError("Unexpected navigation population")
+    return {key: {"first": ARMS[i % 2], "plan_sha256": value} for i, (key, value) in enumerate(plans.items())}, controls
+
+
+def summarize(rows: dict[str, Any], *, transfer: bool = False) -> dict[str, Any]:
+    slots, controls = assignments(transfer)
+    if tuple(rows) != tuple(slots):
         raise ValueError("Expected the complete frozen cohort in order")
     totals = {
         arm: Counter(
@@ -106,12 +120,12 @@ def summarize(rows: dict[str, Any]) -> dict[str, Any]:
     regions = Counter(hunks=0, lexical=0, default=0, collection=0)
     seen: set[str] = set()
     pairs: list[Pair] = []
-    for index, (task, data) in enumerate(rows.items()):
+    for task, data in rows.items():
         run = digest(data["records_sha256"])
         if (
             run in seen
-            or data["plan_sha256"] != plans[task]
-            or data["first"] != ARMS[index % 2]
+            or data["plan_sha256"] != slots[task]["plan_sha256"]
+            or data["first"] != slots[task]["first"]
             or set(data["results"]) != set(ARMS)
             or controls[task]["observed"]["holds"]
         ):
@@ -119,7 +133,7 @@ def summarize(rows: dict[str, Any]) -> dict[str, Any]:
         seen.add(run)
         inputs = controls[task]["inputs"]
         mentioned = data["reference"]["mentioned"]
-        if mentioned != inputs["multiple_file_headers"]:
+        if type(mentioned) is not int or mentioned != inputs["multiple_file_headers"]:
             raise ValueError("Reference inventory drift")
         available = count(data["reference"]["available"], mentioned)
         reference["mentioned"] += mentioned
@@ -134,11 +148,16 @@ def summarize(rows: dict[str, Any]) -> dict[str, Any]:
         pair: Pair = {}
         for arm, info in data["results"].items():
             stats = info["navigation"]
-            recognized = count(stats["recognized"], min(count(stats["requested"], 65536), 6))
-            totals[arm]["matched_queries"] += count(stats["matched"], recognized)
-            totals[arm]["reference_files_shown"] += count(
-                info["reference_files_shown"], min(available, stats["shown_files"])
-            )
+            recognized = count(stats["recognized"], min(count(stats["requested"], 65536), MAX_QUERIES))
+            matched = count(stats["matched"], recognized)
+            totals[arm]["matched_queries"] += matched
+            shown = count(stats["shown_files"], controls[task]["source_count"])
+            if not shown or not count(stats["shown_bytes"], CONTEXT_BYTES):
+                raise ValueError("Missing source preview")
+            windows = count(stats["requested_windows"], 3 * matched)
+            if bool(matched) != bool(windows):
+                raise ValueError("Inconsistent lookup results")
+            totals[arm]["reference_files_shown"] += count(info["reference_files_shown"], min(available, shown))
             verdict = score(info, inputs, totals[arm])
             if verdict is not None:
                 pair[arm] = {"solved": verdict}
@@ -148,6 +167,7 @@ def summarize(rows: dict[str, Any]) -> dict[str, Any]:
     comparison["neither"] = comparison["ties"] - comparison["both"]
     return {
         "scope": "public_development",
+        **({"environments": len(controls), "held": len(controls) - len(rows)} if transfer else {}),
         "assigned": len(rows),
         "primary": "submitted_and_publisher_resolved",
         "outcomes": comparison,
@@ -160,6 +180,7 @@ def summarize(rows: dict[str, Any]) -> dict[str, Any]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
+    parser.add_argument("--study", choices=("navigation", "transfer"), default="navigation")
     parser.add_argument("--check", action="store_true", help="Compare with the published summary")
     parser.add_argument("--json", action="store_true")
     return parser
@@ -167,9 +188,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    transfer = args.study == "transfer"
+    directory = DIRECTORY.with_name("muse-transfer") if transfer else DIRECTORY
     try:
-        result = summarize(strict_json((DIRECTORY / "observations.json").read_bytes()))
-        if args.check and encode(result) != encode(strict_json((DIRECTORY / "summary.json").read_bytes())):
+        result = summarize(strict_json((directory / "observations.json").read_bytes()), transfer=transfer)
+        if args.check and encode(result) != encode(strict_json((directory / "summary.json").read_bytes())):
             raise ValueError("Summary drift")
     except REPORT_ERRORS:
         print('{"ok": false}' if args.json else "Missing or inconsistent development results.")

@@ -142,6 +142,46 @@ def receipts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
 
 
 @pytest.mark.parametrize(
+    ("origin", "identifier"),
+    [
+        ("humaneval", "HumanEval/29"),
+        ("mbpp", "Mbpp/270"),
+        ("ifeval", "1069"),
+        ("ifeval", "1348"),
+        ("aime", "2025/0"),
+        ("aime", "2026/30"),
+        ("gsm8k", "test.jsonl/300"),
+        ("bbh", "logical_deduction_seven_objects.json/217"),
+        ("swe-bench", "briannesbitt__carbon-3005"),
+        ("swe-bench", "php-cs-fixer__php-cs-fixer-7635"),
+    ],
+)
+def test_exposed_tasks_cannot_be_enrolled_under_another_suite(receipts: Path, origin: str, identifier: str) -> None:
+    key = confirmation.publisher_digest(origin, identifier)
+    with pytest.raises(ValueError, match="Development task"):
+        _register(receipts, "independent-variant", 0, 1, publisher_id_sha256=key)
+    assert not confirmation.ENROLLMENTS
+
+
+def test_development_inventory_binds_the_original_split() -> None:
+    groups = confirmation.development_tasks()
+    assert sum(map(len, groups.values())) == 264
+    result = confirmation.ROOT / "artifacts/external-benchmark-integrations/swe-multilingual-v1/result.json"
+    expected = json.loads(result.read_bytes())["groups"]["development"]
+    assert len(groups["swe-bench"]) == expected["tasks"] == 124
+    payload = json.dumps(groups["swe-bench"], separators=(",", ":")).encode()
+    assert hashlib.sha256(payload).hexdigest() == expected["assignments_sha256"]
+
+
+def test_exposure_check_fails_closed_on_drift(receipts: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    changed = receipts / "changed.json"
+    changed.write_bytes(b"{}")
+    monkeypatch.setattr(confirmation, "DEVELOPMENT", changed)
+    with pytest.raises(ValueError, match="inventory changed"):
+        _register(receipts, "other", 0, 1)
+
+
+@pytest.mark.parametrize(
     ("suite", "count", "enough"), [("suite3", 500, True), ("suite3", 499, False), ("suite2", 500, False)]
 )
 def test_breadth_requires_tasks_and_separate_benchmarks(receipts: Path, suite: str, count: int, enough: bool) -> None:

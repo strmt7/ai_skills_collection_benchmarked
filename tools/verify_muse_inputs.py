@@ -11,6 +11,7 @@ import muse_aime as math
 import muse_evalplus as coding
 import muse_ifeval as writing
 import muse_reasoning as reasoning
+from _confirmation import development_tasks
 from _muse_pair import ARMS, encode, pinned, sha256
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 
@@ -27,13 +28,22 @@ PYTHON_SOURCE = "9eed3a7defd688f8933a85a76fde53b3845ce9a7"
 
 
 def inputs(study: str, assets: Path) -> tuple[list[tuple[str, bool]], bytes]:
-    """Recover the public task, delivery contract and which condition went first."""
+    """Reconstruct messages and check the same rows against the development inventory."""
+    reserved = development_tasks()
     if study == "python":
         guide = coding.historical_guide({"source": PYTHON_SOURCE, "skill": coding.SKILL})
-        rows = coding.problems(assets).values()
+        problems = coding.problems(assets)
+        expected = [task for pair in zip(reserved["humaneval"], reserved["mbpp"], strict=True) for task in pair]
+        if list(problems) != expected:
+            raise ValueError("Unexpected coding tasks")
+        rows = problems.values()
         return [(coding.PREFIX + row["prompt"], i % 4 in (1, 2)) for i, row in enumerate(rows)], guide
     if study == "reasoning":
         groups = reasoning.select(assets)
+        if [row[0] for row in groups[0]] != reserved["gsm8k"] or [
+            row[0] for group in zip(*groups[1:], strict=True) for row in group
+        ] != reserved["bbh"]:
+            raise ValueError("Unexpected reasoning tasks")
         return [
             (reasoning.PROMPTS[j] + "\n\n" + group[i][1], bool((i + j) % 2))
             for i in range(reasoning.SAMPLE)
@@ -42,10 +52,15 @@ def inputs(study: str, assets: Path) -> tuple[list[tuple[str, bool]], bytes]:
     if study in ("aime25", "aime26"):
         dataset, _, files = math.sources(study)
         records = math.frame(pinned(assets / dataset, files[dataset]))
+        prefix = f"20{study[-2:]}/"
+        if [prefix + str(row["id"]) for row in records] != [key for key in reserved["aime"] if key.startswith(prefix)]:
+            raise ValueError("Unexpected mathematics tasks")
         config = pinned(assets / "aime25.yaml", files["aime25.yaml"])
         return math.assignments(study, math.prompts(config, records)), pinned(math.SKILL, math.GUIDE)
     cohort = {"ifeval": writing.PILOT, "ifeval-followup": writing.FOLLOWUP}[study]
     selected = writing.select(assets, cohort)
+    if [str(row["key"]) for row in selected] != reserved["ifeval"][cohort.start : cohort.stop]:
+        raise ValueError("Unexpected instruction-following tasks")
     return [(row["prompt"], bool(i % 2)) for i, row in enumerate(selected)], cohort.guide.read_bytes()
 
 

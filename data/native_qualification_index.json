@@ -5179,8 +5179,7 @@
         "sha256": "7ad4436be9db4c56ab2abb453274fea8b0120950549ebbb1fb52b3d4c24d555d"
       },
       "sources": [
-        "tests/test_muse_ifeval.py",
-        "tests/test_verify_muse_inputs.py"
+        "tests/test_muse_ifeval.py"
       ]
     },
     {
@@ -5203,7 +5202,6 @@
       "sources": [
         "artifacts/research/2026-12-26/muse-isolation/README.md",
         "artifacts/research/2026-12-26/muse-isolation/cache.json",
-        "docs/benchmark-validity.md",
         "tests/test_audit_muse_isolation.py"
       ]
     },
@@ -5217,8 +5215,7 @@
         "tests/test_muse_aime.py",
         "tests/test_paired_randomization.py",
         "tools/_paired_randomization.py",
-        "tools/muse_aime.py",
-        "tools/verify_muse_inputs.py"
+        "tools/muse_aime.py"
       ]
     },
     {
@@ -5273,21 +5270,9 @@
         "README.md",
         "docs/muse-aime-2026.md",
         "docs/muse-comparison.svg",
-        "tests/test_muse_aime_isolation.py",
         "tests/test_muse_scorecard.py",
         "tools/audit_muse_isolation.py",
         "tools/muse_scorecard.py"
-      ]
-    },
-    {
-      "id": "publisher-confirmation",
-      "review": {
-        "path": "artifacts/research/2026-12-27/publisher-confirmation/review.json",
-        "sha256": "c0516ebb28b382cbb4a7c3730377ef72224dbda898c5b42201abaccda612e9dd"
-      },
-      "sources": [
-        "data/development_plan.json",
-        "docs/improvement-plan.md"
       ]
     },
     {
@@ -5310,7 +5295,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-27/testing-sensitivity/controls.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
         "docs/research-tdd-red-phase.md",
@@ -5344,7 +5328,6 @@
         "artifacts/research/2026-12-27/muse-repair/observations.json",
         "benchmarks/agent-effectiveness/development/muse-repair-v1/coordinated-change/SKILL.md",
         "benchmarks/agent-effectiveness/development/muse-repair-v2/coordinated-change/SKILL.md",
-        "docs/development-status.md",
         "tests/test_swebench_editor.py",
         "tools/_swebench_controls.py"
       ]
@@ -5389,9 +5372,7 @@
         "artifacts/research/2026-12-27/swe-task-overlap/README.md",
         "artifacts/research/2026-12-27/swe-task-overlap/overlap.json",
         "artifacts/research/2026-12-27/swe-task-overlap/sources.json",
-        "tests/test_development_plan_report.py",
         "tests/test_swe_task_overlap.py",
-        "tools/_confirmation.py",
         "tools/check_swe_task_overlap.py"
       ]
     },
@@ -5406,9 +5387,7 @@
         "artifacts/research/2026-12-27/muse-navigation/observations.json",
         "artifacts/research/2026-12-27/muse-navigation/summary.json",
         "benchmarks/agent-effectiveness/development/muse-repair-v3/coordinated-change/SKILL.md",
-        "docs/muse-navigation.md",
-        "tests/test_report_muse_navigation.py",
-        "tools/report_muse_navigation.py"
+        "docs/muse-navigation.md"
       ]
     },
     {
@@ -5421,13 +5400,77 @@
         "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
         "artifacts/external-benchmark-integrations/swe-multilingual-v1/fixer-transfer.json",
         "benchmarks/agent-effectiveness/development/muse-repair-v3/plans.json",
-        "docs/muse-benchmarks.md",
-        "docs/muse-transfer.md",
         "tests/test_muse_transfer.py",
         "tools/muse_transfer.py",
         "tools/qualify_swebench_multilingual.py"
       ]
+    },
+    {
+      "id": "improve-a-skill",
+      "review": {
+        "path": "artifacts/research/2026-12-27/improve-a-skill/review.json",
+        "sha256": "0cecbe226fd6d886467c3c798d8e58151d1d112f6512b1d292bda707e49d9806"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/improve-a-skill/observations.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-skill-improver-skills-skill-improver-skill-md.json",
+        "included/improved/skills/improve-a-skill/LICENSE",
+        "included/improved/skills/improve-a-skill/NOTICE.md",
+        "included/improved/skills/improve-a-skill/SKILL.md",
+        "included/improved/skills/improve-a-skill/provenance/original-SKILL.md"
+      ]
+    },
+    {
+      "id": "muse-exposure",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-exposure/review.json",
+        "sha256": "021013af62beb2ac2a970d7b7f5ecd21650fdf78be4c4865e31c70f41bbf8bd7"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/muse-exposure/README.md",
+        "data/muse_development_tasks.json",
+        "tests/test_development_plan_report.py",
+        "tests/test_muse_aime_isolation.py",
+        "tests/test_verify_muse_inputs.py",
+        "tools/_confirmation.py",
+        "tools/verify_muse_inputs.py"
+      ]
+    },
+    {
+      "id": "muse-delivery",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-delivery/review.json",
+        "sha256": "da6821de299631630674a1e78aea82de1efee5742effc67b5572524880dbf009"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/muse-delivery/README.md",
+        "artifacts/research/2026-12-27/muse-delivery/delivery.json",
+        "docs/benchmark-validity.md",
+        "docs/improvement-plan.md",
+        "docs/skill-effectiveness.md",
+        "tests/test_report_muse_delivery.py",
+        "tools/report_muse_delivery.py"
+      ]
+    },
+    {
+      "id": "muse-transfer-results",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-transfer-results/review.json",
+        "sha256": "d6e5dac830427c2e4e93a1a0cc593b8d104a93f2598febd7eb49068f1978fda6"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/muse-transfer/README.md",
+        "artifacts/research/2026-12-27/muse-transfer/observations.json",
+        "artifacts/research/2026-12-27/muse-transfer/summary.json",
+        "data/development_plan.json",
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md",
+        "docs/muse-transfer.md",
+        "tests/test_report_muse_navigation.py",
+        "tools/report_muse_navigation.py"
+      ]
     }
   ],
-  "history_sha256": "a650824f5036d6fcadd78d35e16782716cea18e2fa4cc9e4dc74fd431c6764b3"
+  "history_sha256": "768b8351f832b16e9b1e586d8ddfab40c16c3bce7ea63fe6e6d8201833a5d9b6"
 }

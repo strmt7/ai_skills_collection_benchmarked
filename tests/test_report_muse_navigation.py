@@ -15,6 +15,25 @@ def test_published_results_match_the_frozen_cohort() -> None:
     assert report.main(["--check", "--json"]) == 0
 
 
+def test_transfer_keeps_held_environments_outside_paired_denominator() -> None:
+    directory = report.DIRECTORY.with_name("muse-transfer")
+    records = json.loads((directory / "observations.json").read_bytes())
+    slots, controls = report.assignments(True)
+    held = {task for task, case in controls.items() if case["observed"]["holds"]}
+    assert set(records) == set(slots) == controls.keys() - held
+    result = report.summarize(records, transfer=True)
+    assert result["environments"] == 10 and result["held"] == 6 and result["assigned"] == 4
+    assert result["outcomes"]["measured_pairs"] + result["outcomes"]["unresolved"] == 4
+    assert report.main(["--study", "transfer", "--check", "--json"]) == 0
+    first = next(iter(records.values()))
+    first["first"] = "collection" if first["first"] == "default" else "default"
+    with pytest.raises(ValueError, match="Inconsistent plan"):
+        report.summarize(records, transfer=True)
+    records[next(iter(held))] = first
+    with pytest.raises(ValueError, match="frozen cohort"):
+        report.summarize(records, transfer=True)
+
+
 def patch(outcome: dict[str, Any], inputs: dict[str, Any]) -> dict[str, Any]:
     return {
         "submitted": True,
@@ -38,7 +57,14 @@ def rows() -> dict[str, Any]:
                 "reference" if (arm == "collection" and i < 2) or (arm == "default" and i in (0, 2)) else "unchanged"
             )
             results[arm] = {
-                "navigation": {"requested": 5, "recognized": 4, "matched": 1, "shown_files": 2},
+                "navigation": {
+                    "requested": 5,
+                    "recognized": 4,
+                    "matched": 1,
+                    "requested_windows": 2,
+                    "shown_files": 2,
+                    "shown_bytes": 100,
+                },
                 "reference_files_shown": 1,
                 **patch(case["observed"][status], case["inputs"]),
             }
@@ -67,6 +93,28 @@ def test_excess_regions_are_rejected(rows: dict[str, Any]) -> None:
     next(iter(rows.values()))["regions"]["default"] = 3
     with pytest.raises(ValueError):
         report.summarize(rows)
+
+
+@pytest.mark.parametrize(
+    ("key", "invalid"),
+    [
+        ("shown_files", True),
+        ("shown_files", 999999),
+        ("shown_bytes", 0),
+        ("shown_bytes", 65537),
+        ("requested_windows", 0),
+        ("requested_windows", 4),
+    ],
+)
+def test_impossible_context_is_rejected(rows: dict[str, Any], key: str, invalid: int) -> None:
+    next(iter(rows.values()))["results"]["default"]["navigation"][key] = invalid
+    with pytest.raises(ValueError):
+        report.summarize(rows)
+
+
+def test_one_project_cannot_replace_the_other(rows: dict[str, Any]) -> None:
+    with pytest.raises(ValueError, match="frozen cohort"):
+        report.summarize(rows, transfer=True)
 
 
 def test_rejection_and_missing_grade_use_different_denominators(rows: dict[str, Any]) -> None:

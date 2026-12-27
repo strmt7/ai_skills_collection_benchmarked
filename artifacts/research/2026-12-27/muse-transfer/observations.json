@@ -1,0 +1,405 @@
+{
+  "php-cs-fixer__php-cs-fixer-7523": {
+    "plan_sha256": "6bce0bdc1864ded437d020b4258cd6f888e8a742484cf9bdb67ddeae537a834b",
+    "records_sha256": "bd27cca4ff37fafab771479f25253ff8984b270dfae582a8a44719c9bb1e0915",
+    "first": "default",
+    "reference": {
+      "mentioned": 1,
+      "available": 1,
+      "lexical": 0
+    },
+    "usage": [
+      {
+        "cached_tokens": 30,
+        "prompt_tokens": 3138,
+        "generated_tokens": 1224,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 14796,
+        "generated_tokens": 3245,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 3572,
+        "generated_tokens": 781,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 15420,
+        "generated_tokens": 3282,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 0,
+    "results": {
+      "default": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 5,
+          "requested_windows": 12,
+          "shown_files": 29,
+          "shown_bytes": 61913
+        },
+        "submitted": true,
+        "patch_sha256": "991f781d1f17a8a3983abdde32b80b7c9764226570e65d1d49a0778326cdf3d6",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 237,
+          "statuses": {
+            "FAILED": 2,
+            "PASSED": 235
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "5f02de1c9c33c371cab25c601fc96c77477d2c6eae1147953c1eb986d9e9f43b"
+        },
+        "reference_files_shown": 0,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 235,
+          "FAILED": 1
+        }
+      },
+      "collection": {
+        "navigation": {
+          "requested": 1,
+          "recognized": 0,
+          "matched": 0,
+          "requested_windows": 0,
+          "shown_files": 35,
+          "shown_bytes": 61981
+        },
+        "submitted": false,
+        "reason": "unseen_or_unchanged",
+        "native": null,
+        "reference_files_shown": 0
+      }
+    },
+    "regions": {
+      "collection": 0,
+      "default": 0,
+      "hunks": 1,
+      "lexical": 0
+    }
+  },
+  "php-cs-fixer__php-cs-fixer-7998": {
+    "plan_sha256": "66022c9ea0c1fdfa4bcd27f1c27099422b1968bee0b28da14289dc7fcfb11ae6",
+    "records_sha256": "1b4bd24dfd274a69cb6dc3462f965ac1434221ef42f5c138c73f0784148cb336",
+    "first": "collection",
+    "reference": {
+      "mentioned": 1,
+      "available": 1,
+      "lexical": 0
+    },
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "prompt_tokens": 3662,
+        "generated_tokens": 915,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 15796,
+        "generated_tokens": 3242,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 3228,
+        "generated_tokens": 1754,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "prompt_tokens": 15372,
+        "generated_tokens": 3494,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 0,
+    "results": {
+      "collection": {
+        "navigation": {
+          "requested": 3,
+          "recognized": 2,
+          "matched": 2,
+          "requested_windows": 5,
+          "shown_files": 37,
+          "shown_bytes": 62079
+        },
+        "submitted": true,
+        "patch_sha256": "0e088500697dbac462bc9128065b4880ed1f9e1385093e6a7313d8e12cf6c7e2",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 69,
+          "statuses": {
+            "FAILED": 26,
+            "PASSED": 43
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "4b95091e04a947aa4bbad72c396df1b90d5d24e239522e39dce9119379557103"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 43,
+          "FAILED": 25
+        }
+      },
+      "default": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 2,
+          "matched": 1,
+          "requested_windows": 1,
+          "shown_files": 38,
+          "shown_bytes": 62036
+        },
+        "submitted": false,
+        "reason": "unseen_or_unchanged",
+        "native": null,
+        "reference_files_shown": 1
+      }
+    },
+    "regions": {
+      "collection": 2,
+      "default": 0,
+      "hunks": 2,
+      "lexical": 0
+    }
+  },
+  "php-cs-fixer__php-cs-fixer-8064": {
+    "plan_sha256": "045ac02116ab3c460f2cb77b7ce56b2484c6e1ea1c9f5e59d29e3dc5f3906f95",
+    "records_sha256": "8e4fc34efca19a7b4f214d5be58a29d31b28e05ea03073faa10b8d211fe37e4d",
+    "first": "default",
+    "reference": {
+      "mentioned": 2,
+      "available": 2,
+      "lexical": 1
+    },
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "prompt_tokens": 3608,
+        "generated_tokens": 826,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 16037,
+        "generated_tokens": 3958,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 4042,
+        "generated_tokens": 765,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 16471,
+        "generated_tokens": 3968,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 30,
+    "results": {
+      "default": {
+        "navigation": {
+          "requested": 4,
+          "recognized": 3,
+          "matched": 3,
+          "requested_windows": 3,
+          "shown_files": 39,
+          "shown_bytes": 61972
+        },
+        "submitted": true,
+        "patch_sha256": "373f59017cd487cbb026530b2ab66372373340669ba176e054ad30cd57035288",
+        "edited_files": 1,
+        "native": {
+          "resolved": true,
+          "test_exit": 0,
+          "executed": 18,
+          "statuses": {
+            "PASSED": 18
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "ddf31968c06b20e4dfcb472d367fa2f32362f204284c0729f1ba8992c655304a"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "PASSED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 17
+        }
+      },
+      "collection": {
+        "navigation": {
+          "requested": 4,
+          "recognized": 3,
+          "matched": 3,
+          "requested_windows": 3,
+          "shown_files": 39,
+          "shown_bytes": 61972
+        },
+        "submitted": true,
+        "patch_sha256": "78c5982dc5da3071daa5ffa3ff720b3a1f5ef5d6d14ca4a1e04af52fb9a01d76",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 18,
+          "statuses": {
+            "FAILED": 6,
+            "PASSED": 12
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "de08b0adb6a5f5a896ac9d6eef93b76c930cfad785c3e8a2ad97beee5a5c21ca"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 12,
+          "FAILED": 5
+        }
+      }
+    },
+    "regions": {
+      "collection": 1,
+      "default": 1,
+      "hunks": 3,
+      "lexical": 0
+    }
+  },
+  "php-cs-fixer__php-cs-fixer-8075": {
+    "plan_sha256": "09a545d4036605c648e4dacc0b12210292ba3682610f7db581020b0a1d5b5e33",
+    "records_sha256": "ea3f1056e26843b511b7ed0799bed8c9d193fc97ad87ad906d11cf09159bc52b",
+    "first": "collection",
+    "reference": {
+      "mentioned": 2,
+      "available": 1,
+      "lexical": 1
+    },
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "prompt_tokens": 3786,
+        "generated_tokens": 1195,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 15507,
+        "generated_tokens": 3563,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 3352,
+        "generated_tokens": 3180,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 15071,
+        "generated_tokens": 3156,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 0,
+    "results": {
+      "collection": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 5,
+          "matched": 4,
+          "requested_windows": 9,
+          "shown_files": 33,
+          "shown_bytes": 61971
+        },
+        "submitted": true,
+        "patch_sha256": "62dddf63f4cdebcf3aa2ec7bf2e9dd0a11eef4302bb89597c9647b435b4320b4",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 72,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 71
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "93d495357060ae1775b9401351b012ea07839c4d49bde7c61652f100657d30d0"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "PASSED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 70,
+          "FAILED": 1
+        }
+      },
+      "default": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 6,
+          "requested_windows": 9,
+          "shown_files": 32,
+          "shown_bytes": 61995
+        },
+        "submitted": true,
+        "patch_sha256": "2f87e595507668c01e260167393e164587358f3a0914d73f72a1b22924d994b7",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 72,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 71
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "24d271ca8a340f74eff4ff61bceaa2daa0e6db85cc823abb04c5620f7cea3718"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 71
+        }
+      }
+    },
+    "regions": {
+      "collection": 2,
+      "default": 2,
+      "hunks": 3,
+      "lexical": 0
+    }
+  }
+}

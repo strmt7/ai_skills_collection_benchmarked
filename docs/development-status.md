@@ -9,8 +9,8 @@ before applying any dated result.
 **Hold release.** The current evidence supports local package and SDK behavior.
 Only [Muse without skills vs. Muse with a skill](muse-benchmarks.md) is active.
 The [first paired run](../artifacts/research/2026-12-26/muse-pairs/README.md)
-recorded 40 ties. All raw
-answers passed. On [12 separate IFEval tasks](../artifacts/research/2026-12-26/muse-ifeval/README.md),
+recorded 40 ties. All raw answers passed. After publisher extraction
+each condition passed 39 of 40. On [12 separate IFEval tasks](../artifacts/research/2026-12-26/muse-ifeval/README.md),
 Muse completed 10 prompts without guidance and 9 with it. The one loss
 coincided with truncation. On the [remaining 28 eligible prompts](../artifacts/research/2026-12-26/muse-ifeval-followup/README.md),
 the shorter guide tied at 23/28.
@@ -25,24 +25,28 @@ The complete replacement after a restart
 missed its advancement rule. The first two questions may have been
 seen before. Keep the guide experimental. Avoid further tuning on either year.
 
-The 140 charted pairs and [one repository repair rehearsal](../artifacts/research/2026-12-27/muse-repair/README.md)
-are development evidence. None counts toward the
+The 140 charted pairs and all repository repair studies are development
+evidence. None counts toward the
 [final benchmark requirement](muse-benchmarks.md#final-benchmark-coverage).
+The [delivery audit](skill-effectiveness.md) found that 24 charted
+pairs used text matching a portable maintained guide. None exercised
+installed discovery. Prioritize a verified package on fresh tasks and
+measure discovery separately.
 The [SWE-bench Multilingual controls](../artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md#can-a-real-repair-be-graded)
 reserved 27 repositories. One of three development environments reproduced
 the expected failure and passed every test after the publisher repair.
-Keep the other two on hold. Neither arm repaired the clean task. The
+Keep the other two on hold. Neither arm repaired the [clean task](../artifacts/research/2026-12-27/muse-repair/README.md). The
 unguided edit changed nothing. The guided patch applied and reproduced
 the original failure on two independent checkouts. Retire this issue.
 
-Next qualify read-only source navigation on fresh development tasks.
-Use only issue text and base files for retrieval. Hold the editor and
-access limits fixed across conditions. Check whether each change affects
-the observed behavior and retain missing submissions separately from
-native grades. Freeze the assignment before inference. Report new skips
-and the 26 tasks lacking regression cases separately. Measure direct
-delivery separately from discovery. Earlier deployments below cannot
-serve as Muse baselines.
+On the [seven subsequent Carbon issues](muse-navigation.md), unguided
+Muse solved one and guided Muse solved none. The [PHP-CS-Fixer study](../artifacts/research/2026-12-27/muse-transfer/README.md)
+recorded 1/4 versus 0/4 with a revised guide. Six environments remain
+on hold. Retire both projects from new efficacy claims. Next qualify
+edit feedback that can check names and preserve working cases using
+only ordinary project inputs. Keep capabilities equal on new paired
+tasks. Earlier deployments below cannot serve as Muse baselines.
+
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)
 tested the two packaged guides and shorter drafts on one exposed task.
 Neither draft met its advancement rule. Verify skill IDs against the actual

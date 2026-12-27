@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "2ac255f302dc0977c214b973a32de4c018abb4c2",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-delivery/README.md",
+      "sha256": "6c656c1857a577f8977a545121f90c68a28cbbccd3bab6511c28c5dc986598a1"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-delivery/delivery.json",
+      "sha256": "ec16976d8eea11012cf09942ef51de88328fc286a30f7fef872af69c22c13c7e"
+    },
+    {
+      "path": "docs/benchmark-validity.md",
+      "sha256": "7aa808b94ec885113edc60e1d3c80df0ffb744d6561d9164f17ec1b2a2e51de2"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "5bba755406c3c4fdc3c33699cee22e42a6151d16a2f41bef7284ffa1f3e68404"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "70be3a4a4e4c4ff7b6efe345a4ae06018bd41aafc8473be684c737ce79661d99"
+    },
+    {
+      "path": "tests/test_report_muse_delivery.py",
+      "sha256": "dd5118d4ddfe043ee0964c788f863c40b1896c03ae771e8adc5b1329f37fdd9b"
+    },
+    {
+      "path": "tools/report_muse_delivery.py",
+      "sha256": "90cbd320e1db2b3d3e5c236e0105512428cc394dffb81e5737713faa2dff8b17"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Historical catalog and development score reconciliation. The reference set is a study assignment, not a relevance judgment.",
+  "checks": [
+    "Used the full original and portable maintained indexes. Reproduced the five leading positions independently with the public find operation on both indexes for the 24 unassisted Python prompts.",
+    "Checked search results against a separately constructed full index. Verified the portable body matches against the package manifest. No ranker changes or model requests.",
+    "Reviewed 16 research abstracts and two developer publications. Preserved evidence of contrary findings and separated workflow hypotheses from measured results.",
+    "Ran 1,193 focused tests on Linux and 1,191 on Windows with two POSIX-only skips. Eight type checks covered 588 files. Rechecked compilation, lint, formatting, tool routing, source receipts and maintained packages."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2602.12670",
+      "native_result_sha256": "bef88f8c2e0479bb1c39056d8de5b1feeb561777aa6bcab49e4cc1f26dddbd54"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2603.15401",
+      "native_result_sha256": "9c73efb9401368d15c63c55d0c8f8345861e0423b4d0b41e182480123dfdb9e0"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2604.04323",
+      "native_result_sha256": "efcd0ac7ba6f7a7254d684d463be1aa20311fe89977f491b22fa52b9543e5a92"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2602.11988",
+      "native_result_sha256": "8fdf7b38002ce4a27f98466d7606a77b9c786474863b2e737cb7b939eb01df5b"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2601.20404",
+      "native_result_sha256": "c70e419e16d184afe4f57ff567536f26db73347d2ad0967568f1bee1cdf95859"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.27250",
+      "native_result_sha256": "aaf203460d33d9deae47dceddf8a72fb2ca704a6f5d5e721a90305c3b7cfc5c5"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2603.22455",
+      "native_result_sha256": "4904a0a8390d7f5f030b6029d42cfc8c564ea5368a4bd86b71158d205c4f2a2d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2608.06891",
+      "native_result_sha256": "5b69270b34b196589884a4b8f283e9baffac2a9742892b568ff38edb06566052"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2606.17819",
+      "native_result_sha256": "ec732e733f502184b8f676c89e6cd79d5e51383b835d82c4fff13ae1f537ce36"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2608.20274",
+      "native_result_sha256": "af317db3364844446ec93a7f63a128bcd38b6102430072b56af2df5dc9d05ff7"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://developers.openai.com/blog/eval-skills",
+      "native_result_sha256": "e57c0f47ee13e0ec943a694ca56f9f57c1524035464407d90aee070407cee8f7"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "native_result_sha256": "249ec1ea0d57e61f32b45017bbdfb294dc66d8332a8cf4d6bbf55d4a2442d92b"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2612.12725",
+      "native_result_sha256": "cd14b7cbc1896dcf4b61ed85aed213c4d9e2453005a43b78afeaa3f1f770306d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2608.14036",
+      "native_result_sha256": "7348989f7e4e5ea8e7d4bddcd2eac2561bee68f42db7f72bf94fc314ac35e7d9"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2606.23127",
+      "native_result_sha256": "2910bd6eff68132101d6239dc1ca4ae3c7f1812fcf479a77c9b8c98675eebc66"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2608.23067",
+      "native_result_sha256": "d8110012ffe85e94df5aa503a3a4d0e26de0dba9936681b41f178cb70483f77f"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2611.18624",
+      "native_result_sha256": "7747de4d954caf77cf639084f3fca224e40495a73ca6558c2f1dfe9b0b6c33d7"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2606.20659",
+      "native_result_sha256": "df6860488d8ad26cc4ae963376dd3f3de243fab8b6186a357be8b19ab99dec46"
+    }
+  ]
+}

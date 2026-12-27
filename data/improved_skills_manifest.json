@@ -2687,6 +2687,26 @@
       "source_commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
       "source_file_sha256": "126179608f4c5aed035f08423cfd8c4b83898f7d5baae4e388f09b1687f05785",
       "source_url": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/.codex/skills/gh-cli/SKILL.md"
+    },
+    {
+      "license": "CC-BY-SA-4.0",
+      "license_file_sha256": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+      "license_source_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+      "original_path": "included/improved/skills/improve-a-skill/provenance/original-SKILL.md",
+      "original_raw_sha256": "5dea4986150c4583edcca2c61443587b9f2bfce9c374a3b62aa139ca9e921584",
+      "overlay_path": "included/improved/skills/improve-a-skill",
+      "overlay_sha256": "7e9d6c6f9131544fb56ad5c43367b05a9dcfc285d30d1058558de7e64669cb6f",
+      "package_file_sha256": {
+        "LICENSE": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+        "NOTICE.md": "b96f9adff3aa32a553cd6942529cf091d3fd88c05bf9bd2b9a8dde8216adb3ea",
+        "SKILL.md": "7e9d6c6f9131544fb56ad5c43367b05a9dcfc285d30d1058558de7e64669cb6f",
+        "provenance/original-SKILL.md": "5dea4986150c4583edcca2c61443587b9f2bfce9c374a3b62aa139ca9e921584"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "trailofbits-skills-plugins-skill-improver-skills-skill-improver-skill-md",
+      "source_commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+      "source_file_sha256": "5dea4986150c4583edcca2c61443587b9f2bfce9c374a3b62aa139ca9e921584",
+      "source_url": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/skill-improver/skills/skill-improver/SKILL.md"
     }
   ]
 }

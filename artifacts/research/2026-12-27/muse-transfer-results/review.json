@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "2ac255f302dc0977c214b973a32de4c018abb4c2",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-transfer/README.md",
+      "sha256": "2c6a923815df46dbd90b59969f372c9477a4fe5568c9e5ac6978bf0d519e9ee4"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-transfer/observations.json",
+      "sha256": "82221fa61bdb9ce0ed75d48a0b2e000c4ef4cc472d060980166459ee2b945b80"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-transfer/summary.json",
+      "sha256": "a01093f460835285184aed59e44c27ab3abfa944c1b8a50e4413464fd685d5f2"
+    },
+    {
+      "path": "data/development_plan.json",
+      "sha256": "aa78883ed47701e3a67834195a9878dfb4740ac3105f5098334da7ba865c5fed"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "360a0f614969f9aa6ca8b12c5173113255b931c9fe52e2a2f6b6fc060f4f6082"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "1d19fdf5e13952583a908905977cc6b6212f8261b731a3dddd3bb57e26d24f2f"
+    },
+    {
+      "path": "docs/muse-transfer.md",
+      "sha256": "7f6eab3b2721a9b6ac0c8300f9325b6a8a74470a890c6073cf274ac4ad706402"
+    },
+    {
+      "path": "tests/test_report_muse_navigation.py",
+      "sha256": "3fa9581d3aa97b06628ff413e17a3900a09e6b7e40390eb60e794785b6b65801"
+    },
+    {
+      "path": "tools/report_muse_navigation.py",
+      "sha256": "9f48bb90ae7aa9c375c6186ff0cd3311d27362fb877b3d6887e172fc57dc1341"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 20,
+  "scope": "Four public development pairs and four unscored readiness probes. Only Muse was used. Six held environments remain excluded.",
+  "checks": [
+    "Compared all 20 responses with their planned order and exact requests. Verified distinct response identities, one profile revision, intact isolation records and no retries or truncations. No claim of server-side erasure.",
+    "Replayed all six submitted edits twice with unchanged, reference and neutral edit controls. All case inventories and verdicts matched across two fresh rounds. Verified 72 owned execution jobs and cleanup.",
+    "The publisher resolved one issue without guidance and none with guidance. Each arm also had an inapplicable edit. Across the two mutually submitted tasks, previously passing cases broken were zero without guidance and six with guidance out of 88 each.",
+    "Matched the undefined method and constant errors to new references in the submitted edits. A separate guided edit fixed the target but regressed an existing test. Keep version three experimental. Do not select new tasks from these results.",
+    "Repeated 299 affected tests on each platform after adding the final transfer observations and updating the work order.",
+    "Ran 1,193 focused tests on Linux and 1,191 on Windows with two POSIX-only skips. Eight type checks covered 588 files. Rechecked compilation, lint, formatting, tool routing, source receipts and maintained packages."
+  ]
+}

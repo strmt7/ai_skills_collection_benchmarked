@@ -8,7 +8,8 @@ One changed answer moves a four-task result by 25 points.
 [AIME 2025 results](../artifacts/research/2026-12-26/muse-aime/README.md) ·
 [AIME 2026 results](../artifacts/research/2026-12-27/muse-aime26/README.md) ·
 [Task selection](#development-samples) · [Full AIME 2025 protocol](#aime-2025-protocol) ·
-[Research](#which-benchmarks-are-worth-running) · [How to verify a gain](benchmark-validity.md)
+[Research](#which-benchmarks-are-worth-running) · [How to verify a gain](benchmark-validity.md) ·
+[Which trials used a packaged guide?](skill-effectiveness.md)
 
 ![Share passing on the same Muse deployment, with both conditions shown separately for each study](muse-comparison.svg)
 
@@ -31,6 +32,10 @@ lost one pass. The [second guide](../artifacts/research/2026-12-26/muse-ifeval-f
 gained one and lost one on a different set of prompts. Compare the bars
 within a row. The two IFEval rows do not rank the guides against each other.
 
+Only 24 of the 140 charted pairs tested text matching a portable
+maintained guide. Each guided request included the text directly. None exercised
+installation or discovery. See the [delivery audit](skill-effectiveness.md).
+
 On [one SWE-bench Multilingual issue](../artifacts/research/2026-12-27/muse-repair/README.md)
 neither condition solved the problem. Without guidance the replacement
 left the code unchanged. With guidance the edit applied but failed the same
@@ -39,8 +44,9 @@ On [seven more issues](../artifacts/research/2026-12-27/muse-navigation/README.m
 with one round of source lookups, unguided Muse solved 1/7 and guided
 Muse solved 0/7. One guided edit broke a previously passing test.
 The [study protocol](muse-navigation.md) separates lookups from repair.
-The [next comparison](muse-transfer.md) tests a revised guide on a
-different project with the same editing interface.
+On [four PHP-CS-Fixer issues](../artifacts/research/2026-12-27/muse-transfer/README.md),
+Muse solved 1/4 without guidance and 0/4 with a revised guide. Keep
+these separate. The project, guide and task mix changed together.
 
 To recheck the chart and see all four paired outcomes, run
 `python tools/muse_scorecard.py --all-studies --check --json`.
@@ -76,7 +82,7 @@ The original six-row report remains available without `--all-studies`.
 
 ## Development samples
 
-Each task gets one response per condition. The leading condition alternates
+In the sample below, each task gets one response per condition. The leading condition alternates
 within each family, with opposite starting orders for adjacent families.
 The frozen requests use high reasoning effort (`xhigh`), a 4,096-token
 generation limit including reasoning, no streaming and one user message.
@@ -321,6 +327,11 @@ Keep development observations in the skill's review history. Use them
 to propose a general change, state what could go wrong and test that
 mechanism independently. Use a fresh population for the next comparison.
 Once a result informs an edit, its tasks cannot confirm that edit.
+The [development inventory](../data/muse_development_tasks.json) excludes
+264 publisher IDs at registration and again when verifying results. See
+[how the inventory was reconstructed](../artifacts/research/2026-12-27/muse-exposure/README.md)
+for ID conventions and limits. Extend it before using new development
+tasks. Reserve a fresh population for confirmation.
 
 For each final study, commit the following record **before the first
 request** using [the coverage checker](../tools/_confirmation.py).
@@ -406,8 +417,9 @@ families, sample exclusions and expected completion before choosing a size.
 
 ### Verify the tasks without a model
 
-The [input verifier](../tools/verify_muse_inputs.py) rebuilds the ordered
-user messages from the original public assets and the recorded guides.
+The [input verifier](../tools/verify_muse_inputs.py) checks publisher IDs
+against the development inventory and rebuilds the ordered user messages
+from the original public assets and the recorded guides.
 Use the source files listed for each study. No model ID, responses or
 grader installation is needed. The Python study needs Git history for
 the recorded guide revision. Only the two archives are needed for Python.

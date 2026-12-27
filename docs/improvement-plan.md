@@ -34,8 +34,8 @@ and evaluates artifacts. These functions must remain distinguishable to users.
 | Packaging repairs | 34 repair-manifest records plus two separate native-testing experiments | Keep packaging repair, functional correctness and model efficacy separate |
 | Scenario definitions | 718 templates across 19 dataset tracks | Independent executable tasks, original evaluators and actual runs |
 | Benchmark discovery | 18 registry methods at declared-source-probe stage | Qualified adapters and suite executions; historical smoke results are not suite scores |
-| Model evidence | The independent packaging comparison scored all three arms at 0/11. An earlier comparison reached a ceiling with nine passes on one task. | Discriminating, paired development results and untouched confirmation |
-| New development experiment | Frozen 12-task frame, 36 prospective condition attempts, zero counted attempts | Complete runtime graphs, model transport, isolation, admission and prospective analysis |
+| Model evidence | The [delivery audit](skill-effectiveness.md) found one portable guide among the 140 charted pairs. Only 24 received its text. | Test the installed package and check discovery separately. |
+| Repository repairs | [Carbon](muse-navigation.md) scored 1/7 versus 0/7. [PHP-CS-Fixer](muse-transfer.md) scored 1/4 versus 0/4 with a different guide. | Qualify ordinary edit feedback on both sides. Track applicability, resolution and regressions. |
 | Setup and ownership | Isolated managed environments, native process ownership and component controls | Complete supported fresh-host, relocation, recovery and dependency-graph qualification |
 | Quality | Extensive tests, typing, deterministic validators and hosted controls | All applicable workflows accepted on the published revision, unresolved integration failures and held findings closed |
 | Release | Explicit hold; no release authorized | All readiness gates, then an owner decision |
@@ -660,7 +660,7 @@ Choose the next comparison according to the question it answers.
 | --- | --- | --- |
 | Does the procedure help? | Freeze a single focused module and a complete package. Compare each against matched unguided Muse runs. | [SkillsBench](https://arxiv.org/abs/2602.12670) |
 | Can it interfere with the user’s request? | Include tasks with explicit project constraints that override a generic default. Score the requested outcome. | [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) |
-| Is the effect specific to the text? | Compare equal token budgets with an unrelated instruction of matched length, then repeat by model. Report both gains and losses. | [Signal or Noise?](https://arxiv.org/abs/2608.23067) |
+| Could extra context interfere? | Record truncation, missing inputs and conflicting instructions in the two Muse conditions. These observations cannot isolate a length effect. | [Signal or Noise?](https://arxiv.org/abs/2608.23067) |
 | Did the agent follow the procedure? | Measure adherence separately. A task derived from the skill can diagnose activation but cannot independently prove utility. | [A Framework for Evaluating Agentic Skills at Scale](https://arxiv.org/abs/2606.17819) |
 
 The cited studies inform experimental design. Their scores describe different
@@ -681,9 +681,11 @@ the next independent model comparison.
 3. Revise maintained overlays and tools in cohesive scoped batches. Retain prior
    candidates and exact evidence. Re-run affected native/functional regressions,
    package validation and publication gates without altering upstream mirrors.
-4. Run declared ablations separating routing, instruction content and tool bundle.
-   Match budgets and ordinary capabilities. Include irrelevant-skill controls
-   where needed to detect distraction or context overhead.
+4. Separate package access, search and task success. Check the first two
+   offline. Freeze the delivery mode before comparing Muse with and without
+   the skill. Keep budgets and ordinary tools identical. Use the
+   [delivery audit](skill-effectiveness.md#development-priorities) to decide
+   which claim a result can support.
 5. Repeat matched development comparisons at separately declared candidate
    revisions. Retain all earlier results; never combine changing candidates into
    one pass rate. Check new independent development tasks for transfer before

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "2ac255f302dc0977c214b973a32de4c018abb4c2",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-exposure/README.md",
+      "sha256": "2f1b322183c9c40baa2b728cfd28c09dac8ed618582ee7d92e6cbb73e43d4e0e"
+    },
+    {
+      "path": "data/muse_development_tasks.json",
+      "sha256": "48c37e663233411e80353922e96f363fa6caccedbbc56d3afe52e1ff815a2938"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "e2a2ced973bf38fcd36167a75751b96aab5be50225f6421028f1bb14d0e06400"
+    },
+    {
+      "path": "tests/test_muse_aime_isolation.py",
+      "sha256": "c70f2241c96e414bbafcd453b1671477bb3b3831a14ee0dca7bc0b31cd06e7e0"
+    },
+    {
+      "path": "tests/test_verify_muse_inputs.py",
+      "sha256": "a680e3cfabd571517583df5dff8367f3be35e12997e08ea940d8b7e7314105be"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "6c124bc5c01cfadb6bbf8d2590e55c30609386e9a3d35a4dc02983d5f098583f"
+    },
+    {
+      "path": "tools/verify_muse_inputs.py",
+      "sha256": "d57b33d6b3917904ef7b7a8b37871179730a2c2cb4c16d6570ef8e732fe6d9dc"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Checked exclusion of 264 development IDs at final registration and receipt verification.",
+  "checks": [
+    "Reconstructed all 280 task requests across six charted studies from pinned public inputs. Verified the private request digests, response binding, order, model identity and cache accounting using the isolation audit.",
+    "Recomputed all 124 development IDs using the pinned Multilingual split. Confirmed no intersection with the 176 separately reserved tasks. Retained all environment holds in development.",
+    "A synthetic 2026 fixture used zero-based dataset IDs. Corrected the fixture to the publisher's one-based IDs and added a negative test that changes only the IDs. The 2025 source still starts at zero.",
+    "Ran 1,193 focused tests on Linux and 1,191 on Windows with two POSIX-only skips. Eight type checks covered 588 files. Rechecked compilation, lint, formatting, tool routing, source receipts and maintained packages."
+  ]
+}
