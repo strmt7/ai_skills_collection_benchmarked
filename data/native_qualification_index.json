@@ -5546,7 +5546,6 @@
         "benchmarks/agent-effectiveness/development/muse-lookup/plans.json",
         "docs/development-history.md",
         "docs/improvement-plan.md",
-        "docs/skill-effectiveness.md",
         "tests/test_muse_lookup.py",
         "tests/test_muse_lookup_evidence.py",
         "tests/test_qualify_muse_feedback.py",
@@ -5604,13 +5603,29 @@
         "artifacts/research/2026-12-27/draft-feedback/controls.json",
         "artifacts/research/2026-12-27/draft-feedback/observations.json",
         "artifacts/research/2026-12-27/draft-feedback/plan.json",
-        "docs/development-status.md",
         "docs/muse-installed.md",
         "tests/test_replay_muse_drafts.py",
         "tools/_muse_draft_feedback.py",
         "tools/replay_muse_drafts.py"
       ]
+    },
+    {
+      "id": "issue-reproduction",
+      "review": {
+        "path": "artifacts/research/2026-12-27/issue-reproduction/review.json",
+        "sha256": "dbfae59d85e57038bb76ae8a5355c0ebf02a69f65079215bd48e04d1517c2a92"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/issue-reproduction/README.md",
+        "artifacts/research/2026-12-27/issue-reproduction/observations.json",
+        "artifacts/research/2026-12-27/issue-reproduction/plan.json",
+        "docs/development-status.md",
+        "docs/skill-effectiveness.md",
+        "tests/test_replay_muse_examples.py",
+        "tools/_muse_examples.py",
+        "tools/replay_muse_examples.py"
+      ]
     }
   ],
-  "history_sha256": "0a4920a93b279e669a64c843cd85f5be53f41eaad0e6c055ab79d26ee324db45"
+  "history_sha256": "688ebf6a016021fc4fedc57f5efb1dfc420a7f03c9395302dfa6010205eea79a"
 }

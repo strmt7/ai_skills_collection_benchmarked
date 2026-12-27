@@ -8882,6 +8882,7 @@
         "docs/installation.md",
         "docs/muse-benchmarks.md",
         "docs/muse-lookup.md",
+        "docs/skill-effectiveness.md",
         "tools/_muse_lookup_evidence.py",
         "tools/report_muse_lookup.py"
       ]
@@ -8890,6 +8891,15 @@
       "review": {
         "path": "artifacts/research/2026-12-27/muse-capture/review.json",
         "sha256": "0c0b513eb135211b5efc3d5113be85d59ac8536f5ccff753cda5b003e06cabe4"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/draft-feedback/review.json",
+        "sha256": "cf443ccc2c419665cbe5906e89c8efa887871294702c7b5c559e6d17e62880b9"
       },
       "superseded_sources": [
         "docs/development-status.md"

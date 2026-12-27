@@ -1,0 +1,132 @@
+{
+  "design": {
+    "php-cs-fixer__php-cs-fixer-7523": {
+      "examples": [
+        {
+          "expected": "b275fe1bae44910dda27b49a437bca09c9d0bae2adf3c01ff707415478ec10f9",
+          "input": "b275fe1bae44910dda27b49a437bca09c9d0bae2adf3c01ff707415478ec10f9",
+          "reported": "5de2751babdf7bd5d2967696f66860c925c742b82d8b20f2986d56462079cb6d"
+        },
+        {
+          "expected": "ad88f01cf42e73c1be003a4d6aaef054c26d6c5ec6fba52d227d10d7535eaeb2",
+          "input": "6f096641a5886472d87026880e853046e22073f217dd4b732b97caef0a64d3e6",
+          "reported": null
+        }
+      ],
+      "issue_sha256": "2b803da06d1e3510b0c8de74e39069af3885301e79d065c35a58c41e7c530b7c",
+      "rule": "binary_operator_spaces",
+      "script_sha256": "f2f865bc7f3c50f8f4fbefc56e90da348222e915537af615945bff932899670f"
+    },
+    "php-cs-fixer__php-cs-fixer-7998": {
+      "examples": [
+        {
+          "expected": "0dd1952d02eff427e283dffe7ee39af285b5d4d7f5b115d62e6daeee38bd6035",
+          "input": "0dd1952d02eff427e283dffe7ee39af285b5d4d7f5b115d62e6daeee38bd6035",
+          "reported": "1f51a3aa1ad8df88787dc0254101157eef4e63caa2f4b8b6548d74b27a2ad0bd"
+        },
+        {
+          "expected": "608e7e891e34d91561d4e67da60d2b111f6b2035b854ecda499665f778985c15",
+          "input": "b744051030f71a3560f664b4831d21c2c55dec66ac4e7735f2c1e0b852c43d45",
+          "reported": null
+        }
+      ],
+      "issue_sha256": "6e9a4cecc0eeadfb89b18c251a3085bc0d6057b4f2e953ee7b7f9726c35d9d7f",
+      "rule": "constant_case",
+      "script_sha256": "46e85a4a4cd933c7050bab11ed681081e98555357ce6fa99b40d9767e82c7012"
+    },
+    "php-cs-fixer__php-cs-fixer-8064": {
+      "examples": [
+        {
+          "expected": "1c3fe84dfa79648491207aa27139ac53adf16d0477d341e6590309c1a7db61de",
+          "input": "952a73600b16bfaaf1a91c60f44f6da17c503c19d3d414c3c08368241220b0c9",
+          "reported": "952a73600b16bfaaf1a91c60f44f6da17c503c19d3d414c3c08368241220b0c9"
+        },
+        {
+          "expected": "0ddd58f807634c6a1735a18af9f3d9b472dac3d9842f6095f1d58db45e499497",
+          "input": "84bf1d2a296ab45ef8af2e61b94a0c40a36adc738f2d57a6c8f4c69e5caccde1",
+          "reported": "84bf1d2a296ab45ef8af2e61b94a0c40a36adc738f2d57a6c8f4c69e5caccde1"
+        },
+        {
+          "expected": "41b60cff23296d5fa3e9c5de630593e87384948db965d24a590e3d348d804062",
+          "input": "008d3dbd4f56c4b200bff078c5e3a1b42ede294161119c7324d9b83e290ea9b3",
+          "reported": null
+        }
+      ],
+      "issue_sha256": "e5267ac20ea190ff4864516b985dd3809098c2072475adacd5521ce78fdc48dc",
+      "rule": "simple_to_complex_string_variable",
+      "script_sha256": "41a1ae152f520585dfb14e859c39d75a41e4356fac816c4aebcd882d88b95895"
+    },
+    "php-cs-fixer__php-cs-fixer-8075": {
+      "examples": [
+        {
+          "expected": "c9ccc7d2a04c767c9c348dceb23f2ee00cca9ed7de5b506dad0765c06056a63b",
+          "input": "e4bf68eff502a38b284819a52865eb010853b31a57333ae93543d252ce876705",
+          "reported": "f9b8d05b2a0b9fc388d6356942e4ff8a54349eabf33ef81dacc4d2a6ab34d950"
+        },
+        {
+          "expected": "48d9289740988a972db5b95cd1cf7b6cb14b7e1240cf466061d8e2ba32632b12",
+          "input": "b74462c269b5fdb392ebd24d3f71a0428321d2b780bc7fd89900be2318e0e77a",
+          "reported": null
+        }
+      ],
+      "issue_sha256": "5316b00e03ad5f38e3c2aad95934c327ab113a27b5001abab1316ff0e0cc7b8d",
+      "rule": "php_unit_attributes",
+      "script_sha256": "0c3c00f1f94389500ca10bb078f3856bd03ca2b149917fd2527e6c4435cedf3c"
+    }
+  },
+  "draft_plan_sha256": "9d8c0919dbd52d485763d4f2e8d77f51d9620af8848f9fb3f22f09618c1027ea",
+  "implementation": {
+    "_muse_examples": "1ba57c97a8d6da049a94b310312fafb6616d9e2c88d7caf1935bf5e33557c751",
+    "_muse_pair": "85be11269a4bdedb058960e1431414e77acf31c585e36fdf6b9a1bc63ef4946b",
+    "_native_benchmark_runtime": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "_swebench_controls": "06eef752bd7e7cac01ddee70a73adf293c89580ce28bbdb37894246e162a0170",
+    "replay_muse_examples": "7893d1b4f478ae0b79ec932867dc5ce5fb325dc0ad7c5b3eba415ee22a295781"
+  },
+  "scope": "public_issue_reproduction",
+  "tasks": {
+    "php-cs-fixer__php-cs-fixer-7523": {
+      "base_commit": "10fb65e3e8b8645f74f6ab099dfa11ce5ac5cfcd",
+      "patches": {
+        "collection_draft": null,
+        "collection_final": null,
+        "default_draft": "b00ce32d4050070406b41d3edc4705f1eab657b09016ae6a24ed6356eba14d71",
+        "default_final": "b00ce32d4050070406b41d3edc4705f1eab657b09016ae6a24ed6356eba14d71",
+        "reference": "fa3b44e1de31d2e0564646f091387bc761494207cc1106f1a43018373390b9e1",
+        "unchanged": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-7998": {
+      "base_commit": "efe7a396a3e5434123011a808cf8d57681713530",
+      "patches": {
+        "collection_draft": "f6f4918c0e9bbdfe3c3333cb0ed1eb195926337e5e07167c9df78e295c7ae045",
+        "collection_final": "d141b1fc30ff55c6d802620d9f13253f6dd56c9b98bc9e6a30c6ea61d41fd29b",
+        "default_draft": "d6ec01745f766fc9f3a05e58253fb15f5d3751fd719a739d5545005e1f88c65e",
+        "default_final": "d8eb8f1218980b8ddc0cffbe0786ac5df8b3dc7cc3349e9abed00db22d1d9e71",
+        "reference": "52040b06df5c75b20f3b6474f4718deaa5f89834918b75ddd543bed3e47715ab",
+        "unchanged": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8064": {
+      "base_commit": "c3dbbcfd7f9a8a7cd38d2107790f29479a33ad78",
+      "patches": {
+        "collection_draft": "9aab42ea6a67c631af79d02be029bd7f4cb2b5b06973c868be7070b25a17afac",
+        "collection_final": null,
+        "default_draft": "c335180964de7f9fb9ea4f5a21c03edda27ed937616a7c4da11174d31ee566ea",
+        "default_final": "b791652f821f151fcb62f1b00da1da96c6409af178eb5aa4055c5b84551f2e91",
+        "reference": "a42133b5dca560307ce6d5d38779f0f5c9f8d48202f1d40b358ab9aff12390f3",
+        "unchanged": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "php-cs-fixer__php-cs-fixer-8075": {
+      "base_commit": "f0a95a77782538eafca6c4d2f2f2792be3dbbfcf",
+      "patches": {
+        "collection_draft": null,
+        "collection_final": null,
+        "default_draft": "429a20bd7809728421ace30f350370ecdbe07267af5c153a0fb2510040c6600b",
+        "default_final": "429a20bd7809728421ace30f350370ecdbe07267af5c153a0fb2510040c6600b",
+        "reference": "212b1f3d299f49f91f8295b939518adc9e249042c29572eddf36155f1ad884bc",
+        "unchanged": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  }
+}

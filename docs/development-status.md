@@ -73,11 +73,15 @@ found two editor rejections, two drafts with assertion failures, one
 with test errors and three that passed ordinary checks. Only two final
 patches matched the tested drafts. No feedback went to Muse.
 
-Before collecting fresh issues, verify a separate reproduction of the
-reported defect and preserve the original review as a control. Give
-both conditions identical tools and limits. Keep hidden grading separate.
-Check each final submission against the exact tested bytes or record it
-as untested. Require a fresh assessment of test selection for each project.
+A [separate reproduction](../artifacts/research/2026-12-27/issue-reproduction/README.md)
+caught two failed final repairs that passed ordinary tests. A third
+failure passed both checks. Independent grading remains essential.
+
+Before fresh inference, qualify a review that gives both conditions
+the same access to public examples and ordinary tests. Preserve the
+original review as a control. Keep publisher inputs out of that path.
+Recheck changed final edits. Verify test selection separately for
+each new project.
 Earlier deployments below cannot serve as Muse baselines.
 
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)

@@ -154,10 +154,18 @@ These results expose two distinct needs.
   and tests. A green run cannot establish that the reported defect
   is gone.
 
+We then [replayed the public examples](../artifacts/research/2026-12-27/issue-reproduction/README.md)
+on the exact same edits. Two of those three unresolved edits still
+exhibited the reported behavior. The third passed its example, an
+adjacent case and all targeted tests. It failed the publisher's new
+case. Even the combined checks missed a real failure.
+
 The [test-driven guide](../included/improved/skills/tdd-workflow-current/SKILL.md)
 already asks for these checks. A text change cannot grant execution.
-The next experiment needs to make that feedback available equally to
-both conditions, while keeping the publisher's tests private.
+Give both conditions equivalent feedback before review and repeat
+the checks when the final edit changes. Keep the independent evaluation
+separate. A model that sees feedback may behave differently. These
+offline replays cannot predict the direction or size of that effect.
 
 ### Does search surface the assigned Python guide?
 

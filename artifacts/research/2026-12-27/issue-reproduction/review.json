@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "dae84ddad9d9000a5c15c535208a349b5c8b3192",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/issue-reproduction/README.md",
+      "sha256": "73ace700d1331cad23bdcbd352ad59669f3548a010c5bfd33bbe997ac359a287"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/issue-reproduction/observations.json",
+      "sha256": "db4c7d01f9373c1985cb602d76302a9a5750157fd0dc97565fb3a5b32b438b60"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/issue-reproduction/plan.json",
+      "sha256": "2b2300791a4d03119dfe47bb1c1b521b63f5fa8943c93e872c7415ee0df211e6"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "5dba16272e3b8ea316486cddc237a575d01ef1e7e3f8b85721188411a0cb6485"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "aae9a44635560e342bd32e474c769bdc8d5b55de856651fa496a50e7935f8f40"
+    },
+    {
+      "path": "tests/test_replay_muse_examples.py",
+      "sha256": "9831951f578a16273ba24715f03bb60e7db21c38f470ff3354e2d9c1fe6e0e00"
+    },
+    {
+      "path": "tools/_muse_examples.py",
+      "sha256": "1ba57c97a8d6da049a94b310312fafb6616d9e2c88d7caf1935bf5e33557c751"
+    },
+    {
+      "path": "tools/replay_muse_examples.py",
+      "sha256": "7893d1b4f478ae0b79ec932867dc5ce5fb325dc0ad7c5b3eba415ee22a295781"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Offline public issue reproduction on the complete installed study. No new model requests, changes to scores or estimates of guide effectiveness.",
+  "checks": [
+    "Bound the original records and every available draft and final patch. A prior controller digest and a deliberately incorrect digest both failed before output creation. The five rejected edits retained empty observations.",
+    "Fixed the example design before running controls. The original code reproduced all five reported failures and preserved four adjacent cases. The reference edits passed all nine. Repeated the controls with all applicable edits twice. All 19 logs matched across runs and all eight control logs also matched the pilot.",
+    "Verified cleanup records for 58 processes across the pilot and both complete runs. Confirmed no project containers remained. Tested nonzero exits, mismatched submissions, reordered outputs, invalid controls and missing observations.",
+    "Joined the five submitted edits to earlier independent outcomes by issue, condition and patch digest. Two passed the public examples and targeted tests. One resolved its issue. No checks or answers were sent to the model.",
+    "744 affected tests passed on Windows and 744 on Linux. Three Python files passed Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_replay_muse_examples.py",
+      "sha256": "9831951f578a16273ba24715f03bb60e7db21c38f470ff3354e2d9c1fe6e0e00",
+      "first_line": 1,
+      "last_line": 233
+    },
+    {
+      "path": "tools/_muse_examples.py",
+      "sha256": "1ba57c97a8d6da049a94b310312fafb6616d9e2c88d7caf1935bf5e33557c751",
+      "first_line": 1,
+      "last_line": 132
+    },
+    {
+      "path": "tools/replay_muse_examples.py",
+      "sha256": "7893d1b4f478ae0b79ec932867dc5ce5fb325dc0ad7c5b3eba415ee22a295781",
+      "first_line": 1,
+      "last_line": 179
+    }
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://cs.symfony.com/doc/usage",
+      "native_result_sha256": "0d3c818f6b8f8c71f51a773374aaf7731a1a8e99076da1f1789ab8ac582a2e24"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://cs.symfony.com/doc/rules/php_unit/php_unit_attributes.html",
+      "native_result_sha256": "35e3175fca649cbecad76d20d1261e7f0cef53a811e0b0dfb2455a45c5413a5b"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2406.12952",
+      "native_result_sha256": "c0d01098cd4d1a5125b454c250a28b67dd81a5bdbcdd4066c32db06692390b04"
+    }
+  ]
+}
