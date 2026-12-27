@@ -12,7 +12,7 @@ import audit_muse_installed as checks
 import muse_lookup as lookup
 import muse_repair as repair
 import qualify_swebench_multilingual as publisher
-from _muse_pair import encode, pinned, read_model, sha256
+from _muse_pair import ARMS, encode, pinned, read_model, sha256
 from _swebench_editor import InvalidEdit, render, select
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
@@ -108,18 +108,31 @@ class Native:
     reference: str
 
     def submission(
-        self, folder: Path, label: str, reply: bytes, shown: dict[str, list[str]]
+        self,
+        folder: Path,
+        label: str,
+        reply: bytes,
+        shown: dict[str, list[str]],
+        *,
+        capture: dict[str, Any] | None = None,
     ) -> tuple[dict[str, Any], dict[str, Any]]:
         """Derive the exact prediction from the submitted reply before rereading publisher logs."""
+        if capture is not None and (folder / "submission.json").exists():
+            raise ValueError("Mixed capture and grade records")
         try:
             patch, edited = render(reply, self.files, shown)
         except InvalidEdit as error:
             if any((folder / name).exists() for name in ("prediction.jsonl", "submission.json", "submission.log")):
                 raise ValueError("Unexpected submission for rejected edit") from error
+            if capture is not None:
+                require(capture, {"submitted": False, "reason": str(error)})
             return {"submitted": False, "native": None, "reason": str(error)}, {}
         prediction = {"instance_id": self.spec.instance_id, "model_name_or_path": label, "model_patch": patch.decode()}
         require(read(folder / "prediction.jsonl"), prediction)
         log = checked_path(folder / "submission.log")
+        bindings = {"log_sha256": sha256(log.read_bytes()), "files": {p: sha256(b) for p, b in edited.items()}}
+        if capture is not None:
+            require(capture, {"submitted": True, "patch_sha256": sha256(patch), **bindings})
         grader = import_module("swebench.harness.grading")
         try:
             observed, statuses = publisher.summarize_log(
@@ -133,6 +146,7 @@ class Native:
                 require(exc.observation, {"resolved": None, **{k: gap[k] for k in ("test_exit", "executed", "parsed")}})
             elif "invalid_lines" not in gap:
                 raise
+            require(sha256(log.read_bytes()), bindings["log_sha256"])
             return {
                 "submitted": True,
                 "patch_sha256": sha256(patch),
@@ -143,14 +157,9 @@ class Native:
             }, {}
         if statuses.keys() != set(self.spec.FAIL_TO_PASS + self.spec.PASS_TO_PASS):
             raise ValueError("Unexpected case inventory")
-        require(
-            read(folder / "submission.json"),
-            {
-                "observed": observed,
-                "log_sha256": sha256(log.read_bytes()),
-                "files": {p: sha256(b) for p, b in edited.items()},
-            },
-        )
+        require(sha256(log.read_bytes()), bindings["log_sha256"])
+        if capture is None:
+            require(read(folder / "submission.json"), {"observed": observed, **bindings})
         result = {"submitted": True, "patch_sha256": sha256(patch), "edited_files": len(edited), "native": observed}
         groups = {
             "fix_cases": dict(Counter(statuses[name] for name in self.spec.FAIL_TO_PASS)),
@@ -183,6 +192,27 @@ def same_steps(texts: list[str], answers: list[bytes], finals: list[bytes]) -> d
     }
 
 
+def captures(folder: Path, expected: dict[str, Any], audit: dict[str, Any], *, captured: bool) -> dict[str, Any]:
+    """Require the selected layout and both conditions. Never infer a different format after a read failure."""
+    path = folder / "capture.json"
+    if not captured:
+        if path.exists():
+            raise ValueError("Unexpected capture")
+        return dict.fromkeys(ARMS)
+    if any((folder / f"{stem}.json").exists() for stem in ("result", *ARMS)):
+        raise ValueError("Unexpected aggregate grade")
+    record = read(path)
+    executions = record.pop("executions")
+    require(record, {**expected, "isolation": audit})
+    if (
+        not isinstance(executions, dict)
+        or set(executions) != set(ARMS)
+        or not all(isinstance(value, dict) for value in executions.values())
+    ):
+        raise ValueError("Incomplete execution records")
+    return executions
+
+
 def issue_record(
     run: Path,
     controls: Path,
@@ -191,6 +221,8 @@ def issue_record(
     trial: lookup.study.Study,
     digest: str,
     parquet: Path,
+    *,
+    captured: bool = False,
 ) -> dict[str, Any]:
     plan = trial.plan
     key = plan["task"]
@@ -206,14 +238,15 @@ def issue_record(
     }
     require(read(controls / "result.json"), expected)
     verify_jobs(controls, set())
+    first, second = (captures(folder, expected, audit, captured=captured) for folder in grades)
     results: dict[str, Any] = {}
     finals = []
     for i in (0, 3):
         arm = plan["schedule"][i]["condition"]
         reply, shown, info = trial.task.submission(arm, answers[i : i + 3])
         finals.append(reply)
-        actual, groups = native.submission(grades[0] / arm, "Muse", reply, shown)
-        repeated, details = native.submission(grades[1] / arm, "Muse", reply, shown)
+        actual, groups = native.submission(grades[0] / arm, "Muse", reply, shown, capture=first[arm])
+        repeated, details = native.submission(grades[1] / arm, "Muse", reply, shown, capture=second[arm])
         require(repeated, actual)
         require(details, groups)
         results[arm] = {**info, **actual, **groups}
@@ -229,6 +262,8 @@ def issue_record(
     for grade in grades:
         require(native.controls(grade, trial.task.issue), expected["controls"])
         verify_jobs(grade, submitted)
+        if captured:
+            continue
         stopped = False
         for arm, outcome in raw.items():
             path = grade / (arm + ".json")
@@ -261,6 +296,7 @@ def collect(
     installed: Path,
     parquet: Path,
     model_file: Path,
+    captured: bool = False,
 ) -> dict[str, Any]:
     """Reread evidence without submitting model requests, executing patches or starting containers."""
     protocol, assignments, cases = lookup.cohort(protocol_digest)
@@ -281,7 +317,7 @@ def collect(
         )
         routes.append({"route": trial.plan["route"], "offers": trial.plan["offers"]})
         require(routes[-1], routes[0])
-        row = issue_record(run, freeze, folders, cases[key], trial, digest, parquet)
+        row = issue_record(run, freeze, folders, cases[key], trial, digest, parquet, captured=captured)
         runs.append((run, len(trial.plan["schedule"]), row["records_sha256"]))
         issues[key] = row
     checks.verify_sequence(runs)

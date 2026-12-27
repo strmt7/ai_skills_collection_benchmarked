@@ -8864,6 +8864,18 @@
         "docs/installation.md",
         "docs/skill-effectiveness.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-lookup/review.json",
+        "sha256": "b89d765374c6ec1db69037408df24c8497399b45199d8241734187f9349cd8f1"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md",
+        "tools/_muse_lookup_evidence.py",
+        "tools/report_muse_lookup.py"
+      ]
     }
   ]
 }

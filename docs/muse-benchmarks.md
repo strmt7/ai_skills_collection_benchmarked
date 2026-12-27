@@ -457,6 +457,53 @@ families, sample exclusions and expected completion before choosing a size.
 
 ## Offline replay
 
+### Replay the search experiment without another model run
+
+Use this only for the [four previously reviewed repairs](../artifacts/research/2026-12-27/muse-lookup/README.md).
+The [original controller](muse-lookup.md) executed and parsed one condition
+before starting the next. On one issue its parser stopped on non-UTF-8
+output and interrupted the pair. Keep that implementation for historical
+reproduction. For fresh replay, run the two edits first and grade the
+saved outputs separately.
+
+Use the original Python environment, reviewed inputs, private sessions
+and `audit` receipts from [the collection protocol](muse-lookup.md).
+For each assigned issue set `$task`, `$runtime` and the corresponding
+`$recordsDigest` from `issues_checked`. Choose two unused directories
+under the checkout's ignored `.venv` as `$first` and `$second`.
+
+```powershell
+foreach ($pass in $first, $second) {
+  python tools/capture_muse_submissions.py --json --task $task `
+    --sessions $sessions --controls $controls --records-sha256 $recordsDigest `
+    --package $archive --installed $installed --model-file $modelFile `
+    --parquet $dataset --runtime $runtime --output (Join-Path $pass $task)
+  if ($LASTEXITCODE) { throw "Incomplete capture. Preserve the output." }
+}
+```
+
+A successful capture means both edits were accounted for. The runner
+checks the task, prompts, checkout and publisher controls before executing
+any submitted patch. It saves the original bytes from a fresh environment
+for each applicable edit. A rejected edit has a reason and no test log.
+No model runs. Only execute reviewed inputs in the qualified environment.
+
+After both passes for **all four issues**, compare the retained submissions
+and [publisher grades](https://www.swebench.com/SWE-bench/api/harness/)
+with the published observations.
+
+```powershell
+python tools/report_muse_lookup.py --check --json --captured `
+  --sessions $sessions --controls $controls --grades $first --repeat $second `
+  --package $archive --installed $installed --model-file $modelFile --parquet $dataset
+```
+
+Require `ok` and `private_replay` for a successful verification.
+Read `outcomes.unresolved` before using any score. A successful replay
+can reproduce an incomplete study. Logs that cannot establish a full
+grade stay incomplete. Never edit logs or resubmit a model response to
+fill a gap. For the original grading directories omit `--captured`.
+
 ### Verify the tasks without a model
 
 The [input verifier](../tools/verify_muse_inputs.py) checks publisher IDs

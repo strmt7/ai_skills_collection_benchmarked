@@ -54,8 +54,12 @@ access to a runner. Keep this menu experimental.
 The [source lookup comparison](../artifacts/research/2026-12-27/muse-lookup/README.md)
 moved one eligible procedure ahead of source selection. Both arms
 solved the same one of two fully scored issues. Two pairs remained
-incomplete on repeated grading. Qualify independent per-condition
-grading and preservation of non-text logs before new inference.
+incomplete on repeated grading. The [capture and replay
+procedure](muse-benchmarks.md#replay-the-search-experiment-without-another-model-run)
+executes both conditions before interpreting their logs. Use it for
+reviewed historical inputs. Preserve the original scores. Before new
+inference, verify parser compatibility on the proposed environments
+and specify how missing case records affect the final analysis.
 A separate [project test control](../artifacts/research/2026-12-27/ordinary-tests/README.md)
 found seven of eight expected test files on neutral edits. All four
 checkouts detected a known incorrect format name. The same selection

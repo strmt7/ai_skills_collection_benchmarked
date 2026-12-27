@@ -5552,24 +5552,35 @@
         "artifacts/research/2026-12-27/ordinary-tests/submissions.json",
         "benchmarks/agent-effectiveness/development/muse-lookup/plans.json",
         "docs/development-history.md",
-        "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/installation.md",
-        "docs/muse-benchmarks.md",
         "docs/muse-lookup.md",
         "docs/skill-effectiveness.md",
         "tests/test_muse_lookup.py",
         "tests/test_muse_lookup_evidence.py",
         "tests/test_qualify_muse_feedback.py",
         "tests/test_report_muse_installed.py",
-        "tools/_muse_lookup_evidence.py",
         "tools/audit_muse_installed.py",
         "tools/muse_lookup.py",
         "tools/qualify_muse_feedback.py",
-        "tools/report_muse_installed.py",
+        "tools/report_muse_installed.py"
+      ]
+    },
+    {
+      "id": "muse-capture",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-capture/review.json",
+        "sha256": "0c0b513eb135211b5efc3d5113be85d59ac8536f5ccff753cda5b003e06cabe4"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_capture_muse_submissions.py",
+        "tools/_muse_lookup_evidence.py",
+        "tools/capture_muse_submissions.py",
         "tools/report_muse_lookup.py"
       ]
     }
   ],
-  "history_sha256": "f9acc523b10365d6c6d6d822b2778efb291df8ccf41cb243404ac19e672d45e9"
+  "history_sha256": "a7199e612951f914b78656c7c6817e80ca4da1d1059746b26dc552fbd81c024b"
 }

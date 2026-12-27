@@ -119,6 +119,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--check", action="store_true", help="Compare the public report with the recomputed summary")
     parser.add_argument("--json", action="store_true")
     group = parser.add_argument_group("Optional private replay. Supply all paths together.")
+    group.add_argument("--captured", action="store_true", help="Require two independent ungraded capture directories")
     for name in PRIVATE:
         group.add_argument("--" + name.replace("_", "-"), type=Path)
     return parser
@@ -130,10 +131,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         data = evidence.read(DIRECTORY / "observations.json")
         summary = summarize(data)
-        if paths:
+        if paths or args.captured:
             if len(paths) != len(PRIVATE):
                 raise ValueError("Incomplete replay inputs")
-            evidence.require(evidence.collect(PLANS, **paths), data)
+            evidence.require(evidence.collect(PLANS, captured=args.captured, **paths), data)
         if args.check:
             evidence.require(evidence.read(DIRECTORY / "summary.json"), summary)
     except (*REPORT_ERRORS, RuntimeError, AttributeError, tarfile.TarError):

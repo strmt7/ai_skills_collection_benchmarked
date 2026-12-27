@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "cc2ee1d11a45c46d85ce5d2ff3d44c9f43039322",
+  "source_records": [
+    {
+      "path": "docs/development-status.md",
+      "sha256": "5f0e1ef9de978cb0a50e7d0d8ca465761db820d6b8582bda5655d3422b90ec31"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "6ce19dc648449901d8e59184ade56cd290519653274e580520f7292612acb89a"
+    },
+    {
+      "path": "tests/test_capture_muse_submissions.py",
+      "sha256": "dbd7e6917a8afaf505836dc93b3cdaf24eaf12e9b0635c234eacd8aa0a4dac2e"
+    },
+    {
+      "path": "tools/_muse_lookup_evidence.py",
+      "sha256": "0cb2e0921ae3a680e8a9535c1924852802ed5b6059edcdcbf936033f10682533"
+    },
+    {
+      "path": "tools/capture_muse_submissions.py",
+      "sha256": "64a6b1d967a4c3f4f519b9ae8cc3592092e32d1b11c3625b469c8e0e50dfff1b"
+    },
+    {
+      "path": "tools/report_muse_lookup.py",
+      "sha256": "ef21108156d9db05b4241a6a3f71ebd4228be2090cbde9826ee86b84765d3278"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Separate execution from grading on retained Muse edits. No new model requests, additional tasks or changes to the earlier scores.",
+  "checks": [
+    "Ran both conditions in the original order in two fresh passes. Verified all controls, logs, predictions and process records. Each pass recorded six submissions and two rejections. An incorrect reviewed digest stopped before an execution directory could be created.",
+    "Both edits ran on the issue where an undecodable log previously interrupted grading. The raw bytes remained unchanged through parsing. The incomplete case inventory and the undecodable output both remain unscored.",
+    "Recomputed the original and new evidence privately. Both reproduced the complete published observations and summary, including two incomplete pairs. Rechecked the public summary and the earlier installed comparison.",
+    "629 affected tests passed on Windows and 629 on Linux. Four Python files passed Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_capture_muse_submissions.py",
+      "sha256": "dbd7e6917a8afaf505836dc93b3cdaf24eaf12e9b0635c234eacd8aa0a4dac2e",
+      "first_line": 1,
+      "last_line": 137
+    },
+    {
+      "path": "tools/_muse_lookup_evidence.py",
+      "sha256": "0cb2e0921ae3a680e8a9535c1924852802ed5b6059edcdcbf936033f10682533",
+      "first_line": 1,
+      "last_line": 324
+    },
+    {
+      "path": "tools/capture_muse_submissions.py",
+      "sha256": "64a6b1d967a4c3f4f519b9ae8cc3592092e32d1b11c3625b469c8e0e50dfff1b",
+      "first_line": 1,
+      "last_line": 121
+    },
+    {
+      "path": "tools/report_muse_lookup.py",
+      "sha256": "ef21108156d9db05b4241a6a3f71ebd4228be2090cbde9826ee86b84765d3278",
+      "first_line": 1,
+      "last_line": 148
+    }
+  ],
+  "replay": {
+    "passes": [
+      {
+        "submitted": 6,
+        "rejected": 2,
+        "partial": 2,
+        "jobs": 36
+      },
+      {
+        "submitted": 6,
+        "rejected": 2,
+        "partial": 2,
+        "jobs": 36
+      }
+    ],
+    "summary_sha256": "38bde78a48de703cf5c9addfb5484cd7326c28db25fad91f760011dc9788f40e",
+    "observations_sha256": "548058c1be630f59aaf578e97036c2df5233508296762c4a5ca190b1aad0cc54"
+  },
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.swebench.com/SWE-bench/api/harness/",
+      "native_result_sha256": "d560870ac2d738904494996214540f88d6dd0be9f2c4b2dcc463f668db56cc77"
+    }
+  ]
+}
