@@ -17,6 +17,7 @@ from _trial_transcript import strict_json
 from verify_muse_inputs import EXPECTED, fingerprint, inputs
 
 PLANS = {
+    "python-transfer": "98791f56f429e8fdb9716487fdf7a9254cc9ebc975fa0ecec8bd1148e50947a4",
     "python": "6b5e4baca38746b73250616c7e36fbe1aa24aa6ea2ebf5a63cf88a2f72bd2673",
     "reasoning": "c7936ec91af3074098db3fa955df4e1c7133a4b70882ed10c620d8b9f3bf9d59",
     "ifeval": "15a6f1fc073e891c7dc995384ba26ff4b84b2358634f2e824a73a47926d41c5c",
@@ -157,7 +158,10 @@ def grade_aime26(
     }
 
 
-def audit(study: str, assets: Path, directory: Path, responses: Path, *, score: bool = False) -> dict[str, Any]:
+def verify_responses(
+    study: str, assets: Path, directory: Path, responses: Path, *, score: bool = False
+) -> tuple[dict[str, Any], dict[int, str]]:
+    """Return aggregate diagnostics and the hashes of the exact audited responses for offline grading."""
     if score and study != "aime26":
         raise ValueError("Scoring requires the 2026 run records")
     plan = strict_json(pinned(directory / "plan.json", PLANS[study]))
@@ -173,6 +177,7 @@ def audit(study: str, assets: Path, directory: Path, responses: Path, *, score: 
     last = datetime.fromisoformat(start_meta["start"])
     records = [start_meta]
     replies: dict[int, bytes] = {}
+    digests: dict[int, str] = {}
     for i, raw, meta in bound_records(directory, responses, plan, requests):
         completion(raw)
         response = strict_json(raw)
@@ -194,7 +199,8 @@ def audit(study: str, assets: Path, directory: Path, responses: Path, *, score: 
         if previous and previous != arm:
             switches[arm][n] += 1
         previous = arm
-        if study == "aime26":
+        digests[i] = meta["response_sha256"]
+        if study in ("aime26", "python-transfer"):
             records.append(meta)
             if score:
                 replies[i] = raw
@@ -209,11 +215,16 @@ def audit(study: str, assets: Path, directory: Path, responses: Path, *, score: 
         "after_other_condition": switches,
         "server_reset_verified": False,
     }
-    if study == "aime26":
+    if study in ("aime26", "python-transfer"):
         digest = verify_run(responses, records)
         result["records_sha256"] = digest
         if score:
             result["grades"] = grade_aime26(assets, plan, replies, records, digest)
+    return result, digests
+
+
+def audit(study: str, assets: Path, directory: Path, responses: Path, *, score: bool = False) -> dict[str, Any]:
+    result, _ = verify_responses(study, assets, directory, responses, score=score)
     return result
 
 

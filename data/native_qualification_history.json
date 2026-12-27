@@ -8402,6 +8402,8 @@
         "docs/evalplus.md",
         "docs/recognized-skill-benchmarks.md",
         "tests/test_evalplus_pilot.py",
+        "tools/_evalplus_extraction.py",
+        "tools/_evalplus_pilot.py",
         "tools/evalplus_pilot.py"
       ]
     },
@@ -8535,8 +8537,10 @@
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
+        "tests/test_muse_evalplus.py",
         "tests/test_muse_scorecard.py",
         "tools/_muse_pair.py",
+        "tools/muse_evalplus.py",
         "tools/muse_reasoning.py",
         "tools/muse_scorecard.py"
       ]
@@ -8619,6 +8623,7 @@
         "docs/development-status.md",
         "docs/muse-benchmarks.md",
         "docs/muse-comparison.svg",
+        "tests/test_audit_muse_isolation.py",
         "tests/test_muse_aime.py",
         "tests/test_muse_scorecard.py",
         "tools/_muse_pair.py",
@@ -8661,6 +8666,7 @@
         "docs/muse-comparison.svg",
         "tests/test_muse_aime_isolation.py",
         "tests/test_muse_scorecard.py",
+        "tools/audit_muse_isolation.py",
         "tools/muse_scorecard.py"
       ]
     },
@@ -8813,8 +8819,11 @@
         "sha256": "021013af62beb2ac2a970d7b7f5ecd21650fdf78be4c4865e31c70f41bbf8bd7"
       },
       "superseded_sources": [
+        "artifacts/research/2026-12-27/muse-exposure/README.md",
+        "data/muse_development_tasks.json",
         "tests/test_development_plan_report.py",
-        "tools/_confirmation.py"
+        "tools/_confirmation.py",
+        "tools/verify_muse_inputs.py"
       ]
     },
     {
@@ -8853,7 +8862,9 @@
         "sha256": "028688cbc080f962c55b4b957371e99182b0a4443d31518689ccfd4433801644"
       },
       "superseded_sources": [
-        "docs/skill-effectiveness.md"
+        "docs/skill-effectiveness.md",
+        "tests/test_muse_scorecard.py",
+        "tools/muse_scorecard.py"
       ]
     },
     {
@@ -8979,6 +8990,55 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/skill-effectiveness.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/evalplus-transitions/review.json",
+        "sha256": "f1d59adfb31de54f78d566011e5b0e53057fdc3c68dd4c24e56e1db8748097f3"
+      },
+      "superseded_sources": [
+        "tests/test_evalplus_pilot.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-content-exclusion/review.json",
+        "sha256": "464b7982cbe4ba9a0d7c0700fc7b2c8da4d6d0b0b26cab1fd7f8bf3734693973"
+      },
+      "superseded_sources": [
+        "data/muse_development_content.json",
+        "tests/test_check_muse_exposure.py",
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py",
+        "tools/check_muse_exposure.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/repair-verification/review.json",
+        "sha256": "676860e6e32fe09aa0bc714190f43aaff661f414624a3c3e75210e51f890d7cf"
+      },
+      "superseded_sources": [
+        "docs/skill-effectiveness.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/swe-gate/review.json",
+        "sha256": "58e976fd9e0a1b9ef3ea13ed00214377a01fa67bd259fb59a0ca58a5cebc2ece"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/verification-handoff/review.json",
+        "sha256": "3b369f8beccb9774fda603b3e8195db7a45b04f9ed4099c847b83e07a7c7b47c"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ]

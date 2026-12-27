@@ -4940,8 +4940,6 @@
         "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/python-ordered-work/references/ordered-streams.md",
         "tools/_evalplus_extract_worker.py",
-        "tools/_evalplus_extraction.py",
-        "tools/_evalplus_pilot.py",
         "tools/_evalplus_worker.py"
       ]
     },
@@ -4953,7 +4951,6 @@
       },
       "sources": [
         "docs/evalplus.md",
-        "tests/test_evalplus_pilot.py",
         "tools/evalplus_pilot.py"
       ]
     },
@@ -5081,9 +5078,7 @@
         "artifacts/research/2026-12-26/muse-pairs/measurements.csv",
         "benchmarks/agent-effectiveness/development/muse-reasoning-v1/check-a-derived-answer/SKILL.md",
         "docs/benchmark-subject-policy.md",
-        "tests/test_muse_evalplus.py",
-        "tests/test_muse_reasoning.py",
-        "tools/muse_evalplus.py"
+        "tests/test_muse_reasoning.py"
       ]
     },
     {
@@ -5163,8 +5158,7 @@
       },
       "sources": [
         "artifacts/research/2026-12-26/muse-isolation/README.md",
-        "artifacts/research/2026-12-26/muse-isolation/cache.json",
-        "tests/test_audit_muse_isolation.py"
+        "artifacts/research/2026-12-26/muse-isolation/cache.json"
       ]
     },
     {
@@ -5230,8 +5224,7 @@
       },
       "sources": [
         "README.md",
-        "docs/muse-aime-2026.md",
-        "tools/audit_muse_isolation.py"
+        "docs/muse-aime-2026.md"
       ]
     },
     {
@@ -5378,11 +5371,8 @@
         "sha256": "021013af62beb2ac2a970d7b7f5ecd21650fdf78be4c4865e31c70f41bbf8bd7"
       },
       "sources": [
-        "artifacts/research/2026-12-27/muse-exposure/README.md",
-        "data/muse_development_tasks.json",
         "tests/test_muse_aime_isolation.py",
-        "tests/test_verify_muse_inputs.py",
-        "tools/verify_muse_inputs.py"
+        "tests/test_verify_muse_inputs.py"
       ]
     },
     {
@@ -5443,20 +5433,6 @@
       ]
     },
     {
-      "id": "muse-content-exclusion",
-      "review": {
-        "path": "artifacts/research/2026-12-27/muse-content-exclusion/review.json",
-        "sha256": "464b7982cbe4ba9a0d7c0700fc7b2c8da4d6d0b0b26cab1fd7f8bf3734693973"
-      },
-      "sources": [
-        "data/muse_development_content.json",
-        "tests/test_check_muse_exposure.py",
-        "tests/test_development_plan_report.py",
-        "tools/_confirmation.py",
-        "tools/check_muse_exposure.py"
-      ]
-    },
-    {
       "id": "muse-paired-outcomes",
       "review": {
         "path": "artifacts/research/2026-12-27/muse-paired-outcomes/review.json",
@@ -5464,9 +5440,7 @@
       },
       "sources": [
         "docs/karpathy-upstream-review.md",
-        "docs/muse-comparison.svg",
-        "tests/test_muse_scorecard.py",
-        "tools/muse_scorecard.py"
+        "docs/muse-comparison.svg"
       ]
     },
     {
@@ -5668,7 +5642,6 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
-        "docs/skill-effectiveness.md",
         "included/improved/skills/tdd-workflow-current/NOTICE.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "included/improved/skills/verification-loop-shell-status/NOTICE.md",
@@ -5686,21 +5659,46 @@
       "sources": [
         "artifacts/research/2026-12-27/swe-gate/README.md",
         "artifacts/research/2026-12-27/swe-gate/inventory.json",
-        "docs/muse-benchmarks.md",
         "tests/test_check_swe_gate.py",
         "tools/check_swe_gate.py"
       ]
     },
     {
-      "id": "verification-handoff",
+      "id": "muse-python-transfer",
       "review": {
-        "path": "artifacts/research/2026-12-27/verification-handoff/review.json",
-        "sha256": "3b369f8beccb9774fda603b3e8195db7a45b04f9ed4099c847b83e07a7c7b47c"
+        "path": "artifacts/research/2026-12-27/muse-python-transfer/review.json",
+        "sha256": "92867d7ef1e5d6ae4d1b335e8f4dd27f59839bb192f71c73e4e5937e2a986a71"
       },
       "sources": [
-        "docs/development-status.md"
+        "artifacts/research/2026-12-27/muse-exposure/README.md",
+        "artifacts/research/2026-12-27/muse-python-transfer/README.md",
+        "artifacts/research/2026-12-27/muse-python-transfer/comparison.svg",
+        "artifacts/research/2026-12-27/muse-python-transfer/controls.json",
+        "artifacts/research/2026-12-27/muse-python-transfer/isolation.json",
+        "artifacts/research/2026-12-27/muse-python-transfer/measurements.csv",
+        "artifacts/research/2026-12-27/muse-python-transfer/summary.json",
+        "benchmarks/agent-effectiveness/development/muse-python-transfer/README.md",
+        "data/muse_development_content.json",
+        "data/muse_development_tasks.json",
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md",
+        "docs/skill-effectiveness.md",
+        "tests/test_audit_muse_isolation.py",
+        "tests/test_check_muse_exposure.py",
+        "tests/test_development_plan_report.py",
+        "tests/test_evalplus_pilot.py",
+        "tests/test_muse_evalplus.py",
+        "tests/test_muse_scorecard.py",
+        "tools/_confirmation.py",
+        "tools/_evalplus_extraction.py",
+        "tools/_evalplus_pilot.py",
+        "tools/audit_muse_isolation.py",
+        "tools/check_muse_exposure.py",
+        "tools/muse_evalplus.py",
+        "tools/muse_scorecard.py",
+        "tools/verify_muse_inputs.py"
       ]
     }
   ],
-  "history_sha256": "7e33f073b127ea43e9df9080becd4738f8940cb0fa9f23f7b07bbb107651cce3"
+  "history_sha256": "58255503605345d06eb109ab8882abdb1713378fc0f29503faabf4528d6550c6"
 }

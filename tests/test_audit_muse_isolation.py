@@ -190,3 +190,41 @@ def test_failed_control_is_private(
     sidecar.write_bytes(paired.encode(meta))
     assert audit.main(study) == 1
     assert json.loads(capsys.readouterr().out) == {"ok": False}
+
+
+@pytest.mark.parametrize("change", ["retry", "overlap", "changed", "extra", "missing"])
+def test_transfer_requires_one_ordered_uninterrupted_run(
+    study: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch, change: str
+) -> None:
+    key = "python-transfer"
+    monkeypatch.setitem(audit.EXPECTED, key, audit.EXPECTED["python"])
+    monkeypatch.setitem(audit.PLANS, key, audit.PLANS["python"])
+    for i in range(5):
+        path = tmp_path / f"{i:03}.meta.json"
+        meta = json.loads(path.read_bytes())
+        meta.update(run_id="fixture", elapsed_ms=100, end=meta["start"].replace("+00:00", ".100+00:00"))
+        path.write_bytes(paired.encode(meta))
+        fields = ("run_id", "position", "start", "plan_sha256", "profile_revision", "request_sha256")
+        (tmp_path / f"{i:03}.attempt.json").write_bytes(paired.encode({field: meta[field] for field in fields}))
+    report, digests = audit.verify_responses(key, tmp_path, tmp_path, tmp_path)
+    assert report["server_reset_verified"] is False
+    assert set(digests) == set(range(1, 5))
+    assert all(
+        value == paired.sha256((tmp_path / f"{i:03}.response.json").read_bytes()) for i, value in digests.items()
+    )
+    if change == "retry":
+        (tmp_path / "003.retry").touch()
+    elif change == "extra":
+        (tmp_path / "005.attempt.json").touch()
+    elif change == "missing":
+        (tmp_path / "001.attempt.json").unlink()
+    else:
+        path = tmp_path / "001.meta.json"
+        meta = json.loads(path.read_bytes())
+        if change == "overlap":
+            meta["end"] = "2026-01-01T12:00:03+00:00"
+        else:
+            meta["run_id"] = "replacement"
+        path.write_bytes(paired.encode(meta))
+    with pytest.raises(ValueError):
+        audit.verify_responses(key, tmp_path, tmp_path, tmp_path)

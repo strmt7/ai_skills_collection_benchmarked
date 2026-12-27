@@ -15,8 +15,8 @@ MIN_TASKS = 2_000
 MIN_BENCHMARKS = 4
 DEVELOPMENT = ROOT / "data/muse_development_tasks.json"
 CONTENT = ROOT / "data/muse_development_content.json"
-CONTENT_SHA256 = "f2d4ae92348a7475c16d6e69941c53b693f5ff678e4f919ed67d3c413cdd98b2"
-DEVELOPMENT_SHA256 = "48c37e663233411e80353922e96f363fa6caccedbbc56d3afe52e1ff815a2938"
+CONTENT_SHA256 = "3f6e71b71001acc0c6d680e2689687a35c3edc23e5c7bea1c44ea250ed79ae52"
+DEVELOPMENT_SHA256 = "2e2f5d519908564d3b22d1f401311862f44aa5323c40b222c0d31b9d1ac4e025"
 
 # Commit before inference. Each plan digest maps to its enrollment_digest.
 ENROLLMENTS: dict[str, str] = {}

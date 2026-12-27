@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="238" viewBox="0 0 1140 238" role="img">
+<title>Muse performance by task, with and without guidance</title>
+<rect width="1140" height="238" fill="#ffffff"/>
+<g font-family="system-ui, sans-serif" fill="#152d45" font-size="15">
+<text x="22" y="33" font-size="21" font-weight="bold">Muse · installed Python guide</text>
+<text x="22" y="59">Pass rate on matched tasks</text>
+<rect x="464" y="46" width="14" height="14" fill="#405886"/>
+<text x="486" y="59">Without skills</text>
+<rect x="636" y="46" width="14" height="14" fill="#007868"/>
+<text x="658" y="59">With skill</text>
+<text x="952" y="24" text-anchor="middle" font-weight="bold">Task counts</text>
+<g text-anchor="middle" font-weight="600">
+<text x="832" y="48">Both</text>
+<text x="832" y="66">pass</text>
+<text x="912" y="48">Skill</text>
+<text x="912" y="66">only</text>
+<text x="992" y="48">Baseline</text>
+<text x="992" y="66">only</text>
+<text x="1072" y="48">Both</text>
+<text x="1072" y="66">fail</text>
+</g>
+<text x="22" y="101" font-weight="600">HumanEval+</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="82" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="107">11</text>
+<rect x="878" y="82" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="912" y="107">0</text>
+<rect x="958" y="82" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="992" y="107">0</text>
+<rect x="1038" y="82" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="1072" y="107">1</text>
+</g>
+<text x="22" y="120" fill="#536679">12 pairs · +0.00 pp</text>
+<rect x="210" y="82" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="82" width="444.58" height="17" rx="3" fill="#405886"/>
+<text x="709" y="96">91.67%</text>
+<rect x="210" y="104" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="104" width="444.58" height="17" rx="3" fill="#007868"/>
+<text x="709" y="118">91.67%</text>
+<text x="22" y="166" font-weight="600">MBPP+</text>
+<g text-anchor="middle" font-weight="600">
+<rect x="798" y="147" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="832" y="172">8</text>
+<rect x="878" y="147" width="68" height="39" rx="4" fill="#d7f3eb"/>
+<text x="912" y="172">1</text>
+<rect x="958" y="147" width="68" height="39" rx="4" fill="#f7f9fa"/>
+<text x="992" y="172">0</text>
+<rect x="1038" y="147" width="68" height="39" rx="4" fill="#edf1f4"/>
+<text x="1072" y="172">3</text>
+</g>
+<text x="22" y="185" fill="#536679">12 pairs · +8.33 pp</text>
+<rect x="210" y="147" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="147" width="323.33" height="17" rx="3" fill="#405886"/>
+<text x="709" y="161">66.67%</text>
+<rect x="210" y="169" width="485" height="17" rx="3" fill="#edf1f4"/>
+<rect x="210" y="169" width="363.75" height="17" rx="3" fill="#007868"/>
+<text x="709" y="183">75.00%</text>
+<text x="22" y="224">Publisher extraction · Base and additional tests required · Development sample</text>
+</g>
+</svg>

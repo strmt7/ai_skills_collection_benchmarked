@@ -25,13 +25,17 @@ The complete replacement after a restart
 missed its advancement rule. The first two questions may have been
 seen before. Keep the guide experimental. Avoid further tuning on either year.
 
-The 140 charted pairs and all repository repair studies are development
-evidence. None counts toward the
+The [original chart](skill-effectiveness.md) contains 140 pairs.
+Only 24 received text matching a portable guide. A separate
+[installed Python study](../artifacts/research/2026-12-27/muse-python-transfer/README.md)
+assigned the installed guide on 24 new tasks. HumanEval+ tied at
+11/12. MBPP+ rose from 8/12 to 9/12. One additional pass qualifies
+this version for a larger development comparison only. Keep the
+package fixed, reserve fresh tasks and test discovery separately.
+
+Neither sample nor any repository repair study counts toward the
 [final benchmark requirement](muse-benchmarks.md#final-benchmark-coverage).
-The [delivery audit](skill-effectiveness.md) found that 24 charted
-pairs used text matching a portable maintained guide. None exercised
-installed discovery. Prioritize a verified package on fresh tasks and
-measure discovery separately.
+
 The [SWE-bench Multilingual controls](../artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md#can-a-real-repair-be-graded)
 reserved 27 repositories. One of three development environments reproduced
 the expected failure and passed every test after the publisher repair.
@@ -184,6 +188,15 @@ reward. Develop these checks in the shared runner so individual skill packages
 cannot silently repair submissions or change the scoring rules.
 
 ## Current position
+
+At [1a775a53](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1a775a53cca98aad1520cf370e5a2e2a6c0d44fd),
+seven of ten push workflows passed, including
+[offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52170727998).
+[pip-audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52170727979),
+[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52170727955)
+and [CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52170727951)
+failed. Windows baseline discovery and native fuzzing did not run on
+that push. Their earlier failures remain open.
 
 At [4e1fbddb](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/4e1fbddbe4abdc0a5cd83b05211303cf4e3c6d60),
 11 of 16 push workflows passed. [Windows backend validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576618/job/161311584983)

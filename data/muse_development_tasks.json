@@ -93,7 +93,19 @@
     "HumanEval/110",
     "HumanEval/74",
     "HumanEval/22",
-    "HumanEval/94"
+    "HumanEval/94",
+    "HumanEval/147",
+    "HumanEval/30",
+    "HumanEval/136",
+    "HumanEval/25",
+    "HumanEval/73",
+    "HumanEval/148",
+    "HumanEval/52",
+    "HumanEval/151",
+    "HumanEval/19",
+    "HumanEval/122",
+    "HumanEval/70",
+    "HumanEval/46"
   ],
   "ifeval": [
     "1069",
@@ -149,7 +161,19 @@
     "Mbpp/265",
     "Mbpp/439",
     "Mbpp/629",
-    "Mbpp/424"
+    "Mbpp/424",
+    "Mbpp/785",
+    "Mbpp/611",
+    "Mbpp/278",
+    "Mbpp/296",
+    "Mbpp/19",
+    "Mbpp/255",
+    "Mbpp/305",
+    "Mbpp/612",
+    "Mbpp/64",
+    "Mbpp/91",
+    "Mbpp/272",
+    "Mbpp/240"
   ],
   "swe-bench": [
     "apache__lucene-11760",

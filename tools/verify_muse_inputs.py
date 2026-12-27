@@ -17,6 +17,7 @@ from _trial_report_cli import REPORT_ERRORS, ReportParser
 
 # Each digest covers the ordered [condition, SHA-256(user text)] rows from the frozen requests.
 EXPECTED = {
+    "python-transfer": "b9e9addd67fa30e9c3457042be158fed79bd836d81622e39718cbb0d2d77eb37",
     "python": "48f35f88e1111d99640ea11c16b87b5d72e6bad59b801b2b0115b6eef9e1dc83",
     "reasoning": "8c4402bc5e3936a74ffbdd657b9e7e89f68b0f237d6dae4c1544d6ec807a45ef",
     "ifeval": "c79a17d1077965669ac58a3da78b84eea21975aa31042ee074575f3e0c760fbc",
@@ -30,10 +31,18 @@ PYTHON_SOURCE = "9eed3a7defd688f8933a85a76fde53b3845ce9a7"
 def inputs(study: str, assets: Path) -> tuple[list[tuple[str, bool]], bytes]:
     """Reconstruct messages and check the same rows against the development inventory."""
     reserved = development_tasks()
-    if study == "python":
-        guide = coding.historical_guide({"source": PYTHON_SOURCE, "skill": coding.SKILL})
-        problems = coding.problems(assets)
-        expected = [task for pair in zip(reserved["humaneval"], reserved["mbpp"], strict=True) for task in pair]
+    if study in ("python", "python-transfer"):
+        followup = study == "python-transfer"
+        guide = (
+            coding.installed_guide()
+            if followup
+            else coding.historical_guide({"source": PYTHON_SOURCE, "skill": coding.SKILL})
+        )
+        problems = coding.transfer_tasks(assets) if followup else coding.problems(assets)
+        window = slice(coding.COHORT_SIZE, None) if followup else slice(coding.COHORT_SIZE)
+        expected = [
+            task for pair in zip(reserved["humaneval"][window], reserved["mbpp"][window], strict=True) for task in pair
+        ]
         if list(problems) != expected:
             raise ValueError("Unexpected coding tasks")
         rows = problems.values()

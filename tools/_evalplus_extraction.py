@@ -18,11 +18,13 @@ PARSERS = {
 EXTRACTOR = Path(__file__).with_name("_evalplus_extract_worker.py")
 
 
-def extract(assets: Path, runtime: Path, output: Path, entries: list[dict[str, str]]) -> list[dict[str, Any]]:
+def extract(
+    assets: Path, runtime: Path, output: Path, entries: list[dict[str, str]], *, followup: bool = False
+) -> list[dict[str, Any]]:
     """Process a bounded batch of task IDs and complete module replies, preserving order."""
     if not isinstance(entries, list) or not 1 <= len(entries) <= 72:
         raise ValueError("Invalid batch size")
-    tasks = problems(assets)
+    tasks = problems(assets, followup=followup)
     batch = []
     for row in entries:
         if not isinstance(row, dict) or set(row) != {"task_id", "solution"} or not isinstance(row["solution"], str):

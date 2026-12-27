@@ -29,6 +29,9 @@ ARMS = ("default", "karpathy", "collection")
 ORDERS = tuple(permutations(ARMS))
 SEQUENCES = re.compile(r"\b(?:lists?|tuples?|sequences?|arrays?|iterables?)\b", re.IGNORECASE)
 STATUSES = ("pass", "fail", "timeout")
+COHORT_SIZE = 12
+# The publisher caps the solution process at 4 GiB. The controller and reference data share the container.
+TRANSFER_MEMORY_BYTES = 6 * 1024**3
 
 
 def read_pin(path: Path, expected: str) -> bytes:
@@ -40,20 +43,22 @@ def read_pin(path: Path, expected: str) -> bytes:
     return raw
 
 
-def select(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def select(rows: list[dict[str, Any]], *, followup: bool = False) -> list[dict[str, Any]]:
     """Rank by ID alone after filtering the prompt, independently of any solution or outcome."""
     eligible = [row for row in rows if SEQUENCES.search(row["prompt"])]
-    if len(eligible) < 12 or len({row["task_id"] for row in rows}) != len(rows):
+    start = COHORT_SIZE if followup else 0
+    stop = start + COHORT_SIZE
+    if len(eligible) < stop or len({row["task_id"] for row in rows}) != len(rows):
         raise ValueError("Incomplete or ambiguous task frame")
-    return sorted(eligible, key=lambda row: sha256(("python-sequences-v1/" + row["task_id"]).encode()))[:12]
+    return sorted(eligible, key=lambda row: sha256(("python-sequences-v1/" + row["task_id"]).encode()))[start:stop]
 
 
-def problems(assets: Path) -> dict[str, dict[str, Any]]:
+def problems(assets: Path, *, followup: bool = False) -> dict[str, dict[str, Any]]:
     """Keep benchmark data private to the controller. Alternate the two datasets."""
     groups = []
     for name, digest in DATASETS.items():
         raw = gzip.decompress(read_pin(assets / name, digest))
-        groups.append(select([json.loads(line) for line in raw.splitlines()]))
+        groups.append(select([json.loads(line) for line in raw.splitlines()], followup=followup))
     return {row["task_id"]: row for pair in zip(*groups, strict=True) for row in pair}
 
 
@@ -87,9 +92,11 @@ def check_grade(result: Any, problem: dict[str, Any]) -> None:
             raise ValueError("Incomplete evaluator result")
 
 
-def grade(assets: Path, runtime: Path, output: Path, task_id: str, solution: bytes | None) -> dict[str, Any]:
+def grade(
+    assets: Path, runtime: Path, output: Path, task_id: str, solution: bytes | None, *, followup: bool = False
+) -> dict[str, Any]:
     """Run a single unedited module. None requests a publisher reference control only."""
-    task = problems(assets)[task_id]
+    task = problems(assets, followup=followup)[task_id]
     files = {name: read_pin(assets / name, digest) for name, digest in WHEELS.items()}
     files["worker.py"] = WORKER.read_bytes()
     files["problem.json"] = json.dumps(task).encode()
@@ -109,7 +116,11 @@ def grade(assets: Path, runtime: Path, output: Path, task_id: str, solution: byt
         client,
         output / "lease.json",
         seconds=245,
-        resources=LeaseResources(memory_bytes=2 * 1024**3, tmpfs_bytes=384 * 1024**2, executable_workspace=True),
+        resources=LeaseResources(
+            memory_bytes=TRANSFER_MEMORY_BYTES if followup else 2 * 1024**3,
+            tmpfs_bytes=384 * 1024**2,
+            executable_workspace=True,
+        ),
     )
     try:
         identity = lease.create()

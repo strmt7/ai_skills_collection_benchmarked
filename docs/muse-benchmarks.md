@@ -37,9 +37,15 @@ lost one pass. The [second guide](../artifacts/research/2026-12-26/muse-ifeval-f
 gained one and lost one on a different set of prompts. Compare the bars
 within a row. The two IFEval rows do not rank the guides against each other.
 
-Only 24 of the 140 charted pairs tested text matching a portable
+Only 24 of the 140 pairs in the chart above tested text matching a portable
 maintained guide. Each guided request included the text directly. None exercised
 installation or discovery. See the [delivery audit](skill-effectiveness.md).
+
+**Installed Python guide.** On [24 different tasks](../artifacts/research/2026-12-27/muse-python-transfer/README.md),
+HumanEval+ tied at 91.67% (11/12). MBPP+ rose from 66.67% (8/12)
+to 75.00% (9/12). The one additional pass merits a larger study.
+The controller supplied the installed guide directly. Discovery and
+the effect of changing the delivery format remain untested here.
 
 On [one SWE-bench Multilingual issue](../artifacts/research/2026-12-27/muse-repair/README.md)
 neither condition solved the problem. Without guidance the replacement
@@ -69,6 +75,8 @@ The study cannot establish a gain.
 To recheck the chart and see all four paired outcomes, run
 `python tools/muse_scorecard.py --all-studies --check --json`.
 The original six-row report remains available without `--all-studies`.
+Use `python tools/muse_scorecard.py --python-transfer --check --json`
+for the [separate Python chart](../artifacts/research/2026-12-27/muse-python-transfer/comparison.svg).
 
 ## How to read the comparison
 
@@ -355,7 +363,7 @@ to propose a general change, state what could go wrong and test that
 mechanism independently. Use a fresh population for the next comparison.
 Once a result informs an edit, its tasks cannot confirm that edit.
 The [development inventory](../data/muse_development_tasks.json) excludes
-264 publisher IDs at registration and again when verifying results. See
+288 publisher IDs at registration and again when verifying results. See
 [how the inventory was reconstructed](../artifacts/research/2026-12-27/muse-exposure/README.md)
 for ID conventions and limits. Extend it before using new development
 tasks. Reserve a fresh population for confirmation.
@@ -527,6 +535,7 @@ Use separate asset directories for GSM8K and AIME.
 
 ```powershell
 python tools/verify_muse_inputs.py --study python --assets $pythonAssets --json
+python tools/verify_muse_inputs.py --study python-transfer --assets $pythonAssets --json
 python tools/verify_muse_inputs.py --study reasoning --assets $reasoningAssets --json
 python tools/verify_muse_inputs.py --study ifeval --assets $ifevalAssets --json
 python tools/verify_muse_inputs.py --study ifeval-followup --assets $ifevalAssets --json

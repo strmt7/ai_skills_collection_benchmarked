@@ -1,9 +1,11 @@
 # Which tasks are unavailable for final evaluation?
 
 The [inventory](../../../../data/muse_development_tasks.json) contains
-264 distinct publisher identities. They include 140 tasks from six
-[development comparisons](../../../../docs/muse-benchmarks.md) and the
-entire 124-task SWE-bench Multilingual development group. This count
+288 distinct publisher identities. The original 264 comprised 140 tasks
+from six [development comparisons](../../../../docs/muse-benchmarks.md)
+and the entire 124-task SWE-bench Multilingual development group. The
+[installed Python comparison](../muse-python-transfer/README.md)
+reserves 24 more tasks. This count
 includes unused tasks. It measures neither attempts nor successes.
 
 The [registration check](../../../../tools/_confirmation.py) rejects
@@ -13,8 +15,8 @@ when a task is translated, given extra tests or presented differently.
 
 | Namespace | ID convention | Excluded |
 |---|---|---:|
-| `humaneval` | Full publisher task ID, including `HumanEval/` | 12 |
-| `mbpp` | Full task ID in the pinned source, including `Mbpp/` | 12 |
+| `humaneval` | Full publisher task ID, including `HumanEval/` | 24 |
+| `mbpp` | Full task ID in the pinned source, including `Mbpp/` | 24 |
 | `gsm8k` | `test.jsonl/` and zero-based row | 4 |
 | `bbh` | Task JSON filename, slash and zero-based example index | 12 |
 | `ifeval` | Original record key in decimal | 40 |
@@ -24,7 +26,7 @@ when a task is translated, given extra tests or presented differently.
 ## Check the selection
 
 For the first six namespaces, [reconstruct the public inputs](../../../../docs/muse-benchmarks.md#verify-the-tasks-without-a-model)
-with `tools/verify_muse_inputs.py` for `python`, `reasoning`, `ifeval`,
+with `tools/verify_muse_inputs.py` for `python`, `python-transfer`, `reasoning`, `ifeval`,
 `ifeval-followup`, `aime25` and `aime26`. Each check reads pinned
 publisher files and verifies IDs, messages and assignment order.
 For AIME, IDs start at zero in the 2025 source and one in the corrected

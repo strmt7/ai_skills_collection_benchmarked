@@ -219,3 +219,207 @@ def test_refuse_wrong_request_before_grading() -> None:
     for position in (0, 1, 49):
         with pytest.raises(ValueError):
             m.grade_slot(Namespace(position=position, request_sha256="a" * 64), plan)
+
+
+def test_rank_windows_preserve_the_original_cohort_and_exclude_it_from_transfer() -> None:
+    from _evalplus_pilot import select
+
+    rows = [{"task_id": f"Mbpp/{i}", "prompt": f"Return list {i}"} for i in range(32)]
+    expected = sorted(rows, key=lambda row: m.sha256(("python-sequences-v1/" + row["task_id"]).encode()))
+    rows.append({"task_id": "extra", "prompt": "integer", "canonical_solution": "list"})
+    assert select(rows) == expected[:12]
+    assert select(rows[::-1], followup=True) == expected[12:24]
+    with pytest.raises(ValueError):
+        select(rows[:23], followup=True)
+
+
+def test_installed_transfer_cannot_use_another_source_or_silently_switch_to_pilot(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    folder = tmp_path / "study"
+    selected = cohort()
+    exposed = {key + "-prior": dict(item, prompt="old " + key) for key, item in selected.items()}
+    monkeypatch.setattr(m, "WHEELS", {})
+    monkeypatch.setattr(m, "PARSERS", {})
+    monkeypatch.setattr(m, "installed_guide", lambda: GUIDE)
+    monkeypatch.setattr(m, "problems", lambda _, *, followup=False: selected if followup else exposed)
+    monkeypatch.setattr(
+        m,
+        "development_tasks",
+        lambda: {
+            name.lower(): [key for group in (exposed, selected) for key in group if key.startswith(name)]
+            for name in ("HumanEval", "Mbpp")
+        },
+    )
+    with pytest.raises(ValueError):
+        m.freeze(tmp_path, SOURCE, folder, MODEL, followup=True)
+    assert not folder.exists()
+    digest = m.freeze(tmp_path, m.TRANSFER_SOURCE, folder, MODEL, followup=True)["plan_sha256"]
+    plan, tasks = m.verify_plan(tmp_path, folder, digest)
+    assert tasks == selected and plan["scope"] == m.TRANSFER_SCOPE
+    assert plan["manifest_sha256"] == m.TRANSFER_MANIFEST
+    assert len(plan["schedule"]) == 48
+    for row in plan["schedule"]:
+        data = (folder / f"{row['position']:03}.request.json").read_bytes()
+        assert b"private reference" not in data and b"old " not in data
+        assert (GUIDE in data) == (row["condition"] == "collection")
+    plan["scope"] = "public_exposed_development"
+    raw = m.encode(plan)
+    (folder / "plan.json").write_bytes(raw)
+    with pytest.raises(ValueError):
+        m.verify_plan(tmp_path, folder, m.sha256(raw))
+
+
+@pytest.mark.parametrize("change", ["previous", "repeat", "substitution"])
+def test_transfer_rejects_repeated_or_unregistered_prompts(change: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    selected = cohort()
+    original = {key + "-prior": dict(value, prompt="old " + key) for key, value in selected.items()}
+    groups = {
+        name.lower(): [key for group in (original, selected) for key in group if key.startswith(name)]
+        for name in ("HumanEval", "Mbpp")
+    }
+    if change == "previous":
+        selected["Mbpp/0"]["prompt"] = original["HumanEval/2-prior"]["prompt"]
+    elif change == "repeat":
+        selected["Mbpp/0"]["prompt"] = selected["HumanEval/0"]["prompt"]
+    else:
+        groups["mbpp"][-1] = "Mbpp/other"
+    monkeypatch.setattr(m, "problems", lambda _, *, followup=False: selected if followup else original)
+    monkeypatch.setattr(m, "development_tasks", lambda: groups)
+    with pytest.raises(ValueError):
+        m.transfer_tasks(Path("unused"))
+
+
+def test_transfer_screen_requires_both_datasets_and_both_deliveries() -> None:
+    plan, _ = m.campaign(cohort(), SOURCE, GUIDE, MODEL)
+    results = {i: observation(plan, i, False) for i in range(1, 49)}
+
+    def passes() -> bool:
+        return m.advances(m.summarize(plan, cohort(), results))
+
+    assert not passes()
+    results[2] = observation(plan, 2, True)
+    assert passes()
+    results[4] = observation(plan, 4, True)
+    assert not passes()
+    results[4]["extracted"] = observation(plan, 4, False)["extracted"]
+    assert not passes()
+    del results[4]
+    assert not passes()
+
+
+def test_transfer_requires_every_response_before_any_grade(monkeypatch: pytest.MonkeyPatch) -> None:
+    import audit_muse_isolation as isolation
+
+    plan, _ = m.campaign(cohort(), SOURCE, GUIDE, MODEL)
+    flags = Namespace(responses=None, assets=None, directory=None)
+    assert m.audited_transcripts(flags, plan) == {}
+    plan["scope"] = m.TRANSFER_SCOPE
+    with pytest.raises(ValueError):
+        m.audited_transcripts(flags, plan)
+    header = {"plan_sha256": m.sha256(m.encode(plan))}
+    values = {n: m.sha256(str(n).encode()) for n in range(1, 49)}
+    flags.responses = Path("unused")
+    monkeypatch.setattr(isolation, "verify_responses", lambda *a: (header, values))
+    assert m.audited_transcripts(flags, plan) == values
+    flags.position = 1
+    flags.request_sha256 = plan["schedule"][0]["request_sha256"]
+    flags.response_sha256 = values[2]
+    with pytest.raises(ValueError, match="Unaudited"):
+        m.grade_slot(flags, plan, values)
+    del values[48]
+    with pytest.raises(ValueError, match="Incomplete"):
+        m.audited_transcripts(flags, plan)
+
+
+@pytest.mark.parametrize("changed", [None, "answer", "identity", "result", "cleaned", "allocation"])
+def test_summary_uses_the_audited_response_and_both_native_receipts(tmp_path: Path, changed: str | None) -> None:
+    transcript = m.encode(response())
+    original, meta = m.completion(transcript)
+    cleaned = b"pass\n"
+    record: dict[str, Any] = dict(meta)
+    for name, payload in (("raw", original), ("extracted", cleaned)):
+        target = tmp_path / name
+        target.mkdir()
+        record[name] = {"solution_sha256": m.sha256(payload), "result": "fixture"}
+        (target / "grade.json").write_bytes(m.encode(record[name]))
+    (tmp_path / "extraction").mkdir()
+    candidate = tmp_path / "extraction/01.py"
+    candidate.write_bytes(cleaned)
+    if changed is None:
+        m.check_submission(tmp_path, record, transcript)
+        return
+    if changed == "answer":
+        record["raw"]["solution_sha256"] = m.sha256(cleaned)
+    elif changed == "identity":
+        record["transcript_sha256"] = "a" * 64
+    elif changed == "result":
+        record["extracted"]["result"] = "other"
+    elif changed == "allocation":
+        (tmp_path / "raw/grade.json").write_bytes(b" " * 8193)
+    else:
+        candidate.write_bytes(original)
+    with pytest.raises(ValueError):
+        m.check_submission(tmp_path, record, transcript)
+
+
+@pytest.mark.parametrize("interrupt", [False, True])
+def test_serial_transfer_audits_once_but_rechecks_each_payload(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, interrupt: bool, capsys: pytest.CaptureFixture[str]
+) -> None:
+    plan, _ = m.campaign(cohort(), SOURCE, GUIDE, MODEL)
+    plan["scope"] = m.TRANSFER_SCOPE
+    digest = m.sha256(m.encode(plan))
+    destination = tmp_path / ".venv" / "results"
+    args = [
+        "--assets",
+        str(tmp_path),
+        "--directory",
+        str(tmp_path),
+        "grade-transfer",
+        "--plan-sha256",
+        digest,
+        "--results",
+        str(destination),
+        "--responses",
+        str(tmp_path),
+        "--runtime",
+        "unused",
+    ]
+    hashes = {}
+    for n in range(1, 49):
+        raw = m.encode(dict(response(), id=str(n)))
+        hashes[n] = m.sha256(raw)
+        (tmp_path / f"{n:03}.response.json").write_bytes(raw)
+    calls = []
+
+    def audit_once(flags, expected):
+        calls.append("audit")
+        assert expected == plan and flags.responses == tmp_path
+        return hashes
+
+    def grade(assets, runtime, output, task, reply, *, followup):
+        assert followup and reply == b"answer" and task == plan["schedule"][int(output.name) - 1]["task_id"]
+        calls.append(output.name)
+        if interrupt and output.name == "001":
+            (tmp_path / "002.response.json").write_bytes(b"changed")
+        return {}, {}
+
+    monkeypatch.setattr(m, "ROOT", tmp_path)
+    monkeypatch.setattr(m, "verify_plan", lambda *a: (plan, cohort()))
+    monkeypatch.setattr(m, "audited_transcripts", audit_once)
+    monkeypatch.setattr(m, "grade_reply", grade)
+    index = destination / "receipts.json"
+    assert m.main(args) == int(interrupt)
+    report = json.loads(capsys.readouterr().out)
+    if interrupt:
+        assert calls == ["audit", "001"] and not index.exists()
+        assert (destination / "001/receipt.json").is_file()
+        return
+    assert calls == ["audit", *[f"{n:03}" for n in range(1, 49)]]
+    assert report["graded"] == 48 and report["receipts_sha256"] == m.sha256(index.read_bytes())
+    assert json.loads(index.read_bytes()) == {
+        str(n): m.sha256((destination / f"{n:03}/receipt.json").read_bytes()) for n in range(1, 49)
+    }
+    assert m.main(args) == 1
+    assert report["receipts_sha256"] == m.sha256(index.read_bytes())

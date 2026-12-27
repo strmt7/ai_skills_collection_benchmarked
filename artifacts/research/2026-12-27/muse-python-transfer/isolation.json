@@ -1,0 +1,33 @@
+{
+  "study": "python-transfer",
+  "requests": 48,
+  "messages_sha256": "b9e9addd67fa30e9c3457042be158fed79bd836d81622e39718cbb0d2d77eb37",
+  "plan_sha256": "98791f56f429e8fdb9716487fdf7a9254cc9ebc975fa0ecec8bd1148e50947a4",
+  "readiness_cached_tokens": 0,
+  "paired_prompt_token_deltas": {
+    "464": 24
+  },
+  "cached_tokens_histogram": {
+    "default": {
+      "138": 13,
+      "161": 4,
+      "0": 7
+    },
+    "collection": {
+      "138": 18,
+      "625": 5,
+      "626": 1
+    }
+  },
+  "after_other_condition": {
+    "default": {
+      "138": 12,
+      "0": 5
+    },
+    "collection": {
+      "138": 18
+    }
+  },
+  "server_reset_verified": false,
+  "records_sha256": "849bf7d85d6cf970cdcfd565fd8eb3ac440d4cfc4548a92f2aeda424f214aada"
+}

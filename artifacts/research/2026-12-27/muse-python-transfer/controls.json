@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "scope": "preparation_only",
+  "model_invocations": 0,
+  "source": "1a775a53cca98aad1520cf370e5a2e2a6c0d44fd",
+  "initial_method_sha256": "098c185744a7c6da9c95a126c8bd5e7fb16ff136439f994dab5ccd1305ed259c",
+  "installed": {
+    "source": "1a775a53cca98aad1520cf370e5a2e2a6c0d44fd",
+    "manifest_sha256": "262a8a5c16e00b389b0c81e46eb4abfdf6363281af6ca50bb1d514900da27b2f",
+    "entry": {
+      "name": "python-ordered-work",
+      "wrapper_sha256": "e3c9a182899ee815d11a51a211ebc479ecb902dd2b1a3ff32ae21a1b826ec22d",
+      "guide_sha256": "afc01c855d042e02f8656a2b16acae46cc06de558d2b879a869b73797e32ae47"
+    },
+    "delivery_sha256": "8828667f109221c6a818a16b9629771885076d54380862750ad279aa77f6885c"
+  },
+  "primary": "publisher_extracted_base_and_plus",
+  "secondary": "raw_base_and_plus",
+  "messages_sha256": "b9e9addd67fa30e9c3457042be158fed79bd836d81622e39718cbb0d2d77eb37",
+  "plan_sha256": "98791f56f429e8fdb9716487fdf7a9254cc9ebc975fa0ecec8bd1148e50947a4",
+  "sources": {
+    "HumanEvalPlus.jsonl.gz": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "MbppPlus.jsonl.gz": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"
+  },
+  "workers": {
+    "_evalplus_extract_worker.py": "d37f67bf6039939e5ce32224fb079b711c48cb9c5c6c0b4b350b6e9206d2f2d1",
+    "_evalplus_worker.py": "1ce12245030fc046c13e3249dfb0138c165a608742e1bb2851678e5655f79833"
+  },
+  "order_sha256": "9814c8c39c90437af3f9cb87ff686386cbd1eeaed76f99075fabfc62d485e269",
+  "old_limit_bytes": 2147483648,
+  "old_completed_pairs_of_controls": 11,
+  "old_reference_memory_failure_at_position": 12,
+  "evaluator_memory_bytes": 6442450944,
+  "qualified": {
+    "frame": {
+      "HumanEval": {
+        "tasks": 12,
+        "base": 82,
+        "plus": 7836
+      },
+      "Mbpp": {
+        "tasks": 12,
+        "base": 37,
+        "plus": 1316
+      }
+    },
+    "reference_passed_both": 24,
+    "invalid_failed_both": 24,
+    "control_records_sha256": "f80eae88cbf722baef4eed262a79dff85a612cd51286ac281e0f3003ec00765d"
+  },
+  "closed_containers": 77
+}

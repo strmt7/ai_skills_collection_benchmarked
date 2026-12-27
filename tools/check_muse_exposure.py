@@ -43,8 +43,9 @@ def collect(args: argparse.Namespace) -> dict[str, dict[str, str]]:
             raise ValueError("Invalid task identity or content")
         target[key] = sha256(content.encode())
 
-    for key, problem in problems(args.evalplus).items():
-        add(key.split("/")[0].lower(), key, problem["prompt"])
+    for followup in (False, True):
+        for key, problem in problems(args.evalplus, followup=followup).items():
+            add(key.split("/")[0].lower(), key, problem["prompt"])
     for group in reasoning.select(args.reasoning):
         for key, text, _ in group:
             add("gsm8k" if key.startswith("test.jsonl/") else "bbh", key, text)

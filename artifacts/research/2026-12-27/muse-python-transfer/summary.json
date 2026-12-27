@@ -1,0 +1,193 @@
+{
+  "scope": "installed_python_development",
+  "model": "Muse",
+  "plan_sha256": "98791f56f429e8fdb9716487fdf7a9254cc9ebc975fa0ecec8bd1148e50947a4",
+  "complete": true,
+  "datasets": {
+    "HumanEval": {
+      "arms": {
+        "default": {
+          "assigned": 12,
+          "measured": 12,
+          "truncated": 0,
+          "prompt_tokens": 3562,
+          "generated_tokens": 15096
+        },
+        "collection": {
+          "assigned": 12,
+          "measured": 12,
+          "truncated": 0,
+          "prompt_tokens": 9130,
+          "generated_tokens": 15400
+        }
+      },
+      "metrics": {
+        "extracted": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 12,
+          "unresolved": 0,
+          "default": 11,
+          "collection": 11,
+          "measured_pairs": 12,
+          "percent": {
+            "default": 91.67,
+            "collection": 91.67
+          },
+          "delta_pp": 0.0,
+          "possible_full_delta_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "extracted_base": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 12,
+          "unresolved": 0,
+          "default": 12,
+          "collection": 12,
+          "measured_pairs": 12,
+          "percent": {
+            "default": 100.0,
+            "collection": 100.0
+          },
+          "delta_pp": 0.0,
+          "possible_full_delta_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 12,
+          "unresolved": 0,
+          "default": 11,
+          "collection": 11,
+          "measured_pairs": 12,
+          "percent": {
+            "default": 91.67,
+            "collection": 91.67
+          },
+          "delta_pp": 0.0,
+          "possible_full_delta_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_base": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 12,
+          "unresolved": 0,
+          "default": 12,
+          "collection": 12,
+          "measured_pairs": 12,
+          "percent": {
+            "default": 100.0,
+            "collection": 100.0
+          },
+          "delta_pp": 0.0,
+          "possible_full_delta_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "Mbpp": {
+      "arms": {
+        "default": {
+          "assigned": 12,
+          "measured": 12,
+          "truncated": 0,
+          "prompt_tokens": 2672,
+          "generated_tokens": 10050
+        },
+        "collection": {
+          "assigned": 12,
+          "measured": 12,
+          "truncated": 0,
+          "prompt_tokens": 8240,
+          "generated_tokens": 15218
+        }
+      },
+      "metrics": {
+        "extracted": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 11,
+          "unresolved": 0,
+          "default": 8,
+          "collection": 9,
+          "measured_pairs": 12,
+          "percent": {
+            "default": 66.67,
+            "collection": 75.0
+          },
+          "delta_pp": 8.33,
+          "possible_full_delta_pp": [
+            8.33,
+            8.33
+          ]
+        },
+        "extracted_base": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 11,
+          "unresolved": 0,
+          "default": 11,
+          "collection": 12,
+          "measured_pairs": 12,
+          "percent": {
+            "default": 91.67,
+            "collection": 100.0
+          },
+          "delta_pp": 8.33,
+          "possible_full_delta_pp": [
+            8.33,
+            8.33
+          ]
+        },
+        "raw": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 11,
+          "unresolved": 0,
+          "default": 8,
+          "collection": 9,
+          "measured_pairs": 12,
+          "percent": {
+            "default": 66.67,
+            "collection": 75.0
+          },
+          "delta_pp": 8.33,
+          "possible_full_delta_pp": [
+            8.33,
+            8.33
+          ]
+        },
+        "raw_base": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 11,
+          "unresolved": 0,
+          "default": 11,
+          "collection": 12,
+          "measured_pairs": 12,
+          "percent": {
+            "default": 91.67,
+            "collection": 100.0
+          },
+          "delta_pp": 8.33,
+          "possible_full_delta_pp": [
+            8.33,
+            8.33
+          ]
+        }
+      }
+    }
+  },
+  "advance_to_larger_development_study": true
+}

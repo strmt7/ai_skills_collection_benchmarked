@@ -4,13 +4,30 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import tarfile
+import tempfile
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
+import package_skills
+from _confirmation import development_tasks
 from _evalplus_extraction import EXTRACTOR, PARSERS, extract
-from _evalplus_pilot import DATASETS, IMAGE, ROOT, WHEELS, WORKER, grade, problems, read_pin, sha256
+from _evalplus_pilot import (
+    COHORT_SIZE,
+    DATASETS,
+    IMAGE,
+    ROOT,
+    TRANSFER_MEMORY_BYTES,
+    WHEELS,
+    WORKER,
+    grade,
+    problems,
+    read_pin,
+    sha256,
+)
+from _muse_installed import guides
 from _muse_pair import ARMS, MAX_TOKENS, compare, completion, encode, options, read_model, save
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
@@ -18,6 +35,9 @@ from _windows_appcontainer import checked_path
 from evalplus_pilot import historical_guide, outcome, require_digest
 
 SKILL = "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md"
+TRANSFER_SOURCE = "1a775a53cca98aad1520cf370e5a2e2a6c0d44fd"
+TRANSFER_MANIFEST = "262a8a5c16e00b389b0c81e46eb4abfdf6363281af6ca50bb1d514900da27b2f"
+TRANSFER_SCOPE = "installed_python_development"
 PREFIX = (
     "Implement the requested Python function in a complete module, including necessary imports. "
     "Return only Python source, without markdown or explanation.\n\n"
@@ -50,7 +70,7 @@ def campaign(tasks: dict[str, Any], source: str, guide: bytes, model: str) -> tu
             schedule.append(
                 {"position": len(requests), "task_id": task, "condition": arm, "request_sha256": sha256(raw)}
             )
-    if positions != {"HumanEval": 12, "Mbpp": 12}:
+    if positions != {"HumanEval": COHORT_SIZE, "Mbpp": COHORT_SIZE}:
         raise ValueError("Incomplete public development cohort")
     plan = {
         "schema_version": 1,
@@ -71,12 +91,55 @@ def campaign(tasks: dict[str, Any], source: str, guide: bytes, model: str) -> tu
     return plan, requests
 
 
-def freeze(assets: Path, source: str, directory: Path, model: str) -> dict[str, Any]:
+def installed_guide() -> bytes:
+    """Rebuild and verify the frozen single-guide installation independently of the working tree."""
+    with tempfile.TemporaryDirectory() as tmp:
+        package, installed = Path(tmp) / "python.zip", Path(tmp) / "python"
+        package_skills.assemble(ROOT, TRANSFER_SOURCE, [SKILL], package, maintained=True)
+        package_skills.extract(package, installed)
+        (guide,) = guides(package, installed, ROOT, TRANSFER_MANIFEST).values()
+        return guide.delivery().encode()
+
+
+def transfer_tasks(assets: Path) -> dict[str, Any]:
+    """Bind the second rank window to the development register before producing any requests."""
+    original = problems(assets)
+    selected = problems(assets, followup=True)
+    registered = development_tasks()
+    for name in ("HumanEval", "Mbpp"):
+        ordered = [key for group in (original, selected) for key in group if key.startswith(name + "/")]
+        if len(ordered) != 2 * COHORT_SIZE or ordered != registered[name.lower()]:
+            raise ValueError("Unexpected transfer allocation")
+    prompts = {row["prompt"] for row in selected.values()}
+    if len(prompts) != len(selected) or any(row["prompt"] in prompts for row in original.values()):
+        raise ValueError("Repeated development prompt")
+    return selected
+
+
+def prepare(
+    assets: Path, source: str, model: str, followup: bool
+) -> tuple[dict[str, Any], list[bytes], dict[str, Any]]:
+    if followup:
+        if source != TRANSFER_SOURCE:
+            raise ValueError("Unexpected transfer revision")
+        guide = installed_guide()
+        tasks = transfer_tasks(assets)
+    else:
+        guide = historical_guide({"source": source, "skill": SKILL})
+        tasks = problems(assets)
+    plan, requests = campaign(tasks, source, guide, model)
+    if followup:
+        plan.update(
+            scope=TRANSFER_SCOPE, manifest_sha256=TRANSFER_MANIFEST, evaluator_memory_bytes=TRANSFER_MEMORY_BYTES
+        )
+    return plan, requests, tasks
+
+
+def freeze(assets: Path, source: str, directory: Path, model: str, *, followup: bool = False) -> dict[str, Any]:
     """Write all requests before the first generation, without sending or revealing their contents."""
     for name, digest in (WHEELS | PARSERS).items():
         read_pin(assets / name, digest)
-    guide = historical_guide({"source": source, "skill": SKILL})
-    plan, requests = campaign(problems(assets), source, guide, model)
+    plan, requests, _ = prepare(assets, source, model, followup)
     return save(plan, requests, directory)
 
 
@@ -85,9 +148,9 @@ def verify_plan(assets: Path, directory: Path, digest: str) -> tuple[dict[str, A
     folder = checked_path(directory)
     raw = read_pin(checked_path(folder / "plan.json"), digest)
     plan = strict_json(raw)
-    tasks = problems(assets)
-    guide = historical_guide({"source": plan["source"], "skill": SKILL})
-    expected, requests = campaign(tasks, plan["source"], guide, plan["options"]["model"])
+    expected, requests, tasks = prepare(
+        assets, plan["source"], plan["options"]["model"], plan["scope"] == TRANSFER_SCOPE
+    )
     if encode(expected) != raw:
         raise ValueError("Plan differs from the declared study")
     for position, body in enumerate(requests, 1):
@@ -96,33 +159,100 @@ def verify_plan(assets: Path, directory: Path, digest: str) -> tuple[dict[str, A
 
 
 def grade_reply(
-    assets: Path, runtime: Path, output: Path, task: str, reply: bytes
+    assets: Path, runtime: Path, output: Path, task: str, reply: bytes, *, followup: bool = False
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Apply identical delivery rules in both conditions. Never select the better of two scores."""
     extracted = output / "extraction"
-    records = extract(assets, runtime, extracted, [{"task_id": task, "solution": reply.decode()}])
+    records = extract(assets, runtime, extracted, [{"task_id": task, "solution": reply.decode()}], followup=followup)
     cleaned = read_pin(extracted / "01.py", records[0]["solution_sha256"])
-    raw = grade(assets, runtime, output / "raw", task, reply)
-    published = raw if reply == cleaned else grade(assets, runtime, output / "extracted", task, cleaned)
+    raw = grade(assets, runtime, output / "raw", task, reply, followup=followup)
+    published = (
+        raw if reply == cleaned else grade(assets, runtime, output / "extracted", task, cleaned, followup=followup)
+    )
     return raw, published
 
 
-def grade_slot(args: argparse.Namespace, plan: dict[str, Any]) -> dict[str, Any]:
+def audited_transcripts(args: argparse.Namespace, plan: dict[str, Any]) -> dict[int, str]:
+    """Withhold transfer grading until the entire serial run matches the predeclared study."""
+    if plan["scope"] != TRANSFER_SCOPE:
+        if args.responses is not None:
+            raise ValueError("Unexpected transfer records for the original study")
+        return {}
+    if args.responses is None:
+        raise ValueError("All transfer responses are required")
+    from audit_muse_isolation import verify_responses
+
+    report, hashes = verify_responses("python-transfer", args.assets, args.directory, args.responses)
+    if report["plan_sha256"] != sha256(encode(plan)) or set(hashes) != set(range(1, len(plan["schedule"]) + 1)):
+        raise ValueError("Incomplete or unrelated response set")
+    return hashes
+
+
+def check_submission(output: Path, record: dict[str, Any], transcript: bytes) -> None:
+    """Bind the two publisher results to the audited answer and its actual extraction."""
+    reply, metadata = completion(transcript)
+    if any(record[key] != value for key, value in metadata.items()):
+        raise ValueError("Completion metadata mismatch")
+    original, edited = record["raw"], record["extracted"]
+    cleaned = read_pin(checked_path(output / "extraction/01.py"), edited["solution_sha256"])
+    if original["solution_sha256"] != sha256(reply):
+        raise ValueError("Raw submission mismatch")
+    for path, evidence in (("raw", original), ("raw" if reply == cleaned else "extracted", edited)):
+        with checked_path(output / path / "grade.json").open("rb") as stream:
+            raw = stream.read(8193)
+        if len(raw) > 8192:
+            raise ValueError("Excessive native evidence")
+        expected = strict_json(raw)
+        if encode(expected) != encode(evidence):
+            raise ValueError("Native evidence mismatch")
+
+
+def grade_slot(args: argparse.Namespace, plan: dict[str, Any], audited: dict[int, str] | None = None) -> dict[str, Any]:
     if not 1 <= args.position <= len(plan["schedule"]):
         raise ValueError("Position outside schedule")
     slot = plan["schedule"][args.position - 1]
     if slot["request_sha256"] != args.request_sha256:
         raise ValueError("Sent request differs from assignment")
+    if plan["scope"] == TRANSFER_SCOPE and (not audited or args.response_sha256 != audited[args.position]):
+        raise ValueError("Unaudited transfer response")
     reply, metadata = completion(read_pin(checked_path(args.response), args.response_sha256))
     output = checked_path(args.results / f"{args.position:03d}")
     if not output.is_relative_to(ROOT / ".venv"):
         raise ValueError("Use a private grading directory")
     output.mkdir(parents=True)
-    raw, published = grade_reply(args.assets, args.runtime, output, slot["task_id"], reply)
+    raw, published = grade_reply(
+        args.assets, args.runtime, output, slot["task_id"], reply, followup=plan["scope"] == TRANSFER_SCOPE
+    )
     record = {"plan_sha256": args.plan_sha256, **slot, **metadata, "raw": raw, "extracted": published}
     data = encode(record)
     (output / "receipt.json").write_bytes(data)
     return {"position": args.position, "receipt_sha256": sha256(data)}
+
+
+def grade_transfer(args: argparse.Namespace, plan: dict[str, Any], audited: dict[int, str]) -> dict[str, Any]:
+    """Reuse one complete audit for a serial batch. Each grade reads the pinned response again."""
+    if plan["scope"] != TRANSFER_SCOPE or set(audited) != set(range(1, len(plan["schedule"]) + 1)):
+        raise ValueError("Incomplete transfer audit")
+    root = checked_path(args.results)
+    if not root.is_relative_to(ROOT / ".venv"):
+        raise ValueError("Use a private grading directory")
+    root.mkdir(parents=True)
+    index: dict[str, str] = {}
+    for slot in plan["schedule"]:
+        n = slot["position"]
+        item = argparse.Namespace(
+            **vars(args),
+            position=n,
+            response=args.responses / f"{n:03d}.response.json",
+            response_sha256=audited[n],
+            request_sha256=slot["request_sha256"],
+        )
+        result = grade_slot(item, plan, audited)
+        index[str(n)] = result["receipt_sha256"]
+    body = encode(index)
+    with (root / "receipts.json").open("xb") as stream:
+        stream.write(body)
+    return {"graded": len(index), "receipts_sha256": sha256(body)}
 
 
 def scores(record: dict[str, Any], task: dict[str, Any]) -> dict[str, bool]:
@@ -192,13 +322,29 @@ def summarize(plan: dict[str, Any], tasks: dict[str, Any], hits: dict[int, dict[
         }
     if len(seen) != len(hits):
         raise ValueError("Unassigned evidence")
-    return {
+    report = {
         "scope": plan["scope"],
         "model": "Muse",
         "plan_sha256": digest,
         "complete": len(seen) == len(plan["schedule"]),
         "datasets": datasets,
     }
+
+    if plan["scope"] == TRANSFER_SCOPE:
+        report["advance_to_larger_development_study"] = advances(report)
+    return report
+
+
+def advances(report: dict[str, Any]) -> bool:
+    """Screen only complete paired studies. Require a net primary gain without a raw regression in either dataset."""
+    rows = [report["datasets"][key]["metrics"] for key in ("HumanEval", "Mbpp")]
+    if not report["complete"] or any(
+        row[kind]["measured_pairs"] != COHORT_SIZE or row[kind]["losses"] > row[kind]["wins"]
+        for row in rows
+        for kind in ("extracted", "raw")
+    ):
+        return False
+    return any(row["extracted"]["wins"] > row["extracted"]["losses"] for row in rows)
 
 
 def scorecard(report: dict[str, Any]) -> str:
@@ -241,18 +387,30 @@ def build_parser() -> argparse.ArgumentParser:
     modes = parser.add_subparsers(dest="action", required=True)
     prepare = modes.add_parser("freeze")
     prepare.add_argument("--model-file", type=Path, required=True, help="Private file with the approved model ID")
+    prepare.add_argument(
+        "--installed-transfer",
+        action="store_true",
+        help="Use the frozen installed entrypoint on the second rank window",
+    )
     prepare.add_argument("--source", required=True, help="Published skill commit")
-    for action in ("grade", "summarize"):
+    for action in ("grade", "grade-transfer", "summarize"):
         mode = modes.add_parser(action)
         mode.add_argument("--plan-sha256", required=True)
+        mode.add_argument(
+            "--responses",
+            type=Path,
+            required=action == "grade-transfer",
+            help="Complete private run including readiness, required for installed transfer",
+        )
         mode.add_argument("--results", required=True, type=Path)
+        if action in ("grade", "grade-transfer"):
+            mode.add_argument("--runtime", required=True, type=Path)
         if action == "grade":
             mode.add_argument("--position", type=int, required=True)
-            mode.add_argument("--runtime", required=True, type=Path)
             mode.add_argument("--response", required=True, type=Path)
             mode.add_argument("--response-sha256", required=True)
             mode.add_argument("--request-sha256", required=True)
-        else:
+        elif action == "summarize":
             mode.add_argument("--markdown", action="store_true", help="Render the aggregate scorecard")
             mode.add_argument(
                 "--receipts", required=True, type=Path, help="JSON object mapping positions to receipt hashes"
@@ -264,11 +422,16 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         if args.action == "freeze":
-            result = freeze(args.assets, args.source, args.directory, read_model(args.model_file))
+            result = freeze(
+                args.assets, args.source, args.directory, read_model(args.model_file), followup=args.installed_transfer
+            )
         else:
             plan, tasks = verify_plan(args.assets, args.directory, args.plan_sha256)
-            if args.action == "grade":
-                result = grade_slot(args, plan)
+            audited = audited_transcripts(args, plan)
+            if args.action == "grade-transfer":
+                result = grade_transfer(args, plan, audited)
+            elif args.action == "grade":
+                result = grade_slot(args, plan, audited)
             else:
                 with checked_path(args.receipts).open("rb") as stream:
                     data = stream.read(8193)
@@ -281,11 +444,15 @@ def main(argv: list[str] | None = None) -> int:
                     int(n): strict_json(read_pin(checked_path(args.results / f"{int(n):03d}/receipt.json"), digest))
                     for n, digest in hashes.items()
                 }
+                if audited:
+                    for n, record in hits.items():
+                        transcript = read_pin(checked_path(args.responses / f"{n:03d}.response.json"), audited[n])
+                        check_submission(args.results / f"{n:03d}", record, transcript)
                 result = summarize(plan, tasks, hits)
                 if args.markdown:
                     print(scorecard(result))
                     return 0
-    except (*REPORT_ERRORS, RuntimeError, tarfile.TarError):
+    except (*REPORT_ERRORS, RuntimeError, subprocess.SubprocessError, tarfile.TarError):
         print(json.dumps({"ok": False, "error": f"Muse EvalPlus {args.action} failed"}))
         return 1
     print(json.dumps({"ok": True, **result}, indent=2))

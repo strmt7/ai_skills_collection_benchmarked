@@ -10,11 +10,13 @@ from pathlib import Path
 from typing import Any
 
 import muse_aime as aime
+import muse_evalplus as coding
 import muse_ifeval as writing
 from _muse_pair import ARMS, MAX_TOKENS, Pair, compare, encode, sha256
 from _paired_randomization import balanced_test
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
+from audit_muse_isolation import EXPECTED, PLANS
 from muse_reasoning import NAMES, SAMPLE
 
 REPORT = Path(__file__).resolve().parents[1] / "artifacts/research/2026-12-26/muse-pairs"
@@ -37,6 +39,7 @@ OVERVIEW = writing.ROOT / "docs/muse-comparison.svg"
 AIME26_REPORT = REPORT.parent.parent / "2026-12-27/muse-aime26"
 AIME_PLAN = "1a59dcb831d191900d32b97ec6fb0cf8486897dd03c517934e1fed9ec3a2eae0"
 AIME26_PLAN = "41ab3218230fc72d136c597a17625cb09eb5de4bf1ea1c8aeebffb679c934457"
+TRANSFER = AIME26_REPORT.parent / "muse-python-transfer"
 HEADER = "family,pair,condition,pass,base,raw_plus,raw_base,truncated,prompt_tokens,generated_tokens,elapsed_ms"
 
 
@@ -57,16 +60,18 @@ def number(value: str, minimum: int, maximum: int) -> int:
     return int(value)
 
 
-def measure(raw: bytes) -> dict[str, Any]:
+def measure(raw: bytes, *, python_only: bool = False) -> dict[str, Any]:
     """Accept only a complete paired export. Pending work belongs in the private progress report."""
     rows = csv.reader(io.StringIO(raw.decode()), strict=True)
     if next(rows, []) != HEADER.split(","):
         raise ValueError("Unknown schema")
-    groups: dict[str, dict[int, Pair]] = {f: {} for f in FAMILIES}
+    families = FAMILIES[:2] if python_only else FAMILIES
+    groups: dict[str, dict[int, Pair]] = {f: {} for f in families}
     usage = {
-        f: {arm: dict(truncated=0, prompt_tokens=0, generated_tokens=0, elapsed_ms=0) for arm in ARMS} for f in FAMILIES
+        f: {arm: dict(truncated=0, prompt_tokens=0, generated_tokens=0, elapsed_ms=0) for arm in ARMS} for f in families
     }
-    for values, (name, i, arm) in zip(rows, schedule(), strict=True):
+    assigned = (slot for slot in schedule() if slot[0] in groups)
+    for values, (name, i, arm) in zip(rows, assigned, strict=True):
         if len(values) != 11 or values[:3] != [name, str(i), arm]:
             raise ValueError("Unexpected assignment")
         scores = {"primary": bool(number(values[3], 0, 1))}
@@ -235,6 +240,11 @@ def all_studies() -> dict[str, Any]:
         data[name] = writing_report(REPORT.parent / folder / "grades.json", cohort, digest)
     data["AIME 2025"] = math_report(REPORT.parent / "muse-aime" / "grades.json")
     data["AIME 2026"] = math_report(AIME26_REPORT / "grades.json", study="aime26")
+    return with_outcomes(data)
+
+
+def with_outcomes(data: dict[str, Any]) -> dict[str, Any]:
+    """Recover mutually exclusive paired counts, preserving the original denominators."""
     for entry in data.values():
         score = entry["metrics"]["primary"]
         n = score["measured_pairs"]
@@ -248,6 +258,59 @@ def all_studies() -> dict[str, Any]:
             "both_fail": score["ties"] - both,
         }
     return data
+
+
+def transfer_study() -> dict[str, Any]:
+    """Reconcile each anonymous Python pair with both native result columns and the audited study."""
+    review = strict_json((TRANSFER / "review.json").read_bytes())
+    raw = (TRANSFER / "measurements.csv").read_bytes()
+    check = (TRANSFER / "isolation.json").read_bytes()
+    audit = strict_json(check)
+    controls = strict_json((TRANSFER / "controls.json").read_bytes())
+    if (
+        review["public_measurements_sha256"] != sha256(raw)
+        or review["isolation_sha256"] != sha256(check)
+        or audit["study"] != "python-transfer"
+        or audit["requests"] != 48
+        or audit["plan_sha256"] != PLANS["python-transfer"]
+        or controls["plan_sha256"] != audit["plan_sha256"]
+        or audit["messages_sha256"] != EXPECTED["python-transfer"]
+        or controls["messages_sha256"] != audit["messages_sha256"]
+        or audit["server_reset_verified"] is not False
+        or audit["records_sha256"] != review["records_sha256"]
+    ):
+        raise ValueError("Unbound transfer records")
+    data = measure(raw, python_only=True)
+    datasets = {}
+    for family, key in zip(FAMILIES[:2], ("HumanEval", "Mbpp"), strict=True):
+        metrics = data[family]["metrics"]
+        datasets[key] = {
+            "arms": {
+                arm: {
+                    "assigned": coding.COHORT_SIZE,
+                    "measured": coding.COHORT_SIZE,
+                    **{k: v for k, v in values.items() if k != "elapsed_ms"},
+                }
+                for arm, values in data[family]["arms"].items()
+            },
+            "metrics": {
+                "extracted": metrics["primary"],
+                "extracted_base": metrics["base"],
+                "raw": metrics["raw_plus"],
+                "raw_base": metrics["raw_base"],
+            },
+        }
+    result: dict[str, Any] = {
+        "scope": coding.TRANSFER_SCOPE,
+        "model": "Muse",
+        "plan_sha256": audit["plan_sha256"],
+        "complete": True,
+        "datasets": datasets,
+    }
+    result["advance_to_larger_development_study"] = coding.advances(result)
+    if encode(result) != encode(strict_json((TRANSFER / "summary.json").read_bytes())):
+        raise ValueError("Transfer scores differ from measured pairs")
+    return with_outcomes(data)
 
 
 # Counts, left to right. Preserve the historical chart for the original six families.
@@ -277,27 +340,32 @@ def chart(report: dict[str, Any]) -> bytes:
     """Fixed 0–100 scale and labels for both conditions. No embedded scripts or external assets."""
     height = 108 + 65 * len(report)
     has_aime = "AIME 2025" in report
-    canvas = 1140 if has_aime else 840
-    subtitle = "Pass rate on matched tasks" if has_aime else "Share correct on matched tasks"
+    counts = all("outcomes" in item for item in report.values())
+    transfer = counts and tuple(report) == FAMILIES[:2]
+    canvas = 1140 if counts else 840
+    subtitle = "Pass rate on matched tasks" if counts else "Share correct on matched tasks"
     footer = (
         "AIME uses exact match. Formatting may explain the AIME 2025 increase. One reply per condition."
         if has_aime
         else "One answer per condition · Separate task sets · No overall index"
     )
+    label = "Muse · installed Python guide" if transfer else "Muse · public development sample"
+    if transfer:
+        footer = "Publisher extraction · Base and additional tests required · Development sample"
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{canvas}" height="{height}" '
         f'viewBox="0 0 {canvas} {height}" role="img">',
         "<title>Muse performance by task, with and without guidance</title>",
         f'<rect width="{canvas}" height="{height}" fill="#ffffff"/>',
         '<g font-family="system-ui, sans-serif" fill="#152d45" font-size="15">',
-        '<text x="22" y="33" font-size="21" font-weight="bold">Muse · public development sample</text>',
+        f'<text x="22" y="33" font-size="21" font-weight="bold">{label}</text>',
         f'<text x="22" y="59">{subtitle}</text>',
         '<rect x="464" y="46" width="14" height="14" fill="#405886"/>',
         '<text x="486" y="59">Without skills</text>',
         '<rect x="636" y="46" width="14" height="14" fill="#007868"/>',
         '<text x="658" y="59">With skill</text>',
     ]
-    if has_aime:
+    if counts:
         out.append('<text x="952" y="24" text-anchor="middle" font-weight="bold">Task counts</text>')
         out.extend(outcome_cells())
     for i, (name, entry) in enumerate(report.items()):
@@ -305,7 +373,7 @@ def chart(report: dict[str, Any]) -> bytes:
         y = 82 + i * 65
         out.append(f'<text x="22" y="{y + 19}" font-weight="600">{name}</text>')
         detail = f"{row['measured_pairs']} pairs"
-        if has_aime:
+        if counts:
             out.extend(outcome_cells(entry["outcomes"], y))
             detail += f" · {row['delta_pp']:+.2f} pp"
         out.append(f'<text x="22" y="{y + 38}" fill="#536679">{detail}</text>')
@@ -330,15 +398,23 @@ def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify the committed chart without rewriting it")
     parser.add_argument("--json", action="store_true", help="Include every metric and token count")
-    parser.add_argument("--all-studies", action="store_true", help="Build the combined chart with separate task scores")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--all-studies", action="store_true", help="Build the original direct guidance chart")
+    selection.add_argument(
+        "--python-transfer", action="store_true", help="Verify the separate installed Python comparison"
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    target = OVERVIEW if args.all_studies else REPORT / "comparison.svg"
     try:
-        data = all_studies() if args.all_studies else original_studies()
+        if args.python_transfer:
+            data, target = transfer_study(), TRANSFER / "comparison.svg"
+        elif args.all_studies:
+            data, target = all_studies(), OVERVIEW
+        else:
+            data, target = original_studies(), REPORT / "comparison.svg"
         payload = chart(data)
         if args.check:
             if target.read_bytes() != payload:

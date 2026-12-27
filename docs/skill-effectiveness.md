@@ -1,6 +1,6 @@
 # Why have the guides shown little benefit?
 
-**The current trials show mostly ties.** Of ten [charted development
+**The current trials show mostly ties.** Of the ten original [development
 rows](muse-benchmarks.md), eight tied, one improved and one declined.
 These rows vary in difficulty, sample size and scoring. They share guides.
 A count of rows cannot estimate an average effect, much less the
@@ -37,7 +37,7 @@ are outside this comparison. Identical instruction text alone does not
 make two packages interchangeable. They may ship different resources.
 
 The [replay](../artifacts/research/2026-12-27/muse-delivery/delivery.json)
-connects each of the 140 charted pairs to the exact guide bytes.
+connects each of the original 140 pairs to the exact guide bytes.
 
 - **24/140** used text identical to a portable maintained guide. This
   was one [Python guide](../included/improved/skills/python-ordered-work/SKILL.md).
@@ -51,6 +51,30 @@ connects each of the 140 charted pairs to the exact guide bytes.
   opened the installed wrapper or fetched a support file in these runs.
   The [repair protocol](muse-navigation.md) separately lets the model
   request production sources. It still assigns the guide directly.
+
+### Did installation close the gap?
+
+A [separate Python study](../artifacts/research/2026-12-27/muse-python-transfer/README.md)
+provided the installed entrypoint and linked instructions on 24 new
+tasks. Nineteen passed without guidance. Four others passed the original
+tests in both conditions but failed additional tests in both. The
+remaining task passed only with guidance. Extraction and truncation
+explain none of these differences.
+
+The study narrowed the delivery gap. It still supplied one guide
+automatically. A prompt mentioning a list or tuple can qualify even
+if the task needs no special handling of order, duplicates or streams.
+The guide asks for a caller and test that a standalone prompt may lack.
+Neither issue proves a cause of failure. Keep this version fixed for
+a larger comparison. Measure discovery separately and check whether
+the environment supports the actions the guide recommends.
+
+[BigCodeBench](https://arxiv.org/abs/2406.15877) offers a different
+test of transfer through Python tasks that combine multiple library
+calls. Before using it, fix the prompt variant, check dependencies
+and verify reference solutions and negative controls. Publish its
+results separately. The [benchmark inventory](recognized-skill-benchmarks.md)
+distinguishes the full set from the overlapping Hard subset.
 
 ### Can the agent act on the advice?
 
@@ -247,7 +271,7 @@ hypotheses and keep their numbers separate from local outcomes.
 
 | Question | Evidence and consequence |
 |---|---|
-| Can guidance help? | [SkillsBench](https://arxiv.org/abs/2602.12670) reports a 16.6 percentage point average gain with curated skills. [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) found no statistically significant effect for 92 of 98 skills. The latter derives requirements from each skill. Neither result predicts the effect of browsing this catalog. |
+| Can guidance help? | [SkillsBench paper, revision 4](https://arxiv.org/abs/2602.12670v4) reports a 16.6 percentage point average gain across 18 model and harness combinations with curated skills. [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) found no statistically significant effect for 92 of 98 skills. The latter derives requirements from each skill. Neither result predicts the effect of browsing this catalog. |
 | Does discovery matter? | [Skill usage in the wild](https://arxiv.org/abs/2604.04323) reports weaker gains under realistic retrieval. [SkillRouter](https://arxiv.org/abs/2603.22455) finds useful evidence in skill bodies. [Demystifying Agent Skills](https://arxiv.org/abs/2608.14036) distinguishes selection from actual use. Record all three steps. |
 | What should ranking consider? | [Downstream utility](https://arxiv.org/abs/2610.08875) found that support for operations required by a task mattered beyond topical relevance. Separate what the task needs from what the agent can do. Verify the effect in the target application. |
 | Does efficiency imply a better result? | [Coding agent experiments](https://arxiv.org/abs/2609.30725) found that the cost effects of extra retrieval and generated procedures varied across configurations. Keep token counts and repeated work as diagnostics. Judge quality on the submitted artifact. |

@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "1a775a53cca98aad1520cf370e5a2e2a6c0d44fd",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-exposure/README.md",
+      "sha256": "79537491da358652da81330b88310babec413e1e651fc3ac5a3c897d24d88806"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-python-transfer/README.md",
+      "sha256": "fae29cd418f31a1cb6c5103d54072b9a7eba7b212763893e7c90223d9c571634"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-python-transfer/comparison.svg",
+      "sha256": "dab6a7bc1b0948e3f8483b6a5b46393bf7f81bf6286916b793cf3f49048da65f"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-python-transfer/controls.json",
+      "sha256": "e73c2dddebeaec3d5a7da0b42f8c47553faf719f5c3fa5e9856483c1ae635278"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-python-transfer/isolation.json",
+      "sha256": "fb945bae5b0a7faad31e057ae5bcd44a434ab15f68712b23f0b5fad9b3a7e12c"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-python-transfer/measurements.csv",
+      "sha256": "3d2491ba53684bc40828f612ff98168a7e4f0ff2df6fd38dc32d2af8c3a88e43"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-python-transfer/summary.json",
+      "sha256": "605a7427e668331895423834a0b7149ae0b12c7d7b8a86f6abbaa586a27916fa"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-python-transfer/README.md",
+      "sha256": "098c185744a7c6da9c95a126c8bd5e7fb16ff136439f994dab5ccd1305ed259c"
+    },
+    {
+      "path": "data/muse_development_content.json",
+      "sha256": "3f6e71b71001acc0c6d680e2689687a35c3edc23e5c7bea1c44ea250ed79ae52"
+    },
+    {
+      "path": "data/muse_development_tasks.json",
+      "sha256": "2e2f5d519908564d3b22d1f401311862f44aa5323c40b222c0d31b9d1ac4e025"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "6bb00a0bc2ed888461a7af6c9b7a15bdea4beb8bd223bffe401553542e3c7ab6"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "98999e5551f723f4036f0249c1a9e34433d2a79d4c7642eaf9c9d3bc5a92bfff"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "f2f648a3ce3cc0191d7938320275235cbad297753b1b367e390ad6b3be4f1686"
+    },
+    {
+      "path": "tests/test_audit_muse_isolation.py",
+      "sha256": "1a9e6baf1f1abb286b001ae497b83f8b2990de2abc112c6d9c8d9e652bf0f48b"
+    },
+    {
+      "path": "tests/test_check_muse_exposure.py",
+      "sha256": "ad0e302fe0557079649508730e3b1e9dd4cec8b1c488bb1bfb0527855ed4cb09"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "105ad055e81b7684f8fed6b498ea6acc8f94da23a43627ac234a9bf829e5a299"
+    },
+    {
+      "path": "tests/test_evalplus_pilot.py",
+      "sha256": "6dbbf488f085ac91818c3f5487feb6c17347a3930900689641fc1c02cd6c928a"
+    },
+    {
+      "path": "tests/test_muse_evalplus.py",
+      "sha256": "fb93b9ce3d657ad1f8af011a787f9f1b28265a3bb2b31b36d71a5e2721ad1a43"
+    },
+    {
+      "path": "tests/test_muse_scorecard.py",
+      "sha256": "136034086a11432ceb5cfd0064ab9826218cffa1e8c61dcfb90267e251766769"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "f161db64addaf6062fec61fe4824f53c24df8aec402d67c2a361b31e3bcd3ee5"
+    },
+    {
+      "path": "tools/_evalplus_extraction.py",
+      "sha256": "8d974f0ea64c607d96f1b2631dee33311c32aff203c169de162a93e6e3033091"
+    },
+    {
+      "path": "tools/_evalplus_pilot.py",
+      "sha256": "4ac819010ed8a3b6a6d2f57d87f0edad1325b83122454ef313bcf2e890b3f615"
+    },
+    {
+      "path": "tools/audit_muse_isolation.py",
+      "sha256": "03289a85c649f9dff59751cc23f9ebde0dc36eaf1df780eb3155d910c6fd81db"
+    },
+    {
+      "path": "tools/check_muse_exposure.py",
+      "sha256": "b907d472e5c78695b5993d3fb3274f5baefe8fcc618b1ab5fe329b7c5e308b14"
+    },
+    {
+      "path": "tools/muse_evalplus.py",
+      "sha256": "d23b7e951682532acff9e4e5f7f3d2794d8b323eb7c613a0ea1c623816f8ba4c"
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "7d8f3582137490adec3ab346492b805b626598830495b547a7e7f04285e58719"
+    },
+    {
+      "path": "tools/verify_muse_inputs.py",
+      "sha256": "bc1c70c5c230b3e14bd5a4b0ea4c8a04e5e6aab291ac880b5bbc18403a776c51"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 49,
+  "scope": "Installed Python guide on a second development sample. One unscored control and 48 scored replies. No discovery, confirmation or release claim.",
+  "checks": [
+    "Reserved the next 12 eligible tasks in each dataset. Rebuilt 288 development prompt fingerprints. Verified both generations of Python inputs on Windows and Linux. Replayed all 48 original Python grades without changing the historical reports.",
+    "Qualified all 24 reference and invalid submissions at the same container limit before inference. Preserved the failed lower-limit control separately. Kept publisher test cases and time limits unchanged.",
+    "Checked one serial deployment, every attempt, unique response identifiers and two cache counters. Responses were collected before grading. No proof of server-side erasure.",
+    "Bound raw answers, extracted modules, native results and transcript hashes to the assignment. Checked grader memory settings, process cleanup and container closure. Recomputed the public summary and chart from anonymous measurements.",
+    "Rechecked chart and documentation dependencies. Linux passed 338 with 0 skipped. Windows passed 338 with 0 skipped. These tests overlap the affected suite.",
+    "Affected tests on Linux and Windows. Linux 1258 passed. Windows 1256 passed with two platform skips. Verified Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "public_measurements_sha256": "3d2491ba53684bc40828f612ff98168a7e4f0ff2df6fd38dc32d2af8c3a88e43",
+  "isolation_sha256": "fb945bae5b0a7faad31e057ae5bcd44a434ab15f68712b23f0b5fad9b3a7e12c",
+  "records_sha256": "849bf7d85d6cf970cdcfd565fd8eb3ac440d4cfc4548a92f2aeda424f214aada",
+  "grading_index_sha256": "aa429da19ce63f1f28360515acfbd11f1ee7b6d7e54dc2fec4057985108ca234",
+  "grading_containers_closed": 102,
+  "extraction_changes": 6,
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://github.com/evalplus/evalplus",
+      "native_result_sha256": "871f99def6cbfb0f2ef892eb6b9c8ba6b4d6698483f201e4e5516ddd876f60cb"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2305.01210",
+      "native_result_sha256": "b3d3582d809e0bde5da69a10c0526981a67142236aa41abf10691d1a175dca25"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2403.07974",
+      "native_result_sha256": "e954df880e417fbc9267c5468139cebae67f136ef80dd5fc176abff021ddf57d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2602.12670",
+      "native_result_sha256": "a9e3e31b6b4daf0760dea18164fa9cb01abf8852cffe4a546f683807879f3668"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2406.15877",
+      "native_result_sha256": "4665d8567567c42d9d129dfa121cf952b962dc14e780176b890b59b5e9b7f25e"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/muse_evalplus.py",
+      "sha256": "d23b7e951682532acff9e4e5f7f3d2794d8b323eb7c613a0ea1c623816f8ba4c",
+      "first_line": 95,
+      "last_line": 258
+    },
+    {
+      "path": "tools/audit_muse_isolation.py",
+      "sha256": "03289a85c649f9dff59751cc23f9ebde0dc36eaf1df780eb3155d910c6fd81db",
+      "first_line": 29,
+      "last_line": 132
+    },
+    {
+      "path": "tools/audit_muse_isolation.py",
+      "sha256": "03289a85c649f9dff59751cc23f9ebde0dc36eaf1df780eb3155d910c6fd81db",
+      "first_line": 161,
+      "last_line": 221
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "7d8f3582137490adec3ab346492b805b626598830495b547a7e7f04285e58719",
+      "first_line": 262,
+      "last_line": 310
+    }
+  ],
+  "plan_sha256": "98791f56f429e8fdb9716487fdf7a9254cc9ebc975fa0ecec8bd1148e50947a4"
+}

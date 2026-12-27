@@ -17,8 +17,8 @@ def inventory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, list
         "aime": ["2025/0", "2026/1"],
         "bbh": ["group/3"],
         "gsm8k": ["test.jsonl/10"],
-        "humaneval": ["HumanEval/0"],
-        "mbpp": ["Mbpp/8"],
+        "humaneval": ["HumanEval/0", "HumanEval/1"],
+        "mbpp": ["Mbpp/8", "Mbpp/9"],
         "ifeval": ["1", "2"],
         "swe-bench": ["issue-2", "issue-1"],
     }
@@ -26,7 +26,11 @@ def inventory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, list
     monkeypatch.setattr(
         exposure,
         "problems",
-        lambda path: {"HumanEval/0": {"prompt": "hello\n", "test": "absent"}, "Mbpp/8": {"prompt": "another"}},
+        lambda path, *, followup: (
+            {"HumanEval/1": {"prompt": "new"}, "Mbpp/9": {"prompt": "newer"}}
+            if followup
+            else {"HumanEval/0": {"prompt": "hello\n", "test": "absent"}, "Mbpp/8": {"prompt": "another"}}
+        ),
     )
     monkeypatch.setattr(
         exposure.reasoning, "select", lambda path: [[("group/3", "row", "answer")], [("test.jsonl/10", "word", "key")]]
@@ -62,12 +66,14 @@ def test_hash_exact_task_before_instruction_or_answer(
     args = cli() + ["--json"]
     output = args + ["--output", str(exposure.REGISTRY)]
     assert exposure.main(output) == 0
-    assert json.loads(capsys.readouterr().out)["tasks"] == 10
+    assert json.loads(capsys.readouterr().out)["tasks"] == 12
     assert exposure.main(output) == 1
     assert exposure.main(args + ["--check"]) == 0
     data = json.loads(exposure.REGISTRY.read_bytes())
     assert {family: list(entries) for family, entries in data.items()} == inventory
     assert data["humaneval"]["HumanEval/0"] == exposure.sha256(b"hello\n")
+    assert data["humaneval"]["HumanEval/1"] == exposure.sha256(b"new")
+    assert data["mbpp"]["Mbpp/9"] == exposure.sha256(b"newer")
     assert data["gsm8k"]["test.jsonl/10"] == exposure.sha256(b"word")
     assert data["swe-bench"]["issue-2"] == exposure.sha256(b"second")
     assert b"answer" not in exposure.REGISTRY.read_bytes()

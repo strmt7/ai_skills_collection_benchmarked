@@ -304,3 +304,63 @@ def test_math_table_matches_public_pairs() -> None:
     for i, truncated in enumerate(data["truncated_in_assignment_order"]):
         if truncated:
             assert pairs[i // 2] == [False, False]
+
+
+def test_installed_python_results_are_separate_and_reproducible() -> None:
+    report = cards.transfer_study()
+    assert tuple(report) == cards.FAMILIES[:2]
+    assert cards.main(["--python-transfer", "--check", "--json"]) == 0
+    assert sum(row["metrics"]["primary"]["measured_pairs"] for row in report.values()) == 24
+    svg = ET.fromstring((cards.TRANSFER / "comparison.svg").read_bytes())
+    labels = [node.text for node in svg.iter("{http://www.w3.org/2000/svg}text")]
+    assert "Task counts" in labels and "Muse · installed Python guide" in labels
+    assert [int(label) for label in labels if label and label.isdecimal()] == [
+        row["outcomes"][k] for row in report.values() for k in ("both_pass", "skill_only", "baseline_only", "both_fail")
+    ]
+    for item in report.values():
+        assert set(item["metrics"]) == {"primary", "base", "raw_plus", "raw_base"}
+        assert all(m["measured_pairs"] == 12 and not m["unresolved"] for m in item["metrics"].values())
+    with pytest.raises(ValueError):
+        cards.measure((cards.TRANSFER / "measurements.csv").read_bytes())
+    with pytest.raises(ValueError):
+        cards.measure((cards.REPORT / "measurements.csv").read_bytes(), python_only=True)
+
+
+@pytest.mark.parametrize("change", ["plan", "messages", "reset", "elapsed", "raw", "primary", "decision", "run"])
+def test_reject_inconsistent_transfer_results(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, change: str) -> None:
+    for name in ("review.json", "measurements.csv", "controls.json", "isolation.json", "summary.json"):
+        (tmp_path / name).write_bytes((cards.TRANSFER / name).read_bytes())
+    monkeypatch.setattr(cards, "TRANSFER", tmp_path)
+    if change == "elapsed":
+        path = tmp_path / "measurements.csv"
+        lines = path.read_text("utf8").splitlines()
+        head, ms = lines[1].rsplit(",", 1)
+        lines[1] = f"{head},{int(ms) + 1}"
+        path.write_bytes(("\n".join(lines) + "\n").encode())
+    else:
+
+        def update(name: str, field: str, value: Any) -> None:
+            p = tmp_path / name
+            doc = json.loads(p.read_bytes())
+            doc[field] = value
+            p.write_bytes(cards.encode(doc))
+
+        if change in ("plan", "messages"):
+            update("controls.json", change + "_sha256", "1" * 64)
+        elif change == "run":
+            update("review.json", "records_sha256", "2" * 64)
+        elif change == "reset":
+            update("isolation.json", "server_reset_verified", True)
+            update("review.json", "isolation_sha256", cards.sha256((tmp_path / "isolation.json").read_bytes()))
+        else:
+            p = tmp_path / "summary.json"
+            doc = json.loads(p.read_bytes())
+            if change == "decision":
+                name = "advance_to_larger_development_study"
+                doc[name] = not doc[name]
+            else:
+                metric = "extracted" if change == "primary" else "raw"
+                doc["datasets"]["HumanEval"]["metrics"][metric]["wins"] += 1
+            p.write_bytes(cards.encode(doc))
+    assert cards.main(["--python-transfer"]) == 1
+    assert not (tmp_path / "comparison.svg").exists()
