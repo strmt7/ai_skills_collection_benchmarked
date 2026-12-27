@@ -67,8 +67,15 @@ def _terms(text: str) -> set[str]:
     return {word.lower() for word in re.findall(r"[A-Za-z_][A-Za-z_0-9]{2,}", text)}
 
 
-def select(issue: str, files: dict[str, str]) -> dict[str, list[str]]:
-    """Rank fixed windows by rare shared identifiers. Merge adjacent windows before display."""
+def spans(
+    issue: str,
+    files: dict[str, str],
+    *,
+    preferred: tuple[tuple[str, int], ...] = (),
+    limit: int | None = None,
+) -> dict[str, list[tuple[int, str]]]:
+    """Pack requested windows first, then rare shared identifiers. Merge adjacent spans."""
+    wanted = set(preferred)
     query = _terms(issue)
     windows = {}
     frequencies: Counter[str] = Counter()
@@ -78,27 +85,35 @@ def select(issue: str, files: dict[str, str]) -> dict[str, list[str]]:
             block = "".join(lines[start : start + WINDOW])
             common = query & _terms(path + "\n" + block)
             frequencies.update(common)
-            if common:
+            if common or (path, start) in wanted:
                 windows[path, start] = (block, common)
-    ranks = sorted(windows, key=lambda key: (-sum(1_000_000 // frequencies[t] for t in windows[key][1]), key))
-    left = CONTEXT_BYTES
+    ranks = sorted(
+        windows.keys() - wanted, key=lambda key: (-sum(1_000_000 // frequencies[t] for t in windows[key][1]), key)
+    )
+    left = CONTEXT_BYTES if limit is None else limit
     selected = []
-    for key in ranks:
+    for key in [*dict.fromkeys(preferred), *ranks]:
         cost = len(windows[key][0].encode()) + len(key[0]) + 32
         if cost <= left:
             selected.append(key)
             left -= cost
-    excerpts: dict[str, list[str]] = defaultdict(list)
+    excerpts: dict[str, list[tuple[int, str]]] = defaultdict(list)
     previous = None
     for path, start in sorted(selected):
         if previous == (path, start):
-            excerpts[path][-1] += windows[path, start][0]
+            first, fragment = excerpts[path][-1]
+            excerpts[path][-1] = first, fragment + windows[path, start][0]
         else:
-            excerpts[path].append(windows[path, start][0])
+            excerpts[path].append((start, windows[path, start][0]))
         previous = (path, start + WINDOW)
     if not excerpts:
         raise ValueError("No matching source under the context budget")
     return dict(excerpts)
+
+
+def select(issue: str, files: dict[str, str], *, preferred: tuple[tuple[str, int], ...] = ()) -> dict[str, list[str]]:
+    visible = spans(issue, files, preferred=preferred)
+    return {path: [text for _, text in parts] for path, parts in visible.items()}
 
 
 def prompt(issue: str, excerpts: dict[str, list[str]]) -> str:

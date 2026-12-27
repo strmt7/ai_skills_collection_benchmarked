@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "b6611994aed7ea6f8d00e7daf70bd958a36bf844",
+  "source_records": [
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+      "sha256": "26f5c105377133eff0af7c98d4a825e77bf63b5e9f590bee7bfcb1778b24371a"
+    },
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/carbon-navigation.json",
+      "sha256": "a5623b63edfd021ba1d71551b9c6fa07ebd81c3cbdccf4a3b951b4c9db872af2"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-repair-v2/plans.json",
+      "sha256": "145059db3425c2d945e72982107ec71f2e6b7787cb7d4acd2de55cb90ac72153"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "b6a77680fea9538ed54b5d5a93440083322f987ba28a1e8dde28075717bad236"
+    },
+    {
+      "path": "docs/muse-navigation.md",
+      "sha256": "1f6b89a6cba1300d0aa90922aa4a8d6c90c2d04fd7a02cc74cd1c057f4c298e7"
+    },
+    {
+      "path": "tests/test_muse_navigation.py",
+      "sha256": "1880c86a18cd6bad26026ec5c9c20b79f8484ec6acc51c1d2835c831486e9e50"
+    },
+    {
+      "path": "tests/test_muse_repair.py",
+      "sha256": "6951b7d0a81bae6b0876ec99d920ab565957b7fe4f819fdcf19ad517bba12370"
+    },
+    {
+      "path": "tools/_muse_pair.py",
+      "sha256": "85be11269a4bdedb058960e1431414e77acf31c585e36fdf6b9a1bc63ef4946b"
+    },
+    {
+      "path": "tools/_swebench_editor.py",
+      "sha256": "fd28c6e95c8b2ac5eea541fffa94161f6d1d4242cb29e63f4132a310137a83cd"
+    },
+    {
+      "path": "tools/_swebench_navigation.py",
+      "sha256": "f7740f4e8a3b1ec985a00f4b1ad76d05d12891cd26bb0614903dfbf4e4da55bd"
+    },
+    {
+      "path": "tools/muse_navigation.py",
+      "sha256": "9887d4a8ab1b2ee25f2edb4f4e846e16b2d6c539b277f0d6fb9fbcb0d40636d3"
+    },
+    {
+      "path": "tools/muse_repair.py",
+      "sha256": "b38eb09b6470e08f9e14902e2c57a0059f73727327a64ed1a8ae08c9ad99e38b"
+    },
+    {
+      "path": "tools/qualify_swebench_multilingual.py",
+      "sha256": "92831dd8ec101d480d9833c1784eab21b2bffa0cad5f17e414686f99b77ee16d"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Pre-grading protocol and environment checks for seven public SWE-bench Multilingual development tasks. Separate live collection excluded. No score.",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2405.15793",
+      "native_result_sha256": "24bbfb2f8713dde949549a0332a80a03accb01a890798815060a6b1f019814d2"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.24882",
+      "native_result_sha256": "10cee2073374e950d5591c8befe334ae56520900394187e1b296e34463bf55b5"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2610.05099",
+      "native_result_sha256": "d0abfe1c3371094b7095c588a54058843e066fa6431c64cb8ccf82a1d4fb5863"
+    }
+  ],
+  "checks": [
+    "Froze all remaining Carbon development tasks before inference. Verified fresh base archives, issue projections and digest-pinned images. The unchanged and reference passes were 304/312 and 312/312 across exactly the same named cases.",
+    "Repeated both controls and independently checked a two-file editor control for each task. All neutral edits matched the unchanged logs by case status. Verified cleanup of all 42 owned jobs in the freeze step.",
+    "Checked both trial orders with independent synthetic receipts. Confirmed inert invalid lookups and rejected swapped, altered, extra and duplicate records. Reconstructed the previous single-turn trial with identical prompt, edit and native verdict.",
+    "Rechecked 603 focused tests per platform on Windows and Linux and eight type-check configurations across 580 files."
+  ]
+}

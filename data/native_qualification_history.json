@@ -8585,6 +8585,7 @@
         "docs/muse-comparison.svg",
         "tests/test_muse_aime.py",
         "tests/test_muse_scorecard.py",
+        "tools/_muse_pair.py",
         "tools/audit_muse_isolation.py",
         "tools/muse_aime.py",
         "tools/muse_scorecard.py"
@@ -8652,6 +8653,29 @@
       },
       "superseded_sources": [
         "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-26/shared-toolchain/review.json",
+        "sha256": "a83e1382062bba8e01c7dddd4073f1638e7efd368246a91f037047506d8ef10f"
+      },
+      "superseded_sources": [
+        ".github/workflows/offline-validation.yml"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-repair/review.json",
+        "sha256": "ecb76c59f24e2b11735b8df3a916d250d9547d5768b3bfe1397b40876588995d"
+      },
+      "superseded_sources": [
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_repair.py",
+        "tools/_swebench_editor.py",
+        "tools/muse_repair.py",
+        "tools/qualify_swebench_multilingual.py"
       ]
     }
   ]

@@ -4,7 +4,7 @@ Can the current SWE-bench harness read the full test split, and what
 does it count as a fix? We checked the [original 300 tasks](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/tree/846e647b9f33c0b51b739d005d13d85493c9af09)
 with [SWE-bench 5.0.2](https://pypi.org/project/swebench/5.0.2/).
 The full-split check uses metadata and the publisher's grader. A separate
-[execution check](#can-a-real-repair-be-graded) ran three development tasks
+[execution check](#can-a-real-repair-be-graded) ran ten development tasks
 in containers. Neither check ran a model.
 
 ## What we verified
@@ -20,7 +20,7 @@ in containers. Neither check ran a model.
   A resolution on those tasks provides limited evidence about regressions.
 - All 300 container references use the mutable `:latest` tag. We recorded
   the [300 Linux/AMD64 manifests](linux-amd64.txt) separately. The other
-  297 environments still need execution checks.
+  290 environments still need execution checks.
 
 We fed synthetic test statuses for the actual case names into the native
 grader, downstream of log parsing. All 1,748 controls reproduced the
@@ -81,6 +81,15 @@ Composer could not update offline and the reference needed `psr/clock`,
 absent from the lock file. Preserve these results when investigating
 the environments. Do not remove tests or count setup failures as model losses.
 
+We then took all [seven remaining Carbon tasks](carbon-navigation.json)
+in the development group. Each had regression cases. On the unchanged
+checkouts, eight of 312 named cases failed. With the reference repairs
+all 312 passed, with no additional tests or missing cases. In a separate
+editor check, inserting a blank line in each of two files preserved all
+the original outcomes on each task. These controls qualify the
+[navigation study](../../../docs/muse-navigation.md). They measure the
+environments and editor only.
+
 ### Replay one pair of controls
 
 Use the dataset below, a Windows host and a local Linux/AMD64 Docker
@@ -99,7 +108,7 @@ $out = ".venv/research/$task-$([guid]::NewGuid())"
 uv run --no-project --python 3.14.11 --no-build --with swebench==5.0.2 python -X utf8 -B tools/qualify_swebench_multilingual.py --task $task --parquet $dataset --runtime $runtime --output $out --check --json
 ```
 
-The runner accepts only these three publisher controls. It uses no
+The runner accepts only these ten publisher tasks. It uses no
 network or host mounts inside the containers. Keep logs and machine
 identifiers private. A successful `--check` means both observations
 matched, including any failures. Inspect `observed.holds` before proceeding.

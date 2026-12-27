@@ -169,5 +169,5 @@ def test_failed_collection_cannot_reach_the_grader(
 
 def test_invalid_answer_is_not_a_publisher_result() -> None:
     client: Any = None
-    outcome = trial._trial(client, None, {}, b"No changes", {}, {}, "Muse")
+    outcome = trial.trial(client, None, {}, b"No changes", {}, {}, "Muse")
     assert outcome == {"submitted": False, "reason": "format", "native": None}

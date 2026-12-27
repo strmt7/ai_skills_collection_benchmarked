@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "b6611994aed7ea6f8d00e7daf70bd958a36bf844",
+  "source_records": [
+    {
+      "path": ".github/workflows/offline-validation.yml",
+      "sha256": "196dcc97ee493b6e1fc95b5a9533f63cc42e7a400d87de88c99baecb75c3d8d8"
+    },
+    {
+      "path": "tests/test_check_powershell_controls.py",
+      "sha256": "c4f1bdae873e3b7319f4ee3f58022c7e69a3746dcda7292f14d0a354272b8aaa"
+    },
+    {
+      "path": "tools/check_powershell_controls.py",
+      "sha256": "dc04b9b0b3055213b420236594dbc6868c381a19256e31cd32ae7369488c145f"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Windows shell launch and native exit-status controls.",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1",
+      "native_result_sha256": "22755d00ce30bee528846e4b191c31a791c4f1b14a2c7a111ed95401b71c9f91"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects",
+      "native_result_sha256": "0f02ca2319980f406860a491d191400b90d576e2410874d406997f28a50fbf3d"
+    }
+  ],
+  "checks": [
+    "Hosted Windows job 161049668021 timed out before recording the Windows PowerShell version. All six PowerShell 7 cases completed. The cause of the slow launch remains unknown.",
+    "Verified both host versions and six cases per host with the original launcher. Reused the same fixed cases, exit codes and text in three new runs. All 36 case outcomes agreed. Real forced timeouts and stderr failed on both hosts. No change to historical evidence.",
+    "Separated the 90-second bounded startup probe from the original 20-second case deadlines. Verified assignment to an owned Windows job and cleanup on each call. The hosted check must run again on the changed workflow.",
+    "Rechecked 603 focused tests per platform on Windows and Linux and eight type-check configurations across 580 files."
+  ]
+}

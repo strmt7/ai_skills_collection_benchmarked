@@ -35,6 +35,8 @@ On [one SWE-bench Multilingual issue](../artifacts/research/2026-12-27/muse-repa
 neither condition solved the problem. Without guidance the replacement
 left the code unchanged. With guidance the edit applied but failed the same
 test as the original. The chart excludes this single execution rehearsal.
+The [next repair study](muse-navigation.md) gives both conditions one
+read-only lookup round before editing on seven different issues.
 
 To recheck the chart and see all four paired outcomes, run
 `python tools/muse_scorecard.py --all-studies --check --json`.
@@ -45,7 +47,8 @@ The original six-row report remains available without `--all-studies`.
 - **Without skills** receives the task and output contract in a fresh request.
   **With a skill** receives the same request with one guide prepended. No
   conversation history, developer memory, test cases, solutions or tools are
-  attached. Examples already present in an original prompt remain intact.
+  attached to the charted trials. Examples already present in an original
+  prompt remain intact.
   We verified recorded messages and cache accounting for the [first 110
   pairs](../artifacts/research/2026-12-26/muse-isolation/README.md) and
   [30 additional pairs](../artifacts/research/2026-12-27/muse-aime26/isolation.json).

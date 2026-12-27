@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import tarfile
+from collections.abc import Callable
 from importlib import import_module
 from pathlib import Path
 from typing import Any
@@ -29,6 +30,10 @@ PLAN_SHA256 = "86eafa740d320d0b246cce9ddff5814f1885d347bb87bf37667cd491b84da9b8"
 
 
 def issue_text(dataset: Path) -> str:
+    return project_issue(dataset, TASK, BASE, ISSUE)
+
+
+def project_issue(dataset: Path, task: str, base: str, digest_issue: str) -> str:
     """The solver-side projection never selects the reference, hints, grading script or tests."""
     table = import_module("pyarrow.parquet")
     buffer = import_module("pyarrow").BufferReader
@@ -36,11 +41,11 @@ def issue_text(dataset: Path) -> str:
     (row,) = table.read_table(
         buffer(pinned(dataset, digest)),
         columns=["instance_id", "base_commit", "problem_statement"],
-        filters=[("instance_id", "=", TASK)],
+        filters=[("instance_id", "=", task)],
         use_threads=False,
     ).to_pylist()
     issue = row["problem_statement"]
-    if row["instance_id"] != TASK or row["base_commit"] != BASE or sha256(issue.encode()) != ISSUE:
+    if row["instance_id"] != task or row["base_commit"] != base or sha256(issue.encode()) != digest_issue:
         raise ValueError("Unexpected issue")
     return issue
 
@@ -101,13 +106,28 @@ def collect(
         s["request_sha256"] for s in plan["schedule"]
     ]:
         raise ValueError("Unbound requests")
-    pinned(directory / "plan.json", PLAN_SHA256)
+    answers, report = serial(directory, responses, plan, len(requests), lambda i, _: requests[i])
+    report["usage"] = dict(zip(ARMS, report["usage"], strict=True))
+    return answers, report
+
+
+def serial(
+    directory: Path,
+    responses: Path,
+    plan: dict[str, Any],
+    count: int,
+    request: Callable[[int, list[bytes]], bytes],
+) -> tuple[list[bytes], dict[str, Any]]:
+    """Reconstruct each request using only previously verified answers, in order."""
+    plan_hash = sha256(encode(plan))
+    pinned(directory / "plan.json", plan_hash)
     control, start = audit.readiness(plan["options"], plan_hash, responses)
     records = [start]
     identities = {audit.identifier(control["id"])}
     revision = audit.identifier(start["profile_revision"])
-    answers = []
+    answers: list[bytes] = []
     usage = []
+    requests = (request(i, answers) for i in range(count))
     for _, raw, meta in bound_records(directory, responses, plan, requests):
         response = strict_json(raw)
         identifier = audit.identifier(response["id"])
@@ -130,7 +150,7 @@ def collect(
         "records_sha256": digest,
         "server_reset_verified": False,
         "readiness_cached_tokens": audit.cached(control),
-        "usage": dict(zip(ARMS, usage, strict=True)),
+        "usage": usage,
     }
 
 
@@ -141,7 +161,7 @@ def audit_files(directory: Path, responses: Path) -> dict[str, Any]:
     return collect(directory, responses, plan, requests)[1]
 
 
-def _trial(
+def trial(
     client: DockerClient,
     spec: Any,
     pins: dict[str, Any],
@@ -154,9 +174,9 @@ def _trial(
         diff, changed = render(reply, files, excerpts)
     except InvalidEdit as error:
         return {"submitted": False, "reason": str(error), "native": None}
-    prediction = {"instance_id": TASK, "model_name_or_path": name, "model_patch": diff.decode()}
+    prediction = {"instance_id": spec.instance_id, "model_name_or_path": name, "model_patch": diff.decode()}
     (client.output / "prediction.jsonl").write_bytes(encode(prediction) + b"\n")
-    log = submission(client, BASE, spec.eval_script.encode(), diff, changed)
+    log = submission(client, pins["base_commit"], spec.eval_script.encode(), diff, changed)
     result, _ = publisher.summarize_log(
         spec, log, diff.decode(), pins, import_module("swebench.harness.grading"), name=name
     )
@@ -171,19 +191,14 @@ def _trial(
     return {"submitted": True, "patch_sha256": sha256(diff), "edited_files": len(changed), "native": result}
 
 
-def execute(args: argparse.Namespace) -> dict[str, Any]:
-    """Rebuild the blinded inputs independently and replay controls on each invocation."""
-    if args.operation == "audit":
-        return audit_files(args.directory, args.responses)
-    folder = checked_path(args.output)
+def environment(output: Path, declaration: Path, case: dict[str, Any]) -> Callable[[str], DockerClient]:
+    folder = checked_path(output)
     if folder.exists() or not folder.is_relative_to(publisher.ROOT / ".venv"):
         raise ValueError("Expected a fresh private output directory")
-    case = strict_json(publisher.REPORT.read_bytes())["cases"][TASK]
     pins = case["inputs"]
-    runtime = strict_json(args.runtime.read_bytes())
+    runtime = strict_json(declaration.read_bytes())
     if (
         case["observed"]["holds"]
-        or pins["base_commit"] != BASE
         or runtime["schema_version"] != 1
         or runtime["image_reference"] != "docker.io/" + pins["image"]
     ):
@@ -194,6 +209,39 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     def engine(label: str) -> DockerClient:
         return DockerClient(publisher.ROOT, folder / label, folder / "runtime.json")
 
+    return engine
+
+
+def recheck(
+    engine: Callable[[str], DockerClient],
+    dataset: Path,
+    task: str,
+    case: dict[str, Any],
+    files: dict[str, str],
+    excerpts: dict[str, list[str]],
+) -> tuple[Any, dict[str, Any]]:
+    pins = case["inputs"]
+    spec, reference = publisher.load_task(dataset, task, pins)
+    logs = controls(engine("publisher"), pins["base_commit"], spec.eval_script.encode(), reference.encode())
+    observed = publisher.compare_controls(spec, logs, reference, pins)
+    if publisher.fingerprint(observed) != publisher.fingerprint(case["observed"]):
+        raise ValueError("Environment drift")
+    control = trial(engine("editor"), spec, pins, unchanged_edit(files, excerpts), files, excerpts, "control")
+    if control["native"] != observed["unchanged"] or control["edited_files"] != 2:
+        raise ValueError("Editor control changed the outcome")
+    return spec, {"publisher": observed, "editor": control}
+
+
+def execute(args: argparse.Namespace) -> dict[str, Any]:
+    """Rebuild the blinded inputs independently and replay controls on each invocation."""
+    if args.operation == "audit":
+        return audit_files(args.directory, args.responses)
+    case = strict_json(publisher.REPORT.read_bytes())["cases"][TASK]
+    pins = case["inputs"]
+    if pins["base_commit"] != BASE:
+        raise ValueError("Unexpected base")
+    folder = checked_path(args.output)
+    engine = environment(folder, args.runtime, case)
     source = export_sources(engine("base"), BASE)
     files = sources(source, ARCHIVE)
     issue = issue_text(args.parquet)
@@ -216,21 +264,13 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
             raise ValueError("Unreviewed record set")
         result["isolation"] = isolation
 
-    spec, reference = publisher.load_task(args.parquet, TASK, pins)
-    logs = controls(engine("publisher"), BASE, spec.eval_script.encode(), reference.encode())
-    observed = publisher.compare_controls(spec, logs, reference, pins)
-    if publisher.fingerprint(observed) != publisher.fingerprint(case["observed"]):
-        raise ValueError("Environment drift")
-    control = _trial(engine("editor"), spec, pins, unchanged_edit(files, excerpts), files, excerpts, "control")
-    if control["native"] != observed["unchanged"] or control["edited_files"] != 2:
-        raise ValueError("Editor control changed the outcome")
-    result["controls"] = {"publisher": observed, "editor": control}
+    spec, result["controls"] = recheck(engine, args.parquet, TASK, case, files, excerpts)
     if args.operation == "freeze":
         save(plan, requests, args.directory)
     else:
         results = {}
         for arm, reply in zip(ARMS, replies, strict=True):
-            results[arm] = _trial(engine(arm), spec, pins, reply, files, excerpts, "Muse")
+            results[arm] = trial(engine(arm), spec, pins, reply, files, excerpts, "Muse")
             write_json(folder / f"{arm}.json", results[arm])
         result["results"] = results
     write_json(folder / "result.json", result)

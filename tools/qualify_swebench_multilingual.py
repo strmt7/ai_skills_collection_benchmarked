@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITE = ROOT / "artifacts/external-benchmark-integrations/swe-multilingual-v1"
 REPORT = SUITE / "carbon-controls.json"
 CASES = ("briannesbitt__carbon-3005", "briannesbitt__carbon-3041", "briannesbitt__carbon-2813")
+NAVIGATION_REPORT = SUITE / "carbon-navigation.json"
+NAVIGATION_CASES = tuple(f"briannesbitt__carbon-{number}" for number in (2665, 2752, 2762, 2981, 3073, 3098, 3103))
 START = ">>>>> Start Test Output"
 END = ">>>>> End Test Output"
 
@@ -35,7 +37,7 @@ def load_task(source: Path, key: str, pins: dict[str, Any]) -> tuple[Any, str]:
     recorded = strict_json((SUITE / "result.json").read_bytes())
     with source.open("rb") as stream:
         raw = stream.read(1_875_847)
-    if key not in CASES or sha256(raw) != recorded["parquet_sha256"]:
+    if key not in CASES + NAVIGATION_CASES or sha256(raw) != recorded["parquet_sha256"]:
         raise ValueError("Unexpected task or dataset")
     dist = importlib.metadata.distribution("swebench")
     hashes = {
@@ -151,7 +153,8 @@ def observe(args: argparse.Namespace) -> dict[str, Any]:
     folder = args.output.resolve()
     if not folder.is_relative_to(ROOT / ".venv") or folder.exists():
         raise ValueError("Use a fresh private destination")
-    case = strict_json(REPORT.read_bytes())["cases"][args.task]
+    report = NAVIGATION_REPORT if args.task in NAVIGATION_CASES else REPORT
+    case = strict_json(report.read_bytes())["cases"][args.task]
     pins = case["inputs"]
     spec, reference = load_task(args.parquet, args.task, pins)
     runtime = strict_json(args.runtime.read_bytes())
@@ -178,7 +181,7 @@ def observe(args: argparse.Namespace) -> dict[str, Any]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
-    parser.add_argument("--task", required=True, choices=CASES)
+    parser.add_argument("--task", required=True, choices=CASES + NAVIGATION_CASES)
     for name in ("parquet", "runtime", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--check", action="store_true", help="Require agreement with both recorded controls")

@@ -4852,7 +4852,6 @@
         "sha256": "a83e1382062bba8e01c7dddd4073f1638e7efd368246a91f037047506d8ef10f"
       },
       "sources": [
-        ".github/workflows/offline-validation.yml",
         "artifacts/research/2026-12-26/shared-toolchain/controls.json",
         "benchmarks/component-controls/backend/README.md",
         "benchmarks/component-controls/backend/environment.json",
@@ -5205,8 +5204,7 @@
         "artifacts/research/2026-12-26/muse-isolation/README.md",
         "artifacts/research/2026-12-26/muse-isolation/cache.json",
         "docs/benchmark-validity.md",
-        "tests/test_audit_muse_isolation.py",
-        "tools/_muse_pair.py"
+        "tests/test_audit_muse_isolation.py"
       ]
     },
     {
@@ -5344,21 +5342,49 @@
         "sha256": "ecb76c59f24e2b11735b8df3a916d250d9547d5768b3bfe1397b40876588995d"
       },
       "sources": [
-        "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
         "artifacts/research/2026-12-27/muse-repair/README.md",
         "artifacts/research/2026-12-27/muse-repair/observations.json",
         "benchmarks/agent-effectiveness/development/muse-repair-v1/coordinated-change/SKILL.md",
         "benchmarks/agent-effectiveness/development/muse-repair-v2/coordinated-change/SKILL.md",
         "docs/development-status.md",
-        "docs/muse-benchmarks.md",
-        "tests/test_muse_repair.py",
         "tests/test_swebench_editor.py",
-        "tools/_swebench_controls.py",
+        "tools/_swebench_controls.py"
+      ]
+    },
+    {
+      "id": "powershell-controls",
+      "review": {
+        "path": "artifacts/research/2026-12-27/powershell-controls/review.json",
+        "sha256": "989cc559a241f37562d40387f89b6cbc557751fdc18da57c9532d074186bd7c2"
+      },
+      "sources": [
+        ".github/workflows/offline-validation.yml",
+        "tests/test_check_powershell_controls.py",
+        "tools/check_powershell_controls.py"
+      ]
+    },
+    {
+      "id": "muse-navigation",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-navigation/review.json",
+        "sha256": "b248b6cbb99ee0c67a604320f552d26ac86be4e3a6cbcae0fdfd7941e58544fc"
+      },
+      "sources": [
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/carbon-navigation.json",
+        "benchmarks/agent-effectiveness/development/muse-repair-v2/plans.json",
+        "docs/muse-benchmarks.md",
+        "docs/muse-navigation.md",
+        "tests/test_muse_navigation.py",
+        "tests/test_muse_repair.py",
+        "tools/_muse_pair.py",
         "tools/_swebench_editor.py",
+        "tools/_swebench_navigation.py",
+        "tools/muse_navigation.py",
         "tools/muse_repair.py",
         "tools/qualify_swebench_multilingual.py"
       ]
     }
   ],
-  "history_sha256": "94504b7e0116b502fd1fe2f2dd1512f77c951a6a2b60ee164e3eb896b2ba8864"
+  "history_sha256": "3ddadc142615deb1850189f002ff3c4bee820dce6ea2796952536df126fb670b"
 }

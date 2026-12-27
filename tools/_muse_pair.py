@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -66,7 +66,7 @@ def read_metadata(path: Path) -> dict[str, Any]:
 
 
 def bound_records(
-    directory: Path, responses: Path, plan: dict[str, Any], requests: list[bytes], *, allow_missing: bool = False
+    directory: Path, responses: Path, plan: dict[str, Any], requests: Iterable[bytes], *, allow_missing: bool = False
 ) -> Iterator[tuple[int, bytes, dict[str, Any]]]:
     """Bind each original response to its exact position, request, plan and deployment."""
     plan_hash = sha256(encode(plan))
