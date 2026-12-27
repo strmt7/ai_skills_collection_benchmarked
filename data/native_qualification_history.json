@@ -8850,6 +8850,7 @@
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "docs/development-status.md",
         "docs/muse-benchmarks.md",
+        "docs/muse-installed.md",
         "tests/test_report_muse_installed.py",
         "tools/audit_muse_installed.py",
         "tools/report_muse_installed.py"
@@ -8883,6 +8884,15 @@
         "docs/muse-lookup.md",
         "tools/_muse_lookup_evidence.py",
         "tools/report_muse_lookup.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-capture/review.json",
+        "sha256": "0c0b513eb135211b5efc3d5113be85d59ac8536f5ccff753cda5b003e06cabe4"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ]

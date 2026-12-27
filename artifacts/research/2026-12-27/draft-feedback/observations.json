@@ -1,0 +1,387 @@
+[
+  {
+    "attempt_sha256": "dd2f81394f5274d24b7cdf6eff1d9e32220ddeb7a73eae3b61e91cb66fe36d0e",
+    "review_sha256": "42d05e1312748bc9b237eafbdab2bc2d22ed23cc46f3260c0d0382aa0d285132",
+    "tests": {
+      "original": {
+        "version": "9.6.34",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 3,
+            "counts": {
+              "pass": 3
+            },
+            "identities_sha256": "98e2248f7eead7edd945f31018f6a74205f5835949c8876b41081cfe6e97f141",
+            "cases_sha256": "6e401e1824f3fea333c165d6eb2b510aaa24e1bb4dcdd551b8977381ffd06b32"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 236,
+            "counts": {
+              "pass": 236
+            },
+            "identities_sha256": "0e4adb2e6d6355b6b4c5f2dcb637f18d60b319afb4c3e2d01b6616ce85592c31",
+            "cases_sha256": "823dad550b78f742bbbcdb6a7e4486b3566b491afdd59b69c19c601947d069ba"
+          }
+        ]
+      },
+      "edited": {
+        "version": "9.6.34",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 3,
+            "counts": {
+              "pass": 3
+            },
+            "identities_sha256": "98e2248f7eead7edd945f31018f6a74205f5835949c8876b41081cfe6e97f141",
+            "cases_sha256": "6e401e1824f3fea333c165d6eb2b510aaa24e1bb4dcdd551b8977381ffd06b32"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 236,
+            "counts": {
+              "pass": 236
+            },
+            "identities_sha256": "0e4adb2e6d6355b6b4c5f2dcb637f18d60b319afb4c3e2d01b6616ce85592c31",
+            "cases_sha256": "823dad550b78f742bbbcdb6a7e4486b3566b491afdd59b69c19c601947d069ba"
+          }
+        ]
+      },
+      "states": [
+        "passed",
+        "passed"
+      ],
+      "all_passed": true,
+      "review": "Ordinary project tests on your draft. These checks do not establish that the issue is fixed.\nUnchanged control | previously passing tests 3 | assertion failures 0 | errors 0\nsrc/Fixer/Operator/BinaryOperatorSpacesFixer.php | previously passing tests 236 | assertion failures 0 | errors 0"
+    }
+  },
+  {
+    "attempt_sha256": "6cb8bb8d4e0067b751cc672a03b49319b0e23d6be1f1ff18eaa06fc58e541805",
+    "review_sha256": "2fd57608abf82e9ef04a9186c0e9b065e16e41b2900295f6c6c5faf35a0b3e77",
+    "tests": null
+  },
+  {
+    "attempt_sha256": "d93a77bb1c6d42091814a34922ec541eefa047237a040bba0dd08cfedf62330b",
+    "review_sha256": "ffae4d3a22c9184e93f9a2e1e78bf96463817494ad0a8cc31f0d537cd3df3424",
+    "tests": {
+      "original": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 4,
+            "counts": {
+              "pass": 4
+            },
+            "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+            "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 68,
+            "counts": {
+              "pass": 68
+            },
+            "identities_sha256": "b026f4a54d8296e5d328200ed6813c9a10989e4cf6ec58818260cb7fa569ac98",
+            "cases_sha256": "0dafc06950b41e762704b6036fa4b000f5222c94952c4a93d561cf697ed09786"
+          }
+        ]
+      },
+      "edited": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 4,
+            "counts": {
+              "pass": 4
+            },
+            "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+            "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 68,
+            "counts": {
+              "pass": 68
+            },
+            "identities_sha256": "b026f4a54d8296e5d328200ed6813c9a10989e4cf6ec58818260cb7fa569ac98",
+            "cases_sha256": "0dafc06950b41e762704b6036fa4b000f5222c94952c4a93d561cf697ed09786"
+          }
+        ]
+      },
+      "states": [
+        "passed",
+        "passed"
+      ],
+      "all_passed": true,
+      "review": "Ordinary project tests on your draft. These checks do not establish that the issue is fixed.\nUnchanged control | previously passing tests 4 | assertion failures 0 | errors 0\nsrc/Fixer/Casing/ConstantCaseFixer.php | previously passing tests 68 | assertion failures 0 | errors 0"
+    }
+  },
+  {
+    "attempt_sha256": "5d727e2ef3dafc834fedffb593891d81b69ef031a5242c638e274ca3e89ab3b6",
+    "review_sha256": "ed36a6eb8fd8c5f8966ae3c5af302f84b04668eaa758d406010cc83817e255fc",
+    "tests": {
+      "original": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 4,
+            "counts": {
+              "pass": 4
+            },
+            "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+            "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 68,
+            "counts": {
+              "pass": 68
+            },
+            "identities_sha256": "b026f4a54d8296e5d328200ed6813c9a10989e4cf6ec58818260cb7fa569ac98",
+            "cases_sha256": "0dafc06950b41e762704b6036fa4b000f5222c94952c4a93d561cf697ed09786"
+          }
+        ]
+      },
+      "edited": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 4,
+            "counts": {
+              "pass": 4
+            },
+            "identities_sha256": "683413d08b10df28e54418cc1b7f6bbf34e6cb7e3038001d29588627bc4c7c79",
+            "cases_sha256": "56149691b79f4979346f4d406d100cf7da65134ed4ce0b39e164376bef3e46f3"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 68,
+            "counts": {
+              "pass": 68
+            },
+            "identities_sha256": "b026f4a54d8296e5d328200ed6813c9a10989e4cf6ec58818260cb7fa569ac98",
+            "cases_sha256": "0dafc06950b41e762704b6036fa4b000f5222c94952c4a93d561cf697ed09786"
+          }
+        ]
+      },
+      "states": [
+        "passed",
+        "passed"
+      ],
+      "all_passed": true,
+      "review": "Ordinary project tests on your draft. These checks do not establish that the issue is fixed.\nUnchanged control | previously passing tests 4 | assertion failures 0 | errors 0\nsrc/Fixer/Casing/ConstantCaseFixer.php | previously passing tests 68 | assertion failures 0 | errors 0"
+    }
+  },
+  {
+    "attempt_sha256": "325a963449066dd6b56f4a5af5c73e3364c09eb76a6263b055b1e4cdc388c548",
+    "review_sha256": "92f2dba04f72acc0594a6156882825ae03d9de08abac9fa5264acdfd54a86ee2",
+    "tests": {
+      "original": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 6,
+            "counts": {
+              "pass": 6
+            },
+            "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+            "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 17,
+            "counts": {
+              "pass": 17
+            },
+            "identities_sha256": "f715c677c95bd0af9e0951290fa7135e46346a1a60ecd9141c43f84bebb582ea",
+            "cases_sha256": "4d29f33b12c7391f887b1b9af48efd41b68c434c6e8fe73da44a1c58cc49f7bf"
+          }
+        ]
+      },
+      "edited": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 6,
+            "counts": {
+              "pass": 6
+            },
+            "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+            "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+          },
+          {
+            "state": "observed",
+            "exit": 2,
+            "tests": 17,
+            "counts": {
+              "error": 5,
+              "pass": 12
+            },
+            "identities_sha256": "f715c677c95bd0af9e0951290fa7135e46346a1a60ecd9141c43f84bebb582ea",
+            "cases_sha256": "5023c5fa0f12ff6684cb86a16d333e5ef4e7da8eb787b54f574f7aa41fbc4b6e"
+          }
+        ]
+      },
+      "states": [
+        "passed",
+        "test_error"
+      ],
+      "all_passed": false,
+      "review": "Ordinary project tests on your draft. These checks do not establish that the issue is fixed.\nUnchanged control | previously passing tests 6 | assertion failures 0 | errors 0\nsrc/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php | previously passing tests 17 | assertion failures 0 | errors 5"
+    }
+  },
+  {
+    "attempt_sha256": "2c0f1130b3d2de1d17948693c08c5d25a76fd1fd1c2ac1ba41084b7819077e20",
+    "review_sha256": "500a95e02efc0897dc714dbe701334a33c60760dcf25c66b34bede512947cf0c",
+    "tests": {
+      "original": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 6,
+            "counts": {
+              "pass": 6
+            },
+            "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+            "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 17,
+            "counts": {
+              "pass": 17
+            },
+            "identities_sha256": "f715c677c95bd0af9e0951290fa7135e46346a1a60ecd9141c43f84bebb582ea",
+            "cases_sha256": "4d29f33b12c7391f887b1b9af48efd41b68c434c6e8fe73da44a1c58cc49f7bf"
+          }
+        ]
+      },
+      "edited": {
+        "version": "10.5.63",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 6,
+            "counts": {
+              "pass": 6
+            },
+            "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+            "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+          },
+          {
+            "state": "observed",
+            "exit": 1,
+            "tests": 17,
+            "counts": {
+              "failure": 4,
+              "pass": 13
+            },
+            "identities_sha256": "f715c677c95bd0af9e0951290fa7135e46346a1a60ecd9141c43f84bebb582ea",
+            "cases_sha256": "009eb2676566961d27ba0985ce89aad3507a977a16173d72cc4d34c309005a2d"
+          }
+        ]
+      },
+      "states": [
+        "passed",
+        "assertion_failed"
+      ],
+      "all_passed": false,
+      "review": "Ordinary project tests on your draft. These checks do not establish that the issue is fixed.\nUnchanged control | previously passing tests 6 | assertion failures 0 | errors 0\nsrc/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php | previously passing tests 17 | assertion failures 4 | errors 0"
+    }
+  },
+  {
+    "attempt_sha256": "333bb7d2a7dc7d3ca66fb19c1a349308a55ffffc074e5d6f5fcd5cf91385d38b",
+    "review_sha256": "8b7108a8ef470f35dff205730cfbafca1eea2ed5de5d8d76757c92c436010095",
+    "tests": null
+  },
+  {
+    "attempt_sha256": "032e857c616b2e9c11acddb05f31ec6519dbb849e3f5f7010db75d5725a9d06a",
+    "review_sha256": "73334338de390b887ed5f2820827630a07e6a5b6d8d4c5657cf5814ca245a5a2",
+    "tests": {
+      "original": {
+        "version": "11.5.55",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 6,
+            "counts": {
+              "pass": 6
+            },
+            "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+            "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+          },
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 71,
+            "counts": {
+              "pass": 71
+            },
+            "identities_sha256": "322f063464fe62b0659c0b7812336100033b769a227945599889a1acf686c37f",
+            "cases_sha256": "bb536916f61afb11280af6398de41065f55e2ed1925dc9239c6d33290cc661c1"
+          }
+        ]
+      },
+      "edited": {
+        "version": "11.5.55",
+        "files": [
+          {
+            "state": "observed",
+            "exit": 0,
+            "tests": 6,
+            "counts": {
+              "pass": 6
+            },
+            "identities_sha256": "04fb39748506c8994542ff016f729bd4e434ab0e7888a2b9f5b2545472c406ff",
+            "cases_sha256": "085f196b453a9fc855cf93feb6210e493852453c2494fc67a3b51c72be5c7261"
+          },
+          {
+            "state": "observed",
+            "exit": 1,
+            "tests": 71,
+            "counts": {
+              "failure": 6,
+              "pass": 65
+            },
+            "identities_sha256": "322f063464fe62b0659c0b7812336100033b769a227945599889a1acf686c37f",
+            "cases_sha256": "4a67fea75e8dbba24cbb746cf3673d069cbafa8f8686b2a04565f8d1ccf28a51"
+          }
+        ]
+      },
+      "states": [
+        "passed",
+        "assertion_failed"
+      ],
+      "all_passed": false,
+      "review": "Ordinary project tests on your draft. These checks do not establish that the issue is fixed.\nUnchanged control | previously passing tests 6 | assertion failures 0 | errors 0\nsrc/Fixer/PhpUnit/PhpUnitAttributesFixer.php | previously passing tests 71 | assertion failures 6 | errors 0"
+    }
+  }
+]

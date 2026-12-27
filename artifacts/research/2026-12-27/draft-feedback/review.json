@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "4d7f0ce4d40a6d38a6e2a871272e668432053b68",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/draft-feedback/README.md",
+      "sha256": "afa2b91e88eec8fd5d32fa67f588513e5dd8ec6ebfd806387e059d70065ab7ec"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/draft-feedback/controls.json",
+      "sha256": "b0b24d19bbaca8df036955f97229505bef4e7a79468b34afbbf17527b633a6a7"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/draft-feedback/observations.json",
+      "sha256": "cca5fd1da8b9a238d8bc0d68fe5274d4f3f1a69e4db24add1d2c2f164a0e2900"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/draft-feedback/plan.json",
+      "sha256": "1f9c6e6039547117b1f317441e87bd10863efd2dee9892779267597858afdc63"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "53274f55f862d0fa54124d9cba6d048fafa9ed77a06282767050be70f49c8b7c"
+    },
+    {
+      "path": "docs/muse-installed.md",
+      "sha256": "771ba10806dc72acbd5acd1dfd5935706f54570d7c1cfab21bc00f56a9aeb86e"
+    },
+    {
+      "path": "tests/test_replay_muse_drafts.py",
+      "sha256": "950abb0bff67096196927d392051118d4eb9a25ce8e46d1aeff685148dcc853d"
+    },
+    {
+      "path": "tools/_muse_draft_feedback.py",
+      "sha256": "ff23b755791e0d32ee62e4ac1ec372de99857c6942aa2e12ff139ef46eea4612"
+    },
+    {
+      "path": "tools/replay_muse_drafts.py",
+      "sha256": "f36bceae8edc25c4e73b6a784008c0f62c0f238bc45092c1c3d09bc363c1ffa5"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Ordinary project test feedback for historical draft reviews. No model transport, new scores or claim of improved task performance.",
+  "checks": [
+    "Verified the complete earlier allocation, response sequence and original review inputs. A prior controller digest and a deliberately incorrect digest both failed before creating output. Rejected drafts retained their original requests without running tests.",
+    "Three passes produced byte-identical ordinary test logs on six drafts and their unmodified controls. After distinguishing errors from assertion failures, repeated the final procedure on fresh checkouts. Both runs reproduced all prospective request hashes. Removing the feedback restored the exact recorded requests.",
+    "Checked a missing tracked test and a separate one-millisecond timeout control on both the base and a neutral edit. The timeout returned 124. Neither incomplete comparison counted as passing. Confirmed cleanup of all 60 native processes and absence of owned containers.",
+    "Verified the original final edits separately. Only two matched the draft patch and file digests. Preserved all original submissions and outcomes.",
+    "714 affected tests passed on Windows and 714 on Linux. Three Python files passed Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_replay_muse_drafts.py",
+      "sha256": "950abb0bff67096196927d392051118d4eb9a25ce8e46d1aeff685148dcc853d",
+      "first_line": 1,
+      "last_line": 254
+    },
+    {
+      "path": "tools/_muse_draft_feedback.py",
+      "sha256": "ff23b755791e0d32ee62e4ac1ec372de99857c6942aa2e12ff139ef46eea4612",
+      "first_line": 1,
+      "last_line": 116
+    },
+    {
+      "path": "tools/replay_muse_drafts.py",
+      "sha256": "f36bceae8edc25c4e73b6a784008c0f62c0f238bc45092c1c3d09bc363c1ffa5",
+      "first_line": 1,
+      "last_line": 182
+    }
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.swebench.com/SWE-bench/guides/evaluation/",
+      "native_result_sha256": "4c2fc4769acd1f088831ca0278232ba37bf9a56de1c69a3f1cf121d6f3729ea8"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "native_result_sha256": "ce214340132cdb58fa7d4adaf0f498d6b0cb19b968d39ed073cda379bae87b0e"
+    }
+  ]
+}

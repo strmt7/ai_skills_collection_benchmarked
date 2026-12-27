@@ -1,0 +1,128 @@
+{
+  "attempts": [
+    {
+      "base_review_sha256": "58db766a40091ebc70c7032b164e911569a3fbb605e17fe62be3a08e83d0b3c8",
+      "condition": "default",
+      "draft": {
+        "files_sha256": "86c3f7960ae799f50cf647a9877c3ea5f59c262b7761980ee5dbee6c9c0ddaaa",
+        "patch_sha256": "b00ce32d4050070406b41d3edc4705f1eab657b09016ae6a24ed6356eba14d71",
+        "runner_sha256": "01d745bb03ad870405a98aca40ff4c045880f6de381ed1b71b1c577df83f302f",
+        "sources": [
+          "src/Fixer/Operator/BinaryOperatorSpacesFixer.php"
+        ]
+      },
+      "final_patch_sha256": "b00ce32d4050070406b41d3edc4705f1eab657b09016ae6a24ed6356eba14d71",
+      "same_patch": true,
+      "status": "applicable",
+      "task": "php-cs-fixer__php-cs-fixer-7523"
+    },
+    {
+      "base_review_sha256": "2fd57608abf82e9ef04a9186c0e9b065e16e41b2900295f6c6c5faf35a0b3e77",
+      "condition": "collection",
+      "draft": null,
+      "final_patch_sha256": null,
+      "same_patch": false,
+      "status": "editor_rejected",
+      "task": "php-cs-fixer__php-cs-fixer-7523"
+    },
+    {
+      "base_review_sha256": "9c15d0000d479a2c9d1106273015b4c8893ebc3538494d1dd332dfa5d705437b",
+      "condition": "collection",
+      "draft": {
+        "files_sha256": "3ca1d49b17828d9ffc8908ef4a40ff0f0a78812b0e7a88242058ef866c249af9",
+        "patch_sha256": "f6f4918c0e9bbdfe3c3333cb0ed1eb195926337e5e07167c9df78e295c7ae045",
+        "runner_sha256": "6b87390b4dcf29f787d8ee2052101b989e7ac8ed3fe1a4c58de6dd0a37664374",
+        "sources": [
+          "src/Fixer/Casing/ConstantCaseFixer.php"
+        ]
+      },
+      "final_patch_sha256": "d141b1fc30ff55c6d802620d9f13253f6dd56c9b98bc9e6a30c6ea61d41fd29b",
+      "same_patch": false,
+      "status": "applicable",
+      "task": "php-cs-fixer__php-cs-fixer-7998"
+    },
+    {
+      "base_review_sha256": "465f9b07ec5574e416d5c6fb8e031aea8906bc0816cd9b56fe4cc8e8e32c7a96",
+      "condition": "default",
+      "draft": {
+        "files_sha256": "858b5066b27a489ac2cae444e9eca97cd6123ad080b57cb1bc2a5bfb16d7d610",
+        "patch_sha256": "d6ec01745f766fc9f3a05e58253fb15f5d3751fd719a739d5545005e1f88c65e",
+        "runner_sha256": "51f5961c0857ddc2e967e120a4fd3093fed01dbc9037a0961262d46365c80094",
+        "sources": [
+          "src/Fixer/Casing/ConstantCaseFixer.php"
+        ]
+      },
+      "final_patch_sha256": "d8eb8f1218980b8ddc0cffbe0786ac5df8b3dc7cc3349e9abed00db22d1d9e71",
+      "same_patch": false,
+      "status": "applicable",
+      "task": "php-cs-fixer__php-cs-fixer-7998"
+    },
+    {
+      "base_review_sha256": "c6f272b56f6e4acee448e0048fcdd80cd537c9425e994128db2f0883053178f8",
+      "condition": "default",
+      "draft": {
+        "files_sha256": "d5305eb75dfe063f348dc4c219b095ba5cef784a70351686c041ce385d43dff8",
+        "patch_sha256": "c335180964de7f9fb9ea4f5a21c03edda27ed937616a7c4da11174d31ee566ea",
+        "runner_sha256": "573bc1dd3739d2895a8b0396d5e7c590f2e7686b5b052bce1976666f5d45bc9a",
+        "sources": [
+          "src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php"
+        ]
+      },
+      "final_patch_sha256": "b791652f821f151fcb62f1b00da1da96c6409af178eb5aa4055c5b84551f2e91",
+      "same_patch": false,
+      "status": "applicable",
+      "task": "php-cs-fixer__php-cs-fixer-8064"
+    },
+    {
+      "base_review_sha256": "58b0bb1b18f89ab9977bf38d334612dd6ef7d69573e2abccfa12bc4f4cb4677c",
+      "condition": "collection",
+      "draft": {
+        "files_sha256": "406c9b9d34ee9f338e29203bcac91a0fa6f6b0f2af10a704d2eebb27ffe3794a",
+        "patch_sha256": "9aab42ea6a67c631af79d02be029bd7f4cb2b5b06973c868be7070b25a17afac",
+        "runner_sha256": "6e00ce4be058a98529608ec96dd3b0bb6934ec43bacaf77cba302c56d025b8d4",
+        "sources": [
+          "src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php"
+        ]
+      },
+      "final_patch_sha256": null,
+      "same_patch": false,
+      "status": "applicable",
+      "task": "php-cs-fixer__php-cs-fixer-8064"
+    },
+    {
+      "base_review_sha256": "8b7108a8ef470f35dff205730cfbafca1eea2ed5de5d8d76757c92c436010095",
+      "condition": "collection",
+      "draft": null,
+      "final_patch_sha256": null,
+      "same_patch": false,
+      "status": "editor_rejected",
+      "task": "php-cs-fixer__php-cs-fixer-8075"
+    },
+    {
+      "base_review_sha256": "896a94d52165670a465712e264e8036ef319e0b85fbc98206d2d398fae3be7ce",
+      "condition": "default",
+      "draft": {
+        "files_sha256": "035ff203fc871bc4dc35bb45b8494f86cacb6329f1b5f42fb7a94daaf8fe0758",
+        "patch_sha256": "429a20bd7809728421ace30f350370ecdbe07267af5c153a0fb2510040c6600b",
+        "runner_sha256": "edcdbb6b707a74bd352a565c3b9d9e0b88fb9ebe81b1a43037e1d1b37b1c9d8a",
+        "sources": [
+          "src/Fixer/PhpUnit/PhpUnitAttributesFixer.php"
+        ]
+      },
+      "final_patch_sha256": "429a20bd7809728421ace30f350370ecdbe07267af5c153a0fb2510040c6600b",
+      "same_patch": true,
+      "status": "applicable",
+      "task": "php-cs-fixer__php-cs-fixer-8075"
+    }
+  ],
+  "implementation": {
+    "_muse_draft_feedback": "ff23b755791e0d32ee62e4ac1ec372de99857c6942aa2e12ff139ef46eea4612",
+    "_native_benchmark_runtime": "2f499f3adc43fd05c21ac27488187e759c4e8ea9d0b4e9ca8a505159851e74f9",
+    "audit_muse_installed": "aebac08ce54868f8ce63a6fae5d3985dbb51bfcd493bd42c54257ec9ab726b91",
+    "qualify_muse_feedback": "66c7c19232223972042c1684a7fe8757999bd685e9cc8e6859bf538bf97549f8",
+    "replay_muse_drafts": "f36bceae8edc25c4e73b6a784008c0f62c0f238bc45092c1c3d09bc363c1ffa5"
+  },
+  "protocol_sha256": "e6d667d3dee053bed9e32a1fae5ebb804584866a3eafc332f5c1fbff35151b1b",
+  "records_sha256": "13d284ddce9c64a83dd0ed4a5a79d4d826c5a696b43dc0e220325257cd99fe02",
+  "scope": "installed_draft_replay"
+}

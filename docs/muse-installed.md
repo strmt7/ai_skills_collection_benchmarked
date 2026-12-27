@@ -147,5 +147,10 @@ the file. For a multi-edit rejection only the first editor error is
 reported. These details are unavailable during inference. They never
 change the submitted edit or the publisher score.
 
+To investigate what ordinary project tests could have reported at review
+time, [replay the recorded drafts](../artifacts/research/2026-12-27/draft-feedback/README.md#reproduce).
+The separate controller builds prospective requests offline. It cannot
+send them or replace the original replies.
+
 See the [development results](../artifacts/research/2026-12-27/muse-installed/README.md)
 and [requirements for independent confirmation](benchmark-validity.md).

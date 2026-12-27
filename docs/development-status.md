@@ -68,11 +68,16 @@ submissions](../artifacts/research/2026-12-27/ordinary-tests/submissions.json).
 The other three passed. Require separate reproduction of the reported
 behavior before treating feedback as evidence for a fix.
 
-Before trying fresh issues, qualify the feedback path for an actual
-draft. Keep hidden grading separate. Give both conditions identical
-operations and limits, including explicit outcomes for missing tests,
-timeouts and inconsistent case inventories. Verify the final submission
-against the exact tested bytes or record it as untested.
+An [offline replay of eight drafts](../artifacts/research/2026-12-27/draft-feedback/README.md)
+found two editor rejections, two drafts with assertion failures, one
+with test errors and three that passed ordinary checks. Only two final
+patches matched the tested drafts. No feedback went to Muse.
+
+Before collecting fresh issues, verify a separate reproduction of the
+reported defect and preserve the original review as a control. Give
+both conditions identical tools and limits. Keep hidden grading separate.
+Check each final submission against the exact tested bytes or record it
+as untested. Require a fresh assessment of test selection for each project.
 Earlier deployments below cannot serve as Muse baselines.
 
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)

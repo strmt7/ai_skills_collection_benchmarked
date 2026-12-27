@@ -5490,7 +5490,6 @@
         "artifacts/research/2026-12-27/muse-installed/README.md",
         "artifacts/research/2026-12-27/muse-installed/observations.json",
         "artifacts/research/2026-12-27/muse-installed/summary.json",
-        "docs/muse-installed.md",
         "tests/test_muse_installed.py"
       ]
     },
@@ -5565,7 +5564,6 @@
         "sha256": "0c0b513eb135211b5efc3d5113be85d59ac8536f5ccff753cda5b003e06cabe4"
       },
       "sources": [
-        "docs/development-status.md",
         "docs/muse-benchmarks.md",
         "tests/test_capture_muse_submissions.py",
         "tools/_muse_lookup_evidence.py",
@@ -5594,7 +5592,25 @@
         "tools/_installed_search.py",
         "tools/_package_library.py"
       ]
+    },
+    {
+      "id": "draft-feedback",
+      "review": {
+        "path": "artifacts/research/2026-12-27/draft-feedback/review.json",
+        "sha256": "cf443ccc2c419665cbe5906e89c8efa887871294702c7b5c559e6d17e62880b9"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/draft-feedback/README.md",
+        "artifacts/research/2026-12-27/draft-feedback/controls.json",
+        "artifacts/research/2026-12-27/draft-feedback/observations.json",
+        "artifacts/research/2026-12-27/draft-feedback/plan.json",
+        "docs/development-status.md",
+        "docs/muse-installed.md",
+        "tests/test_replay_muse_drafts.py",
+        "tools/_muse_draft_feedback.py",
+        "tools/replay_muse_drafts.py"
+      ]
     }
   ],
-  "history_sha256": "62bfd7a2dbf9205ead45bba89cae800853df52e320bd4d8dd4df438d0e5a81c4"
+  "history_sha256": "0a4920a93b279e669a64c843cd85f5be53f41eaad0e6c055ab79d26ee324db45"
 }
