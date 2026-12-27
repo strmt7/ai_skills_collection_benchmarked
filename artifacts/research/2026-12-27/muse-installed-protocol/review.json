@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "7f6efd2c9bcbda54fe21c962928f2fbc2c2a6efa",
+  "source_records": [
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-installed/plans.json",
+      "sha256": "e6d667d3dee053bed9e32a1fae5ebb804584866a3eafc332f5c1fbff35151b1b"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "b6507deb21beb53d5ac7edca636c140e624db4fc9d96057de2fbad943397b8f8"
+    },
+    {
+      "path": "docs/muse-installed.md",
+      "sha256": "deed5a930391e577a2608e4bc9a918934bc4c7a9916c49ba69db19e1ade13c73"
+    },
+    {
+      "path": "tests/test_muse_installed.py",
+      "sha256": "55918a100844714632ea9568cf1962e43a7176d7ddfe421967dbd7bf0007e799"
+    },
+    {
+      "path": "tools/_muse_installed.py",
+      "sha256": "27c131f7459615749d02b5ca932a5b4163ece6820f1c3ab359a6d41086d73417"
+    },
+    {
+      "path": "tools/muse_installed.py",
+      "sha256": "c3fec53ade0b256282bbdf894bb2fc5456563b1d0987d413316f9710291b44f0"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Development replay protocol and pre-inference qualification only. No claim of model improvement.",
+  "checks": [
+    "Retained every environmental hold and previous assignment. Exercised the exact application control in every assigned environment. Reran unchanged and reference repairs with matching publisher outcomes. Verified 24 native jobs exited without child processes.",
+    "Rebuilt and installed the two-skill package from the published collection revision. Verified the full tree and manifest, then rejected six separate installation changes. Reproduced the package from the documented commands.",
+    "Reconstructed all four issue plans. Checked both guide choices against both condition orders. Unselected guides changed no draft or review requests on equal lookups. A selected guide contributed only the installed wrapper and its linked instructions.",
+    "Checked omitted and malformed selections, draft feedback, invalid edits, final-answer handling, reused requests and condition isolation. Only mechanical editor and production-source checks reach a draft review. No publisher test feedback enters any model request.",
+    "Ran 644 affected tests on Linux and 642 on Windows with two POSIX-only skips. Checked three Python files with Ruff, compilation and eight mypy configurations. Validated policy routing for 673 catalog entries."
+  ]
+}

@@ -5465,12 +5465,26 @@
         "artifacts/research/2026-12-27/muse-transfer/summary.json",
         "data/development_plan.json",
         "docs/development-status.md",
-        "docs/muse-benchmarks.md",
         "docs/muse-transfer.md",
         "tests/test_report_muse_navigation.py",
         "tools/report_muse_navigation.py"
       ]
+    },
+    {
+      "id": "muse-installed-protocol",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-installed-protocol/review.json",
+        "sha256": "96987ac06f364b32fb23cfe51910d0d5f91962cbbfd081cf41059ac84e5419e1"
+      },
+      "sources": [
+        "benchmarks/agent-effectiveness/development/muse-installed/plans.json",
+        "docs/muse-benchmarks.md",
+        "docs/muse-installed.md",
+        "tests/test_muse_installed.py",
+        "tools/_muse_installed.py",
+        "tools/muse_installed.py"
+      ]
     }
   ],
-  "history_sha256": "768b8351f832b16e9b1e586d8ddfab40c16c3bce7ea63fe6e6d8201833a5d9b6"
+  "history_sha256": "7bc8c98c0387570b93385245ac837a4e5d82a0983720d4125194bc7d6cf3ac7f"
 }

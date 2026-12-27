@@ -48,6 +48,10 @@ On [four PHP-CS-Fixer issues](../artifacts/research/2026-12-27/muse-transfer/REA
 Muse solved 1/4 without guidance and 0/4 with a revised guide. Keep
 these separate. The project, guide and task mix changed together.
 
+The [installed skill study](muse-installed.md) reuses the four PHP-CS-Fixer
+development issues to check optional guide selection and mechanical feedback
+before submission. It cannot provide fresh confirmation evidence.
+
 To recheck the chart and see all four paired outcomes, run
 `python tools/muse_scorecard.py --all-studies --check --json`.
 The original six-row report remains available without `--all-studies`.

@@ -8738,6 +8738,15 @@
         "docs/muse-benchmarks.md",
         "docs/muse-transfer.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-transfer-results/review.json",
+        "sha256": "d6e5dac830427c2e4e93a1a0cc593b8d104a93f2598febd7eb49068f1978fda6"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md"
+      ]
     }
   ]
 }

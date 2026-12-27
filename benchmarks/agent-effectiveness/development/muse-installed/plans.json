@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "package_manifest_sha256": "9ebb20e95424a031dc14f8c79e73305a89fc669e6039a36a7416d09a5dd42751",
+  "plans": {
+    "php-cs-fixer__php-cs-fixer-7523": "7b6791623e6260028ad14bc09dc981ffab45e74dd28027924e5a9cb9dd91ee4a",
+    "php-cs-fixer__php-cs-fixer-7998": "5ffae0b22afee560d435ed86cf45137cefb10506816604e2673461b55af653d2",
+    "php-cs-fixer__php-cs-fixer-8064": "3917854193922f9b710cbcfc3798c65d869e5c30a3b5695cd9bf6cb7cadd010c",
+    "php-cs-fixer__php-cs-fixer-8075": "fa548c8cf66eed81a0d135ac98b46763959f6594a7becbc4b648ca7cf6386054"
+  }
+}
