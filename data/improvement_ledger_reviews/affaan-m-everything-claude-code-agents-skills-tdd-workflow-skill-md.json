@@ -20,7 +20,7 @@
         },
         {
           "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
-          "sha256": "8ae0fefdd5fa743f4fe67efa50195397422066f94e8c63ad519d1b53f2c992ee"
+          "sha256": "b03e17db50b78cac2ccc51e7dce76e7de9835ccaaf33764fe02c000f77d592b1"
         },
         {
           "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
@@ -56,7 +56,7 @@
         },
         {
           "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
-          "sha256": "15c7baf9dffe6a82a494949c2f82c047605d8d32995fee6812ee1391616b0ba1"
+          "sha256": "2aba47b9fcaea77750d835b98c4f87eedc641a548386648c1f5048059128da50"
         },
         {
           "path": "included/improved/skills/tdd-workflow-current/references/actions.json",
@@ -69,6 +69,14 @@
         {
           "path": "artifacts/research/2026-12-27/issue-reproduction/observations.json",
           "sha256": "db4c7d01f9373c1985cb602d76302a9a5750157fd0dc97565fb3a5b32b438b60"
+        },
+        {
+          "path": "artifacts/research/2026-12-27/muse-review/final-checks.json",
+          "sha256": "610b7f69cb8b108292edcf9dfa435bee1319aaeae4834ae6822eaf17cb835a8a"
+        },
+        {
+          "path": "artifacts/research/2026-12-27/repair-verification/controls.json",
+          "sha256": "f0fe079f8cd3102a98b135de70e69f695587e84b5558e79edb5eb7440c5a08cf"
         }
       ],
       "disposition": "Trace one input from the test body to its observable effect. Distinguish a missed call, an insensitive input and an assertion that overlooks the changed result. Check a neighboring behavior after a repair."

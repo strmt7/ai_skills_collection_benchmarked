@@ -23,6 +23,11 @@ configuration. Check the focused behavior, direct consumers and required
 wider gates. Inspect uncovered paths and the assertions protecting them.
 A syntax check or a coverage number cannot establish a runtime claim.
 
+Check the reported example separately from the suite. If it still
+fails, keep the repair open. If both pass, try a nearby case that
+would disprove the proposed rule. Check any explicit constraints on
+the change itself, such as a public signature that must stay intact.
+
 Record the revision, environment, command, status and evidence before
 showing excerpts. For pipelines or wrappers, [check arguments and exit
 propagation](references/native-command-status.md). Verify the payload
@@ -55,12 +60,20 @@ failures in its report can recover. A nonzero final exit needs review
 even if all cases passed. Without `--exit-codes`, only the reports
 are compared. Never fill in missing statuses.
 
-Exit 1 requests review of missing cases, failures, errors, changed skips,
-no reported pass or a process status issue. Exit 2 means invalid or unsupported input, including
-duplicate identities or reports over 16 MiB. Exit 0 means the inventory
-check passed. Inspect unchanged skips and renamed cases separately.
-A non-strict unexpected pass can look like a pass in
-XML. Case names can contain private inputs. Use `--show-cases 5` only locally.
+For a repair, identify the failing test before the edit. Append
+`--require-fix test_totals 'test_rounding[zero]'` using the exact
+JUnit `classname` and `name`. Repeat for each required case. This needs
+both exits and checks that every named case went from a reported
+failure to a reported pass. Missing cases, setup errors, skips and
+pytest's explicit strict unexpected passes do not demonstrate that
+transition. Verify the original failure reason and unchanged assertion
+yourself. A non-strict unexpected pass can look like a pass in XML.
+
+Exit 0 means the requested comparisons passed. Exit 1 requests review
+of missing cases, failures, errors, changed skips, unmet targets or
+process issues. Exit 2 means invalid input, including duplicate case
+identities or reports over 16 MiB. Keep sensitive case names out of
+command histories and shared logs. Use `--show-cases` only locally.
 
 ## Match the environment to the claim
 

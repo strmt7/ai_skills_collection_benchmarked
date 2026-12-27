@@ -19,7 +19,7 @@
         },
         {
           "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
-          "sha256": "7975ae3805135d64c37785f11192e4bbdf949c1af3965465362d957c7fb8ce0f"
+          "sha256": "56f743f2eb1f399a94a488c9fc28a40a237335484948ec65c3b4fc3bf710ef70"
         },
         {
           "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
@@ -47,7 +47,23 @@
         },
         {
           "path": "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
-          "sha256": "bf056ad9e768f28bd33c11aa37994ab1f82c533a9061785753c158ea3e42ab6e"
+          "sha256": "fc9d0cb40b85bef9b62d4127d3d6ec59b9f03e7bd61346a59de20584e701600e"
+        },
+        {
+          "path": "artifacts/research/2026-12-27/muse-review/final-checks.json",
+          "sha256": "610b7f69cb8b108292edcf9dfa435bee1319aaeae4834ae6822eaf17cb835a8a"
+        },
+        {
+          "path": "artifacts/research/2026-12-27/repair-verification/controls.json",
+          "sha256": "f0fe079f8cd3102a98b135de70e69f695587e84b5558e79edb5eb7440c5a08cf"
+        },
+        {
+          "path": "included/improved/skills/verification-loop-shell-status/NOTICE.md",
+          "sha256": "3b6b2734c0484220ad9dd1f2f5812735c2e85df0d98bdfe157d0cc8d5c16d40f"
+        },
+        {
+          "path": "tests/test_pytest_inventory_skill.py",
+          "sha256": "3f5e8733cf4a9865e39fce3c8173b16a8d451fe578fb0ba5f54db29851b567d5"
         }
       ],
       "status": "complete",

@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "4e1fbddbe4abdc0a5cd83b05211303cf4e3c6d60",
+  "scope": "Local pytest outcomes and package checks only",
+  "model_invocations": 0,
+  "python": "3.14.11",
+  "pytest": "9.2.0",
+  "defusedxml": "0.7.1",
+  "source_records": [
+    {
+      "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
+      "sha256": "2aba47b9fcaea77750d835b98c4f87eedc641a548386648c1f5048059128da50"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "sha256": "b03e17db50b78cac2ccc51e7dce76e7de9835ccaaf33764fe02c000f77d592b1"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/NOTICE.md",
+      "sha256": "3b6b2734c0484220ad9dd1f2f5812735c2e85df0d98bdfe157d0cc8d5c16d40f"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
+      "sha256": "56f743f2eb1f399a94a488c9fc28a40a237335484948ec65c3b4fc3bf710ef70"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+      "sha256": "fc9d0cb40b85bef9b62d4127d3d6ec59b9f03e7bd61346a59de20584e701600e"
+    },
+    {
+      "path": "tests/test_pytest_inventory_skill.py",
+      "sha256": "3f5e8733cf4a9865e39fce3c8173b16a8d451fe578fb0ba5f54db29851b567d5"
+    }
+  ],
+  "reports": 9,
+  "comparisons": [
+    {
+      "before": "red",
+      "after": "passing",
+      "exits": [
+        1,
+        0
+      ],
+      "result": {
+        "added": 0,
+        "after": {
+          "reported_pass": 3
+        },
+        "before": {
+          "failure": 1,
+          "reported_pass": 2
+        },
+        "examples": [],
+        "exit_codes": [
+          1,
+          0
+        ],
+        "issues": {},
+        "required_fixes": {
+          "failure_to_pass": 1,
+          "requested": 1
+        },
+        "status": "retained"
+      }
+    },
+    {
+      "before": "strict",
+      "after": "passing",
+      "exits": [
+        1,
+        0
+      ],
+      "result": {
+        "added": 0,
+        "after": {
+          "reported_pass": 3
+        },
+        "before": {
+          "pytest.strict_xpass": 1,
+          "reported_pass": 2
+        },
+        "examples": [],
+        "exit_codes": [
+          1,
+          0
+        ],
+        "issues": {
+          "target_not_failing_before": 1
+        },
+        "required_fixes": {
+          "failure_to_pass": 0,
+          "requested": 1
+        },
+        "status": "review"
+      }
+    },
+    {
+      "before": "unrelated",
+      "after": "passing",
+      "exits": [
+        1,
+        0
+      ],
+      "result": {
+        "added": 0,
+        "after": {
+          "reported_pass": 3
+        },
+        "before": {
+          "failure": 1,
+          "reported_pass": 2
+        },
+        "examples": [],
+        "exit_codes": [
+          1,
+          0
+        ],
+        "issues": {
+          "target_not_failing_before": 1
+        },
+        "required_fixes": {
+          "failure_to_pass": 0,
+          "requested": 1
+        },
+        "status": "review"
+      }
+    },
+    {
+      "before": "red",
+      "after": "regression",
+      "exits": [
+        1,
+        1
+      ],
+      "result": {
+        "added": 0,
+        "after": {
+          "failure": 1,
+          "reported_pass": 2
+        },
+        "before": {
+          "failure": 1,
+          "reported_pass": 2
+        },
+        "examples": [],
+        "exit_codes": [
+          1,
+          1
+        ],
+        "issues": {
+          "failure": 1,
+          "unsuccessful_after_run": 1
+        },
+        "required_fixes": {
+          "failure_to_pass": 1,
+          "requested": 1
+        },
+        "status": "review"
+      }
+    },
+    {
+      "before": "passing",
+      "after": "passing",
+      "exits": [
+        0,
+        0
+      ],
+      "result": {
+        "added": 0,
+        "after": {
+          "reported_pass": 3
+        },
+        "before": {
+          "reported_pass": 3
+        },
+        "examples": [],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "issues": {
+          "target_not_failing_before": 1
+        },
+        "required_fixes": {
+          "failure_to_pass": 0,
+          "requested": 1
+        },
+        "status": "review"
+      }
+    },
+    {
+      "before": "setup",
+      "after": "passing",
+      "exits": [
+        1,
+        0
+      ],
+      "result": {
+        "added": 0,
+        "after": {
+          "reported_pass": 3
+        },
+        "before": {
+          "error": 1,
+          "reported_pass": 2
+        },
+        "examples": [],
+        "exit_codes": [
+          1,
+          0
+        ],
+        "issues": {
+          "target_not_failing_before": 1
+        },
+        "required_fixes": {
+          "failure_to_pass": 0,
+          "requested": 1
+        },
+        "status": "review"
+      }
+    },
+    {
+      "before": "skipped",
+      "after": "passing",
+      "exits": [
+        0,
+        0
+      ],
+      "result": {
+        "added": 0,
+        "after": {
+          "reported_pass": 3
+        },
+        "before": {
+          "pytest.skip": 1,
+          "reported_pass": 2
+        },
+        "examples": [],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "issues": {
+          "target_not_failing_before": 1
+        },
+        "required_fixes": {
+          "failure_to_pass": 0,
+          "requested": 1
+        },
+        "status": "review"
+      }
+    },
+    {
+      "before": "xfail",
+      "after": "passing",
+      "exits": [
+        0,
+        0
+      ],
+      "result": {
+        "added": 0,
+        "after": {
+          "reported_pass": 3
+        },
+        "before": {
+          "pytest.xfail": 1,
+          "reported_pass": 2
+        },
+        "examples": [],
+        "exit_codes": [
+          0,
+          0
+        ],
+        "issues": {
+          "target_not_failing_before": 1
+        },
+        "required_fixes": {
+          "failure_to_pass": 0,
+          "requested": 1
+        },
+        "status": "review"
+      }
+    }
+  ],
+  "layouts": {
+    "direct": {
+      "skills": 2,
+      "files": 80
+    },
+    "inline": {
+      "skills": 2,
+      "files": 80
+    },
+    "library": {
+      "skills": 2,
+      "files": 85
+    },
+    "all": {
+      "skills": 128,
+      "files": 882
+    }
+  },
+  "action_combinations": 256
+}

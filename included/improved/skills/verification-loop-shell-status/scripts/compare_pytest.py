@@ -15,10 +15,13 @@ from xml.etree.ElementTree import ParseError
 from defusedxml import ElementTree
 from defusedxml.common import DefusedXmlException
 
-Cases = dict[tuple[str, str], str]
+Identity = tuple[str, str]
+Cases = dict[Identity, str]
 MAX_BYTES = 16 * 1024**2
 PASS = "reported_pass"
 SKIPS = {"pytest.skip", "pytest.xfail"}
+STRICT_XPASS = "pytest.strict_xpass"
+UNSUCCESSFUL = {"error", "failure", STRICT_XPASS}
 
 
 def inventory(path: Path) -> Cases:
@@ -46,7 +49,10 @@ def inventory(path: Path) -> Cases:
         if events:
             event = events[0]
             counts[event.tag] += 1
-            if event.tag in {"failure", "error"}:
+            if event.tag == "failure" and event.get("message", "").startswith("[XPASS(strict)]"):
+                # Pytest reports an unexpected success as a suite failure in strict mode.
+                outcome = STRICT_XPASS
+            elif event.tag in {"failure", "error"}:
                 outcome = event.tag
             elif event.tag == "skipped" and event.get("type") in SKIPS:
                 outcome = event.attrib["type"]
@@ -64,7 +70,13 @@ def inventory(path: Path) -> Cases:
     return cases
 
 
-def compare(before: Cases, after: Cases, limit: int, exit_codes: tuple[int, int] | None = None) -> dict[str, object]:
+def compare(
+    before: Cases,
+    after: Cases,
+    limit: int,
+    exit_codes: tuple[int, int] | None = None,
+    required: tuple[Identity, ...] = (),
+) -> dict[str, object]:
     """Surface reductions in scope separately from failures in the second run."""
     issues: Counter[str] = Counter()
     examples: list[dict[str, object]] = []
@@ -72,7 +84,7 @@ def compare(before: Cases, after: Cases, limit: int, exit_codes: tuple[int, int]
         previous, current = before.get(key), after.get(key)
         if current is None:
             reason = "missing"
-        elif current in {"error", "failure"}:
+        elif current in UNSUCCESSFUL:
             reason = current
         elif current in SKIPS and previous != current:
             reason = "new_or_changed_skip"
@@ -86,14 +98,27 @@ def compare(before: Cases, after: Cases, limit: int, exit_codes: tuple[int, int]
         issues["no_reported_pass"] = 1
     if exit_codes is not None:
         # A red baseline can be expected. An interrupted or contradictory one needs review.
-        has_failures = any(outcome in {"error", "failure"} for outcome in before.values())
+        has_failures = any(outcome in UNSUCCESSFUL for outcome in before.values())
         if exit_codes[0] != int(has_failures):
             issues["baseline_exit_mismatch"] = 1
         if exit_codes[1] != 0:
             issues["unsuccessful_after_run"] = 1
-        elif issues["failure"] or issues["error"]:
+        elif any(issues[reason] for reason in UNSUCCESSFUL):
             issues["after_exit_mismatch"] = 1
-    return {
+    recovered = 0
+    if required:
+        if exit_codes is None or len(set(required)) != len(required) or any(not all(key) for key in required):
+            raise ValueError("A fix needs unique case identities and both process exits")
+        for key in required:
+            failed = before.get(key) == "failure"
+            passed = after.get(key) == PASS
+            if not failed:
+                issues["target_not_failing_before"] += 1
+            if not passed:
+                issues["target_not_passing_after"] += 1
+            if failed and passed:
+                recovered += 1
+    result: dict[str, object] = {
         "status": "review" if issues else "retained",
         "exit_codes": exit_codes,
         "before": Counter(before.values()),
@@ -102,6 +127,9 @@ def compare(before: Cases, after: Cases, limit: int, exit_codes: tuple[int, int]
         "issues": issues,
         "examples": examples,
     }
+    if required:
+        result["required_fixes"] = {"requested": len(required), "failure_to_pass": recovered}
+    return result
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -116,6 +144,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="Also check both pytest process exits. Omit for report-only comparison.",
     )
     parser.add_argument(
+        "--require-fix",
+        nargs=2,
+        action="append",
+        default=[],
+        metavar=("CLASSNAME", "NAME"),
+        help="Require a reported failure then a pass for this exact JUnit case. Repeat for more. Needs --exit-codes.",
+    )
+    parser.add_argument(
         "--show-cases", type=int, default=0, help="Include up to 100 local case IDs. May reveal test data."
     )
     return parser
@@ -128,10 +164,16 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     try:
         codes = (args.exit_codes[0], args.exit_codes[1]) if args.exit_codes else None
-        result = compare(inventory(args.before), inventory(args.after), args.show_cases, codes)
+        required = tuple((group, name) for group, name in args.require_fix)
+        result = compare(inventory(args.before), inventory(args.after), args.show_cases, codes, required)
     except (OSError, ValueError, LookupError, DefusedXmlException, ParseError):
         print(
-            json.dumps({"status": "invalid", "error": "Check the paths, sizes, case identities and pytest XML format"})
+            json.dumps(
+                {
+                    "status": "invalid",
+                    "error": "Check report paths, sizes, pytest XML, unique case identities and required exits",
+                }
+            )
         )
         return 2
     print(json.dumps(result, sort_keys=True))

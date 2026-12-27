@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "4e1fbddbe4abdc0a5cd83b05211303cf4e3c6d60",
+  "source_records": [
+    {
+      "path": "docs/development-status.md",
+      "sha256": "8436ae6b98c3f3fedc6e997cbf45aeba13a90c95173b27ea9b70063c39341296"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Development handoff for the preceding revision. Hosted checks on a later revision remain separate.",
+  "checks": [
+    "Verified 16 push workflows for the exact parent. Matched the Windows backend success and five failed jobs to the published links. No remediation claims for the five failures.",
+    "Replayed the delivery, installed guide and common draft reports. No result or eligibility change. The work order still records zero confirmed tasks.",
+    "After the handoff update, all 136 documentation, work order and policy tests passed on Windows and Linux."
+  ]
+}

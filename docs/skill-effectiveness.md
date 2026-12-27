@@ -189,6 +189,22 @@ whether independent tests passed. Recheck the delivered bytes even
 when a draft passed. Give both conditions the same tools and budget.
 The comparison cannot establish whether feedback itself helped.
 
+### Did the reported failure actually recover?
+
+The [verification guide](../included/improved/skills/verification-loop-shell-status/SKILL.md)
+can now require an exact pytest case to change from failure to pass.
+Use `--require-fix` with the JUnit class and name, including any
+parameter suffix, and supply both observed process exits. Select the
+case before making the change. Verify the original assertion yourself.
+
+In [eight comparisons](../artifacts/research/2026-12-27/repair-verification/README.md)
+a failing run followed by a passing run could also mean a different
+case recovered, setup started working or an expected failure had passed
+unexpectedly. A successful transition can coexist with a regression.
+The [test-driven guide](../included/improved/skills/tdd-workflow-current/SKILL.md)
+now gives a separate decision for each kind of evidence. Neither
+revision has a confirmed effect on model performance.
+
 ### Does search surface the assigned Python guide?
 
 We replayed all 24 original unassisted Python requests through the

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "4e1fbddbe4abdc0a5cd83b05211303cf4e3c6d60",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/swe-gate/README.md",
+      "sha256": "54ca571cba6546f6083c9a4de3211478ea9b0af404268e2affa860a4bf928a82"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/swe-gate/inventory.json",
+      "sha256": "aad7978ac538ab35052c03edd41610ffd4e41908804aa6f134ed851134abee0b"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "e8c35ced9501ace92af2be5c9b9aa97f11c48ce6086b26fa188933e83e8737c6"
+    },
+    {
+      "path": "tests/test_check_swe_gate.py",
+      "sha256": "7dfe87e6fa28cc7dbbffa24f6e4bafb47c343f312922848123b17afaccc7b461"
+    },
+    {
+      "path": "tools/check_swe_gate.py",
+      "sha256": "8a0932faae8ddf2b32db9aa7dcb279cce3153bccd62d59a82bf474b140e3162f"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Inventory and overlap controls only. Publisher release validation failed. No candidates graded or reserved for confirmation.",
+  "checks": [
+    "Recomputed the pinned archive inventory on Windows and Linux. Found 303 assignments across 75 repositories, 299 distinct issue texts and 292 distinct faulty patches.",
+    "Exercised five private allocation controls against publisher IDs. A disjoint selection passed. Shared repositories and duplicated inputs failed the overlap check. Invalid and repeated IDs failed input validation.",
+    "Compared every unordered pair as two singleton groups with a separate direct comparison of repository and input hashes. All 45,753 decisions agreed, including 3,523 rejected pairs. These counts describe overlap only.",
+    "The unmodified publisher release check failed on both platforms with the same 104 files. Each matched the original ZIP bytes. All 248 matches were substrings within larger words. The failure remains open. No build environments started.",
+    "Affected tests on Linux and Windows. Linux 1456 passed. Windows 1454 passed with two platform skips. Verified Ruff lint and format, in-memory compilation and type checks targeting Python 3.11 through 3.14 on both platforms."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tests/test_check_swe_gate.py",
+      "sha256": "7dfe87e6fa28cc7dbbffa24f6e4bafb47c343f312922848123b17afaccc7b461",
+      "first_line": 1,
+      "last_line": 113
+    },
+    {
+      "path": "tools/check_swe_gate.py",
+      "sha256": "8a0932faae8ddf2b32db9aa7dcb279cce3153bccd62d59a82bf474b140e3162f",
+      "first_line": 1,
+      "last_line": 167
+    }
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2609.04167",
+      "native_result_sha256": "53956df3f062ecceecc4dae4f2b23e0cf815316cb03b7844f97b28a507087d79"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://github.com/DeepSoftwareAnalytics/SWE-Gate",
+      "native_result_sha256": "9b7dacb61a4d8617ae6cc3c2f935c385015ace5f454dc61ee9247080ce8a2179"
+    }
+  ]
+}

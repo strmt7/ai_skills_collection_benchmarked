@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "3fb311ccb85fc46c86bce3f3ad45f8b1bacf8a7d97c33c2f1e8a1512b3b04d90",
+  "assignments": 303,
+  "base_contexts": 99,
+  "checkouts": 75,
+  "constraint_texts": 255,
+  "distinct_checkout_and_inputs": 302,
+  "issue_constraint_pairs": 299,
+  "issue_texts": 299,
+  "known_development_issue_matches": 0,
+  "missing_matrices": 48,
+  "model_invocations": 0,
+  "mutations": 292,
+  "publisher_build_status": {
+    "built": 155,
+    "recipe_exported": 148
+  },
+  "repositories": 75,
+  "revision": "5f303b30dd53af3499d05558cfd82eda641be22b",
+  "scope": "task_inventory_only"
+}

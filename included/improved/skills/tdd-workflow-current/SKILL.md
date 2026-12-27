@@ -1,7 +1,7 @@
 ---
 name: tdd-workflow-current
 description: Write a regression test or repair code against a failing test. Use an existing failing case when tests must stay unchanged.
-compatibility: Read the caller and nearby tests. Test design needs permission to supply tests. A repair needs a working runner, permission to edit code and an existing failing case or permission to write one.
+compatibility: Read the caller and nearby tests. Test design needs permission to supply tests. A repair needs a working runner, permission to edit code and a reproducible failure or permission to write a failing test.
 license: MIT
 metadata:
   source: affaan-m/everything-claude-code
@@ -15,9 +15,11 @@ Choose the path that fits the request.
 
 - **Tests only.** Keep production code intact. A proposed test is not
   a recorded failure.
-- **Repair with fixed tests.** Identify an existing case that exercises
-  the reported behavior. Run it unchanged. If it passes or cannot run,
-  stop this cycle and report the gap. Leave the tests intact.
+- **Repair with fixed tests.** Run the relevant cases unchanged. If
+  they pass, try the reported input directly through the public entry
+  point when permitted. A reproducible mismatch can guide a repair
+  even if the suite misses it. If neither check exposes the defect,
+  report that gap and keep any diagnosis provisional.
 - **New failing test and repair.** Write the smallest case that exposes
   the defect. Confirm the failure before changing production code.
 
@@ -70,17 +72,29 @@ unclaimed. If an observed failure is required, report the missing check.
    must keep working. Fix the cause and repeat the same command, inputs
    and assertions. If the test contradicts the contract, explain why.
    Correct it only when permitted and establish a new baseline.
-3. Check both the reported example and existing behavior. If the example
-   passes but a previously passing case fails, compare their inputs at
-   the changed decision. If only the example fails, trace the path the
-   suite missed. If both pass, check a different boundary from the
-   contract. With fixed tests, trace it by hand if no case covers it.
-4. Refactor with passing checks. Exercise affected callers, run required
-   gates and report failures, skips and gaps in coverage.
+3. Compare the same failing case and the working neighbor before and
+   after the change. Confirm the original assertion now passes, with
+   the same inputs and expectations. Look for a skipped test, changed
+   fixture or early return that could explain an apparent recovery.
 
-Before submitting, compare the final change with the version you tested.
-If a later edit changes it, repeat the affected checks. A successful run
-on an earlier version does not verify its replacement.
+## Decide whether to keep the change
+
+- **The reported behavior still fails.** Reject this candidate as a fix,
+  even with a green suite. Trace the first wrong intermediate value
+  through its last write. Check which implementation the caller loads.
+- **A working case broke.** Compare the paths where the two inputs
+  diverge. Narrow the change and rerun both.
+- **Both pass.** Try an input that distinguishes the intended rule from
+  a special case. For example, a retry that succeeds on the second
+  attempt says nothing about when retries stop. With fixed tests, use
+  an allowed direct call or label a manual trace as unverified.
+- **A check never reached the assertion.** Resolve the setup or runner
+  problem before drawing a conclusion about the behavior.
+
+Refactor only with passing checks. Review the final diff against the
+request, including constraints the tests cannot enforce. Exercise affected
+callers and required gates on the delivered version. A later edit requires
+repeating the checks it could affect.
 
 ## Unexpected results
 

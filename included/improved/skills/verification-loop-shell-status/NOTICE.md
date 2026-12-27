@@ -23,3 +23,6 @@ and distinguishes case retention, native runner status and delivery evidence.
 
 The 27 December 2026 revision reconciles supplied pytest exit codes
 with report outcomes and separates setup, selected cases and command status.
+
+The 27 December 2026 follow-up adds named failure-to-pass checks and
+recognition of explicit strict unexpected passes in pytest JUnit reports.

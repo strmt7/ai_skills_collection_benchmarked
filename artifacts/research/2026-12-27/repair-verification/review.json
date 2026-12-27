@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "4e1fbddbe4abdc0a5cd83b05211303cf4e3c6d60",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/repair-verification/README.md",
+      "sha256": "53f2aade3322b92abcc921e180bfc96aee3ba29b2802e81b9219b38e208d9206"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/repair-verification/controls.json",
+      "sha256": "f0fe079f8cd3102a98b135de70e69f695587e84b5558e79edb5eb7440c5a08cf"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "37fc950d73548b236d2a7126724038d8cab1d6bafe3a6e0b7518027b285d279a"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "3730cf23c21dd4acc2c9dc33b1a44222d9c833ba517431395b46d703ff7412fa"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+      "sha256": "896c9f0d15fc948eb0142ae1b9228b34db8a86ec9b00589ccad6e555c7ed44c4"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "31f6cdc579acc6f20975c286ef7cc662fd8721780eebfbca8707c237d967c15a"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
+      "sha256": "2aba47b9fcaea77750d835b98c4f87eedc641a548386648c1f5048059128da50"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "sha256": "b03e17db50b78cac2ccc51e7dce76e7de9835ccaaf33764fe02c000f77d592b1"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/NOTICE.md",
+      "sha256": "3b6b2734c0484220ad9dd1f2f5812735c2e85df0d98bdfe157d0cc8d5c16d40f"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
+      "sha256": "56f743f2eb1f399a94a488c9fc28a40a237335484948ec65c3b4fc3bf710ef70"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+      "sha256": "fc9d0cb40b85bef9b62d4127d3d6ec59b9f03e7bd61346a59de20584e701600e"
+    },
+    {
+      "path": "tests/test_pytest_inventory_skill.py",
+      "sha256": "3f5e8733cf4a9865e39fce3c8173b16a8d451fe578fb0ba5f54db29851b567d5"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Identify the requested regression before claiming recovery. Packaged helper behavior and maintenance evidence only. Both revised guides remain experimental.",
+  "checks": [
+    "Seven controls failed before named case selection was available. A further control reproduced false recovery from a strict unexpected pass. All 29 inventory tests passed after correction.",
+    "Generated nine real pytest reports. Checked eight comparisons in direct, inline, two-guide and 128-guide library layouts. Linux and Windows agreed on each decision. Both recognized the selected recovery even when a separate regression required review.",
+    "Cross-checked 41,472 combinations against a separate acceptance rule. Varied two test cases over six outcomes and absence in each nonempty report, both exit codes over 0, 1 and 2, and one or both required identities. All decisions agreed.",
+    "Exercised 256 permission combinations and six procedure queries in the full library. Verified the maintained overlays and ledger. Neither evaluation status changed.",
+    "Affected tests on Linux and Windows. Linux 1456 passed. Windows 1454 passed with two platform skips. Verified Ruff lint and format, in-memory compilation and type checks targeting Python 3.11 through 3.14 on both platforms."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+      "sha256": "fc9d0cb40b85bef9b62d4127d3d6ec59b9f03e7bd61346a59de20584e701600e",
+      "first_line": 1,
+      "last_line": 184
+    },
+    {
+      "path": "tests/test_pytest_inventory_skill.py",
+      "sha256": "3f5e8733cf4a9865e39fce3c8173b16a8d451fe578fb0ba5f54db29851b567d5",
+      "first_line": 1,
+      "last_line": 299
+    }
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2503.15223",
+      "native_result_sha256": "d4719a13d534cdec06e4d6b4141c053ad8beb7891d51c4cb15809323005d582b"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2503.00618",
+      "native_result_sha256": "7963c62fb25dfbd8ac04588aff7ad91d8553edd0bb09d9d7d71216ffa276ed72"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2612.23351",
+      "native_result_sha256": "50fa8212c2f5ae73a94a26479f158fca00dc3fa6f229e578ed9a326fd84c15b4"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.pytest.org/en/stable/how-to/skipping.html",
+      "native_result_sha256": "2338654f8bfdc7dbc11f148fd67c87e13c29e36d3dafa47f3198b7f0cc6d5909"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+      "native_result_sha256": "d27a02580618a51b7019f8e0c33281c1fd818e68d54f31f7e35d5bfd44c26477"
+    }
+  ]
+}

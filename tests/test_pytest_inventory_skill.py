@@ -189,3 +189,111 @@ def test_native_pytest_reports_with_equal_totals_can_lose_a_case(tmp_path):
     assert result["before"] == result["after"] == {"reported_pass": 1, "pytest.skip": 1}
     assert result["issues"] == {"missing": 1} and result["added"] == 1
     assert HIDDEN.encode() not in proc.stdout
+
+
+@pytest.mark.parametrize(
+    ("baseline", "exit_code"),
+    [
+        (report(CASE), "0"),
+        (report(CASE.replace("/>", "><error/></testcase>"), errors=1), "1"),
+        (report(CASE.replace("/>", '><skipped type="pytest.xfail"/></testcase>'), skipped=1), "0"),
+        (report(CASE.replace("/>", '><skipped type="pytest.skip"/></testcase>'), skipped=1), "0"),
+    ],
+)
+def test_preservation_is_not_a_reproduced_failure(tmp_path, capsys, baseline, exit_code):
+    exits = ("--exit-codes", exit_code, "0")
+    assert compare(tmp_path, capsys, baseline, report(CASE), *exits)[0] == 0
+    status, result = compare(
+        tmp_path, capsys, baseline, report(CASE), *exits, "--require-fix", "mod", "test_previously_collected"
+    )
+    assert status == 1
+    assert result["issues"] == {"target_not_failing_before": 1}
+    assert result["required_fixes"] == {"requested": 1, "failure_to_pass": 0}
+
+
+def test_required_fix_needs_a_unique_identity_and_both_exits(tmp_path, capsys):
+    target = ("--require-fix", "mod", HIDDEN)
+    exits = ("--exit-codes", "1", "0")
+    for args in (target, (*exits, *target, *target), (*exits, "--require-fix", "", HIDDEN)):
+        status, result = compare(tmp_path, capsys, report(CASE), report(CASE), *args)
+        assert status == 2 and result["status"] == "invalid"
+        assert HIDDEN not in json.dumps(result)
+
+
+def test_fix_requires_exact_case_in_both_runs(tmp_path, capsys):
+    failure = CASE.replace("/>", "><failure/></testcase>")
+    before = report(failure, failures=1)
+    target = ("--require-fix", "mod", "test_previously_collected")
+    renamed = report(CASE.replace("mod", "elsewhere"))
+    status, result = compare(tmp_path, capsys, before, renamed, "--exit-codes", "1", "0", *target)
+    assert status == 1
+    assert result["issues"] == {"missing": 1, "target_not_passing_after": 1}
+    status, result = compare(
+        tmp_path, capsys, before, report(CASE), "--exit-codes", "1", "0", "--require-fix", "mod", HIDDEN
+    )
+    assert status == 1
+    assert result["issues"] == {"target_not_failing_before": 1, "target_not_passing_after": 1}
+    assert HIDDEN not in json.dumps(result)
+
+
+def test_native_recovery_must_match_every_selected_parameter(tmp_path, capsys, monkeypatch):
+    monkeypatch.delenv("PYTEST_ADDOPTS", raising=False)
+    monkeypatch.delenv("PYTEST_PLUGINS", raising=False)
+    (tmp_path / "test_values.py").write_text(
+        "import pytest\nfrom values import adjust\n"
+        "@pytest.mark.parametrize('n', [1, 2, 3])\ndef test_amount(n): assert adjust(n) == n + 1\n",
+        encoding="utf-8",
+    )
+    reports = []
+    exits = []
+    for label, expr in (("initial", "n + (n == 3)"), ("fixed", "n + 1"), ("regressed", "n + (n != 3)")):
+        (tmp_path / "values.py").write_text(f"def adjust(n): return {expr}\n", encoding="utf-8")
+        xml = tmp_path / f"{label}.xml"
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-m",
+                "pytest",
+                "--disable-plugin-autoload",
+                "-p",
+                "no:cacheprovider",
+                "-q",
+                f"--junitxml={xml}",
+                "test_values.py",
+            ],
+            cwd=tmp_path,
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+        reports.append(xml.read_text(encoding="utf-8"))
+        exits.append(str(proc.returncode))
+    assert exits == ["1", "0", "1"]
+
+    def check(index, targets):
+        args = [arg for n in targets for arg in ("--require-fix", "test_values", f"test_amount[{n}]")]
+        return compare(tmp_path, capsys, reports[0], reports[index], "--exit-codes", exits[0], exits[index], *args)
+
+    status, result = check(1, [1, 2])
+    assert status == 0 and result["required_fixes"] == {"requested": 2, "failure_to_pass": 2}
+    status, result = check(1, [1, 3])
+    assert status == 1 and result["issues"] == {"target_not_failing_before": 1}
+    assert result["required_fixes"] == {"requested": 2, "failure_to_pass": 1}
+    status, result = check(2, [1, 2])
+    assert status == 1 and result["issues"] == {"failure": 1, "unsuccessful_after_run": 1}
+    assert result["required_fixes"] == {"requested": 2, "failure_to_pass": 2}
+
+
+def test_strict_unexpected_pass_is_not_a_reproduced_bug(tmp_path, capsys):
+    event = CASE.replace("/>", f'><failure message="[XPASS(strict)] {HIDDEN}"/></testcase>')
+    strict = report(event, failures=1)
+    target = ("--require-fix", "mod", "test_previously_collected")
+    status, result = compare(tmp_path, capsys, strict, report(CASE), "--exit-codes", "1", "0", *target)
+    assert status == 1 and result["issues"] == {"target_not_failing_before": 1}
+    assert result["before"] == {"pytest.strict_xpass": 1}
+    assert HIDDEN not in json.dumps(result)
+    status, result = compare(tmp_path, capsys, report(CASE), strict, "--exit-codes", "0", "0")
+    assert status == 1
+    assert result["issues"] == {"pytest.strict_xpass": 1, "after_exit_mismatch": 1, "no_reported_pass": 1}

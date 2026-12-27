@@ -175,6 +175,15 @@ is a reference score for this study.
 | 4. Knowledge, reasoning and transfer | [MMLU-Pro](https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro) by subject, [MATH-500](https://huggingface.co/datasets/HuggingFaceH4/MATH-500) by problem type and [ARC-AGI-2](https://arcprize.org/arc-agi/2) for grid tasks. | Confirm permitted use, objective format and equivalence checks. Keep abstentions visible. Skip tasks outside the approved scope. Don't apply coding advice to unrelated questions. |
 | 5. Real repository and office work | [SWE-bench](https://www.swebench.com/) and independently verified document or spreadsheet workflows. | Require artifact checks and reference controls. Audit test validity and previous exposure. [OpenAI's review](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) documents false rejections and contamination risks. |
 
+### Can we test review requirements separately?
+
+[SWE-Gate](https://arxiv.org/abs/2609.04167) reports functional success,
+review constraint satisfaction and their intersection. Our [offline
+inventory and split check](../artifacts/research/2026-12-27/swe-gate/README.md)
+found 303 task IDs but 292 distinct faulty patches. Keep related tasks
+together when separating development from confirmation. This candidate
+remains on hold pending release checks and native grading controls.
+
 ### Which tools fit?
 
 - [EleutherAI's evaluation harness](https://github.com/EleutherAI/lm-evaluation-harness)

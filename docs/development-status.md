@@ -83,6 +83,13 @@ Both solved 1/4. Guided Muse kept two drafts that failed grading.
 Unguided revisions on both also failed. Both answers on the remaining
 unsolved issue hit the output limit. Keep the guide experimental.
 
+The [revised verification procedure](../artifacts/research/2026-12-27/repair-verification/README.md)
+checks whether the named failing case recovered and whether other cases
+regressed. It still needs an independent Muse comparison. The supplementary
+[SWE-Gate inventory](../artifacts/research/2026-12-27/swe-gate/README.md)
+found repeated defects and an unresolved publisher check. It contributes
+zero confirmation tasks.
+
 Before another comparison, qualify each new project's test selection,
 failure reproduction and edit format. Verify the review can distinguish
 a known failure from missing evidence. Freeze the delivery method and
@@ -178,13 +185,18 @@ cannot silently repair submissions or change the scoring rules.
 
 ## Current position
 
-At [65860e49](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/65860e4986a087f6d83d36bd74a422894a3b9a67)
-six of ten push workflows passed. Four failed.
+At [4e1fbddb](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/4e1fbddbe4abdc0a5cd83b05211303cf4e3c6d60),
+11 of 16 push workflows passed. [Windows backend validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576618/job/161311584983)
+passed after the [output capture fix](../artifacts/research/2026-12-27/windows-capture/README.md).
+Five workflows still failed.
 
-- [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52158923650/job/161287053123) stopped on malformed Windows Go output. The [capture fix](../artifacts/research/2026-12-27/windows-capture/README.md) preserved all outcomes in two local backend replays. Verify the hosted job on the new revision.
-- [pip-audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52158923749/job/161286995031) reported Pillow 13.0.0. On December 27 the [PyPI record](https://pypi.org/pypi/pillow/json) still listed no fixed version. See [dependency maintenance](#p7-dependency-and-workflow-maintenance).
-- [Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52158923751/job/161286994453) failed during Git history scanning.
-- [CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52158923703/job/161289146087) failed its open alert budget.
+| Workflow | Last observed failure |
+| --- | --- |
+| [Windows baseline discovery](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576635/job/161311584583) | The hosted worker lacked the process container API. Qualification stopped before CLI setup. |
+| [Native fuzzing contracts](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576577/job/161311584496) | The pinned LLVM release no longer matched the latest stable release. |
+| [pip-audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576621/job/161311584811) | The audit flagged Pillow 13.0.0 in three locks and listed no fix. See [dependency maintenance](#p7-dependency-and-workflow-maintenance). |
+| [Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576679/job/161311584973) | The Git history check failed. |
+| [CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576770/job/161313794881) | The open alert count exceeded the allowed limit. |
 
 Keep the gates enabled and the remediation hold in place. Recheck all
 applicable jobs against the release candidate. An earlier workflow pass
