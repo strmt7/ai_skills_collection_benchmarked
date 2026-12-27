@@ -146,6 +146,16 @@ def receipts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     [
         ("humaneval", "HumanEval/29"),
         ("mbpp", "Mbpp/270"),
+        ("testeval", "4"),
+        ("testeval", "685"),
+        ("testeval", "1582"),
+        ("skillsbench", "dialogue-parser"),
+        ("skillsbench", "python-scala-translation"),
+        ("swe-skills-bench", "swe-skills-bench/batch10/prometheus-configuration"),
+        ("github", "pallets/click:issue/3019"),
+        ("github", "pytest-dev/pytest:pull/10081"),
+        ("swe-bench", "pytest-dev__pytest-10081"),
+        ("benchflow-ai/skillsbench", "tasks/simpo-code-reproduction"),
         ("ifeval", "1069"),
         ("ifeval", "1348"),
         ("aime", "2025/0"),
@@ -165,7 +175,9 @@ def test_exposed_tasks_cannot_be_enrolled_under_another_suite(receipts: Path, or
 
 def test_development_inventory_binds_the_original_split() -> None:
     groups = confirmation.development_tasks()
-    assert sum(map(len, groups.values())) == 288
+    assert sum(map(len, groups.values())) == 314
+    assert groups["skillsbench"] == ["dialogue-parser"]
+    assert len(groups["testeval"]) == 25
     assert len(groups["humaneval"]) == len(groups["mbpp"]) == 24
     result = confirmation.ROOT / "artifacts/external-benchmark-integrations/swe-multilingual-v1/result.json"
     expected = json.loads(result.read_bytes())["groups"]["development"]
@@ -424,7 +436,9 @@ def test_summary_requirements_are_independent_of_the_source_plan(plan: dict[str,
     assert result["tasks"][0]["requirements"] == ["R1", "R2", "R3"]
 
 
-@pytest.mark.parametrize("origin", ["aime", "bbh", "gsm8k", "humaneval", "ifeval", "mbpp", "swe-bench"])
+@pytest.mark.parametrize(
+    "origin", ["aime", "bbh", "gsm8k", "humaneval", "ifeval", "mbpp", "swe-bench", "testeval", "skillsbench"]
+)
 def test_development_prompt_cannot_be_relabelled(receipts: Path, origin: str) -> None:
     content = json.loads(confirmation.CONTENT.read_bytes())
     original = next(iter(content[origin].values()))
@@ -438,7 +452,7 @@ def test_content_exclusion_checks_inventory_without_results(
     receipts: Path, monkeypatch: pytest.MonkeyPatch, change: str
 ) -> None:
     content = json.loads(confirmation.CONTENT.read_bytes())
-    assert sum(map(len, content.values())) == 288
+    assert sum(map(len, content.values())) == 314
     assert len(content["humaneval"]) == len(content["mbpp"]) == 24
     if change == "missing":
         del content["bbh"]
@@ -455,4 +469,32 @@ def test_content_exclusion_checks_inventory_without_results(
     if change != "hash":
         monkeypatch.setattr(confirmation, "CONTENT_SHA256", hashlib.sha256(data).hexdigest())
     with pytest.raises(ValueError):
+        confirmation.coverage()
+
+
+def test_metadata_reservations_do_not_claim_prompt_coverage() -> None:
+    reserved, content = confirmation._exposure()
+    assert len(reserved) == 343
+    assert len(content) == 314
+    sources = json.loads(confirmation.ENGINEERING.read_bytes())["tasks"]
+    assert sum(row["partition"] == "development" for row in sources) == 12
+    assert sum(row["partition"] == "holdout" for row in sources) == 11
+    for row in sources:
+        key = confirmation.publisher_digest("skillsbench", row["name"])
+        assert (key in reserved) == (row["partition"] == "development")
+    selected = json.loads(confirmation.SWE_SKILLS.read_bytes())["selected"]
+    assert len(selected) == 12
+    assert all(confirmation.publisher_digest("swe-skills-bench", item["task_id"]) in reserved for item in selected)
+
+
+@pytest.mark.parametrize("name", ["ENGINEERING", "SWE_SKILLS", "CANDIDATES"])
+def test_changed_allocation_cannot_remove_exclusions(
+    receipts: Path, monkeypatch: pytest.MonkeyPatch, name: str
+) -> None:
+    altered = receipts / "changed.json"
+    altered.write_bytes(b"{}")
+    monkeypatch.setattr(confirmation, name, altered)
+    with pytest.raises(ValueError, match="allocation changed"):
+        _register(receipts, "example", 0, 1)
+    with pytest.raises(ValueError, match="allocation changed"):
         confirmation.coverage()

@@ -1,4 +1,4 @@
-"""Reproduce the exact publisher prompt hashes excluded from Muse confirmation. Offline only."""
+"""Reproduce development task exclusions from pinned publisher inputs. Offline only."""
 
 from __future__ import annotations
 
@@ -10,14 +10,37 @@ from pathlib import Path
 import muse_aime as math
 import muse_ifeval as writing
 import muse_reasoning as reasoning
-from _confirmation import development_tasks
+from _confirmation import development_tasks, reserved_ids
 from _evalplus_pilot import problems
 from _muse_pair import encode, pinned, sha256
 from _trial_report_cli import REPORT_ERRORS, ReportParser
+from _trial_transcript import strict_json
+from select_testeval_tasks import PILOT, followup_selection
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "data/muse_development_content.json"
 PARQUET = "92abca7cb527b41a9f66d03a26ce441ff7319e3a49f985998fd56be4bb9b08b2"
+TESTEVAL_FRAME = "31ff416dc78929b0ad65426c89cec6ae7db4a38e3a02d36b19e5af025c587f46"
+SKILLSBENCH = "f96d2d4f1332d6bb55d699e654f05a81334db8015b875af44f6f473565b8a390"
+
+
+def historical_programs(path: Path) -> list[tuple[str, str]]:
+    """Include the original grader control and both TestEval samples, regardless of subject."""
+    allocation = followup_selection(pinned(PILOT / "frame.json", TESTEVAL_FRAME))
+    records = allocation["previous_exposures"] + allocation["selected"]
+    ids = {row["task_num"] for row in records}
+    raw = pinned(path, allocation["publisher"]["dataset_sha256"])
+    programs = []
+    for line in raw.splitlines():
+        task = strict_json(line)
+        number = task["task_num"]
+        if type(number) is not int:
+            raise ValueError("Invalid TestEval task number")
+        if number in ids:
+            programs.append((str(number), task["python_solution"]))
+    if len(programs) != len(records) or {key for key, _ in programs} != {str(n) for n in ids}:
+        raise ValueError("TestEval inputs differ from the historical selection")
+    return programs
 
 
 def issue_statements(path: Path, ids: list[str]) -> list[tuple[str, str]]:
@@ -58,6 +81,9 @@ def collect(args: argparse.Namespace) -> dict[str, dict[str, str]]:
             add("aime", f"20{name[-2:]}/{row['id']}", row["problem"])
     for key, statement in issue_statements(args.parquet, reserved["swe-bench"]):
         add("swe-bench", key, statement)
+    for key, program in historical_programs(args.testeval):
+        add("testeval", key, program)
+    add("skillsbench", "dialogue-parser", pinned(args.skillsbench, SKILLSBENCH).decode("utf-8"))
     if set(groups) != set(reserved) or any(set(keys) != set(groups[k]) for k, keys in reserved.items()):
         raise ValueError("Incomplete task inventory")
     return {origin: {key: groups[origin][key] for key in ids} for origin, ids in reserved.items()}
@@ -65,7 +91,7 @@ def collect(args: argparse.Namespace) -> dict[str, dict[str, str]]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
-    for name in ("evalplus", "reasoning", "ifeval", "aime25", "aime26", "parquet"):
+    for name in ("evalplus", "reasoning", "ifeval", "aime25", "aime26", "parquet", "testeval", "skillsbench"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--json", action="store_true")
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -78,6 +104,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         groups = collect(args)
+        identities = reserved_ids(groups)
         body = (json.dumps(groups, indent=2, ensure_ascii=False) + "\n").encode()
         if args.check:
             if REGISTRY.read_bytes() != body:
@@ -89,8 +116,18 @@ def main(argv: list[str] | None = None) -> int:
         print('{"ok":false}' if args.json else "Missing or inconsistent development inputs.")
         return 1
     counts = {name: len(items) for name, items in groups.items()}
-    result = {"ok": True, "counts": counts, "tasks": sum(counts.values()), "sha256": sha256(body)}
-    print(encode(result).decode() if args.json else f"Checked {result['tasks']} development task fingerprints.")
+    result = {
+        "ok": True,
+        "counts": counts,
+        "tasks": sum(counts.values()),
+        "reserved_ids": len(identities),
+        "sha256": sha256(body),
+    }
+    print(
+        encode(result).decode()
+        if args.json
+        else f"Checked {result['tasks']} development task fingerprints and {len(identities)} reserved IDs."
+    )
     return 0
 
 

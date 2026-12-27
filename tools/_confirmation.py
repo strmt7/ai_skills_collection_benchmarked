@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -15,8 +16,13 @@ MIN_TASKS = 2_000
 MIN_BENCHMARKS = 4
 DEVELOPMENT = ROOT / "data/muse_development_tasks.json"
 CONTENT = ROOT / "data/muse_development_content.json"
-CONTENT_SHA256 = "3f6e71b71001acc0c6d680e2689687a35c3edc23e5c7bea1c44ea250ed79ae52"
-DEVELOPMENT_SHA256 = "2e2f5d519908564d3b22d1f401311862f44aa5323c40b222c0d31b9d1ac4e025"
+CONTENT_SHA256 = "b30924584a12f6ca5f8cdc4aa5acd61459bc8e2c81d6eb1389b45cdaab88fdad"
+DEVELOPMENT_SHA256 = "3ca407f9666ace03c04eb668bdb7a445928e92f19096cf66144e88ddc46101e7"
+
+# Historical selections supply additional identities even when original task text is unavailable.
+ENGINEERING = ROOT / "artifacts/research/2026-10-02/skillsbench-engineering-partitions.json"
+SWE_SKILLS = ROOT / "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json"
+CANDIDATES = ROOT / "benchmarks/agent-effectiveness/development/partition-manifest.json"
 
 # Commit before inference. Each plan digest maps to its enrollment_digest.
 ENROLLMENTS: dict[str, str] = {}
@@ -58,8 +64,36 @@ def development_tasks() -> dict[str, list[str]]:
     return groups
 
 
+def _allocation(path: Path, expected: str) -> dict[str, Any]:
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError("Development allocation changed")
+    records: dict[str, Any] = strict_json(raw)
+    return records
+
+
+def reserved_ids(groups: Mapping[str, Iterable[str]]) -> set[str]:
+    """Union exact publisher IDs with pinned development allocations and repository aliases."""
+    keys = {publisher_digest(origin, task) for origin, ids in groups.items() for task in ids}
+    engineering = _allocation(ENGINEERING, "9cbd184acc6adb99194e1649265fc302b948bbb51eda2a0c17ecd97da4433045")
+    keys.update(
+        publisher_digest("skillsbench", row["name"])
+        for row in engineering["tasks"]
+        if row["partition"] == "development"
+    )
+    pilot = _allocation(SWE_SKILLS, "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5")
+    keys.update(publisher_digest("swe-skills-bench", row["task_id"]) for row in pilot["selected"])
+    manifest = _allocation(CANDIDATES, "e0fe675c76333757e9a74e87a5a5fc74bf5b200e0b68efd3e991cf1a9925a086")
+    for row in manifest["tasks"]:
+        if row["partition"] == "development" and row["kind"] == "candidate":
+            for group in row["groups"]:
+                origin, _, identifier = group.partition(":")
+                keys.add(publisher_digest(origin, identifier))
+    return keys
+
+
 def _exposure() -> tuple[set[str], set[str]]:
-    """Bind the same development allocation by exact publisher task text, independent of its identifier."""
+    """Exclude all reserved IDs and check available source content independently of its identifier."""
     groups = development_tasks()
     raw = CONTENT.read_bytes()
     if hashlib.sha256(raw).hexdigest() != CONTENT_SHA256:
@@ -73,8 +107,7 @@ def _exposure() -> tuple[set[str], set[str]]:
         if not isinstance(rows, dict) or set(rows) != set(ids):
             raise ValueError("Development content IDs differ")
         excluded.update(_digest(value) for value in rows.values())
-    reserved = {publisher_digest(origin, task) for origin, ids in groups.items() for task in ids}
-    return reserved, excluded
+    return reserved_ids(groups), excluded
 
 
 def enrollment_digest(study: dict[str, Any]) -> str:

@@ -1,12 +1,15 @@
 # Which tasks are unavailable for final evaluation?
 
-The [inventory](../../../../data/muse_development_tasks.json) contains
-288 distinct publisher identities. The original 264 comprised 140 tasks
-from six [development comparisons](../../../../docs/muse-benchmarks.md)
-and the entire 124-task SWE-bench Multilingual development group. The
-[installed Python comparison](../muse-python-transfer/README.md)
-reserves 24 more tasks. This count
-includes unused tasks. It measures neither attempts nor successes.
+The [inventory](../../../../data/muse_development_tasks.json) binds
+314 tasks to exact source content. The [original Muse comparisons](../../../../docs/muse-benchmarks.md)
+account for 140. The full SWE-bench Multilingual development group adds
+124. The [installed Python comparison](../muse-python-transfer/README.md)
+adds 24. Earlier TestEval and SkillsBench work adds another 26. Include
+controls and entire allocations even when Muse never received the task.
+
+We also reserve IDs from earlier development selections. The combined
+**343 IDs include aliases**. They do not measure unique tasks, attempts
+or model successes.
 
 The [registration check](../../../../tools/_confirmation.py) rejects
 a match before considering outcomes. It repeats during final coverage
@@ -22,6 +25,8 @@ when a task is translated, given extra tests or presented differently.
 | `ifeval` | Original record key in decimal | 40 |
 | `aime` | Four-digit year, slash and the pinned dataset's original ID | 60 |
 | `swe-bench` | Original `instance_id` across benchmark variants | 124 |
+| `testeval` | Decimal publisher `task_num` | 25 |
+| `skillsbench` | Publisher task directory name | 1 |
 
 ## Check the selection
 
@@ -37,6 +42,30 @@ The list follows that allocation's original order. Its compact JSON
 digest must match the development group in the published result. All
 issues from these 14 projects were assigned to development together.
 The remaining 176 issues still require separate qualification.
+
+The [TestEval frame](../../../../benchmarks/agent-effectiveness/development/testeval-pilot-v2/frame.json)
+identifies a prior grader control. Rebuilding the [follow-up assignment](../../../../tools/select_testeval_tasks.py)
+adds both sets of 12 tasks. Use each original program under test,
+without generated tests or changes to its line endings. For SkillsBench
+the [native review](../../2026-11-10/skillsbench-native-preflight/review.json)
+binds the entire `dialogue-parser` task file. Repeating a task with
+different guidance or another model never restores its eligibility.
+
+## Additional IDs from older studies
+
+The checker verifies these source files against pinned digests. It
+adds 29 previously uncovered keys without opening any holdout prompt.
+
+| Allocation | Identity rule | New keys |
+|---|---|---:|
+| [SkillsBench engineering](../../2026-10-02/skillsbench-engineering-partitions.json) | Use `skillsbench` and the task name for the 12 development entries. One already has a content fingerprint. Leave the 11 holdouts separate. | 11 |
+| [SWE-Skills-Bench pilot](../../../../benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json) | Use `swe-skills-bench` and the full `task_id` including its prefix and batch. | 12 |
+| [Development candidates](../../../../benchmarks/agent-effectiveness/development/partition-manifest.json) | For each candidate, split each group at the first colon into namespace and ID. This includes issue and pull request aliases. | 6 |
+
+Use the [offline checker](../../../../docs/muse-benchmarks.md#register-the-comparison-before-inference)
+to reproduce both counts. ID exclusions alone cannot detect an assignment
+whose ID and namespace have both changed. Map related sources before
+registration and retain a separate overlap review.
 
 ## Limits
 

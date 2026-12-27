@@ -5670,7 +5670,6 @@
         "sha256": "92867d7ef1e5d6ae4d1b335e8f4dd27f59839bb192f71c73e4e5937e2a986a71"
       },
       "sources": [
-        "artifacts/research/2026-12-27/muse-exposure/README.md",
         "artifacts/research/2026-12-27/muse-python-transfer/README.md",
         "artifacts/research/2026-12-27/muse-python-transfer/comparison.svg",
         "artifacts/research/2026-12-27/muse-python-transfer/controls.json",
@@ -5678,27 +5677,37 @@
         "artifacts/research/2026-12-27/muse-python-transfer/measurements.csv",
         "artifacts/research/2026-12-27/muse-python-transfer/summary.json",
         "benchmarks/agent-effectiveness/development/muse-python-transfer/README.md",
-        "data/muse_development_content.json",
-        "data/muse_development_tasks.json",
         "docs/development-status.md",
-        "docs/muse-benchmarks.md",
         "docs/skill-effectiveness.md",
         "tests/test_audit_muse_isolation.py",
-        "tests/test_check_muse_exposure.py",
-        "tests/test_development_plan_report.py",
         "tests/test_evalplus_pilot.py",
         "tests/test_muse_evalplus.py",
         "tests/test_muse_scorecard.py",
-        "tools/_confirmation.py",
         "tools/_evalplus_extraction.py",
         "tools/_evalplus_pilot.py",
         "tools/audit_muse_isolation.py",
-        "tools/check_muse_exposure.py",
         "tools/muse_evalplus.py",
         "tools/muse_scorecard.py",
         "tools/verify_muse_inputs.py"
       ]
+    },
+    {
+      "id": "prior-development-exclusions",
+      "review": {
+        "path": "artifacts/research/2026-12-28/prior-development-exclusions/review.json",
+        "sha256": "83f1fd4344dce2bc9af544a3683b163da1aa3a8621a55eb7ff924244ba6ae389"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/muse-exposure/README.md",
+        "data/muse_development_content.json",
+        "data/muse_development_tasks.json",
+        "docs/muse-benchmarks.md",
+        "tests/test_check_muse_exposure.py",
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py",
+        "tools/check_muse_exposure.py"
+      ]
     }
   ],
-  "history_sha256": "58255503605345d06eb109ab8882abdb1713378fc0f29503faabf4528d6550c6"
+  "history_sha256": "fba830bbb5231706b7b100d3225de196f923ca0c0d485d869e43f74fcf46c61a"
 }

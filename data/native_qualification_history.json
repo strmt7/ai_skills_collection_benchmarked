@@ -9040,6 +9040,22 @@
       "superseded_sources": [
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-python-transfer/review.json",
+        "sha256": "92867d7ef1e5d6ae4d1b335e8f4dd27f59839bb192f71c73e4e5937e2a986a71"
+      },
+      "superseded_sources": [
+        "artifacts/research/2026-12-27/muse-exposure/README.md",
+        "data/muse_development_content.json",
+        "data/muse_development_tasks.json",
+        "docs/muse-benchmarks.md",
+        "tests/test_check_muse_exposure.py",
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py",
+        "tools/check_muse_exposure.py"
+      ]
     }
   ]
 }

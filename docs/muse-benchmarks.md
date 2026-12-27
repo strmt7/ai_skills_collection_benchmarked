@@ -362,30 +362,31 @@ Keep development observations in the skill's review history. Use them
 to propose a general change, state what could go wrong and test that
 mechanism independently. Use a fresh population for the next comparison.
 Once a result informs an edit, its tasks cannot confirm that edit.
-The [development inventory](../data/muse_development_tasks.json) excludes
-288 publisher IDs at registration and again when verifying results. See
-[how the inventory was reconstructed](../artifacts/research/2026-12-27/muse-exposure/README.md)
-for ID conventions and limits. Extend it before using new development
-tasks. Reserve a fresh population for confirmation.
+The checker excludes **343 reserved IDs** at registration and again
+during final review. The [development inventory](../data/muse_development_tasks.json)
+covers 314 tasks with [exact source fingerprints](../data/muse_development_content.json).
+Three earlier allocations add 29 ID exclusions, including aliases. These
+counts measure different things. See the [source records and ID conventions](../artifacts/research/2026-12-27/muse-exposure/README.md).
 
-The checker also excludes the [exact original task text](../data/muse_development_content.json)
-from all seven development groups. A renamed copy of the same prompt
-remains ineligible. Hash the decoded publisher field as UTF-8 preserving
-whitespace and line endings, before adding any formatting instructions.
-Use `prompt` for HumanEval+, MBPP+ and IFEval, `question` for GSM8K,
-`input` for BBH, `problem` for AIME and `problem_statement` for SWE-bench.
-Exact hashes cannot detect paraphrases, translations or changed formatting.
-Review overlap separately and keep the original ID across variants.
+A renamed copy of a fingerprinted input remains ineligible. Hash the
+decoded publisher field as UTF-8 preserving whitespace and line endings,
+before adding formatting instructions. Use `prompt` for HumanEval+,
+MBPP+ and IFEval, `question` for GSM8K, `input` for BBH, `problem` for
+AIME and `problem_statement` for SWE-bench. TestEval supplies the
+program under test (`python_solution`). SkillsBench uses the complete
+original `task.md` file. Keep the original ID across variants. Review
+aliases, paraphrases, translations and shared code separately.
 
-Reproduce the inventory with the original assets and a Python environment
-with PyArrow. Supply directories for the first five inputs and the pinned
-SWE-bench Multilingual Parquet file for the last. The projection requests
-only the development IDs and issue statements from that split.
+To reproduce the inventory offline, use Python with PyArrow. Supply
+directories for the first five inputs. The last three arguments are the
+pinned SWE-bench Multilingual Parquet file, [TestEval dataset](https://github.com/LLM4SoftwareTesting/TestEval/blob/6f67dee71de6ccda1767b8c219a93f4ae0a7ce90/data/leetcode-py.jsonl)
+and [SkillsBench task file](https://github.com/benchflow-ai/skillsbench/blob/f860ecf02ef53412a030f8661c83d644b739ff01/tasks/dialogue-parser/task.md).
+Use the original bytes. Keep development data outside the checkout.
 
 ```powershell
 python tools/check_muse_exposure.py --check --json --evalplus $evalplus `
   --reasoning $reasoning --ifeval $ifeval --aime25 $aime25 --aime26 $aime26 `
-  --parquet $parquet
+  --parquet $parquet --testeval $testeval --skillsbench $skillsbench
 ```
 
 For a new development allocation, update its ID inventory and recheck

@@ -21,8 +21,13 @@ def inventory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, list
         "mbpp": ["Mbpp/8", "Mbpp/9"],
         "ifeval": ["1", "2"],
         "swe-bench": ["issue-2", "issue-1"],
+        "testeval": ["10"],
+        "skillsbench": ["dialogue-parser"],
     }
     monkeypatch.setattr(exposure, "development_tasks", lambda: ids)
+    monkeypatch.setattr(
+        exposure, "reserved_ids", lambda groups: {i for keys in groups.values() for i in keys} | {"alias"}
+    )
     monkeypatch.setattr(
         exposure,
         "problems",
@@ -45,7 +50,10 @@ def inventory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, list
         ),
     )
     monkeypatch.setattr(exposure.math, "sources", lambda year: (year, "revision", {year: "test"}))
-    monkeypatch.setattr(exposure, "pinned", lambda path, digest: path.name)
+    monkeypatch.setattr(exposure, "historical_programs", lambda path: [("10", "code\n")])
+    monkeypatch.setattr(
+        exposure, "pinned", lambda path, digest: b"original task" if digest == exposure.SKILLSBENCH else path.name
+    )
     monkeypatch.setattr(exposure.math, "frame", lambda raw: [{"id": int(raw == "aime26"), "problem": raw}])
     monkeypatch.setattr(exposure, "issue_statements", lambda path, keys: [("issue-1", "first"), ("issue-2", "second")])
     monkeypatch.setattr(exposure, "REGISTRY", tmp_path / "inventory")
@@ -55,7 +63,7 @@ def inventory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, list
 def cli() -> list[str]:
     return [
         arg
-        for option in ("evalplus", "reasoning", "ifeval", "aime25", "aime26", "parquet")
+        for option in ("evalplus", "reasoning", "ifeval", "aime25", "aime26", "parquet", "testeval", "skillsbench")
         for arg in ("--" + option, ".")
     ]
 
@@ -66,7 +74,9 @@ def test_hash_exact_task_before_instruction_or_answer(
     args = cli() + ["--json"]
     output = args + ["--output", str(exposure.REGISTRY)]
     assert exposure.main(output) == 0
-    assert json.loads(capsys.readouterr().out)["tasks"] == 12
+    result = json.loads(capsys.readouterr().out)
+    assert result["tasks"] == 14
+    assert result["reserved_ids"] == 15
     assert exposure.main(output) == 1
     assert exposure.main(args + ["--check"]) == 0
     data = json.loads(exposure.REGISTRY.read_bytes())
@@ -76,6 +86,8 @@ def test_hash_exact_task_before_instruction_or_answer(
     assert data["mbpp"]["Mbpp/9"] == exposure.sha256(b"newer")
     assert data["gsm8k"]["test.jsonl/10"] == exposure.sha256(b"word")
     assert data["swe-bench"]["issue-2"] == exposure.sha256(b"second")
+    assert data["testeval"]["10"] == exposure.sha256(b"code\n")
+    assert data["skillsbench"]["dialogue-parser"] == exposure.sha256(b"original task")
     assert b"answer" not in exposure.REGISTRY.read_bytes()
     exposure.REGISTRY.write_bytes(b"{}")
     assert exposure.main(args + ["--check"]) == 1
@@ -117,3 +129,47 @@ def test_issue_projection_excludes_other_cases_and_solutions(tmp_path: Path, mon
     archive.write_bytes(b"changed")
     with pytest.raises(ValueError, match="Unbound"):
         exposure.issue_statements(archive, ["example"])
+
+
+def test_previous_publisher_studies_match_inventory() -> None:
+    tasks = exposure.development_tasks()
+    allocation = exposure.followup_selection(exposure.pinned(exposure.PILOT / "frame.json", exposure.TESTEVAL_FRAME))
+    assert len(allocation["previous_exposures"]) == 13 and len(allocation["selected"]) == 12
+    assert tasks["testeval"] == [
+        str(row["task_num"]) for row in allocation["previous_exposures"] + allocation["selected"]
+    ]
+    report = exposure.ROOT / "artifacts/research/2026-11-10/skillsbench-native-preflight/review.json"
+    evidence = json.loads(report.read_bytes())
+    assert tasks["skillsbench"] == [evidence["development_task"]]
+    files = {row["path"]: row["sha256"] for row in evidence["task_files"]}
+    assert files["tasks/dialogue-parser/task.md"] == exposure.SKILLSBENCH
+    content = json.loads((exposure.ROOT / "data/muse_development_content.json").read_bytes())
+    assert content["skillsbench"] == {"dialogue-parser": exposure.SKILLSBENCH}
+
+
+@pytest.mark.parametrize(
+    ("numbers", "valid"), [([1, 2], True), ([1], False), ([1, 1], False), ([True, 2], False), ([1, 2, 2], False)]
+)
+def test_historical_programs_require_the_exact_dataset_and_allocation(
+    numbers: list[int], valid: bool, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    dataset = tmp_path / "input"
+    raw = b"\n".join(
+        json.dumps({"task_num": n, "python_solution": f"program {n}", "description": "other"}).encode()
+        for n in [3, *numbers]
+    )
+    dataset.write_bytes(raw)
+    plan = {
+        "publisher": {"dataset_sha256": exposure.sha256(raw)},
+        "previous_exposures": [{"task_num": 1}],
+        "selected": [{"task_num": 2}],
+    }
+    monkeypatch.setattr(exposure, "followup_selection", lambda frame: plan)
+    if valid:
+        assert exposure.historical_programs(dataset) == [("1", "program 1"), ("2", "program 2")]
+    else:
+        with pytest.raises(ValueError, match="TestEval"):
+            exposure.historical_programs(dataset)
+    dataset.write_bytes(raw + b"\n")
+    with pytest.raises(ValueError, match="Unbound"):
+        exposure.historical_programs(dataset)

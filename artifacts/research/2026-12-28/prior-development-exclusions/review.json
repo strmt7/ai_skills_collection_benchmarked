@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "60fc65f87ebaf6f21e74b221dfa9e36cb08e13e5",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-exposure/README.md",
+      "sha256": "5c3b7ae1532a1ed0ca3c601f753714445788fe5d5c6ec77a093a0cdd145f09a4"
+    },
+    {
+      "path": "data/muse_development_content.json",
+      "sha256": "b30924584a12f6ca5f8cdc4aa5acd61459bc8e2c81d6eb1389b45cdaab88fdad"
+    },
+    {
+      "path": "data/muse_development_tasks.json",
+      "sha256": "3ca407f9666ace03c04eb668bdb7a445928e92f19096cf66144e88ddc46101e7"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "ac65b7a83fa612d05e604c8a5f1813a252dc5bc5914e61a046e3e107ef8a9f3f"
+    },
+    {
+      "path": "tests/test_check_muse_exposure.py",
+      "sha256": "0a51afe68be944687b36ebafb12a82dd56df156cf0fa2f0d2e540879e9989807"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "e3501fe31c89df6b7855237125a860d1e4f4a602b620e5f456daa42d27a33ca6"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "57a02c4dd6066cde11a4e2827792be3ccfc6b4411fafef8ee1fca0bb951eb14d"
+    },
+    {
+      "path": "tools/check_muse_exposure.py",
+      "sha256": "385cdce1e4a7477f6838cf9a55d1b57ab3882cc697fb4f0eb9807308f53ec93e"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Prevent reuse of earlier development assignments by ID or exact publisher input. Several IDs may describe the same task. No new model runs or confirmation credit.",
+  "checks": [
+    "Reproduced admission of previously reserved TestEval and SkillsBench identities before the change. Reconstructed the two TestEval cohorts and prior control. Matched both historical program projections and the recorded SkillsBench task bytes.",
+    "Verified all 288 existing content fingerprints were preserved. Reconstructed 314 fingerprints across nine groups with the offline checker. The separate allocation check uses only pinned metadata and excludes no engineering holdout ID.",
+    "Tested every reserved ID against changed content and every fingerprint against a different ID. All were rejected. A separate unrelated control was accepted. This does not detect every near duplicate or pretraining overlap.",
+    "Replayed the previous Python comparison on the original responses. Its summary remained byte-identical. Verified the original and installed charts.",
+    "Affected tests on Linux and Windows. Linux 572 passed. Windows 572 passed. Verified Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "57a02c4dd6066cde11a4e2827792be3ccfc6b4411fafef8ee1fca0bb951eb14d",
+      "first_line": 14,
+      "last_line": 102
+    },
+    {
+      "path": "tools/check_muse_exposure.py",
+      "sha256": "385cdce1e4a7477f6838cf9a55d1b57ab3882cc697fb4f0eb9807308f53ec93e",
+      "first_line": 14,
+      "last_line": 105
+    }
+  ],
+  "excluded_ids": 343,
+  "content_fingerprints": 314,
+  "publisher_files": {
+    "testeval": {
+      "repository_full_name": "LLM4SoftwareTesting/TestEval",
+      "path": "data/leetcode-py.jsonl",
+      "ref": "6f67dee71de6ccda1767b8c219a93f4ae0a7ce90",
+      "sha256": "a37bcaae5fd88c978254aff5633355c7c76a324ad90b8d965f6213e522e022bf"
+    },
+    "skillsbench": {
+      "repository_full_name": "benchflow-ai/skillsbench",
+      "path": "tasks/dialogue-parser/task.md",
+      "ref": "f860ecf02ef53412a030f8661c83d644b739ff01",
+      "sha256": "f96d2d4f1332d6bb55d699e654f05a81334db8015b875af44f6f473565b8a390"
+    }
+  },
+  "allocations": [
+    {
+      "path": "artifacts/research/2026-10-02/skillsbench-engineering-partitions.json",
+      "sha256": "9cbd184acc6adb99194e1649265fc302b948bbb51eda2a0c17ecd97da4433045"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/partition-manifest.json",
+      "sha256": "e0fe675c76333757e9a74e87a5a5fc74bf5b200e0b68efd3e991cf1a9925a086"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json",
+      "sha256": "42de081f53b0273f936ea5ca12dd0a6f69da0c33ade087b7b76ac8e6b7bee1c5"
+    }
+  ]
+}
