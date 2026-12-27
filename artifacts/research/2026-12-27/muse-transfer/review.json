@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "192de69e6992eb137772e5603289cd973ae1fb2d",
+  "source_records": [
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+      "sha256": "3f6250bc904fb0225dd3f0d39bcc6f34d8df7d1e7e8775a4cc10d4b7ede9df08"
+    },
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/fixer-transfer.json",
+      "sha256": "e50285e6270478dbfdc5f2f6cd546af8e5164415436397359ab87d450d0b8d66"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-repair-v3/plans.json",
+      "sha256": "643a84042e860a86248f876599008b8c8c24f954c11d210bc94c8f94be80f69e"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "4a40d8db454bb79788ab1cf1d015828a2f80cd25f72a7ec23558964145b11b8e"
+    },
+    {
+      "path": "docs/muse-transfer.md",
+      "sha256": "1c541000ab67aa8be4898523452d0dcc84fc79767521a6a885ab4fff4a272b56"
+    },
+    {
+      "path": "tests/test_muse_transfer.py",
+      "sha256": "62a994d3b6c5c0a444d7d06148f9acb55ce3a158fd38260a2693d89b14e4a030"
+    },
+    {
+      "path": "tools/muse_transfer.py",
+      "sha256": "da22963c26fba7285dc505b90448de7ecac4c6d28c3fee358cc1b6a2e26fcc55"
+    },
+    {
+      "path": "tools/qualify_swebench_multilingual.py",
+      "sha256": "4a24bf03067b897b0e54af2a84519bbcae8b19e97b9fa8c111449a86c21a31e9"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Environment qualification and preregistration for a public development comparison on SWE-bench Multilingual. No task answers collected.",
+  "checks": [
+    "Assessed all ten PHP-CS-Fixer issues. Fresh runs reproduced six holds. Four passed unchanged, reference and neutral edit controls with 396 named cases. No reference data in model requests.",
+    "Independently checked the 18 held-replay and 24 eligible control job records, including cleanup. Confirmed no remaining containers for this checkout.",
+    "Verified the two initial messages per eligible issue differ only by the guide. Matched all four frozen plan digests and retained all six exclusions before inference.",
+    "Ran 637 focused tests per platform on Windows and Linux and eight type-check configurations across 586 files. Checked lint, formatting, compilation, routing, guide validation and documentation links."
+  ]
+}

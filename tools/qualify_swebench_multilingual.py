@@ -24,6 +24,15 @@ REPORT = SUITE / "carbon-controls.json"
 CASES = ("briannesbitt__carbon-3005", "briannesbitt__carbon-3041", "briannesbitt__carbon-2813")
 NAVIGATION_REPORT = SUITE / "carbon-navigation.json"
 NAVIGATION_CASES = tuple(f"briannesbitt__carbon-{number}" for number in (2665, 2752, 2762, 2981, 3073, 3098, 3103))
+TRANSFER_REPORT = SUITE / "fixer-transfer.json"
+TRANSFER_CASES = tuple(
+    f"php-cs-fixer__php-cs-fixer-{number}" for number in (7523, 7635, 7663, 7875, 7998, 8064, 8075, 8256, 8331, 8367)
+)
+CONTROLS = {
+    task: report
+    for tasks, report in ((CASES, REPORT), (NAVIGATION_CASES, NAVIGATION_REPORT), (TRANSFER_CASES, TRANSFER_REPORT))
+    for task in tasks
+}
 START = ">>>>> Start Test Output"
 END = ">>>>> End Test Output"
 
@@ -37,7 +46,7 @@ def load_task(source: Path, key: str, pins: dict[str, Any]) -> tuple[Any, str]:
     recorded = strict_json((SUITE / "result.json").read_bytes())
     with source.open("rb") as stream:
         raw = stream.read(1_875_847)
-    if key not in CASES + NAVIGATION_CASES or sha256(raw) != recorded["parquet_sha256"]:
+    if key not in CONTROLS or sha256(raw) != recorded["parquet_sha256"]:
         raise ValueError("Unexpected task or dataset")
     dist = importlib.metadata.distribution("swebench")
     hashes = {
@@ -94,6 +103,14 @@ def test_summary(text: str, files: int) -> tuple[int, int]:
     return int(command_exit), int(executed[0] or executed[1])
 
 
+class IncompleteLog(ValueError):
+    """A test run finished, but its results cannot support a native grade."""
+
+    def __init__(self, exit_code: int, executed: int, parsed: int) -> None:
+        super().__init__("Inconsistent publisher log")
+        self.observation = {"resolved": None, "test_exit": exit_code, "executed": executed, "parsed": parsed}
+
+
 def summarize_log(
     spec: Any, log: Path, patch: str, pins: dict[str, Any], grader: Any, *, name: str = "control"
 ) -> tuple[dict[str, Any], dict[str, str]]:
@@ -105,14 +122,13 @@ def summarize_log(
     prediction = {"instance_id": spec.instance_id, "model_name_or_path": name, "model_patch": patch}
     report = grader.get_eval_report(spec, prediction, str(log), True)[spec.instance_id]
     if (
-        not found
-        or not report["patch_successfully_applied"]
-        or type(report["resolved"]) is not bool
+        type(report["resolved"]) is not bool
         or exit_code != grader.parse_test_exit_code(text)
-        or executed != len(statuses)
         or log.read_bytes() != raw
     ):
         raise ValueError("Inconsistent publisher log")
+    if not found or not report["patch_successfully_applied"] or executed != len(statuses):
+        raise IncompleteLog(exit_code, executed, len(statuses))
     declared = set(spec.FAIL_TO_PASS + spec.PASS_TO_PASS)
     if not declared.issubset(statuses):
         raise ValueError("Missing named cases")
@@ -129,11 +145,21 @@ def summarize_log(
 
 def compare_controls(spec: Any, logs: dict[str, Path], reference: str, pins: dict[str, Any]) -> dict[str, Any]:
     grader = import_module("swebench.harness.grading")
-    before, unchanged = summarize_log(spec, logs["unchanged"], "", pins, grader)
-    after, repaired = summarize_log(spec, logs["reference"], reference, pins, grader)
+    observed: dict[str, Any] = {}
+    outcomes = {}
+    reasons = []
+    for label, patch in (("unchanged", ""), ("reference", reference)):
+        try:
+            observed[label], outcomes[label] = summarize_log(spec, logs[label], patch, pins, grader)
+        except IncompleteLog as exc:
+            observed[label] = exc.observation
+            reasons.append(f"{label}_incomplete_log")
+    if reasons:
+        return {**observed, "holds": reasons}
+    before, after = observed["unchanged"], observed["reference"]
+    unchanged, repaired = outcomes["unchanged"], outcomes["reference"]
     if unchanged.keys() != repaired.keys():
         raise ValueError("The test inventory changed across controls")
-    reasons = []
     if any(line.startswith("composer ") for line in spec.eval_script_list):
         reasons.append("dependency_setup_requires_verification")
     if (
@@ -153,7 +179,7 @@ def observe(args: argparse.Namespace) -> dict[str, Any]:
     folder = args.output.resolve()
     if not folder.is_relative_to(ROOT / ".venv") or folder.exists():
         raise ValueError("Use a fresh private destination")
-    report = NAVIGATION_REPORT if args.task in NAVIGATION_CASES else REPORT
+    report = CONTROLS[args.task]
     case = strict_json(report.read_bytes())["cases"][args.task]
     pins = case["inputs"]
     spec, reference = load_task(args.parquet, args.task, pins)
@@ -181,7 +207,7 @@ def observe(args: argparse.Namespace) -> dict[str, Any]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
-    parser.add_argument("--task", required=True, choices=CASES + NAVIGATION_CASES)
+    parser.add_argument("--task", required=True, choices=tuple(CONTROLS))
     for name in ("parquet", "runtime", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--check", action="store_true", help="Require agreement with both recorded controls")

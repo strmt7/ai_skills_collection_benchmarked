@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "scope": "publisher_development_controls",
+  "model_invocations": 0,
+  "cases": {
+    "php-cs-fixer__php-cs-fixer-7523": {
+      "inputs": {
+        "base_commit": "10fb65e3e8b8645f74f6ab099dfa11ce5ac5cfcd",
+        "evaluation_sha256": "ad740b6aa4d05afecb4185e2b470565da7cd4a87561fe82d9a0dc9305aa8f36f",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.php-cs-fixer_1776_php-cs-fixer-7523@sha256:a9bb3fa614e93f82985485663c225e042189089593a32eb2a840775007f210f8",
+        "multiple_file_headers": 1,
+        "pass_to_pass": 236,
+        "reference_sha256": "fa3b44e1de31d2e0564646f091387bc761494207cc1106f1a43018373390b9e1",
+        "task_sha256": "a3ef9edea7630626af24086c89932c08f203a532ddade83b6228663669595841",
+        "test_files": 2,
+        "test_patch_sha256": "fbb7dbc7bf23a4237b91820ba6dd02955d6a6f4944311c96b804724683fa504c",
+        "tests_sha256": "fab5d9afa5d473831c5e47648a870425dd1cb7f100d5445c8f34e86a9d6b7936"
+      },
+      "source_sha256": "201bff2a7aa1f98a9164600172e76f5ec02d4bccf7e03caf717c8d62efc96e5f",
+      "source_count": 531,
+      "observed": {
+        "unchanged": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 237,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 236
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "b928049e5b6ad5e7c1a697ed1fbe7a9db5d8bdde73746d3f879fb8144a95d760"
+        },
+        "reference": {
+          "resolved": true,
+          "test_exit": 0,
+          "executed": 237,
+          "statuses": {
+            "PASSED": 237
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "0ae32b98881efdc93f61db8fd6e9eeed00615ca0d6ba1c2303660371ce99c750"
+        },
+        "holds": []
+      },
+      "issue_sha256": "2b803da06d1e3510b0c8de74e39069af3885301e79d065c35a58c41e7c530b7c"
+    },
+    "php-cs-fixer__php-cs-fixer-7635": {
+      "inputs": {
+        "base_commit": "826207ac6996fc1cf433e18476cf898e33c4aa06",
+        "evaluation_sha256": "8d7a15030aefcc67ce4af17b7ebf20f60ffe3253841c6d4bd5be5b10ea47d68a",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.php-cs-fixer_1776_php-cs-fixer-7635@sha256:a517ab64e9f5c344e3f55ae5cc085e6c376f24bece11170d67ae3782aa258bbf",
+        "multiple_file_headers": 1,
+        "pass_to_pass": 80,
+        "reference_sha256": "0ee722275e8058ae7ada8e88a1bd8e9fa90ee5f5adbddedec73a5fe6d218f6e7",
+        "task_sha256": "b55519169fb40ace9905e275a36285f402a66c8ac5fe03887938a49cf81c9e22",
+        "test_files": 1,
+        "test_patch_sha256": "3cbba3706f7c7706d03ef570647af0dda32b2648c44d1a46b73e4ff6ac0feae4",
+        "tests_sha256": "b938b11cfeb64d521bb7e72f009a7e203b6042c2daf6784be72f152245fb06a1"
+      },
+      "source_sha256": "343e37f3fa5f9219a19699506f28ff41a5f5edb9ed1d212400ab9a7bba334541",
+      "source_count": 536,
+      "observed": {
+        "unchanged": {
+          "resolved": null,
+          "test_exit": 2,
+          "executed": 87,
+          "parsed": 82
+        },
+        "reference": {
+          "resolved": null,
+          "test_exit": 2,
+          "executed": 87,
+          "parsed": 0
+        },
+        "holds": [
+          "unchanged_incomplete_log",
+          "reference_incomplete_log"
+        ]
+      },
+      "issue_sha256": "feb213b6a794a77db3943cc9dd1880a48073bb59a523b312d577759ca76243b5"
+    },
+    "php-cs-fixer__php-cs-fixer-7663": {
+      "inputs": {
+        "base_commit": "c5cde0cf7542234dc061af8a25f77fcdad430e35",
+        "evaluation_sha256": "a2dde142fd742dfa0dbd5c835dc7479672a26bfbf16982fab0016b01ccddbcba",
+        "fail_to_pass": 8,
+        "image": "swebench/sweb.eval.x86_64.php-cs-fixer_1776_php-cs-fixer-7663@sha256:0b3eefd6f38d23fe229a03ba2fd5287ebdb642108c08462a32916de4f08c4992",
+        "multiple_file_headers": 1,
+        "pass_to_pass": 68,
+        "reference_sha256": "9851d2b22e37ca5dc161864cd2dd1720b69a9594ebca9e23cdd39ffb08c6b520",
+        "task_sha256": "39f9a7c85e6d7e03d4abe834959caf53e94fc897f18a6dfc09b684f6500ae39f",
+        "test_files": 1,
+        "test_patch_sha256": "768415a6c6739c1574860b471b4f037484dc472237d3dba630a8d4b7533fece4",
+        "tests_sha256": "62db4b1d81643eaec64213e5cbb310782c783e3a22e5f5febb6326289749bec6"
+      },
+      "source_sha256": "b1de9c35e1525be8273734e4f1dfcbf105f1d13b10c2c20f4f831ea414fc0966",
+      "source_count": 538,
+      "observed": {
+        "unchanged": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 77,
+          "statuses": {
+            "FAILED": 8,
+            "PASSED": 68,
+            "SKIPPED": 1
+          },
+          "extra_cases": 1,
+          "extra_nonpasses": 1,
+          "case_status_sha256": "1192b0f015ea0cf0061e993c2a0f6a63373ab9613a8accba7d7d046b5e9b12f0"
+        },
+        "reference": {
+          "resolved": true,
+          "test_exit": 0,
+          "executed": 77,
+          "statuses": {
+            "PASSED": 76,
+            "SKIPPED": 1
+          },
+          "extra_cases": 1,
+          "extra_nonpasses": 1,
+          "case_status_sha256": "a409aeaed6e31693e2c22539245970cd47d0a5576e54b9296a73301c385e7263"
+        },
+        "holds": [
+          "unexpected_unchanged_outcome",
+          "reference_not_clean"
+        ]
+      },
+      "issue_sha256": "f4ae565ab9257f9026f107e746cdfb6f6ba264e19c6533e9d3c71dbf2618e4bd"
+    },
+    "php-cs-fixer__php-cs-fixer-7875": {
+      "inputs": {
+        "base_commit": "18d9e42f276f65ba45da02597191ce555bf23cd0",
+        "evaluation_sha256": "db314b161ddab0e9dad7d588102eb7fd5d530096cb63fca5060365dddbe39a99",
+        "fail_to_pass": 14,
+        "image": "swebench/sweb.eval.x86_64.php-cs-fixer_1776_php-cs-fixer-7875@sha256:ac5faf3d22072c2b2fb69045cf89b037b3e9b96956dc250d9a03db14faa72e35",
+        "multiple_file_headers": 1,
+        "pass_to_pass": 78,
+        "reference_sha256": "57865ab1fd0f40440e430ab39d125d07cd01d1c800bd617c010aeb80022a148a",
+        "task_sha256": "d5c9a270f178157d12a7a352e049ad5639b5ae69d238fdea1cfada2f8fffb0ec",
+        "test_files": 1,
+        "test_patch_sha256": "d9b6e21f8591b65d14f74141177154ec6100abdadbcdf1514e4d892ae29fcfcc",
+        "tests_sha256": "b6ffa5e49ced32358e6c637596c2f0b8d9871a663474aa7f21d2be876772dace"
+      },
+      "source_sha256": "dd0cd09a889b30e66622c38489ec38f93c1b2b1f79bfa3a127ca3b0254e04a62",
+      "source_count": 544,
+      "observed": {
+        "unchanged": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 93,
+          "statuses": {
+            "FAILED": 14,
+            "PASSED": 78,
+            "SKIPPED": 1
+          },
+          "extra_cases": 1,
+          "extra_nonpasses": 1,
+          "case_status_sha256": "38dc7c31ba276c923d80d96cb2b358cb15b5599b245f0d410ea560cba53b9c42"
+        },
+        "reference": {
+          "resolved": true,
+          "test_exit": 0,
+          "executed": 93,
+          "statuses": {
+            "PASSED": 92,
+            "SKIPPED": 1
+          },
+          "extra_cases": 1,
+          "extra_nonpasses": 1,
+          "case_status_sha256": "d9b85780ea70e017a33347984ce74aef53e45dc879d97812eada217b0d1b18e1"
+        },
+        "holds": [
+          "unexpected_unchanged_outcome",
+          "reference_not_clean"
+        ]
+      },
+      "issue_sha256": "e315efc564d2fe97055acd3dd6c3802365d995e00ed391dfad90411cebc3ccb2"
+    },
+    "php-cs-fixer__php-cs-fixer-7998": {
+      "inputs": {
+        "base_commit": "efe7a396a3e5434123011a808cf8d57681713530",
+        "evaluation_sha256": "3c144d9492d3fa7752dc56ed16ee4a6b58eb1bb4d5caec10c0677683d8e124f4",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.php-cs-fixer_1776_php-cs-fixer-7998@sha256:c0171d6a23de0caa58fcac66181336558581049931ac247b2060d01d0158dc65",
+        "multiple_file_headers": 1,
+        "pass_to_pass": 68,
+        "reference_sha256": "52040b06df5c75b20f3b6474f4718deaa5f89834918b75ddd543bed3e47715ab",
+        "task_sha256": "8780c02d428f8edf582ff9beb183cff571eb169000ed272df0359c02e8751407",
+        "test_files": 1,
+        "test_patch_sha256": "c0c02318b10e06a21578d129aeeb56d5a932c06d3e29908cba8febf37ba4eaea",
+        "tests_sha256": "cc3b2b62a32cf162d0d4b3fa72b068deca117cb485fab7bf65cada1d19b18fda"
+      },
+      "source_sha256": "6a3c0f1466dbd402755ba904a4a373e8f00127b4d412e0145a27dd95de1c4980",
+      "source_count": 548,
+      "observed": {
+        "unchanged": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 69,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 68
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "9e7b8f1bf8f22f3b1cef38361f915e2240bdef3f40807469752dacb1569dff08"
+        },
+        "reference": {
+          "resolved": true,
+          "test_exit": 0,
+          "executed": 69,
+          "statuses": {
+            "PASSED": 69
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "4280852f6d0391a898b1592ab253a0f56148d16e946aa9d320798f8e32c6d394"
+        },
+        "holds": []
+      },
+      "issue_sha256": "6e9a4cecc0eeadfb89b18c251a3085bc0d6057b4f2e953ee7b7f9726c35d9d7f"
+    },
+    "php-cs-fixer__php-cs-fixer-8064": {
+      "inputs": {
+        "base_commit": "c3dbbcfd7f9a8a7cd38d2107790f29479a33ad78",
+        "evaluation_sha256": "a5620891e727cea2ff93f0b5b02155b84814c426fc24a9624557b49818226a50",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.php-cs-fixer_1776_php-cs-fixer-8064@sha256:b94df2a806b3dba039f91ba57bb06f02c00f23d70f616d6fc4e1e86d1632cc21",
+        "multiple_file_headers": 2,
+        "pass_to_pass": 17,
+        "reference_sha256": "a42133b5dca560307ce6d5d38779f0f5c9f8d48202f1d40b358ab9aff12390f3",
+        "task_sha256": "8e8ea79ced47d83ba3166a20ba61c4faea572284136fccff391b8e0303f1bdd3",
+        "test_files": 2,
+        "test_patch_sha256": "c97588506f8d86a4a7a94c616928e4753ba582ef8a9eeb970d67bfb6a2802047",
+        "tests_sha256": "51ba8b6305d918787bc05233b8e18906328a0d69d8503daaa3df7e4dcd417ad5"
+      },
+      "source_sha256": "ad8c375cd10bd2ae2926eff9f74e5e88fb0972ab497b0dc7ff1a75dd5d6b5d39",
+      "source_count": 562,
+      "observed": {
+        "unchanged": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 18,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 17
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "a806d408e914b88ab3e8a8abb79e5820f5a6cc6c61785b87d86e0b798698c1a6"
+        },
+        "reference": {
+          "resolved": true,
+          "test_exit": 0,
+          "executed": 18,
+          "statuses": {
+            "PASSED": 18
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "ddf31968c06b20e4dfcb472d367fa2f32362f204284c0729f1ba8992c655304a"
+        },
+        "holds": []
+      },
+      "issue_sha256": "e5267ac20ea190ff4864516b985dd3809098c2072475adacd5521ce78fdc48dc"
+    },
+    "php-cs-fixer__php-cs-fixer-8075": {
+      "inputs": {
+        "base_commit": "f0a95a77782538eafca6c4d2f2f2792be3dbbfcf",
+        "evaluation_sha256": "b0d3e8c62ea28fd1b4a1c54395014a79227fb36928bec5e897906cd489c81f59",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.php-cs-fixer_1776_php-cs-fixer-8075@sha256:95032a8f6f58963884a1e16a83b92ac7b8c8180d66f6844e88edfb851b5def30",
+        "multiple_file_headers": 2,
+        "pass_to_pass": 71,
+        "reference_sha256": "212b1f3d299f49f91f8295b939518adc9e249042c29572eddf36155f1ad884bc",
+        "task_sha256": "faba324ec75f66f98dadb1dd5620f4448794ab56bbe703070cd786c35d0effdd",
+        "test_files": 1,
+        "test_patch_sha256": "cf824f397bb9341f9f50e8ee5583de0b69bde8f7642f4f58285db803ecada82d",
+        "tests_sha256": "7a53285c4d18fe110ddd2da2bc3a5f5577dba88fe74f55ace3818c6161b1c9ca"
+      },
+      "source_sha256": "8fcdaf3f2a84500ba006f7e8a03d554f58923cce3d08d43de3ba85cc235be351",
+      "source_count": 564,
+      "observed": {
+        "unchanged": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 72,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 71
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "24d271ca8a340f74eff4ff61bceaa2daa0e6db85cc823abb04c5620f7cea3718"
+        },
+        "reference": {
+          "resolved": true,
+          "test_exit": 0,
+          "executed": 72,
+          "statuses": {
+            "PASSED": 72
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "17e484ebb0d99a1eefdca6e2eca616c7401e18479fe30bf20208261bcedec721"
+        },
+        "holds": []
+      },
+      "issue_sha256": "5316b00e03ad5f38e3c2aad95934c327ab113a27b5001abab1316ff0e0cc7b8d"
+    },
+    "php-cs-fixer__php-cs-fixer-8256": {
+      "inputs": {
+        "base_commit": "27dde9afa3d4db851f8aaffc820f697a5dbe747f",
+        "evaluation_sha256": "402150d130de96a74990431ca7b63a9667297cd1e99a85bd6fc482c86ad82ee5",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.php-cs-fixer_1776_php-cs-fixer-8256@sha256:eed31250c7f125b2c02bedaec3d27526779b05690c933bb576424c02d0ff295d",
+        "multiple_file_headers": 1,
+        "pass_to_pass": 25,
+        "reference_sha256": "009d7150c0fa2d4f91e4e96a2142d2db6efdb42314ffe21c406d5feea43b7c85",
+        "task_sha256": "78e6153ac64024d9fd2e5ab6488799da7d135f59f382c53ccbfcae13d76f6985",
+        "test_files": 1,
+        "test_patch_sha256": "50b8b60dbd70aa13c4980e4d4b018c5a1b866782456e02871ef93a7968cf0b75",
+        "tests_sha256": "e6f20775236f123765865d9769a5b90a9182fab21a2bdab585236432a1e96b26"
+      },
+      "source_sha256": "0f276a4ed9438c0081e174564a940c16e12268383ab6d2cba000dfd88b3c83a0",
+      "source_count": 567,
+      "observed": {
+        "unchanged": {
+          "resolved": null,
+          "test_exit": 1,
+          "executed": 27,
+          "parsed": 26
+        },
+        "reference": {
+          "resolved": true,
+          "test_exit": 0,
+          "executed": 27,
+          "statuses": {
+            "PASSED": 27
+          },
+          "extra_cases": 1,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "defa05686be94afa13637933230120e3a1122449f62a51f01d9b789364a1439d"
+        },
+        "holds": [
+          "unchanged_incomplete_log"
+        ]
+      },
+      "issue_sha256": "43bbfdd6c20d9c8ad99396c892340b712f4a63a66e4d94a801b8aaa8f78368ba"
+    },
+    "php-cs-fixer__php-cs-fixer-8331": {
+      "inputs": {
+        "base_commit": "ae2b729efb3507871ddf501424b1a92db4e5b16a",
+        "evaluation_sha256": "3d720f721dc7a04ad4685d3d6c94afa27aa41467c8a55ed119bac592991d7ee1",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.php-cs-fixer_1776_php-cs-fixer-8331@sha256:33ff206939f289c1e2b926f8d3704b07da2ebb9ba5bfcc76db94ff3734bdf1bf",
+        "multiple_file_headers": 1,
+        "pass_to_pass": 22,
+        "reference_sha256": "7d41b370640245c0a3452621c6b7b09ffe959912dd09661f9f438609b6e8b9de",
+        "task_sha256": "cc3925d49be35f896ae8711c600e044dcb37ec8933f19e8369a55b07adb8aa5a",
+        "test_files": 1,
+        "test_patch_sha256": "cb22375c9137b1e823d9cb9128db17a76458b49d427db72f53fa51c20c9e7b36",
+        "tests_sha256": "641d337bccac596df5432f00d4cb7b809d9bdd35e69ddd1a630f63a4e8e304f8"
+      },
+      "source_sha256": "099b17315395325e13ca4a94181e97a3e16f28c9e053a0f912c3876967ae5832",
+      "source_count": 568,
+      "observed": {
+        "unchanged": {
+          "resolved": null,
+          "test_exit": 1,
+          "executed": 29,
+          "parsed": 23
+        },
+        "reference": {
+          "resolved": null,
+          "test_exit": 0,
+          "executed": 29,
+          "parsed": 23
+        },
+        "holds": [
+          "unchanged_incomplete_log",
+          "reference_incomplete_log"
+        ]
+      },
+      "issue_sha256": "77053f2b4980ab192201ea557488b2d2829127e8eafc544e012ccfea9e978073"
+    },
+    "php-cs-fixer__php-cs-fixer-8367": {
+      "inputs": {
+        "base_commit": "50594cc3bca17298f81b5d4c3bd993275f7a6b55",
+        "evaluation_sha256": "2c7299a80d75a9ab3bb0010624a6a48ab1a59ae021fa0a8536e0e4421f61146e",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.php-cs-fixer_1776_php-cs-fixer-8367@sha256:b5874ecf3919763c8a618331a2bd475f3655bfff0ce36ec309b24329788af267",
+        "multiple_file_headers": 1,
+        "pass_to_pass": 150,
+        "reference_sha256": "63414481e459390179fcb4cb37d5f3c666c7f50eebf191a5194398f12025b229",
+        "task_sha256": "dd1c2e9d904954de0abda6a2d4b8e7463f8ded2e182522389d8f7a58ba9de0b5",
+        "test_files": 1,
+        "test_patch_sha256": "304cb4c65d40c6a9bef278b9f5ea35b1c2d2182bb1283a6fc75a77e9b942a74e",
+        "tests_sha256": "53949250701560f8b1f70d02fc54b340d433b329ce8be06b451d326a6b77a666"
+      },
+      "source_sha256": "11fcf79debd77c79768e0d4965a1aa242fdf61162f9092f9b6f8d5d37e1e5ed0",
+      "source_count": 569,
+      "observed": {
+        "unchanged": {
+          "resolved": null,
+          "test_exit": 1,
+          "executed": 157,
+          "parsed": 151
+        },
+        "reference": {
+          "resolved": null,
+          "test_exit": 0,
+          "executed": 157,
+          "parsed": 151
+        },
+        "holds": [
+          "unchanged_incomplete_log",
+          "reference_incomplete_log"
+        ]
+      },
+      "issue_sha256": "cd8978984a883fe618a4af141845bc79d998f8047b23820c70dade6fc5a341b2"
+    }
+  }
+}

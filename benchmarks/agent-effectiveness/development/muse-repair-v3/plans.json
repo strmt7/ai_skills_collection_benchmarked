@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "guide_sha256": "d6d9f9d255c42ad937cab98600c6a1afeefaaa78991bd74890580e145a6fdc5c",
+  "controls_sha256": "e50285e6270478dbfdc5f2f6cd546af8e5164415436397359ab87d450d0b8d66",
+  "assignments": {
+    "php-cs-fixer__php-cs-fixer-7523": {
+      "first": "default",
+      "plan_sha256": "6bce0bdc1864ded437d020b4258cd6f888e8a742484cf9bdb67ddeae537a834b"
+    },
+    "php-cs-fixer__php-cs-fixer-7635": null,
+    "php-cs-fixer__php-cs-fixer-7663": null,
+    "php-cs-fixer__php-cs-fixer-7875": null,
+    "php-cs-fixer__php-cs-fixer-7998": {
+      "first": "collection",
+      "plan_sha256": "66022c9ea0c1fdfa4bcd27f1c27099422b1968bee0b28da14289dc7fcfb11ae6"
+    },
+    "php-cs-fixer__php-cs-fixer-8064": {
+      "first": "default",
+      "plan_sha256": "045ac02116ab3c460f2cb77b7ce56b2484c6e1ea1c9f5e59d29e3dc5f3906f95"
+    },
+    "php-cs-fixer__php-cs-fixer-8075": {
+      "first": "collection",
+      "plan_sha256": "09a545d4036605c648e4dacc0b12210292ba3682610f7db581020b0a1d5b5e33"
+    },
+    "php-cs-fixer__php-cs-fixer-8256": null,
+    "php-cs-fixer__php-cs-fixer-8331": null,
+    "php-cs-fixer__php-cs-fixer-8367": null
+  }
+}

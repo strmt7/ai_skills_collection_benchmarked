@@ -39,6 +39,8 @@ On [seven more issues](../artifacts/research/2026-12-27/muse-navigation/README.m
 with one round of source lookups, unguided Muse solved 1/7 and guided
 Muse solved 0/7. One guided edit broke a previously passing test.
 The [study protocol](muse-navigation.md) separates lookups from repair.
+The [next comparison](muse-transfer.md) tests a revised guide on a
+different project with the same editing interface.
 
 To recheck the chart and see all four paired outcomes, run
 `python tools/muse_scorecard.py --all-studies --check --json`.

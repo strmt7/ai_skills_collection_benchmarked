@@ -4,7 +4,7 @@ Can the current SWE-bench harness read the full test split, and what
 does it count as a fix? We checked the [original 300 tasks](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/tree/846e647b9f33c0b51b739d005d13d85493c9af09)
 with [SWE-bench 5.0.2](https://pypi.org/project/swebench/5.0.2/).
 The full-split check uses metadata and the publisher's grader. A separate
-[execution check](#can-a-real-repair-be-graded) ran ten development tasks
+[execution check](#can-a-real-repair-be-graded) ran 20 development tasks
 in containers. Neither check ran a model.
 
 ## What we verified
@@ -20,7 +20,7 @@ in containers. Neither check ran a model.
   A resolution on those tasks provides limited evidence about regressions.
 - All 300 container references use the mutable `:latest` tag. We recorded
   the [300 Linux/AMD64 manifests](linux-amd64.txt) separately. The other
-  290 environments still need execution checks.
+  280 environments still need execution checks.
 
 We fed synthetic test statuses for the actual case names into the native
 grader, downstream of log parsing. All 1,748 controls reproduced the
@@ -90,6 +90,27 @@ the original outcomes on each task. These controls qualify the
 [navigation study](../../../docs/muse-navigation.md). They measure the
 environments and editor only.
 
+### Can the same controls qualify a second project?
+
+We checked [all ten PHP-CS-Fixer issues](fixer-transfer.json) in the
+development group. Four are eligible for the [transfer study](../../../docs/muse-transfer.md).
+The reference passed all 396 named cases across those issues. The unchanged
+checkouts passed 392. A neutral two-file edit reproduced the unchanged
+outcomes on each eligible issue.
+
+| Issue | Environment decision |
+|---|---|
+| 7523, 7998, 8064, 8075 | Eligible. Each had one failing case before repair. |
+| 7663, 7875 | Hold. An additional case was skipped in both runs on each issue. |
+| 7635 | Hold. Both commands exited 2. The parser returned 82 of 87 results before repair and none after. |
+| 8256 | Hold. Only 26 of 27 results parsed before repair. |
+| 8331, 8367 | Hold. Both runs parsed 23 of 29 and 151 of 157 results respectively. |
+
+Fresh runs reproduced all six holds. A null verdict records an incomplete
+log. The two references with skipped tests received native credit, but
+neither environment passed our additional checks. Revisit these holds
+separately if the upstream harness changes.
+
 ### Replay one pair of controls
 
 Use the dataset below, a Windows host and a local Linux/AMD64 Docker
@@ -108,7 +129,7 @@ $out = ".venv/research/$task-$([guid]::NewGuid())"
 uv run --no-project --python 3.14.11 --no-build --with swebench==5.0.2 python -X utf8 -B tools/qualify_swebench_multilingual.py --task $task --parquet $dataset --runtime $runtime --output $out --check --json
 ```
 
-The runner accepts only these ten publisher tasks. It uses no
+The runner accepts only these 20 publisher tasks. It uses no
 network or host mounts inside the containers. Keep logs and machine
 identifiers private. A successful `--check` means both observations
 matched, including any failures. Inspect `observed.holds` before proceeding.

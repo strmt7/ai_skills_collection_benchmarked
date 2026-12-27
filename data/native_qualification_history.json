@@ -8686,8 +8686,19 @@
         "sha256": "b248b6cbb99ee0c67a604320f552d26ac86be4e3a6cbcae0fdfd7941e58544fc"
       },
       "superseded_sources": [
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
         "docs/muse-benchmarks.md",
-        "docs/muse-navigation.md"
+        "docs/muse-navigation.md",
+        "tools/qualify_swebench_multilingual.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-navigation-results/review.json",
+        "sha256": "05160b6c37a02fb75c57488c9bdeffd948698d2fc051d042b63368af61054981"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md"
       ]
     }
   ]
