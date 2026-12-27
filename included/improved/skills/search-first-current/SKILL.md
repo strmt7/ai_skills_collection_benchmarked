@@ -1,6 +1,7 @@
 ---
 name: search-first-current
-description: Decide whether to reuse, adapt or implement code before adding a helper, integration or dependency. Trace existing behavior across callers, tests and installed versions.
+description: Trace callers and existing helpers before choosing whether to reuse, adapt or implement code. Use while source lookup is still available.
+compatibility: Needs access to search and read project code. Running the caller also needs its environment and dependencies.
 license: MIT
 metadata:
   source: ECC v1.10.0
@@ -14,6 +15,13 @@ Start with the behavior the caller needs. Pick a normal input and a case
 that would rule out a superficially similar implementation. Include the
 required error behavior, side effects or performance limit when relevant.
 For a known local fix, skip a general dependency survey.
+
+Before spending a limited lookup, identify the decision it can change.
+If two helpers look alike, inspect where the caller interprets their
+results and where each helper produces them. A matching name is not
+evidence of a matching contract. If you have only excerpts, distinguish
+what the excerpt proves from what still needs a definition or caller.
+Do not invent an unseen helper or report that none exists.
 
 ## Locate the active implementation
 
@@ -40,7 +48,9 @@ errors separately from zero matches. Verify exact hits against live code.
 
 ## Make the choice
 
-Run the candidate through the caller on both inputs. A helper might
+When execution is available, run the candidate through the caller on
+both inputs. Otherwise trace each branch against the visible code and
+label the result untested when the output format permits. A helper might
 produce the right result but also retry an operation the caller already
 retries. Count actual calls on a transient failure before adopting it.
 

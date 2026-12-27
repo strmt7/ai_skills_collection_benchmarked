@@ -13,3 +13,7 @@ and distinguish an ineffective assertion from an input that misses the fault.
 The 27 December 2026 revision traces the test body through its real
 dependency to the assertion. It distinguishes a missed call, an input
 that hides a defect and an assertion that ignores the changed result.
+
+The 27 December 2026 update distinguishes what can be assessed from
+source alone and what requires execution. The optional library filter
+uses the procedures in `references/actions.json`.

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "90819a4ce0db3f3052c5ba8505c99fc07e95021b",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "7c42c20635373546c0b04451b0139dcd50220467c9dcae0af91037631bd35050"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/skill-actions/observations.json",
+      "sha256": "f19b6c7fe22d6314ac5b52461a94cd5152d61c330230ea54c223fabde47cc7ad"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "cf743fb60df28454aba883d34362fe04d1344e3ab3109e4049538d95fb6736e7"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "f1ef457ea4b780eae56583fec90bfe4d7eebd8b8734f4fb70993979e95f9eb1d"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
+      "sha256": "7dddeb3daa0ba4408e4257e3832c1d842925b40aa094035b93efbda79c06937c"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
+      "sha256": "3f3b83757dafe6d59e5272d284f8b6e906240ced9273d4d96d69d40521361da2"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+      "sha256": "92c481bf7246ffeaba30d1c99be5404857bad26fa71445c7b810b8911a2d6aee"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+      "sha256": "3d06f608a26bf20ff4aad252a7d039080383d70d0a93924f36acfa39be653b64"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md.json",
+      "sha256": "b3c6596643e8c9bbb20eb47a4819b7d93d67c2080d7bd0032f4ea0e3cf84f7bc"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "aa95e40722dcb63d90ca567a8d687431d4d723795bf7ffceaf84a31c762f4873"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "bc759fddfdff1048cc71f0cfb69f035ea6a368f6cf771f9c51ed22a95cbbe77b"
+    },
+    {
+      "path": "included/improved/skills/mutation-testing-current/NOTICE.md",
+      "sha256": "542e6b32204693cacc9a7657e0d3e13430c3b5cc16fa68c46b4d8817fc7f6c8b"
+    },
+    {
+      "path": "included/improved/skills/mutation-testing-current/SKILL.md",
+      "sha256": "51340abbabf5374db7e621ce850deccec995f1fd992cd31b9191b40ac2a2220f"
+    },
+    {
+      "path": "included/improved/skills/mutation-testing-current/references/actions.json",
+      "sha256": "05fd2f6c99f718d8f5056f24f1fbbb984ccbb9f2519b6f02ac078b454c065240"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/NOTICE.md",
+      "sha256": "8f70081881108b43dbc8fa5617b52d6c9394d4254d001edd530aa440842dd4cf"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/SKILL.md",
+      "sha256": "ee68b862ec1607cc020c3c3a92127bfa1a203c3a8cf04c5a816f9a68b869ce1a"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/references/actions.json",
+      "sha256": "916aa84974fe1c90f9853ca588766e8862689dcff0da49eeaf123e815c33c353"
+    },
+    {
+      "path": "included/improved/skills/pytest-required-cases/SKILL.md",
+      "sha256": "7df017d9f63ffcdfbcf79d15ba21593188bc6305680a0115eca70e7976902336"
+    },
+    {
+      "path": "included/improved/skills/pytest-required-cases/references/actions.json",
+      "sha256": "7399d85386c960d2e442dc111cf35806b7f2226a9ba8b95ece84a0213b69e31c"
+    },
+    {
+      "path": "included/improved/skills/pytest-split-coverage/SKILL.md",
+      "sha256": "1a2741d7b0955d96ed961d8ba318bc918bbc4db76eec70ef7f781fe6a8c0d8a2"
+    },
+    {
+      "path": "included/improved/skills/pytest-split-coverage/references/actions.json",
+      "sha256": "bad85f5c983a562fad8a14ace837da3a287344d3e7d30dc966c7d87c33f656f2"
+    },
+    {
+      "path": "included/improved/skills/search-first-current/SKILL.md",
+      "sha256": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9"
+    },
+    {
+      "path": "included/improved/skills/search-first-current/references/actions.json",
+      "sha256": "c446f84dcc1615f62e6eb3bb06f0d7a9c7b55677618b982a453dae0e784f5a60"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
+      "sha256": "d89e9747ed918f2ebaa3626797700759a7e9774d72266fdbb8ba39ab83f52729"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "sha256": "10d627015c6536dac81612d2cd4b494706186f6cb1a8182c94b982fcd9fdcc89"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/references/actions.json",
+      "sha256": "e22b062c495bc5f9ee25b33230a6a78b6528e19305da69cbb8dfe7a506ba08bd"
+    },
+    {
+      "path": "tests/test_improved_skills.py",
+      "sha256": "62ab57449ded531cb4776656b2cb696bfb05b5e5f1cbfec765211017a9796081"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "059d2b0edebb289bc101ee7db9c158bf15416b82440d61ae5d9c263dc3dac339"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "b0b35bc5eb942b88b137e89ddaf3849e6b717af0356252e87955292d386fd76e"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "e459ed3c12e5ffef902ccaf73858ab3a318fd428a18e85111f3d7bca3a909db7"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "cd0233730e31aa9912a13e5d4263c8b9f1ccdf3b7ced7bff80915a6b36d56272"
+    },
+    {
+      "path": "tools/_overlay_inventory.py",
+      "sha256": "8fc2721017a8a2d9c3842584bc0d813778079a54a24f65aa7ea815b8ad8adb43"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "a4932edea21541e4ff01ce8e080e97c82f69108f9997ce84285a24d09e74f93f"
+    },
+    {
+      "path": "tools/validate_improved_skills.py",
+      "sha256": "a968e8ed705c7954cb0ea5d0a5341d16dd7594381aa5533c78509d0d18a87749"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Optional installed search filter and six experimental guide revisions. Routing and regression checks only. No new model evaluation.",
+  "checks": [
+    "Compared the available procedures with an independent checklist for all 256 subsets of eight actions in a rendered six-guide library. Checked missing, manual, undeclared, modified and malformed inputs. Verified that the previous launcher retains its own help and routing.",
+    "Replayed 8,192 focused SkillRet training requests. The output reproduced the full frozen hit file byte for byte before admitting the launcher digest. Replayed both 4,096-request varied search panels against frozen prediction digests and paired scores. No filters, scores or judgments were changed in the prior studies.",
+    "Rechecked the four previously recorded Muse issues with the original installed package, frozen plans and private transcripts. The full audit reproduced the same bytes across 28 past responses. These earlier runs did not use this new filter or the revised guides.",
+    "Affected tests on Linux and Windows. Linux 1252 passed. Windows 1250 passed, 2 skipped. Restored original ledger key order without changing any JSON value and repeated ledger checks on both systems. Checked eight Python files with Ruff, compilation and eight mypy configurations. Validated routing for 673 catalog entries and four source receipts."
+  ]
+}

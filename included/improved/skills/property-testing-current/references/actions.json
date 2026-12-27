@@ -1,0 +1,4 @@
+{
+  "design-properties": ["read-code", "read-tests", "write-tests"],
+  "replay-counterexample": ["read-code", "read-tests", "run-tests"]
+}

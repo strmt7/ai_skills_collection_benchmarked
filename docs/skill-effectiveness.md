@@ -60,8 +60,8 @@ exposes an important limitation even before looking at outcomes.
 
 | What the package asks for | What Muse can do in that study | How to test the missing step |
 |---|---|---|
-| [Search first](../included/improved/skills/search-first-current/SKILL.md) asks the agent to trace callers before choosing a helper. | At navigation time it can see a description. It receives the selected procedure **after** committing its only source requests. It can compare visible implementations and see a limited declaration check after drafting. | Let both conditions inspect more source after selection. Freeze the same number of lookups and byte limit. Check whether requests reach relevant definitions and whether the edit uses them correctly. |
-| [Test-driven development](../included/improved/skills/tdd-workflow-current/SKILL.md) asks for a failing case and a rerun. | Muse can reason about inputs and intended behavior. It cannot inspect nearby tests or execute a case. Matching a replacement to a source file says nothing about test behavior. | Give both conditions the same isolated runner for ordinary project checks. Keep publisher tests and reference changes hidden. Verify actual execution and the original failure separately from the publisher score. |
+| [Search first](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/7f6efd2c9bcbda54fe21c962928f2fbc2c2a6efa/included/improved/skills/search-first-current/SKILL.md) asks the agent to trace callers before choosing a helper. | At navigation time it can see a description. It receives the selected procedure **after** committing its only source requests. It can compare visible implementations and see a limited declaration check after drafting. | Let both conditions inspect more source after selection. Freeze the same number of lookups and byte limit. Check whether requests reach relevant definitions and whether the edit uses them correctly. |
+| [Test-driven development](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/7f6efd2c9bcbda54fe21c962928f2fbc2c2a6efa/included/improved/skills/tdd-workflow-current/SKILL.md) asks for a failing case and a rerun. | Muse can reason about inputs and intended behavior. It cannot inspect nearby tests or execute a case. Matching a replacement to a source file says nothing about test behavior. | Give both conditions the same isolated runner for ordinary project checks. Keep publisher tests and reference changes hidden. Verify actual execution and the original failure separately from the publisher score. |
 
 The current comparison measures the offer of two guides under those
 limits. The agent sees descriptions even if it declines both. Comparing
@@ -82,6 +82,29 @@ choosing a guide. If a necessary operation is missing, qualify that
 operation or narrow the claim. A model that can only read excerpts can
 check visible definitions. It cannot certify repository-wide reuse or
 test coverage. Never put missing task facts in the skill as compensation.
+
+### What changed after the replay?
+
+The [installed action filter](installation.md#choose-a-procedure-before-acting)
+lets an agent describe its remaining actions before choosing a procedure.
+For example, the caller can offer source lookup while that operation is
+available and omit it after the last lookup. If the task excludes test
+changes and no runner exists, the filter will not offer test-driven
+development. This is an optional client decision. It does not change
+the inputs or results of the earlier experiment.
+
+Six maintained guides now describe which steps require execution.
+The [routing checks](../artifacts/research/2026-12-27/skill-actions/observations.json)
+cover all combinations of eight actions in that six-guide installation.
+They test declared requirements. They cannot demonstrate that the model
+will choose an appropriate guide, follow it, or solve more tasks.
+
+For a new paired study, establish task permissions before reading any
+answers. Use the same ordinary tools and time limits on both sides.
+Offer only eligible procedures before the first relevant action. Track
+the menu, selection, delivered instructions and actual operations. If
+neither guide applies, retain the assigned pair. Test a new editor or
+source budget in a separate comparison.
 
 ### Does search surface the assigned Python guide?
 

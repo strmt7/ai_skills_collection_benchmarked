@@ -4407,7 +4407,8 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
-        "included/improved/skills/context-budget-current/SKILL.md"
+        "included/improved/skills/context-budget-current/SKILL.md",
+        "included/improved/skills/search-first-current/SKILL.md"
       ]
     },
     {
@@ -4617,6 +4618,7 @@
       "superseded_sources": [
         "docs/installation.md",
         "tests/test_package_skills.py",
+        "tools/_overlay_inventory.py",
         "tools/package_skills.py"
       ]
     },
@@ -6078,6 +6080,7 @@
         "docs/installation.md",
         "tests/test_agent_tool_policy.py",
         "tests/test_package_skills.py",
+        "tools/_overlay_inventory.py",
         "tools/package_skills.py"
       ]
     },
@@ -6170,6 +6173,7 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tests/test_worker_discovery.py",
+        "tools/_overlay_inventory.py",
         "tools/_package_library.py",
         "tools/package_skills.py",
         "tools/qualify_worker_discovery.py"
@@ -6483,6 +6487,8 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+        "included/improved/skills/pytest-split-coverage/SKILL.md",
         "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_skill_contract_examples.py",
@@ -6554,6 +6560,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tools/_overlay_inventory.py",
         "tools/package_skills.py"
       ]
     },
@@ -7052,6 +7059,7 @@
         "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tools/_overlay_inventory.py",
         "tools/_package_library.py",
         "tools/build_catalog.py",
         "tools/package_skills.py"
@@ -7130,6 +7138,7 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "docs/agent-trial-protocol.md",
         "docs/benchmark-subject-policy.md",
         "docs/development-handoff.md",
@@ -7139,6 +7148,7 @@
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "tests/test_azure_pipeline_sequence_preflight.py",
@@ -8339,9 +8349,11 @@
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "docs/recognized-skill-benchmarks.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "tests/test_improved_skills.py",
         "tests/test_summarize_testeval_pilot.py",
         "tools/collect_testeval_reply.py",
-        "tools/summarize_testeval_pilot.py"
+        "tools/summarize_testeval_pilot.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -8439,8 +8451,13 @@
         "sha256": "3e4eefce36b64e2ea7a20cc12b5588b0d251f46d16249715394a49159af12e72"
       },
       "superseded_sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "docs/installation.md",
-        "tests/test_package_skills.py"
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     },
     {
@@ -8464,12 +8481,20 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
         "docs/development-status.md",
+        "docs/installation.md",
+        "included/improved/skills/mutation-testing-current/NOTICE.md",
+        "included/improved/skills/mutation-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/NOTICE.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
         "included/improved/skills/tdd-workflow-current/NOTICE.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "included/improved/skills/verification-loop-shell-status/NOTICE.md",
         "included/improved/skills/verification-loop-shell-status/SKILL.md",
         "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+        "tests/test_package_skills.py",
         "tests/test_pytest_inventory_skill.py"
       ]
     },
@@ -8722,7 +8747,9 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json"
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "included/improved/skills/tdd-workflow-current/NOTICE.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md"
       ]
     },
     {
@@ -8792,6 +8819,33 @@
         "docs/muse-benchmarks.md",
         "docs/muse-installed.md",
         "tests/test_muse_installed.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/review-local-branches/review.json",
+        "sha256": "4a2e3b8f333b336c001d5e7c2de39ac6c75fa1dc698fb8dfcf3640cf23ca33ab"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-paired-outcomes/review.json",
+        "sha256": "028688cbc080f962c55b4b957371e99182b0a4443d31518689ccfd4433801644"
+      },
+      "superseded_sources": [
+        "docs/skill-effectiveness.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-installed/review.json",
+        "sha256": "fde13d3b8eb235dac1e74912c9adee4eaf7ca480ee34995373b6e480c1254e65"
+      },
+      "superseded_sources": [
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json"
       ]
     }
   ]

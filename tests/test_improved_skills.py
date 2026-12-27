@@ -149,6 +149,26 @@ def refresh_workspace(tmp_path, monkeypatch):
     return manifest, package, item, skill_id
 
 
+@pytest.mark.parametrize(
+    "raw",
+    [b'{"trace":["unknown"]}', b'{"a":[]}', b"[" * 1500 + b"]" * 1500, b" " * 4097],
+)
+def test_invalid_action_declarations_block_refresh_and_export(refresh_workspace, capsys, raw):
+    manifest, package, item, skill_id = refresh_workspace
+    path = package / overlays.ACTION_PATH
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(raw)
+    item["package_file_sha256"][overlays.ACTION_PATH] = overlays.sha256_file(path)
+    manifest.write_text(json.dumps({"manifest_version": 1, "skills": [item]}), encoding="utf-8")
+    before = manifest.read_bytes()
+    assert overlays.main(["--refresh-package", skill_id, "--json"]) == 1
+    assert "procedure declaration" in str(json.loads(capsys.readouterr().out)["errors"]).lower()
+    assert manifest.read_bytes() == before
+    row = (f"{item['overlay_path']}/{overlays.ACTION_PATH}", "100644", "a" * 40, raw)
+    with pytest.raises(ValueError, match="(?i)procedure declaration"):
+        list(overlays.verified_overlay_files(item, [row]))
+
+
 def _blob_id(data: bytes) -> str:
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data, usedforsecurity=False).hexdigest()
 

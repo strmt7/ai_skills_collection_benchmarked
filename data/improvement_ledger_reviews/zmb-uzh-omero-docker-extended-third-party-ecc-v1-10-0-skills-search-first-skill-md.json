@@ -57,7 +57,7 @@
         },
         {
           "path": "included/improved/skills/search-first-current/SKILL.md",
-          "sha256": "52e59dcf1f8ceccaf95305ecab5f2e1de5cde80fec21c59bad56388a0e7484f9"
+          "sha256": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9"
         },
         {
           "path": "included/improved/skills/search-first-current/provenance/original-SKILL.md",
@@ -66,6 +66,14 @@
         {
           "path": "artifacts/research/2026-12-16/portable-guidance/review.json",
           "sha256": "4b8973bab2547a49aea3c68ae1f99a1a98e5b88882e32af207e9d558c09a21d7"
+        },
+        {
+          "path": "artifacts/research/2026-12-27/skill-actions/observations.json",
+          "sha256": "f19b6c7fe22d6314ac5b52461a94cd5152d61c330230ea54c223fabde47cc7ad"
+        },
+        {
+          "path": "included/improved/skills/search-first-current/references/actions.json",
+          "sha256": "c446f84dcc1615f62e6eb3bb06f0d7a9c7b55677618b982a453dae0e784f5a60"
         }
       ]
     }

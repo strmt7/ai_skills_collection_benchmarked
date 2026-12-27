@@ -1,6 +1,7 @@
 ---
 name: mutation-testing-current
-description: Evaluate a test suite by changing production behavior one fault at a time. Investigate surviving mutants, strengthen assertions and interpret mutation reports.
+description: Use mutation testing to find missing checks. Establish a passing baseline, apply one isolated fault and investigate why the suite misses it.
+compatibility: Needs a working baseline, an isolated copy and a compatible mutation runner. Changing tests is a separate step.
 license: CC-BY-SA-4.0
 metadata:
   source: trailofbits/skills
@@ -13,6 +14,11 @@ metadata:
 Start with the unmodified suite. Record the source revision, command,
 configuration and observed cases. Resolve a failing baseline before
 attributing any failure to a mutant.
+
+If you have only a report, distinguish observed statuses from hypotheses
+about survivors. Check the source revision, target and covered tests
+before proposing a new assertion. A survivor alone cannot tell you
+whether the changed behavior was reachable or observable.
 
 ## Calibrate the run
 

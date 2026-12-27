@@ -199,6 +199,69 @@ def check_compatibility(raw: bytes, row: dict[str, Any], *, original: bool) -> N
         raise ValueError("Missing compatibility note")
 
 
+ACTIONS = frozenset(
+    {
+        "read-code",
+        "search-code",
+        "edit-code",
+        "read-tests",
+        "write-tests",
+        "run-tests",
+        "run-pytest",
+        "run-mutations",
+    }
+)
+MAX_ACTIONS_FILE = 4096
+
+
+def procedures(raw: bytes) -> dict[str, list[str]]:
+    """Read only the declared alternatives. Each procedure requires every action in its list."""
+    data = json.loads(raw, object_pairs_hook=_unique)
+    if not isinstance(data, dict) or not 1 <= len(data) <= 8:
+        raise ValueError("Expected one to eight procedures")
+    result = {}
+    for label, required in data.items():
+        if (
+            not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", label)
+            or len(label) > 64
+            or not isinstance(required, list)
+            or not required
+            or any(not isinstance(action, str) or action not in ACTIONS for action in required)
+            or len(set(required)) != len(required)
+        ):
+            raise ValueError("Invalid procedure or required actions")
+        result[label] = required
+    return result
+
+
+def eligible(
+    root: Path, manifest: dict[str, Any], rows: dict[str, dict[str, str]], available: set[str]
+) -> tuple[dict[str, list[str]], dict[str, int]]:
+    """Filter before ranking. Never infer permissions or available tools from the host."""
+    if manifest["variant"] != "maintained":
+        raise ValueError("--can requires a maintained library")
+    allowed: dict[str, list[str]] = {}
+    counts = {"undeclared": 0, "missing_actions": 0, "manual_only": 0}
+    for key, row in rows.items():
+        source = instruction_paths(manifest, row)[0]
+        path = source.removesuffix("SKILL.md") + "references/actions.json"
+        if path not in manifest["files"]:
+            counts["undeclared"] += 1
+            continue
+        options = procedures(_checked(root, manifest, path, MAX_ACTIONS_FILE))
+        wrapper = _checked(root, manifest, row["entrypoint"], MAX_INSTRUCTIONS)
+        # Maintained library wrappers use a single canonical frontmatter flag.
+        if b"\ndisable-model-invocation: true\n" in wrapper:
+            counts["manual_only"] += 1
+            continue
+        usable = sorted(label for label, required in options.items() if available.issuperset(required))
+        if usable:
+            allowed[key] = usable
+        else:
+            counts["missing_actions"] += 1
+    return allowed, counts
+
+
 def search(
     root: Path,
     query: str,
@@ -211,8 +274,12 @@ def search(
     focused: bool = False,
     varied: bool = False,
     distinct: bool = False,
+    can: Iterable[str] | None = None,
 ) -> dict[str, Any]:
     """Return a short list of entrypoints. An unknown ID never falls back to ranking."""
+    available = None if can is None else set(can)
+    if available is not None and (exact or not available or not available <= ACTIONS):
+        raise ValueError("--can requires --task and known actions")
     if offset is not None and (exact or offset < 0):
         raise ValueError("--offset requires --task and a nonnegative count")
     if exact and varied:
@@ -236,6 +303,12 @@ def search(
     ):
         raise ValueError("Expected a version 3 library directory")
     rows = entries(manifest)
+    result: dict[str, Any] = {}
+    usable: dict[str, list[str]] = {}
+    if available is not None:
+        usable, excluded = eligible(root, manifest, rows, available)
+        rows = {key: rows[key] for key in usable}
+        result["availability"] = {"eligible": len(usable), **excluded}
     start = offset or 0
     end = start + limit
     overlap: dict[str, dict[str, int]] = {}
@@ -250,6 +323,9 @@ def search(
             overlap = batch.explain(0, keys)
             keys = [key for key in keys if _focused(overlap[key])]
         if digests is not None:
+            if available is not None:
+                # The same instructions can have different usable procedures.
+                digests = {key: digests[key] + ":" + ",".join(usable[key]) for key in keys}
             groups = instruction_groups(keys, digests)
             keys = list(groups)
         if explain and not focused:
@@ -261,6 +337,8 @@ def search(
         check_compatibility(wrapper, row, original=manifest["variant"] == "original")
         scope = {"id": key, "description": row["search_description"]} if details else {"preview": row["preview"]}
         match: dict[str, Any] = {"entrypoint": row["entrypoint"], **scope}
+        if available is not None:
+            match["procedures"] = usable[key]
         if "compatibility" in row:
             match["compatibility"] = row["compatibility"]
         if explain:
@@ -271,7 +349,7 @@ def search(
             else:
                 match["other_matches"] = len(groups[key])
         matches.append(match)
-    return {"matches": matches, "more": len(keys) > end}
+    return {**result, "matches": matches, "more": len(keys) > end}
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -280,6 +358,12 @@ def build_parser() -> argparse.ArgumentParser:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--task", help="Short task description to rank against installed instructions")
     mode.add_argument("--id", help="Exact catalog ID")
+    parser.add_argument(
+        "--can",
+        action="append",
+        choices=sorted(ACTIONS),
+        help="Repeat for each available action. Limit maintained task search to declared procedures that fit.",
+    )
     parser.add_argument("--limit", type=int, default=3, help="Return 1 to 5 matches (default 3)")
     parser.add_argument("--offset", type=int, help="Skip this many matching --task results after filtering")
     parser.add_argument(
@@ -320,6 +404,7 @@ def main(argv: list[str] | None = None) -> int:
             focused=args.focused,
             varied=args.varied,
             distinct=args.distinct,
+            can=args.can,
         )
     except (OSError, ValueError, TypeError, KeyError, RecursionError) as error:
         print(json.dumps({"error": str(error)}), file=sys.stderr)

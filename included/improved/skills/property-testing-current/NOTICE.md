@@ -14,3 +14,7 @@ No upstream endorsement or independent agent efficacy gain is claimed.
 
 The 26 December 2026 revision shortens the generation and replay guidance and
 shows how to check stability when records have equal keys.
+
+The 27 December 2026 update distinguishes what can be assessed from
+source alone and what requires execution. The optional library filter
+uses the procedures in `references/actions.json`.

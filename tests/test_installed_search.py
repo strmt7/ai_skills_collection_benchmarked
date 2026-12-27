@@ -47,6 +47,117 @@ def save(root: Path, manifest: dict[str, Any]) -> None:
     (root / "package-manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
 
 
+def install_record(root: Path, manifest: dict[str, Any], name: str, data: bytes) -> None:
+    target = root / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    manifest["files"][name] = {"sha256": hashlib.sha256(data).hexdigest()}
+
+
+def declare_actions(root: Path, manifest: dict[str, Any], name: str, rules: dict[str, list[str]]) -> Path:
+    path = f"included/improved/skills/{name}/references/actions.json"
+    install_record(root, manifest, path, json.dumps(rules).encode())
+    return root / path
+
+
+def test_actions_apply_before_ranking_grouping_and_paging(tmp_path, library):
+    for name in ("alpha", "beta", "delta"):
+        rules = {"check": ["read-code", "run-tests"], f"review-{name}": ["read-code"]}
+        declare_actions(tmp_path, library, name, rules)
+    library["skills"][3]["search_description"] = "excluded"
+    save(tmp_path, library)
+    assert len(lookup.search(tmp_path, "shared", exact=False, limit=5)["matches"]) == 3
+
+    def page(offset: int, *actions: str) -> dict[str, Any]:
+        return lookup.search(
+            tmp_path,
+            "shared",
+            exact=False,
+            limit=1,
+            can=actions,
+            distinct=True,
+            varied=True,
+            focused=True,
+            details=True,
+            explain=True,
+            offset=offset,
+        )
+
+    first = page(0, "read-code")
+    second = page(1, "read-code")
+    assert first["availability"] == {"eligible": 3, "missing_actions": 0, "manual_only": 0, "undeclared": 1}
+    assert first["more"] and not second["more"]
+    for result, name in [(first, "alpha"), (second, "beta")]:
+        (row,) = result["matches"]
+        assert row["id"] == "example-" + name
+        assert row["procedures"] == ["review-" + name] and not row["same_instruction_ids"]
+    assert page(0, "read-code", "run-tests")["matches"][0]["procedures"] == ["check", "review-alpha"]
+    empty = page(0, "run-tests")
+    assert not empty["matches"] and not empty["more"] and empty["availability"]["missing_actions"] == 3
+
+
+def test_action_filter_excludes_manual_and_undeclared_guides_before_diversification(tmp_path, library):
+    for name in ("alpha", "beta"):
+        declare_actions(tmp_path, library, name, {"review": ["read-code"]})
+    install_record(tmp_path, library, library["skills"][0]["entrypoint"], b"---\ndisable-model-invocation: true\n---\n")
+    save(tmp_path, library)
+    result = lookup.search(tmp_path, "shared", can=["read-code"], exact=False, limit=2, varied=True)
+    assert result["availability"] == {"eligible": 1, "missing_actions": 0, "manual_only": 1, "undeclared": 2}
+    assert result["matches"] == [
+        {"entrypoint": library["skills"][1]["entrypoint"], "preview": "shared test example", "procedures": ["review"]}
+    ]
+    assert lookup.search(tmp_path, "example-alpha", exact=True, limit=1)["matches"]
+    with pytest.raises(ValueError, match="--can"):
+        lookup.search(tmp_path, "example-alpha", exact=True, limit=1, can=["read-code"])
+
+
+def test_action_filter_has_no_implicit_fallback_or_probe(tmp_path, library, monkeypatch, capsys):
+    save(tmp_path, library)
+    monkeypatch.setattr(lookup, "__file__", str(tmp_path / "library/find/__main__.py"))
+    assert lookup.main(["--can", "search-code", "--task", "shared"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert not data["matches"] and data["availability"]["undeclared"] == 4
+    library["variant"] = "original"
+    save(tmp_path, library)
+    assert lookup.main(["--task", "shared", "--can", "read-code"]) == 2
+    assert "maintained" in json.loads(capsys.readouterr().err)["error"]
+
+
+@pytest.mark.parametrize("target", ["rules", "wrapper", "instructions"])
+def test_action_filter_checks_all_relevant_bytes(tmp_path, library, target):
+    path = declare_actions(tmp_path, library, "alpha", {"read": ["read-code"]})
+    save(tmp_path, library)
+    row = library["skills"][0]
+    paths = {
+        "rules": path,
+        "wrapper": tmp_path / row["entrypoint"],
+        "instructions": tmp_path / row["maintained_entrypoint"],
+    }
+    paths[target].write_bytes(b"changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        lookup.search(tmp_path, "shared", exact=False, limit=1, can=["read-code"])
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        b"[]",
+        b"{}",
+        b'{"a":[]}',
+        b'{"a":"read-code"}',
+        b'{"a":["unknown"]}',
+        b'{"a":[{}]}',
+        b'{"a":["read-code","read-code"]}',
+        b'{"a":["run-tests"],"a":["read-code"]}',
+        b'{"bad name":["read-code"]}',
+        json.dumps({str(i): ["read-code"] for i in range(9)}).encode(),
+    ],
+)
+def test_invalid_procedure_rejected(data):
+    with pytest.raises(ValueError):
+        lookup.procedures(data)
+
+
 def test_rank_original_words_but_never_return_body_or_rewritten_url(tmp_path, library):
     save(tmp_path, library)
     assert lookup.search(tmp_path, "hiddenbeta", exact=False, limit=1) == {

@@ -396,6 +396,38 @@ locked environment. The initial setup requires downloads.
 .\dev.ps1 library-find --task "check a build pipeline" --limit 2
 ```
 
+#### Choose a procedure before acting
+
+If you have limited access, check `python -I -B library/find --help` for
+`--can`. In a maintained library, repeat it for each action the agent
+**can still take within the task**. For example, before using a limited
+number of source lookups, run
+
+```sh
+python -I -B library/find --task "trace a caller before adding a helper" --can read-code --can search-code
+```
+
+| Action | What to check |
+|---|---|
+| `read-code`, `search-code` | Read project code, or request additional source lookups, respectively. Fixed excerpts alone do not provide search. |
+| `edit-code`, `write-tests` | The task permits changing production code or supplying tests, respectively. |
+| `read-tests` | Inspect ordinary project tests, fixtures and configuration. |
+| `run-tests`, `run-pytest`, `run-mutations` | Use the project runner, pytest or an isolated mutation runner, respectively. Declare each applicable action. |
+
+Read the returned `procedures` and check the wrapper's `compatibility`
+before the relevant decision. A test author may be able to supply a
+regression test without running it. Only report execution when observed.
+These flags neither inspect your host nor grant access.
+
+Coverage starts with six maintained guides for code reuse and testing.
+`availability` counts entries before ranking. Undeclared guides, procedures
+with missing actions and manual-only guides are excluded. An empty result
+can mean no declared procedure fits. Omit the filter for ordinary search
+or use `--id` separately. The checkout's `package_skills.py find` and older
+installations do not offer this filter.
+
+#### Compare the suggestions
+
 Task search ranks the selected skills using their names, descriptions and
 instruction text. It reads files locally and returns only entrypoint paths
 and short previews. The default is three matches. Use `--limit` from 1 to 5.

@@ -1,12 +1,13 @@
 ---
 name: pytest-split-coverage
-description: Audit a pytest suite split by markers, directories or CI jobs. Find omitted and repeated cases before treating several successful runs as a complete suite.
+description: Audit a pytest suite split by markers, directories or CI jobs. Compare selected test IDs before checking what each job actually ran.
+compatibility: Needs access to suite configuration and pytest collection for each selection. Verifying execution also requires results from the real jobs.
 license: AGPL-3.0
 metadata:
   source: ZMB-UZH/omero-docker-extended
   source-commit: b7c7cfa2a057f08eb872aadae49d89f521480114
   revision-status: experimental-unbenchmarked
-  modified: "2026-12-20"
+  modified: "2026-12-27"
 ---
 
 # Check a split pytest suite
@@ -14,6 +15,10 @@ metadata:
 Use this when the jobs should cover one suite exactly once. Compare platforms,
 dependency profiles and intentional repeats separately. If two jobs overlap by
 design, document which cases should repeat before interpreting the report.
+
+Decide whether you are checking selection or execution. Matching
+inventories cannot show that a job started, finished or exercised its
+assertions. Without job results, stop at the selection finding.
 
 ## Establish the reference
 

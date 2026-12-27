@@ -1770,6 +1770,61 @@ def test_directory_sorts_splits_and_quotes_descriptions():
             library_layout.directory([{**rows[0], field: value}])
 
 
+@pytest.mark.parametrize("manual", [False, True])
+def test_action_search_in_verified_installation(published_source, tmp_path, manual):
+    _maintained_fixture(published_source, historical=True, manual_only=manual)
+    name = "references/actions.json"
+    rules = published_source / OVERLAY / name
+    rules.parent.mkdir()
+    raw = b'{"check":["read-code","run-tests"]}\n'
+    rules.write_bytes(raw)
+    manifest = published_source / package_skills.OVERLAY_MANIFEST
+    info = json.loads(manifest.read_bytes())
+    info["skills"][0]["package_file_sha256"][name] = hashlib.sha256(raw).hexdigest()
+    manifest.write_bytes(package_skills.json_bytes(info))
+    _commit_fixture_paths(published_source, [package_skills.OVERLAY_MANIFEST, f"{OVERLAY}/{name}"])
+    path = tmp_path / "actions.zip"
+    package_skills.export(published_source, [ENTRY["id"]], path, maintained=True, library=True)
+    root = tmp_path / "library with spaces"
+    package_skills.extract(path, root)
+    package_skills.verify(path, installed=root, rebuild_from=published_source)
+    assert "--can" in (root / library_layout.ROUTER).read_text(encoding="utf-8")
+    assert "--can" in (root / "README.md").read_text(encoding="utf-8")
+
+    def query(*args):
+        return json.loads(
+            subprocess.check_output(
+                [sys.executable, "-I", "-B", str(root / "library/find"), *args], cwd=tmp_path, timeout=15
+            )
+        )
+
+    assert query("--id", ENTRY["id"])["matches"]
+    assert query("--task", "maintained")["matches"]
+    limited = query("--task", "maintained", "--can", "read-code")
+    assert not limited["matches"]
+    complete = query("--task", "maintained", "--can", "read-code", "--can", "run-tests")
+    if manual:
+        assert complete["availability"]["manual_only"] == 1 and not complete["matches"]
+    else:
+        assert limited["availability"]["missing_actions"] == 1
+        assert complete["matches"][0]["procedures"] == ["check"]
+
+
+def test_previous_varied_library_retains_its_search_instructions(published_source, tmp_path, monkeypatch):
+    launcher = "tools/_installed_search.py"
+    source = b"# historical varied launcher fixture\n"
+    (published_source / launcher).write_bytes(source)
+    _commit_fixture_paths(published_source, [launcher])
+    monkeypatch.setitem(library_layout._VARIED_SEARCH, "library/find/__main__.py", hashlib.sha256(source).hexdigest())
+    path = tmp_path / "varied.zip"
+    package_skills.export(published_source, None, path, library=True)
+    root = tmp_path / "previous"
+    package_skills.extract(path, root)
+    package_skills.verify(path, installed=root, rebuild_from=published_source)
+    assert (root / library_layout.ROUTER).read_bytes() == library_layout.VARIED_INSTRUCTIONS.encode()
+    assert "--can" not in (root / "README.md").read_text(encoding="utf-8")
+
+
 def test_router_keeps_discovery_paths_within_context_budget():
     router = library_layout.directory([])[library_layout.ROUTER]
     assert len(router) <= 900

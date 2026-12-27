@@ -1,6 +1,7 @@
 ---
 name: tdd-workflow-current
-description: Write regression tests for existing code or drive a change from a failing test. Use for tests-only requests, bug reproduction and the red, green, refactor cycle.
+description: Write regression tests or drive a code change from a failing test. Use when you can supply tests. Use the full cycle when you can run them.
+compatibility: Test design needs the caller and nearby tests. Changing behavior through a failing test needs a working test runner and permission to change code.
 license: MIT
 metadata:
   source: affaan-m/everything-claude-code
@@ -10,13 +11,18 @@ metadata:
 
 # Test-driven development
 
+First check the deliverable. For a test-only request, keep production
+code intact. If the task excludes test changes and you cannot run an
+existing check, skip this workflow. Follow the requested edit contract.
+A proposed test is not a recorded failure.
+
 Find the public entry point and one nearby test. Identify the input, the
 observable result and a plausible wrong result. Derive the expectation
 from the contract or an independent example.
 
 ## Writing tests only
 
-Keep production code intact. Trace one input from the test body through
+Trace one input from the test body through
 the public call to the assertion. Verify the import, fixture and instance
 actually used. A helper can construct the right object yet return an
 answer from a stub. A call during setup can leave the test body exercising
@@ -46,7 +52,8 @@ If the test stays green, distinguish three causes before adding cases.
 Report conflicts between implementation and contract.
 
 Deliver exactly the requested format. With no runner, trace the call by
-hand and leave execution unclaimed.
+hand, including how a wrong result reaches the assertion. Leave execution
+unclaimed. If an observed failure is required, report the missing check.
 
 ## Changing behavior
 
@@ -60,6 +67,10 @@ hand and leave execution unclaimed.
    the baseline where possible.
 3. Refactor with passing checks. Exercise affected callers, run required
    gates and report failures, skips and gaps in coverage.
+
+Before submitting, compare the final change with the version you tested.
+If a later edit changes it, repeat the affected checks. A successful run
+on an earlier version does not verify its replacement.
 
 ## Unexpected results
 

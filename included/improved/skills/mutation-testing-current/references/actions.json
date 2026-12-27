@@ -1,0 +1,3 @@
+{
+  "assess-mutants": ["read-code", "read-tests", "run-tests", "run-mutations"]
+}

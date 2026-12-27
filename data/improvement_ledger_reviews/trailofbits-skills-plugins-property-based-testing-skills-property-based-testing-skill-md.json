@@ -96,7 +96,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/property-testing-current/SKILL.md",
-          "sha256": "530e3b436be893da74a143526bd0d43bbda51ea882c1ce7589e81e7e3339932c"
+          "sha256": "ee68b862ec1607cc020c3c3a92127bfa1a203c3a8cf04c5a816f9a68b869ce1a"
         },
         {
           "path": "artifacts/research/2026-12-13/property-testing-replay/review.json",
@@ -125,6 +125,18 @@
         {
           "path": "artifacts/research/2026-12-26/testing-guidance/controls.json",
           "sha256": "c637ef5a938a0a595273f6392163efc51aa6de74fb735792e3885216a4b4353b"
+        },
+        {
+          "path": "artifacts/research/2026-12-27/skill-actions/observations.json",
+          "sha256": "f19b6c7fe22d6314ac5b52461a94cd5152d61c330230ea54c223fabde47cc7ad"
+        },
+        {
+          "path": "included/improved/skills/property-testing-current/NOTICE.md",
+          "sha256": "8f70081881108b43dbc8fa5617b52d6c9394d4254d001edd530aa440842dd4cf"
+        },
+        {
+          "path": "included/improved/skills/property-testing-current/references/actions.json",
+          "sha256": "916aa84974fe1c90f9853ca588766e8862689dcff0da49eeaf123e815c33c353"
         }
       ],
       "status": "complete",

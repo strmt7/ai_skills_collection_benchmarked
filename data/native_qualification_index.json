@@ -1956,7 +1956,6 @@
         "included/improved/skills/context-budget-current/LICENSE",
         "included/improved/skills/context-budget-current/provenance/original-SKILL.md",
         "included/improved/skills/search-first-current/LICENSE",
-        "included/improved/skills/search-first-current/SKILL.md",
         "included/improved/skills/search-first-current/provenance/original-SKILL.md"
       ]
     },
@@ -2023,16 +2022,6 @@
         "tools/setup_cocoindex_linux.py",
         "tools/setup_crawl4ai_linux.py",
         "tools/verify_cocoindex_linux.py"
-      ]
-    },
-    {
-      "id": "package-rebuild",
-      "review": {
-        "path": "artifacts/research/2026-12-18/package-rebuild/review.json",
-        "sha256": "3a65c4120b9528108ed8b3e8dcb05f84242415775f56e7cf8595a2063bbbb434"
-      },
-      "sources": [
-        "tools/_overlay_inventory.py"
       ]
     },
     {
@@ -2724,8 +2713,6 @@
       },
       "sources": [
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
-        "included/improved/skills/pytest-split-coverage/SKILL.md",
         "included/improved/skills/pytest-split-coverage/scripts/partition.py",
         "tests/test_python_delivery.py"
       ]
@@ -3046,7 +3033,6 @@
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-explain-this-pr-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-show-hn-writer-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md.json",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "docs/README.md",
         "docs/agent-tool-reference.md",
         "docs/agent-tools.md",
@@ -3737,7 +3723,6 @@
         "included/improved/skills/intercom-conversation-review/SKILL.md",
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "included/improved/skills/paired-api-regression/SKILL.md",
-        "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/repository-conventions-current/SKILL.md",
         "included/improved/skills/show-hn-readiness/SKILL.md",
         "included/improved/skills/support-account-brief/SKILL.md",
@@ -4923,9 +4908,7 @@
       },
       "sources": [
         "docs/development.md",
-        "tests/test_collect_testeval_reply.py",
-        "tests/test_improved_skills.py",
-        "tools/validate_improved_skills.py"
+        "tests/test_collect_testeval_reply.py"
       ]
     },
     {
@@ -5020,11 +5003,6 @@
         "sha256": "3e4eefce36b64e2ea7a20cc12b5588b0d251f46d16249715394a49159af12e72"
       },
       "sources": [
-        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
-        "tests/test_installed_search.py",
-        "tests/test_package_ranking.py",
-        "tools/_installed_search.py",
-        "tools/_package_library.py",
         "tools/_package_search.py",
         "tools/package_skills.py"
       ]
@@ -5072,19 +5050,11 @@
       "sources": [
         "artifacts/research/2026-12-26/testing-guidance/controls.json",
         "artifacts/research/2026-12-26/testing-guidance/originals.json",
-        "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
-        "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
         "data/package_recovery.json",
-        "docs/installation.md",
         "included/improved/skills/cover-image-workflow-current/provenance/original-SKILL.md",
         "included/improved/skills/makefile-generator-cpp/provenance/original-SKILL.md",
-        "included/improved/skills/mutation-testing-current/NOTICE.md",
-        "included/improved/skills/mutation-testing-current/SKILL.md",
-        "included/improved/skills/property-testing-current/NOTICE.md",
-        "included/improved/skills/property-testing-current/SKILL.md",
         "included/improved/skills/property-testing-current/provenance/original-SKILL.md",
         "included/improved/skills/webapp-testing-current/provenance/original-SKILL.md",
-        "tests/test_package_skills.py",
         "tools/_package_recovery.py"
       ]
     },
@@ -5293,8 +5263,6 @@
         "artifacts/research/2026-12-27/testing-sensitivity/controls.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
         "docs/research-tdd-red-phase.md",
-        "included/improved/skills/tdd-workflow-current/NOTICE.md",
-        "included/improved/skills/tdd-workflow-current/SKILL.md",
         "included/improved/skills/verification-loop-shell-status/NOTICE.md",
         "included/improved/skills/verification-loop-shell-status/SKILL.md",
         "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
@@ -5480,7 +5448,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-27/review-local-branches/observations.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-git-cleanup-skills-git-cleanup-skill-md.json",
         "included/improved/skills/review-local-branches/LICENSE",
         "included/improved/skills/review-local-branches/NOTICE.md",
@@ -5511,7 +5478,6 @@
       "sources": [
         "docs/karpathy-upstream-review.md",
         "docs/muse-comparison.svg",
-        "docs/skill-effectiveness.md",
         "tests/test_muse_scorecard.py",
         "tools/muse_scorecard.py"
       ]
@@ -5526,7 +5492,6 @@
         "artifacts/research/2026-12-27/muse-installed/README.md",
         "artifacts/research/2026-12-27/muse-installed/observations.json",
         "artifacts/research/2026-12-27/muse-installed/summary.json",
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "docs/development-status.md",
         "docs/muse-benchmarks.md",
         "docs/muse-installed.md",
@@ -5535,7 +5500,50 @@
         "tools/audit_muse_installed.py",
         "tools/report_muse_installed.py"
       ]
+    },
+    {
+      "id": "skill-actions",
+      "review": {
+        "path": "artifacts/research/2026-12-27/skill-actions/review.json",
+        "sha256": "7b3bb0155367302a1e7b3477e0d6a3839d8d07b9e9204e2a6ec8ab20b5576872"
+      },
+      "sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "artifacts/research/2026-12-27/skill-actions/observations.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md.json",
+        "docs/installation.md",
+        "docs/skill-effectiveness.md",
+        "included/improved/skills/mutation-testing-current/NOTICE.md",
+        "included/improved/skills/mutation-testing-current/SKILL.md",
+        "included/improved/skills/mutation-testing-current/references/actions.json",
+        "included/improved/skills/property-testing-current/NOTICE.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/references/actions.json",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-required-cases/references/actions.json",
+        "included/improved/skills/pytest-split-coverage/SKILL.md",
+        "included/improved/skills/pytest-split-coverage/references/actions.json",
+        "included/improved/skills/search-first-current/SKILL.md",
+        "included/improved/skills/search-first-current/references/actions.json",
+        "included/improved/skills/tdd-workflow-current/NOTICE.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "included/improved/skills/tdd-workflow-current/references/actions.json",
+        "tests/test_improved_skills.py",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_overlay_inventory.py",
+        "tools/_package_library.py",
+        "tools/validate_improved_skills.py"
+      ]
     }
   ],
-  "history_sha256": "56b079376101780beda6b7dd2b8f9506a32cf7116c6eb04c8b117000a4368bae"
+  "history_sha256": "5241a10bed8ac5bee67cf73f0269bb7f7a4b2bdde4af8e6ff72656e5269f6a40"
 }

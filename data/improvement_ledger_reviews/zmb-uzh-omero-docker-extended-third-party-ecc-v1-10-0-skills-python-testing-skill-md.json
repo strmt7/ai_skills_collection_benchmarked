@@ -47,7 +47,7 @@
         },
         {
           "path": "included/improved/skills/pytest-required-cases/SKILL.md",
-          "sha256": "72856b692439c7b063dfaad792a7cd619a3edf59d43c126def817b91a0aff956",
+          "sha256": "7df017d9f63ffcdfbcf79d15ba21593188bc6305680a0115eca70e7976902336",
           "scope": "Required pytest subtest counts or exact labels per parent, phase order, incomplete execution, serial collection and whole-file checks of neighboring tests. No agent evaluation."
         },
         {
@@ -59,6 +59,14 @@
           "path": "tests/test_skill_contract_examples.py",
           "sha256": "5058ad601e1afe9bae52f8e2a439b897768f5096740244e6b2d4088dce8212d0",
           "scope": "Required pytest subtest counts or exact labels per parent, phase order, incomplete execution, serial collection and whole-file checks of neighboring tests. No agent evaluation."
+        },
+        {
+          "path": "artifacts/research/2026-12-27/skill-actions/observations.json",
+          "sha256": "f19b6c7fe22d6314ac5b52461a94cd5152d61c330230ea54c223fabde47cc7ad"
+        },
+        {
+          "path": "included/improved/skills/pytest-required-cases/references/actions.json",
+          "sha256": "7399d85386c960d2e442dc111cf35806b7f2226a9ba8b95ece84a0213b69e31c"
         }
       ],
       "status": "complete"

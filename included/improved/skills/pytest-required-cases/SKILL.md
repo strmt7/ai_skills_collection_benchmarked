@@ -1,17 +1,22 @@
 ---
 name: pytest-required-cases
-description: Use when repairing Python tests or verifying a regression in pytest. Exercise the real caller, isolate dependencies and check that every required case actually ran.
+description: Verify a Python regression with pytest. Check that the real caller ran and every required case reached the intended assertion.
+compatibility: Needs the project source, its tests and a working pytest environment. Use the included case checker with the project interpreter.
 license: MIT
 metadata:
   source: ECC v1.10.0
   source-commit: b7c7cfa2a057f08eb872aadae49d89f521480114
   revision-status: experimental-unbenchmarked
-  modified: "2026-12-20"
+  modified: "2026-12-27"
 ---
 
 # Verifying a Python regression with pytest
 
 ## Reproduce through the caller
+
+Start with a case ID and the public behavior that would make it fail.
+If the case is parameterized, identify which input should reach which
+assertion. A sibling case can pass while that input never runs.
 
 Pin the smallest failing input and its expected public result. Run the exact
 case and inspect the failing line. Import errors, missing fixtures and empty

@@ -14,11 +14,14 @@ from pathlib import Path
 from typing import Any
 
 from _catalog_publication import _writer_guard, checked_path
+from _installed_search import MAX_ACTIONS_FILE
 from _lib_b.frontmatter_utils import parse
 from _lib_b.io_utils import read_json, write_text
 from _overlay_inventory import (
+    ACTION_PATH,
     MANIFEST_PATH,
     canonical_package_path,
+    check_actions,
     committed_overlay,
     frontmatter_errors,
     has_supported_manifest_version,
@@ -302,6 +305,9 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
                         errors.append(f"{skill_id}: invalid package hash record")
                 if actual_files != package_files:
                     errors.append(f"{skill_id}: package file coverage or hash mismatch")
+                if ACTION_PATH in actual_files:
+                    with (overlay / ACTION_PATH).open("rb") as stream:
+                        check_actions(stream.read(MAX_ACTIONS_FILE + 1))
             if item.get("performance_status") != "unbenchmarked":
                 errors.append(f"{skill_id}: performance claims require the separate agent-trial evidence system")
         except (OSError, ValueError, KeyError, TypeError) as exc:

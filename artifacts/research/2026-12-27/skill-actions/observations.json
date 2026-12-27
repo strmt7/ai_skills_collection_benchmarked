@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "scope": "Functional controls of six maintained coding and testing guides. No model evaluation.",
+  "model_invocations": 0,
+  "previous_revision": "90819a4ce0db3f3052c5ba8505c99fc07e95021b",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/specification",
+      "native_result_sha256": "5a4a0c424f7ab8221f7c33e3a29465a42d0be95aec88ad116ee0f2c200d148f7"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/client-implementation/adding-skills-support",
+      "native_result_sha256": "31f9c95e344330030fd911fe19fa0bf408f020312d8a61e11bd8d36d41fc687b"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2608.14036",
+      "native_result_sha256": "6162e8f7b0f164fcbc7f8d5976d924746c2fe2cef4d1e067e657bf3cc126f107"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2608.20389",
+      "native_result_sha256": "c571571416bf5121edc837067dba46fd22993066e7bcf6bec27bc4ad703919fe"
+    }
+  ],
+  "layouts": {
+    "direct": {
+      "files": 105,
+      "skills": 6,
+      "checkout_targets": 0
+    },
+    "inline": {
+      "files": 105,
+      "skills": 6,
+      "checkout_targets": 0
+    },
+    "library": {
+      "files": 111,
+      "skills": 6,
+      "checkout_targets": 0
+    },
+    "all": {
+      "files": 882,
+      "skills": 128,
+      "checkout_targets": 11
+    }
+  },
+  "controls": {
+    "combinations": 256,
+    "procedures": [
+      {
+        "procedure": "trace-callers",
+        "matches": 1
+      },
+      {
+        "procedure": "write-regression-tests",
+        "matches": 2
+      },
+      {
+        "procedure": "verify-cases",
+        "matches": 2
+      },
+      {
+        "procedure": "compare-selections",
+        "matches": 1
+      },
+      {
+        "procedure": "replay-counterexample",
+        "matches": 1
+      },
+      {
+        "procedure": "assess-mutants",
+        "matches": 2
+      }
+    ],
+    "entries": 6
+  },
+  "procedures": {
+    "property-testing-current": {
+      "id": "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md",
+      "previous_guide_sha256": "530e3b436be893da74a143526bd0d43bbda51ea882c1ce7589e81e7e3339932c",
+      "guide_sha256": "ee68b862ec1607cc020c3c3a92127bfa1a203c3a8cf04c5a816f9a68b869ce1a",
+      "actions_sha256": "916aa84974fe1c90f9853ca588766e8862689dcff0da49eeaf123e815c33c353",
+      "procedures": {
+        "design-properties": [
+          "read-code",
+          "read-tests",
+          "write-tests"
+        ],
+        "replay-counterexample": [
+          "read-code",
+          "read-tests",
+          "run-tests"
+        ]
+      }
+    },
+    "tdd-workflow-current": {
+      "id": "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md",
+      "previous_guide_sha256": "5ff5603df8eb42f4ce9481c2ab00169e7ab3fcd30f680058b4a626b936e89635",
+      "guide_sha256": "10d627015c6536dac81612d2cd4b494706186f6cb1a8182c94b982fcd9fdcc89",
+      "actions_sha256": "e22b062c495bc5f9ee25b33230a6a78b6528e19305da69cbb8dfe7a506ba08bd",
+      "procedures": {
+        "write-regression-tests": [
+          "read-code",
+          "read-tests",
+          "write-tests"
+        ],
+        "red-green-refactor": [
+          "read-code",
+          "read-tests",
+          "write-tests",
+          "edit-code",
+          "run-tests"
+        ]
+      }
+    },
+    "mutation-testing-current": {
+      "id": "trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md",
+      "previous_guide_sha256": "83a8d20d9bf5e1e48c40a5f0a1a2c607932e295c04f9ea27ad80b3390e82391a",
+      "guide_sha256": "51340abbabf5374db7e621ce850deccec995f1fd992cd31b9191b40ac2a2220f",
+      "actions_sha256": "05fd2f6c99f718d8f5056f24f1fbbb984ccbb9f2519b6f02ac078b454c065240",
+      "procedures": {
+        "assess-mutants": [
+          "read-code",
+          "read-tests",
+          "run-tests",
+          "run-mutations"
+        ]
+      }
+    },
+    "pytest-required-cases": {
+      "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md",
+      "previous_guide_sha256": "72856b692439c7b063dfaad792a7cd619a3edf59d43c126def817b91a0aff956",
+      "guide_sha256": "7df017d9f63ffcdfbcf79d15ba21593188bc6305680a0115eca70e7976902336",
+      "actions_sha256": "7399d85386c960d2e442dc111cf35806b7f2226a9ba8b95ece84a0213b69e31c",
+      "procedures": {
+        "verify-cases": [
+          "read-code",
+          "read-tests",
+          "run-pytest"
+        ]
+      }
+    },
+    "pytest-split-coverage": {
+      "id": "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md",
+      "previous_guide_sha256": "374abe0f5f55e4936ab8f768aea56f31c028ffaae451a63066fb2ee6e855e1a3",
+      "guide_sha256": "1a2741d7b0955d96ed961d8ba318bc918bbc4db76eec70ef7f781fe6a8c0d8a2",
+      "actions_sha256": "bad85f5c983a562fad8a14ace837da3a287344d3e7d30dc966c7d87c33f656f2",
+      "procedures": {
+        "compare-selections": [
+          "read-tests",
+          "run-pytest"
+        ]
+      }
+    },
+    "search-first-current": {
+      "id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md",
+      "previous_guide_sha256": "52e59dcf1f8ceccaf95305ecab5f2e1de5cde80fec21c59bad56388a0e7484f9",
+      "guide_sha256": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9",
+      "actions_sha256": "c446f84dcc1615f62e6eb3bb06f0d7a9c7b55677618b982a453dae0e784f5a60",
+      "procedures": {
+        "trace-callers": [
+          "read-code",
+          "search-code"
+        ]
+      }
+    }
+  },
+  "checks": [
+    "Rendered direct, inline and library layouts for all six guides. Verified the description and compatibility of each wrapper. Checked the full portable library layout separately.",
+    "Compared the set of procedures from the six-guide library with a separate action checklist for every subset of eight declared actions, including the empty set at the function boundary.",
+    "Ran six example requests before and after applying the action filter from outside the installation. Checked availability of the indicated procedure. Three additional requests with insufficient actions returned no matches. Supplying test changes alone did not enable the full test cycle.",
+    "These are routing checks on constructed requests. They do not measure relevance, success or model capability. A declared procedure can still need project-specific evidence."
+  ]
+}

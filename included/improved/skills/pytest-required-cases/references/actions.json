@@ -1,0 +1,3 @@
+{
+  "verify-cases": ["read-code", "read-tests", "run-pytest"]
+}

@@ -43,7 +43,7 @@
         },
         {
           "path": "included/improved/skills/pytest-split-coverage/SKILL.md",
-          "sha256": "374abe0f5f55e4936ab8f768aea56f31c028ffaae451a63066fb2ee6e855e1a3",
+          "sha256": "1a2741d7b0955d96ed961d8ba318bc918bbc4db76eec70ef7f781fe6a8c0d8a2",
           "scope": "Pytest collection snapshots, case identity, reference reuse and source changes during import and selection. No model evaluation."
         },
         {
@@ -55,6 +55,14 @@
           "path": "tests/test_python_delivery.py",
           "sha256": "24e0179eed9a282df00912b95128e336b93d72ee4cd3410fcaa531a28ec9053a",
           "scope": "Pytest collection snapshots, case identity, reference reuse and source changes during import and selection. No model evaluation."
+        },
+        {
+          "path": "artifacts/research/2026-12-27/skill-actions/observations.json",
+          "sha256": "f19b6c7fe22d6314ac5b52461a94cd5152d61c330230ea54c223fabde47cc7ad"
+        },
+        {
+          "path": "included/improved/skills/pytest-split-coverage/references/actions.json",
+          "sha256": "bad85f5c983a562fad8a14ace837da3a287344d3e7d30dc966c7d87c33f656f2"
         }
       ],
       "status": "complete"

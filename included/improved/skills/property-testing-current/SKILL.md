@@ -1,6 +1,7 @@
 ---
 name: property-testing-current
-description: Design or debug property-based tests. Choose independent oracles, generate related inputs and stateful sequences, shrink counterexamples and verify replay.
+description: Design property-based tests from a public contract or reproduce a failing example. Separate choosing an oracle from running and shrinking cases.
+compatibility: Design needs a contract and nearby tests. Replay and shrinking require the project's test runner and property-testing library.
 license: CC-BY-SA-4.0
 metadata:
   source: trailofbits/skills
@@ -12,7 +13,10 @@ metadata:
 
 Use the project's library and a nearby working test. Establish the public
 contract, valid inputs and invalid-input behavior. Keep the requested scope
-and production API. Run one known case before expanding the domain.
+and production API. With a runner, exercise one known case before
+expanding the domain. For a design-only request, show why a plausible
+wrong result would violate the property and which input exposes it.
+Leave shrinking and replay unclaimed until observed.
 
 ## Choose a check that can fail for the right reason
 

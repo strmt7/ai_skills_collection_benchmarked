@@ -1,0 +1,3 @@
+{
+  "compare-selections": ["read-tests", "run-pytest"]
+}

@@ -16,3 +16,7 @@ the packaged `LICENSE`. Independent agent performance remains unmeasured.
 The 26 December 2026 revision traces individual survivors through execution,
 input choice, observable effects and assertions. It moves the scoped provider
 qualification into the workflow and compares detected faults by identity.
+
+The 27 December 2026 update distinguishes what can be assessed from
+source alone and what requires execution. The optional library filter
+uses the procedures in `references/actions.json`.

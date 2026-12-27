@@ -8,12 +8,24 @@ from collections.abc import Iterable, Iterator
 from pathlib import PurePosixPath
 from typing import Any
 
+from _installed_search import MAX_ACTIONS_FILE, procedures
 from _lib_b.source_identity import require_unique
 from _trial_protocol import relative_path
 from build_catalog import sha256_normalized_bytes
 
 MANIFEST_PATH = "data/improved_skills_manifest.json"
+ACTION_PATH = "references/actions.json"
 ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+
+
+def check_actions(data: bytes) -> None:
+    """Keep package admission consistent with the dependency-free installed reader."""
+    if len(data) > MAX_ACTIONS_FILE:
+        raise ValueError("Procedure declaration exceeds the installed size limit")
+    try:
+        procedures(data)
+    except (ValueError, RecursionError) as error:
+        raise ValueError("Invalid procedure declaration") from error
 
 
 def frontmatter_errors(meta: dict[str, Any], directory: str) -> list[str]:
@@ -172,6 +184,8 @@ def verified_overlay_files(
             raise ValueError(f"{skill_id}: committed package bytes differ from the normalized digest for {name}")
         if path == item["original_path"] and not original_bytes_match(item, data):
             raise ValueError(f"{skill_id}: original provenance bytes differ from the recorded SHA-256")
+        if name == ACTION_PATH:
+            check_actions(data)
         seen.add(name)
         yield path, mode, blob, data
     if seen != declared.keys():
