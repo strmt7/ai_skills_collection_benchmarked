@@ -69,6 +69,69 @@ def test_previously_failing_case_can_recover(tmp_path, capsys):
     bad = CASE.replace("/>", f"><failure>{HIDDEN}</failure></testcase>")
     status, result = compare(tmp_path, capsys, report(bad, failures=1), report(CASE))
     assert status == 0 and not result["issues"] and HIDDEN not in json.dumps(result)
+    assert result["exit_codes"] is None
+
+
+@pytest.mark.parametrize(
+    ("before", "after", "issue"),
+    [
+        (1, 0, None),
+        (0, 0, "baseline_exit_mismatch"),
+        (2, 0, "baseline_exit_mismatch"),
+        (1, 6, "unsuccessful_after_run"),
+    ],
+)
+def test_failing_baseline_must_agree_with_exit_status(tmp_path, capsys, before, after, issue):
+    bad = report(CASE.replace("/>", "><failure/></testcase>"), failures=1)
+    status, result = compare(tmp_path, capsys, bad, report(CASE), "--exit-codes", str(before), str(after))
+    assert status == int(issue is not None)
+    assert result["exit_codes"] == [before, after]
+    assert result["issues"] == ({issue: 1} if issue else {})
+
+
+def test_zero_exit_does_not_clear_a_reported_error(tmp_path, capsys):
+    bad = report(CASE.replace("/>", "><error/></testcase>"), errors=1)
+    status, result = compare(tmp_path, capsys, report(CASE), bad, "--exit-codes", "0", "0")
+    assert status == 1
+    assert result["issues"] == {"error": 1, "no_reported_pass": 1, "after_exit_mismatch": 1}
+
+
+def test_native_session_failure_after_passing_tests(tmp_path, capsys, monkeypatch):
+    monkeypatch.delenv("PYTEST_ADDOPTS", raising=False)
+    monkeypatch.delenv("PYTEST_PLUGINS", raising=False)
+    (tmp_path / "test_demo.py").write_text("def test_case(): assert 1 + 1 == 2\n", encoding="utf-8")
+    exits, reports = [], []
+    for label in ("clean", "failed"):
+        if label == "failed":
+            (tmp_path / "conftest.py").write_text(
+                "def pytest_sessionfinish(session, exitstatus):\n    session.exitstatus = 1\n", encoding="utf-8"
+            )
+        xml = tmp_path / f"{label}.xml"
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-m",
+                "pytest",
+                "--disable-plugin-autoload",
+                "-p",
+                "no:cacheprovider",
+                "-q",
+                f"--junitxml={xml}",
+                "test_demo.py",
+            ],
+            cwd=tmp_path,
+            capture_output=True,
+            timeout=30,
+            check=False,
+        )
+        exits.append(str(proc.returncode))
+        reports.append(xml.read_text(encoding="utf-8"))
+    assert exits == ["0", "1"]
+    status, result = compare(tmp_path, capsys, *reports, "--exit-codes", *exits)
+    assert result["before"] == result["after"] == {"reported_pass": 1}
+    assert status == 1 and result["issues"] == {"unsuccessful_after_run": 1}
 
 
 def test_separate_class_and_name_and_bound_private_examples(tmp_path, capsys):

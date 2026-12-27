@@ -87,7 +87,7 @@ def test_current_pilots_never_count_toward_final_breadth(capsys: pytest.CaptureF
     assert main(["--task", "P6", "--json"]) == 0
     expected = json.loads(capsys.readouterr().out)["confirmation"]
     assert expected == dict(
-        distinct_tasks=0, minimum_tasks=2000, benchmarks=[], minimum_benchmarks=4, breadth_met=False
+        distinct_tasks=0, minimum_tasks=2000, benchmarks=[], minimum_benchmarks=4, pending_studies=0, breadth_met=False
     )
     assert main(["--task", "P11"]) == 0
     assert "Final paired tasks 0/2,000" in capsys.readouterr().out
@@ -103,13 +103,17 @@ def _register(tmp_path: Path, suite: str, offset: int, n: int, **overrides: Any)
     def digest(text: str) -> str:
         return hashlib.sha256(text.encode()).hexdigest()
 
-    record = {
+    record: dict[str, Any] = {
         "scope": "muse_publisher_confirmation",
         "benchmark": suite,
         "conditions": ["default", "collection"],
-        "plan_sha256": digest("plan"),
+        "plan_sha256": digest(f"plan-{suite}-{offset}-{n}"),
         "source_sha256": digest("source"),
         "grader_sha256": digest("grader"),
+        "subject_sha256": digest("subject"),
+        "settings_sha256": digest("settings"),
+        "guidance_sha256": digest("guidance"),
+        "exposure_review_sha256": digest("exposure"),
         "records_sha256": digest("records"),
         "pairs": [
             {
@@ -123,6 +127,7 @@ def _register(tmp_path: Path, suite: str, offset: int, n: int, **overrides: Any)
         ],
     }
     path = f"{suite}-{offset}.json"
+    confirmation.ENROLLMENTS[record["plan_sha256"]] = confirmation.enrollment_digest(record)
     body = json.dumps(record)
     (tmp_path / path).write_bytes(body.encode())
     confirmation.REVIEWS[path] = (suite, digest(body))
@@ -131,21 +136,84 @@ def _register(tmp_path: Path, suite: str, offset: int, n: int, **overrides: Any)
 @pytest.fixture
 def receipts(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setattr(confirmation, "REVIEWS", {})
+    monkeypatch.setattr(confirmation, "ENROLLMENTS", {})
     monkeypatch.setattr(confirmation, "ROOT", tmp_path)
     return tmp_path
 
 
-def test_breadth_requires_tasks_and_separate_benchmarks(receipts: Path) -> None:
-    for i in range(4):
+@pytest.mark.parametrize(
+    ("suite", "count", "enough"), [("suite3", 500, True), ("suite3", 499, False), ("suite2", 500, False)]
+)
+def test_breadth_requires_tasks_and_separate_benchmarks(receipts: Path, suite: str, count: int, enough: bool) -> None:
+    for i in range(3):
         _register(receipts, f"suite{i}", i * 500, 500)
+    _register(receipts, suite, 1500, count)
     # All pairs are losses. Counting coverage must never select on outcomes.
     result = confirmation.coverage()
-    assert result["breadth_met"] and result["distinct_tasks"] == 2000
-    _register(receipts, "suite3", 1500, 499)
-    assert not confirmation.coverage()["breadth_met"]
-    del confirmation.REVIEWS["suite3-1500.json"]
-    _register(receipts, "suite2", 1500, 500)
-    assert not confirmation.coverage()["breadth_met"]
+    assert result["breadth_met"] is enough and result["distinct_tasks"] == 1500 + count
+    assert result["pending_studies"] == 0
+
+
+def test_omitting_an_entire_study_blocks_completion_above_the_floor(receipts: Path) -> None:
+    for i in range(5):
+        _register(receipts, f"suite{i}", i * 500, 500)
+    del confirmation.REVIEWS["suite4-2000.json"]
+    result = confirmation.coverage()
+    assert result["distinct_tasks"] == 2000 and len(result["benchmarks"]) == 4
+    assert result["pending_studies"] == 1 and not result["breadth_met"]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "unregistered",
+        "omission",
+        "replacement",
+        "id_swap",
+        "source",
+        "grader",
+        "settings",
+        "guidance",
+        "subject",
+        "exposure_review",
+        "plan",
+    ],
+)
+def test_reviewed_results_must_match_prior_enrollment(receipts: Path, change: str) -> None:
+    _register(receipts, "suite", 0, 3)
+    path = receipts / "suite-0.json"
+    record = json.loads(path.read_bytes())
+    pairs = record["pairs"]
+    if change == "unregistered":
+        confirmation.ENROLLMENTS.clear()
+    elif change == "omission":
+        pairs.pop()
+    elif change == "replacement":
+        pairs[0]["task_sha256"] = "b" * 64
+    elif change == "id_swap":
+        a, b = pairs[:2]
+        a["task_sha256"], b["task_sha256"] = b["task_sha256"], a["task_sha256"]
+    else:
+        record[change + "_sha256"] = "c" * 64
+    raw = json.dumps(record).encode()
+    path.write_bytes(raw)
+    confirmation.REVIEWS[path.name] = ("suite", hashlib.sha256(raw).hexdigest())
+    with pytest.raises(ValueError, match="preregistration"):
+        confirmation.coverage()
+
+
+def test_enrollment_precedes_outcomes_and_ignores_reporting_order(receipts: Path) -> None:
+    _register(receipts, "suite", 0, 3)
+    record = json.loads((receipts / "suite-0.json").read_bytes())
+    expected = confirmation.ENROLLMENTS[record["plan_sha256"]]
+    del record["records_sha256"]
+    for pair in record["pairs"]:
+        del pair["default"], pair["collection"]
+    record["pairs"].reverse()
+    assert confirmation.enrollment_digest(record) == expected
+    record["pairs"].append(record["pairs"][0])
+    with pytest.raises(ValueError, match="Duplicate publisher ID"):
+        confirmation.enrollment_digest(record)
 
 
 @pytest.mark.parametrize(

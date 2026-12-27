@@ -303,6 +303,41 @@ Keep the same output budget in both conditions.
    ties, uncertainty and unresolved work separately. A task count is
    neither an intelligence index nor proof that any guide helps.
 
+#### Register the comparison before inference
+
+Keep development observations in the skill's review history. Use them
+to propose a general change, state what could go wrong and test that
+mechanism independently. Use a fresh population for the next comparison.
+Once a result informs an edit, its tasks cannot confirm that edit.
+
+For each final study, commit the following record **before the first
+request** using [the coverage checker](../tools/_confirmation.py).
+
+1. Prepare a manifest with the canonical `benchmark` and a list named
+   `pairs`. Each entry binds a `publisher_id_sha256` to a `task_sha256`.
+   Specify the canonical encoding in the protocol. Keep the task content
+   hash independent of the suite name, skill and prompt wrapper.
+2. Record SHA-256 digests of the frozen protocol (`plan_sha256`), publisher
+   source (`source_sha256`), native grader (`grader_sha256`), Muse deployment
+   (`subject_sha256`), shared execution settings (`settings_sha256`), assigned
+   skill packages (`guidance_sha256`) and overlap review (`exposure_review_sha256`).
+   Include assignment order, retry policy and decision thresholds in the
+   protocol. Keep machine details and restricted data private.
+3. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
+   checker. Verify the registration in published history before inference.
+   The digest is independent of scores and reporting order.
+4. After native replay, extend the manifest with `records_sha256`, scope
+   `muse_publisher_confirmation`, conditions `["default", "collection"]` and
+   boolean `default` and `collection` outcomes on every pair. Add a separate
+   `REVIEWS` entry for the verified receipt. Run
+   `python tools/report_development_plan.py --task P6 --json`.
+   A missing study blocks completion even after 2,000 other pairs.
+   Missing tasks, substitutions and changed inputs invalidate the comparison.
+
+The checker verifies agreement with the committed selection. Reviewers
+still need to verify chronology, isolation, overlap and scoring against
+the original evidence. A reset or interruption belongs in that evidence.
+
 `python tools/report_development_plan.py --task P6 --json` reports
 reviewed coverage. Both P6 and P11 require that minimum. The check reads
 only [registered receipts](../tools/_confirmation.py). No pilot, plan

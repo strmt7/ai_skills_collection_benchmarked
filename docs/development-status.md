@@ -27,12 +27,15 @@ seen before. Keep the guide experimental. Avoid further tuning on either year.
 
 All 140 pairs are development evidence. None counts toward the
 [final benchmark requirement](muse-benchmarks.md#final-benchmark-coverage).
-Next qualify a multi-file edit against independent publisher tests.
-The [SWE-bench Multilingual check](../artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md)
-reserved 27 repositories and pinned 300 platform manifests. Start with
-development repositories. Verify actual image identity, unchanged and
-reference runs, and parsed test results before model trials. Report new
-skips and the 26 tasks lacking regression cases separately. Measure direct
+The [SWE-bench Multilingual controls](../artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md#can-a-real-repair-be-graded)
+reserved 27 repositories. One of three development environments reproduced
+the expected failure and passed every test after the publisher repair.
+Keep the other two on hold. Next verify submission handling on the clean
+environment. Expose only the original issue and base checkout, keep tests,
+references and grading logs outside the model session, and check replay
+from an independently restored tree. Freeze the task set and conditions
+before inference. Report new skips and the 26 tasks lacking regression
+cases separately. Measure direct
 delivery separately from discovery and evaluate repeatability on fresh
 task families. Earlier deployments below cannot serve as Muse baselines.
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)

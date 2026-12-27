@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "d2b699873e4d6d01b70bf729f61dcf5c2912067b",
+  "source_records": [
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "5fbdc045b5791770acb06345ac4b272d137a1f0881962f46ec3253557b1d167f"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "17b11b85980bd09e09d0da7067c05b12e24e269e46b7f514ce3d08465c40bb78"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "fd766c69c4696f75ed0ad00f7b3cd6c9bb30d3617cf90aff9e0f4ab80a0f4ff8"
+    },
+    {
+      "path": "tools/report_development_plan.py",
+      "sha256": "f09eca4f5e2eaf829bcd6480ebc9c26d6d6024d3ec63db9d080db52160fce3da"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Check final study populations independently of model outcomes. No studies enrolled or scored.",
+  "checks": [
+    "Reproduced admission of shortened or substituted task lists with an updated result digest before the change. Verified rejection against a separate prospective commitment after the change.",
+    "Verified that changing source, grader, subject, settings, guidance, plan or exposure review invalidates the comparison. Omission of a whole enrolled study blocks completion above the task and suite minimums.",
+    "Confirmed identical enrollment commitments without outcomes or in reversed reporting order. Counted all losses toward coverage. Chronology, replay and exposure still require independent review.",
+    "736 focused tests passed on Windows with two POSIX-only skips. All 738 passed on Linux. Eight type-check configurations covered 571 source files."
+  ]
+}

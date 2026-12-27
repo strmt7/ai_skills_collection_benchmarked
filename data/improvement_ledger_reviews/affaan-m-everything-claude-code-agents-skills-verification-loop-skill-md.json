@@ -19,7 +19,7 @@
         },
         {
           "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
-          "sha256": "8101b9cc582bf1038bf03d6c985b978fe15a991e4b98095e1b9437fc7546d6f2"
+          "sha256": "7975ae3805135d64c37785f11192e4bbdf949c1af3965465362d957c7fb8ce0f"
         },
         {
           "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
@@ -40,10 +40,18 @@
         {
           "path": "artifacts/research/2026-12-26/testing-guidance/controls.json",
           "sha256": "c637ef5a938a0a595273f6392163efc51aa6de74fb735792e3885216a4b4353b"
+        },
+        {
+          "path": "artifacts/research/2026-12-27/testing-sensitivity/controls.json",
+          "sha256": "0ab5438b99c1b3b5bc40be22a5d6b1f5b2dd72eb3453f718c0b796d25c5984b0"
+        },
+        {
+          "path": "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+          "sha256": "bf056ad9e768f28bd33c11aa37994ab1f82c533a9061785753c158ea3e42ab6e"
         }
       ],
       "status": "complete",
-      "disposition": "Check the caller and any delegated runtime separately. Verify automatic cleanup and the absence of partial results after interruption."
+      "disposition": "Distinguish setup, case results and process exits, including failures hidden by cleanup. Compare reported identities and real pytest statuses when available. Check delegated work and cleanup independently."
     },
     "evaluation": {
       "status": "in_progress",
@@ -53,7 +61,7 @@
           "sha256": "33bdc2ea22478f859527fd7e3c27fc1edc360cdc509ded4e903957ed4fb8147b"
         }
       ],
-      "disposition": "The two SkillsBench runs use the same public task. Keep instruction delivery, functional checks and evidence of transfer separate."
+      "disposition": "The two SkillsBench runs use the same public task. Keep instruction delivery, functional checks and evidence of transfer separate. The new process checks have component evidence only."
     }
   }
 }

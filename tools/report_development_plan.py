@@ -225,7 +225,8 @@ def main(argv: list[str] | None = None) -> int:
         if breadth := report.get("confirmation"):
             print(
                 f"Final paired tasks {breadth['distinct_tasks']:,}/{breadth['minimum_tasks']:,} · "
-                f"publisher benchmarks {len(breadth['benchmarks'])}/{breadth['minimum_benchmarks']}"
+                f"publisher benchmarks {len(breadth['benchmarks'])}/{breadth['minimum_benchmarks']} · "
+                f"pending studies {breadth['pending_studies']}"
             )
         for task in report["tasks"]:
             print(f"{task['id']}  {task['status']}  {task['title']}")

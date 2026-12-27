@@ -20,3 +20,6 @@ associated with the exact historical revisions it tested.
 
 The 26 December 2026 revision adds a local pytest JUnit inventory comparison
 and distinguishes case retention, native runner status and delivery evidence.
+
+The 27 December 2026 revision reconciles supplied pytest exit codes
+with report outcomes and separates setup, selected cases and command status.

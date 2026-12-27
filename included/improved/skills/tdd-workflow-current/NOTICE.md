@@ -9,3 +9,7 @@ and cleanup. Independent agent-effectiveness evidence is pending.
 The 26 December 2026 revision separates writing tests for existing behavior
 from changing production code. It explains how to verify the real component
 and distinguish an ineffective assertion from an input that misses the fault.
+
+The 27 December 2026 revision traces the test body through its real
+dependency to the assertion. It distinguishes a missed call, an input
+that hides a defect and an assertion that ignores the changed result.

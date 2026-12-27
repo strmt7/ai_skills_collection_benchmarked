@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "scope": "Component controls for testing guidance. No model evaluation.",
+  "model_invocations": 0,
+  "python": "3.14.11",
+  "pytest": "9.2.0",
+  "platform": "win32",
+  "sources": [
+    {
+      "url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "9107287403990cade61b652de7bcbaba68d5afb977cf775058903e8ef9e58021"
+    },
+    {
+      "url": "https://docs.pytest.org/en/stable/reference/reference.html",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "0e23b5208f40921404887ca7c188610d5b95acebc3452f18852d4a72829142f7"
+    },
+    {
+      "url": "https://testing.googleblog.com/2024/02/increase-test-fidelity-by-avoiding-mocks.html",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "f9315ba1b0e1075d5e84ec345a8cd053aaa4f634787bf46fb8ca441639ad0f49"
+    },
+    {
+      "url": "https://testing.googleblog.com/2013/03/testing-on-toilet-testing-state-vs.html",
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_result_sha256": "d390ab37079b7be90c6dcf7ab6148a92fc4b5f782fbd16752a4c4d592b4b00f7"
+    }
+  ],
+  "checks": [
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+      "sha256": "bf056ad9e768f28bd33c11aa37994ab1f82c533a9061785753c158ea3e42ab6e"
+    },
+    {
+      "path": "tests/test_pytest_inventory_skill.py",
+      "sha256": "98b7efe6e3d7d7d664b6c434c7539f8fe6064f7a7e3fb946551766fbe1fbea0f"
+    },
+    {
+      "path": "tests/test_tdd_red_phase_controls.py",
+      "sha256": "68064706f4f08e68d1b0f1ff473d247447a13716405b23663c04d35bb3dc514d"
+    }
+  ],
+  "pytest_sessions": [
+    {
+      "scenario": "pytest_sessionfinish",
+      "pytest_exits": [
+        0,
+        1
+      ],
+      "passes_per_report": 1,
+      "report_only": "retained",
+      "with_exit_codes": "review"
+    },
+    {
+      "scenario": "max_warnings_zero",
+      "pytest_exits": [
+        0,
+        6
+      ],
+      "passes_per_report": 1,
+      "report_only": "retained",
+      "with_exit_codes": "review"
+    }
+  ]
+}

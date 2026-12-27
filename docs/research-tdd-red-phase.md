@@ -23,3 +23,33 @@ It distinguishes setup failures, skips and unavailable baselines from evidence
 of a reproduced defect. The original mirror and the earlier Jest-focused repair
 remain unchanged. This component control tests the distinction, not whether an
 agent follows the skill or performs better on a coding task.
+
+## Can a passing test distinguish a wrong result?
+
+In the [test-writing pilot](../artifacts/research/2026-12-26/testeval-feedback/calls.json),
+no passing final test had an observed test-body call to the supplied
+method. A missing observation alone cannot identify the cause. The new
+guide asks the author to trace the call, compare observable results and
+check what the assertion would catch.
+
+The sort control in the same pytest file reverses only the real operation.
+A substitute bypasses that operation. Equal inputs mask the change.
+A length check misses the difference even with distinct inputs.
+Checking order on distinct inputs catches it. The example uses a call
+trace for diagnosis and visible state for correctness, consistent with
+Google's guidance on [test fidelity](https://testing.googleblog.com/2024/02/increase-test-fidelity-by-avoiding-mocks.html)
+and [state verification](https://testing.googleblog.com/2013/03/testing-on-toilet-testing-state-vs.html).
+
+## Did the whole command succeed?
+
+The [verification guide](../included/improved/skills/verification-loop-shell-status/SKILL.md)
+can compare pytest exits alongside JUnit reports. In two
+[local controls](../artifacts/research/2026-12-27/testing-sensitivity/controls.json)
+both reports showed a single passing case. A
+[`pytest_sessionfinish` hook](https://docs.pytest.org/en/stable/reference/reference.html#pytest.hookspec.pytest_sessionfinish)
+set the second exit to 1 in one pair. In the other, adding a warning
+under `--max-warnings=0` produced exit 6 on pytest 9.2.0. Report-only
+checks retained both inventories. Supplying the exits flagged both runs.
+The [regression tests](../tests/test_pytest_inventory_skill.py) also cover
+an expected failing baseline and a zero exit hiding a reported error.
+These controls provide no estimate of the effect on Muse.

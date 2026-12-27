@@ -5,6 +5,36 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
+import pytest
+
+
+@pytest.mark.parametrize(
+    ("use_real_sort", "values", "check_order", "called", "changed", "detected"),
+    [
+        (False, [2, 1], True, False, False, False),
+        (True, [1, 1], True, True, False, False),
+        (True, [2, 1], False, True, True, False),
+        (True, [2, 1], True, True, True, True),
+    ],
+)
+def test_sensitivity_to_reversing_an_in_place_sort(use_real_sort, values, check_order, called, changed, detected):
+    """Keep the input and oracle fixed while reversing only the real call's ordering."""
+    outputs = []
+    calls = []
+    for reverse in (False, True):
+        actual = values.copy()
+        if use_real_sort:
+            calls.append(reverse)
+            actual.sort(reverse=reverse)
+        else:
+            actual[:] = sorted(values)
+        outputs.append(actual)
+    expected = [1, 1] if values == [1, 1] else [1, 2]
+    passed = [result == expected if check_order else len(result) == len(expected) for result in outputs]
+    assert calls == ([False, True] if called else [])
+    assert (outputs[0] != outputs[1]) is changed
+    assert passed == [True, not detected]
+
 
 def test_pytest_exit_status_requires_case_level_interpretation(tmp_path):
     (tmp_path / "pytest.ini").write_text("[pytest]\n", encoding="utf-8")

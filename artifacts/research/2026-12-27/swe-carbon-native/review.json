@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "d2b699873e4d6d01b70bf729f61dcf5c2912067b",
+  "source_records": [
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+      "sha256": "b0733be7a34d372f4c47e2e722ff27de97594476dfef55d0af7c1e782494c3c4"
+    },
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/carbon-controls.json",
+      "sha256": "565b4f55286c543e2a0ee52e099e6b871a21c44a2581a714749ed466f2145c8e"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "47ba46d3ea824a0a39d034ad75232d0d90012735ccb0eb56e9ba0cd1bad744e0"
+    },
+    {
+      "path": "docs/recognized-skill-benchmarks.md",
+      "sha256": "154da9db6de727d82ed38243192146466377fa27d26dd26314f9910dfb5520d4"
+    },
+    {
+      "path": "tests/test_swebench_controls.py",
+      "sha256": "afce62dfcd2807313a24d3a7b9f800c2627a6d7055a1909e732017af54a13401"
+    },
+    {
+      "path": "tools/_swebench_controls.py",
+      "sha256": "1fab94adcac13afaf1024957f9cb0250306cf65bd8661a0b2e4d8cacf85350e7"
+    },
+    {
+      "path": "tools/qualify_swebench_multilingual.py",
+      "sha256": "fa53b42a12b326f5a90b20d56fa07d55f9e52566b5409468c9301ee66581831f"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Unchanged and publisher-patch controls on three SWE-bench Multilingual development tasks. No model predictions or holdout executions.",
+  "checks": [
+    "Verified the immutable inputs and separate container runs against publisher grading. Repeated all three comparisons with identical reported outcomes, per-case status digests and holds, then replayed the documented command for 3005.",
+    "The reference passed all 35 tests on 3005. Kept 3041 on hold for an extra failing case despite native resolution, and 2813 for incomplete offline setup and reference failure.",
+    "Checked owned job exits, cleanup and absence of containers with this checkout's label. Raw logs and engine identity remain private.",
+    "736 focused tests passed on Windows with two POSIX-only skips. All 738 passed on Linux. Eight type-check configurations covered 571 source files."
+  ]
+}

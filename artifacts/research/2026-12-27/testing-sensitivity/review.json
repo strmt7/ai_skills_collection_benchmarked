@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "d2b699873e4d6d01b70bf729f61dcf5c2912067b",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/testing-sensitivity/controls.json",
+      "sha256": "0ab5438b99c1b3b5bc40be22a5d6b1f5b2dd72eb3453f718c0b796d25c5984b0"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "00e50a70692e9d8903667c9bc9f542b8644eba1aaf68788cf48e7963a32e4ca6"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "e224a18c57c45935e182b1ea1f5c676fa063f782d641b85b59713530bbd1f0f9"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+      "sha256": "c697bf052a54ea0488e6495bcb47bb8f86eaf2c1cc5bd338e47f49c007fd1fc3"
+    },
+    {
+      "path": "docs/research-tdd-red-phase.md",
+      "sha256": "fcd3ed369da0aa371837cd4e017ac03ba2d3cb24b071ad47100aff75f1da5175"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
+      "sha256": "fd05d89d5618275cbe3f6a406901d571eb828ef2bdcd7896244d90735085cca1"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "sha256": "5ff5603df8eb42f4ce9481c2ab00169e7ab3fcd30f680058b4a626b936e89635"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/NOTICE.md",
+      "sha256": "d5ead3ba33a4cabed8b77fc345f0814d53e34da0440b16b78d1ec980fca64a78"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
+      "sha256": "7975ae3805135d64c37785f11192e4bbdf949c1af3965465362d957c7fb8ce0f"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+      "sha256": "bf056ad9e768f28bd33c11aa37994ab1f82c533a9061785753c158ea3e42ab6e"
+    },
+    {
+      "path": "tests/test_pytest_inventory_skill.py",
+      "sha256": "98b7efe6e3d7d7d664b6c434c7539f8fe6064f7a7e3fb946551766fbe1fbea0f"
+    },
+    {
+      "path": "tests/test_tdd_red_phase_controls.py",
+      "sha256": "68064706f4f08e68d1b0f1ff473d247447a13716405b23663c04d35bb3dc514d"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Experimental TDD and verification guidance and a portable pytest report comparison. Component evidence only. No model efficacy or transfer claims.",
+  "checks": [
+    "Exercised missed calls, insensitive inputs and missed differences in visible results under the same change to the sort behavior.",
+    "Reproduced exits 1 and 6 after clean JUnit reports with a session hook and a warning budget. Reconciled recoverable failures, interrupted baselines and error reports with process statuses.",
+    "Verified the four primary source captures, the two revised packages and unchanged source mirrors. Prior model observations refer to earlier revisions.",
+    "736 focused tests passed on Windows with two POSIX-only skips. All 738 passed on Linux. Eight type-check configurations covered 571 source files."
+  ]
+}

@@ -16,10 +16,11 @@ from the contract or an independent example.
 
 ## Writing tests only
 
-Call the supplied implementation through its real import or fixture.
-Keep production code intact. A replacement hidden in the test can pass
-even when the component is broken. Mock only dependencies outside the
-behavior being tested.
+Keep production code intact. Trace one input from the test body through
+the public call to the assertion. Verify the import, fixture and instance
+actually used. A helper can construct the right object yet return an
+answer from a stub. A call during setup can leave the test body exercising
+nothing. Replace only dependencies outside the behavior being tested.
 
 Check how the runner collects and invokes the test. Start with one
 complete case. Assert the returned value, error or visible state change
@@ -28,11 +29,21 @@ the caller's object after the call. For a rejected operation, also check
 what must remain unchanged.
 
 Run the case against the unchanged component when possible. A passing
-regression test can be correct here. If practical, keep the test fixed
-and perturb one behavior in a disposable copy. Confirm the intended
-assertion fails, then rerun the original. If the test still passes, check
-which implementation ran, whether the input exposes the fault and what
-the assertion observes. Report any conflict between code and contract.
+test can be correct here. Check sensitivity in a disposable copy when
+practical. Keep the test fixed and change one relevant behavior.
+Confirm the intended assertion fails, then rerun the original.
+
+If the test stays green, distinguish three causes before adding cases.
+
+- **Call missed.** Check the selected test, fixture binding and early
+  returns. Use a temporary trace when needed.
+- **Result unchanged.** Find an input that distinguishes the competing
+  behaviors. Check whether a transformation masks the difference.
+- **Result changed.** Follow the actual value into the assertion. Check
+  the observable effect or returned data. Assert call counts only when
+  the interaction itself is required.
+
+Report conflicts between implementation and contract.
 
 Deliver exactly the requested format. With no runner, trace the call by
 hand and leave execution unclaimed.
@@ -43,9 +54,10 @@ hand and leave execution unclaimed.
    failing assertion or diagnostic at the intended call. Resolve unrelated
    setup, collection and teardown errors separately. If the API is missing,
    demonstrate the behavioral failure once the call is possible.
-2. Make the smallest change that satisfies the case. Repeat the same
-   command, inputs and assertions. If the test was wrong, correct it and
-   reestablish the baseline where possible.
+2. Locate where behavior first diverges. Check a neighboring input that
+   must keep working. Fix the cause and repeat the same command, inputs
+   and assertions. If the test was wrong, correct it and reestablish
+   the baseline where possible.
 3. Refactor with passing checks. Exercise affected callers, run required
    gates and report failures, skips and gaps in coverage.
 

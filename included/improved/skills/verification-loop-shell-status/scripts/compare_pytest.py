@@ -64,7 +64,7 @@ def inventory(path: Path) -> Cases:
     return cases
 
 
-def compare(before: Cases, after: Cases, limit: int) -> dict[str, object]:
+def compare(before: Cases, after: Cases, limit: int, exit_codes: tuple[int, int] | None = None) -> dict[str, object]:
     """Surface reductions in scope separately from failures in the second run."""
     issues: Counter[str] = Counter()
     examples: list[dict[str, object]] = []
@@ -84,8 +84,18 @@ def compare(before: Cases, after: Cases, limit: int) -> dict[str, object]:
             examples.append({"case": label, "before": previous, "after": current})
     if PASS not in after.values():
         issues["no_reported_pass"] = 1
+    if exit_codes is not None:
+        # A red baseline can be expected. An interrupted or contradictory one needs review.
+        has_failures = any(outcome in {"error", "failure"} for outcome in before.values())
+        if exit_codes[0] != int(has_failures):
+            issues["baseline_exit_mismatch"] = 1
+        if exit_codes[1] != 0:
+            issues["unsuccessful_after_run"] = 1
+        elif issues["failure"] or issues["error"]:
+            issues["after_exit_mismatch"] = 1
     return {
         "status": "review" if issues else "retained",
+        "exit_codes": exit_codes,
         "before": Counter(before.values()),
         "after": Counter(after.values()),
         "added": len(after.keys() - before.keys()),
@@ -99,6 +109,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     parser.add_argument(
+        "--exit-codes",
+        nargs=2,
+        type=int,
+        metavar=("BEFORE", "AFTER"),
+        help="Also check both pytest process exits. Omit for report-only comparison.",
+    )
+    parser.add_argument(
         "--show-cases", type=int, default=0, help="Include up to 100 local case IDs. May reveal test data."
     )
     return parser
@@ -110,7 +127,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"status": "invalid", "error": "Choose a case limit from 0 to 100"}))
         return 2
     try:
-        result = compare(inventory(args.before), inventory(args.after), args.show_cases)
+        codes = (args.exit_codes[0], args.exit_codes[1]) if args.exit_codes else None
+        result = compare(inventory(args.before), inventory(args.after), args.show_cases, codes)
     except (OSError, ValueError, LookupError, DefusedXmlException, ParseError):
         print(
             json.dumps({"status": "invalid", "error": "Check the paths, sizes, case identities and pytest XML format"})

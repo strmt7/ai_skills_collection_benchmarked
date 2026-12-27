@@ -98,14 +98,14 @@
       "original_path": "included/improved/skills/verification-loop-shell-status/provenance/original-SKILL.md",
       "original_raw_sha256": "6d4a399d856207297168cc03f3f8c90d4085ff14566bb928af3c97d9a31f2650",
       "overlay_path": "included/improved/skills/verification-loop-shell-status",
-      "overlay_sha256": "8101b9cc582bf1038bf03d6c985b978fe15a991e4b98095e1b9437fc7546d6f2",
+      "overlay_sha256": "7975ae3805135d64c37785f11192e4bbdf949c1af3965465362d957c7fb8ce0f",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        "NOTICE.md": "2334f3d03916b0a7b12221b09f90b77d3eb16525b67e2e7cbbb085260b1913f4",
-        "SKILL.md": "8101b9cc582bf1038bf03d6c985b978fe15a991e4b98095e1b9437fc7546d6f2",
+        "NOTICE.md": "d5ead3ba33a4cabed8b77fc345f0814d53e34da0440b16b78d1ec980fca64a78",
+        "SKILL.md": "7975ae3805135d64c37785f11192e4bbdf949c1af3965465362d957c7fb8ce0f",
         "provenance/original-SKILL.md": "6d4a399d856207297168cc03f3f8c90d4085ff14566bb928af3c97d9a31f2650",
         "references/native-command-status.md": "d6caac29bb75db8e51ac771cf2e45cdce48e530837cb7bc4bf12574af9533ef7",
-        "scripts/compare_pytest.py": "08d71b5f83f8b639496a84d9eab51cd5ba2a4c68eb498fb30bebd87cfed8c0d2"
+        "scripts/compare_pytest.py": "bf056ad9e768f28bd33c11aa37994ab1f82c533a9061785753c158ea3e42ab6e"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md",
@@ -581,11 +581,11 @@
       "original_path": "included/improved/skills/tdd-workflow-current/provenance/original-SKILL.md",
       "original_raw_sha256": "e9507695657b05f26dd62127f1d6ff58e4015d624df65dd4d7e07f6470317393",
       "overlay_path": "included/improved/skills/tdd-workflow-current",
-      "overlay_sha256": "bd0af849cdd53d27a0f1c82d6c79206510a29bd0f474fed67bcc206dbe33f666",
+      "overlay_sha256": "5ff5603df8eb42f4ce9481c2ab00169e7ab3fcd30f680058b4a626b936e89635",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        "NOTICE.md": "6b548114bc31c2aea0ea075732c1681da5a767298b8ed020706de5c48e012617",
-        "SKILL.md": "bd0af849cdd53d27a0f1c82d6c79206510a29bd0f474fed67bcc206dbe33f666",
+        "NOTICE.md": "fd05d89d5618275cbe3f6a406901d571eb828ef2bdcd7896244d90735085cca1",
+        "SKILL.md": "5ff5603df8eb42f4ce9481c2ab00169e7ab3fcd30f680058b4a626b936e89635",
         "provenance/original-SKILL.md": "e9507695657b05f26dd62127f1d6ff58e4015d624df65dd4d7e07f6470317393"
       },
       "performance_status": "unbenchmarked",

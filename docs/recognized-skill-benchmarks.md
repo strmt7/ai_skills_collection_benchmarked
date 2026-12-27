@@ -8,7 +8,7 @@ Start with the results for the kind of work you want to measure.
 | Test generation | [TestEval](#testeval-for-python-test-generation) | Two public cohorts and [one revision opportunity](testeval-reference-feedback.md) |
 | Project tasks | [SkillsBench](research-skillsbench-native.md) | One exposed task with the publisher verifier |
 | Repository changes | [SWE-Skills-Bench](#swe-skills-bench-and-its-public-results) | Frozen cohort and execution prerequisites |
-| Multilingual patches | [SWE-bench Multilingual](../artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md) | 300 task specifications, native grading controls and repository holdouts |
+| Multilingual patches | [SWE-bench Multilingual](../artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md) | 300 specifications, 27 reserved repositories, three native repair controls with two environments held |
 
 A registered adapter or a successful reference control alone does not
 establish an improvement in agent performance.

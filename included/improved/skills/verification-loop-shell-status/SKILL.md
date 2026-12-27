@@ -35,20 +35,31 @@ Compare case identities and outcomes. A new passing test can hide a lost
 regression in the totals. Separate assertion failures from setup errors,
 timeouts, skips and work never started.
 
+Check three things independently. Did setup finish? Did the intended
+cases pass? Did the test process and the whole command succeed?
+A later cleanup step can return success after a failure. A passing
+subset can omit a failing case. Reproduce unrelated failures on the
+unchanged revision and report them separately.
+
 For two single-suite pytest JUnit reports from the same scope, optionally
 run [the report comparison](scripts/compare_pytest.py) from this skill's
 directory. Use an isolated environment with Python 3.11+ and defusedxml,
 or let uv resolve the inline dependency.
 
 ```sh
-uv run --no-project --script scripts/compare_pytest.py before.xml after.xml
+uv run --no-project --script scripts/compare_pytest.py before.xml after.xml --exit-codes "$before" "$after"
 ```
 
-Exit 1 requests review of missing cases, failures, errors, changed skips
-or no reported pass. Exit 2 means invalid or unsupported input, including
+Use the two observed pytest exits. A failing baseline with matching
+failures in its report can recover. A nonzero final exit needs review
+even if all cases passed. Without `--exit-codes`, only the reports
+are compared. Never fill in missing statuses.
+
+Exit 1 requests review of missing cases, failures, errors, changed skips,
+no reported pass or a process status issue. Exit 2 means invalid or unsupported input, including
 duplicate identities or reports over 16 MiB. Exit 0 means the inventory
-check passed. Inspect unchanged skips, renamed cases and native runner
-status separately. A non-strict unexpected pass can look like a pass in
+check passed. Inspect unchanged skips and renamed cases separately.
+A non-strict unexpected pass can look like a pass in
 XML. Case names can contain private inputs. Use `--show-cases 5` only locally.
 
 ## Match the environment to the claim

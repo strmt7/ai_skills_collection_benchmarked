@@ -8459,7 +8459,16 @@
         "sha256": "cfacd5da74d436af573d0f55715829482ec9778e7480f449e0071ec81f655c91"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+        "docs/development-status.md",
+        "included/improved/skills/tdd-workflow-current/NOTICE.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/NOTICE.md",
+        "included/improved/skills/verification-loop-shell-status/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+        "tests/test_pytest_inventory_skill.py"
       ]
     },
     {
@@ -8591,6 +8600,37 @@
         "docs/muse-benchmarks.md",
         "tests/test_muse_aime_isolation.py",
         "tools/audit_muse_isolation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/swe-multilingual-controls/review.json",
+        "sha256": "c1f25f65f94b623c1d49cfc7b5a4a9c4140103e1ba3ff4c327b0d19a1e2fe018"
+      },
+      "superseded_sources": [
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+        "docs/recognized-skill-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-replay/review.json",
+        "sha256": "d667039161bd13b04b7f82efe161e053d1046b072f7641909430730d031e0ad4"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/publisher-confirmation/review.json",
+        "sha256": "c0516ebb28b382cbb4a7c3730377ef72224dbda898c5b42201abaccda612e9dd"
+      },
+      "superseded_sources": [
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py",
+        "tools/report_development_plan.py"
       ]
     }
   ]

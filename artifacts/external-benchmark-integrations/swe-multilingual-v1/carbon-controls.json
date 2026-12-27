@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "scope": "publisher_development_controls",
+  "model_invocations": 0,
+  "cases": {
+    "briannesbitt__carbon-3005": {
+      "inputs": {
+        "base_commit": "640940f4a9303e458fc29341821395460f32b3b5",
+        "evaluation_sha256": "83fd7bb7e1786251bfd5d58989eba395932967f852d9fe4175622afb25f67818",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.briannesbitt_1776_carbon-3005@sha256:e9fd8435d25cf8cc3e0366777a15002a79b66794e46d7cb155eab525304900e0",
+        "multiple_file_headers": 5,
+        "pass_to_pass": 34,
+        "reference_sha256": "523e35711d9e1cacaa210689a09ffa36c2d843e3758c0b9d6c1df6fb160bed21",
+        "task_sha256": "58ddf2349959c3383a4d87af883872d4064df3075f228cc2cf696ef6e5f0724c",
+        "test_files": 2,
+        "test_patch_sha256": "01b2078632f23f2b76b4dd5c949cdba4cf9b868a9e5e9228b9eb4e60c8eb2c49",
+        "tests_sha256": "7bddb454198e92dfb66ac9dae54fee30c8d94e92cb86d1e9a2652b746b12d012"
+      },
+      "observed": {
+        "unchanged": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 35,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 34
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "faddf891578ca6aeeb25f96a15f2fc022f272bfee9cd2c9cc243bc18d050dd78"
+        },
+        "reference": {
+          "resolved": true,
+          "test_exit": 0,
+          "executed": 35,
+          "statuses": {
+            "PASSED": 35
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "f99bc975c052c9185a0129dd4c0080c22642baa4d10e2c70752cb99eb69f9857"
+        },
+        "holds": []
+      }
+    },
+    "briannesbitt__carbon-3041": {
+      "inputs": {
+        "base_commit": "b3d0d94a1aab70d5580742659ae45177cec5ebcb",
+        "evaluation_sha256": "5082d4cbe208737a999a3e2f68c9fa81bd62c34dcd551fed47e60372e79c620d",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.briannesbitt_1776_carbon-3041@sha256:fe85ba37a8472cc8c22640a1c1c19f66241318b332b70d0afcc94ba0b191c03f",
+        "multiple_file_headers": 2,
+        "pass_to_pass": 65,
+        "reference_sha256": "e6ecd6c43a443c3b10ef1c753c185face9e24c75c0c08821e04c0bffa6f6708e",
+        "task_sha256": "bec9bc2ba6306142c0863aa546131d81edf1704f83c1aa80e9d5d822916b3a90",
+        "test_files": 1,
+        "test_patch_sha256": "47d366e8d28b1c4087a6734ffc07e5154cf9e5a2a2bd7940ca57a75c8abc1234",
+        "tests_sha256": "92434b9e57f2cbdc2514e6160355569617105a5d8b3e06ab64f1fc162935d70b"
+      },
+      "observed": {
+        "unchanged": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 67,
+          "statuses": {
+            "FAILED": 2,
+            "PASSED": 65
+          },
+          "extra_cases": 1,
+          "extra_nonpasses": 1,
+          "case_status_sha256": "a258b8905636c085c00de43c37de1eafca30c532c981035591e754b252e0fa5b"
+        },
+        "reference": {
+          "resolved": true,
+          "test_exit": 1,
+          "executed": 67,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 66
+          },
+          "extra_cases": 1,
+          "extra_nonpasses": 1,
+          "case_status_sha256": "e1a69917d6bb79b4e68f97bb899b7564599467fcc228aa894b1cdabbe8532851"
+        },
+        "holds": [
+          "unexpected_unchanged_outcome",
+          "reference_not_clean"
+        ]
+      }
+    },
+    "briannesbitt__carbon-2813": {
+      "inputs": {
+        "base_commit": "8c019924327fe0251294adb61543981e3d27652c",
+        "evaluation_sha256": "31fa7952bcfc1637670d44f60a9a1a7515d467340a163252c9f7364e21a22cd9",
+        "fail_to_pass": 1,
+        "image": "swebench/sweb.eval.x86_64.briannesbitt_1776_carbon-2813@sha256:a8cdcf7350ecbd31d2a37e9680c5882e9ba969db75b67ab138648087564572dc",
+        "multiple_file_headers": 3,
+        "pass_to_pass": 3,
+        "reference_sha256": "2f8ea8a42f3ce1e9cac0fa758792816d1985b8bc9304eaab3a57b78e8b1dce79",
+        "task_sha256": "d88d8a20d23a5c00990c37b2365079d43e8e750e8c7a59fbe09e42318a452c0d",
+        "test_files": 1,
+        "test_patch_sha256": "6edd5d7f88584a79523b2b7072ce8982895439d7ea30773b7c44935c156e2c8c",
+        "tests_sha256": "bb5855868b9894bb5fb4b17734d5655df6d14ca0705188c6cc8534a6fe46f59d"
+      },
+      "observed": {
+        "unchanged": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 4,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 3
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "d08662aa2b92b7b821aa0f86d9ec3c70b82dcf72577e54133a5743be35d0535b"
+        },
+        "reference": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 4,
+          "statuses": {
+            "FAILED": 2,
+            "PASSED": 2
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "656669a57792a22a0543915ed3b2a1b97800c5797b6a698d5339a5ba3c4143ff"
+        },
+        "holds": [
+          "dependency_setup_requires_verification",
+          "reference_not_clean"
+        ]
+      }
+    }
+  }
+}

@@ -3,7 +3,9 @@
 Can the current SWE-bench harness read the full test split, and what
 does it count as a fix? We checked the [original 300 tasks](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual/tree/846e647b9f33c0b51b739d005d13d85493c9af09)
 with [SWE-bench 5.0.2](https://pypi.org/project/swebench/5.0.2/).
-This check ran no model, task script, container or repository test.
+The full-split check uses metadata and the publisher's grader. A separate
+[execution check](#can-a-real-repair-be-graded) ran three development tasks
+in containers. Neither check ran a model.
 
 ## What we verified
 
@@ -17,8 +19,8 @@ This check ran no model, task script, container or repository test.
   and 10,207 expected to stay passing. **26 tasks lack the second kind.**
   A resolution on those tasks provides limited evidence about regressions.
 - All 300 container references use the mutable `:latest` tag. We recorded
-  the [300 Linux/AMD64 manifests](linux-amd64.txt) separately. Their
-  availability and execution still need verification.
+  the [300 Linux/AMD64 manifests](linux-amd64.txt) separately. The other
+  297 environments still need execution checks.
 
 We fed synthetic test statuses for the actual case names into the native
 grader, downstream of log parsing. All 1,748 controls reproduced the
@@ -51,6 +53,53 @@ test outcome or model prediction enters the allocation.
 We counted diff headers for context after assigning the groups. Multiple
 headers do not prove every correct solution needs multiple edits. Public
 tasks may be familiar to a model even when held out here.
+
+## Can a real repair be graded?
+
+Among development tasks with regression cases, the smallest reported
+Linux/AMD64 image belonged to Carbon. We took every such Carbon task
+whose publisher patch had multiple file headers, ordered by Docker Hub
+platform size then task ID. All three remain development tasks.
+
+Each row compares a fresh unchanged checkout with a separate checkout
+using the publisher's repair. Both receive the original evaluation script.
+The [recorded controls](carbon-controls.json) include the native verdict,
+test command exit, and a digest of every parsed case and outcome.
+
+| Carbon issue | Unchanged passes | Reference passes | Native reference verdict | Environment decision |
+|---|---:|---:|---|---|
+| 3005 | 34/35 | 35/35 | Resolved | Ready for a submission check |
+| 3041 | 65/67 | 66/67 | Resolved | Hold. One additional test failed in both runs. |
+| 2813 | 3/4 | 2/4 | Unresolved | Hold. Dependency setup failed offline. |
+
+For 3041 the extra case compared dates in 2024 and 2026. All 66 named
+cases passed after repair, but the command still exited 1. For 2813
+Composer could not update offline and the reference needed `psr/clock`,
+absent from the lock file. Preserve these results when investigating
+the environments. Do not remove tests or count setup failures as model losses.
+
+### Replay one pair of controls
+
+Use the dataset below, a Windows host and a local Linux/AMD64 Docker
+engine. Provision the exact platform digest from the row's `inputs.image`
+under `docker.io/`. Save the raw platform manifest bytes from
+`docker buildx imagetools inspect --raw` without shell re-encoding.
+Verify their SHA-256 against the digest. Set `$runtime` to a private
+[runtime declaration](../../../docs/native-benchmark-controller.md)
+with `schema_version` 1, absolute `docker_cli` and `image_manifest` paths,
+`docker_cli_sha256`, local named pipe `endpoint`, `engine_id` and the
+full digest-pinned `image_reference`. Use a new private directory each time.
+
+```powershell
+$task = 'briannesbitt__carbon-3005'
+$out = ".venv/research/$task-$([guid]::NewGuid())"
+uv run --no-project --python 3.14.11 --no-build --with swebench==5.0.2 python -X utf8 -B tools/qualify_swebench_multilingual.py --task $task --parquet $dataset --runtime $runtime --output $out --check --json
+```
+
+The runner accepts only these three publisher controls. It uses no
+network or host mounts inside the containers. Keep logs and machine
+identifiers private. A successful `--check` means both observations
+matched, including any failures. Inspect `observed.holds` before proceeding.
 
 ## Repeat the check
 
