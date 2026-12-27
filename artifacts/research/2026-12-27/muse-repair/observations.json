@@ -1,0 +1,96 @@
+{
+  "task": "briannesbitt__carbon-3005",
+  "scope": "public_development",
+  "plan_sha256": "86eafa740d320d0b246cce9ddff5814f1885d347bb87bf37667cd491b84da9b8",
+  "source_files": 910,
+  "shown_files": 18,
+  "excerpts": 32,
+  "isolation": {
+    "records_sha256": "da0aec2f84ae414ce67869faa81b7e1392c30dc84395de48decf6451eae638cd",
+    "server_reset_verified": false,
+    "readiness_cached_tokens": 30,
+    "usage": {
+      "default": {
+        "cached_tokens": 138,
+        "prompt_tokens": 14764,
+        "generated_tokens": 3228,
+        "truncated": false
+      },
+      "collection": {
+        "cached_tokens": 0,
+        "prompt_tokens": 15053,
+        "generated_tokens": 3762,
+        "truncated": false
+      }
+    }
+  },
+  "controls": {
+    "publisher": {
+      "unchanged": {
+        "resolved": false,
+        "test_exit": 2,
+        "executed": 35,
+        "statuses": {
+          "FAILED": 1,
+          "PASSED": 34
+        },
+        "extra_cases": 0,
+        "extra_nonpasses": 0,
+        "case_status_sha256": "faddf891578ca6aeeb25f96a15f2fc022f272bfee9cd2c9cc243bc18d050dd78"
+      },
+      "reference": {
+        "resolved": true,
+        "test_exit": 0,
+        "executed": 35,
+        "statuses": {
+          "PASSED": 35
+        },
+        "extra_cases": 0,
+        "extra_nonpasses": 0,
+        "case_status_sha256": "f99bc975c052c9185a0129dd4c0080c22642baa4d10e2c70752cb99eb69f9857"
+      },
+      "holds": []
+    },
+    "editor": {
+      "submitted": true,
+      "patch_sha256": "a84711307ca6726fb5b5705e39e5d6afb0e9027b659d7b082861424ab56c12c1",
+      "edited_files": 2,
+      "native": {
+        "resolved": false,
+        "test_exit": 2,
+        "executed": 35,
+        "statuses": {
+          "FAILED": 1,
+          "PASSED": 34
+        },
+        "extra_cases": 0,
+        "extra_nonpasses": 0,
+        "case_status_sha256": "faddf891578ca6aeeb25f96a15f2fc022f272bfee9cd2c9cc243bc18d050dd78"
+      }
+    }
+  },
+  "results": {
+    "default": {
+      "submitted": false,
+      "reason": "unseen_or_unchanged",
+      "native": null
+    },
+    "collection": {
+      "submitted": true,
+      "patch_sha256": "0d829f2a7bde7022028c6916575495e3261c5dc820c9244f072d6f0ce06bbef9",
+      "edited_files": 1,
+      "native": {
+        "resolved": false,
+        "test_exit": 2,
+        "executed": 35,
+        "statuses": {
+          "FAILED": 1,
+          "PASSED": 34
+        },
+        "extra_cases": 0,
+        "extra_nonpasses": 0,
+        "case_status_sha256": "faddf891578ca6aeeb25f96a15f2fc022f272bfee9cd2c9cc243bc18d050dd78"
+      }
+    }
+  }
+}

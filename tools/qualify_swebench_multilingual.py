@@ -93,14 +93,14 @@ def test_summary(text: str, files: int) -> tuple[int, int]:
 
 
 def summarize_log(
-    spec: Any, log: Path, patch: str, pins: dict[str, Any], grader: Any
+    spec: Any, log: Path, patch: str, pins: dict[str, Any], grader: Any, *, name: str = "control"
 ) -> tuple[dict[str, Any], dict[str, str]]:
     """Retain the publisher verdict even when its declared cases miss a failure."""
     raw = log.read_bytes()
     text = raw.decode("utf-8")
     exit_code, executed = test_summary(text, pins["test_files"])
     statuses, found = grader.get_logs_eval(spec, str(log))
-    prediction = {"instance_id": spec.instance_id, "model_name_or_path": "control", "model_patch": patch}
+    prediction = {"instance_id": spec.instance_id, "model_name_or_path": name, "model_patch": patch}
     report = grader.get_eval_report(spec, prediction, str(log), True)[spec.instance_id]
     if (
         not found

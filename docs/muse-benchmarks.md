@@ -31,6 +31,11 @@ lost one pass. The [second guide](../artifacts/research/2026-12-26/muse-ifeval-f
 gained one and lost one on a different set of prompts. Compare the bars
 within a row. The two IFEval rows do not rank the guides against each other.
 
+On [one SWE-bench Multilingual issue](../artifacts/research/2026-12-27/muse-repair/README.md)
+neither condition solved the problem. Without guidance the replacement
+left the code unchanged. With guidance the edit applied but failed the same
+test as the original. The chart excludes this single execution rehearsal.
+
 To recheck the chart and see all four paired outcomes, run
 `python tools/muse_scorecard.py --all-studies --check --json`.
 The original six-row report remains available without `--all-studies`.

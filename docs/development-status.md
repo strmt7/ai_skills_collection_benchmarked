@@ -25,19 +25,24 @@ The complete replacement after a restart
 missed its advancement rule. The first two questions may have been
 seen before. Keep the guide experimental. Avoid further tuning on either year.
 
-All 140 pairs are development evidence. None counts toward the
+The 140 charted pairs and [one repository repair rehearsal](../artifacts/research/2026-12-27/muse-repair/README.md)
+are development evidence. None counts toward the
 [final benchmark requirement](muse-benchmarks.md#final-benchmark-coverage).
 The [SWE-bench Multilingual controls](../artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md#can-a-real-repair-be-graded)
 reserved 27 repositories. One of three development environments reproduced
 the expected failure and passed every test after the publisher repair.
-Keep the other two on hold. Next verify submission handling on the clean
-environment. Expose only the original issue and base checkout, keep tests,
-references and grading logs outside the model session, and check replay
-from an independently restored tree. Freeze the task set and conditions
-before inference. Report new skips and the 26 tasks lacking regression
-cases separately. Measure direct
-delivery separately from discovery and evaluate repeatability on fresh
-task families. Earlier deployments below cannot serve as Muse baselines.
+Keep the other two on hold. Neither arm repaired the clean task. The
+unguided edit changed nothing. The guided patch applied and reproduced
+the original failure on two independent checkouts. Retire this issue.
+
+Next qualify read-only source navigation on fresh development tasks.
+Use only issue text and base files for retrieval. Hold the editor and
+access limits fixed across conditions. Check whether each change affects
+the observed behavior and retain missing submissions separately from
+native grades. Freeze the assignment before inference. Report new skips
+and the 26 tasks lacking regression cases separately. Measure direct
+delivery separately from discovery. Earlier deployments below cannot
+serve as Muse baselines.
 The [SkillsBench comparison](research-skillsbench-native.md#did-either-skill-improve-the-result)
 tested the two packaged guides and shorter drafts on one exposed task.
 Neither draft met its advancement rule. Verify skill IDs against the actual

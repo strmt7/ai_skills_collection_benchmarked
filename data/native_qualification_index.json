@@ -5299,13 +5299,9 @@
         "sha256": "4e6036a0a10f867f533916b380c412704819a5770d7bd817b77ad0a20d5eddce"
       },
       "sources": [
-        "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
         "artifacts/external-benchmark-integrations/swe-multilingual-v1/carbon-controls.json",
-        "docs/development-status.md",
         "docs/recognized-skill-benchmarks.md",
-        "tests/test_swebench_controls.py",
-        "tools/_swebench_controls.py",
-        "tools/qualify_swebench_multilingual.py"
+        "tests/test_swebench_controls.py"
       ]
     },
     {
@@ -5336,12 +5332,33 @@
         "sha256": "f84200db61726ab09de938e322a23399ea30ff29fd897766b53b896642772ac9"
       },
       "sources": [
-        "docs/muse-benchmarks.md",
         "tests/test_development_plan_report.py",
         "tools/_confirmation.py",
         "tools/report_development_plan.py"
       ]
+    },
+    {
+      "id": "muse-repair",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-repair/review.json",
+        "sha256": "ecb76c59f24e2b11735b8df3a916d250d9547d5768b3bfe1397b40876588995d"
+      },
+      "sources": [
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+        "artifacts/research/2026-12-27/muse-repair/README.md",
+        "artifacts/research/2026-12-27/muse-repair/observations.json",
+        "benchmarks/agent-effectiveness/development/muse-repair-v1/coordinated-change/SKILL.md",
+        "benchmarks/agent-effectiveness/development/muse-repair-v2/coordinated-change/SKILL.md",
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_repair.py",
+        "tests/test_swebench_editor.py",
+        "tools/_swebench_controls.py",
+        "tools/_swebench_editor.py",
+        "tools/muse_repair.py",
+        "tools/qualify_swebench_multilingual.py"
+      ]
     }
   ],
-  "history_sha256": "850b69d1f5fddd1d80e0c85b865a536c3d1d1d7886be754db3365246d093ea22"
+  "history_sha256": "94504b7e0116b502fd1fe2f2dd1512f77c951a6a2b60ee164e3eb896b2ba8864"
 }

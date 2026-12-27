@@ -8632,6 +8632,27 @@
         "tools/_confirmation.py",
         "tools/report_development_plan.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/swe-carbon-native/review.json",
+        "sha256": "4e6036a0a10f867f533916b380c412704819a5770d7bd817b77ad0a20d5eddce"
+      },
+      "superseded_sources": [
+        "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+        "docs/development-status.md",
+        "tools/_swebench_controls.py",
+        "tools/qualify_swebench_multilingual.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/publisher-enrollment/review.json",
+        "sha256": "f84200db61726ab09de938e322a23399ea30ff29fd897766b53b896642772ac9"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md"
+      ]
     }
   ]
 }

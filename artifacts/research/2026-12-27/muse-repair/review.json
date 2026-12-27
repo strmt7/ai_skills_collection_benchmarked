@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "2b9c92a8698c533c4f8ac26f77c581fd87006649",
+  "source_records": [
+    {
+      "path": "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
+      "sha256": "b6e949ef49281111868bd048d31b53f40f68e02369b41a63cb1421dbac758cff"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-repair/README.md",
+      "sha256": "7c9ca5cbbf86dda33fda1b15ba620bf6f292dd7875ec54e6db40569e5c7a3348"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-repair/observations.json",
+      "sha256": "c9bb05cded5c2aba3cd90071c6bad84e7d17dadf72e9b58c2b8f8a4c8a8bf416"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-repair-v1/coordinated-change/SKILL.md",
+      "sha256": "c702afda692124acfe274c2c1d0fa1b07517f69aa931294e9f8043e75cc0bdf2"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-repair-v2/coordinated-change/SKILL.md",
+      "sha256": "837984cc7a531e801bbf3b5c6cf60f01ca4bdfa3b8054a9d7d489f62aead2f37"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "5a66d4bff7e9f55ed58298472196c59a8deb67218e34dc56fe7fa3e6943c8163"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "5f1c55f341d54a8df7838a3577646b6710c669a3dca98f1cd99cbf1fa4837b8c"
+    },
+    {
+      "path": "tests/test_muse_repair.py",
+      "sha256": "7a75d9ec7f662537988981b4c7927c9c0f06a3d97806b8e9d00551d6da47c6bb"
+    },
+    {
+      "path": "tests/test_swebench_editor.py",
+      "sha256": "899be7ffcac0576828231e0a730d2fa1cba87187e6620ddc45061afc695dfdb2"
+    },
+    {
+      "path": "tools/_swebench_controls.py",
+      "sha256": "06eef752bd7e7cac01ddee70a73adf293c89580ce28bbdb37894246e162a0170"
+    },
+    {
+      "path": "tools/_swebench_editor.py",
+      "sha256": "39ee4ff0210049cf7137703ac87a7c9a01ffa0305934dbfc31ccdf55850dce54"
+    },
+    {
+      "path": "tools/muse_repair.py",
+      "sha256": "533e398ba6c2100001a319aed8b156a0182c399c063aa84c7e63d128f49f20f1"
+    },
+    {
+      "path": "tools/qualify_swebench_multilingual.py",
+      "sha256": "03d29ac3eaefc9c5e2f9d779eaf5b2509488853d37c2c2a6dc1d48815f5e45b9"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 3,
+  "scope": "One readiness request and one paired public SWE-bench Multilingual development task. No other model or judge. The next guide draft is separate and unmeasured.",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://abseil.io/resources/swe-book/html/ch09.html",
+      "native_result_sha256": "3f943949998870464c37eab813234ab6e4e07220f5be5ac7cde3d3868e871944"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2407.01489",
+      "native_result_sha256": "e5cadac0ea185ccfebd493bc89f5f43e06d14c086dbe6f17b15c7df3db19070a"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.swebench.com/SWE-bench/guides/evaluation/",
+      "native_result_sha256": "c59c580fa1fb23f69b5838d9fdfa9ba4b8951066a644f451bc30f0ddbf993779"
+    }
+  ],
+  "checks": [
+    "Locked the guide before projecting the issue. Verified a source-only archive and the same issue and 32 excerpts across both requests. Confirmed one serial run with an unguided first request and no retries. Server reset unverified.",
+    "Confirmed the unchanged and two-file blank-line controls fail the same one of 35 cases, while the publisher repair passes all 35. Replayed both previously held environments and confirmed their holds.",
+    "Recomputed the original case inventory and publisher verdict in two independent checkouts. Unguided Muse supplied identical search and replacement text. The guided patch applied but left the original failure. No claim of improvement.",
+    "After grading, independently projected distinct matching old and new diff header paths from the pinned publisher patch. Of five paths, four existed in the source archive, three appeared in the excerpts and one was edited in the guided submission. No reference inputs influenced retrieval.",
+    "Verified 29 owned container job exits across projection, qualification, grading and replay. No containers for this checkout remained. Rechecked 458 focused tests per platform on Windows and Linux and eight type-check configurations across 575 files.",
+    "Consolidated duplicated example delimiters into shared constants after collection. Verified the exact original format bytes, plan, both requests and all grades in a further replay without inference."
+  ],
+  "editor_at_inference_sha256": "52d346f0cad21ebcb3d0d9cb9c91db8abb21b088d3a6721d117944679dc518f4"
+}

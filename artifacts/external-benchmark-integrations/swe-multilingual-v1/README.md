@@ -61,6 +61,9 @@ Linux/AMD64 image belonged to Carbon. We took every such Carbon task
 whose publisher patch had multiple file headers, ordered by Docker Hub
 platform size then task ID. All three remain development tasks.
 
+The [subsequent Muse rehearsal](../../research/2026-12-27/muse-repair/README.md)
+used only the environment that passed all controls.
+
 Each row compares a fresh unchanged checkout with a separate checkout
 using the publisher's repair. Both receive the original evaluation script.
 The [recorded controls](carbon-controls.json) include the native verdict,
