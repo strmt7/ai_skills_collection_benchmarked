@@ -1,0 +1,67 @@
+{
+  "scope": "public_metadata_only",
+  "model_invocations": 0,
+  "rows": 2391,
+  "distinct_ids": 707,
+  "distinct_snapshots": 698,
+  "distinct_repositories": 12,
+  "ids_sha256": "b60a1a61be6f66e68cc23d5b33b959b4b01e2777e3931374f5b8c07ad2187dc0",
+  "order": [
+    "verified",
+    "lite",
+    "swt-verified-base",
+    "swt-verified-plus",
+    "swt-lite-base",
+    "tdd-verified"
+  ],
+  "intersections": [
+    [
+      500,
+      93,
+      433,
+      433,
+      90,
+      449
+    ],
+    [
+      93,
+      300,
+      88,
+      88,
+      276,
+      86
+    ],
+    [
+      433,
+      88,
+      433,
+      433,
+      88,
+      399
+    ],
+    [
+      433,
+      88,
+      433,
+      433,
+      88,
+      399
+    ],
+    [
+      90,
+      276,
+      88,
+      88,
+      276,
+      84
+    ],
+    [
+      449,
+      86,
+      399,
+      399,
+      84,
+      449
+    ]
+  ]
+}

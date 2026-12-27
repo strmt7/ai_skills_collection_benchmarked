@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "223203fc75c7ae79bddad8bef686e220f44cf1df",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/swe-task-overlap/README.md",
+      "sha256": "6ad1b81f38929d7447b7fb9481e03065829f6431d5526d2795fe20f88bbc2277"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/swe-task-overlap/overlap.json",
+      "sha256": "ff64ee9f0cf6a07c4ec11045b39a1dff5fc357f75b4b98cfb402dff685d0df04"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/swe-task-overlap/sources.json",
+      "sha256": "56c0847db95ca51eb34c9d76f1c6910523dcf2cbaa174bdaedb42a76d257ed61"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "e90d9cda0651e455092c1d16f55360da77c23d4808c8a8ae416f5de23c6a0fc3"
+    },
+    {
+      "path": "tests/test_swe_task_overlap.py",
+      "sha256": "cee2b40bb99a5bf4794c027febed6d0253f2ad501093b2ed670c747a92f88e15"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "4009ad1c6bda2935af24f5b168760e0e9ad3048e9912fa0651d095b6c57758b3"
+    },
+    {
+      "path": "tools/check_swe_task_overlap.py",
+      "sha256": "bce83d3edf33509ad4c51d55b541e15b60d57f71a0582c29f9349e5eee65dc3e"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Public benchmark identity intersections and confirmation controls. No tasks enrolled or scored.",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://raw.githubusercontent.com/IBM/TDD-Bench-Verified/3df8be066e486789d0b8e0d2865a3a4422b4560f/README.md",
+      "native_result_sha256": "da22c5a79d118bc7b30de9a2dc59965f3f4e5cec10819145c74fd14bef98a759"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://raw.githubusercontent.com/logic-star-ai/swt-bench/be12d4c8e7a5315a6bd60b0cad72736e96a4af3e/README.md",
+      "native_result_sha256": "2b46d4f546549d1ff8559b6b23230e1a9f786115733f675a92c4486a64d2be0b"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://raw.githubusercontent.com/IBM/TDD-Bench-Verified/3df8be066e486789d0b8e0d2865a3a4422b4560f/dataset_preparation.py",
+      "native_result_sha256": "dfcb59315ac01ba648723cd67451de159c0ea89590a79b924f807555d8ea0f26"
+    }
+  ],
+  "checks": [
+    "Bound six Parquet snapshots, IBM's ID list and preparation source. Projected only repository, instance ID and base commit. Verified all 500 records in the older Verified parent agree with the newer one. Matched 449 entries selected by the IBM filter.",
+    "Independently streamed 64-row batches and verified every matrix entry, digest and total. Six public views have 2391 rows and share 707 original IDs, 698 snapshots and 12 repositories. Zero conflicting bases for shared IDs.",
+    "Verified the confirmation gate rejects the same publisher identity across different tasks, changed task content under a reused ID and reuse of a transcript set. No improvement or release claim.",
+    "Rechecked 624 focused tests per platform on Windows and Linux and eight type-check configurations across 584 files."
+  ]
+}

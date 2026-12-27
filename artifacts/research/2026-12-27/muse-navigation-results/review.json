@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-27",
+  "previous_revision": "223203fc75c7ae79bddad8bef686e220f44cf1df",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-navigation/README.md",
+      "sha256": "7ee91fea307297858d4aea20ab25033425182b14163e9ca768a96222453f87eb"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-navigation/observations.json",
+      "sha256": "3c2ce45618334080133d1d45794b4d578d4917759b176c374932bfab82ca721f"
+    },
+    {
+      "path": "artifacts/research/2026-12-27/muse-navigation/summary.json",
+      "sha256": "2aef40c9730c95e7547ad16df3f9cc520d86a19502e38e4a66714c52d27edf44"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-repair-v3/coordinated-change/SKILL.md",
+      "sha256": "d6d9f9d255c42ad937cab98600c6a1afeefaaa78991bd74890580e145a6fdc5c"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "b876d7baaf06927d01382442f7a5b012c5db98015eb5dce536bb4d2eaab20c8f"
+    },
+    {
+      "path": "docs/muse-navigation.md",
+      "sha256": "627c68503c5aaeb6874d66075e0aa2d77faa14465663ed1b567cb7714e87c644"
+    },
+    {
+      "path": "tests/test_report_muse_navigation.py",
+      "sha256": "e599e8c0507a0ff25cab3de6cead3b17be707aed4f47c2c16f43e4422bdf81c7"
+    },
+    {
+      "path": "tools/report_muse_navigation.py",
+      "sha256": "1271f4054a341d5aa751b53171eb3769c118dcb7f3058efefd84701bc052b38f"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 35,
+  "scope": "Seven public development issues. Seven readiness checks and 28 task requests to Muse. No other model or judge.",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2604.01518",
+      "native_result_sha256": "de7e932eeb5d12c222655ad9e1aa8dce405afa4cf42ae451f928c538200eb822"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.cs.columbia.edu/~junfeng/papers/apr-agents/",
+      "native_result_sha256": "05a6a59437bca22362695cf08e0f5c0c520b620dcb35833f09cbad16a5432402"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.09123",
+      "native_result_sha256": "ac3f410dceb864839293728c5b08f2bd603ede0d6ecd0ca1524957716a6d93f6"
+    }
+  ],
+  "checks": [
+    "Reconstructed all messages and verified unique IDs, separate attempt records, a single profile revision, no retries or truncations and nonoverlapping intervals across the entire cohort. Server reset remains unverified.",
+    "Both fresh execution rounds reproduced every case outcome and native verdict, with 136 owned jobs verified across the two rounds. Unguided Muse solved one of seven. Guided Muse solved none, broke one previously passing case and supplied one inapplicable edit.",
+    "Measured complete old-side reference regions after collection. Lexical selection showed 0 of 24, unguided lookups 7 and guided lookups 8. This exploratory diagnostic did not affect grading or task selection.",
+    "Validated the new draft's structure. No model evaluation of this draft. Neither the tested guide nor the new draft is recommended on these data.",
+    "Rechecked 624 focused tests per platform on Windows and Linux and eight type-check configurations across 584 files."
+  ]
+}

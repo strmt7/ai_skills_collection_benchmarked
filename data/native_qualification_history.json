@@ -8652,7 +8652,9 @@
         "sha256": "f84200db61726ab09de938e322a23399ea30ff29fd897766b53b896642772ac9"
       },
       "superseded_sources": [
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py"
       ]
     },
     {
@@ -8676,6 +8678,16 @@
         "tools/_swebench_editor.py",
         "tools/muse_repair.py",
         "tools/qualify_swebench_multilingual.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-navigation/review.json",
+        "sha256": "b248b6cbb99ee0c67a604320f552d26ac86be4e3a6cbcae0fdfd7941e58544fc"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md",
+        "docs/muse-navigation.md"
       ]
     }
   ]

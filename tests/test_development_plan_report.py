@@ -114,7 +114,7 @@ def _register(tmp_path: Path, suite: str, offset: int, n: int, **overrides: Any)
         "settings_sha256": digest("settings"),
         "guidance_sha256": digest("guidance"),
         "exposure_review_sha256": digest("exposure"),
-        "records_sha256": digest("records"),
+        "records_sha256": digest(f"records-{suite}-{offset}"),
         "pairs": [
             {
                 "publisher_id_sha256": digest(f"id-{i}"),
@@ -242,7 +242,7 @@ def test_approved_digest_alone_cannot_admit_a_pilot(receipts: Path, field: str, 
 def test_reject_invalid_confirmation(receipts: Path, defect: str) -> None:
     _register(receipts, "suite", 0, 1)
     if defect == "content":
-        _register(receipts, "another", 0, 1)
+        _register(receipts, "another", 0, 1, publisher_id_sha256=hashlib.sha256(b"different").hexdigest())
     elif defect == "id":
         _register(receipts, "suite", 1, 1, publisher_id_sha256=hashlib.sha256(b"id-0").hexdigest())
     elif defect == "changed":
@@ -250,6 +250,27 @@ def test_reject_invalid_confirmation(receipts: Path, defect: str) -> None:
     else:
         _register(receipts, "suite", 1, 1, collection=None if defect == "missing" else 123)
     with pytest.raises(ValueError):
+        confirmation.coverage()
+
+
+def test_derived_benchmark_cannot_recount_an_issue_with_different_prompt_bytes(receipts: Path) -> None:
+    shared = confirmation.publisher_digest("swe-bench", "demo__repo-12")
+    _register(receipts, "repair", 0, 1, publisher_id_sha256=shared)
+    _register(receipts, "test-generation", 1, 1, publisher_id_sha256=shared)
+    with pytest.raises(ValueError, match="Repeated publisher task"):
+        confirmation.coverage()
+
+
+def test_different_issues_cannot_claim_the_same_transcripts(receipts: Path) -> None:
+    _register(receipts, "first", 0, 1)
+    _register(receipts, "second", 1, 1)
+    path = receipts / "second-1.json"
+    record = json.loads(path.read_bytes())
+    record["records_sha256"] = json.loads((receipts / "first-0.json").read_bytes())["records_sha256"]
+    body = json.dumps(record).encode()
+    path.write_bytes(body)
+    confirmation.REVIEWS[path.name] = ("second", hashlib.sha256(body).hexdigest())
+    with pytest.raises(ValueError, match="Repeated confirmation records"):
         confirmation.coverage()
 
 

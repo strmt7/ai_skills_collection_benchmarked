@@ -35,8 +35,10 @@ On [one SWE-bench Multilingual issue](../artifacts/research/2026-12-27/muse-repa
 neither condition solved the problem. Without guidance the replacement
 left the code unchanged. With guidance the edit applied but failed the same
 test as the original. The chart excludes this single execution rehearsal.
-The [next repair study](muse-navigation.md) gives both conditions one
-read-only lookup round before editing on seven different issues.
+On [seven more issues](../artifacts/research/2026-12-27/muse-navigation/README.md)
+with one round of source lookups, unguided Muse solved 1/7 and guided
+Muse solved 0/7. One guided edit broke a previously passing test.
+The [study protocol](muse-navigation.md) separates lookups from repair.
 
 To recheck the chart and see all four paired outcomes, run
 `python tools/muse_scorecard.py --all-studies --check --json`.
@@ -323,8 +325,14 @@ request** using [the coverage checker](../tools/_confirmation.py).
 
 1. Prepare a manifest with the canonical `benchmark` and a list named
    `pairs`. Each entry binds a `publisher_id_sha256` to a `task_sha256`.
-   Specify the canonical encoding in the protocol. Keep the task content
-   hash independent of the suite name, skill and prompt wrapper.
+   Use [publisher_digest](../tools/_confirmation.py) on the original
+   dataset namespace and original ID. The encoding is a compact UTF-8
+   JSON array of those two strings. Derived tasks keep the source ID
+   even when the prompt, grader or benchmark name changes. For example,
+   [six SWE-bench views](../artifacts/research/2026-12-27/swe-task-overlap/README.md)
+   have 2,391 rows but only 707 distinct IDs. Use `swe-bench` and the
+   original `instance_id` across these views. Specify the task content
+   encoding separately and exclude the suite name, guide and prompt wrapper.
 2. Record SHA-256 digests of the frozen protocol (`plan_sha256`), publisher
    source (`source_sha256`), native grader (`grader_sha256`), Muse deployment
    (`subject_sha256`), shared execution settings (`settings_sha256`), assigned

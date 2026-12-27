@@ -1,5 +1,7 @@
 # Can a guide help Muse find and fix the right code?
 
+[Results and replay evidence](../artifacts/research/2026-12-27/muse-navigation/README.md)
+
 This development study compares the same local Muse deployment with and
 without the [coordinated change guide](../benchmarks/agent-effectiveness/development/muse-repair-v2/coordinated-change/SKILL.md).
 Both conditions can request source code before editing. The primary
@@ -18,7 +20,7 @@ The [plan digests](../benchmarks/agent-effectiveness/development/muse-repair-v2/
 production archive, guide, renderer, model settings and order. The
 guide was published [before this study](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/b6611994aed7ea6f8d00e7daf70bd958a36bf844/benchmarks/agent-effectiveness/development/muse-repair-v2/coordinated-change/SKILL.md).
 We froze the seven private plans before inference. The public protocol
-records that design while collection is underway. No developer-written
+was published during collection, before grading. No developer-written
 issue, solution, sample replacement or judge enters the comparison.
 
 | First condition | Carbon issues |

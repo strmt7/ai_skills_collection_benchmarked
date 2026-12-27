@@ -5330,8 +5330,6 @@
         "sha256": "f84200db61726ab09de938e322a23399ea30ff29fd897766b53b896642772ac9"
       },
       "sources": [
-        "tests/test_development_plan_report.py",
-        "tools/_confirmation.py",
         "tools/report_development_plan.py"
       ]
     },
@@ -5373,8 +5371,6 @@
         "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
         "artifacts/external-benchmark-integrations/swe-multilingual-v1/carbon-navigation.json",
         "benchmarks/agent-effectiveness/development/muse-repair-v2/plans.json",
-        "docs/muse-benchmarks.md",
-        "docs/muse-navigation.md",
         "tests/test_muse_navigation.py",
         "tests/test_muse_repair.py",
         "tools/_muse_pair.py",
@@ -5384,7 +5380,40 @@
         "tools/muse_repair.py",
         "tools/qualify_swebench_multilingual.py"
       ]
+    },
+    {
+      "id": "swe-task-overlap",
+      "review": {
+        "path": "artifacts/research/2026-12-27/swe-task-overlap/review.json",
+        "sha256": "19e6841577182d97c5babdac9240aa1592c3c1eec3bf8b6b1ddd5e0713f3faff"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/swe-task-overlap/README.md",
+        "artifacts/research/2026-12-27/swe-task-overlap/overlap.json",
+        "artifacts/research/2026-12-27/swe-task-overlap/sources.json",
+        "tests/test_development_plan_report.py",
+        "tests/test_swe_task_overlap.py",
+        "tools/_confirmation.py",
+        "tools/check_swe_task_overlap.py"
+      ]
+    },
+    {
+      "id": "muse-navigation-results",
+      "review": {
+        "path": "artifacts/research/2026-12-27/muse-navigation-results/review.json",
+        "sha256": "05160b6c37a02fb75c57488c9bdeffd948698d2fc051d042b63368af61054981"
+      },
+      "sources": [
+        "artifacts/research/2026-12-27/muse-navigation/README.md",
+        "artifacts/research/2026-12-27/muse-navigation/observations.json",
+        "artifacts/research/2026-12-27/muse-navigation/summary.json",
+        "benchmarks/agent-effectiveness/development/muse-repair-v3/coordinated-change/SKILL.md",
+        "docs/muse-benchmarks.md",
+        "docs/muse-navigation.md",
+        "tests/test_report_muse_navigation.py",
+        "tools/report_muse_navigation.py"
+      ]
     }
   ],
-  "history_sha256": "3ddadc142615deb1850189f002ff3c4bee820dce6ea2796952536df126fb670b"
+  "history_sha256": "50844e622604f064f6f7e0f574b3d1a05aea481c78833f56875e3e0328667d84"
 }

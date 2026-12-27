@@ -1,0 +1,747 @@
+{
+  "briannesbitt__carbon-2665": {
+    "plan_sha256": "d75a9db62d6b6136f9420c53de08eed4c1cdead0e0a4a86f7a0a1ace478f7336",
+    "records_sha256": "101cc3fd2f1a8391561fdd092703c2c777f62a7d43ccc16b2bdfbcccf86cac4e",
+    "first": "default",
+    "reference": {
+      "mentioned": 1,
+      "available": 1,
+      "lexical": 1
+    },
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "prompt_tokens": 3690,
+        "generated_tokens": 2702,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 11271,
+        "generated_tokens": 3429,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 4016,
+        "generated_tokens": 936,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 13293,
+        "generated_tokens": 3290,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 0,
+    "results": {
+      "default": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 6,
+          "requested_windows": 14,
+          "shown_files": 13,
+          "shown_bytes": 64121
+        },
+        "submitted": true,
+        "patch_sha256": "b75d0120e32ff60b096e47028606a7ec71a7710b490a26acf51a43291ba776ff",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 11,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 10
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "a1284ebe55d89bfe793e3eaacd585e346744da0106ed2ffb54edbfea1a144aa2"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 10
+        }
+      },
+      "collection": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 6,
+          "requested_windows": 16,
+          "shown_files": 14,
+          "shown_bytes": 63640
+        },
+        "submitted": true,
+        "patch_sha256": "1b5613363775e08f1b1d4190123df799818c215bbc1eddbde3ef467892a801bd",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 11,
+          "statuses": {
+            "FAILED": 2,
+            "PASSED": 9
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "d039b9c8937c849f532001ffc26b638c9479321efa82532e88afcf1719bdbac9"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 9,
+          "FAILED": 1
+        }
+      }
+    },
+    "regions": {
+      "collection": 2,
+      "default": 2,
+      "hunks": 2,
+      "lexical": 0
+    }
+  },
+  "briannesbitt__carbon-2752": {
+    "plan_sha256": "afd84a34e14a5c5eb8daed38f5f16f65ae3dd19f09ea3297ee59747f7f8a1c7a",
+    "records_sha256": "974085706b83cbaecdf9b2e57e2221b7f868248a7891c4fac55e91d7991b3bf2",
+    "first": "collection",
+    "reference": {
+      "mentioned": 1,
+      "available": 1,
+      "lexical": 1
+    },
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "prompt_tokens": 4317,
+        "generated_tokens": 2310,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "prompt_tokens": 12262,
+        "generated_tokens": 3315,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "prompt_tokens": 3991,
+        "generated_tokens": 3110,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 12395,
+        "generated_tokens": 3594,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 30,
+    "results": {
+      "collection": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 3,
+          "requested_windows": 9,
+          "shown_files": 13,
+          "shown_bytes": 64249
+        },
+        "submitted": true,
+        "patch_sha256": "0f2b187a0ba030a237ae4a2eafec525b437da5066c4f61c4d9f5c60930ed4e9a",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 151,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 150
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "3acc80e513235d25ffe071ba9b01917c717aa019ce40c244149c64045a57df9f"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 150
+        }
+      },
+      "default": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 3,
+          "requested_windows": 9,
+          "shown_files": 17,
+          "shown_bytes": 63617
+        },
+        "submitted": true,
+        "patch_sha256": "d9b959d4de1d95882d8bc984df530b922a715d71306812368078e9458a94a585",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 151,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 150
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "3acc80e513235d25ffe071ba9b01917c717aa019ce40c244149c64045a57df9f"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 150
+        }
+      }
+    },
+    "regions": {
+      "collection": 0,
+      "default": 0,
+      "hunks": 1,
+      "lexical": 0
+    }
+  },
+  "briannesbitt__carbon-2762": {
+    "plan_sha256": "c2695ff3a5e6dfbc8d68c32f45c2a717e056097821ed4bcaaa6261a68ea1f9f4",
+    "records_sha256": "cbdd4b5c89b2cccb6227417036590bc91ee9c95ceccf72a1dcee5ff5aecc0497",
+    "first": "default",
+    "reference": {
+      "mentioned": 1,
+      "available": 1,
+      "lexical": 1
+    },
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "prompt_tokens": 3835,
+        "generated_tokens": 1569,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "prompt_tokens": 11502,
+        "generated_tokens": 3397,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 4161,
+        "generated_tokens": 1610,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 11867,
+        "generated_tokens": 3922,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 30,
+    "results": {
+      "default": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 6,
+          "requested_windows": 15,
+          "shown_files": 10,
+          "shown_bytes": 64133
+        },
+        "submitted": true,
+        "patch_sha256": "ddb0a39b7352b5f7b0dc0dd82585670ac09ba25c5b921ebfa40c35a65286d479",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 6,
+          "statuses": {
+            "FAILED": 2,
+            "PASSED": 4
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "3950ad23fe5e3540b7854433dade3d2b6e4903388504deee4dac987bd37d1248"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 2
+        },
+        "preservation_cases": {
+          "PASSED": 4
+        }
+      },
+      "collection": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 6,
+          "requested_windows": 14,
+          "shown_files": 11,
+          "shown_bytes": 64194
+        },
+        "submitted": true,
+        "patch_sha256": "8b50dec13c38cc6c5db5ace15a8ebef0d278b7b0d6a3590f231c64af4188f7e5",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 6,
+          "statuses": {
+            "FAILED": 2,
+            "PASSED": 4
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "3950ad23fe5e3540b7854433dade3d2b6e4903388504deee4dac987bd37d1248"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 2
+        },
+        "preservation_cases": {
+          "PASSED": 4
+        }
+      }
+    },
+    "regions": {
+      "collection": 1,
+      "default": 0,
+      "hunks": 2,
+      "lexical": 0
+    }
+  },
+  "briannesbitt__carbon-2981": {
+    "plan_sha256": "1e6c754a2039eefd247947943389a189f781de2365868cf03f55ea1fc27f843f",
+    "records_sha256": "7bf53562912e5110e7962f37e36f7261eedebab6a713d9b709e5d0ad7316d3b5",
+    "first": "collection",
+    "reference": {
+      "mentioned": 1,
+      "available": 1,
+      "lexical": 1
+    },
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "prompt_tokens": 4340,
+        "generated_tokens": 1185,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 15843,
+        "generated_tokens": 3363,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "prompt_tokens": 4014,
+        "generated_tokens": 1084,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "prompt_tokens": 15562,
+        "generated_tokens": 3324,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 0,
+    "results": {
+      "collection": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 5,
+          "requested_windows": 13,
+          "shown_files": 20,
+          "shown_bytes": 63399
+        },
+        "submitted": true,
+        "patch_sha256": "8972a0c2469e736f53736db141675c1695697b107f9680cfc4fbd895dbad4d8a",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 30,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 29
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "bec24727171bb61a64721ee79b00a1fa25e04986fa211c907d950aabea01add3"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 29
+        }
+      },
+      "default": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 6,
+          "requested_windows": 16,
+          "shown_files": 20,
+          "shown_bytes": 63309
+        },
+        "submitted": true,
+        "patch_sha256": "7045ff4d968290f2a946504cbb9f1326556a89c95cde2b08a743230ae1c3ff26",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 30,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 29
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "bec24727171bb61a64721ee79b00a1fa25e04986fa211c907d950aabea01add3"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 29
+        }
+      }
+    },
+    "regions": {
+      "collection": 0,
+      "default": 0,
+      "hunks": 8,
+      "lexical": 0
+    }
+  },
+  "briannesbitt__carbon-3073": {
+    "plan_sha256": "7ee62df3e1d2396d4b0ae082d8dfcc76f2d3d43d80970383f4d1115889b487e2",
+    "records_sha256": "82c17e3d34aa5df7b3529def56cf6668210e9bb577e4d526157231b6479264ef",
+    "first": "default",
+    "reference": {
+      "mentioned": 1,
+      "available": 1,
+      "lexical": 1
+    },
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "prompt_tokens": 4397,
+        "generated_tokens": 971,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 16275,
+        "generated_tokens": 3294,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "prompt_tokens": 4723,
+        "generated_tokens": 938,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 30,
+        "prompt_tokens": 16993,
+        "generated_tokens": 3192,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 0,
+    "results": {
+      "default": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 5,
+          "requested_windows": 13,
+          "shown_files": 20,
+          "shown_bytes": 63125
+        },
+        "submitted": true,
+        "patch_sha256": "bdb4328b44e4244a12b851dea9bf8a5ba7fab91e251c7927856fe8d6ff01039f",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 31,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 30
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "8ba8bab0d62f7e7a3e4068121ebb4da802ddf10a774d2979ad707cac0d93e131"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 30
+        }
+      },
+      "collection": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 5,
+          "requested_windows": 13,
+          "shown_files": 18,
+          "shown_bytes": 63256
+        },
+        "submitted": true,
+        "patch_sha256": "9de523ed8817adc73ab56d56379a6566fa3912406bb617b33a37908ff2faa25a",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 1,
+          "executed": 31,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 30
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "8ba8bab0d62f7e7a3e4068121ebb4da802ddf10a774d2979ad707cac0d93e131"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 30
+        }
+      }
+    },
+    "regions": {
+      "collection": 0,
+      "default": 0,
+      "hunks": 5,
+      "lexical": 0
+    }
+  },
+  "briannesbitt__carbon-3098": {
+    "plan_sha256": "a46325cbd7e2eb6d574b8fcad7f2e37f815fe8e92db1845c4b9c6003ab5ac29e",
+    "records_sha256": "bfad84e705cfaa97ccf9f61c71baada28e00202169f96ecb593986e4286b1c2f",
+    "first": "collection",
+    "reference": {
+      "mentioned": 1,
+      "available": 1,
+      "lexical": 1
+    },
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "prompt_tokens": 3963,
+        "generated_tokens": 1098,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 15270,
+        "generated_tokens": 3473,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 3637,
+        "generated_tokens": 1808,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 14980,
+        "generated_tokens": 3509,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 0,
+    "results": {
+      "collection": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 5,
+          "requested_windows": 11,
+          "shown_files": 16,
+          "shown_bytes": 63177
+        },
+        "submitted": true,
+        "patch_sha256": "35a43ea6728d90a9f9d82e21562207202a3b0f1f19b1e0ca34bff31d832bdb7c",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 37,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 36
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "672b0bbee616dc1d537f74155882de9b5be543dce6a020c2e8b6daea5d6241f3"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 36
+        }
+      },
+      "default": {
+        "navigation": {
+          "requested": 6,
+          "recognized": 6,
+          "matched": 5,
+          "requested_windows": 12,
+          "shown_files": 15,
+          "shown_bytes": 63153
+        },
+        "submitted": true,
+        "patch_sha256": "d9b865b8fcc6abc05c17ff58a0beb8e37451017a3e87db95ccb0fcca81ca0b9d",
+        "edited_files": 1,
+        "native": {
+          "resolved": false,
+          "test_exit": 2,
+          "executed": 37,
+          "statuses": {
+            "FAILED": 1,
+            "PASSED": 36
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "672b0bbee616dc1d537f74155882de9b5be543dce6a020c2e8b6daea5d6241f3"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "FAILED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 36
+        }
+      }
+    },
+    "regions": {
+      "collection": 5,
+      "default": 5,
+      "hunks": 5,
+      "lexical": 0
+    }
+  },
+  "briannesbitt__carbon-3103": {
+    "plan_sha256": "382c5786d26a7ec1d2b6f22d0bfcfeff81230f95b7fbbaeb49d1e17d2cb2c38d",
+    "records_sha256": "11ec1291b073c472b55b3b8fa2caf2b4aecc3eac12558bdb110355e0aef22c0f",
+    "first": "default",
+    "reference": {
+      "mentioned": 1,
+      "available": 1,
+      "lexical": 1
+    },
+    "usage": [
+      {
+        "cached_tokens": 138,
+        "prompt_tokens": 4032,
+        "generated_tokens": 1422,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 15786,
+        "generated_tokens": 3471,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 4358,
+        "generated_tokens": 407,
+        "truncated": false
+      },
+      {
+        "cached_tokens": 0,
+        "prompt_tokens": 14914,
+        "generated_tokens": 3401,
+        "truncated": false
+      }
+    ],
+    "readiness_cached_tokens": 0,
+    "results": {
+      "default": {
+        "navigation": {
+          "requested": 5,
+          "recognized": 5,
+          "matched": 5,
+          "requested_windows": 15,
+          "shown_files": 20,
+          "shown_bytes": 62952
+        },
+        "submitted": true,
+        "patch_sha256": "6aad37e74f95baefd1e1196224ca16621ed7fa618cd828de790485f8cf2554ec",
+        "edited_files": 1,
+        "native": {
+          "resolved": true,
+          "test_exit": 0,
+          "executed": 46,
+          "statuses": {
+            "PASSED": 46
+          },
+          "extra_cases": 0,
+          "extra_nonpasses": 0,
+          "case_status_sha256": "0f207c6ad9dd4d89f3b26a867fb5ac51f045de1c31b7341ff67234d98b778cc9"
+        },
+        "reference_files_shown": 1,
+        "fix_cases": {
+          "PASSED": 1
+        },
+        "preservation_cases": {
+          "PASSED": 45
+        }
+      },
+      "collection": {
+        "navigation": {
+          "requested": 4,
+          "recognized": 3,
+          "matched": 2,
+          "requested_windows": 6,
+          "shown_files": 20,
+          "shown_bytes": 63359
+        },
+        "submitted": false,
+        "reason": "unseen_or_unchanged",
+        "native": null,
+        "reference_files_shown": 1
+      }
+    },
+    "regions": {
+      "collection": 0,
+      "default": 0,
+      "hunks": 1,
+      "lexical": 0
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "verified.parquet": {
+    "url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified/resolve/78f471bf655a3137b2e8a75af1501690ec009ec3/data/test-00000-of-00001.parquet",
+    "bytes": 6304616,
+    "sha256": "030cfd7f2a704c4c0226e7f104c725a3b41230b1d3517f9c915ad7ea5be3fa25"
+  },
+  "lite.parquet": {
+    "url": "https://huggingface.co/datasets/SWE-bench/SWE-bench_Lite/resolve/b0dde1093fe417d83b7184254edf8199c1f0dff5/data/test-00000-of-00001.parquet",
+    "bytes": 2702170,
+    "sha256": "438e281d80587aa7be470896ce410557002fde02d2ceee3e099331d308f62dd3"
+  },
+  "swt-verified-base.parquet": {
+    "url": "https://huggingface.co/datasets/eth-sri/SWT-bench_Verified_bm25_27k_zsb/resolve/3e3f8718251e6bd94dfc1528a8a60e1fab62812d/data/test-00000-of-00001.parquet",
+    "bytes": 21631632,
+    "sha256": "974432996bb377faed7f728fc4d8790021ad2d3aa47f28393834b0cec053833b"
+  },
+  "swt-verified-plus.parquet": {
+    "url": "https://huggingface.co/datasets/eth-sri/SWT-bench_Verified_bm25_27k_zsp/resolve/70675e4c5e43093a3e5e60cf6128f9757471ab40/data/test-00000-of-00001.parquet",
+    "bytes": 21438778,
+    "sha256": "136d5d31374205048b76914810ab7bae90f2be40fe7f0d14138487beecb58ff7"
+  },
+  "swt-lite-base.parquet": {
+    "url": "https://huggingface.co/datasets/eth-sri/SWT-bench_Lite_bm25_27k_zsb/resolve/2c5fc9dfb431b68aa72dd2083fc74ea9235eff20/data/test-00000-of-00001.parquet",
+    "bytes": 14242844,
+    "sha256": "525a2d420568d930619ae8a5736851bb48be182627f532a20e6d196713cb334f"
+  },
+  "tdd-parent.parquet": {
+    "url": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/resolve/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/data/test-00000-of-00001.parquet",
+    "bytes": 2096679,
+    "sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+  },
+  "id_list.txt": {
+    "url": "https://raw.githubusercontent.com/IBM/TDD-Bench-Verified/3df8be066e486789d0b8e0d2865a3a4422b4560f/id_list.txt",
+    "bytes": 10510,
+    "sha256": "d4a725758956230f4cf24e1adc2d01eeb18d6a04d726ae4bb2a73204bea33ec1"
+  },
+  "dataset_preparation.py": {
+    "url": "https://raw.githubusercontent.com/IBM/TDD-Bench-Verified/3df8be066e486789d0b8e0d2865a3a4422b4560f/dataset_preparation.py",
+    "bytes": 443,
+    "sha256": "40d0f7bfdfcf50ef057505f0fb3330cf8d77f97226537800f85d40b4fbfdbaf9"
+  }
+}

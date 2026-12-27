@@ -29,6 +29,15 @@ def _digest(value: object) -> str:
     return value
 
 
+def publisher_digest(origin: str, identifier: str) -> str:
+    """Keep the original namespace and ID across derived benchmarks, formats and splits."""
+    for field in (origin, identifier):
+        if not isinstance(field, str) or not field or field != field.strip():
+            raise ValueError("Invalid publisher identity")
+    encoded = json.dumps([origin, identifier], ensure_ascii=False, separators=(",", ":")).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
 def enrollment_digest(study: dict[str, Any]) -> str:
     """Bind the frozen population and protocol without reading any model outcomes."""
     benchmark = study.get("benchmark")
@@ -62,7 +71,8 @@ def enrollment_digest(study: dict[str, Any]) -> str:
 
 def coverage() -> dict[str, Any]:
     """Recount one observation per task from pinned receipts, never from supplied totals."""
-    identifiers: set[tuple[str, str]] = set()
+    identifiers: set[str] = set()
+    records: set[str] = set()
     contents: set[str] = set()
     suites: set[str] = set()
     pending = set(ENROLLMENTS)
@@ -78,7 +88,10 @@ def coverage() -> dict[str, Any]:
             or study.get("conditions") != ["default", "collection"]
         ):
             raise ValueError("Expected a reviewed Muse publisher comparison")
-        _digest(study.get("records_sha256"))
+        record = _digest(study.get("records_sha256"))
+        if record in records:
+            raise ValueError("Repeated confirmation records")
+        records.add(record)
         plan = _digest(study.get("plan_sha256"))
         if plan not in pending or enrollment_digest(study) != ENROLLMENTS[plan]:
             raise ValueError("Comparison does not match a pending preregistration")
@@ -92,7 +105,7 @@ def coverage() -> dict[str, Any]:
                 "collection",
             }:
                 raise ValueError("Invalid confirmation pair")
-            identity = suite, _digest(pair["publisher_id_sha256"])
+            identity = _digest(pair["publisher_id_sha256"])
             content = _digest(pair["task_sha256"])
             if identity in identifiers or content in contents:
                 raise ValueError("Repeated publisher task or duplicate content")
