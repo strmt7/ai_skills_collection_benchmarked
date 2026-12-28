@@ -93,7 +93,7 @@ def observe(
     inputs = {key: sha256(value) for key, value in files.items()}
     path = folder / "capture.json"
     if runtime is not None:
-        packet, raw = pilot.run_worker(runtime, folder, files, followup=True)
+        packet, raw = pilot.run_worker(runtime, folder, files, cohort=pilot.Cohort.TRANSFER)
         write_json(path, {"packet": packet, "native": sha256(raw), "inputs": inputs})
     record = strict_json(checked_path(path).read_bytes())
     (stream,) = (folder / "client").glob("*-evaluate.stdout.native")

@@ -233,13 +233,16 @@ def test_refuse_wrong_request_before_grading() -> None:
 def test_rank_windows_preserve_the_original_cohort_and_exclude_it_from_transfer() -> None:
     from _evalplus_pilot import select
 
-    rows = [{"task_id": f"Mbpp/{i}", "prompt": f"Return list {i}"} for i in range(32)]
+    rows = [{"task_id": f"Mbpp/{i}", "prompt": f"Return list {i}"} for i in range(40)]
     expected = sorted(rows, key=lambda row: m.sha256(("python-sequences-v1/" + row["task_id"]).encode()))
     rows.append({"task_id": "extra", "prompt": "integer", "canonical_solution": "list"})
     assert select(rows) == expected[:12]
-    assert select(rows[::-1], followup=True) == expected[12:24]
+    assert select(rows[::-1], cohort=m.Cohort.TRANSFER) == expected[12:24]
+    assert select(rows[::-1], cohort=m.Cohort.REVISED) == expected[24:36]
     with pytest.raises(ValueError):
-        select(rows[:23], followup=True)
+        select(rows[:35], cohort=m.Cohort.REVISED)
+    with pytest.raises(ValueError):
+        select(rows[:23], cohort=m.Cohort.TRANSFER)
 
 
 def test_installed_transfer_cannot_use_another_source_or_silently_switch_to_pilot(
@@ -251,7 +254,7 @@ def test_installed_transfer_cannot_use_another_source_or_silently_switch_to_pilo
     monkeypatch.setattr(m, "WHEELS", {})
     monkeypatch.setattr(m, "PARSERS", {})
     monkeypatch.setattr(m, "installed_guide", lambda: GUIDE)
-    monkeypatch.setattr(m, "problems", lambda _, *, followup=False: selected if followup else exposed)
+    monkeypatch.setattr(m, "problems", lambda _, *, cohort: selected if cohort is m.Cohort.TRANSFER else exposed)
     monkeypatch.setattr(
         m,
         "development_tasks",
@@ -301,7 +304,7 @@ def test_transfer_rejects_repeated_or_unregistered_prompts(change: str, monkeypa
         selected["Mbpp/0"]["prompt"] = selected["HumanEval/0"]["prompt"]
     else:
         groups["mbpp"][-1] = "Mbpp/other"
-    monkeypatch.setattr(m, "problems", lambda _, *, followup=False: selected if followup else original)
+    monkeypatch.setattr(m, "problems", lambda _, *, cohort: selected if cohort is m.Cohort.TRANSFER else original)
     monkeypatch.setattr(m, "development_tasks", lambda: groups)
     with pytest.raises(ValueError):
         m.transfer_tasks(Path("unused"))
@@ -415,8 +418,12 @@ def test_serial_transfer_audits_once_but_rechecks_each_payload(
         assert expected == plan and flags.responses == tmp_path
         return hashes
 
-    def grade(assets, runtime, output, task, reply, *, followup):
-        assert followup and reply == b"answer" and task == plan["schedule"][int(output.name) - 1]["task_id"]
+    def grade(assets, runtime, output, task, reply, *, cohort):
+        assert (
+            cohort is m.Cohort.TRANSFER
+            and reply == b"answer"
+            and task == plan["schedule"][int(output.name) - 1]["task_id"]
+        )
         calls.append(output.name)
         if interrupt and output.name == "001":
             (tmp_path / "002.response.json").write_bytes(b"changed")

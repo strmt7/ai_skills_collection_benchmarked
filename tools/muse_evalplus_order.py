@@ -1,4 +1,4 @@
-"""Freeze, audit and score a predeclared six-block repeat of the installed Muse Python comparison. Offline only."""
+"""Freeze, audit and score six-block comparisons of installed Python guides on Muse. Offline only."""
 
 from __future__ import annotations
 
@@ -37,40 +37,58 @@ REHEARSAL = ROOT / "artifacts/research/2026-12-28/muse-request-order/review.json
 REHEARSAL_SHA256 = "16f1d0728272d210f5ba96aa384d67dc0f569613abd77b1122d57e5c9b86eea8"
 ORIGINAL = "python-transfer"
 PREVIOUS_RECORDS = "849bf7d85d6cf970cdcfd565fd8eb3ac440d4cfc4548a92f2aeda424f214aada"
+REVISED_PROTOCOL = PROTOCOL.parent.parent / "muse-python-revised/README.md"
+REVISED_PROTOCOL_SHA256 = "d3af3a7d739e4bb8b0bde7da9e4d01d2f9ca4a8a19de206c6cd206d8cc397d50"
+REVISED_PLAN = "fa9b979e90703fb9936fd193f245760596cca09143552ac48624036f2589b04d"
+REVISED_ORDER = "65590521763875f00f80b50747421f3b8a154133253e8d4b465e0ff81bcad546"
+EARLIER_BLOCKS = "dbad9c533c7ae848c14e297edf939afb56f83a6f08da8748a405c876b86c709a"
 BLOCKS = tuple(f"{i:02}" for i in range(1, 7))
 METRICS = ("extracted", "extracted_base", "raw", "raw_base")
 Block = tuple[dict[str, Any], list[bytes]]
 
 
-def prepare(assets: Path, model: str) -> tuple[dict[str, Block], dict[str, Any]]:
+def prepare(assets: Path, model: str, *, revised: bool = False) -> tuple[dict[str, Block], dict[str, Any]]:
     """Cross-check the original assignment with an independent reconstruction before reordering."""
     pinned(PROTOCOL, PROTOCOL_SHA256)
     layout = strict_json(pinned(REHEARSAL, REHEARSAL_SHA256))["rehearsal"]
     for name, digest in (coding.WHEELS | coding.PARSERS).items():
         coding.read_pin(assets / name, digest)
-    plan, requests, tasks = coding.prepare(assets, coding.TRANSFER_SOURCE, model, True)
+    if revised:
+        pinned(REVISED_PROTOCOL, REVISED_PROTOCOL_SHA256)
+        tasks = coding.transfer_tasks(assets, coding.Cohort.REVISED)
+        guide = coding.installed_guide(coding.Cohort.REVISED)
+        plan, requests = coding.campaign(tasks, coding.REVISED_SOURCE, guide, model)
+        plan.update(
+            scope=coding.TRANSFER_SCOPE,
+            manifest_sha256=coding.REVISED_MANIFEST,
+            evaluator_memory_bytes=coding.TRANSFER_MEMORY_BYTES,
+        )
+        study, expected, order_digest = "python-revised", REVISED_PLAN, REVISED_ORDER
+    else:
+        plan, requests, tasks = coding.prepare(assets, coding.TRANSFER_SOURCE, model, True)
+        study, expected, order_digest = ORIGINAL, isolation.PLANS[ORIGINAL], layout["request_order_sha256"]
+        if expected != layout["original_plan_sha256"]:
+            raise ValueError("Original assignment mismatch")
     source = sha256(encode(plan))
-    if (
-        source != isolation.PLANS[ORIGINAL]
-        or source != layout["original_plan_sha256"]
-        or requests != isolation.messages(ORIGINAL, plan, assets)
-    ):
-        raise ValueError("Original assignment mismatch")
+    if source != expected or requests != isolation.messages(study, plan, assets):
+        raise ValueError("Assignment mismatch")
     blocks = {}
     for key, positions in zip(BLOCKS, layout["blocks"], strict=True):
         slots = [dict(plan["schedule"][n - 1], position=i) for i, n in enumerate(positions, 1)]
         block = dict(
             plan,
-            experiment="python_order_development",
+            experiment="python_revised_development" if revised else "python_order_development",
             block=key,
-            protocol_sha256=PROTOCOL_SHA256,
+            protocol_sha256=REVISED_PROTOCOL_SHA256 if revised else PROTOCOL_SHA256,
             source_plan_sha256=source,
             previous_records_sha256=PREVIOUS_RECORDS,
             schedule=slots,
         )
+        if revised:
+            block["previous_order_sha256"] = EARLIER_BLOCKS
         blocks[key] = (block, [requests[n - 1] for n in positions])
     order = [[sha256(body) for body in bodies] for _, bodies in blocks.values()]
-    if sha256(encode(order)) != layout["request_order_sha256"]:
+    if sha256(encode(order)) != order_digest:
         raise ValueError("Unexpected order")
     return blocks, tasks
 
@@ -120,6 +138,23 @@ def audit(args: argparse.Namespace, blocks: dict[str, Block]) -> tuple[dict[str,
     runs = {previous[0]["run_id"]}
     revision = isolation.identifier(previous[0]["profile_revision"])
     end = datetime.fromisoformat(previous[-1]["end"])
+    if getattr(args, "revised", False):
+        if not args.previous_order:
+            raise ValueError("Prior order records required")
+        earlier = checked_path(args.previous_order)
+        fingerprints = {}
+        for key in BLOCKS:
+            folder = earlier / key
+            prior = [read_metadata(folder / f"{n:03}.meta.json") for n in range(17)]
+            fingerprints[key] = isolation.verify_run(folder, prior)
+            prior_ids = identities(folder, prior)
+            if prior_ids & ids or prior[0]["run_id"] in runs or datetime.fromisoformat(prior[0]["start"]) <= end:
+                raise ValueError("Overlapping prior studies")
+            ids.update(prior_ids)
+            runs.add(prior[0]["run_id"])
+            end = datetime.fromisoformat(prior[-1]["end"])
+        if sha256(encode(fingerprints)) != EARLIER_BLOCKS:
+            raise ValueError("Prior order metadata drift")
     root = checked_path(args.responses)
     if {entry.name for entry in root.iterdir()} != set(BLOCKS):
         raise ValueError("Unexpected block inventory")
@@ -236,11 +271,14 @@ def score(
 
 
 def execute(args: argparse.Namespace) -> dict[str, Any]:
-    blocks, tasks = prepare(args.assets, read_model(args.model_file))
+    revised = getattr(args, "revised", False)
+    if not revised and getattr(args, "previous_order", None) is not None:
+        raise ValueError("Unexpected prior order records")
+    blocks, tasks = prepare(args.assets, read_model(args.model_file), revised=revised)
     if args.action == "freeze":
         return freeze(args.directory, blocks)
     verify(args.directory, blocks, args.study_sha256, check_bodies=args.action == "check")
-    report = dict(study_sha256=args.study_sha256, scope="python_order_development", confirmation_tasks=0)
+    report = dict(study_sha256=args.study_sha256, scope=blocks["01"][0]["experiment"], confirmation_tasks=0)
     if args.action == "check":
         return report
     evidence, audited = audit(args, blocks)
@@ -272,6 +310,7 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
+    parser.add_argument("--revised", action="store_true", help="Use the third rank window and revised installation")
     for name in ("assets", "directory", "model-file"):
         parser.add_argument("--" + name, required=True, type=Path)
     modes = parser.add_subparsers(dest="action", required=True)
@@ -281,6 +320,7 @@ def build_parser() -> argparse.ArgumentParser:
             mode.add_argument("--study-sha256", required=True)
         if action in ("audit", "grade", "score"):
             mode.add_argument("--previous", required=True, type=Path)
+            mode.add_argument("--previous-order", type=Path, help="Prior six-block records required for --revised")
             mode.add_argument("--responses", required=True, type=Path)
         if action in ("grade", "score"):
             mode.add_argument("--results", required=True, type=Path)

@@ -115,9 +115,9 @@ def study(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Namespace:
 
 
 def grade(
-    assets: Path, runtime: Path, output: Path, task: str, reply: bytes, *, followup: bool
+    assets: Path, runtime: Path, output: Path, task: str, reply: bytes, *, cohort: coding.Cohort
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    assert followup
+    assert cohort is (coding.Cohort.REVISED if int(task.split("/")[1]) >= 24 else coding.Cohort.TRANSFER)
     (output / "extraction").mkdir()
     (output / "extraction/01.py").write_bytes(reply)
     (output / "raw").mkdir()
@@ -273,3 +273,81 @@ def test_order_check_is_read_only_and_cli_redacts_errors(study: Namespace, capsy
     assert order.main([*args, "check", "--study-sha256", study.study_sha256]) == 0
     assert order.main([*args, "check", "--study-sha256", "private-invalid"]) == 1
     assert "private" not in capsys.readouterr().out
+
+
+def test_revised_order_requires_distinct_history_and_uses_revised_grades(
+    study: Namespace, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    earlier = study.responses
+    fingerprints = {
+        key: sha256(encode([json.loads((earlier / key / f"{n:03}.meta.json").read_bytes()) for n in range(17)]))
+        for key in order.BLOCKS
+    }
+    monkeypatch.setattr(order, "EARLIER_BLOCKS", sha256(encode(fingerprints)))
+    tasks = {
+        t: dict(task_id=t, prompt=t, base_input=[0], plus_input=[1])
+        for i in range(24, 36)
+        for t in (f"HumanEval/{i}", f"Mbpp/{i}")
+    }
+    revised = b"fixture-revised"
+    plan, requests = coding.campaign(tasks, coding.REVISED_SOURCE, revised, MODEL)
+    plan.update(
+        scope=coding.TRANSFER_SCOPE,
+        manifest_sha256=coding.REVISED_MANIFEST,
+        evaluator_memory_bytes=coding.TRANSFER_MEMORY_BYTES,
+    )
+    layout = json.loads(order.REHEARSAL.read_bytes())["rehearsal"]["blocks"]
+    digest = sha256(encode([[sha256(requests[n - 1]) for n in block] for block in layout]))
+    monkeypatch.setattr(order, "REVISED_PLAN", sha256(encode(plan)))
+    monkeypatch.setattr(order, "REVISED_ORDER", digest)
+    monkeypatch.setattr(coding, "transfer_tasks", lambda _, cohort: {coding.Cohort.REVISED: tasks}[cohort])
+    monkeypatch.setattr(coding, "installed_guide", lambda cohort: {coding.Cohort.REVISED: revised}[cohort])
+    monkeypatch.setattr(order.isolation, "messages", lambda name, *args: {"python-revised": requests}[name])
+    study.revised = True
+    study.action = "check"
+    with pytest.raises(ValueError, match="Unexpected study"):
+        order.execute(study)
+    study.directory = earlier.parent / "revised"
+    study.responses = earlier.parent / "new-responses"
+    study.action = "freeze"
+    study.study_sha256 = order.execute(study)["study_sha256"]
+    study.action = "check"
+    assert order.execute(study)["scope"] == "python_revised_development"
+    for key in order.BLOCKS:
+        block = json.loads((study.directory / key / "plan.json").read_bytes())
+        assert block["previous_order_sha256"] == order.EARLIER_BLOCKS
+        responses(study.responses / key, block, int(key) + 6)
+    study.previous_order = None
+    study.action = "grade"
+    with pytest.raises(ValueError, match="Prior order records required"):
+        order.execute(study)
+    study.previous_order = earlier
+    last = earlier / "06/016.meta.json"
+    original = last.read_bytes()
+    write(last, dict(json.loads(original), peak_ram=32))
+    with pytest.raises(ValueError, match="Prior order metadata drift"):
+        order.execute(study)
+    last.write_bytes(original)
+    assert not study.results.exists()
+    # A new timestamp and run ID cannot turn an earlier completion into a new one.
+    row = study.responses / "06/016.response.json"
+    meta = row.with_name("016.meta.json")
+    saved, metadata = row.read_bytes(), meta.read_bytes()
+    replaced = write(row, dict(json.loads(saved), id="private-3-4"))
+    write(meta, dict(json.loads(metadata), response_sha256=replaced))
+    with pytest.raises(ValueError, match="Reused response"):
+        order.execute(study)
+    assert not study.results.exists()
+    row.write_bytes(saved)
+    meta.write_bytes(metadata)
+
+    def evaluate(*args, cohort):
+        assert cohort is coding.Cohort.REVISED
+        return grade(*args, cohort=cohort)
+
+    monkeypatch.setattr(coding, "grade_reply", evaluate)
+    study.grades_sha256 = order.execute(study)["grades_sha256"]
+    study.action = "score"
+    comparison = order.execute(study)
+    assert comparison["confirmation_tasks"] == 0
+    assert comparison["datasets"]["HumanEval"]["metrics"]["extracted"]["tasks"] == 12

@@ -139,7 +139,19 @@
     "HumanEval/19",
     "HumanEval/122",
     "HumanEval/70",
-    "HumanEval/46"
+    "HumanEval/46",
+    "HumanEval/6",
+    "HumanEval/57",
+    "HumanEval/90",
+    "HumanEval/4",
+    "HumanEval/68",
+    "HumanEval/142",
+    "HumanEval/106",
+    "HumanEval/42",
+    "HumanEval/40",
+    "HumanEval/47",
+    "HumanEval/8",
+    "HumanEval/146"
   ],
   "ifeval": [
     "1069",
@@ -207,7 +219,19 @@
     "Mbpp/64",
     "Mbpp/91",
     "Mbpp/272",
-    "Mbpp/240"
+    "Mbpp/240",
+    "Mbpp/161",
+    "Mbpp/415",
+    "Mbpp/778",
+    "Mbpp/722",
+    "Mbpp/237",
+    "Mbpp/615",
+    "Mbpp/273",
+    "Mbpp/580",
+    "Mbpp/792",
+    "Mbpp/97",
+    "Mbpp/310",
+    "Mbpp/559"
   ],
   "skillsbench": [
     "dialogue-parser"

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from _evalplus_pilot import IMAGE, ROOT, WHEELS, problems, read_pin
+from _evalplus_pilot import IMAGE, ROOT, WHEELS, Cohort, problems, read_pin
 from _native_benchmark_runtime import ContainerLease, DockerClient, LeaseResources, sha256, stage_inputs, write_json
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
@@ -19,12 +19,12 @@ EXTRACTOR = Path(__file__).with_name("_evalplus_extract_worker.py")
 
 
 def extract(
-    assets: Path, runtime: Path, output: Path, entries: list[dict[str, str]], *, followup: bool = False
+    assets: Path, runtime: Path, output: Path, entries: list[dict[str, str]], *, cohort: Cohort = Cohort.PILOT
 ) -> list[dict[str, Any]]:
     """Process a bounded batch of task IDs and complete module replies, preserving order."""
     if not isinstance(entries, list) or not 1 <= len(entries) <= 72:
         raise ValueError("Invalid batch size")
-    tasks = problems(assets, followup=followup)
+    tasks = problems(assets, cohort=cohort)
     batch = []
     for row in entries:
         if not isinstance(row, dict) or set(row) != {"task_id", "solution"} or not isinstance(row["solution"], str):

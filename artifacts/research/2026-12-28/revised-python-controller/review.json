@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "c7c9085720717f29214dfbb47d21c15985a1d6b0",
+  "source_records": [
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-python-revised/README.md",
+      "sha256": "d3af3a7d739e4bb8b0bde7da9e4d01d2f9ca4a8a19de206c6cd206d8cc397d50"
+    },
+    {
+      "path": "data/muse_development_content.json",
+      "sha256": "6b94e037551ca009310b4d31e04672e9659a720f320a884fa2077d7c1a66836e"
+    },
+    {
+      "path": "data/muse_development_tasks.json",
+      "sha256": "387c4ebc056c70717bf0fb013c78ef1afcfee8e76e67a3933d3d91808e35e491"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "6fed363b54da5252f098b2682d59f3934fa014c93851bb8a9598a99fc1190004"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "686f8d7b85a735e9f9c68ecc0c49033fd5b195669a8b799efeff890cf25df78b"
+    },
+    {
+      "path": "tests/test_check_muse_exposure.py",
+      "sha256": "a0e6e82cffeb7e4274456de3a47a926e9d6a31e62f890958ebe1094e5e690207"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "793f291135b3b2e97e3acfbf180dbbd7c9c9936d7542dbfa87165beb3c360b3d"
+    },
+    {
+      "path": "tests/test_evalplus_pilot.py",
+      "sha256": "2185a849e597a6a85e1005b9a76f1d8d3f2a975bb34be03b9b5968b77b7fd2ab"
+    },
+    {
+      "path": "tests/test_muse_evalplus.py",
+      "sha256": "d2674c7ecbd26630f7d89628695b366c19d08824e2da56517ea5ccaacedbc23e"
+    },
+    {
+      "path": "tests/test_muse_evalplus_order.py",
+      "sha256": "37364bd6def8b109c486cc9ad6efb955c52365d06a69ea8c27ad0af4ab0c34b8"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "e0eae27ca446ea9ee27c3c3c75cf30ffd577a3e06f460ee8ef5104a5732da237"
+    },
+    {
+      "path": "tools/_evalplus_extraction.py",
+      "sha256": "a8e2dd97c5150005a287809a8480f546902a709f54f23b7124300c5cdbbfcdf3"
+    },
+    {
+      "path": "tools/_evalplus_pilot.py",
+      "sha256": "afd29e168bc8f4ec56c4678fdce3dac51fc0b8dbf45d7865b613d6e5fabd42ea"
+    },
+    {
+      "path": "tools/check_muse_exposure.py",
+      "sha256": "af6bf58599f2fb0011fee4778ddfd11115f1f0efcedb1abaf08294fc5710389d"
+    },
+    {
+      "path": "tools/muse_evalplus.py",
+      "sha256": "a663b75728be735cbb4e5a8a8059bc4f24f659d7fe2eee2223d429ddf71cfcc6"
+    },
+    {
+      "path": "tools/muse_evalplus_order.py",
+      "sha256": "adcd3cb87a250553e5919354c76dbc45d7eaa68d30cf935c99cefee8e8868e0f"
+    },
+    {
+      "path": "tools/replay_muse_cases.py",
+      "sha256": "59fac062a3050b837633e3df4714dab110f40db35129a57e65e072b3c5e88c7f"
+    },
+    {
+      "path": "tools/verify_muse_inputs.py",
+      "sha256": "b38fef249e257bfa29216916698007a5a94a7677ccca93a1d9897b29ddc4b156"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Offline preparation and discovery for the third Python development cohort. No performance claim or confirmation credit.",
+  "checks": [
+    "Reconstructed the three independent EvalPlus windows from the original archives. Rebuilt all 370 exact fingerprints and 399 reserved publisher IDs. The 24 new prompts and IDs did not overlap the previous register.",
+    "Installed the linked Python guide and independently rebuilt all 48 original messages. Each was scheduled twice, with the opposite lead in the second period. Verified all six frozen blocks without inference. Preserved the previous study audit and native scores byte for byte.",
+    "Exercised the publisher graders with two earlier transfer tasks outside this population. Each reference passed both suites. The invalid module failed both suites before and after publisher extraction. All six leases closed.",
+    "Ran the installed library command and the in-process lookup with read-prompt alone on every complete unguided request. Neither interface offered a candidate. All assignments remain in the comparison.",
+    "Checked formatting, compilation and static types on both platform targets for Python 3.11 through 3.14."
+  ],
+  "study_sha256": "848004663b5c92d4b37a0507b0ca794f82ea4b65f860e63530d4948b7842cce9",
+  "block_plans": {
+    "01": "22f07d5e5531bd3e5493fd54a5c65b76bdbf46996fe5603b48154c71afba0e3e",
+    "02": "1bc25a665bd6c965cbdf00ce6403925fee926ac833619f30eeadc560a4df064f",
+    "03": "27f344828cfd79f77f49fb66035a104bcbe9b173cdcf44fc03271d3292544995",
+    "04": "f8bab1b786e095f4cd1553c93518ca654219c2e7e000419776c2330279bfe863",
+    "05": "f89588f0a15a5b66d026fce25de0880c6248aaed4b6c44385491d1b00a304469",
+    "06": "b2e9a5bb50b2e4fd3e03d214be51344b04540d8346d1b14076fdf27959e60649"
+  },
+  "digest_bindings": {
+    "inputs": "9c3b71dc9f9e024f8908695a04d554bfae6985234ef19e24477e36fcebeac7c9",
+    "guide": "775780ac767b0c84b0ad796c2a64acda851e6bd8b0cbb2719d3b3beff2e50b8e",
+    "manifest": "d2cce4425b74aba1a43bf29e2ae0a8d801083befbde9edfdf398f920640875d9",
+    "previous": "dbad9c533c7ae848c14e297edf939afb56f83a6f08da8748a405c876b86c709a",
+    "source": "c7c9085720717f29214dfbb47d21c15985a1d6b0",
+    "plan": "fa9b979e90703fb9936fd193f245760596cca09143552ac48624036f2589b04d",
+    "order": "65590521763875f00f80b50747421f3b8a154133253e8d4b465e0ff81bcad546"
+  },
+  "exposure": {
+    "counts": {
+      "aime": 60,
+      "bbh": 12,
+      "bigcodebench": 32,
+      "gsm8k": 4,
+      "humaneval": 36,
+      "ifeval": 40,
+      "mbpp": 36,
+      "skillsbench": 1,
+      "swe-bench": 124,
+      "testeval": 25
+    },
+    "ok": true,
+    "reserved_ids": 399,
+    "sha256": "6b94e037551ca009310b4d31e04672e9659a720f320a884fa2077d7c1a66836e",
+    "tasks": 370
+  },
+  "population": {
+    "available_distinct_upper_bound": 4131,
+    "families": {
+      "bbh": {
+        "repeated_content": 0,
+        "reserved_content_only": 0,
+        "reserved_id": 12,
+        "rows": 750,
+        "unshared_rows": 738
+      },
+      "bigcodebench": {
+        "repeated_content": 2,
+        "reserved_content_only": 0,
+        "reserved_id": 32,
+        "rows": 1140,
+        "unshared_rows": 1106
+      },
+      "gsm8k": {
+        "repeated_content": 0,
+        "reserved_content_only": 0,
+        "reserved_id": 4,
+        "rows": 1319,
+        "unshared_rows": 1315
+      },
+      "humaneval": {
+        "repeated_content": 0,
+        "reserved_content_only": 0,
+        "reserved_id": 36,
+        "rows": 164,
+        "unshared_rows": 128
+      },
+      "ifeval": {
+        "repeated_content": 0,
+        "reserved_content_only": 0,
+        "reserved_id": 40,
+        "rows": 541,
+        "unshared_rows": 501
+      },
+      "mbpp": {
+        "repeated_content": 0,
+        "reserved_content_only": 0,
+        "reserved_id": 36,
+        "rows": 378,
+        "unshared_rows": 342
+      }
+    },
+    "ok": true,
+    "preflight": {
+      "manifests": 0,
+      "pairs": 0
+    },
+    "rows": 4292,
+    "scope": "publisher_inventory_only",
+    "source_sha256": {
+      "bbh": "c9c97503dc0f49c7e984be294be41398f5ef17c9152dacbb591b0eca15a970f3",
+      "bigcodebench": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
+      "gsm8k": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "humaneval": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+      "ifeval": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49",
+      "mbpp": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"
+    },
+    "unshared_rows": 4130
+  },
+  "discovery": {
+    "library_manifest_sha256": "5629c4c4a990921c7056584442768813f14c4f0156f2408885fe782a4f5cda90",
+    "guides": 130,
+    "requests": 24,
+    "unavailable": 24,
+    "offered": 0,
+    "diagnostic": {
+      "method": "Repeat the complete requests with explanation enabled. Compare top-one recommendation with read-prompt against unfiltered top-five browsing and read-prompt top-one browsing. Do not change any assignments.",
+      "unavailable_reasons": {
+        "undeclared": 14,
+        "missing_actions": 10
+      },
+      "read_prompt_inventory": {
+        "eligible": 1,
+        "undeclared": 115,
+        "missing_actions": 14,
+        "manual_only": 0
+      },
+      "unfiltered_top_five_includes_python_guide": 2,
+      "first_eligible_python_guide": 24,
+      "interpretation": "Only one guide was eligible. Returning it on all requests would not establish relevance. No relevance labels or performance scores were inferred."
+    }
+  },
+  "controls": {
+    "HumanEval": {
+      "cases": {
+        "base": 4,
+        "plus": 115
+      },
+      "outcomes": {
+        "reference": "pass",
+        "raw": "fail",
+        "extracted": "fail"
+      }
+    },
+    "Mbpp": {
+      "cases": {
+        "base": 4,
+        "plus": 117
+      },
+      "outcomes": {
+        "reference": "pass",
+        "raw": "fail",
+        "extracted": "fail"
+      }
+    }
+  },
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2605.05726",
+      "native_result_sha256": "fe7bc8c5119375018a70d9a5e9ef88956fa8d23533f9ddf1459b2c505e5e3f41"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2305.01210",
+      "native_result_sha256": "fba7f5617a8c60ef79a856a117905fb1f5b416fe8aad13b91a2c40653a13000e"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2411.00640",
+      "native_result_sha256": "86165a782d66f61f28f7b8df87ababc41c6959304857ba2c54b7aa18cc332a79"
+    }
+  ]
+}

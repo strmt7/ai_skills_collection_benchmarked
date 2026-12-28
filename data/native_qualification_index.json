@@ -5638,9 +5638,7 @@
         "artifacts/research/2026-12-27/muse-python-transfer/isolation.json",
         "artifacts/research/2026-12-27/muse-python-transfer/measurements.csv",
         "artifacts/research/2026-12-27/muse-python-transfer/summary.json",
-        "benchmarks/agent-effectiveness/development/muse-python-transfer/README.md",
-        "tests/test_evalplus_pilot.py",
-        "tools/_evalplus_extraction.py"
+        "benchmarks/agent-effectiveness/development/muse-python-transfer/README.md"
       ]
     },
     {
@@ -5654,13 +5652,8 @@
         "artifacts/research/2026-12-28/muse-library-functions/README.md",
         "benchmarks/agent-effectiveness/development/muse-library-functions/README.md",
         "benchmarks/agent-effectiveness/development/muse-library-functions/wheels.json",
-        "data/muse_development_content.json",
-        "data/muse_development_tasks.json",
-        "tests/test_check_muse_exposure.py",
-        "tests/test_development_plan_report.py",
         "tools/_bigcodebench.py",
-        "tools/_bigcodebench_worker.py",
-        "tools/check_muse_exposure.py"
+        "tools/_bigcodebench_worker.py"
       ]
     },
     {
@@ -5721,7 +5714,6 @@
         "artifacts/research/2026-12-28/publisher-population/README.md",
         "artifacts/research/2026-12-28/publisher-population/inventory.json",
         "tests/test_report_muse_population.py",
-        "tools/_confirmation.py",
         "tools/report_muse_population.py"
       ]
     },
@@ -5777,9 +5769,7 @@
         "tests/test_replay_muse_cases.py",
         "tools/_bigcodebench_runtime.py",
         "tools/_evalplus_case_worker.py",
-        "tools/_evalplus_pilot.py",
-        "tools/_native_benchmark_runtime.py",
-        "tools/replay_muse_cases.py"
+        "tools/_native_benchmark_runtime.py"
       ]
     },
     {
@@ -5823,8 +5813,7 @@
         "benchmarks/agent-effectiveness/development/muse-library-functions/order.md",
         "tests/test_bigcodebench_order.py",
         "tools/_bigcodebench_order.py",
-        "tools/muse_bigcodebench.py",
-        "tools/verify_muse_inputs.py"
+        "tools/muse_bigcodebench.py"
       ]
     },
     {
@@ -5912,12 +5901,7 @@
         "sha256": "689be1270a7e72a43dcfbc87373a0162de5822e68530b58a17a321625a0c4a01"
       },
       "sources": [
-        "benchmarks/agent-effectiveness/development/muse-python-order/README.md",
-        "docs/muse-benchmarks.md",
-        "tests/test_muse_evalplus.py",
-        "tests/test_muse_evalplus_order.py",
-        "tools/muse_evalplus.py",
-        "tools/muse_evalplus_order.py"
+        "benchmarks/agent-effectiveness/development/muse-python-order/README.md"
       ]
     },
     {
@@ -5986,11 +5970,37 @@
         "sha256": "e98c719db8b8054812687fe28500cb6be964fc5460f4e9e4f1a3df87b84b55d7"
       },
       "sources": [
-        "docs/development-status.md",
         "tests/test_plan_pillow_update.py",
         "tools/plan_pillow_update.py"
       ]
+    },
+    {
+      "id": "revised-python-controller",
+      "review": {
+        "path": "artifacts/research/2026-12-28/revised-python-controller/review.json",
+        "sha256": "24bca2c9d68ba26a8aaa1b6be1ab3ea3eb0059ab07af73eb842fe24077f79095"
+      },
+      "sources": [
+        "benchmarks/agent-effectiveness/development/muse-python-revised/README.md",
+        "data/muse_development_content.json",
+        "data/muse_development_tasks.json",
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_check_muse_exposure.py",
+        "tests/test_development_plan_report.py",
+        "tests/test_evalplus_pilot.py",
+        "tests/test_muse_evalplus.py",
+        "tests/test_muse_evalplus_order.py",
+        "tools/_confirmation.py",
+        "tools/_evalplus_extraction.py",
+        "tools/_evalplus_pilot.py",
+        "tools/check_muse_exposure.py",
+        "tools/muse_evalplus.py",
+        "tools/muse_evalplus_order.py",
+        "tools/replay_muse_cases.py",
+        "tools/verify_muse_inputs.py"
+      ]
     }
   ],
-  "history_sha256": "861af668d2ea8ee3dbafe32b56e5708cc61f3b19337304a7eb8295fa39894186"
+  "history_sha256": "da481389638b5708e4aa9512f33f3f98ea7c8176c5a7f2d3c9e9cdadacaf7355"
 }

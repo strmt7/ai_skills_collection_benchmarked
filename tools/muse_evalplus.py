@@ -22,6 +22,7 @@ from _evalplus_pilot import (
     TRANSFER_MEMORY_BYTES,
     WHEELS,
     WORKER,
+    Cohort,
     grade,
     problems,
     read_pin,
@@ -37,6 +38,8 @@ from evalplus_pilot import historical_guide, outcome, require_digest
 SKILL = "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md"
 TRANSFER_SOURCE = "1a775a53cca98aad1520cf370e5a2e2a6c0d44fd"
 TRANSFER_MANIFEST = "262a8a5c16e00b389b0c81e46eb4abfdf6363281af6ca50bb1d514900da27b2f"
+REVISED_SOURCE = "c7c9085720717f29214dfbb47d21c15985a1d6b0"
+REVISED_MANIFEST = "d2cce4425b74aba1a43bf29e2ae0a8d801083befbde9edfdf398f920640875d9"
 PILOT_SCOPE = "public_exposed_development"
 TRANSFER_SCOPE = "installed_python_development"
 PREFIX = (
@@ -92,29 +95,37 @@ def campaign(tasks: dict[str, Any], source: str, guide: bytes, model: str) -> tu
     return plan, requests
 
 
-def installed_guide() -> bytes:
+def installed_guide(cohort: Cohort = Cohort.TRANSFER) -> bytes:
     """Rebuild and verify the frozen single-guide installation independently of the working tree."""
+    source, manifest = {
+        Cohort.TRANSFER: (TRANSFER_SOURCE, TRANSFER_MANIFEST),
+        Cohort.REVISED: (REVISED_SOURCE, REVISED_MANIFEST),
+    }[cohort]
     with tempfile.TemporaryDirectory() as tmp:
         package, installed = Path(tmp) / "python.zip", Path(tmp) / "python"
-        package_skills.assemble(ROOT, TRANSFER_SOURCE, [SKILL], package, maintained=True)
+        package_skills.assemble(ROOT, source, [SKILL], package, maintained=True)
         package_skills.extract(package, installed)
-        (guide,) = guides(package, installed, ROOT, TRANSFER_MANIFEST).values()
+        (guide,) = guides(package, installed, ROOT, manifest).values()
         return guide.delivery().encode()
 
 
-def transfer_tasks(assets: Path) -> dict[str, Any]:
-    """Bind the second rank window to the development register before producing any requests."""
-    original = problems(assets)
-    selected = problems(assets, followup=True)
+def transfer_tasks(assets: Path, cohort: Cohort = Cohort.TRANSFER) -> dict[str, Any]:
+    """Bind the selected and preceding rank windows to the original development assignments."""
     registered = development_tasks()
-    for name in ("HumanEval", "Mbpp"):
-        ordered = [key for group in (original, selected) for key in group if key.startswith(name + "/")]
-        if len(ordered) != 2 * COHORT_SIZE or ordered != registered[name.lower()]:
-            raise ValueError("Unexpected transfer allocation")
-    prompts = {row["prompt"] for row in selected.values()}
-    if len(prompts) != len(selected) or any(row["prompt"] in prompts for row in original.values()):
-        raise ValueError("Repeated development prompt")
-    return selected
+    prompts: set[str] = set()
+    for group in Cohort:
+        selected = problems(assets, cohort=group)
+        for name in ("HumanEval", "Mbpp"):
+            ordered = [key for key in selected if key.startswith(name + "/")]
+            if len(ordered) != COHORT_SIZE or ordered != registered[name.lower()][group.window]:
+                raise ValueError("Unexpected transfer allocation")
+        for task in selected.values():
+            if task["prompt"] in prompts:
+                raise ValueError("Repeated development prompt")
+            prompts.add(task["prompt"])
+        if group is cohort:
+            return selected
+    raise ValueError("Unknown development cohort")
 
 
 def prepare(
@@ -168,16 +179,14 @@ def verify_plan(assets: Path, directory: Path, digest: str) -> tuple[dict[str, A
 
 
 def grade_reply(
-    assets: Path, runtime: Path, output: Path, task: str, reply: bytes, *, followup: bool = False
+    assets: Path, runtime: Path, output: Path, task: str, reply: bytes, *, cohort: Cohort = Cohort.PILOT
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Apply identical delivery rules in both conditions. Never select the better of two scores."""
     extracted = output / "extraction"
-    records = extract(assets, runtime, extracted, [{"task_id": task, "solution": reply.decode()}], followup=followup)
+    records = extract(assets, runtime, extracted, [{"task_id": task, "solution": reply.decode()}], cohort=cohort)
     cleaned = read_pin(extracted / "01.py", records[0]["solution_sha256"])
-    raw = grade(assets, runtime, output / "raw", task, reply, followup=followup)
-    published = (
-        raw if reply == cleaned else grade(assets, runtime, output / "extracted", task, cleaned, followup=followup)
-    )
+    raw = grade(assets, runtime, output / "raw", task, reply, cohort=cohort)
+    published = raw if reply == cleaned else grade(assets, runtime, output / "extracted", task, cleaned, cohort=cohort)
     return raw, published
 
 
@@ -229,9 +238,10 @@ def grade_slot(args: argparse.Namespace, plan: dict[str, Any], audited: dict[int
     if not output.is_relative_to(ROOT / ".venv"):
         raise ValueError("Use a private grading directory")
     output.mkdir(parents=True)
-    raw, published = grade_reply(
-        args.assets, args.runtime, output, slot["task_id"], reply, followup=plan["scope"] == TRANSFER_SCOPE
-    )
+    cohort = Cohort.PILOT
+    if plan["scope"] == TRANSFER_SCOPE:
+        cohort = Cohort.REVISED if plan["source"] == REVISED_SOURCE else Cohort.TRANSFER
+    raw, published = grade_reply(args.assets, args.runtime, output, slot["task_id"], reply, cohort=cohort)
     record = {"plan_sha256": args.plan_sha256, **slot, **metadata, "raw": raw, "extracted": published}
     data = encode(record)
     (output / "receipt.json").write_bytes(data)

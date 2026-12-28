@@ -5,6 +5,7 @@ from __future__ import annotations
 import gzip
 import json
 import re
+from enum import Enum
 from itertools import permutations
 from pathlib import Path
 from typing import Any
@@ -50,14 +51,25 @@ def read_pin(path: Path, expected: str) -> bytes:
     return raw
 
 
-def select(rows: list[dict[str, Any]], *, followup: bool = False) -> list[dict[str, Any]]:
+class Cohort(Enum):
+    """Fixed development windows. The rank key never includes study outcomes."""
+
+    PILOT = 0
+    TRANSFER = 1
+    REVISED = 2
+
+    @property
+    def window(self) -> slice:
+        start = COHORT_SIZE * self.value
+        return slice(start, start + COHORT_SIZE)
+
+
+def select(rows: list[dict[str, Any]], *, cohort: Cohort = Cohort.PILOT) -> list[dict[str, Any]]:
     """Rank by ID alone after filtering the prompt, independently of any solution or outcome."""
     eligible = [row for row in rows if SEQUENCES.search(row["prompt"])]
-    start = COHORT_SIZE if followup else 0
-    stop = start + COHORT_SIZE
-    if len(eligible) < stop or len({row["task_id"] for row in rows}) != len(rows):
+    if len(eligible) < cohort.window.stop or len({row["task_id"] for row in rows}) != len(rows):
         raise ValueError("Incomplete or ambiguous task frame")
-    return sorted(eligible, key=lambda row: sha256(("python-sequences-v1/" + row["task_id"]).encode()))[start:stop]
+    return sorted(eligible, key=lambda row: sha256(("python-sequences-v1/" + row["task_id"]).encode()))[cohort.window]
 
 
 def publisher_rows(assets: Path, name: str) -> list[dict[str, Any]]:
@@ -66,11 +78,11 @@ def publisher_rows(assets: Path, name: str) -> list[dict[str, Any]]:
     return [json.loads(line) for line in raw.splitlines()]
 
 
-def problems(assets: Path, *, followup: bool = False) -> dict[str, dict[str, Any]]:
+def problems(assets: Path, *, cohort: Cohort = Cohort.PILOT) -> dict[str, dict[str, Any]]:
     """Keep benchmark data private to the controller. Alternate the two datasets."""
     groups = []
     for name in DATASETS:
-        groups.append(select(publisher_rows(assets, name), followup=followup))
+        groups.append(select(publisher_rows(assets, name), cohort=cohort))
     return {row["task_id"]: row for pair in zip(*groups, strict=True) for row in pair}
 
 
@@ -104,7 +116,7 @@ def check_grade(result: Any, problem: dict[str, Any]) -> None:
             raise ValueError("Incomplete evaluator result")
 
 
-def run_worker(runtime: Path, output: Path, files: dict[str, bytes], *, followup: bool) -> tuple[str, bytes]:
+def run_worker(runtime: Path, output: Path, files: dict[str, bytes], *, cohort: Cohort) -> tuple[str, bytes]:
     """Stage an EvalPlus run and close the lease before returning the packet identity and native stream."""
     output = checked_path(output)
     if output == ROOT / ".venv" or not output.is_relative_to(ROOT / ".venv"):
@@ -117,7 +129,7 @@ def run_worker(runtime: Path, output: Path, files: dict[str, bytes], *, followup
         client,
         output / "lease.json",
         seconds=245,
-        resources=TRANSFER_LIMITS if followup else PILOT_LIMITS,
+        resources=PILOT_LIMITS if cohort is Cohort.PILOT else TRANSFER_LIMITS,
     )
     try:
         identity = lease.create()
@@ -144,10 +156,10 @@ def run_worker(runtime: Path, output: Path, files: dict[str, bytes], *, followup
 
 
 def grade(
-    assets: Path, runtime: Path, output: Path, task_id: str, solution: bytes | None, *, followup: bool = False
+    assets: Path, runtime: Path, output: Path, task_id: str, solution: bytes | None, *, cohort: Cohort = Cohort.PILOT
 ) -> dict[str, Any]:
     """Run a single unedited module. None requests a publisher reference control only."""
-    task = problems(assets, followup=followup)[task_id]
+    task = problems(assets, cohort=cohort)[task_id]
     files = {name: read_pin(assets / name, digest) for name, digest in WHEELS.items()}
     files["worker.py"] = WORKER.read_bytes()
     files["problem.json"] = json.dumps(task).encode()
@@ -156,7 +168,7 @@ def grade(
         if len(solution) > 1024**2:
             raise ValueError("Solution exceeds the pilot reply budget")
         files["solution.py"] = solution
-    packet, raw = run_worker(runtime, output, files, followup=followup)
+    packet, raw = run_worker(runtime, output, files, cohort=cohort)
     result = strict_json(raw.decode("utf-8"))
     check_grade(result, task)
     receipt = {

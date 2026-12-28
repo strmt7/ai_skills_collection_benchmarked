@@ -16,8 +16,8 @@ MIN_TASKS = 2_000
 MIN_BENCHMARKS = 4
 DEVELOPMENT = ROOT / "data/muse_development_tasks.json"
 CONTENT = ROOT / "data/muse_development_content.json"
-CONTENT_SHA256 = "86623c023d0969625a862840b7073de1a9d2efa90a369007bf381ef5471df6c9"
-DEVELOPMENT_SHA256 = "538ac41eacb785274f32012d1d84ea3778e97e393414e9cc9369997cfae2358e"
+CONTENT_SHA256 = "6b94e037551ca009310b4d31e04672e9659a720f320a884fa2077d7c1a66836e"
+DEVELOPMENT_SHA256 = "387c4ebc056c70717bf0fb013c78ef1afcfee8e76e67a3933d3d91808e35e491"
 
 # Historical selections supply additional identities even when original task text is unavailable.
 ENGINEERING = ROOT / "artifacts/research/2026-10-02/skillsbench-engineering-partitions.json"

@@ -18,8 +18,8 @@ def inventory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, list
         "aime": ["2025/0", "2026/1"],
         "bbh": ["group/3"],
         "gsm8k": ["test.jsonl/10"],
-        "humaneval": ["HumanEval/0", "HumanEval/1"],
-        "mbpp": ["Mbpp/8", "Mbpp/9"],
+        "humaneval": ["HumanEval/0", "HumanEval/1", "HumanEval/2"],
+        "mbpp": ["Mbpp/8", "Mbpp/9", "Mbpp/10"],
         "ifeval": ["1", "2"],
         "swe-bench": ["issue-2", "issue-1"],
         "testeval": ["10"],
@@ -33,11 +33,14 @@ def inventory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, list
     monkeypatch.setattr(
         exposure,
         "problems",
-        lambda path, *, followup: (
-            {"HumanEval/1": {"prompt": "new"}, "Mbpp/9": {"prompt": "newer"}}
-            if followup
-            else {"HumanEval/0": {"prompt": "hello\n", "test": "absent"}, "Mbpp/8": {"prompt": "another"}}
-        ),
+        lambda path, *, cohort: {
+            exposure.Cohort.PILOT: {
+                "HumanEval/0": {"prompt": "hello\n", "test": "absent"},
+                "Mbpp/8": {"prompt": "another"},
+            },
+            exposure.Cohort.TRANSFER: {"HumanEval/1": {"prompt": "new"}, "Mbpp/9": {"prompt": "newer"}},
+            exposure.Cohort.REVISED: {"HumanEval/2": {"prompt": "third"}, "Mbpp/10": {"prompt": "fourth"}},
+        }[cohort],
     )
     monkeypatch.setattr(
         exposure.reasoning, "select", lambda path: [[("group/3", "row", "answer")], [("test.jsonl/10", "word", "key")]]
@@ -87,8 +90,8 @@ def test_hash_exact_task_before_instruction_or_answer(
     output = args + ["--output", str(exposure.REGISTRY)]
     assert exposure.main(output) == 0
     result = json.loads(capsys.readouterr().out)
-    assert result["tasks"] == 15
-    assert result["reserved_ids"] == 16
+    assert result["tasks"] == 17
+    assert result["reserved_ids"] == 18
     assert exposure.main(output) == 1
     assert exposure.main(args + ["--check"]) == 0
     data = json.loads(exposure.REGISTRY.read_bytes())
@@ -96,6 +99,8 @@ def test_hash_exact_task_before_instruction_or_answer(
     assert data["humaneval"]["HumanEval/0"] == exposure.sha256(b"hello\n")
     assert data["humaneval"]["HumanEval/1"] == exposure.sha256(b"new")
     assert data["mbpp"]["Mbpp/9"] == exposure.sha256(b"newer")
+    assert data["humaneval"]["HumanEval/2"] == exposure.sha256(b"third")
+    assert data["mbpp"]["Mbpp/10"] == exposure.sha256(b"fourth")
     assert data["bigcodebench"]["BigCodeBench/11"] == exposure.sha256(b"complete")
     assert data["gsm8k"]["test.jsonl/10"] == exposure.sha256(b"word")
     assert data["swe-bench"]["issue-2"] == exposure.sha256(b"second")

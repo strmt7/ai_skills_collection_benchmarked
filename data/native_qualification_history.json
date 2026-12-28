@@ -9101,9 +9101,11 @@
         "tests/test_audit_muse_isolation.py",
         "tests/test_check_muse_exposure.py",
         "tests/test_development_plan_report.py",
+        "tests/test_evalplus_pilot.py",
         "tests/test_muse_evalplus.py",
         "tests/test_muse_scorecard.py",
         "tools/_confirmation.py",
+        "tools/_evalplus_extraction.py",
         "tools/_evalplus_pilot.py",
         "tools/audit_muse_isolation.py",
         "tools/check_muse_exposure.py",
@@ -9134,14 +9136,19 @@
         "sha256": "c9da52561f64ac759126f646b0891ccac2d436939ab7f3efc267ea44009806d9"
       },
       "superseded_sources": [
+        "data/muse_development_content.json",
+        "data/muse_development_tasks.json",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "docs/skill-effectiveness.md",
+        "tests/test_check_muse_exposure.py",
+        "tests/test_development_plan_report.py",
         "tests/test_muse_bigcodebench.py",
         "tools/_bigcodebench_runtime.py",
         "tools/_confirmation.py",
         "tools/audit_muse_isolation.py",
+        "tools/check_muse_exposure.py",
         "tools/muse_bigcodebench.py",
         "tools/verify_muse_inputs.py"
       ]
@@ -9189,6 +9196,7 @@
       "superseded_sources": [
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
+        "tools/_confirmation.py",
         "tools/_evalplus_pilot.py"
       ]
     },
@@ -9233,7 +9241,8 @@
       },
       "superseded_sources": [
         "docs/muse-benchmarks.md",
-        "tools/audit_muse_isolation.py"
+        "tools/audit_muse_isolation.py",
+        "tools/verify_muse_inputs.py"
       ]
     },
     {
@@ -9328,7 +9337,12 @@
         "sha256": "689be1270a7e72a43dcfbc87373a0162de5822e68530b58a17a321625a0c4a01"
       },
       "superseded_sources": [
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_evalplus.py",
+        "tests/test_muse_evalplus_order.py",
+        "tools/muse_evalplus.py",
+        "tools/muse_evalplus_order.py"
       ]
     },
     {
@@ -9354,6 +9368,25 @@
       "review": {
         "path": "artifacts/research/2026-12-28/prompt-procedure/review.json",
         "sha256": "a6f14d0895bd83d749a16bbfb57b4423c8a8ba2a9f6b3f8d581a5de1442375e0"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/paired-python-cases/review.json",
+        "sha256": "267911b65f1ac9c939b22a852b2a38c658d12fc487a5e609230a664dadf2cb1c"
+      },
+      "superseded_sources": [
+        "tools/_evalplus_pilot.py",
+        "tools/replay_muse_cases.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/shared-pillow-locks/review.json",
+        "sha256": "e98c719db8b8054812687fe28500cb6be964fc5460f4e9e4f1a3df87b84b55d7"
       },
       "superseded_sources": [
         "docs/development-status.md"

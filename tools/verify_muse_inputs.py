@@ -18,6 +18,7 @@ from _trial_report_cli import REPORT_ERRORS, ReportParser
 
 # Each digest covers the ordered [condition, SHA-256(user text)] rows from the frozen requests.
 EXPECTED = {
+    "python-revised": "9c3b71dc9f9e024f8908695a04d554bfae6985234ef19e24477e36fcebeac7c9",
     "bigcodebench-order": "3313accbae79378525a68c2d2705c07196c8043f2311e5be5c923eef794a9e84",
     "bigcodebench": "3a14812ba026fc8e8737a4fbb47302b0796265f90029503ff466138c81947ead",
     "python-transfer": "b9e9addd67fa30e9c3457042be158fed79bd836d81622e39718cbb0d2d77eb37",
@@ -42,15 +43,19 @@ def inputs(study: str, assets: Path) -> tuple[list[tuple[str, bool]], bytes]:
             (coding.PREFIX + value, (i % 4 in (1, 2)) != (study == "bigcodebench-order"))
             for i, value in enumerate(library_prompts.values())
         ], coding.installed_guide()
-    if study in ("python", "python-transfer"):
-        followup = study == "python-transfer"
+    if study in ("python", "python-transfer", "python-revised"):
+        python_cohort = {
+            "python": coding.Cohort.PILOT,
+            "python-transfer": coding.Cohort.TRANSFER,
+            "python-revised": coding.Cohort.REVISED,
+        }[study]
         guide = (
-            coding.installed_guide()
-            if followup
-            else coding.historical_guide({"source": PYTHON_SOURCE, "skill": coding.SKILL})
+            coding.historical_guide({"source": PYTHON_SOURCE, "skill": coding.SKILL})
+            if python_cohort is coding.Cohort.PILOT
+            else coding.installed_guide(python_cohort)
         )
-        problems = coding.transfer_tasks(assets) if followup else coding.problems(assets)
-        window = slice(coding.COHORT_SIZE, None) if followup else slice(coding.COHORT_SIZE)
+        problems = coding.problems(assets, cohort=python_cohort)
+        window = python_cohort.window
         expected = [
             task for pair in zip(reserved["humaneval"][window], reserved["mbpp"][window], strict=True) for task in pair
         ]

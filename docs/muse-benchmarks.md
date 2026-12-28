@@ -378,10 +378,11 @@ Keep the same output budget in both conditions.
 
 #### How many distinct tasks remain?
 
-The [offline publisher inventory](../artifacts/research/2026-12-28/publisher-population/README.md)
-found **at most 4,155 distinct inputs** across six pinned families after
-exact exclusions. Two BigCodeBench IDs carried the same prompt. Setting
-both aside leaves 4,154 rows for further review. This count gives zero
+Replaying the [offline publisher inventory](../artifacts/research/2026-12-28/publisher-population/README.md)
+after the [third Python allocation](#test-the-revised-guide-on-new-python-tasks)
+leaves **at most 4,131 distinct inputs** across six pinned families.
+Two BigCodeBench IDs carried the same prompt. Setting both aside leaves
+4,130 rows for further review. This count gives zero
 confirmation credit. Public exposure, related problems, rights and native
 grading can narrow the pool substantially.
 
@@ -391,9 +392,9 @@ Keep development observations in the skill's review history. Use them
 to propose a general change, state what could go wrong and test that
 mechanism independently. Use a fresh population for the next comparison.
 Once a result informs an edit, its tasks cannot confirm that edit.
-The checker excludes **375 reserved IDs** at registration and again
+The checker excludes **399 reserved IDs** at registration and again
 during final review. The [development inventory](../data/muse_development_tasks.json)
-covers 346 tasks with [exact source fingerprints](../data/muse_development_content.json).
+covers 370 tasks with [exact source fingerprints](../data/muse_development_content.json).
 Three earlier allocations add 29 ID exclusions, including aliases. These
 counts measure different things. See the [source records and ID conventions](../artifacts/research/2026-12-27/muse-exposure/README.md).
 
@@ -559,6 +560,30 @@ came first. This contrast can range from −200 to +200 points.
 `changed_status` counts tasks whose outcome for the same condition
 changed between periods. Inspect both directions and all losses.
 Never add the period counts to the order counts.
+
+### Test the revised guide on new Python tasks
+
+The [revised protocol](../benchmarks/agent-effectiveness/development/muse-python-revised/README.md)
+reserves ranks 25–36 per dataset. This leaves 128 HumanEval+ and 342
+MBPP+ rows outside the development allocation. The [preparation record](../artifacts/research/2026-12-28/revised-python-controller/review.json)
+binds the installed guide, prompts, schedule and prior records.
+The study digest is `848004663b5c92d4b37a0507b0ca794f82ea4b65f860e63530d4948b7842cce9`.
+
+On all 24 complete unguided requests the installed 130-guide library
+returned `unavailable`. This means the first result could not run with the
+declared permissions. The result says nothing about whether an explicitly
+supplied guide improves answers. For reproduction, use the [discovery
+procedure](../artifacts/research/2026-12-28/prompt-procedure/README.md)
+with the revised protocol's source revision, only the complete request
+prefix and `transfer_tasks(assets, Cohort.REVISED)` from `muse_evalplus`.
+
+Use fresh private study, responses and grading directories. Add
+`'--revised'` to `$inputs` **before** freezing and use the same option
+for every step. Compare the digest above before collection. For audit,
+grade and score, append `@('--previous-order', $earlierResponses)` to
+`$runs` before constructing `$grading`. Supply the six original order
+blocks there. Keep the original transfer directory in `$previous`.
+The historical and revised studies cannot exchange responses or grades.
 
 ### Repeat BigCodeBench in the opposite order
 

@@ -366,19 +366,21 @@ def test_secondary_requires_every_original(study, case):
 def test_bad_extraction_stops_before_container_creation(tmp_path, monkeypatch, entries):
     import _evalplus_extraction as module
 
-    monkeypatch.setattr(module, "problems", lambda _, *, followup: {"Mbpp/0": {"entry_point": "f"}})
+    monkeypatch.setattr(module, "problems", lambda _, *, cohort: {"Mbpp/0": {"entry_point": "f"}})
     with pytest.raises(ValueError):
         module.extract(tmp_path, tmp_path, tmp_path / "output", entries)
     assert not (tmp_path / "output").exists()
 
 
-@pytest.mark.parametrize(("transfer", "gib"), [(False, 2), (True, 6)])
-def test_runtime_failure_still_closes_lease(tmp_path, monkeypatch, study, transfer, gib):
+@pytest.mark.parametrize(
+    ("group", "gib"), [(pilot.Cohort.PILOT, 2), (pilot.Cohort.TRANSFER, 6), (pilot.Cohort.REVISED, 6)]
+)
+def test_runtime_failure_still_closes_lease(tmp_path, monkeypatch, study, group, gib):
     closed = []
     monkeypatch.setattr(pilot, "ROOT", tmp_path)
 
-    def selected(_, *, followup):
-        assert followup is transfer
+    def selected(_, *, cohort):
+        assert cohort is group
         return study[0]
 
     monkeypatch.setattr(pilot, "problems", selected)
@@ -396,7 +398,7 @@ def test_runtime_failure_still_closes_lease(tmp_path, monkeypatch, study, transf
 
     monkeypatch.setattr(pilot, "ContainerLease", capture)
     with pytest.raises(RuntimeError, match="start failed"):
-        pilot.grade(tmp_path, tmp_path, tmp_path / ".venv" / "fresh", "HumanEval/0", b"", followup=transfer)
+        pilot.grade(tmp_path, tmp_path, tmp_path / ".venv" / "fresh", "HumanEval/0", b"", cohort=group)
     assert closed == [True]
 
 

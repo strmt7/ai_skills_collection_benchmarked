@@ -12,7 +12,7 @@ import muse_aime as math
 import muse_ifeval as writing
 import muse_reasoning as reasoning
 from _confirmation import development_tasks, reserved_ids
-from _evalplus_pilot import problems
+from _evalplus_pilot import Cohort, problems
 from _muse_pair import encode, pinned, sha256
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
@@ -69,8 +69,8 @@ def collect(args: argparse.Namespace) -> dict[str, dict[str, str]]:
 
     for task, prompt in libraries.prompts(args.bigcodebench).items():
         add("bigcodebench", task, prompt)
-    for followup in (False, True):
-        for key, problem in problems(args.evalplus, followup=followup).items():
+    for window in Cohort:
+        for key, problem in problems(args.evalplus, cohort=window).items():
             add(key.split("/")[0].lower(), key, problem["prompt"])
     for group in reasoning.select(args.reasoning):
         for key, text, _ in group:
