@@ -5481,6 +5481,7 @@
         "sha256": "08f5fa7ac1cc40e298754d40cdebf2bffb6b5d5e16ab75165522967fa7e0a117"
       },
       "superseded_sources": [
+        "tests/test_tools_cli_contract.py",
         "tools/check_benchmark_artifact.py",
         "tools/qualify_trial_profile_cleanup.py",
         "tools/report_development_plan.py",
@@ -5546,6 +5547,7 @@
       },
       "superseded_sources": [
         "docs/native-source-topology.md",
+        "tests/test_tools_cli_contract.py",
         "tests/test_transfer_benchmark_submission.py",
         "tests/test_transfer_benchmark_topology.py",
         "tools/transfer_benchmark_submission.py",
@@ -8385,6 +8387,7 @@
         "AGENTS.md",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "docs/development.md",
         "docs/recognized-skill-benchmarks.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "tests/test_improved_skills.py",
@@ -8694,6 +8697,7 @@
         "sha256": "d667039161bd13b04b7f82efe161e053d1046b072f7641909430730d031e0ad4"
       },
       "superseded_sources": [
+        "README.md",
         "docs/development-status.md",
         "docs/muse-benchmarks.md",
         "docs/muse-comparison.svg",
@@ -9361,7 +9365,11 @@
         "sha256": "f34cf7289b5723d834c7dd5edf49298f0b9d3dee07d63c64b811b84f8ac09099"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "data/development_plan.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "tests/test_report_muse_python_order.py",
+        "tools/report_muse_python_order.py"
       ]
     },
     {
@@ -9390,6 +9398,16 @@
       },
       "superseded_sources": [
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/revised-python-controller/review.json",
+        "sha256": "24bca2c9d68ba26a8aaa1b6be1ab3ea3eb0059ab07af73eb842fe24077f79095"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md"
       ]
     }
   ]

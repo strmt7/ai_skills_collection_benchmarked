@@ -563,6 +563,13 @@ Never add the period counts to the order counts.
 
 ### Test the revised guide on new Python tasks
 
+The [completed comparison](../artifacts/research/2026-12-28/revised-python-results/README.md)
+found gains of 8.33 points on HumanEval+ and 12.50 on MBPP+ with
+explicit delivery. With only the MBPP base tests, the change was
+−8.33 points. One full-suite loss occurred in one order. No task counts
+toward confirmation. Reproduce the chart and all four comparisons with
+`python tools/report_muse_python_order.py --revised --check --json`.
+
 The [revised protocol](../benchmarks/agent-effectiveness/development/muse-python-revised/README.md)
 reserves ranks 25–36 per dataset. This leaves 128 HumanEval+ and 342
 MBPP+ rows outside the development allocation. The [preparation record](../artifacts/research/2026-12-28/revised-python-controller/review.json)

@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "e54137e97fcb133827090d925ad55800ead831ee",
+  "source_records": [
+    {
+      "path": "README.md",
+      "sha256": "7cbafd7aede829dabab972bf695a20f7e9ed58c3452265e0016f3611ff74252f"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/revised-python-results/README.md",
+      "sha256": "685f8eb7a6ca17a5dd59e71a170b156ba6e65e8ddb7761a4d2d2587550817b41"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/revised-python-results/comparison.svg",
+      "sha256": "33810ca57ada6b86f292c474e9bfdc830585b66cff3a768a8a7c8428d932f98d"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/revised-python-results/measurements.csv",
+      "sha256": "7611e9e96910110ff0c2fdc268176ffa8e4e1f5a9162b18c6deacae374436341"
+    },
+    {
+      "path": "data/development_plan.json",
+      "sha256": "b866ea39e5676f9ab8888478ae48f89ca3ed8847a512eb9ed8b10287936924a9"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "0fe9b1656405021ffa762c574581420159f74cbddd89079af6b3f9c7e0f436a4"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "31c95c5027045697ac00d64e2b2bcfc805ea5de9bdeb5fbdbc4562cd672b7b31"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "478f230bf81d864b3ae01cd6e33017241db5ce6797e0bd72cc45302c2cda4e06"
+    },
+    {
+      "path": "tests/test_report_muse_python_order.py",
+      "sha256": "5d0753fee5361afa966ee2292475c12b7586a78420d927e22fb1635b5bb8837b"
+    },
+    {
+      "path": "tools/report_muse_python_order.py",
+      "sha256": "c48dffeaea93bdbae46e37475c39a143717c7311707395d63b9dbfb9422c1e45"
+    }
+  ],
+  "controller_sha256": "24bca2c9d68ba26a8aaa1b6be1ab3ea3eb0059ab07af73eb842fe24077f79095",
+  "study_sha256": "848004663b5c92d4b37a0507b0ca794f82ea4b65f860e63530d4948b7842cce9",
+  "summary_sha256": "705029a2f135d8ff3de3997126ad7b8a08a7db05c1051813f54a9dcd341bffd6",
+  "datasets_sha256": "5c5ba7611f1a0d64ec2832ce62293c1230ae3c78a7c806343a90685872ccf247",
+  "grades_sha256": "248cf5f75179cf7f3541b779d18adbe0817826dc8b596f7a0a851cd2049f9447",
+  "receipt_indexes": {
+    "01": "8483f91f8c3fc3c11d75daef4808b058a888b73f3651ab08ff02ddf0d6b52362",
+    "02": "1cebb94ef0d85756951beedb362d8fad11944ccbaa6dad50563c72270d795986",
+    "03": "bcef93866435a19ca0ffce7a1402d326e539ae8ebe608325c42b01074d310e0c",
+    "04": "cadcc0a0a76d83b2b53705cd40aed7baf44c91aba65a790c0caa0c620dfca7fe",
+    "05": "5a3e0e92a7ecffff97112c53cc8a73325f0fad9eadccb7ebedb0dc6a264d31ef",
+    "06": "8115a7f9ffd9c3de28077fedbab7b35e1b4fc64fc59c4d4dfdc1f7591b3ecae3"
+  },
+  "artifacts": {
+    "measurements.csv": "7611e9e96910110ff0c2fdc268176ffa8e4e1f5a9162b18c6deacae374436341",
+    "comparison.svg": "33810ca57ada6b86f292c474e9bfdc830585b66cff3a768a8a7c8428d932f98d"
+  },
+  "model_invocations": 102,
+  "development_tasks": 24,
+  "confirmation_tasks": 0,
+  "isolation": {
+    "blocks": {
+      "01": {
+        "records_sha256": "b03ecebdde74fec67690e4fc7c292800774424eb0078b0b4162322ba330ea6e3",
+        "readiness_cached_tokens": 0,
+        "cached_tokens_histogram": {
+          "default": {
+            "138": 3,
+            "0": 3,
+            "161": 2
+          },
+          "collection": {
+            "138": 3,
+            "1093": 2,
+            "0": 3
+          }
+        }
+      },
+      "02": {
+        "records_sha256": "9f47d9da7a9802c72ef8f0aab3cab5993a1e066c3dfd52379083703b69904a32",
+        "readiness_cached_tokens": 0,
+        "cached_tokens_histogram": {
+          "default": {
+            "138": 2,
+            "161": 2,
+            "0": 4
+          },
+          "collection": {
+            "138": 5,
+            "0": 2,
+            "1093": 1
+          }
+        }
+      },
+      "03": {
+        "records_sha256": "2a6edf87f26ef964cbb64a9d8d0fa81ad880e802cc7f0dfd087c5f977a434168",
+        "readiness_cached_tokens": 138,
+        "cached_tokens_histogram": {
+          "default": {
+            "138": 4,
+            "0": 3,
+            "162": 1
+          },
+          "collection": {
+            "138": 7,
+            "0": 1
+          }
+        }
+      },
+      "04": {
+        "records_sha256": "abc54033ec9de29e0a05ea0aa680b677f9da04e2b29724b59cffa6421b18f66d",
+        "readiness_cached_tokens": 138,
+        "cached_tokens_histogram": {
+          "default": {
+            "138": 4,
+            "0": 4
+          },
+          "collection": {
+            "138": 6,
+            "0": 2
+          }
+        }
+      },
+      "05": {
+        "records_sha256": "79a14091484a6b9c5d0cc59e6111a82abed23c240137174fe26383ac31c3b6b0",
+        "readiness_cached_tokens": 138,
+        "cached_tokens_histogram": {
+          "default": {
+            "138": 3,
+            "0": 3,
+            "161": 1,
+            "162": 1
+          },
+          "collection": {
+            "138": 5,
+            "1094": 1,
+            "0": 2
+          }
+        }
+      },
+      "06": {
+        "records_sha256": "c763ef7edc91e30727d64b4e7bc98d9cbbdb413186fa224b0700c9c35b3e8a77",
+        "readiness_cached_tokens": 138,
+        "cached_tokens_histogram": {
+          "default": {
+            "138": 2,
+            "0": 6
+          },
+          "collection": {
+            "0": 3,
+            "1093": 2,
+            "138": 3
+          }
+        }
+      }
+    },
+    "server_reset_verified": false
+  },
+  "checks": [
+    "Verified the controller and study digests, all six readiness records and 96 answers against the frozen requests. Checked distinct response IDs against 151 earlier records. Cache counters cannot establish a server reset.",
+    "Reconstructed both request orders and periods from the native evaluations. Checked original and extracted answers against base and extended tests. Verified closure of all 208 grading leases.",
+    "Replayed both public studies. Tested numeric cache histogram keys, switched controllers, chart and measurement digests. The revised public measurements reproduce both the private scorecard outcomes and the elapsed totals.",
+    "Ran 873 affected tests on each of Windows and Linux. Checked documentation after the hosted status update. Verified lint, formatting, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "scope": "Revised Python guide development with explicit delivery. No confirmation or promotion."
+}

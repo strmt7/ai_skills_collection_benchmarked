@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "e54137e97fcb133827090d925ad55800ead831ee",
+  "source_records": [
+    {
+      "path": "docs/development.md",
+      "sha256": "8c16096cd1693c936452b0330cd0cc227ec9ccf16bfe2c6bb21988ec2761d1f6"
+    },
+    {
+      "path": "tests/test_tools_cli_contract.py",
+      "sha256": "5bb558cbb26f97a416f4bcc74fa72c90b28443263661885d22de3c1989e50361"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Worktree CLI integration and isolated exit behavior",
+  "checks": [
+    "Reviewed the Ubuntu 3.14.11 timeout in Actions job 161917655639. Kept the complete default CLI scan. Replaced the duplicate in-process checkout walk with a real Git fixture for modified and untracked files, redacted failure output and clean recovery.",
+    "Ran 479 CLI, documentation and development plan tests on each of Windows and Linux. Checked lint, formatting, compilation and types. Hosted coverage acceptance remains outstanding.",
+    "The first Linux run through a Windows mount exceeded its overall time budget after four failures. Reproduced an executable-bit mismatch on the mount. All four cases passed separately in a native Linux checkout before rerunning the group there. Rechecked 101 documentation and plan tests on both systems after adding checkout guidance."
+  ]
+}

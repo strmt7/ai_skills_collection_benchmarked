@@ -25,9 +25,18 @@ preserves its original findings. Development uses one worker on `main`.
    The [completed Python repeat](../artifacts/research/2026-12-28/python-order-results/README.md)
    found one guided win in one order only. Retire these tasks from
    selection and tuning. Extended tests caught 16 failures that the
-   base tests missed. Extraction changed no pass decisions. Evaluate
-   the next installed version on new development tasks that exercise
-   behavior beyond the examples. Measure automatic selection separately.
+   base tests missed. Extraction changed no pass decisions.
+   The [revised comparison](../artifacts/research/2026-12-28/revised-python-results/README.md)
+   used 24 new tasks. Three guided wins held across orders, but the
+   library recommended nothing. Keep those prompts out of further
+   selection and tuning. First verify action declarations on the maintained
+   guides against their actual resource requirements. Then compare
+   top-result and permission-aware retrieval on independent labeled
+   requests. Include unrelated and ambiguous requests. Report incorrect
+   offers, useful offers, abstentions and unavailable actions separately.
+   Preserve the current default until the alternative demonstrates
+   better relevance without relaxing action restrictions. Test explicit
+   delivery on a separate population with extended and base checks.
    Before sampling, fix the eligible publisher tasks, overlap exclusions,
    minimum useful gain, sample size, uncertainty method and decision rule.
    The current filter allows at most 108 fresh tasks in equal groups.

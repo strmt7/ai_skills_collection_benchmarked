@@ -7,6 +7,8 @@ import csv
 import io
 import json
 from collections import Counter
+from copy import deepcopy
+from pathlib import Path
 from typing import Any
 
 import muse_evalplus_order as order
@@ -17,6 +19,11 @@ from muse_scorecard import FAMILIES, number, schedule
 
 STUDY = order.REHEARSAL.parent.parent / "python-order-controller/review.json"
 RESULTS = order.REHEARSAL.parent.parent / "python-order-results"
+# Pin the pre-collection records independently of the result files.
+ORIGINAL_CONTROLLER = "689be1270a7e72a43dcfbc87373a0162de5822e68530b58a17a321625a0c4a01"
+REVISED_CONTROLLER = "24bca2c9d68ba26a8aaa1b6be1ab3ea3eb0059ab07af73eb842fe24077f79095"
+REVISED_STUDY = STUDY.parent.parent / "revised-python-controller/review.json"
+REVISED_RESULTS = RESULTS.parent / "revised-python-results"
 HEADER = "block,slot,source_position,extracted,extracted_base,raw,raw_base,truncated,prompt_tokens,generated_tokens,elapsed_ms"
 DATASETS = dict(zip(FAMILIES[:2], ("HumanEval", "Mbpp"), strict=True))
 Groups = dict[str, list[tuple[Pair, Pair]]]
@@ -62,8 +69,9 @@ def calculate(raw: bytes) -> tuple[Groups, dict[str, Any]]:
     return tasks, {"datasets": result, "elapsed_ms": elapsed}
 
 
-def chart(rows: Groups) -> bytes:
+def chart(rows: Groups, *, revised: bool = False) -> bytes:
     """Align the same task across orders. Shape and color both identify outcomes."""
+    label = "Revised Python guide" if revised else "Installed Python guide"
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img" aria-labelledby="title desc">',
         '<title id="title">Muse with and without the installed Python guide</title>',
@@ -71,7 +79,7 @@ def chart(rows: Groups) -> bytes:
         '<rect width="1060" height="470" fill="#ffffff"/>',
         '<g font-family="Segoe UI, Arial, sans-serif" fill="#152942" font-size="16">',
         '<text x="30" y="40" font-weight="700" font-size="25">Which tasks pass in both request orders?</text>',
-        '<text x="30" y="69" fill="#465a70">Muse  /  Installed Python guide  /  24 development tasks  /  Base and extended tests after extraction</text>',
+        f'<text x="30" y="69" fill="#465a70">Muse  /  {label}  /  24 development tasks  /  Base and extended tests after extraction</text>',
     ]
     for j, (label, rows_for_family) in enumerate(rows.items()):
         y = 114 + j * 151
@@ -134,8 +142,56 @@ def marker(x: int, y: int, baseline: bool, guided: bool) -> str:
     )
 
 
+def verify_study(path: Path, review: dict[str, Any], *, revised: bool) -> None:
+    """Bind the schedule, protocol and deployment inputs to one published study."""
+    expected = REVISED_CONTROLLER if revised else ORIGINAL_CONTROLLER
+    if review["controller_sha256"] != expected:
+        raise ValueError("Unexpected study controller")
+    controller = strict_json(pinned(path, expected))
+    original = strict_json(pinned(STUDY, ORIGINAL_CONTROLLER)) if revised else controller
+    if original["rehearsal_sha256"] != order.REHEARSAL_SHA256 or original["protocol_sha256"] != order.PROTOCOL_SHA256:
+        raise ValueError("Unexpected shared layout or protocol")
+    pinned(order.PROTOCOL, order.PROTOCOL_SHA256)
+    if revised:
+        pinned(order.REVISED_PROTOCOL, order.REVISED_PROTOCOL_SHA256)
+    plans = controller["block_plans" if revised else "block_plan_sha256"]
+    if (
+        tuple(plans) != order.BLOCKS
+        or sha256(encode(plans)) != controller["study_sha256"]
+        or review["study_sha256"] != controller["study_sha256"]
+    ):
+        raise ValueError("Unexpected block plans")
+
+
+def native_isolation(record: dict[str, Any]) -> dict[str, Any]:
+    """Recover the numeric histogram keys used when hashing the pre-grade audit.
+
+    JSON object keys decode as strings. Sorting them as text can put 1000
+    before 200 and change the digest of a valid native run.
+    """
+    result = deepcopy(record)
+    blocks = result["blocks"]
+    if not isinstance(blocks, dict) or set(blocks) != set(order.BLOCKS):
+        raise ValueError("Unexpected isolation blocks")
+    for block in blocks.values():
+        counts = block["cached_tokens_histogram"]
+        if set(counts) != set(ARMS):
+            raise ValueError("Unexpected cache conditions")
+        for arm in ARMS:
+            buckets = counts[arm]
+            if (
+                not isinstance(buckets, dict)
+                or any(type(n) is not int or n <= 0 for n in buckets.values())
+                or sum(buckets.values()) != 8
+            ):
+                raise ValueError("Incomplete cache histogram")
+            counts[arm] = {number(key, 0, 524288): n for key, n in buckets.items()}
+    return result
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
+    parser.add_argument("--revised", action="store_true", help="Select the revised guide on its separate tasks")
     parser.add_argument("--check", action="store_true", help="Verify the committed chart without rewriting it")
     parser.add_argument("--json", action="store_true", help="Print all four matched comparisons and usage")
     return parser
@@ -144,39 +200,35 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        review = strict_json((RESULTS / "review.json").read_bytes())
-        controller = strict_json(pinned(STUDY, review["controller_sha256"]))
+        folder = REVISED_RESULTS if args.revised else RESULTS
+        review = strict_json((folder / "review.json").read_bytes())
+        verify_study(REVISED_STUDY if args.revised else STUDY, review, revised=args.revised)
         scope = dict(model_invocations=102, development_tasks=24, confirmation_tasks=0)
         if encode({k: review[k] for k in scope}) != encode(scope):
             raise ValueError("Unexpected study size")
         audit = dict(
-            study_sha256=controller["study_sha256"],
-            scope="python_order_development",
+            study_sha256=review["study_sha256"],
+            scope="python_revised_development" if args.revised else "python_order_development",
             confirmation_tasks=0,
-            isolation=review["isolation"],
+            isolation=native_isolation(review["isolation"]),
         )
         index = dict(audit_sha256=sha256(encode(audit)), blocks=review["receipt_indexes"])
         if (
             audit["isolation"]["server_reset_verified"] is not False
             or set(review["receipt_indexes"]) != set(order.BLOCKS)
-            or set(audit["isolation"]["blocks"]) != set(order.BLOCKS)
             or sha256(encode(index)) != review["grades_sha256"]
         ):
             raise ValueError("Inconsistent grade index")
-        raw = pinned(RESULTS / "measurements.csv", review["artifacts"]["measurements.csv"])
+        raw = pinned(folder / "measurements.csv", review["artifacts"]["measurements.csv"])
         groups, result = calculate(raw)
-        if (
-            review["study_sha256"] != controller["study_sha256"]
-            or review["summary_sha256"] != sha256(encode(result))
-            or controller["rehearsal_sha256"] != order.REHEARSAL_SHA256
-            or controller["protocol_sha256"] != order.PROTOCOL_SHA256
-            or review["datasets_sha256"] != sha256(encode(result["datasets"]))
+        if review["summary_sha256"] != sha256(encode(result)) or review["datasets_sha256"] != sha256(
+            encode(result["datasets"])
         ):
             raise ValueError("Unbound comparison")
-        image = chart(groups)
+        image = chart(groups, revised=args.revised)
         if sha256(image) != review["artifacts"]["comparison.svg"]:
             raise ValueError("Chart does not match the reviewed bytes")
-        target = RESULTS / "comparison.svg"
+        target = folder / "comparison.svg"
         if args.check:
             if target.read_bytes() != image:
                 raise ValueError("Stale chart")
@@ -185,7 +237,11 @@ def main(argv: list[str] | None = None) -> int:
     except (*REPORT_ERRORS, csv.Error):
         print('{"ok":false}')
         return 1
-    print(json.dumps({"ok": True, **scope, **(result if args.json else {})}, indent=2))
+    print(
+        json.dumps(
+            {"ok": True, **scope, **({"study_sha256": review["study_sha256"], **result} if args.json else {})}, indent=2
+        )
+    )
     return 0
 
 

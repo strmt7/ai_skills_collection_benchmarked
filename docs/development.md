@@ -26,6 +26,15 @@ environment variables such as `PYTHONUTF8`.
 
 ## Set up validation from a fresh clone
 
+Use a native checkout for each operating system. If you run Linux checks
+under WSL, clone into the Linux filesystem. A Windows mount can report
+every file as executable. The catalog checks compare those permissions
+against the recorded Git modes, so the same revision can fail there.
+For a reported mismatch, compare `git ls-files --stage -- <path>` with
+`stat -c %a -- <path>` in Linux. A regular file recorded as `100644`
+must have no execute bits. Preserve the mirror and recheck in a native
+checkout before diagnosing source drift.
+
 ### Windows x64 managed setup
 
 The launcher provisions the qualified Python, uv, Git, Node and JDK tools

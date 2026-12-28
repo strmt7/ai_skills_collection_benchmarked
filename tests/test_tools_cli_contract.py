@@ -18,6 +18,7 @@ import importlib
 import inspect
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -115,13 +116,16 @@ def test_tool_check_mode_exits_zero(tool):
 
 @pytest.mark.parametrize("tool", TOOLS_NO_ARGS_RUN)
 def test_tool_runs_without_arguments(tool):
+    # The complete worktree includes binary artifacts and may share a runner
+    # with coverage workers. Bound that integration run separately.
+    timeout = 600 if tool == "check_no_secret_patterns.py" else 180
     result = subprocess.run(
         [PYTHON, str(TOOL_DIR / tool)],
         capture_output=True,
         check=False,
         text=True,
         cwd=ROOT,
-        timeout=180,
+        timeout=timeout,
     )
     assert result.returncode == 0, (
         f"{tool} returned {result.returncode}\nstdout={result.stdout[:800]}\nstderr={result.stderr[:800]}"
@@ -194,12 +198,32 @@ def test_check_benchmark_artifact_validate_all_in_process():
     )
 
 
-def test_check_no_secret_patterns_default_in_process():
-    import importlib
+@pytest.mark.usefixtures("isolated_package_git")
+def test_check_no_secret_patterns_default_in_process(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The CLI test scans the checkout. Exercise both exit paths here without a second full scan."""
+    import check_no_secret_patterns as scanner
 
-    mod = importlib.import_module("check_no_secret_patterns")
-    try:
-        rc = mod.main([]) if callable(getattr(mod, "main", None)) else 0
-    except SystemExit as exc:
-        rc = int(exc.code or 0)
-    assert rc == 0
+    monkeypatch.setattr(scanner, "ROOT", tmp_path)
+    subprocess.run(["git", "init", "--quiet"], cwd=tmp_path, check=True, timeout=30)
+    tracked = tmp_path / "tracked.txt"
+    tracked.write_text("clean", encoding="utf-8")
+    subprocess.run(["git", "add", tracked.name], cwd=tmp_path, check=True, timeout=30)
+    assert scanner.main([]) == 0
+    assert not capsys.readouterr().err
+
+    # Change an indexed file without staging it and add an untracked file.
+    marker = "-----BEGIN " + "PRIVATE KEY-----"
+    untracked = tmp_path / "untracked.txt"
+    for path in (tracked, untracked):
+        path.write_text(marker, encoding="utf-8")
+    assert scanner.main([]) == 1
+    output = capsys.readouterr()
+    assert marker not in output.out + output.err
+    for path in (tracked, untracked):
+        assert f"{path.name}:1: private_key" in output.err.splitlines()
+    untracked.unlink()
+    tracked.write_text("clean", encoding="utf-8")
+    assert scanner.main([]) == 0
+    assert not capsys.readouterr().err

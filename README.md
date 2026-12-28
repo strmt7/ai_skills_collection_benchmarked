@@ -40,7 +40,13 @@ to search the original collection, or [browse online](docs/catalog/index.md).
 
 ## Review the evidence
 
-**Keep guidance opt-in.** On [AIME 2026](artifacts/research/2026-12-27/muse-aime26/README.md),
+**Keep guidance opt-in.** In a [24-task Python study](artifacts/research/2026-12-28/revised-python-results/README.md),
+giving Muse the revised guide improved full-suite pass rates by 8.33
+percentage points on HumanEval+ and 12.50 on MBPP+. Base-only MBPP
+results fell by 8.33 points. Automatic search recommended nothing on
+these requests. The samples are too small to establish a general gain.
+
+On [AIME 2026](artifacts/research/2026-12-27/muse-aime26/README.md),
 Muse scored 16/30 (53.33%) both ways with the same explicit answer format.
 On [AIME 2025](artifacts/research/2026-12-26/muse-aime/README.md),
 the score rose from 33.33% to 56.67%, but formatting may explain the gain.

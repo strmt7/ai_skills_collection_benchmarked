@@ -6,7 +6,7 @@ before applying any dated result.
 
 ## Deployment decision for 28 December
 
-**Early alpha. Keep deployment on hold.** At [acb46005](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/acb460059f4440735ccfa5397a08d9c2da73e4b3),
+**Early alpha. Keep deployment on hold.** At [e54137e9](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e54137e97fcb133827090d925ad55800ead831ee),
 the collection supports controlled development experiments. A successful
 installation cannot establish that the agent selected a useful guide or
 solved more tasks. There is no defensible deployment percentage or date.
@@ -15,25 +15,34 @@ solved more tasks. There is no defensible deployment percentage or date.
 | --- | --- | --- |
 | [Skill review](../data/improvement_ledger.json) | 673 entries across 15 categories. Research complete for 140 and revision complete for 73. Nine evaluations in progress, none complete. | Close the nine scoped evaluations first. Require an independent task, exact installed bytes and an evaluated outcome or document the specific missing capability. Resolve remaining entries by category. |
 | [Maintained versions](../data/improved_skills_manifest.json) | 132 packages marked unbenchmarked. Some earlier guide versions have development results. | Match the tested revision and delivered instructions to each package. Record explicit use and automatic selection separately. Never transfer an earlier score to a changed version. |
-| [Paired development](muse-order.md) | 196 original pairs. [Repeating 24 Python tasks](../artifacts/research/2026-12-28/python-order-results/README.md) added no independent evidence. The only guided win disappeared in the other order. | The [revised comparison](muse-benchmarks.md#test-the-revised-guide-on-new-python-tasks) reserves 24 different tasks. Discovery offered the guide on none. Measure delivery separately and keep the guide experimental. |
+| [Paired development](muse-order.md) | 196 earlier pairs. On [24 different tasks](../artifacts/research/2026-12-28/revised-python-results/README.md), the revised guide gained 8.33 points on HumanEval+ and 12.50 on MBPP+ with explicit delivery. MBPP base-only results fell 8.33 points. | Test transfer on independent populations. Measure automatic selection separately. The installed library offered nothing on those 24 requests. |
 | [Independent evidence](muse-benchmarks.md#final-benchmark-coverage) | Zero qualifying tasks and zero qualifying suites. The inventory has 4,130 unshared prompt rows after exact exclusions. | Verify rights, overlap and native grading. Register at least 2,000 distinct tasks across at least four established benchmarks. Adjust for related tasks and multiple claims. No development repeats count. |
 | Distribution | The [Python project](../pyproject.toml) declares an empty package list. The [skill archives](installation.md) are a separate deliverable. | Define the intended payload, notices and supported hosts. Verify isolated installation, relocation, rollback and cleanup on a clean host. Compare actual contents to the proposed revision. |
-| Hosted checks | Seven of ten push workflows passed, including [offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393445). Two additional workflows last failed on earlier commits. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
+| Hosted checks | Six of ten push workflows passed. Offline validation timed out in one test. Three other gates reported findings. Two earlier failures remain unverified on this push. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
 
 ### Hosted failures and repair order
 
-The latest observed main run for each of the 48 active workflow files
-gave 43 passes and five failures. Only 11 of those latest runs used
-the revision above. The release workflow remained disabled.
+The earlier [inventory at acb46005](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/acb460059f4440735ccfa5397a08d9c2da73e4b3)
+covered 48 active workflows across multiple revisions. It recorded 43
+passes and five failures. The release workflow remained disabled.
 [Design search](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393504)
 passed on all eight targets. [Profile cleanup](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576707)
 also passed after its earlier failure. Recheck the [run history](https://docs.github.com/en/rest/actions/workflow-runs)
 by workflow path and event. A newer scheduled pass cannot clear a failed
 push. Look up missing paths separately when the search reaches 1,000 runs.
 
-1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393447/job/161894889259).**
+**[Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52350802788/job/161917655639)**
+passed [previously](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393445).
+On Ubuntu with Python 3.14.11 the CLI test stopped the worktree scan at
+180 seconds. The log shows 8,520 passes, 267 skips and one timeout.
+The suite scanned the same checkout twice. Keep one complete CLI scan
+with a ten-minute bound. Use an isolated Git fixture for the in-process
+test to verify clean, modified and untracked inputs and recovery. Require
+a fresh hosted pass with coverage before closing this failure.
+
+1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52350804223/job/161921594633).**
    The analyses ran. The gate counted 84 open alerts against a limit of
-   two. All 84 mapped to 23 files in 13 locked skill directories from
+   two. In the earlier inventory all 84 mapped to 23 files in 13 locked skill directories from
    eight sources. Reconcile the original alert IDs privately by source
    revision. Start with the two projects below. A repaired overlay does
    not correct an alert in an unchanged mirror.
@@ -48,11 +57,11 @@ push. Look up missing paths separately when the search reaches 1,000 runs.
      six other sources. Verify each affected package, regenerate from
      accepted upstream revisions and reconcile the same IDs after analysis.
      A missing analyzer or excluded path cannot establish closure.
-2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393637/job/161892233883).**
+2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52350802665/job/161917654713).**
    The audit reported CVE-2026-137940 for Pillow 13.0.0 in three locks. Follow the
    [Pillow update procedure](#p7-dependency-and-workflow-maintenance).
    Keep the dependency gate blocking until all three environments pass.
-3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393474/job/161892272036).**
+3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52350803122/job/161917654964).**
    Gitleaks reported 674 historical matches. This does not identify 674
    distinct secrets. Keep raw diagnostics private. Reconcile occurrences
    by detector, distinct content and introducing revision. Preserve a
@@ -93,10 +102,11 @@ insufficient evidence that a problem has been resolved.
 - **P7 and P9.** Reconcile each failing job with the exact source tree.
   Prepare affected lock graphs and source candidates separately. Verify
   each installation and workflow before combining changes.
-- **P1–P5.** Complete one isolated end-to-end comparison first. The
-  completed six-block diagnostic found no consistent advantage.
-  Keep the earlier
-  BigCodeBench interruption sealed. For repository repairs, give both
+- **P1–P5.** The revised Python comparison found gains with explicit
+  delivery, one full-suite regression and no automatic offers. Test
+  relevance and abstention on independently labeled tasks before changing
+  the default recommendation policy. Keep the earlier BigCodeBench
+  interruption sealed. For repository repairs, give both
   conditions the same public feedback and confirm the failing behavior
   separately from ordinary tests.
 - **P3 and P6.** Work by candidate. Check delivery, withheld
@@ -150,9 +160,12 @@ rebuilds the [pinned guide](https://github.com/strmt7/ai_skills_collection_bench
 The [revised guide](../artifacts/research/2026-12-28/ordered-transformations/README.md)
 now supports [reasoning from the supplied request](../artifacts/research/2026-12-28/prompt-procedure/README.md)
 without project access. Offline search offered the guide on 2 of 48
-previously used full Python requests. Freeze the next sample independently
-of search results. Compare explicit delivery with the baseline and record
-discovery separately on the same task inputs. This revision has no Muse scores.
+previously used full Python requests. The [revised comparison](../artifacts/research/2026-12-28/revised-python-results/README.md)
+recorded three full-suite gains in both orders. The one loss appeared
+only when the guide came first. First-ranked results lacked action
+declarations on 14 tasks and needed unavailable actions on ten.
+Permission filtering alone would return the same guide for every task.
+Keep these results separate from the earlier task populations.
 
 The [BigCodeBench follow-up](../artifacts/research/2026-12-28/muse-library-results/README.md)
 used the earlier guide. Muse improved on five tasks, regressed on one
