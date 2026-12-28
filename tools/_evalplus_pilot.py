@@ -53,12 +53,17 @@ def select(rows: list[dict[str, Any]], *, followup: bool = False) -> list[dict[s
     return sorted(eligible, key=lambda row: sha256(("python-sequences-v1/" + row["task_id"]).encode()))[start:stop]
 
 
+def publisher_rows(assets: Path, name: str) -> list[dict[str, Any]]:
+    """Read the pinned publisher archive. Some numeric test inputs overflow binary64."""
+    raw = gzip.decompress(read_pin(assets / name, DATASETS[name]))
+    return [json.loads(line) for line in raw.splitlines()]
+
+
 def problems(assets: Path, *, followup: bool = False) -> dict[str, dict[str, Any]]:
     """Keep benchmark data private to the controller. Alternate the two datasets."""
     groups = []
-    for name, digest in DATASETS.items():
-        raw = gzip.decompress(read_pin(assets / name, digest))
-        groups.append(select([json.loads(line) for line in raw.splitlines()], followup=followup))
+    for name in DATASETS:
+        groups.append(select(publisher_rows(assets, name), followup=followup))
     return {row["task_id"]: row for pair in zip(*groups, strict=True) for row in pair}
 
 

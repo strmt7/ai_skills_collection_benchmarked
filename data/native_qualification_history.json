@@ -9073,6 +9073,7 @@
         "tests/test_development_plan_report.py",
         "tests/test_muse_evalplus.py",
         "tools/_confirmation.py",
+        "tools/_evalplus_pilot.py",
         "tools/audit_muse_isolation.py",
         "tools/check_muse_exposure.py",
         "tools/muse_evalplus.py",
@@ -9102,7 +9103,9 @@
       },
       "superseded_sources": [
         "docs/improvement-plan.md",
-        "docs/skill-effectiveness.md"
+        "docs/muse-benchmarks.md",
+        "docs/skill-effectiveness.md",
+        "tools/_confirmation.py"
       ]
     },
     {
@@ -9120,6 +9123,15 @@
         "tests/test_package_skills.py",
         "tools/_installed_search.py",
         "tools/_package_library.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/app-configuration/review.json",
+        "sha256": "0758ddd0b4a22ad9fd0c47839b8620590c1184e6187b16cd1820105b205c83d4"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
       ]
     }
   ]

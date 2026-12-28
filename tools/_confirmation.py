@@ -92,22 +92,39 @@ def reserved_ids(groups: Mapping[str, Iterable[str]]) -> set[str]:
     return keys
 
 
-def _exposure() -> tuple[set[str], set[str]]:
-    """Exclude all reserved IDs and check available source content independently of its identifier."""
+def development_content() -> dict[str, dict[str, str]]:
+    """Return the pinned publisher content digests after checking every family and ID."""
     groups = development_tasks()
     raw = CONTENT.read_bytes()
     if hashlib.sha256(raw).hexdigest() != CONTENT_SHA256:
         raise ValueError("Development content changed")
-    records = strict_json(raw)
+    records: dict[str, dict[str, str]] = strict_json(raw)
     if not isinstance(records, dict) or set(records) != set(groups):
         raise ValueError("Development content families differ")
-    excluded: set[str] = set()
     for name, ids in groups.items():
         rows = records[name]
         if not isinstance(rows, dict) or set(rows) != set(ids):
             raise ValueError("Development content IDs differ")
-        excluded.update(_digest(value) for value in rows.values())
-    return reserved_ids(groups), excluded
+        for value in rows.values():
+            _digest(value)
+    return records
+
+
+def _exposure() -> tuple[set[str], set[str]]:
+    """Exclude all reserved IDs and check available source content independently of its identifier."""
+    records = development_content()
+    return reserved_ids(records), {digest for rows in records.values() for digest in rows.values()}
+
+
+ENROLLMENT_INPUTS = (
+    "plan_sha256",
+    "source_sha256",
+    "grader_sha256",
+    "subject_sha256",
+    "settings_sha256",
+    "guidance_sha256",
+    "exposure_review_sha256",
+)
 
 
 def enrollment_digest(study: dict[str, Any]) -> str:
@@ -120,16 +137,7 @@ def _enrollment(study: dict[str, Any], reserved: set[str], excluded: set[str]) -
     pairs = study.get("pairs")
     if not isinstance(benchmark, str) or not benchmark or not isinstance(pairs, list) or not pairs:
         raise ValueError("Missing benchmark or task population")
-    fields = (
-        "plan_sha256",
-        "source_sha256",
-        "grader_sha256",
-        "subject_sha256",
-        "settings_sha256",
-        "guidance_sha256",
-        "exposure_review_sha256",
-    )
-    inputs = {field: _digest(study.get(field)) for field in fields}
+    inputs = {field: _digest(study.get(field)) for field in ENROLLMENT_INPUTS}
     tasks: dict[str, str] = {}
     for pair in pairs:
         if not isinstance(pair, dict):

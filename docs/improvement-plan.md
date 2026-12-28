@@ -31,8 +31,12 @@ preserves its original findings. Development uses one worker on `main`.
    evaluations. The [App Configuration checks](../artifacts/research/2026-12-28/app-configuration/README.md)
    cover SDK requests only. Require an independent source, reproducible grader and
    evidence linked to the exact delivered version before closing each.
-5. **Protect confirmation.** Exclude every development assignment. Keep
-   the final coverage requirement separate from pilot results, control
+5. **Protect confirmation.** Exclude every development assignment. The
+   [publisher inventory](../artifacts/research/2026-12-28/publisher-population/README.md)
+   gives an upper bound. Review related tasks and licenses, qualify native
+   graders with separate controls and size each comparison before sampling.
+   Check all proposed task identities together before registering them.
+   Keep the final coverage requirement separate from pilot results, control
    counts and packaging checks. Reassess release readiness only after the
    remaining plan gates have evidence.
 

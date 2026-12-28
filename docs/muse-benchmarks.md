@@ -356,6 +356,15 @@ Keep the same output budget in both conditions.
    ties, uncertainty and unresolved work separately. A task count is
    neither an intelligence index nor proof that any guide helps.
 
+#### How many distinct tasks remain?
+
+The [offline publisher inventory](../artifacts/research/2026-12-28/publisher-population/README.md)
+found **at most 4,155 distinct inputs** across six pinned families after
+exact exclusions. Two BigCodeBench IDs carried the same prompt. Setting
+both aside leaves 4,154 rows for further review. This count gives zero
+confirmation credit. Public exposure, related problems, rights and native
+grading can narrow the pool substantially.
+
 #### Register the comparison before inference
 
 Keep development observations in the skill's review history. Use them
@@ -415,10 +424,13 @@ request** using [the coverage checker](../tools/_confirmation.py).
    skill packages (`guidance_sha256`) and overlap review (`exposure_review_sha256`).
    Include assignment order, retry policy and decision thresholds in the
    protocol. Keep machine details and restricted data private.
-3. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
+3. For the six inventory families, [check the entire draft batch](../artifacts/research/2026-12-28/publisher-population/README.md#check-proposed-tasks)
+   against the pinned sources. Keep the reservation ledger current across
+   batches. Review overlap beyond exact matches before collecting data.
+4. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
    checker. Verify the registration in published history before inference.
    The digest is independent of scores and reporting order.
-4. After native replay, extend the manifest with `records_sha256`, scope
+5. After native replay, extend the manifest with `records_sha256`, scope
    `muse_publisher_confirmation`, conditions `["default", "collection"]` and
    boolean `default` and `collection` outcomes on every pair. Add a separate
    `REVIEWS` entry for the verified receipt. Run

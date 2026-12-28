@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "203b59574baa2503cd43443d4ed7b89028698ed4",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/publisher-population/README.md",
+      "sha256": "dae3ff023355f12d4a854f6c25295855056aa67a5a55dae0466ff9128198273c"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/publisher-population/inventory.json",
+      "sha256": "0ddbbc5c4480966cd90f299c70329f8cfe1600ee830ea30bfa84978ebb44796d"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "01c887f0c29038a5233fe2dfe966b4601396e93b055366003b70c5c65b140b69"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "3266d458944358262da913b5cd5d1935b34383085ebc33696284332b19a6ff3a"
+    },
+    {
+      "path": "tests/test_report_muse_population.py",
+      "sha256": "866213b8a9208ec51b5ae233d3aca680a9447b56f0a827161f3b6465333bd9a3"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "e6cc6ff857b454922ce25baa8fb05f449f16e625a891814cf7cfae4c6103ec66"
+    },
+    {
+      "path": "tools/_evalplus_pilot.py",
+      "sha256": "6580ea0cc202520775268bebc2a760255bb46bf411de3c3fb0ae26534573131e"
+    },
+    {
+      "path": "tools/report_muse_population.py",
+      "sha256": "76c48331038cb71528daf32fe944b0b24854c552c8f32ee15700827082cd701c"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Offline counts and draft assignment validation against six pinned publisher families. No evaluation or enrollment.",
+  "checks": [
+    "Rechecked the existing exposure ledger against ten development families. The 346 fingerprinted tasks and 375 reserved identifiers matched the prior inventory.",
+    "Independently projected the six publisher families and recounted exclusions and duplicate prompts with SQL. Confirmed 4,292 source rows, 136 reserved IDs, two unreserved rows sharing one prompt and 4,154 rows without an exact duplicate.",
+    "Compared decoded Windows and Linux reports. Both accepted a control batch covering all unshared rows with synthetic protocol fields. Both rejected a batch that split the two identical prompts across plans.",
+    "Rechecked 32 frozen BigCodeBench reference and invalid controls. Regenerated the prior plan and all 64 requests byte for byte. Verified zero final tasks in the development plan report.",
+    "Affected tests on Linux and Windows. Linux 670 passed. Windows 670 passed. Ruff lint, formatting and compilation checked locally. Mypy checked the four changed modules for Python 3.11 through 3.14 on both targets."
+  ]
+}
