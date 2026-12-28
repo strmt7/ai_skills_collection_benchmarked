@@ -47,6 +47,14 @@ to 75.00% (9/12). The one additional pass merits a larger study.
 The controller supplied the installed guide directly. Discovery and
 the effect of changing the delivery format remain untested here.
 
+**Python library calls.** The same guide cleared the development threshold
+on [32 BigCodeBench Complete tasks](../artifacts/research/2026-12-28/muse-library-results/README.md).
+It gained three passes on NumPy or pandas tasks and one net pass on
+other libraries. All six changes occurred when the guide came first.
+Order and task differences remain confounded. Validation is pending.
+
+![Library tasks with and without the guide](../artifacts/research/2026-12-28/muse-library-results/comparison.svg)
+
 On [one SWE-bench Multilingual issue](../artifacts/research/2026-12-27/muse-repair/README.md)
 neither condition solved the problem. Without guidance the replacement
 left the code unchanged. With guidance the edit applied but failed the same
@@ -77,6 +85,8 @@ To recheck the chart and see all four paired outcomes, run
 The original six-row report remains available without `--all-studies`.
 Use `python tools/muse_scorecard.py --python-transfer --check --json`
 for the [separate Python chart](../artifacts/research/2026-12-27/muse-python-transfer/comparison.svg).
+Use `python tools/muse_scorecard.py --library-functions --check --json`
+for the BigCodeBench comparison.
 
 ## How to read the comparison
 

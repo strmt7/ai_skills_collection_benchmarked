@@ -1,0 +1,121 @@
+{
+  "scope": "Extracted submissions, pairs with at least one failure. Diagnostic only.",
+  "plan_sha256": "98791f56f429e8fdb9716487fdf7a9254cc9ebc975fa0ecec8bd1148e50947a4",
+  "capture_index_sha256": "4417199571e40407f65677e41f59488aa9dc3883b79348be4ae39f3cd9806741",
+  "model_invocations": 0,
+  "assigned_pairs": 24,
+  "diagnosed_pairs": 5,
+  "pairs": [
+    {
+      "dataset": "Mbpp",
+      "missing_traces": {
+        "base": [],
+        "plus": []
+      },
+      "base": {
+        "cases": 4,
+        "unobserved_pairs": 0,
+        "both_passed": 4,
+        "both_failed": 0,
+        "default_only_passed": 0,
+        "collection_only_passed": 0
+      },
+      "plus": {
+        "cases": 117,
+        "unobserved_pairs": 0,
+        "both_passed": 109,
+        "both_failed": 8,
+        "default_only_passed": 0,
+        "collection_only_passed": 0
+      }
+    },
+    {
+      "dataset": "Mbpp",
+      "missing_traces": {
+        "base": [],
+        "plus": []
+      },
+      "base": {
+        "cases": 3,
+        "unobserved_pairs": 0,
+        "both_passed": 3,
+        "both_failed": 0,
+        "default_only_passed": 0,
+        "collection_only_passed": 0
+      },
+      "plus": {
+        "cases": 121,
+        "unobserved_pairs": 0,
+        "both_passed": 114,
+        "both_failed": 7,
+        "default_only_passed": 0,
+        "collection_only_passed": 0
+      }
+    },
+    {
+      "dataset": "Mbpp",
+      "missing_traces": {
+        "base": [
+          "default"
+        ],
+        "plus": [
+          "default"
+        ]
+      },
+      "base": {
+        "cases": 3,
+        "unobserved_pairs": 3
+      },
+      "plus": {
+        "cases": 109,
+        "unobserved_pairs": 109
+      }
+    },
+    {
+      "dataset": "Mbpp",
+      "missing_traces": {
+        "base": [],
+        "plus": []
+      },
+      "base": {
+        "cases": 3,
+        "unobserved_pairs": 0,
+        "both_passed": 3,
+        "both_failed": 0,
+        "default_only_passed": 0,
+        "collection_only_passed": 0
+      },
+      "plus": {
+        "cases": 107,
+        "unobserved_pairs": 0,
+        "both_passed": 17,
+        "both_failed": 90,
+        "default_only_passed": 0,
+        "collection_only_passed": 0
+      }
+    },
+    {
+      "dataset": "HumanEval",
+      "missing_traces": {
+        "base": [],
+        "plus": []
+      },
+      "base": {
+        "cases": 7,
+        "unobserved_pairs": 0,
+        "both_passed": 7,
+        "both_failed": 0,
+        "default_only_passed": 0,
+        "collection_only_passed": 0
+      },
+      "plus": {
+        "cases": 999,
+        "unobserved_pairs": 0,
+        "both_passed": 997,
+        "both_failed": 2,
+        "default_only_passed": 0,
+        "collection_only_passed": 0
+      }
+    }
+  ]
+}

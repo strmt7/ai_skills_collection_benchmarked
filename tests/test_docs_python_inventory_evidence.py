@@ -56,7 +56,15 @@ def test_recorded_runs_bind_inputs_and_keep_scope_explicit():
     assert len(cases) == len(set(cases)) == qualification["cases"] == 25
     assert "test_prior_independent_five_case_controls" in cases
     assert "test_selected_candidates_agree_with_real_framework_route_tables" in cases
-    assert len(qualification["runs"]) == 5
+    environments = {
+        "win-311": ("Windows", "3.11"),
+        "win-312": ("Windows", "3.12"),
+        "win-313": ("Windows", "3.13"),
+        "win-314": ("Windows", "3.14"),
+        "linux-313": ("Linux", "3.13"),
+    }
+    assert len(qualification["runs"]) == len(environments)
+    assert {row["name"] for row in qualification["runs"]} == set(environments)
     for entry in qualification["runs"]:
         path = EVIDENCE / f"{entry['name']}-result.json"
         assert digest(path) == entry["result_sha256"]
@@ -64,10 +72,29 @@ def test_recorded_runs_bind_inputs_and_keep_scope_explicit():
         assert result["status"] == "passed"
         assert result["platform"] == entry["platform"]
         assert result["python"] == entry["python"]
+        platform, minor = environments[entry["name"]]
+        assert result["platform"] == platform
+        assert result["python"].startswith(minor + ".")
+        assert result["versions"] == qualification["versions"]
+        assert result["pytest_returncode"] == 0
         assert result["test_cases"] == 25
+        expected_skips = ["test_generic_type_parameters_are_retained"] if minor == "3.11" else []
+        assert result["skipped_cases"] == expected_skips
+        assert result["passed_cases"] + len(expected_skips) == result["test_cases"]
         assert result["passed_cases"] == entry["passed"]
         assert result["skipped_cases"] == entry["skipped"]
         assert not result["failed_cases"] and not result["error_cases"]
+        lock = "requirements-windows.txt" if platform == "Windows" else "requirements-linux.txt"
+        required = [
+            OVERLAY / "scripts/inventory.py",
+            EVIDENCE / "test_inventory.py",
+            EVIDENCE / "cases.json",
+            EVIDENCE / "reproduce.py",
+            EVIDENCE / lock,
+            ROOT / "benchmarks/dependency-regressions/docs_from_code_fixture.py",
+            ROOT / "benchmarks/dependency-regressions/docs_from_code_controls.py",
+        ]
+        assert set(result["inputs_sha256"]) == {path.relative_to(ROOT).as_posix() for path in required}
         for name, expected in result["inputs_sha256"].items():
             assert digest(ROOT / name) == expected, name
         assert result["target_project_imported_by_inventory"] is False

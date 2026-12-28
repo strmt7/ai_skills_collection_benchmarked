@@ -399,3 +399,104 @@ def test_extraction_changes_and_truncation_cannot_cancel_out():
     assert diag["extraction_changes"] == {arm: {"improved": 1, "worsened": 1} for arm in cards.ARMS}
     assert any(r["default"] == r["collection"] == "base_failed" and r["both_truncated"] == 1 for r in diag["extracted"])
     assert result["metrics"]["primary"]["measured_pairs"] == 12
+
+
+def test_library_study_reconciles_every_assignment() -> None:
+    data = cards.library_study()
+    assert tuple(data) == cards.LIBRARY_GROUPS
+    measurements = json.loads((cards.LIBRARY / "measurements.json").read_bytes())["measurements"]
+    assert len(measurements) == 64
+    for i, group in enumerate(data.values()):
+        rows = [r for pos, r in enumerate(measurements) if pos // 2 % 2 == i]
+        assert group["metrics"]["primary"]["measured_pairs"] == sum(group["outcomes"].values()) == 16
+        assert sum(item["pairs"] for item in group["diagnostics"]) == 16
+        for arm in cards.ARMS:
+            samples = [r for r in rows if r["condition"] == arm]
+            assert len(samples) == 16
+            assert group["metrics"]["primary"][arm] == sum(r["status"] == "pass" for r in samples)
+            assert group["arms"][arm]["elapsed_ms"] == sum(r["elapsed_ms"] for r in samples)
+        for arm in cards.ARMS:
+            first = group["by_first_condition"][arm]
+            pairs = [
+                dict((r["condition"], r["status"]) for r in rows[i : i + 2])
+                for i in range(0, len(rows), 2)
+                if rows[i]["condition"] == arm
+            ]
+            assert first["measured_pairs"] == len(pairs) == 8
+            for key, other in (("wins", "collection"), ("losses", "default")):
+                assert first[key] == sum(p[other] == "pass" and list(p.values()).count("pass") == 1 for p in pairs)
+            assert first["ties"] == sum((p["default"] == "pass") == (p["collection"] == "pass") for p in pairs)
+    chart = cards.chart(data)
+    assert b"0/16 unguided first and 6/16 guided first" in chart
+    assert b"BigCodeBench" in chart and b"Publisher extraction" not in chart
+    assert (cards.LIBRARY / "comparison.svg").read_bytes() == chart
+    assert cards.main(["--library-functions", "--check", "--json"]) == 0
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "digest",
+        "missing",
+        "extra",
+        "metadata",
+        "elapsed",
+        "summary",
+        "order",
+        "reset",
+        "controls",
+        "plan",
+        "messages",
+        "trace",
+        "receipts",
+        "condition",
+        "usage",
+        "truncation",
+        "delta",
+        "counts",
+    ],
+)
+def test_library_comparison_rejects_drift(tmp_path, monkeypatch, change):
+    review = json.loads((cards.LIBRARY / "review.json").read_bytes())
+    record = json.loads((cards.LIBRARY / "measurements.json").read_bytes())
+    audit = record["isolation"]
+    rows = record["measurements"]
+    if change == "missing":
+        rows.pop()
+    elif change == "extra":
+        rows.append(rows[0])
+    elif change == "metadata":
+        rows[0]["text"] = "private data"
+    elif change == "elapsed":
+        rows[0]["elapsed_ms"] = True
+    elif change == "summary":
+        summary = record["summary"]
+        summary["advance_to_validation"] = not summary["advance_to_validation"]
+    elif change == "order":
+        rows[1], rows[0] = rows[0], rows[1]
+    elif change == "reset":
+        audit["server_reset_verified"] = True
+    elif change == "controls":
+        record["controls_sha256"] = "0" * 64
+    elif change == "receipts":
+        record["receipts_sha256"] = "0" * 64
+    elif change == "condition":
+        rows[0]["condition"] = "unknown"
+    elif change == "usage":
+        rows[0]["generated_tokens"] = 0
+    elif change == "truncation":
+        rows[0]["finish_reason"] = "unknown"
+    elif change == "delta":
+        audit["paired_prompt_token_deltas"] = {"0": 32}
+    elif change == "counts":
+        audit["cached_tokens_histogram"]["default"] = {"0": 31}
+    elif change != "digest":
+        key = {"plan": "plan_sha256", "messages": "messages_sha256", "trace": "records_sha256"}[change]
+        audit[key] = "0" * 64
+    content = cards.encode(record)
+    review["artifacts"]["measurements.json"] = cards.sha256(content) if change != "digest" else "0" * 64
+    (tmp_path / "measurements.json").write_bytes(content)
+    (tmp_path / "review.json").write_bytes(cards.encode(review))
+    monkeypatch.setattr(cards, "LIBRARY", tmp_path)
+    assert cards.main(["--library-functions"]) == 1
+    assert not (tmp_path / "comparison.svg").exists()

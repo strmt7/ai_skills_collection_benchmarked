@@ -15,6 +15,7 @@ from _windows_appcontainer import checked_path
 
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = "docker.io/library/python@sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49"
+IMAGE_ID = "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173"
 WORKER = Path(__file__).with_name("_evalplus_worker.py")
 WHEELS = {
     "evalplus-0.3.1-py3-none-any.whl": "cd601debb67419113d10ac5c3317689d847f27de5d8cf3837975f3cab571b75d",
@@ -32,6 +33,12 @@ STATUSES = ("pass", "fail", "timeout")
 COHORT_SIZE = 12
 # The publisher caps the solution process at 4 GiB. The controller and reference data share the container.
 TRANSFER_MEMORY_BYTES = 6 * 1024**3
+
+
+PILOT_LIMITS = LeaseResources(memory_bytes=2 * 1024**3, tmpfs_bytes=384 * 1024**2, executable_workspace=True)
+TRANSFER_LIMITS = LeaseResources(
+    memory_bytes=TRANSFER_MEMORY_BYTES, tmpfs_bytes=384 * 1024**2, executable_workspace=True
+)
 
 
 def read_pin(path: Path, expected: str) -> bytes:
@@ -97,19 +104,8 @@ def check_grade(result: Any, problem: dict[str, Any]) -> None:
             raise ValueError("Incomplete evaluator result")
 
 
-def grade(
-    assets: Path, runtime: Path, output: Path, task_id: str, solution: bytes | None, *, followup: bool = False
-) -> dict[str, Any]:
-    """Run a single unedited module. None requests a publisher reference control only."""
-    task = problems(assets, followup=followup)[task_id]
-    files = {name: read_pin(assets / name, digest) for name, digest in WHEELS.items()}
-    files["worker.py"] = WORKER.read_bytes()
-    files["problem.json"] = json.dumps(task).encode()
-    if solution is not None:
-        solution.decode("utf-8")
-        if len(solution) > 1024**2:
-            raise ValueError("Solution exceeds the pilot reply budget")
-        files["solution.py"] = solution
+def run_worker(runtime: Path, output: Path, files: dict[str, bytes], *, followup: bool) -> tuple[str, bytes]:
+    """Stage an EvalPlus run and close the lease before returning the packet identity and native stream."""
     output = checked_path(output)
     if output == ROOT / ".venv" or not output.is_relative_to(ROOT / ".venv"):
         raise ValueError("Use a new private capture directory under .venv")
@@ -121,11 +117,7 @@ def grade(
         client,
         output / "lease.json",
         seconds=245,
-        resources=LeaseResources(
-            memory_bytes=TRANSFER_MEMORY_BYTES if followup else 2 * 1024**3,
-            tmpfs_bytes=384 * 1024**2,
-            executable_workspace=True,
-        ),
+        resources=TRANSFER_LIMITS if followup else PILOT_LIMITS,
     )
     try:
         identity = lease.create()
@@ -148,6 +140,23 @@ def grade(
         )
     finally:
         lease.close()
+    return packet, raw
+
+
+def grade(
+    assets: Path, runtime: Path, output: Path, task_id: str, solution: bytes | None, *, followup: bool = False
+) -> dict[str, Any]:
+    """Run a single unedited module. None requests a publisher reference control only."""
+    task = problems(assets, followup=followup)[task_id]
+    files = {name: read_pin(assets / name, digest) for name, digest in WHEELS.items()}
+    files["worker.py"] = WORKER.read_bytes()
+    files["problem.json"] = json.dumps(task).encode()
+    if solution is not None:
+        solution.decode("utf-8")
+        if len(solution) > 1024**2:
+            raise ValueError("Solution exceeds the pilot reply budget")
+        files["solution.py"] = solution
+    packet, raw = run_worker(runtime, output, files, followup=followup)
     result = strict_json(raw.decode("utf-8"))
     check_grade(result, task)
     receipt = {

@@ -701,3 +701,24 @@ def test_exact_id_does_not_have_a_task_explanation(tmp_path, capsys):
     assert lookup.main(["--id", "example-alpha", "--explain"]) == 2
     captured = capsys.readouterr()
     assert not captured.out and "--task" in json.loads(captured.err)["error"]
+
+
+@pytest.mark.parametrize(
+    ("text", "extra", "expected"),
+    [
+        ("alpha library version", [], ["trace-compatibility"]),
+        ("alpha API availability", ["write-tests"], ["trace-compatibility"]),
+        ("alpha versioned documentation", ["run-tests"], ["trace-compatibility", "verify-compatibility"]),
+        ("alpha API documentation", ["run-tests"], []),
+    ],
+)
+def test_versioned_lookup_requires_topic_and_explicit_test_execution(tmp_path, library, text, extra, expected):
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills/verify-versioned-documentation"
+    rules = json.loads((root / "references/actions.json").read_bytes())
+    declare_actions(tmp_path, library, "alpha", rules)
+    save(tmp_path, library)
+    capabilities = ["read-code", "read-tests", *extra]
+    result = lookup.search(tmp_path, text, exact=False, limit=1, can=capabilities, recommend=True, details=True)
+    assert result["decision"] == ("candidate" if expected else "no_topic")
+    assert [label for match in result["matches"] for label in match["procedures"]] == expected
+    assert first_result(tmp_path, text, recommend=True)["decision"] == "unavailable"

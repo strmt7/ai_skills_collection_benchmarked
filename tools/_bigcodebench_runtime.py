@@ -9,16 +9,22 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
-from _evalplus_pilot import IMAGE, ROOT
+from _evalplus_pilot import IMAGE, IMAGE_ID, ROOT
 from _muse_pair import encode, pinned, sha256
-from _native_benchmark_runtime import ContainerLease, DockerClient, LeaseResources, NativeInputFile, stage_inputs
+from _native_benchmark_runtime import (
+    ContainerLease,
+    DockerClient,
+    LeaseResources,
+    NativeInputFile,
+    stage_inputs,
+    verify_worker_processes,
+)
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
 
 WORKER = Path(__file__).with_name("_bigcodebench_worker.py")
 LOCK = ROOT / "benchmarks/agent-effectiveness/development/muse-library-functions/wheels.json"
 LOCK_SHA256 = "73c256d79b591e557d724e9c325fd66a4da5cc7d2185c963379d006c859ddcf2"
-IMAGE_ID = "sha256:4b74c6e5e78ddbfdaa81ef4dd02520c3c5b727309a2fbe2af73584ab933d0173"
 LIMITS = LeaseResources(memory_bytes=3 * 1024**3, tmpfs_bytes=768 * 1024**2, pids_limit=48, executable_workspace=True)
 
 
@@ -117,20 +123,6 @@ def grade(assets: Path, runtime: Path, out: Path, task: dict[str, Any], solution
     return receipt
 
 
-def verify_processes(out: Path, identity: str) -> None:
-    """Verify ownership and cleanup including the separate transfer client."""
-    clients = strict_json((out / "client/processes.json").read_bytes())
-    transfer = strict_json((out / "packet/process.json").read_bytes())
-    (evaluation,) = (c for c in clients if c["argv"][-1] == "/tmp/benchmark-inputs/worker.py")
-    for record in [*clients, transfer]:
-        process = record["process"]
-        if process["job_active_processes_after_cleanup"] != 0 or process["termination_reason"] is not None:
-            raise ValueError("Unclean client shutdown")
-    for record in (transfer, evaluation):
-        if not identity or identity not in record["argv"] or record["process"]["exit_code"] != 0:
-            raise ValueError("Missing or incomplete container execution")
-
-
 def replay(out: Path, task: dict[str, Any], solution: bytes) -> dict[str, Any]:
     """Reconcile a retained grade with its native stream and closure records."""
     out = checked_path(out)
@@ -139,7 +131,7 @@ def replay(out: Path, task: dict[str, Any], solution: bytes) -> dict[str, Any]:
     native = strict_json(pinned(stream, record["native_sha256"]))
     validate(task, native)
     lease = strict_json((out / "lease.json").read_bytes())
-    verify_processes(out, lease["container_id"])
+    verify_worker_processes(out, lease["container_id"])
     ack = strict_json((out / "packet/stdout.native").read_bytes())
     if (
         lease["stage"] != "closed"

@@ -1,0 +1,681 @@
+{
+  "controls_sha256": "3c62a124146ebbc3dbc882e4d236b0bed4e158dbb8d9cf14b7dbc1b31d98c930",
+  "receipts_sha256": "3093ae04b466ffb2a43891e1933de710fd58c523a7f58593bda30cd0c880b8e6",
+  "isolation": {
+    "study": "bigcodebench",
+    "requests": 64,
+    "messages_sha256": "3a14812ba026fc8e8737a4fbb47302b0796265f90029503ff466138c81947ead",
+    "plan_sha256": "ac6aa24eaa0d27d914247c313f538b86d64b902bfddc270d3bb6f9b732787999",
+    "readiness_cached_tokens": 138,
+    "paired_prompt_token_deltas": {
+      "464": 32
+    },
+    "cached_tokens_histogram": {
+      "default": {
+        "138": 2,
+        "0": 29,
+        "163": 1
+      },
+      "collection": {
+        "0": 24,
+        "138": 7,
+        "627": 1
+      }
+    },
+    "after_other_condition": {
+      "default": {
+        "0": 22,
+        "138": 1
+      },
+      "collection": {
+        "0": 17,
+        "138": 7
+      }
+    },
+    "server_reset_verified": false,
+    "records_sha256": "b0f83805cd968122feda268cc073a5c236d6db2b6f5b9d7a1dc857410b4cc29e"
+  },
+  "measurements": [
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 455,
+      "generated_tokens": 3462,
+      "finish_reason": "stop",
+      "elapsed_ms": 91617
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 919,
+      "generated_tokens": 3235,
+      "finish_reason": "stop",
+      "elapsed_ms": 87926
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 937,
+      "generated_tokens": 3466,
+      "finish_reason": "stop",
+      "elapsed_ms": 77099
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 473,
+      "generated_tokens": 3456,
+      "finish_reason": "stop",
+      "elapsed_ms": 74906
+    },
+    {
+      "condition": "collection",
+      "status": "fail",
+      "prompt_tokens": 853,
+      "generated_tokens": 3224,
+      "finish_reason": "stop",
+      "elapsed_ms": 74261
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 389,
+      "generated_tokens": 3463,
+      "finish_reason": "stop",
+      "elapsed_ms": 85603
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 316,
+      "generated_tokens": 784,
+      "finish_reason": "stop",
+      "elapsed_ms": 9053
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 780,
+      "generated_tokens": 930,
+      "finish_reason": "stop",
+      "elapsed_ms": 14497
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 441,
+      "generated_tokens": 1383,
+      "finish_reason": "stop",
+      "elapsed_ms": 25936
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 905,
+      "generated_tokens": 3169,
+      "finish_reason": "stop",
+      "elapsed_ms": 80400
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 806,
+      "generated_tokens": 2110,
+      "finish_reason": "stop",
+      "elapsed_ms": 49984
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 342,
+      "generated_tokens": 1282,
+      "finish_reason": "stop",
+      "elapsed_ms": 20023
+    },
+    {
+      "condition": "collection",
+      "status": "fail",
+      "prompt_tokens": 920,
+      "generated_tokens": 3458,
+      "finish_reason": "stop",
+      "elapsed_ms": 82664
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 456,
+      "generated_tokens": 3159,
+      "finish_reason": "stop",
+      "elapsed_ms": 76839
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 788,
+      "generated_tokens": 2532,
+      "finish_reason": "stop",
+      "elapsed_ms": 36036
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 1252,
+      "generated_tokens": 2982,
+      "finish_reason": "stop",
+      "elapsed_ms": 60629
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 673,
+      "generated_tokens": 3836,
+      "finish_reason": "stop",
+      "elapsed_ms": 87939
+    },
+    {
+      "condition": "collection",
+      "status": "fail",
+      "prompt_tokens": 1137,
+      "generated_tokens": 3560,
+      "finish_reason": "stop",
+      "elapsed_ms": 89352
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 823,
+      "generated_tokens": 2526,
+      "finish_reason": "stop",
+      "elapsed_ms": 67055
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 359,
+      "generated_tokens": 1445,
+      "finish_reason": "stop",
+      "elapsed_ms": 27163
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 869,
+      "generated_tokens": 3188,
+      "finish_reason": "stop",
+      "elapsed_ms": 79367
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 405,
+      "generated_tokens": 3167,
+      "finish_reason": "stop",
+      "elapsed_ms": 93303
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 554,
+      "generated_tokens": 3216,
+      "finish_reason": "stop",
+      "elapsed_ms": 81071
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 1018,
+      "generated_tokens": 3232,
+      "finish_reason": "stop",
+      "elapsed_ms": 85754
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 472,
+      "generated_tokens": 3608,
+      "finish_reason": "stop",
+      "elapsed_ms": 82881
+    },
+    {
+      "condition": "collection",
+      "status": "fail",
+      "prompt_tokens": 936,
+      "generated_tokens": 3414,
+      "finish_reason": "stop",
+      "elapsed_ms": 87772
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 866,
+      "generated_tokens": 3356,
+      "finish_reason": "stop",
+      "elapsed_ms": 89542
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 402,
+      "generated_tokens": 3380,
+      "finish_reason": "stop",
+      "elapsed_ms": 82139
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 1237,
+      "generated_tokens": 3455,
+      "finish_reason": "stop",
+      "elapsed_ms": 88446
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 773,
+      "generated_tokens": 3198,
+      "finish_reason": "stop",
+      "elapsed_ms": 81197
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 415,
+      "generated_tokens": 2125,
+      "finish_reason": "stop",
+      "elapsed_ms": 38653
+    },
+    {
+      "condition": "collection",
+      "status": "fail",
+      "prompt_tokens": 879,
+      "generated_tokens": 3101,
+      "finish_reason": "stop",
+      "elapsed_ms": 71126
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 439,
+      "generated_tokens": 1064,
+      "finish_reason": "stop",
+      "elapsed_ms": 16100
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 903,
+      "generated_tokens": 1694,
+      "finish_reason": "stop",
+      "elapsed_ms": 34092
+    },
+    {
+      "condition": "collection",
+      "status": "fail",
+      "prompt_tokens": 979,
+      "generated_tokens": 3177,
+      "finish_reason": "stop",
+      "elapsed_ms": 75136
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 515,
+      "generated_tokens": 3190,
+      "finish_reason": "stop",
+      "elapsed_ms": 77436
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 817,
+      "generated_tokens": 3063,
+      "finish_reason": "stop",
+      "elapsed_ms": 78640
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 353,
+      "generated_tokens": 2989,
+      "finish_reason": "stop",
+      "elapsed_ms": 76011
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 331,
+      "generated_tokens": 3271,
+      "finish_reason": "stop",
+      "elapsed_ms": 66840
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 795,
+      "generated_tokens": 3270,
+      "finish_reason": "stop",
+      "elapsed_ms": 88109
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 348,
+      "generated_tokens": 3315,
+      "finish_reason": "stop",
+      "elapsed_ms": 73939
+    },
+    {
+      "condition": "collection",
+      "status": "fail",
+      "prompt_tokens": 812,
+      "generated_tokens": 3313,
+      "finish_reason": "stop",
+      "elapsed_ms": 83098
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 975,
+      "generated_tokens": 3289,
+      "finish_reason": "stop",
+      "elapsed_ms": 75736
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 511,
+      "generated_tokens": 3275,
+      "finish_reason": "stop",
+      "elapsed_ms": 74551
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 1006,
+      "generated_tokens": 3541,
+      "finish_reason": "stop",
+      "elapsed_ms": 84536
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 542,
+      "generated_tokens": 3546,
+      "finish_reason": "stop",
+      "elapsed_ms": 76106
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 585,
+      "generated_tokens": 1947,
+      "finish_reason": "stop",
+      "elapsed_ms": 27676
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 1049,
+      "generated_tokens": 2815,
+      "finish_reason": "stop",
+      "elapsed_ms": 60896
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 361,
+      "generated_tokens": 1475,
+      "finish_reason": "stop",
+      "elapsed_ms": 24047
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 825,
+      "generated_tokens": 1149,
+      "finish_reason": "stop",
+      "elapsed_ms": 17292
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 829,
+      "generated_tokens": 3197,
+      "finish_reason": "stop",
+      "elapsed_ms": 73953
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 365,
+      "generated_tokens": 3389,
+      "finish_reason": "stop",
+      "elapsed_ms": 79805
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 922,
+      "generated_tokens": 3420,
+      "finish_reason": "stop",
+      "elapsed_ms": 91618
+    },
+    {
+      "condition": "default",
+      "status": "fail",
+      "prompt_tokens": 458,
+      "generated_tokens": 3442,
+      "finish_reason": "stop",
+      "elapsed_ms": 78803
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 417,
+      "generated_tokens": 3397,
+      "finish_reason": "stop",
+      "elapsed_ms": 85410
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 881,
+      "generated_tokens": 3401,
+      "finish_reason": "stop",
+      "elapsed_ms": 85710
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 644,
+      "generated_tokens": 1669,
+      "finish_reason": "stop",
+      "elapsed_ms": 21303
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 1108,
+      "generated_tokens": 2103,
+      "finish_reason": "stop",
+      "elapsed_ms": 31538
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 862,
+      "generated_tokens": 3403,
+      "finish_reason": "stop",
+      "elapsed_ms": 93449
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 398,
+      "generated_tokens": 3454,
+      "finish_reason": "stop",
+      "elapsed_ms": 90202
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 920,
+      "generated_tokens": 2321,
+      "finish_reason": "stop",
+      "elapsed_ms": 48626
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 456,
+      "generated_tokens": 1331,
+      "finish_reason": "stop",
+      "elapsed_ms": 17631
+    },
+    {
+      "condition": "default",
+      "status": "pass",
+      "prompt_tokens": 329,
+      "generated_tokens": 1812,
+      "finish_reason": "stop",
+      "elapsed_ms": 33328
+    },
+    {
+      "condition": "collection",
+      "status": "pass",
+      "prompt_tokens": 793,
+      "generated_tokens": 3039,
+      "finish_reason": "stop",
+      "elapsed_ms": 69326
+    }
+  ],
+  "summary": {
+    "groups": {
+      "numpy_or_pandas": {
+        "primary": {
+          "wins": 3,
+          "losses": 0,
+          "ties": 13,
+          "unresolved": 0,
+          "default": 8,
+          "collection": 11,
+          "measured_pairs": 16,
+          "percent": {
+            "default": 50.0,
+            "collection": 68.75
+          },
+          "delta_pp": 18.75,
+          "possible_full_delta_pp": [
+            18.75,
+            18.75
+          ]
+        },
+        "usage": {
+          "default": {
+            "prompt_tokens": 7665,
+            "generated_tokens": 44107,
+            "truncated": 0
+          },
+          "collection": {
+            "prompt_tokens": 15089,
+            "generated_tokens": 47307,
+            "truncated": 0
+          }
+        },
+        "paired_status": [
+          {
+            "default": "fail",
+            "collection": "fail",
+            "pairs": 5,
+            "default_truncated": 0,
+            "collection_truncated": 0,
+            "both_truncated": 0
+          },
+          {
+            "default": "fail",
+            "collection": "pass",
+            "pairs": 3,
+            "default_truncated": 0,
+            "collection_truncated": 0,
+            "both_truncated": 0
+          },
+          {
+            "default": "pass",
+            "collection": "pass",
+            "pairs": 8,
+            "default_truncated": 0,
+            "collection_truncated": 0,
+            "both_truncated": 0
+          }
+        ]
+      },
+      "other": {
+        "primary": {
+          "wins": 2,
+          "losses": 1,
+          "ties": 13,
+          "unresolved": 0,
+          "default": 13,
+          "collection": 14,
+          "measured_pairs": 16,
+          "percent": {
+            "default": 81.25,
+            "collection": 87.5
+          },
+          "delta_pp": 6.25,
+          "possible_full_delta_pp": [
+            6.25,
+            6.25
+          ]
+        },
+        "usage": {
+          "default": {
+            "prompt_tokens": 7100,
+            "generated_tokens": 41955,
+            "truncated": 0
+          },
+          "collection": {
+            "prompt_tokens": 14524,
+            "generated_tokens": 47294,
+            "truncated": 0
+          }
+        },
+        "paired_status": [
+          {
+            "default": "fail",
+            "collection": "fail",
+            "pairs": 1,
+            "default_truncated": 0,
+            "collection_truncated": 0,
+            "both_truncated": 0
+          },
+          {
+            "default": "fail",
+            "collection": "pass",
+            "pairs": 2,
+            "default_truncated": 0,
+            "collection_truncated": 0,
+            "both_truncated": 0
+          },
+          {
+            "default": "pass",
+            "collection": "fail",
+            "pairs": 1,
+            "default_truncated": 0,
+            "collection_truncated": 0,
+            "both_truncated": 0
+          },
+          {
+            "default": "pass",
+            "collection": "pass",
+            "pairs": 12,
+            "default_truncated": 0,
+            "collection_truncated": 0,
+            "both_truncated": 0
+          }
+        ]
+      }
+    },
+    "advance_to_validation": true
+  }
+}

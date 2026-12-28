@@ -13,18 +13,23 @@ preserves its original findings. Development uses one worker on `main`.
 
 ## Next implementation decisions
 
-1. **Test transfer.** Run the [frozen library study](../artifacts/research/2026-12-28/muse-library-functions/README.md)
-   when the shared host has room. Keep both groups, all 32 tasks and the
-   installed guide fixed. Verify the response history and replay grades.
-   Advance only with two net additional passes and no group loss.
-2. **Locate the failure.** Compare failures by mechanism after scoring.
-   Distinguish invalid modules, incorrect results, timeouts and truncated
-   output. Check paired regressions as well as improvements. Resolve
-   infrastructure errors before interpreting a model result.
-   The [paired Python results](../artifacts/research/2026-12-28/ordered-transformations/README.md)
-   separate extraction effects from failures on stronger tests. Inspect
-   development submissions before assigning a cause. Test the revised
-   guide separately on fresh tasks after the frozen comparison.
+1. **Validate transfer independently.** The [library study](../artifacts/research/2026-12-28/muse-library-results/README.md)
+   met its development threshold. Preserve the exact installed version.
+   First repeat development tasks in both orders. Count each task once,
+   report sensitivity to order and distinguish repeatability from transfer.
+   Before sampling, fix the eligible publisher tasks, overlap exclusions,
+   minimum useful gain, sample size, uncertainty method and decision rule.
+   The current filter allows at most 108 fresh tasks in equal groups.
+   Check power before committing to a sample. Register other populations
+   separately. Freeze requests before seeing answers. Keep every regression and
+   unresolved pair. No development task can count toward confirmation.
+2. **Separate missing evidence from bad reasoning.** The
+   [case replay](../artifacts/research/2026-12-28/paired-python-cases/README.md)
+   identified shared boundary assumptions and an unavailable import.
+   On fresh development tasks, give both conditions identical access
+   to the target environment. Measure whether the model checks uncertain
+   calls, whether its answer improves and whether correct answers regress.
+   Compare the revised guide separately. Never encode case answers in it.
 3. **Test discovery separately.** A directly supplied guide can help
    without ever being selected. Measure selection on fresh tasks with
    relevant and unrelated options. Record skipped and mistaken choices.

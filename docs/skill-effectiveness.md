@@ -70,12 +70,20 @@ Neither issue proves a cause of failure. Keep this version fixed for
 a larger comparison. Measure discovery separately and check whether
 the environment supports the actions the guide recommends.
 
-[BigCodeBench](https://arxiv.org/abs/2406.15877) offers a different
-test of transfer through Python tasks that combine multiple library
-calls. The [development study](../artifacts/research/2026-12-28/muse-library-functions/README.md)
-has passed reference and negative checks for 32 Complete prompts.
-The paired model comparison remains outstanding. Keep its results
-separate from EvalPlus. The [benchmark inventory](recognized-skill-benchmarks.md)
+A [case replay](../artifacts/research/2026-12-28/paired-python-cases/README.md)
+found identical sets of missed cases on all four shared failures.
+Some tasks left boundary behavior unclear. The one guided win involved
+an unavailable import in the other answer. Check uncertain APIs against
+the target version when the agent has access to it.
+
+On a [BigCodeBench](https://arxiv.org/abs/2406.15877) development sample,
+the [same installed guide](../artifacts/research/2026-12-28/muse-library-results/README.md)
+raised passes from 8 to 11 on 16 NumPy or pandas tasks and from 13 to
+14 on 16 other tasks. Five wins and one loss justify testing that version
+on independent tasks. All six changes occurred with the guided request
+first. Each order used different tasks. Check order effects before
+attributing gains to the text.
+Keep the results separate from EvalPlus. The [benchmark inventory](recognized-skill-benchmarks.md)
 distinguishes the full set from the overlapping Hard subset.
 
 ### Can the agent act on the advice?

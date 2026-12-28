@@ -1489,8 +1489,7 @@
         "sha256": "d56cf0867adc8edc3d583bad179b245680f02e3e379f33d18fa76efbe0aa3584"
       },
       "sources": [
-        "tests/test_native_benchmark_runtime.py",
-        "tools/_native_benchmark_runtime.py"
+        "tests/test_native_benchmark_runtime.py"
       ]
     },
     {
@@ -3914,11 +3913,7 @@
         "sha256": "38e6980e96587f51bd4050aeee565c88940a5ffe515362ea476ff40fe49b6362"
       },
       "sources": [
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-documentation-lookup-skill-md.json",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-documentation-lookup-skill-md.json",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-documentation-lookup-skill-md.json",
         "included/improved/skills/verify-versioned-documentation/LICENSE",
-        "included/improved/skills/verify-versioned-documentation/SKILL.md",
         "included/improved/skills/verify-versioned-documentation/examples/path_uri.py",
         "included/improved/skills/verify-versioned-documentation/provenance/original-SKILL.md",
         "tools/qualify_native_trial_boundary.py"
@@ -5687,7 +5682,6 @@
         "tests/test_check_muse_exposure.py",
         "tests/test_development_plan_report.py",
         "tools/_bigcodebench.py",
-        "tools/_bigcodebench_runtime.py",
         "tools/_bigcodebench_worker.py",
         "tools/audit_muse_isolation.py",
         "tools/check_muse_exposure.py",
@@ -5756,10 +5750,8 @@
       "sources": [
         "artifacts/research/2026-12-28/publisher-population/README.md",
         "artifacts/research/2026-12-28/publisher-population/inventory.json",
-        "docs/muse-benchmarks.md",
         "tests/test_report_muse_population.py",
         "tools/_confirmation.py",
-        "tools/_evalplus_pilot.py",
         "tools/report_muse_population.py"
       ]
     },
@@ -5771,23 +5763,15 @@
       },
       "sources": [
         "artifacts/research/2026-12-28/ordered-transformations/README.md",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
-        "docs/installation.md",
-        "docs/skill-effectiveness.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/python-ordered-work/examples/run_lengths.py",
         "included/improved/skills/python-ordered-work/references/actions.json",
-        "tests/test_installed_search.py",
         "tests/test_muse_bigcodebench.py",
-        "tests/test_muse_scorecard.py",
         "tests/test_skill_contract_examples.py",
         "tools/_muse_pair.py",
-        "tools/muse_bigcodebench.py",
-        "tools/muse_scorecard.py"
+        "tools/muse_bigcodebench.py"
       ]
     },
     {
@@ -5802,7 +5786,76 @@
         "docs/research-docs-from-code.md",
         "tests/test_docs_from_code_controls.py"
       ]
+    },
+    {
+      "id": "muse-library-results",
+      "review": {
+        "path": "artifacts/research/2026-12-28/muse-library-results/review.json",
+        "sha256": "240245ef7dad82f016454475367a4e60c724c20032da835629de54b9e79b5512"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/muse-library-results/README.md",
+        "artifacts/research/2026-12-28/muse-library-results/comparison.svg",
+        "artifacts/research/2026-12-28/muse-library-results/measurements.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "docs/skill-effectiveness.md",
+        "tests/test_muse_scorecard.py",
+        "tools/muse_scorecard.py"
+      ]
+    },
+    {
+      "id": "paired-python-cases",
+      "review": {
+        "path": "artifacts/research/2026-12-28/paired-python-cases/review.json",
+        "sha256": "267911b65f1ac9c939b22a852b2a38c658d12fc487a5e609230a664dadf2cb1c"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/paired-python-cases/README.md",
+        "artifacts/research/2026-12-28/paired-python-cases/cases.json",
+        "tests/test_replay_muse_cases.py",
+        "tools/_bigcodebench_runtime.py",
+        "tools/_evalplus_case_worker.py",
+        "tools/_evalplus_pilot.py",
+        "tools/_native_benchmark_runtime.py",
+        "tools/replay_muse_cases.py"
+      ]
+    },
+    {
+      "id": "api-compatibility",
+      "review": {
+        "path": "artifacts/research/2026-12-28/api-compatibility/review.json",
+        "sha256": "d4c6bee7f972b19c485d9106138b2f1ad202fd22b7e30dae85c855b931247e44"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-documentation-lookup-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-documentation-lookup-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-documentation-lookup-skill-md.json",
+        "docs/installation.md",
+        "included/improved/skills/verify-versioned-documentation/SKILL.md",
+        "included/improved/skills/verify-versioned-documentation/references/actions.json",
+        "tests/test_installed_search.py"
+      ]
+    },
+    {
+      "id": "inventory-requalification",
+      "review": {
+        "path": "artifacts/research/2026-12-28/inventory-requalification/review.json",
+        "sha256": "cdb163c94e718b5fe455a40d164031b51c838319d3eb41640e0e05ac57527984"
+      },
+      "sources": [
+        "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/linux-313-result.json",
+        "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/qualification.json",
+        "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/win-311-result.json",
+        "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/win-312-result.json",
+        "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/win-313-result.json",
+        "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/win-314-result.json",
+        "included/repaired/skills/by-category/documents-spreadsheets-presentations/reddit-verified-gtm-registry/docs-from-code-python-inventory/repair.json",
+        "tests/test_docs_python_inventory_evidence.py"
+      ]
     }
   ],
-  "history_sha256": "712775d94f02fd520213cbaedd3b9fd1dea46093164fa9f851f421f155336ec6"
+  "history_sha256": "10b8259182ed7401d1be3cf0255556232cc64152c95153ca3de7d908257a01d3"
 }

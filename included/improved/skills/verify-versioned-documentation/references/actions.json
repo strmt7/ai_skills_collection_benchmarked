@@ -1,0 +1,14 @@
+{
+  "$topics": [
+    "versioned",
+    "compatibility",
+    "pathlib",
+    ["api", "availability"],
+    ["api", "version"],
+    ["library", "version"],
+    ["supported", "keyword"],
+    ["api", "migration"]
+  ],
+  "trace-compatibility": ["read-code", "read-tests"],
+  "verify-compatibility": ["read-code", "read-tests", "run-tests"]
+}

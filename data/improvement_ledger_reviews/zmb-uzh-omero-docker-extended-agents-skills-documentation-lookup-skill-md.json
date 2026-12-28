@@ -33,12 +33,16 @@
       "status": "in_progress",
       "evidence": [
         {
-          "path": "included/improved/skills/verify-versioned-documentation/SKILL.md",
-          "sha256": "cd3e27114d3acb3be9b9764ff931e3d4b12e8b281e194f2b5612d98ebff7ffab"
-        },
-        {
           "path": "artifacts/research/2026-12-01/documentation-lookup-source-reviews/review.json",
           "sha256": "fbd00fb9dc9b59f68695f3d8244deee50ec8fb8e02d7c009d295287be863cc5f"
+        },
+        {
+          "path": "included/improved/skills/verify-versioned-documentation/SKILL.md",
+          "sha256": "01d461d1a367f9555ec7f0cac2fc3f160c8e8a264b02db41d2108abc26adfc9b"
+        },
+        {
+          "path": "included/improved/skills/verify-versioned-documentation/references/actions.json",
+          "sha256": "ed8c22b8cc5e380243640a4fb183e7fe780f1e4f2b8b2341433e75c6d2967cba"
         }
       ]
     }

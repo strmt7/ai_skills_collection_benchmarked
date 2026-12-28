@@ -431,7 +431,8 @@ case on the final code. If it passes before editing, you still need a
 reproduction. Leave the tests intact. The `write-regression-tests` and
 `red-green-refactor` procedures require permission to supply tests.
 
-Twelve maintained guides declare procedures. Two cover conditional reads and
+Thirteen maintained guides declare procedures. One covers versioned API
+documentation and compatibility checks. Two cover conditional reads and
 writes in Azure App Configuration for Python and TypeScript. Four cover Python
 settings, ordered transformations, Pydantic updates and FastAPI routes. To inspect why a partial
 update loses a value, try

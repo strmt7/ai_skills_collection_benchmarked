@@ -12,36 +12,36 @@
     {
       "name": "win-311",
       "platform": "Windows",
-      "python": "3.11.9",
+      "python": "3.11.18",
       "passed": 24,
       "skipped": [
         "test_generic_type_parameters_are_retained"
       ],
-      "result_sha256": "1fab839556e34f0e248586d7602d8189825fc9f873a5672e374084cfa57f598a"
+      "result_sha256": "263a84b98b076067d29b463049b2d2f0665be62c170219f1218569cd511316f2"
     },
     {
       "name": "win-312",
       "platform": "Windows",
-      "python": "3.12.10",
+      "python": "3.12.16",
       "passed": 25,
       "skipped": [],
-      "result_sha256": "868759eaa299d2ff8fdf2fb4a34bf5863f956475d3434958020b3be4671fee65"
+      "result_sha256": "69230d2a739e02549461c9dab1dfc045ef8fcf256781fdf3ab50957ae407d90e"
     },
     {
       "name": "win-313",
       "platform": "Windows",
-      "python": "3.13.17",
+      "python": "3.13.18",
       "passed": 25,
       "skipped": [],
-      "result_sha256": "5b48f2192f8e4b2648d5905f5cb9dddad3af3a3ca63bd2970bbd4e9c822971c4"
+      "result_sha256": "5c08299bb1a79df0e08ec961c0219140d5993f3092d1b920f4fc1d01abca72b3"
     },
     {
       "name": "win-314",
       "platform": "Windows",
-      "python": "3.14.10",
+      "python": "3.14.11",
       "passed": 25,
       "skipped": [],
-      "result_sha256": "93b958d6bb600eed0b97cf5031a351611e8fdd07d59a679719f4a0409892681e"
+      "result_sha256": "c76588aa49c92a73a397824158f152eb66ca0027ef8efa8c36bee9017fe5e918"
     },
     {
       "name": "linux-313",
@@ -49,7 +49,7 @@
       "python": "3.13.18",
       "passed": 25,
       "skipped": [],
-      "result_sha256": "5cdbc915ec0714538e2bb687f3d0748969b6430aac61d7436a91c30ec10ce6e6"
+      "result_sha256": "dda5c1bf5204da5be2cc6f4b8ee280f6c6c64fd5dec9d8dd99fbfa7f0b38ef6b"
     }
   ],
   "target_project_imported_by_inventory": false,

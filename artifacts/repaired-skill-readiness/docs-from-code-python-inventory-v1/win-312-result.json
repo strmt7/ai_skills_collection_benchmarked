@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "passed",
   "platform": "Windows",
-  "python": "3.12.10",
+  "python": "3.12.16",
   "versions": {
     "fastapi": "0.162.0",
     "flask": "3.1.3",
@@ -15,7 +15,7 @@
     "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/reproduce.py": "4358a660d3ee42e376db014b410c725b20cc79a5ad060e50a80aa44bc99c6b15",
     "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/requirements-windows.txt": "83280552a46a17b48a4768ad780f60b9ec2cb50061f5c7055928b219d7a39f50",
     "benchmarks/dependency-regressions/docs_from_code_fixture.py": "d635c8fd0d227e75bc9e6cb0188c25aed3e411e01ae2f3316f20954867725c34",
-    "benchmarks/dependency-regressions/docs_from_code_controls.py": "603aba1358a60fca87aae86e257d6de836cef33b65e3fdafd690e9d107c1633a"
+    "benchmarks/dependency-regressions/docs_from_code_controls.py": "da1bce2858b0b2296a7a72ce55aa59f3adf463d11651f5047bd4f9ef7f69f39d"
   },
   "test_cases": 25,
   "passed_cases": 25,
@@ -23,9 +23,9 @@
   "failed_cases": [],
   "error_cases": [],
   "pytest_returncode": 0,
-  "stdout_sha256": "65b290e1bab272522d8208e9ce35b38add05840487060407393c98b4516610ff",
+  "stdout_sha256": "12793cc4688a54566a3e8a631c758d354fe1d6a6604acb58e3e428bcf03a99ca",
   "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "junit_sha256": "d17d0a7a2e15f531ddd3c0840ec7a78472ec699672e26de109f91b5393fce269",
+  "junit_sha256": "5603d3c2379f4c5cdc5191ac7a2c411379e9755d7546bfdae16cad37cea47a90",
   "target_project_imported_by_inventory": false,
   "owned_runtime_fixture_executed": true,
   "graphify_executed": false,

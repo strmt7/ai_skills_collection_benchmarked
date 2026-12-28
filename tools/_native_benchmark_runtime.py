@@ -915,3 +915,17 @@ def stage_inputs(
     if strict_json((output / "stdout.native").read_text(encoding="utf-8")) != expected:
         raise ValueError("Native input acknowledgement differs from the controller packet")
     return digest
+
+
+def verify_worker_processes(out: Path, identity: str) -> None:
+    """Verify ownership and cleanup including the separate transfer client."""
+    clients = strict_json((out / "client/processes.json").read_bytes())
+    transfer = strict_json((out / "packet/process.json").read_bytes())
+    (evaluation,) = (c for c in clients if c["argv"][-1] == "/tmp/benchmark-inputs/worker.py")
+    for record in [*clients, transfer]:
+        process = record["process"]
+        if process["job_active_processes_after_cleanup"] != 0 or process["termination_reason"] is not None:
+            raise ValueError("Unclean client shutdown")
+    for record in (transfer, evaluation):
+        if not identity or identity not in record["argv"] or record["process"]["exit_code"] != 0:
+            raise ValueError("Missing or incomplete container execution")

@@ -1,6 +1,7 @@
 ---
 name: verify-versioned-documentation
-description: Verify an API, flag, configuration setting, migration, or release claim against official documentation for the version in use.
+description: Verify API availability, keyword arguments, configuration flags or migration claims against versioned documentation and the library version in use. Includes a Python pathlib.Path.from_uri compatibility example.
+compatibility: Use available source and documentation. Run a small test only in an authorized target environment.
 license: MIT
 metadata:
   source: affaan-m/ECC
@@ -10,34 +11,51 @@ metadata:
 
 # Verify versioned documentation
 
-1. Identify the operation, deployment target and version the user needs.
-   Compare the declared constraint, resolved lock and runtime that actually
-   executes the operation. Check the project launcher or container when the
-   shell reports a different version. Keep client and server versions separate.
-   For “latest”, verify the stable release and observation date with the publisher.
-2. Check local wrappers, flags and tests for differences from upstream behavior.
-   Locate the exact symbol in the official versioned reference. If that page
-   tracks a moving release, check the release notes or documentation source at
-   the target tag. Look for introduction, changed defaults and removal.
-3. Follow the workspace's access rules. Send only public product names,
-   versions, symbols and relevant behavior to documentation services.
-   Keep private paths, identifiers, logs and conversation details local.
-   Verify search results against the original section before citing it.
-4. When behavior affects a decision, try the smallest authorized example
-   with a known good input and a failing case. For compatibility questions,
-   keep inputs fixed across the boundary. Distinguish an unavailable API
-   from an invalid argument or a missing prerequisite. If evidence conflicts,
-   report the discrepancy and the check that would resolve it.
-5. Lead with the answer for the requested target. Cite the section or release
-   revision, summarize what ran and identify any untested environments.
-   Offer an alternative only if it meets the same requirements.
+Start with the exact call, option or behavior that matters. Separate three
+questions. Does the name exist? Does this version accept the proposed
+arguments? Does the result satisfy the caller's contract?
 
-## Check a version boundary
+## Trace the claim (`trace-compatibility`)
 
-Can a project supporting Python 3.12 call `pathlib.Path.from_uri` directly?
-[Python's versioned pathlib reference](https://github.com/python/cpython/blob/6cb20a219a860eaf687b2d968b41c480c7461909/Doc/library/pathlib.rst)
-marks it as added in 3.13. Run `python examples/path_uri.py` from this guide's
-directory with each target interpreter. The example checks availability,
-round-trips an absolute path with escaped characters and rejects a relative
-URI. It reads no files and prints no local paths. A pass on 3.13 alone cannot
-establish compatibility with 3.12.
+1. Identify the deployment target. Compare the supported range, resolved
+   lock and actual launcher or container. Keep client and server versions
+   separate. For “latest”, check the publisher's stable release and date.
+2. Follow the call through local wrappers. Look for an import and a working
+   test in the same version. A similarly named symbol or an example from
+   a different release is weak evidence. Check for aliases, re-exports,
+   platform restrictions and optional dependencies.
+3. Locate the exact symbol in the official versioned reference. When the
+   page tracks a moving release, consult the source at the target tag.
+   Check introduction, changed defaults and removal. Follow access rules.
+   Only send public product names, versions, symbols and relevant behavior
+   to documentation services. Keep private paths, identifiers and logs local.
+
+With source access alone, identify the supported target and cite the
+relevant section. Mark unverified behavior explicitly. When evidence is
+missing, prefer a known compatible operation if it satisfies the same
+requirements. Do not invent a helper from the wording of the request.
+
+## Probe the boundary (`verify-compatibility`)
+
+With permission, use the project's test runner or an isolated interpreter
+matching the target. Avoid importing untrusted application code just to
+inspect a name. Hold the input fixed across versions and check a known
+result and an expected rejection. In Python, [some built-ins lack signature
+metadata](https://docs.python.org/3.14/library/inspect.html#inspect.signature).
+A failed inspection alone cannot establish that a call is unsupported.
+
+If a probe fails, distinguish a missing module, a missing symbol, invalid
+arguments and a different return value. Report which check failed, which
+versions ran and what remains uncertain.
+
+### Example
+
+Python 3.12 cannot call `pathlib.Path.from_uri` directly. The
+[versioned source](https://github.com/python/cpython/blob/6cb20a219a860eaf687b2d968b41c480c7461909/Doc/library/pathlib.rst)
+marks its introduction in 3.13. [Python 3.14](https://docs.python.org/3.14/library/pathlib.html#pathlib.Path.from_uri)
+also changed how it handles a URI authority.
+
+Run `python -I -B examples/path_uri.py` from this guide with each target
+interpreter. The example checks availability, an escaped local path and
+a relative URI. It reads no target file and prints no local path. These
+cases leave network paths untested.

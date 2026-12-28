@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "5a288aa7517c3a2a9e5b0c128e816c0f2189cc78",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/paired-python-cases/README.md",
+      "sha256": "f073fc117366f9fe826192fad31c4a1472a26a946e23fa6a744d5f4a9d16213c"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/paired-python-cases/cases.json",
+      "sha256": "e66c1e41695b3b93c661e99102abd497b2e65b1408561dde57154afabe64ee8e"
+    },
+    {
+      "path": "tests/test_replay_muse_cases.py",
+      "sha256": "e0f0bb15fb85910f3b8ea23afdaf00dd3accdaee36997c6887e77ea487432aa5"
+    },
+    {
+      "path": "tools/_bigcodebench_runtime.py",
+      "sha256": "7e89a34961015a6f37e94d985b69d8e2c028f8f8356d84634cb1b63842862e0a"
+    },
+    {
+      "path": "tools/_evalplus_case_worker.py",
+      "sha256": "ea430b1feab909b460f50c382f051e5b24ce138d0e32217aa22fa322f98f4e39"
+    },
+    {
+      "path": "tools/_evalplus_pilot.py",
+      "sha256": "67f97e6dab0611c1c1be30bded9dce03eaca8931cd374becf6910f57229c84e0"
+    },
+    {
+      "path": "tools/_native_benchmark_runtime.py",
+      "sha256": "48c55432d89dc259967881a27b1926cc697deebaebc05c71dddf6640d5d7a2ee"
+    },
+    {
+      "path": "tools/replay_muse_cases.py",
+      "sha256": "c8f139ee8960159e2a32e6941276e6d7eded5c1357f2698b6499b5e104e8346c"
+    }
+  ],
+  "artifacts": {
+    "cases.json": "e66c1e41695b3b93c661e99102abd497b2e65b1408561dde57154afabe64ee8e"
+  },
+  "model_invocations": 0,
+  "scope": "Extended case diagnostics for a previous EvalPlus development study. Original grades preserved.",
+  "checks": [
+    "Rechecked the 48 responses, grade index, extracted submissions and study summary. Recovered 27 of 30 original preflight file digests, including evaluator inputs. Three documentation drafts were unavailable.",
+    "Verified five references and five empty modules before replaying both archived answers on all five pairs with a failure. Confirmed cleanup and checked the retained captures without executing submissions. A second live run in 20 fresh containers reproduced the diagnostic byte for byte.",
+    "The four pairs with complete traces missed the same cases. Preserved unobserved cases on the fifth. Checked the disputed import against the interpreter in the evaluation image.",
+    "Replayed the BigCodeBench report and the EvalPlus case diagnostic after sharing worker lifecycle checks.",
+    "Affected tests on Linux and Windows. Linux 2467 passed. Windows 2470 passed. Two POSIX cases skipped on Windows and five Windows loader cases skipped on Linux. Both targets also passed the full 75-test scorecard suite after adding the request order breakdown. Ruff lint, formatting and compilation passed. Mypy checked all ten changed modules for Python 3.11 through 3.14 on both targets."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.01953",
+      "native_result_sha256": "6e5f437419cc7766c8c89d9ca75c8816265d01e2f496bdcb48d21811767a38b3"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2305.01210",
+      "native_result_sha256": "34cf3e6db9be2321d014132fad627f1d4ff3a2b47b96c5c3c74ba50c1d9c7275"
+    }
+  ]
+}

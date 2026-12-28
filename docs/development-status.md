@@ -32,15 +32,16 @@ assigned the installed guide on 24 new tasks. HumanEval+ tied at
 11/12. MBPP+ rose from 8/12 to 9/12. One additional pass qualifies
 this version for a larger development comparison only. The study
 rebuilds the [pinned guide](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/1a775a53cca98aad1520cf370e5a2e2a6c0d44fd/included/improved/skills/python-ordered-work/SKILL.md).
-Keep it fixed for the follow-up. The [revised guide](../artifacts/research/2026-12-28/ordered-transformations/README.md)
+The [revised guide](../artifacts/research/2026-12-28/ordered-transformations/README.md)
 has package checks only. Test its effect and discovery separately.
 
-The [BigCodeBench follow-up](../artifacts/research/2026-12-28/muse-library-functions/README.md)
-has 32 qualified tasks and 64 frozen requests. Resume at the capacity
-and identity checks before collecting any replies. If the run is
-incomplete, keep the full assignment and withhold the score.
+The [BigCodeBench follow-up](../artifacts/research/2026-12-28/muse-library-results/README.md)
+used the earlier guide. Muse improved on five tasks, regressed on one
+and tied on 26. Both groups gained passes. All 64 grades replayed.
+Every difference occurred when the guide came first. Test order effects
+on development tasks and keep this version fixed for validation.
 
-Neither sample nor any repository repair study counts toward the
+These development samples and repository repair studies do not count toward the
 [final benchmark requirement](muse-benchmarks.md#final-benchmark-coverage).
 
 The [SWE-bench Multilingual controls](../artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md#can-a-real-repair-be-graded)
@@ -195,6 +196,18 @@ reward. Develop these checks in the shared runner so individual skill packages
 cannot silently repair submissions or change the scoring rules.
 
 ## Current position
+
+At [5a288aa7](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/5a288aa7517c3a2a9e5b0c128e816c0f2189cc78),
+six of ten push workflows passed.
+[Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52268858471)
+found a stale input digest in all five Python inventory checks. Fresh
+runs on the five target environments yielded 124 passes and one expected
+skip. See the [requalification](../artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/qualification.json).
+Check the next hosted run before closing that failure.
+[pip-audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52268858576),
+[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52268858549)
+and [CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52268858515)
+also failed. These remain open.
 
 At [1a775a53](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1a775a53cca98aad1520cf370e5a2e2a6c0d44fd),
 seven of ten push workflows passed, including

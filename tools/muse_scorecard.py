@@ -6,6 +6,8 @@ import argparse
 import csv
 import io
 import json
+from collections import Counter
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -346,6 +348,84 @@ OUTCOME_COLUMNS = (
 )
 
 
+LIBRARY = REPORT.parent.parent / "2026-12-28/muse-library-results"
+LIBRARY_GROUPS = ("NumPy or pandas", "Other libraries")
+
+
+def library_study() -> dict[str, Any]:
+    """Reconstruct paired library results from the anonymous schedule. Never grade generated code here."""
+    import muse_bigcodebench as library
+
+    review = strict_json((LIBRARY / "review.json").read_bytes())
+    raw = (LIBRARY / "measurements.json").read_bytes()
+    if sha256(raw) != review["artifacts"]["measurements.json"]:
+        raise ValueError("Unbound library measurements")
+    record = strict_json(raw)
+    audit = record["isolation"]
+    if (
+        record["controls_sha256"] != library.CONTROLS_SHA256
+        or record["receipts_sha256"] != review["receipts_sha256"]
+        or audit["records_sha256"] != review["records_sha256"]
+        or audit["study"] != library.STUDY
+        or audit["plan_sha256"] != PLANS[library.STUDY]
+        or audit["messages_sha256"] != EXPECTED[library.STUDY]
+        or audit["server_reset_verified"] is not False
+        or type(audit["requests"]) is not int
+        or audit["requests"] != 4 * library.bench.PER_GROUP
+    ):
+        raise ValueError("Unbound library study")
+    rows = record["measurements"]
+    if not isinstance(rows, list) or len(rows) != audit["requests"]:
+        raise ValueError("Incomplete library comparison")
+    limits = {"prompt_tokens": 524288, "generated_tokens": MAX_TOKENS, "elapsed_ms": 900000}
+    for row in rows:
+        if not isinstance(row, dict) or set(row) != {"condition", "status", "finish_reason", *limits}:
+            raise ValueError("Unexpected library fields")
+        for field, end in limits.items():
+            value = row[field]
+            if type(value) is not int or not 1 <= value <= end:
+                raise ValueError("Invalid resource measurement")
+    summary = library.summarize(rows)
+    deltas: Counter[str] = Counter()
+    orders: list[dict[str, list[Pair]]] = [{arm: [] for arm in ARMS} for _ in LIBRARY_GROUPS]
+    for i, (left, right) in enumerate(zip(rows[::2], rows[1::2], strict=True)):
+        pair = {row["condition"]: {"passed": row["status"] == "pass"} for row in (left, right)}
+        orders[i % len(orders)][left["condition"]].append(pair)
+        lengths = {row["condition"]: row["prompt_tokens"] for row in (left, right)}
+        deltas[str(lengths["collection"] - lengths["default"])] += 1
+    if encode(deltas) != encode(audit["paired_prompt_token_deltas"]):
+        raise ValueError("Unexpected paired prompt lengths")
+    for arm in ARMS:
+        counts = audit["cached_tokens_histogram"][arm]
+        switches = audit["after_other_condition"][arm]
+        transitions = sum(right["condition"] == arm != left["condition"] for left, right in pairwise(rows))
+        if (
+            not isinstance(counts, dict)
+            or not isinstance(switches, dict)
+            or any(type(n) is not int or n <= 0 for n in (*counts.values(), *switches.values()))
+            or sum(counts.values()) != len(rows) // 2
+            or sum(switches.values()) != transitions
+            or any(n > counts.get(key, 0) for key, n in switches.items())
+        ):
+            raise ValueError("Unreconciled cache counts")
+    if encode(summary) != encode(record["summary"]):
+        raise ValueError("Library results disagree with matched rows")
+    data = {}
+    for index, (key, name) in enumerate(zip(library.bench.GROUPS, LIBRARY_GROUPS, strict=True)):
+        group = summary["groups"][key]
+        for arm in ARMS:
+            group["usage"][arm]["elapsed_ms"] = sum(
+                row["elapsed_ms"] for n, row in enumerate(rows) if n // 2 % 2 == index and row["condition"] == arm
+            )
+        data[name] = dict(
+            arms=group["usage"],
+            metrics={"primary": group["primary"]},
+            diagnostics=group["paired_status"],
+            by_first_condition={arm: compare(pairs, "passed") for arm, pairs in orders[index].items()},
+        )
+    return with_outcomes(data)
+
+
 def outcome_cells(counts: dict[str, int] | None = None, y: int = 0) -> list[str]:
     cells = ['<g text-anchor="middle" font-weight="600">']
     for i, (key, first, last, fill) in enumerate(OUTCOME_COLUMNS):
@@ -374,6 +454,15 @@ def chart(report: dict[str, Any]) -> bytes:
         else "One answer per condition · Separate task sets · No overall index"
     )
     label = "Muse · installed Python guide" if transfer else "Muse · public development sample"
+    if tuple(report) == LIBRARY_GROUPS:
+        label = "Muse · BigCodeBench development sample"
+        rates = []
+        for arm, title in zip(ARMS, ("unguided first", "guided first"), strict=True):
+            scores = [item["by_first_condition"][arm] for item in report.values()]
+            changed = sum(row["wins"] + row["losses"] for row in scores)
+            total = sum(row["measured_pairs"] for row in scores)
+            rates.append(f"{changed}/{total} {title}")
+        footer = "Complete prompts · Original modules · No calibration · Verdicts differed in " + " and ".join(rates)
     if transfer:
         footer = "Publisher extraction · Base and additional tests required · Development sample"
     out = [
@@ -423,6 +512,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--check", action="store_true", help="Verify the committed chart without rewriting it")
     parser.add_argument("--json", action="store_true", help="Include every metric and token count")
     selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--library-functions", action="store_true", help="Verify the BigCodeBench comparison")
     selection.add_argument("--all-studies", action="store_true", help="Build the original direct guidance chart")
     selection.add_argument(
         "--python-transfer", action="store_true", help="Verify the separate installed Python comparison"
@@ -433,7 +523,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        if args.python_transfer:
+        if args.library_functions:
+            data, target = library_study(), LIBRARY / "comparison.svg"
+        elif args.python_transfer:
             data, target = transfer_study(), TRANSFER / "comparison.svg"
         elif args.all_studies:
             data, target = all_studies(), OVERVIEW

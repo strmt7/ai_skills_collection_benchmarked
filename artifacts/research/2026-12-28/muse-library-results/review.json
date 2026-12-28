@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "5a288aa7517c3a2a9e5b0c128e816c0f2189cc78",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/muse-library-results/README.md",
+      "sha256": "7c632545613baff7433ac8f087fa8200e25a7dbabe10e2c49bb4358c333997ae"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/muse-library-results/comparison.svg",
+      "sha256": "5726f0e488f4abba73c8b116ae96ce073aa41dcce0ee2f31891f5604076b9939"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/muse-library-results/measurements.json",
+      "sha256": "e92183d4dd6142eb49745e8ae75d988cfb9aca3f9b0f02f9e32e93ebed52b506"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "28f2d4d9bc98193724d78c4bc95ecbc4146257caca10e6ea37f11cbb8e5cc306"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "b126f05bcd2e28102716b54aa34511550d994c37b9e28b3b9fe5481341624028"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "44d2eea3921790edeb0b02cf060211de10d4fc550e1909905319bcfeea6db380"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "ebd1c89433c5db125fd2d8e8cf31165f3cb6619651be94a8b11bd415bf35d536"
+    },
+    {
+      "path": "tests/test_muse_scorecard.py",
+      "sha256": "60e6830a2d79c7cc9b195a6b3a3ce3fb522daa2c427e090b8f4e680f49c67745"
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "b5e179dfed8fd4d119979feb2081f7e84883174b1da60bf06ddfef7d24f22f8d"
+    }
+  ],
+  "artifacts": {
+    "measurements.json": "e92183d4dd6142eb49745e8ae75d988cfb9aca3f9b0f02f9e32e93ebed52b506"
+  },
+  "model_invocations": 65,
+  "scope": "Development only. Fixed installed Python guide on BigCodeBench Complete. No confirmation credit.",
+  "checks": [
+    "Verified the original controls, 64 requests and replies, frozen messages, model settings and empty request histories. Count includes a separate readiness request. Server reset remains unverified.",
+    "Replayed all 64 closed offline grades and reconciled the native streams with the independent paired count. No retries, unresolved outcomes or truncations.",
+    "Verified the public comparison, including the exploratory order breakdown. All changes occurred with the guided request first. The two orders used different tasks.",
+    "Recounted the remaining pool using publisher metadata only. Checked the planning calculation by exact enumeration of wins, losses and ties.",
+    "Affected tests on Linux and Windows. Linux 2467 passed. Windows 2470 passed. Two POSIX cases skipped on Windows and five Windows loader cases skipped on Linux. Both targets also passed the full 75-test scorecard suite after adding the request order breakdown. Ruff lint, formatting and compilation passed. Mypy checked all ten changed modules for Python 3.11 through 3.14 on both targets."
+  ],
+  "receipts_sha256": "3093ae04b466ffb2a43891e1933de710fd58c523a7f58593bda30cd0c880b8e6",
+  "records_sha256": "b0f83805cd968122feda268cc073a5c236d6db2b6f5b9d7a1dc857410b4cc29e"
+}

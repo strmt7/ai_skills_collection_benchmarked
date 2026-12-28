@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "5a288aa7517c3a2a9e5b0c128e816c0f2189cc78",
+  "source_records": [
+    {
+      "path": "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/linux-313-result.json",
+      "sha256": "dda5c1bf5204da5be2cc6f4b8ee280f6c6c64fd5dec9d8dd99fbfa7f0b38ef6b"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/qualification.json",
+      "sha256": "3099ac2211edc4e05460675aa96de23e4490b28f54da8104d34d04b975341ba1"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/win-311-result.json",
+      "sha256": "263a84b98b076067d29b463049b2d2f0665be62c170219f1218569cd511316f2"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/win-312-result.json",
+      "sha256": "69230d2a739e02549461c9dab1dfc045ef8fcf256781fdf3ab50957ae407d90e"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/win-313-result.json",
+      "sha256": "5c08299bb1a79df0e08ec961c0219140d5993f3092d1b920f4fc1d01abca72b3"
+    },
+    {
+      "path": "artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/win-314-result.json",
+      "sha256": "c76588aa49c92a73a397824158f152eb66ca0027ef8efa8c36bee9017fe5e918"
+    },
+    {
+      "path": "included/repaired/skills/by-category/documents-spreadsheets-presentations/reddit-verified-gtm-registry/docs-from-code-python-inventory/repair.json",
+      "sha256": "f8e3b3c10a38d8b66713b0cd0666ade4b3cfe0feb776aa129bd084f7d9a54327"
+    },
+    {
+      "path": "tests/test_docs_python_inventory_evidence.py",
+      "sha256": "e5697adce8a415b914259cf933071fe28480d2fd848c4ba99c322e70054109cc"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Python documentation inventory. Requalification only, no skill or fixture changes.",
+  "checks": [
+    "Reproduced the stale control digest. Reinstalled the locked wheels in isolation, checked the environments and ran the same 25 cases on Windows Python 3.11 through 3.14 and Linux Python 3.13.",
+    "Verified 124 passes and the expected Python 3.11 skip against the recorded cases. Bound all five environments to the seven required inputs, results and repair manifest.",
+    "Affected tests on Linux and Windows. Linux 2467 passed. Windows 2470 passed. Two POSIX cases skipped on Windows and five Windows loader cases skipped on Linux. Both targets also passed the full 75-test scorecard suite after adding the request order breakdown. Ruff lint, formatting and compilation passed. Mypy checked all ten changed modules for Python 3.11 through 3.14 on both targets."
+  ]
+}
