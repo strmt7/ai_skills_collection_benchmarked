@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "f402ebbac8e6be2bef0545455a6f3aab43cfe08d",
+  "scope": "Procedure references and action availability in the maintained collection. No relevance labels or inference.",
+  "model_invocations": 0,
+  "confirmation_tasks": 0,
+  "guide_count": 130,
+  "guides_with_declarations": 15,
+  "procedures": 38,
+  "named_before": 29,
+  "named_after": 38,
+  "permission_sets": 512,
+  "layouts": {
+    "direct": {
+      "skills": 130,
+      "files": 867,
+      "manifest_sha256": "020567438f1b2dae97111feb2fbd0b66e945fbcf3ce594d4717d47c8b8ba3856"
+    },
+    "inline": {
+      "skills": 130,
+      "files": 867,
+      "manifest_sha256": "52f7ca6db1e0cbc29d96fc1ccdc7bb5862cf65ecbe151fcc18705bd1e0d29dbd"
+    },
+    "library": {
+      "skills": 130,
+      "files": 902,
+      "manifest_sha256": "fe0de17005c2fd635e414973be6026567a27b3abc1adac9f1bfcbad264a24f15",
+      "availability_by_eligible_count": {
+        "0": 128,
+        "1": 192,
+        "2": 64,
+        "9": 8,
+        "10": 10,
+        "11": 26,
+        "12": 32,
+        "13": 24,
+        "14": 22,
+        "15": 6
+      }
+    }
+  },
+  "bindings": {
+    "trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md": [
+      "design-properties",
+      "replay-counterexample"
+    ],
+    "affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md": [
+      "red-green-refactor",
+      "repair-existing-failure",
+      "write-regression-tests"
+    ],
+    "trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md": [
+      "assess-mutants"
+    ],
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md": [
+      "verify-cases"
+    ],
+    "zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md": [
+      "compare-selections"
+    ],
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md": [
+      "trace-callers"
+    ]
+  },
+  "method": [
+    "Compare the 15 declared procedure maps to inline code in the body of each maintained guide before and after revision. Exclude metadata, comments, fenced examples and image descriptions.",
+    "Render each portable layout from the same local candidate tree. Verify all recorded file hashes before and after inspection. Manifest digests identify these local renders, not published archives.",
+    "Enumerate the power set of the nine available actions. Compare eligible IDs, procedure names and exclusion counts with direct set containment on the declarations for each combination. Exercise the installed library command with four access profiles.",
+    "All procedure names and requirements stayed fixed. Matching an ID cannot verify the advice, the permissions of a particular user or the quality of a recommendation."
+  ],
+  "revisions": [
+    {
+      "path": "included/improved/skills/mutation-testing-current/NOTICE.md",
+      "sha256": "5437bf289a48cb8c9cd3304351cb27567f5e57444c6ae77e89029c0424c44c16"
+    },
+    {
+      "path": "included/improved/skills/mutation-testing-current/SKILL.md",
+      "sha256": "aeff0545d7a8401014e4d2804d89d148133944342a9ac85c165bb796738fe981"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/NOTICE.md",
+      "sha256": "a0f46d1a586f1c766da2aa37edb93b93d2ad9227e90ccdd7a360935247921401"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/SKILL.md",
+      "sha256": "3156b8908a0eb9163bb14b7014bedcb7f60d4658ae314c3421fd1e44c1ad3895"
+    },
+    {
+      "path": "included/improved/skills/pytest-required-cases/SKILL.md",
+      "sha256": "dc4618a7ecaf87840f6fa63368e15b3dce7ce80d2d6497ce341f1fc1603aa9a1"
+    },
+    {
+      "path": "included/improved/skills/pytest-split-coverage/SKILL.md",
+      "sha256": "d44531ca8d74ac3877c9b729d0dffcba3fc325d5786222a422570bd703a437c3"
+    },
+    {
+      "path": "included/improved/skills/search-first-current/SKILL.md",
+      "sha256": "e89d14f91004e4e0f8b6fa67eb69d465c5925f76a7b17e21f7e1c57b83c06a44"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
+      "sha256": "37bbc89e022ffa179fe1eddd45b2e273e643ce7b450f89f9c8ab2c465fd6f0d1"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "sha256": "0893faf5a8f35202a11b2759a235a5bdf09180f9f3d420878787be736661bd4c"
+    }
+  ]
+}

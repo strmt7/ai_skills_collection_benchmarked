@@ -7,14 +7,16 @@ metadata:
   source: ZMB-UZH/omero-docker-extended
   source-commit: b7c7cfa2a057f08eb872aadae49d89f521480114
   revision-status: experimental-unbenchmarked
-  modified: "2026-12-27"
+  modified: "2026-12-28"
 ---
 
 # Check a split pytest suite
 
-Use this when the jobs should cover one suite exactly once. Compare platforms,
-dependency profiles and intentional repeats separately. If two jobs overlap by
-design, document which cases should repeat before interpreting the report.
+Use `compare-selections` when the jobs should cover one suite exactly
+once. Report the exact missing, repeated and unexpected IDs. Compare
+platforms, dependency profiles and intentional repeats separately.
+If two jobs overlap by design, document which cases should repeat
+before interpreting the report.
 
 Decide whether you are checking selection or execution. Matching
 inventories cannot show that a job started, finished or exercised its

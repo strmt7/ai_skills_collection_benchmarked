@@ -57,7 +57,7 @@
         },
         {
           "path": "included/improved/skills/search-first-current/SKILL.md",
-          "sha256": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9"
+          "sha256": "e89d14f91004e4e0f8b6fa67eb69d465c5925f76a7b17e21f7e1c57b83c06a44"
         },
         {
           "path": "included/improved/skills/search-first-current/provenance/original-SKILL.md",
@@ -74,6 +74,10 @@
         {
           "path": "included/improved/skills/search-first-current/references/actions.json",
           "sha256": "c446f84dcc1615f62e6eb3bb06f0d7a9c7b55677618b982a453dae0e784f5a60"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/procedure-references/observations.json",
+          "sha256": "50fb96d1e9e47fdb947bef5d2a1418cac85405184ae58e7a4a3697cb6a9638f0"
         }
       ]
     }

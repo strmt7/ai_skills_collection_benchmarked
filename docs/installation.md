@@ -428,8 +428,10 @@ python -I -B library/find --task "trace a caller before adding a helper" --can r
 | `read-tests` | Inspect ordinary project tests, fixtures and configuration. |
 | `run-tests`, `run-pytest`, `run-mutations` | Use the project runner, pytest or an isolated mutation runner, respectively. Declare each applicable action. |
 
-Read the returned `procedures` and check the wrapper's `compatibility`
-before the relevant decision. A test author may be able to supply a
+Find each returned procedure ID in the maintained guide. Read the
+corresponding instructions and check the wrapper's `compatibility`
+before acting. If the ID is missing, verify the package revision
+before relying on the recommendation. A test author may be able to supply a
 regression test without running it. Only report execution when observed.
 These flags neither inspect your host nor grant access.
 

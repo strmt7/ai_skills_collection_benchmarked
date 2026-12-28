@@ -22,9 +22,13 @@ one runner or model-access dependency.
 When a maintained guide has separable steps, record the minimum actions
 for each in `references/actions.json`. Use the [installed
 action vocabulary](installation.md#choose-a-procedure-before-acting).
-Name the steps in the guide, explain where each stops and state what
-evidence the agent can report. Requiring execution for an inspection
-or implying permission to edit from permission to run both mislead users.
+Use each exact procedure ID as inline code in the body of `SKILL.md`.
+For example, write “Use `trace-setting` to follow a value to its first
+consumer.” The checkout and export checks require that reference.
+Metadata, comments and fenced examples do not count. Explain where
+each step stops and what evidence the agent can report. An inspection
+may need no execution. Permission to run a test does not grant
+permission to edit it.
 
 For a technology-specific guide you can add `"$topics"` beside the
 procedure names. See the [Pydantic example](../included/improved/skills/pydantic-partial-updates/references/actions.json).

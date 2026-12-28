@@ -176,11 +176,11 @@
       "original_path": "included/improved/skills/property-testing-current/provenance/original-SKILL.md",
       "original_raw_sha256": "f482f34ce65ec8801f4ee64c645418c0be9876d19ba8f856a28e0548cd949ebd",
       "overlay_path": "included/improved/skills/property-testing-current",
-      "overlay_sha256": "ee68b862ec1607cc020c3c3a92127bfa1a203c3a8cf04c5a816f9a68b869ce1a",
+      "overlay_sha256": "3156b8908a0eb9163bb14b7014bedcb7f60d4658ae314c3421fd1e44c1ad3895",
       "package_file_sha256": {
         "LICENSE": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
-        "NOTICE.md": "8f70081881108b43dbc8fa5617b52d6c9394d4254d001edd530aa440842dd4cf",
-        "SKILL.md": "ee68b862ec1607cc020c3c3a92127bfa1a203c3a8cf04c5a816f9a68b869ce1a",
+        "NOTICE.md": "a0f46d1a586f1c766da2aa37edb93b93d2ad9227e90ccdd7a360935247921401",
+        "SKILL.md": "3156b8908a0eb9163bb14b7014bedcb7f60d4658ae314c3421fd1e44c1ad3895",
         "provenance/original-SKILL.md": "f482f34ce65ec8801f4ee64c645418c0be9876d19ba8f856a28e0548cd949ebd",
         "references/actions.json": "916aa84974fe1c90f9853ca588766e8862689dcff0da49eeaf123e815c33c353",
         "references/controls.md": "3d540c4e17b829e61bc26ef2ce44edc7db9821adc344e885d0f200358f22fbaa"
@@ -583,11 +583,11 @@
       "original_path": "included/improved/skills/tdd-workflow-current/provenance/original-SKILL.md",
       "original_raw_sha256": "e9507695657b05f26dd62127f1d6ff58e4015d624df65dd4d7e07f6470317393",
       "overlay_path": "included/improved/skills/tdd-workflow-current",
-      "overlay_sha256": "b03e17db50b78cac2ccc51e7dce76e7de9835ccaaf33764fe02c000f77d592b1",
+      "overlay_sha256": "0893faf5a8f35202a11b2759a235a5bdf09180f9f3d420878787be736661bd4c",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        "NOTICE.md": "2aba47b9fcaea77750d835b98c4f87eedc641a548386648c1f5048059128da50",
-        "SKILL.md": "b03e17db50b78cac2ccc51e7dce76e7de9835ccaaf33764fe02c000f77d592b1",
+        "NOTICE.md": "37bbc89e022ffa179fe1eddd45b2e273e643ce7b450f89f9c8ab2c465fd6f0d1",
+        "SKILL.md": "0893faf5a8f35202a11b2759a235a5bdf09180f9f3d420878787be736661bd4c",
         "provenance/original-SKILL.md": "e9507695657b05f26dd62127f1d6ff58e4015d624df65dd4d7e07f6470317393",
         "references/actions.json": "0511e0c012880d0d5f50b63eef75db93faa4a9b6989ba1e2914afa6c47ddf542"
       },
@@ -651,11 +651,11 @@
       "original_path": "included/improved/skills/mutation-testing-current/provenance/original-SKILL.md",
       "original_raw_sha256": "24d6ac24476bd5f554e78dd0f6f73f781d1478b2a220989d78a8dc1283701ac5",
       "overlay_path": "included/improved/skills/mutation-testing-current",
-      "overlay_sha256": "51340abbabf5374db7e621ce850deccec995f1fd992cd31b9191b40ac2a2220f",
+      "overlay_sha256": "aeff0545d7a8401014e4d2804d89d148133944342a9ac85c165bb796738fe981",
       "package_file_sha256": {
         "LICENSE": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
-        "NOTICE.md": "542e6b32204693cacc9a7657e0d3e13430c3b5cc16fa68c46b4d8817fc7f6c8b",
-        "SKILL.md": "51340abbabf5374db7e621ce850deccec995f1fd992cd31b9191b40ac2a2220f",
+        "NOTICE.md": "5437bf289a48cb8c9cd3304351cb27567f5e57444c6ae77e89029c0424c44c16",
+        "SKILL.md": "aeff0545d7a8401014e4d2804d89d148133944342a9ac85c165bb796738fe981",
         "provenance/original-SKILL.md": "24d6ac24476bd5f554e78dd0f6f73f781d1478b2a220989d78a8dc1283701ac5",
         "references/actions.json": "05fd2f6c99f718d8f5056f24f1fbbb984ccbb9f2519b6f02ac078b454c065240",
         "references/providers.md": "b2a5700d4ae48cfca4999471006300893ed4bbc2f4d3ec50d08d64a0fdb902fc"
@@ -921,10 +921,10 @@
       "original_path": "included/improved/skills/pytest-required-cases/provenance/original-SKILL.md",
       "original_raw_sha256": "b304a8c503af32644f97a889c5545ee4f90e91980462ad4ce33fee3dea6f414f",
       "overlay_path": "included/improved/skills/pytest-required-cases",
-      "overlay_sha256": "7df017d9f63ffcdfbcf79d15ba21593188bc6305680a0115eca70e7976902336",
+      "overlay_sha256": "dc4618a7ecaf87840f6fa63368e15b3dce7ce80d2d6497ce341f1fc1603aa9a1",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        "SKILL.md": "7df017d9f63ffcdfbcf79d15ba21593188bc6305680a0115eca70e7976902336",
+        "SKILL.md": "dc4618a7ecaf87840f6fa63368e15b3dce7ce80d2d6497ce341f1fc1603aa9a1",
         "provenance/original-SKILL.md": "b304a8c503af32644f97a889c5545ee4f90e91980462ad4ce33fee3dea6f414f",
         "references/actions.json": "7399d85386c960d2e442dc111cf35806b7f2226a9ba8b95ece84a0213b69e31c",
         "scripts/require_cases.py": "ea4c9741f3779ba9bd0cfb3a45e388c456297a8c526231c58d144a28f6c81e5d"
@@ -942,10 +942,10 @@
       "original_path": "included/improved/skills/pytest-split-coverage/provenance/original-SKILL.md",
       "original_raw_sha256": "d87dd408f9f3a909898e8b8a039be653ac0135462605bc7ea8133df352b57e4f",
       "overlay_path": "included/improved/skills/pytest-split-coverage",
-      "overlay_sha256": "1a2741d7b0955d96ed961d8ba318bc918bbc4db76eec70ef7f781fe6a8c0d8a2",
+      "overlay_sha256": "d44531ca8d74ac3877c9b729d0dffcba3fc325d5786222a422570bd703a437c3",
       "package_file_sha256": {
         "LICENSE": "4b39b53a4c5d402a2268907a0e9c08cebd3b64b24f7a022ec8f08ae295b335ce",
-        "SKILL.md": "1a2741d7b0955d96ed961d8ba318bc918bbc4db76eec70ef7f781fe6a8c0d8a2",
+        "SKILL.md": "d44531ca8d74ac3877c9b729d0dffcba3fc325d5786222a422570bd703a437c3",
         "provenance/original-SKILL.md": "d87dd408f9f3a909898e8b8a039be653ac0135462605bc7ea8133df352b57e4f",
         "provenance/original-openai.yaml": "7594b4ef7a75494eb912d7371ea143963217b47067238361d66d0c046f287cbf",
         "references/actions.json": "bad85f5c983a562fad8a14ace837da3a287344d3e7d30dc966c7d87c33f656f2",
@@ -1047,10 +1047,10 @@
       "original_path": "included/improved/skills/search-first-current/provenance/original-SKILL.md",
       "original_raw_sha256": "752b24a8a06b3df1ce35598a789af92a72b61ecbb3c73e69d9af38708015d903",
       "overlay_path": "included/improved/skills/search-first-current",
-      "overlay_sha256": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9",
+      "overlay_sha256": "e89d14f91004e4e0f8b6fa67eb69d465c5925f76a7b17e21f7e1c57b83c06a44",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        "SKILL.md": "0cebbe142043bd0a54aa48559fab6eb75a7dcd0dd51f6e5affd7301cc79aeee9",
+        "SKILL.md": "e89d14f91004e4e0f8b6fa67eb69d465c5925f76a7b17e21f7e1c57b83c06a44",
         "provenance/original-SKILL.md": "752b24a8a06b3df1ce35598a789af92a72b61ecbb3c73e69d9af38708015d903",
         "references/actions.json": "c446f84dcc1615f62e6eb3bb06f0d7a9c7b55677618b982a453dae0e784f5a60"
       },

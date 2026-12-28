@@ -13,15 +13,17 @@ metadata:
 
 Choose the path that fits the request.
 
-- **Tests only.** Keep production code intact. A proposed test is not
-  a recorded failure.
-- **Repair with fixed tests.** Run the relevant cases unchanged. If
-  they pass, try the reported input directly through the public entry
+- **Tests only** (`write-regression-tests`). Supply a test and explain
+  which wrong result it rejects. Leave production code unchanged.
+  Report an observed failure only if you ran the test.
+- **Fixed tests** (`repair-existing-failure`). Run the relevant cases
+  unchanged. If they pass, try the reported input through the public entry
   point when permitted. A reproducible mismatch can guide a repair
   even if the suite misses it. If neither check exposes the defect,
   report that gap and keep any diagnosis provisional.
-- **New failing test and repair.** Write the smallest case that exposes
-  the defect. Confirm the failure before changing production code.
+- **New test and repair** (`red-green-refactor`). Write the smallest
+  case that exposes the defect. Confirm the failure before changing
+  production code. Keep the assertion fixed through the repair.
 
 Find the public entry point and one nearby test. Identify the input, the
 observable result and a plausible wrong result. Derive the expectation

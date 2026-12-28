@@ -389,6 +389,29 @@ def test_supplied_contract_is_independent_of_repository_actions(tmp_path, librar
     assert other["decision"] == "no_topic" and other["matches"] == []
 
 
+@pytest.mark.parametrize(
+    ("name", "procedure", "required"),
+    [
+        ("search-first-current", "trace-callers", {"read-code", "search-code"}),
+        ("pytest-required-cases", "verify-cases", {"read-code", "read-tests", "run-pytest"}),
+        ("pytest-split-coverage", "compare-selections", {"read-tests", "run-pytest"}),
+        ("property-testing-current", "design-properties", {"read-code", "read-tests", "write-tests"}),
+        ("property-testing-current", "replay-counterexample", {"read-code", "read-tests", "run-tests"}),
+        ("mutation-testing-current", "assess-mutants", {"read-code", "read-tests", "run-tests", "run-mutations"}),
+    ],
+)
+def test_procedure_requires_each_capability(tmp_path, library, name, procedure, required):
+    """Unrelated capabilities cannot stand in for one missing prerequisite."""
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills" / name
+    declare_actions(tmp_path, library, "alpha", json.loads((root / "references/actions.json").read_bytes()))
+    rows = lookup.entries(library)
+    allowed, _ = lookup.eligible(tmp_path, library, rows, required)
+    assert procedure in allowed["example-alpha"]
+    for missing in required:
+        allowed, _ = lookup.eligible(tmp_path, library, rows, set(lookup.ACTIONS) - {missing})
+        assert procedure not in allowed.get("example-alpha", [])
+
+
 def test_existing_failure_repair_does_not_require_test_writes(tmp_path, library):
     """Check all independent combinations of the five relevant permissions."""
     actions = ("read-code", "read-tests", "edit-code", "run-tests", "write-tests")

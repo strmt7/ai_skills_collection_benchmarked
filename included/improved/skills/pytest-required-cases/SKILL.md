@@ -7,10 +7,15 @@ metadata:
   source: ECC v1.10.0
   source-commit: b7c7cfa2a057f08eb872aadae49d89f521480114
   revision-status: experimental-unbenchmarked
-  modified: "2026-12-27"
+  modified: "2026-12-28"
 ---
 
 # Verifying a Python regression with pytest
+
+Use `verify-cases` to check whether every required case reached the
+intended assertion. Report missing, skipped and failed cases separately.
+Without edit permission, use the existing tests and describe any
+assertion you would add. Do not claim that a proposed check ran.
 
 ## Reproduce through the caller
 

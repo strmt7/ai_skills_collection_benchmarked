@@ -29,9 +29,17 @@ preserves its original findings. Development uses one worker on `main`.
    The [revised comparison](../artifacts/research/2026-12-28/revised-python-results/README.md)
    used 24 new tasks. Three guided wins held across orders, but the
    library recommended nothing. Keep those prompts out of further
-   selection and tuning. First verify action declarations on the maintained
-   guides against their actual resource requirements. Then compare
-   top-result and permission-aware retrieval on independent labeled
+   selection and tuning. The [procedure review](../artifacts/research/2026-12-28/procedure-references/observations.json)
+   found declarations in 15 of 130 installed guides. All 38 procedure
+   IDs now appear in their instructions. The filter matched the declared
+   requirements across all 512 action combinations. This checks the
+   filter, not whether the required actions are sufficient in practice.
+   Test each procedure with its minimum access, then remove one action
+   at a time. Check what the agent actually does and where it stops.
+   Review the remaining 115 guides by task. Start with procedures that
+   can identify an ambiguity or compare supplied API contracts without
+   repository access. Do not treat a text review as runtime verification.
+   Compare top-result and permission-aware retrieval on independent labeled
    requests. Include unrelated and ambiguous requests. Report incorrect
    offers, useful offers, abstentions and unavailable actions separately.
    Preserve the current default until the alternative demonstrates

@@ -8930,17 +8930,31 @@
         "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md.json",
         "docs/installation.md",
         "docs/skill-effectiveness.md",
+        "included/improved/skills/mutation-testing-current/NOTICE.md",
+        "included/improved/skills/mutation-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/NOTICE.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-split-coverage/SKILL.md",
+        "included/improved/skills/search-first-current/SKILL.md",
         "included/improved/skills/tdd-workflow-current/NOTICE.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "included/improved/skills/tdd-workflow-current/references/actions.json",
+        "tests/test_improved_skills.py",
         "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_installed_search.py",
-        "tools/_package_library.py"
+        "tools/_overlay_inventory.py",
+        "tools/_package_library.py",
+        "tools/validate_improved_skills.py"
       ]
     },
     {
@@ -9069,7 +9083,10 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
-        "docs/skill-effectiveness.md"
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "docs/skill-effectiveness.md",
+        "included/improved/skills/tdd-workflow-current/NOTICE.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md"
       ]
     },
     {
@@ -9185,6 +9202,7 @@
         "data/improved_skills_manifest.json",
         "docs/improvement-plan.md",
         "docs/installation.md",
+        "docs/skill-improvement-method.md",
         "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
@@ -9212,6 +9230,7 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/installation.md",
@@ -9378,7 +9397,11 @@
         "sha256": "a6f14d0895bd83d749a16bbfb57b4423c8a8ba2a9f6b3f8d581a5de1442375e0"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_skills.py"
       ]
     },
     {
@@ -9408,6 +9431,15 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/revised-python-results/review.json",
+        "sha256": "2f8deb61d1db1ff161a0ecdb7053c1de9b8b8de5ab415117d83a8b427ac66937"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
       ]
     }
   ]

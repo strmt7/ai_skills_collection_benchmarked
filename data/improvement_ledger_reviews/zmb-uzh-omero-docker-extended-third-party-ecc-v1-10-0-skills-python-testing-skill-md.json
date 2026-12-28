@@ -47,7 +47,7 @@
         },
         {
           "path": "included/improved/skills/pytest-required-cases/SKILL.md",
-          "sha256": "7df017d9f63ffcdfbcf79d15ba21593188bc6305680a0115eca70e7976902336",
+          "sha256": "dc4618a7ecaf87840f6fa63368e15b3dce7ce80d2d6497ce341f1fc1603aa9a1",
           "scope": "Required pytest subtest counts or exact labels per parent, phase order, incomplete execution, serial collection and whole-file checks of neighboring tests. No agent evaluation."
         },
         {
@@ -67,6 +67,10 @@
         {
           "path": "included/improved/skills/pytest-required-cases/references/actions.json",
           "sha256": "7399d85386c960d2e442dc111cf35806b7f2226a9ba8b95ece84a0213b69e31c"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/procedure-references/observations.json",
+          "sha256": "50fb96d1e9e47fdb947bef5d2a1418cac85405184ae58e7a4a3697cb6a9638f0"
         }
       ],
       "status": "complete"

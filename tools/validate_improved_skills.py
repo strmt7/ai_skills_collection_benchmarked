@@ -22,6 +22,7 @@ from _overlay_inventory import (
     MANIFEST_PATH,
     canonical_package_path,
     check_actions,
+    check_procedure_names,
     committed_overlay,
     frontmatter_errors,
     has_supported_manifest_version,
@@ -277,7 +278,7 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
             skill_file = overlay / "SKILL.md"
             if sha256_file(skill_file) != item.get("overlay_sha256"):
                 errors.append(f"{skill_id}: overlay hash mismatch")
-            meta, _ = parse(skill_file.read_text(encoding="utf-8"))
+            meta, body = parse(skill_file.read_text(encoding="utf-8"))
             if not meta:
                 errors.append(f"{skill_id}: missing YAML frontmatter")
                 continue
@@ -307,7 +308,8 @@ def validate(manifest: Any, catalog: list[dict[str, Any]], root: Path) -> list[s
                     errors.append(f"{skill_id}: package file coverage or hash mismatch")
                 if ACTION_PATH in actual_files:
                     with (overlay / ACTION_PATH).open("rb") as stream:
-                        check_actions(stream.read(MAX_ACTIONS_FILE + 1))
+                        labels = check_actions(stream.read(MAX_ACTIONS_FILE + 1))
+                    check_procedure_names(labels, body)
             if item.get("performance_status") != "unbenchmarked":
                 errors.append(f"{skill_id}: performance claims require the separate agent-trial evidence system")
         except (OSError, ValueError, KeyError, TypeError) as exc:

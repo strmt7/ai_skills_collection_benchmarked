@@ -169,6 +169,40 @@ def test_invalid_action_declarations_block_refresh_and_export(refresh_workspace,
         list(overlays.verified_overlay_files(item, [row]))
 
 
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Use trace-path to inspect the caller.",
+        "Use `trace-path-extra` to inspect the caller.",
+        "<!-- Use `trace-path` to inspect the caller. -->",
+        "~~~md\nUse `trace-path` to inspect the caller.\n~~~",
+        "![`trace-path`](logo.png)",
+    ],
+)
+def test_missing_procedure_name_blocks_both_sources(refresh_workspace, capsys, body):
+    manifest, package, item, skill_id = refresh_workspace
+    guide = package / "SKILL.md"
+    meta, _ = parse(guide.read_text(encoding="utf-8"))
+    meta["description"] = "Example `trace-path` in metadata alone"
+    guide.write_text(f"---\n{yaml.safe_dump(meta)}---\n{body}\n", encoding="utf-8")
+    rules = package / overlays.ACTION_PATH
+    rules.parent.mkdir(exist_ok=True)
+    rules.write_text('{"trace-path":["read-code"]}', encoding="utf-8")
+    files = item["package_file_sha256"]
+    files[overlays.ACTION_PATH] = overlays.sha256_file(rules)
+    files["SKILL.md"] = item["overlay_sha256"] = overlays.sha256_file(guide)
+    manifest.write_text(json.dumps({"manifest_version": 1, "skills": [item]}), encoding="utf-8")
+    before = manifest.read_bytes()
+    assert overlays.main(["--refresh-package", skill_id, "--json"]) == 1
+    assert "trace-path" in str(json.loads(capsys.readouterr().out)["errors"])
+    assert manifest.read_bytes() == before
+
+    entries = [(f"{item['overlay_path']}/{name}", "100644", "a" * 40, (package / name).read_bytes()) for name in files]
+    for ordered in (entries, entries[::-1]):
+        with pytest.raises(ValueError, match="trace-path"):
+            list(overlays.verified_overlay_files(item, ordered))
+
+
 def _blob_id(data: bytes) -> str:
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data, usedforsecurity=False).hexdigest()
 

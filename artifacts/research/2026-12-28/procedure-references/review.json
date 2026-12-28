@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "f402ebbac8e6be2bef0545455a6f3aab43cfe08d",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/procedure-references/observations.json",
+      "sha256": "50fb96d1e9e47fdb947bef5d2a1418cac85405184ae58e7a4a3697cb6a9638f0"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "03ee9a4657464721e5fe979a0a8a3dfcd2c3f1bb2e7b4a40238173e41c7e1bdd"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+      "sha256": "bf7cb8dbd989f774edaa4b4d43791e78ef3458dce2697234ac9e73448b00bbf3"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
+      "sha256": "97e03d2a37b817cca815f108d97d69885833b65c8c2d9a080190a548deb2e962"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
+      "sha256": "5d7d271107c595d8d5697a5fd1b8dad37509499e62c303f1589d92c78a4eba64"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+      "sha256": "2c9e7ab5b1e2538e801806289936899604a75d5082d3d1da03ad9cda8547ff15"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+      "sha256": "0d3343caea9f89ed4e8dec3b389ffadeb42abba283fee8bcd47def9a429a33b1"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md.json",
+      "sha256": "3402664017450b6f7741b398025fb144c2a25802dbdd59cd2536ff1307f68ab1"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "2301ff3287593af74327273305cbc0e673fd36b5e059a4e88127117cf0261d67"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "707674030645d9608304d0eb3f75ebbb8c469a47081ba133bf12c4f46bcc77b5"
+    },
+    {
+      "path": "docs/skill-improvement-method.md",
+      "sha256": "9098bd5b6298a0b0e3ca01e497663a843585651e5ea7619d98a614c757d3188d"
+    },
+    {
+      "path": "included/improved/skills/mutation-testing-current/NOTICE.md",
+      "sha256": "5437bf289a48cb8c9cd3304351cb27567f5e57444c6ae77e89029c0424c44c16"
+    },
+    {
+      "path": "included/improved/skills/mutation-testing-current/SKILL.md",
+      "sha256": "aeff0545d7a8401014e4d2804d89d148133944342a9ac85c165bb796738fe981"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/NOTICE.md",
+      "sha256": "a0f46d1a586f1c766da2aa37edb93b93d2ad9227e90ccdd7a360935247921401"
+    },
+    {
+      "path": "included/improved/skills/property-testing-current/SKILL.md",
+      "sha256": "3156b8908a0eb9163bb14b7014bedcb7f60d4658ae314c3421fd1e44c1ad3895"
+    },
+    {
+      "path": "included/improved/skills/pytest-required-cases/SKILL.md",
+      "sha256": "dc4618a7ecaf87840f6fa63368e15b3dce7ce80d2d6497ce341f1fc1603aa9a1"
+    },
+    {
+      "path": "included/improved/skills/pytest-split-coverage/SKILL.md",
+      "sha256": "d44531ca8d74ac3877c9b729d0dffcba3fc325d5786222a422570bd703a437c3"
+    },
+    {
+      "path": "included/improved/skills/search-first-current/SKILL.md",
+      "sha256": "e89d14f91004e4e0f8b6fa67eb69d465c5925f76a7b17e21f7e1c57b83c06a44"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
+      "sha256": "37bbc89e022ffa179fe1eddd45b2e273e643ce7b450f89f9c8ab2c465fd6f0d1"
+    },
+    {
+      "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
+      "sha256": "0893faf5a8f35202a11b2759a235a5bdf09180f9f3d420878787be736661bd4c"
+    },
+    {
+      "path": "tests/test_improved_skills.py",
+      "sha256": "37be1736f66e76bff0631eac26cb3137fef4a2301122a863b57f53cce81c6f49"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "c49146d2a8bb76434668c06b10ad002efba4a6d9ebfe5f26b3168468b9fddb44"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "715b48af07e4d9b49689e777efa936a42d8b37dfe88948f4743c1b8477296107"
+    },
+    {
+      "path": "tools/_overlay_inventory.py",
+      "sha256": "0cc92fa309d5d01e21567415830765e880d2d26f38c4dc625b6c3d4a36d69006"
+    },
+    {
+      "path": "tools/validate_improved_skills.py",
+      "sha256": "827a42438cc10a63313c5be6edb67276616c73d329a9e25d29a5a9ad38002940"
+    }
+  ],
+  "artifacts": {
+    "observations.json": "50fb96d1e9e47fdb947bef5d2a1418cac85405184ae58e7a4a3697cb6a9638f0"
+  },
+  "model_invocations": 0,
+  "scope": "Procedure references and action requirements in maintained skill packages.",
+  "checks": [
+    "Reproduced five accepted declarations with no matching inline procedure name in the instructions. Verified rejection on package refresh without changing the manifest and on export in both file orders. Confirmed six affected guides with nine missing names before revision.",
+    "Checked all 132 maintained records and the full improvement ledger. Only six packages changed. Preserved original files, permissions, procedure identifiers and prior evidence. Kept revision and evaluation statuses unchanged.",
+    "Verified all recorded files in direct, inline and library layouts before and after the checks. Compared permitted procedures and exclusions with the declarations across 512 access profiles. Checked four profiles through the installed command. Availability does not measure recommendation quality.",
+    "Ran 925 affected tests on Windows with two platform skips and 1,021 on Linux including the ledger tests. Reran installed search after adding six permission cases. The follow-up ran 155 tests on Linux and 249 on Windows including ledger checks. Rechecked 101 documentation and plan tests on each platform after the final edits. These groups overlap.",
+    "Checked lint, formatting, compilation and type compatibility with Python 3.11 through 3.14 on Linux and Windows."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2605.05726",
+      "native_result_sha256": "fe7bc8c5119375018a70d9a5e9ef88956fa8d23533f9ddf1459b2c505e5e3f41"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/specification",
+      "native_result_sha256": "4b6c6360ff0af10277d19215c389310d908bc43c1a6f966093e700610529013d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/skill-creation/optimizing-descriptions",
+      "native_result_sha256": "869ead59e7fa7fc712c2d9be8b37e7ba8416e4503d7a6258cc87a8a2a9062127"
+    }
+  ]
+}

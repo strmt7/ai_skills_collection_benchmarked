@@ -1243,7 +1243,7 @@ def _maintained_fixture(
         f"{OVERLAY}/SKILL.md": (
             b"---\nname: example-maintained\ndescription: Check maintained instructions.\nlicense: MIT\n"
             b"compatibility: Fixture Python runtime\n---\n"
-            b"\nFollow [the fixture](scripts/run.sh).\n"
+            b"\nFollow [the fixture](scripts/run.sh). Use `check` to run the test.\n"
         ),
         f"{OVERLAY}/LICENSE": b"Fixture license notice\n",
         OVERLAY_SCRIPT: b"#!/bin/sh\nexit 0\n",

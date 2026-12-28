@@ -11,6 +11,10 @@ metadata:
 
 # Find what already works
 
+Use `trace-callers` to decide whether an existing implementation fits.
+Return the call path, the contract it satisfies and the first mismatch
+or uncertainty. Execution, test access and edits need separate permission.
+
 Start with the behavior the caller needs. Pick a normal input and a case
 that would rule out a superficially similar implementation. Include the
 required error behavior, side effects or performance limit when relevant.
@@ -26,10 +30,11 @@ Do not invent an unseen helper or report that none exists.
 ## Locate the active implementation
 
 Follow repository instructions and use required discovery tools. For an
-exact symbol, search the affected module, its public callers and nearby
-tests. Try a stable error string, configuration key or serialized field
-when names differ. Trace one real call through aliases, adapters or feature
-flags. Check the build inputs before editing generated output.
+exact symbol, search the affected module and its public callers. Include
+nearby tests when permitted. When names differ, try a stable error
+string, configuration key or serialized field. Trace one real call
+through aliases, adapters or feature flags. Check the build inputs
+before editing generated output.
 
 For Git repositories, choose the source view deliberately. Replace the
 literal and path in these examples. Run from the repository root.
@@ -48,7 +53,7 @@ errors separately from zero matches. Verify exact hits against live code.
 
 ## Make the choice
 
-When execution is available, run the candidate through the caller on
+When execution is permitted, run the candidate through the caller on
 both inputs. Otherwise trace each branch against the visible code and
 label the result untested when the output format permits. A helper might
 produce the right result but also retry an operation the caller already

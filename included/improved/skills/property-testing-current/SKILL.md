@@ -11,12 +11,15 @@ metadata:
 
 # Property-based testing
 
-Use the project's library and a nearby working test. Establish the public
-contract, valid inputs and invalid-input behavior. Keep the requested scope
-and production API. With a runner, exercise one known case before
-expanding the domain. For a design-only request, show why a plausible
-wrong result would violate the property and which input exposes it.
-Leave shrinking and replay unclaimed until observed.
+For `design-properties`, use the project's library and a nearby test.
+Give the input domain, independent expectation and a counterexample to
+a plausible bug. For `replay-counterexample`, start with the recorded
+example and check that it still fails for the same reason before shrinking.
+
+Establish the public contract and invalid-input behavior. Keep the
+requested scope and production API. When allowed to run tests, exercise
+one known case before expanding the domain. Report shrinking and replay
+only when observed.
 
 ## Choose a check that can fail for the right reason
 
@@ -62,9 +65,11 @@ rejected operation and continue. A later write can hide a bad rejection.
    preserving the same failure and preconditions. Replay from fresh state.
    For suite-only failures, isolate preceding operations and shared state.
 2. Check the generator, units, expectation and implementation against the
-   contract. If ambiguous, show the smallest distinguishing example. Fix
-   the cause in scope. Never narrow the domain to hide a failure.
-3. Save a minimized regression. Rerun the example and full test file.
+   contract. If ambiguous, show the smallest distinguishing example.
+   Never narrow the domain to hide a failure.
+3. Report the minimized input and failing assertion. Change the code or
+   save a regression test only with the corresponding permission. After
+   edits, rerun the example and full test file.
    When replacing tests, [compare fault identities](references/controls.md#compare-two-test-revisions)
    on identical inputs and builds. Retain a witness for each lost check.
 4. Record versions, executed domain, budget, exclusions, flaky results

@@ -11,6 +11,10 @@ metadata:
 
 # Mutation testing
 
+Use `assess-mutants` to distinguish a gap in the tests from a fault
+that makes no observable difference. Preserve the suite for this
+comparison. Propose a witness before changing any tests.
+
 Start with the unmodified suite. Record the source revision, command,
 configuration and observed cases. Resolve a failing baseline before
 attributing any failure to a mutant.
@@ -44,8 +48,9 @@ Follow the first point where the original and changed behavior diverge.
    Establish the supported domain before declaring equivalence.
 3. Did the difference reach an observable return value, error or side
    effect? Snapshot expected state before in-place changes.
-4. Would the assertion reject that difference? Add the smallest witness.
-   Run the same case on both builds and check why it failed.
+4. Would the assertion reject that difference? If test changes are
+   permitted, add the smallest witness in a separate run. Check the
+   same case on both builds and explain why it failed.
 
 For subset selection or order-sensitive failures, reproduce the exact
 cases, order, seed and worker settings on unchanged code. A failure there

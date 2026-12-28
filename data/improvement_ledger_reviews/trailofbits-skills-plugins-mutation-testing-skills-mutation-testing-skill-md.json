@@ -11,7 +11,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/mutation-testing-current/SKILL.md",
-          "sha256": "51340abbabf5374db7e621ce850deccec995f1fd992cd31b9191b40ac2a2220f"
+          "sha256": "aeff0545d7a8401014e4d2804d89d148133944342a9ac85c165bb796738fe981"
         },
         {
           "path": "artifacts/research/2026-11-26/mutation-campaign-controls/review.json",
@@ -35,11 +35,15 @@
         },
         {
           "path": "included/improved/skills/mutation-testing-current/NOTICE.md",
-          "sha256": "542e6b32204693cacc9a7657e0d3e13430c3b5cc16fa68c46b4d8817fc7f6c8b"
+          "sha256": "5437bf289a48cb8c9cd3304351cb27567f5e57444c6ae77e89029c0424c44c16"
         },
         {
           "path": "included/improved/skills/mutation-testing-current/references/actions.json",
           "sha256": "05fd2f6c99f718d8f5056f24f1fbbb984ccbb9f2519b6f02ac078b454c065240"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/procedure-references/observations.json",
+          "sha256": "50fb96d1e9e47fdb947bef5d2a1418cac85405184ae58e7a4a3697cb6a9638f0"
         }
       ],
       "status": "in_progress"

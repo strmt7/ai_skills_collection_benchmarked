@@ -20,7 +20,7 @@
         },
         {
           "path": "included/improved/skills/tdd-workflow-current/SKILL.md",
-          "sha256": "b03e17db50b78cac2ccc51e7dce76e7de9835ccaaf33764fe02c000f77d592b1"
+          "sha256": "0893faf5a8f35202a11b2759a235a5bdf09180f9f3d420878787be736661bd4c"
         },
         {
           "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
@@ -56,7 +56,7 @@
         },
         {
           "path": "included/improved/skills/tdd-workflow-current/NOTICE.md",
-          "sha256": "2aba47b9fcaea77750d835b98c4f87eedc641a548386648c1f5048059128da50"
+          "sha256": "37bbc89e022ffa179fe1eddd45b2e273e643ce7b450f89f9c8ab2c465fd6f0d1"
         },
         {
           "path": "included/improved/skills/tdd-workflow-current/references/actions.json",
@@ -77,6 +77,10 @@
         {
           "path": "artifacts/research/2026-12-27/repair-verification/controls.json",
           "sha256": "f0fe079f8cd3102a98b135de70e69f695587e84b5558e79edb5eb7440c5a08cf"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/procedure-references/observations.json",
+          "sha256": "50fb96d1e9e47fdb947bef5d2a1418cac85405184ae58e7a4a3697cb6a9638f0"
         }
       ],
       "disposition": "Trace one input from the test body to its observable effect. Distinguish a missed call, an insensitive input and an assertion that overlooks the changed result. Check a neighboring behavior after a repair."

@@ -5433,25 +5433,11 @@
       },
       "sources": [
         "artifacts/research/2026-12-27/skill-actions/observations.json",
-        "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
-        "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md.json",
-        "included/improved/skills/mutation-testing-current/NOTICE.md",
-        "included/improved/skills/mutation-testing-current/SKILL.md",
         "included/improved/skills/mutation-testing-current/references/actions.json",
-        "included/improved/skills/property-testing-current/NOTICE.md",
-        "included/improved/skills/property-testing-current/SKILL.md",
         "included/improved/skills/property-testing-current/references/actions.json",
-        "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/pytest-required-cases/references/actions.json",
-        "included/improved/skills/pytest-split-coverage/SKILL.md",
         "included/improved/skills/pytest-split-coverage/references/actions.json",
-        "included/improved/skills/search-first-current/SKILL.md",
-        "included/improved/skills/search-first-current/references/actions.json",
-        "tests/test_improved_skills.py",
-        "tools/_overlay_inventory.py",
-        "tools/validate_improved_skills.py"
+        "included/improved/skills/search-first-current/references/actions.json"
       ]
     },
     {
@@ -5599,10 +5585,7 @@
       "sources": [
         "artifacts/research/2026-12-27/repair-verification/README.md",
         "artifacts/research/2026-12-27/repair-verification/controls.json",
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
-        "included/improved/skills/tdd-workflow-current/NOTICE.md",
-        "included/improved/skills/tdd-workflow-current/SKILL.md",
         "included/improved/skills/verification-loop-shell-status/NOTICE.md",
         "included/improved/skills/verification-loop-shell-status/SKILL.md",
         "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
@@ -5688,7 +5671,6 @@
         "artifacts/research/2026-12-28/app-configuration/requirements.lock",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-appconfiguration-py-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-typescript-skills-azure-appconfiguration-ts-skill-md.json",
-        "docs/skill-improvement-method.md",
         "included/improved/skills/azure-appconfiguration-python/LICENSE",
         "included/improved/skills/azure-appconfiguration-python/SKILL.md",
         "included/improved/skills/azure-appconfiguration-python/examples/settings.py",
@@ -5722,7 +5704,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-28/ordered-transformations/README.md",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "included/improved/skills/python-ordered-work/examples/run_lengths.py",
         "tests/test_muse_bigcodebench.py",
         "tests/test_skill_contract_examples.py",
@@ -5933,15 +5914,11 @@
       "sources": [
         "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "artifacts/research/2026-12-28/prompt-procedure/README.md",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
-        "docs/installation.md",
         "docs/skill-effectiveness.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/python-ordered-work/references/actions.json",
-        "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
-        "tests/test_package_skills.py",
         "tools/_installed_search.py",
         "tools/_package_library.py"
       ]
@@ -6005,7 +5982,6 @@
         "artifacts/research/2026-12-28/revised-python-results/measurements.csv",
         "data/development_plan.json",
         "docs/development-status.md",
-        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_report_muse_python_order.py",
         "tools/report_muse_python_order.py"
@@ -6021,7 +5997,41 @@
         "docs/development.md",
         "tests/test_tools_cli_contract.py"
       ]
+    },
+    {
+      "id": "procedure-references",
+      "review": {
+        "path": "artifacts/research/2026-12-28/procedure-references/review.json",
+        "sha256": "7ba453113338a7d99947bf6e5e9bb99f2ccfa2ddb1b7cb1e3fc7b8bb927bc4b1"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/procedure-references/observations.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md.json",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "docs/skill-improvement-method.md",
+        "included/improved/skills/mutation-testing-current/NOTICE.md",
+        "included/improved/skills/mutation-testing-current/SKILL.md",
+        "included/improved/skills/property-testing-current/NOTICE.md",
+        "included/improved/skills/property-testing-current/SKILL.md",
+        "included/improved/skills/pytest-required-cases/SKILL.md",
+        "included/improved/skills/pytest-split-coverage/SKILL.md",
+        "included/improved/skills/search-first-current/SKILL.md",
+        "included/improved/skills/tdd-workflow-current/NOTICE.md",
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "tests/test_improved_skills.py",
+        "tests/test_installed_search.py",
+        "tests/test_package_skills.py",
+        "tools/_overlay_inventory.py",
+        "tools/validate_improved_skills.py"
+      ]
     }
   ],
-  "history_sha256": "2e6902e90e823ad1badacd050aaf5e34e89d8649eda6258c311517cc930f7fe8"
+  "history_sha256": "e18e192c77cbaa1b48fff9ae658512af0f87e9b631c2ccb24b4f1c06016dd679"
 }

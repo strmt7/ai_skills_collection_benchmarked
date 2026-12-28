@@ -9,23 +9,39 @@ from pathlib import PurePosixPath
 from typing import Any
 
 from _installed_search import MAX_ACTIONS_FILE, procedures
+from _lib_b.frontmatter_utils import parse
 from _lib_b.source_identity import require_unique
 from _trial_protocol import relative_path
 from build_catalog import sha256_normalized_bytes
+from markdown_it import MarkdownIt
 
 MANIFEST_PATH = "data/improved_skills_manifest.json"
 ACTION_PATH = "references/actions.json"
 ALLOWED_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 
 
-def check_actions(data: bytes) -> None:
+def check_actions(data: bytes) -> set[str]:
     """Keep package admission consistent with the dependency-free installed reader."""
     if len(data) > MAX_ACTIONS_FILE:
         raise ValueError("Procedure declaration exceeds the installed size limit")
     try:
-        procedures(data)
+        return set(procedures(data))
     except (ValueError, RecursionError) as error:
         raise ValueError("Invalid procedure declaration") from error
+
+
+def check_procedure_names(labels: set[str], body: str) -> None:
+    """Every offered procedure must have an exact inline code span in the guide body."""
+    mentioned = {
+        token.content
+        for block in MarkdownIt("commonmark").parse(body)
+        if block.type == "inline"
+        for token in block.children or ()
+        if token.type == "code_inline"
+    }
+    missing = labels - mentioned
+    if missing:
+        raise ValueError(f"Procedure names missing from SKILL.md body: {', '.join(sorted(missing))}")
 
 
 def frontmatter_errors(meta: dict[str, Any], directory: str) -> list[str]:
@@ -176,6 +192,8 @@ def verified_overlay_files(
     prefix = item["overlay_path"] + "/"
     declared = item["package_file_sha256"]
     seen: set[str] = set()
+    labels: set[str] = set()
+    guide = b""
     for path, mode, blob, data in entries:
         name = path.removeprefix(prefix)
         if name == path or name not in declared or name in seen:
@@ -185,8 +203,13 @@ def verified_overlay_files(
         if path == item["original_path"] and not original_bytes_match(item, data):
             raise ValueError(f"{skill_id}: original provenance bytes differ from the recorded SHA-256")
         if name == ACTION_PATH:
-            check_actions(data)
+            labels = check_actions(data)
+        elif name == "SKILL.md":
+            guide = data
         seen.add(name)
         yield path, mode, blob, data
     if seen != declared.keys():
         raise ValueError(f"{skill_id}: committed package inventory differs from the manifest")
+    if labels:
+        _, body = parse(guide.decode("utf-8"))
+        check_procedure_names(labels, body)

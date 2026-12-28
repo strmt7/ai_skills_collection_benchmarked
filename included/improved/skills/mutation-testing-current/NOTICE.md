@@ -20,3 +20,6 @@ qualification into the workflow and compares detected faults by identity.
 The 27 December 2026 update distinguishes what can be assessed from
 source alone and what requires execution. The optional library filter
 uses the procedures in `references/actions.json`.
+
+The 28 December 2026 revision names the assessment procedure and keeps
+proposed witness tests separate from the original campaign.

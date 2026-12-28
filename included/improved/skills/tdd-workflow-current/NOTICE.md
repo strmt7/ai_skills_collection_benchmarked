@@ -22,3 +22,6 @@ the agent to reconcile the reported example with prior behavior.
 
 The 27 December 2026 follow-up separates failure reproduction, regression
 checks and the decision to keep a candidate, including fixed test suites.
+
+The 28 December 2026 revision connects each declared procedure to its
+permitted edits and the evidence required before reporting a repair.

@@ -18,3 +18,6 @@ shows how to check stability when records have equal keys.
 The 27 December 2026 update distinguishes what can be assessed from
 source alone and what requires execution. The optional library filter
 uses the procedures in `references/actions.json`.
+
+The 28 December 2026 revision labels design and replay separately and
+explains when to report the minimized input without editing the project.
