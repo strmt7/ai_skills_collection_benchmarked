@@ -30,7 +30,19 @@
       "evidence": [
         {
           "path": "included/improved/skills/clarify-when-needed/SKILL.md",
-          "sha256": "11a8ccd4fe18b15b68a19b5b965a5b51b9191dfbcbf6e3cda7e4f4f0b6764e9e"
+          "sha256": "d20cfdb9dfd42a4a0759cdb76cc37289e6e853250742d78a8a456f718adfe9cd"
+        },
+        {
+          "path": "included/improved/skills/clarify-when-needed/NOTICE.md",
+          "sha256": "ed7cc8bdefa31c08f676ff636835a511adee972fcec455f084a11b025b3904f7"
+        },
+        {
+          "path": "included/improved/skills/clarify-when-needed/references/actions.json",
+          "sha256": "78d6955caee3fe08ae2d7e3a96a827e6114b33d2630f33c3b4f233f93a778fd7"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/prompt-review/observations.json",
+          "sha256": "7607eb7dfb509b230e6bc5c160874d21f22395a8ee4e22e207cca371d846ac9a"
         }
       ],
       "status": "in_progress"

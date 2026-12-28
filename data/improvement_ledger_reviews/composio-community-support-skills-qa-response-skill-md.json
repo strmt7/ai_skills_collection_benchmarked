@@ -17,7 +17,7 @@
         },
         {
           "path": "included/improved/skills/support-reply-review/SKILL.md",
-          "sha256": "6c4f7e76c84a0cfff6c642912416d7530d714d5a765cf9fdc1e7d853242bbaaf"
+          "sha256": "c560ab0dfe8f5e0b7d0a912357e38ce51e70907e0edb8aa5ca7a1e6d0e6ecf3e"
         },
         {
           "path": "included/improved/skills/support-reply-review/provenance/original-SKILL.md",
@@ -26,6 +26,14 @@
         {
           "path": "artifacts/research/2026-12-16/support-reply-review/review.json",
           "sha256": "69331b0973f92effbb1e191de167814b7045c9b5212b6070dd5a019d846a07f3"
+        },
+        {
+          "path": "included/improved/skills/support-reply-review/references/actions.json",
+          "sha256": "cd6308c1f6e640cfdf5687ce4b1d3379da690886d4ba82ddcac3a089f6a1e533"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/prompt-review/observations.json",
+          "sha256": "7607eb7dfb509b230e6bc5c160874d21f22395a8ee4e22e207cca371d846ac9a"
         }
       ]
     }

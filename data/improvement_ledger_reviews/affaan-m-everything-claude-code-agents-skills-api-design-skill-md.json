@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "0703a1f095369848595f117521bfef9bbb9221f5d6fefb7ff88363f4e717fd5c",
+    "skill_file_sha256": "fa3aea33ce430e2c6406f3c00c0d07aadaed244607d396981524cb50399db8c9"
+  },
+  "base_phases_sha256": "7d8b2a40b0df41131b32670544733d604124b7e06669e77fc92f1b574d45c977",
+  "phases": {
+    "revision": {
+      "disposition": "Maintain a portable contract skill with deterministic pagination, verified retry assumptions and real-entrypoint compatibility checks. Preserve the locked upstream source and keep model comparison pending.",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-25/stable-rest-contracts/review.json",
+          "sha256": "e7b67568fc37a1fdee93b30d01084a7745d26874b9162c2a09a8aaef826dba8f"
+        },
+        {
+          "path": "artifacts/research/2026-12-18/go-request-drafts/review.json",
+          "sha256": "ef7e37f1435da0ab6713c68865078b0f499d70666478b6d8e19b9082697ccc4e"
+        },
+        {
+          "path": "included/improved/skills/api-design-current/NOTICE.md",
+          "sha256": "e2138fcff0bad86d48a6efe4d3f950deaffc8ed20c732b6d159e08a83c5a0c5e"
+        },
+        {
+          "path": "included/improved/skills/api-design-current/SKILL.md",
+          "sha256": "f2d68fae224b74af665df5a347b27761d6510e28070f79b642a4836d52b890b6"
+        },
+        {
+          "path": "included/improved/skills/api-design-current/references/actions.json",
+          "sha256": "468f3648a3a428206606be6625bfdfd639f3c2cc51d7f4683f3bddf4a6adf53f"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/prompt-review/observations.json",
+          "sha256": "7607eb7dfb509b230e6bc5c160874d21f22395a8ee4e22e207cca371d846ac9a"
+        }
+      ],
+      "status": "complete"
+    }
+  }
+}

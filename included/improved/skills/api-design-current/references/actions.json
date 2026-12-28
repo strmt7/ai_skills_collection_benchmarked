@@ -1,0 +1,37 @@
+{
+  "$topics": [
+    "openapi",
+    [
+      "http",
+      "api"
+    ],
+    [
+      "api",
+      "contract"
+    ],
+    [
+      "api",
+      "contracts"
+    ],
+    [
+      "api",
+      "pagination"
+    ],
+    [
+      "http",
+      "endpoint"
+    ]
+  ],
+  "compare-contracts": [
+    "read-prompt"
+  ],
+  "trace-consumers": [
+    "read-code",
+    "read-tests"
+  ],
+  "verify-compatibility": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

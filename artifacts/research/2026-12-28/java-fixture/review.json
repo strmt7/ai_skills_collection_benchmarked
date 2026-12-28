@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "1cd09d56d83345fcb9d0c719667483bb7e9e673f",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/java-fixture/comparison.json",
+      "sha256": "a41f893739dd70aa53f3276f55da9ee41ad70cfbee2d5f9f24860b1e9965231f"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "c59a4062e5ee74eaba3e633665ba7efae721aa51c3619f71e28b0611caf59f4c"
+    },
+    {
+      "path": "tests/test_keyvault_security_overlay.py",
+      "sha256": "5cab5d6addf99bc82b1f9c3a5e94c66b83d7251f86543740b2aedfad90ba35b0"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Hosted test setup and deployment status.",
+  "checks": [
+    "Checked all ten push workflows on the previous revision. Read the failed job logs and distinguished the Windows compiler timeout from the earlier Ubuntu scan timeout.",
+    "Compared the original and revised compiled controls using separate JVMs with synthetic input on Windows. All 24 stdout and stderr pairs matched byte for byte. Class files fell from 144 to 30. The Windows timeout was not reproduced locally.",
+    "The affected run included all 12 Java pairs on Windows and Linux with JDK 17. Linux also ran the Git executable mode check skipped on Windows. Hosted acceptance remains outstanding."
+  ],
+  "artifacts": {
+    "comparison.json": "a41f893739dd70aa53f3276f55da9ee41ad70cfbee2d5f9f24860b1e9965231f"
+  }
+}

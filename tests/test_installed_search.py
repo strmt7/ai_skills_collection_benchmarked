@@ -355,6 +355,67 @@ def test_boundary_recommendations_require_a_relevant_context(tmp_path, library, 
     assert result["decision"] == decision
 
 
+@pytest.mark.parametrize(
+    ("name", "procedure", "subject", "unrelated"),
+    [
+        ("clarify-when-needed", "identify-decision", "underspecified change", "ambiguous import"),
+        ("api-design-current", "compare-contracts", "HTTP API", "HTTP client installation"),
+    ],
+)
+def test_text_review_has_independent_access_and_topic_checks(tmp_path, library, name, procedure, subject, unrelated):
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills" / name
+    rules = json.loads((root / "references/actions.json").read_bytes())
+    declare_actions(tmp_path, library, "alpha", rules)
+    save(tmp_path, library)
+    rows = lookup.entries(library)
+    allowed, _ = lookup.eligible(tmp_path, library, rows, {"read-prompt"})
+    assert allowed["example-alpha"] == [procedure]
+    other, _ = lookup.eligible(tmp_path, library, rows, set(lookup.ACTIONS) - {"read-prompt"})
+    assert procedure not in other.get("example-alpha", [])
+    result = lookup.search(
+        tmp_path,
+        f"alpha {subject}",
+        exact=False,
+        limit=1,
+        can=["read-prompt"],
+        recommend=True,
+        also=(f"alpha {unrelated}",),
+    )
+    accepted, outside = result["pages"]
+    assert accepted["matches"][0]["procedures"] == [procedure]
+    assert outside["decision"] == "no_topic" and not outside["matches"]
+
+
+def test_explicit_support_review_remains_manual_with_all_actions(tmp_path, library):
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills/support-reply-review"
+    original = (root / "provenance/original-SKILL.md").read_bytes()
+    assert b"disable-model-invocation: true" in original
+    install_record(tmp_path, library, library["skills"][0]["entrypoint"], original.replace(b"\r\n", b"\n"))
+    rules = (root / "references/actions.json").read_bytes()
+    assert lookup.procedures(rules) == {"review-draft": ["read-prompt"]}
+    declare_actions(tmp_path, library, "alpha", json.loads(rules))
+    save(tmp_path, library)
+    for flags in (["read-prompt"], sorted(lookup.ACTIONS)):
+        result = lookup.search(tmp_path, "alpha", exact=False, limit=1, can=flags, explain=True, recommend=True)
+        assert result["unavailable_reason"] == "manual_only"
+        assert not result["matches"]
+
+
+def test_api_review_does_not_infer_execution_or_project_access(tmp_path, library):
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills/api-design-current"
+    declare_actions(tmp_path, library, "alpha", json.loads((root / "references/actions.json").read_bytes()))
+    rows = lookup.entries(library)
+    for prompt, code, tests, execute in itertools.product((False, True), repeat=4):
+        capabilities = {"read-prompt": prompt, "read-code": code, "read-tests": tests, "run-tests": execute}
+        allowed, _ = lookup.eligible(tmp_path, library, rows, {key for key, enabled in capabilities.items() if enabled})
+        expected = ["compare-contracts"] if prompt else []
+        if code and tests:
+            expected.append("trace-consumers")
+            if execute:
+                expected.append("verify-compatibility")
+        assert allowed.get("example-alpha", []) == expected
+
+
 def test_supplied_contract_is_independent_of_repository_actions(tmp_path, library):
     root = Path(__file__).resolve().parents[1] / "included/improved/skills/python-ordered-work"
     declaration = json.loads((root / "references/actions.json").read_bytes())

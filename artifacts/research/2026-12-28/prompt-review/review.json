@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "1cd09d56d83345fcb9d0c719667483bb7e9e673f",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/prompt-review/observations.json",
+      "sha256": "7607eb7dfb509b230e6bc5c160874d21f22395a8ee4e22e207cca371d846ac9a"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "706a36ec4354f69030415cbc887e138d9ae6dfd5db835ce311ba97b16f50b68a"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-api-design-skill-md.json",
+      "sha256": "2617d52fb9d991ba32ab46a01801a6ee7dceda530e107a1f9037ec7d69bf4666"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/composio-community-support-skills-qa-response-skill-md.json",
+      "sha256": "aa5fe1ae2eebb08b54681a9bd387dd2bd141bbdcb00870d1c7e9899311faa9d3"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md.json",
+      "sha256": "4bd51933ea4a88c2bb59fe93b9a8c914a4432b3ee55c6bab95e20337dfd7d060"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "fa24158cc4a4796061bf4b1aca5f28ac85738463fa508b59ae946e5b18cd52c8"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "5b52b6a131086e334ba11cd963597b2ae83fdfa28def5685c58626a918dccf10"
+    },
+    {
+      "path": "included/improved/skills/api-design-current/NOTICE.md",
+      "sha256": "e2138fcff0bad86d48a6efe4d3f950deaffc8ed20c732b6d159e08a83c5a0c5e"
+    },
+    {
+      "path": "included/improved/skills/api-design-current/SKILL.md",
+      "sha256": "f2d68fae224b74af665df5a347b27761d6510e28070f79b642a4836d52b890b6"
+    },
+    {
+      "path": "included/improved/skills/api-design-current/references/actions.json",
+      "sha256": "468f3648a3a428206606be6625bfdfd639f3c2cc51d7f4683f3bddf4a6adf53f"
+    },
+    {
+      "path": "included/improved/skills/clarify-when-needed/NOTICE.md",
+      "sha256": "ed7cc8bdefa31c08f676ff636835a511adee972fcec455f084a11b025b3904f7"
+    },
+    {
+      "path": "included/improved/skills/clarify-when-needed/SKILL.md",
+      "sha256": "d20cfdb9dfd42a4a0759cdb76cc37289e6e853250742d78a8a456f718adfe9cd"
+    },
+    {
+      "path": "included/improved/skills/clarify-when-needed/references/actions.json",
+      "sha256": "78d6955caee3fe08ae2d7e3a96a827e6114b33d2630f33c3b4f233f93a778fd7"
+    },
+    {
+      "path": "included/improved/skills/support-reply-review/SKILL.md",
+      "sha256": "c560ab0dfe8f5e0b7d0a912357e38ce51e70907e0edb8aa5ca7a1e6d0e6ecf3e"
+    },
+    {
+      "path": "included/improved/skills/support-reply-review/references/actions.json",
+      "sha256": "cd6308c1f6e640cfdf5687ce4b1d3379da690886d4ba82ddcac3a089f6a1e533"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "4757d72feae1cc6452c922de06e0a186d5c75a5f69e6d5eadf74b42d5d501db8"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Clarification, API contracts and manual support review.",
+  "checks": [
+    "Four new topic and access cases failed before the change and passed after it. Verified all maintained packages and the full ledger without changing evaluation outcomes.",
+    "Checked 130 guides in three layouts. Verified file hashes and permission decisions for all 512 action combinations in the library. Replayed 16 fixed inputs with prompt access. Candidate counts measure availability only.",
+    "Ran 659 affected tests on Windows with one file mode skip and 660 on Linux. Checked both changed test files for Python 3.11 through 3.14 types on both target platforms. Checked formatting, lint and compilation."
+  ],
+  "artifacts": {
+    "observations.json": "7607eb7dfb509b230e6bc5c160874d21f22395a8ee4e22e207cca371d846ac9a"
+  },
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/specification",
+      "native_result_sha256": "4b6c6360ff0af10277d19215c389310d908bc43c1a6f966093e700610529013d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/skill-creation/optimizing-descriptions",
+      "native_result_sha256": "869ead59e7fa7fc712c2d9be8b37e7ba8416e4503d7a6258cc87a8a2a9062127"
+    }
+  ]
+}

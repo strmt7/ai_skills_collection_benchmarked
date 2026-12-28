@@ -120,7 +120,8 @@ public class Control {
   void subscribe(Consumer<KeyVaultSecret> ok, Consumer<Throwable> err){ok.accept(new KeyVaultSecret());}
  }
  static final class AsyncClient { Mono getSecret(String ignored){return new Mono();} }
- public static void main(String[] args) {
+"""
+JAVA_MAIN = """ public static void main(String[] args) {
   SecretClient secretClient=new SecretClient(); SecretProperties secretProps=new SecretProperties();
   AsyncClient asyncClient=new AsyncClient(); AsyncClient secretAsyncClient=new AsyncClient();
 """
@@ -143,36 +144,36 @@ def compiled_examples(java_tools, tmp_path_factory):
     """Compile all snippets in one bounded javac invocation per worker."""
     compiler, runtime = java_tools
     folder = tmp_path_factory.mktemp("java-examples")
-    sources = []
+    # Share the stub types, never a running JVM or the output of a control.
+    program = [JAVA_PREFIX]
     for name, relative, start, end, repaired, receiver, _ in CASES:
         text = (overlay.ROOT / overlay.MIRROR / relative).read_text(encoding="utf-8")
         original = "\n".join(text.splitlines()[start - 1 : end])
         declaration = "" if receiver is None else f"KeyVaultSecret {receiver}=new KeyVaultSecret();"
         for variant, snippet in (("original", original), ("repaired", repaired)):
-            # Give each unchanged Control class its own namespace.
-            package = f"{name}_{variant}"
-            directory = folder / package
-            directory.mkdir()
-            source = directory / "Control.java"
-            program = f"package {package};\n" + JAVA_PREFIX + declaration + "\n" + snippet + "\n }\n}\n"
-            source.write_bytes(program.encode("utf-8"))
-            sources.append(str(source.relative_to(folder)))
+            program.extend((f" static final class {name}_{variant} {{", JAVA_MAIN, declaration, snippet, " }\n }"))
+    program.append("}")
+    (folder / "Control.java").write_bytes("\n".join(program).encode("utf-8"))
     subprocess.run(
-        [str(compiler), "-J-Xmx128m", "-encoding", "UTF-8", "-classpath", ".", *sources],
+        [str(compiler), "-J-Xmx128m", "-proc:none", "-encoding", "UTF-8", "-classpath", ".", "Control.java"],
         cwd=folder,
         check=True,
         capture_output=True,
-        timeout=30,
+        timeout=120,
     )
     return runtime, folder
 
 
-def run_java(compiled_examples, package: str) -> bytes:
+def run_java(compiled_examples, entrypoint: str) -> bytes:
     """Keep process state and captured output separate for each control."""
     runtime, folder = compiled_examples
     env = dict(os.environ, TRIAGE_SYNTHETIC_VALUE="SYNTHETIC-ONLY-MARKER-947165")
     result = subprocess.run(
-        [str(runtime), "-cp", str(folder), f"{package}.Control"], check=True, capture_output=True, env=env, timeout=30
+        [str(runtime), "-cp", str(folder), f"Control${entrypoint}"],
+        check=True,
+        capture_output=True,
+        env=env,
+        timeout=30,
     )
     return result.stdout + result.stderr
 

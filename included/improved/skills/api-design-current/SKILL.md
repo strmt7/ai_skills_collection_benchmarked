@@ -6,8 +6,28 @@ license: MIT
 
 # API contracts
 
-Original catalog text remains
-in `provenance/`. This experimental overlay has no measured agent-efficacy claim.
+## Compare supplied contracts (`compare-contracts`)
+
+Use the old and proposed definitions. For each changed field, identify
+who sends it and who reads it. Find an old request that the new server
+would reject, or a new response that an old client could no longer read.
+Check missing, null and unknown values separately.
+
+For example, adding a required request field breaks callers that omit
+it. Adding an optional response field depends on how existing clients
+handle unknown fields. If their behavior is unspecified, report the
+condition and the check that would settle it. Do not infer a deployed
+failure from a schema alone.
+
+With only the request, stop after the comparison. State which version
+or definition is missing if you cannot compare both sides.
+
+## Trace actual consumers (`trace-consumers`)
+
+Read the relevant code and tests. Identify the caller, parser and
+observable result. Report which path you traced. A test definition
+cannot show that the tested version ran. Use the checks below to
+review the design. Stop before editing or executing anything.
 
 Start from the consumers, published schema, supported versions and failure
 semantics. Keep existing names and response shapes unless the task authorizes a
@@ -87,6 +107,13 @@ case and duplicate-name policies separately. For partial updates, track
 field presence before merging with stored values. Test a valid object
 followed by another value or excess whitespace and verify that storage
 is unchanged.
+
+## Verify compatibility (`verify-compatibility`)
+
+Run the existing checks against the supported implementations when
+permitted. Record the client and server versions and distinguish missing
+coverage from an observed failure. Creating tests or changing code
+requires separate permission.
 
 Verify ordinary success as well as malformed input, authorization boundaries,
 duplicate or replayed operations, and failure responses relevant to the change.

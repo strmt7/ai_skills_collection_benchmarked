@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "1cd09d56d83345fcb9d0c719667483bb7e9e673f",
+  "scope": "Locally rendered installation checks only. The sixteen manual inputs are development probes without relevance judgments. No model trial or promotion.",
+  "model_invocations": 0,
+  "confirmation_tasks": 0,
+  "revisions": [
+    {
+      "path": "included/improved/skills/api-design-current/NOTICE.md",
+      "sha256": "e2138fcff0bad86d48a6efe4d3f950deaffc8ed20c732b6d159e08a83c5a0c5e"
+    },
+    {
+      "path": "included/improved/skills/api-design-current/SKILL.md",
+      "sha256": "f2d68fae224b74af665df5a347b27761d6510e28070f79b642a4836d52b890b6"
+    },
+    {
+      "path": "included/improved/skills/api-design-current/references/actions.json",
+      "sha256": "468f3648a3a428206606be6625bfdfd639f3c2cc51d7f4683f3bddf4a6adf53f"
+    },
+    {
+      "path": "included/improved/skills/clarify-when-needed/NOTICE.md",
+      "sha256": "ed7cc8bdefa31c08f676ff636835a511adee972fcec455f084a11b025b3904f7"
+    },
+    {
+      "path": "included/improved/skills/clarify-when-needed/SKILL.md",
+      "sha256": "d20cfdb9dfd42a4a0759cdb76cc37289e6e853250742d78a8a456f718adfe9cd"
+    },
+    {
+      "path": "included/improved/skills/clarify-when-needed/references/actions.json",
+      "sha256": "78d6955caee3fe08ae2d7e3a96a827e6114b33d2630f33c3b4f233f93a778fd7"
+    },
+    {
+      "path": "included/improved/skills/support-reply-review/SKILL.md",
+      "sha256": "c560ab0dfe8f5e0b7d0a912357e38ce51e70907e0edb8aa5ca7a1e6d0e6ecf3e"
+    },
+    {
+      "path": "included/improved/skills/support-reply-review/references/actions.json",
+      "sha256": "cd6308c1f6e640cfdf5687ce4b1d3379da690886d4ba82ddcac3a089f6a1e533"
+    }
+  ],
+  "method": [
+    "Verify all recorded file hashes before and after exercising each layout. Check that the manual invocation flag survives all three exports.",
+    "Compare automatic eligibility to declared requirements for each subset of the nine actions. Exclude the manual support guide even with full access. Cross-check four profiles through the installed command.",
+    "Search each library with the same ordered inputs, read-prompt access, limit 1, recommendations and explanations enabled. Count an offered candidate regardless of whether the choice is useful. A missing offer can reflect ranking, access or topic restrictions."
+  ],
+  "layouts": {
+    "direct": {
+      "skills": 130,
+      "files": 870,
+      "manifest_sha256": "83d39cbb47162e787cd1792c687bb405f1e0223255feb0062b9cec2ad543ce74"
+    },
+    "inline": {
+      "skills": 130,
+      "files": 870,
+      "manifest_sha256": "8f21be157f610b66ad19eee06383d14db99aed1a3bc105bb859c33924f41954e"
+    },
+    "library": {
+      "skills": 130,
+      "files": 905,
+      "manifest_sha256": "950e2305375d948952b5ed8afd6c2b40558aebcc99b85861a27cd27f79ae8208",
+      "availability_by_eligible_count": {
+        "0": 128,
+        "1": 64,
+        "3": 128,
+        "4": 64,
+        "10": 4,
+        "11": 9,
+        "12": 18,
+        "13": 29,
+        "14": 28,
+        "15": 23,
+        "16": 14,
+        "17": 3
+      }
+    }
+  },
+  "prompt_only_eligible": {
+    "before": 1,
+    "after": 3
+  },
+  "candidates": {
+    "before": 1,
+    "after": 3
+  },
+  "reply_fields": [
+    "task",
+    "decision",
+    "offered_id",
+    "procedures",
+    "reason"
+  ],
+  "before": {
+    "queries_sha256": "d5b47622e5a91ff21e358d5bc27c28482a491b7e78ad72954a6c24a76318f1a8",
+    "replies": [
+      [
+        "Review this HTTP API pagination change for backwards compatibility",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Can old clients still read the new wire format?",
+        "unavailable",
+        null,
+        [],
+        "missing_actions"
+      ],
+      [
+        "Compare these OpenAPI response schemas for a breaking change",
+        "unavailable",
+        null,
+        [],
+        "missing_actions"
+      ],
+      [
+        "Choose API credentials for my server",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Which missing requirements need clarification before I proceed?",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Do I have enough information to choose the target?",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Review these ambiguous requirements for consequential unanswered questions",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Explain ambiguous imports in Python",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Review a draft customer support reply for accuracy before sending",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Which promises in this ticket response lack evidence?",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Is the response to this customer complete?",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Fix a slow HTTP response",
+        "unavailable",
+        null,
+        [],
+        "missing_actions"
+      ],
+      [
+        "Compute the area of a polygon",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Explain a CSS grid layout",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Count unique words in the supplied paragraph",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Python sequence with duplicate values",
+        "candidate",
+        "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+        [
+          "reason-from-spec"
+        ],
+        null
+      ]
+    ],
+    "manifest": "bd71d2f4750c09712fecb5d40d8b5f98c16a32597563e6cf2a0132c1aa13ab7c"
+  },
+  "after": {
+    "queries_sha256": "d5b47622e5a91ff21e358d5bc27c28482a491b7e78ad72954a6c24a76318f1a8",
+    "replies": [
+      [
+        "Review this HTTP API pagination change for backwards compatibility",
+        "candidate",
+        "affaan-m-everything-claude-code-agents-skills-api-design-skill-md",
+        [
+          "compare-contracts"
+        ],
+        null
+      ],
+      [
+        "Can old clients still read the new wire format?",
+        "unavailable",
+        null,
+        [],
+        "missing_actions"
+      ],
+      [
+        "Compare these OpenAPI response schemas for a breaking change",
+        "unavailable",
+        null,
+        [],
+        "missing_actions"
+      ],
+      [
+        "Choose API credentials for my server",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Which missing requirements need clarification before I proceed?",
+        "candidate",
+        "trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md",
+        [
+          "identify-decision"
+        ],
+        null
+      ],
+      [
+        "Do I have enough information to choose the target?",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Review these ambiguous requirements for consequential unanswered questions",
+        "unavailable",
+        null,
+        [],
+        "manual_only"
+      ],
+      [
+        "Explain ambiguous imports in Python",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Review a draft customer support reply for accuracy before sending",
+        "unavailable",
+        null,
+        [],
+        "manual_only"
+      ],
+      [
+        "Which promises in this ticket response lack evidence?",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Is the response to this customer complete?",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Fix a slow HTTP response",
+        "unavailable",
+        null,
+        [],
+        "missing_actions"
+      ],
+      [
+        "Compute the area of a polygon",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Explain a CSS grid layout",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Count unique words in the supplied paragraph",
+        "unavailable",
+        null,
+        [],
+        "undeclared"
+      ],
+      [
+        "Python sequence with duplicate values",
+        "candidate",
+        "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md",
+        [
+          "reason-from-spec"
+        ],
+        null
+      ]
+    ]
+  }
+}

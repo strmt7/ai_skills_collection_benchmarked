@@ -2998,7 +2998,6 @@
         "data/improvement_ledger_reviews/composio-community-support-skills-nps-collect-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-outreach-campaign-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-proposal-draft-skill-md.json",
-        "data/improvement_ledger_reviews/composio-community-support-skills-qa-response-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-refund-processor-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-response-templates-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-root-cause-skill-md.json",
@@ -3014,7 +3013,6 @@
         "data/improvement_ledger_reviews/composio-community-support-skills-whatsapp-support-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-zendesk-triage-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-zoho-desk-triage-skill-md.json",
-        "data/improvement_ledger_reviews/trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-address-sanitizer-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-explain-this-pr-skill-md.json",
@@ -3698,10 +3696,8 @@
         "included/agent-ready/by-category/testing-qa-benchmarking/selected-structure-reference/tdd-workflow-everything-claude-code/SKILL.md",
         "included/agent-ready/by-category/testing-qa-benchmarking/selected-structure-reference/verification-loop-everything-claude-code/SKILL.md",
         "included/agent-ready/by-category/testing-qa-benchmarking/support-reference/qa-response/SKILL.md",
-        "included/improved/skills/api-design-current/SKILL.md",
         "included/improved/skills/azure-cosmos-container/SKILL.md",
         "included/improved/skills/backend-patterns-current/SKILL.md",
-        "included/improved/skills/clarify-when-needed/SKILL.md",
         "included/improved/skills/context-budget-current/SKILL.md",
         "included/improved/skills/cover-image-workflow-current/SKILL.md",
         "included/improved/skills/e2e-testing-current/SKILL.md",
@@ -3733,7 +3729,6 @@
         "included/improved/skills/support-queue-metrics/SKILL.md",
         "included/improved/skills/support-queue-triage/SKILL.md",
         "included/improved/skills/support-refund-review/SKILL.md",
-        "included/improved/skills/support-reply-review/SKILL.md",
         "included/improved/skills/support-response-templates/SKILL.md",
         "included/improved/skills/support-retention-review/SKILL.md",
         "included/improved/skills/support-satisfaction-followup/SKILL.md",
@@ -4970,16 +4965,6 @@
       ]
     },
     {
-      "id": "java-fixture-compilation",
-      "review": {
-        "path": "artifacts/research/2026-12-26/java-fixture-compilation/review.json",
-        "sha256": "da83bff2bfe40e27ef5561412f8b766c5ffa6ff96424a997c7421f126dcca8d4"
-      },
-      "sources": [
-        "tests/test_keyvault_security_overlay.py"
-      ]
-    },
-    {
       "id": "testeval-workspace",
       "review": {
         "path": "artifacts/research/2026-12-26/testeval-workspace/review.json",
@@ -5981,7 +5966,6 @@
         "artifacts/research/2026-12-28/revised-python-results/comparison.svg",
         "artifacts/research/2026-12-28/revised-python-results/measurements.csv",
         "data/development_plan.json",
-        "docs/development-status.md",
         "docs/muse-benchmarks.md",
         "tests/test_report_muse_python_order.py",
         "tools/report_muse_python_order.py"
@@ -6006,15 +5990,12 @@
       },
       "sources": [
         "artifacts/research/2026-12-28/procedure-references/observations.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md.json",
-        "docs/improvement-plan.md",
-        "docs/installation.md",
         "docs/skill-improvement-method.md",
         "included/improved/skills/mutation-testing-current/NOTICE.md",
         "included/improved/skills/mutation-testing-current/SKILL.md",
@@ -6026,12 +6007,60 @@
         "included/improved/skills/tdd-workflow-current/NOTICE.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "tests/test_improved_skills.py",
-        "tests/test_installed_search.py",
         "tests/test_package_skills.py",
         "tools/_overlay_inventory.py",
         "tools/validate_improved_skills.py"
       ]
+    },
+    {
+      "id": "prompt-review",
+      "review": {
+        "path": "artifacts/research/2026-12-28/prompt-review/review.json",
+        "sha256": "a19b6db322766e99ac12e9d23c566a2e4f25517ca07494eed288c128a213b8d8"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/prompt-review/observations.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-api-design-skill-md.json",
+        "data/improvement_ledger_reviews/composio-community-support-skills-qa-response-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md.json",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "included/improved/skills/api-design-current/NOTICE.md",
+        "included/improved/skills/api-design-current/SKILL.md",
+        "included/improved/skills/api-design-current/references/actions.json",
+        "included/improved/skills/clarify-when-needed/NOTICE.md",
+        "included/improved/skills/clarify-when-needed/SKILL.md",
+        "included/improved/skills/clarify-when-needed/references/actions.json",
+        "included/improved/skills/support-reply-review/SKILL.md",
+        "included/improved/skills/support-reply-review/references/actions.json",
+        "tests/test_installed_search.py"
+      ]
+    },
+    {
+      "id": "skillret-transfer",
+      "review": {
+        "path": "artifacts/research/2026-12-28/skillret-transfer/review.json",
+        "sha256": "577d9cbe64deeb739f38f261093d6e3636fae92df3ef36b04153a8e9384d7718"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/skillret-transfer/README.md",
+        "artifacts/research/2026-12-28/skillret-transfer/results.json",
+        "artifacts/research/2026-12-28/skillret-transfer/verify.py"
+      ]
+    },
+    {
+      "id": "java-fixture",
+      "review": {
+        "path": "artifacts/research/2026-12-28/java-fixture/review.json",
+        "sha256": "28e26905cee5a96aa15bc8426df8219d1c70881864d1622c18d344798e40ce6b"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/java-fixture/comparison.json",
+        "docs/development-status.md",
+        "tests/test_keyvault_security_overlay.py"
+      ]
     }
   ],
-  "history_sha256": "e18e192c77cbaa1b48fff9ae658512af0f87e9b631c2ccb24b4f1c06016dd679"
+  "history_sha256": "28f1fd70ef25fab8747c214cce78654c2f25cfd8e1a3d629fdf77697091a7057"
 }

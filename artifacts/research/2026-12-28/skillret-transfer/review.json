@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "1cd09d56d83345fcb9d0c719667483bb7e9e673f",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/skillret-transfer/README.md",
+      "sha256": "56cfab5840a0a44de13cc13385e9caa93fd2d6c49a27082d9ad117b7c32d48da"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/skillret-transfer/results.json",
+      "sha256": "671fe6e2a6e15c40749411d563888ed933a12d939cd398385887bd87aca5157a"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/skillret-transfer/verify.py",
+      "sha256": "cf61fdf5967a9a4fa75fb071a73a5259cbb029c68a10497bcbd132190f3d0535"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Training labels for original guide retrieval only.",
+  "checks": [
+    "Verified input hashes and matched original instructions after CRLF normalization. Replayed the complete matched population through task search on Windows and Linux. Both reproduced the counts and top-five ranking digest.",
+    "Checked formatting, lint and compilation. No model evaluation or skill promotion."
+  ],
+  "artifacts": {
+    "results.json": "671fe6e2a6e15c40749411d563888ed933a12d939cd398385887bd87aca5157a"
+  },
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2605.05726",
+      "native_result_sha256": "fe7bc8c5119375018a70d9a5e9ef88956fa8d23533f9ddf1459b2c505e5e3f41"
+    }
+  ]
+}

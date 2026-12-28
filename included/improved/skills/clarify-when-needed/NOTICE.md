@@ -15,3 +15,6 @@ mirror remains unchanged.
 The [research note](../../../../docs/research-clarification-decisions.md)
 records the source comparison and limits. This adaptation has not been tested
 in an independent agent trial and does not establish a performance improvement.
+
+The 28 December 2026 revision isolates how to identify a missing decision
+from supplied text before consulting project evidence.

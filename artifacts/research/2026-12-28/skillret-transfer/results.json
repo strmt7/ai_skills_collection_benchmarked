@@ -1,0 +1,48 @@
+{
+  "revision": "1cd09d56d83345fcb9d0c719667483bb7e9e673f",
+  "tree": "443c8d8fac2a6703c52332f8ac70ec75d325ba0c",
+  "inputs": {
+    "qrels": "7480dbf936eeee9905c752a681b029bae8e13f67dcacdf4b716684ca21da83e1",
+    "queries": "e1189e402c74d11ba57af3bbc60308cc4a9b51f29f2de265e541d0599067624c",
+    "skills": "b4978863f6c36c1d42af4a779f86b8e5809b4709c353aa698ec494e3ed663a2b"
+  },
+  "catalog_skills": 673,
+  "external_skills": 10123,
+  "matching_documents": 5,
+  "queries": 62,
+  "original_ids": 61,
+  "partially_mapped_queries": 56,
+  "ranking_digest": "a1e43e928ea1cf90f8f3a36e5a48abed2949ddbd4c05157ff7ff90ceffdb5509",
+  "matched_labels": {
+    "k-dense-ai-scientific-agent-skills-scientific-skills-research-lookup-skill-md": {
+      "labels": 12,
+      "top_1": 7,
+      "top_3": 8,
+      "top_5": 8
+    },
+    "nextlevelbuilder-ui-ux-pro-max-skill-claude-skills-brand-skill-md": {
+      "labels": 13,
+      "top_1": 5,
+      "top_3": 6,
+      "top_5": 8
+    },
+    "nextlevelbuilder-ui-ux-pro-max-skill-claude-skills-design-system-skill-md": {
+      "labels": 12,
+      "top_1": 9,
+      "top_3": 9,
+      "top_5": 10
+    },
+    "nextlevelbuilder-ui-ux-pro-max-skill-claude-skills-slides-skill-md": {
+      "labels": 16,
+      "top_1": 5,
+      "top_3": 6,
+      "top_5": 7
+    },
+    "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md": {
+      "labels": 9,
+      "top_1": 2,
+      "top_3": 2,
+      "top_5": 4
+    }
+  }
+}

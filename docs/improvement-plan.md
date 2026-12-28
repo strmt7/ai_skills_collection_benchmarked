@@ -36,10 +36,16 @@ preserves its original findings. Development uses one worker on `main`.
    filter, not whether the required actions are sufficient in practice.
    Test each procedure with its minimum access, then remove one action
    at a time. Check what the agent actually does and where it stops.
-   Review the remaining 115 guides by task. Start with procedures that
-   can identify an ambiguity or compare supplied API contracts without
-   repository access. Do not treat a text review as runtime verification.
-   Compare top-result and permission-aware retrieval on independent labeled
+   The [next review](../artifacts/research/2026-12-28/prompt-review/observations.json)
+   added clarification and API contract comparison for text-only tasks.
+   The support reply guide still requires explicit selection. Of 130
+   installed guides, 112 still lack declarations. Review their actual
+   input requirements before proposing any more. Keep text reviews
+   separate from checks against running software.
+   The [SkillRet overlap](../artifacts/research/2026-12-28/skillret-transfer/README.md)
+   covers only five original guide texts. It supplies no direct labels
+   for the three revised guides. Keep that small sample in development.
+   Compare top-result and permission-aware retrieval on independently labeled
    requests. Include unrelated and ambiguous requests. Report incorrect
    offers, useful offers, abstentions and unavailable actions separately.
    Preserve the current default until the alternative demonstrates

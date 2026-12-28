@@ -1,0 +1,25 @@
+{
+  "$topics": [
+    "clarification",
+    "underspecified",
+    [
+      "missing",
+      "requirements"
+    ],
+    [
+      "ambiguous",
+      "requirements"
+    ],
+    [
+      "clarify",
+      "requirements"
+    ],
+    [
+      "unresolved",
+      "decision"
+    ]
+  ],
+  "identify-decision": [
+    "read-prompt"
+  ]
+}

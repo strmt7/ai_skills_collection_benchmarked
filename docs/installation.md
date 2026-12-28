@@ -444,6 +444,13 @@ python -I -B library/find --task "Python sequence with duplicate values" --can r
 The [Python guide](../included/improved/skills/python-ordered-work/SKILL.md)
 can suggest `reason-from-spec`. Trace the contract using the supplied
 examples. Reading a prompt does not authorize reading project files.
+Two other procedures accept supplied text alone. Use `compare-contracts`
+to compare old and proposed HTTP API definitions or `identify-decision`
+to identify an unresolved requirement. Include the relevant definitions
+or prior decisions when applying the guide. Neither procedure checks a
+running system. The support reply guide requires explicit user selection,
+even when the draft is available. See the [installation checks](../artifacts/research/2026-12-28/prompt-review/observations.json).
+
 Older installations may lack this action. Check `library/find --help`
 and browse the installed descriptions if necessary.
 
@@ -630,8 +637,10 @@ Start with ordinary task search. If too many results look unrelated, compare
 them with a focused search. Keep the original list available. In a
 [SkillRet training comparison](../artifacts/research/2026-12-18/focused-retrieval/README.md),
 the first three results contained a relevant guide for 7,653 of 8,192 requests
-by default and 4,446 with the filter. Even a nonempty filtered list can omit
-the guide you need.
+by default and 4,446 with the filter. That experiment searched the
+external library. Only five published guide texts matched this catalog
+in a [separate comparison](../artifacts/research/2026-12-28/skillret-transfer/README.md).
+Even a nonempty filtered list can omit the guide you need.
 
 ```sh
 python -I -B library/find --task "debug React hydration" --focused --explain

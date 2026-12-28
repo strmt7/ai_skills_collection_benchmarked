@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "previous_revision": "1cd09d56d83345fcb9d0c719667483bb7e9e673f",
+  "hosted_failure": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52376224232/job/162004820620",
+  "scope": "Local Windows JDK 17 fixture comparison. No estimate of hosted timing or hosted success.",
+  "fixture": "tests/test_keyvault_security_overlay.py",
+  "previous_sha256": "376767d93eae8c123f007afe6ac8944ad2ce0359b5ec8320fbb10fbfba971b11",
+  "revised_sha256": "5cab5d6addf99bc82b1f9c3a5e94c66b83d7251f86543740b2aedfad90ba35b0",
+  "method": [
+    "Run this test module on each revision with one worker and separate empty pytest base directories. Require all twelve original and repaired pairs to run.",
+    "Count Java sources and class files in each compiled fixture directory. Use the same JDK and the synthetic input specified in run_java for both builds.",
+    "For each case and variant, launch the prior package's Control and the revised nested class in separate processes. Require zero exit status and compare stdout and stderr independently as bytes."
+  ],
+  "before": {
+    "java": 24,
+    "class": 144
+  },
+  "after": {
+    "java": 1,
+    "class": 30
+  },
+  "compared_variants": [
+    "async_get_original",
+    "async_get_repaired",
+    "async_secret_original",
+    "async_secret_repaired",
+    "error_handling_original",
+    "error_handling_repaired",
+    "get_current_original",
+    "get_current_repaired",
+    "get_version_original",
+    "get_version_repaired",
+    "latest_secret_original",
+    "latest_secret_repaired",
+    "list_current_original",
+    "list_current_repaired",
+    "list_version_original",
+    "list_version_repaired",
+    "object_create_original",
+    "object_create_repaired",
+    "partial_value_original",
+    "partial_value_repaired",
+    "simple_create_original",
+    "simple_create_repaired",
+    "update_chain_original",
+    "update_chain_repaired"
+  ],
+  "equal_stream_pairs": 24,
+  "different_stream_pairs": 0
+}

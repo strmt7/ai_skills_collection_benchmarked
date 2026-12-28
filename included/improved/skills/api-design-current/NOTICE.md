@@ -20,3 +20,6 @@ Selected component checks and their retained misses are documented in
 [the backend controls](../../../../benchmarks/component-controls/backend/README.md).
 These checks do not establish whole-framework readiness or agent-performance
 improvement. Agent efficacy remains unbenchmarked for this overlay.
+
+The 28 December 2026 revision separates comparing supplied contracts,
+tracing actual consumers and running compatibility checks.

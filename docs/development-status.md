@@ -6,7 +6,7 @@ before applying any dated result.
 
 ## Deployment decision for 28 December
 
-**Early alpha. Keep deployment on hold.** At [e54137e9](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e54137e97fcb133827090d925ad55800ead831ee),
+**Early alpha. Keep deployment on hold.** At [1cd09d56](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/1cd09d56d83345fcb9d0c719667483bb7e9e673f),
 the collection supports controlled development experiments. A successful
 installation cannot establish that the agent selected a useful guide or
 solved more tasks. There is no defensible deployment percentage or date.
@@ -18,7 +18,7 @@ solved more tasks. There is no defensible deployment percentage or date.
 | [Paired development](muse-order.md) | 196 earlier pairs. On [24 different tasks](../artifacts/research/2026-12-28/revised-python-results/README.md), the revised guide gained 8.33 points on HumanEval+ and 12.50 on MBPP+ with explicit delivery. MBPP base-only results fell 8.33 points. | Test transfer on independent populations. Measure automatic selection separately. The installed library offered nothing on those 24 requests. |
 | [Independent evidence](muse-benchmarks.md#final-benchmark-coverage) | Zero qualifying tasks and zero qualifying suites. The inventory has 4,130 unshared prompt rows after exact exclusions. | Verify rights, overlap and native grading. Register at least 2,000 distinct tasks across at least four established benchmarks. Adjust for related tasks and multiple claims. No development repeats count. |
 | Distribution | The [Python project](../pyproject.toml) declares an empty package list. The [skill archives](installation.md) are a separate deliverable. | Define the intended payload, notices and supported hosts. Verify isolated installation, relocation, rollback and cleanup on a clean host. Compare actual contents to the proposed revision. |
-| Hosted checks | Six of ten push workflows passed. Offline validation timed out in one test. Three other gates reported findings. Two earlier failures remain unverified on this push. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
+| Hosted checks | Six of ten push workflows passed. Offline validation timed out compiling the Windows Java fixture. Coverage and portable parity were skipped. Three other gates reported findings. Two earlier failures remain unverified on this push. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
 
 ### Hosted failures and repair order
 
@@ -31,16 +31,22 @@ also passed after its earlier failure. Recheck the [run history](https://docs.gi
 by workflow path and event. A newer scheduled pass cannot clear a failed
 push. Look up missing paths separately when the search reaches 1,000 runs.
 
-**[Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52350802788/job/161917655639)**
-passed [previously](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393445).
-On Ubuntu with Python 3.14.11 the CLI test stopped the worktree scan at
-180 seconds. The log shows 8,520 passes, 267 skips and one timeout.
-The suite scanned the same checkout twice. Keep one complete CLI scan
-with a ten-minute bound. Use an isolated Git fixture for the in-process
-test to verify clean, modified and untracked inputs and recovery. Require
-a fresh hosted pass with coverage before closing this failure.
+**[Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52376224232/job/162004820620)**
+passed [on the preceding revision](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52372729983)
+after the [Ubuntu scan timeout](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52350802788/job/161917655639).
+On Windows with Python 3.14.11, one 30-second compiler timeout then
+caused 12 setup errors. The test log recorded 8,666 passes and 138
+skips. The runner did not establish the reason for the delay.
 
-1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52350804223/job/161921594633).**
+Compile the shared Java types once per fixture. Keep each example in its
+own class and process. The revised fixture emitted 30 class files instead
+of 144 on Windows. All 24 examples produced identical standard output
+and error streams before and after the change. Allow two minutes for the
+batch compiler and retain the 30-second bound on each example. Require
+all 12 paired controls to run on the affected hosted target, then verify
+coverage, dependency compatibility and portable parity on the same commit.
+
+1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52376224076/job/162007329068).**
    The analyses ran. The gate counted 84 open alerts against a limit of
    two. In the earlier inventory all 84 mapped to 23 files in 13 locked skill directories from
    eight sources. Reconcile the original alert IDs privately by source
@@ -57,11 +63,11 @@ a fresh hosted pass with coverage before closing this failure.
      six other sources. Verify each affected package, regenerate from
      accepted upstream revisions and reconcile the same IDs after analysis.
      A missing analyzer or excluded path cannot establish closure.
-2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52350802665/job/161917654713).**
+2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52376224113/job/162004815766).**
    The audit reported CVE-2026-137940 for Pillow 13.0.0 in three locks. Follow the
    [Pillow update procedure](#p7-dependency-and-workflow-maintenance).
    Keep the dependency gate blocking until all three environments pass.
-3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52350803122/job/161917654964).**
+3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52376224223/job/162004816373).**
    Gitleaks reported 674 historical matches. This does not identify 674
    distinct secrets. Keep raw diagnostics private. Reconcile occurrences
    by detector, distinct content and introducing revision. Preserve a

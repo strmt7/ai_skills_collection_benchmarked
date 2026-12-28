@@ -10,13 +10,29 @@ metadata:
 
 # Clarify when needed
 
-This is an experimental adaptation; its effect on
-agent behavior has not been measured.
+## Identify the decision (`identify-decision`)
 
-Read the request, earlier user decisions, applicable project instructions and
-relevant local evidence before treating a detail as missing. Separate a missing
-fact or preference from a request for permission: an existing authorization
-can settle the latter without telling you which of two targets the user meant.
+Start with the supplied request and earlier decisions. Apply any
+choice the user already settled. For a remaining ambiguity, compare
+two plausible outcomes. Ask only if the answer could materially change
+the deliverable or its consequences and available evidence cannot
+settle the question.
+
+For example, “update the default” could mean new projects only or
+all existing projects at their next launch. Check whether the request
+already specifies migration. If it does not, identify the affected
+users and ask only about that difference when a decision is needed.
+
+With text alone, stop at the supported interpretation, a reversible
+assumption or the unanswered question. Separate what the user must
+choose from what a project check could establish. Do not claim to
+have inspected the project or taken action.
+
+## When additional evidence is available
+
+When permitted, check project instructions and relevant local evidence
+before asking. Separate missing facts from missing permission. The user
+may have authorized a change without saying which target to update.
 Do not infer permission beyond its actual scope.
 
 Ask when a consequential choice remains genuinely unresolved and the available
@@ -35,7 +51,7 @@ answer arrives. Continue authorized independent work where possible. An elapsed
 timeout, an unanswered question or a preselected option is not an answer or
 approval. If the interaction cannot wait, report the missing decision and the
 completed independent work. When clarification is optional, do not turn it into
-a gate; proceed using the stated reasonable assumption.
+a gate. Proceed using the stated reasonable assumption.
 
 Report what was done, the decisions or assumptions that matter, and any
 remaining uncertainty. Do not claim a decision was made by the user when it was
