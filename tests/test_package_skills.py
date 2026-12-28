@@ -960,6 +960,28 @@ def test_verify_installed(published_source: Path, tmp_path: Path, monkeypatch, c
     assert package_skills.verify(package) == report
 
 
+@pytest.mark.skipif(os.name != "posix", reason="POSIX permission preservation")
+@pytest.mark.parametrize("filename", ["run.sh", "README.md", package_skills.MANIFEST])
+def test_extract_rejects_silently_changed_modes(published_source, tmp_path, monkeypatch, filename):
+    archive = tmp_path / "skills.zip"
+    destination = tmp_path / "installed"
+    package_skills.export(published_source, [ENTRY["id"]], archive)
+    chmod = Path.chmod
+
+    def change_mode(path, mode):
+        # Simulate a mount that reports success but cannot retain executable bits.
+        chmod(path, mode ^ 0o111 if path.name == filename else mode)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "chmod", change_mode)
+        with pytest.raises(ValueError, match="POSIX permissions"):
+            package_skills.extract(archive, destination)
+    assert not destination.exists()
+    assert not list(tmp_path.glob(".skill-install-*"))
+    package_skills.extract(archive, destination)
+    assert package_skills.verify(archive, installed=destination)["installation_verified"]
+
+
 def test_installed_file_identity(published_source: Path, tmp_path: Path) -> None:
     if sys.platform == "win32":
         pytest.skip("POSIX links, permissions and special files")

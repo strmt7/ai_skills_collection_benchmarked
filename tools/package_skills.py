@@ -1854,6 +1854,16 @@ def _verify_wrapper(archive: zipfile.ZipFile, skill: dict[str, Any], maintained:
         raise ValueError(f"Package wrapper differs from its declared instructions: {entry}") from exc
 
 
+def _install_permissions(target: Path, entry: zipfile.ZipInfo) -> None:
+    """Check the effective mode while failure can still discard the staging tree."""
+    if os.name == "nt":
+        return
+    permissions = (entry.external_attr >> 16) & 0o777
+    target.chmod(permissions)
+    if stat.S_IMODE(target.lstat().st_mode) != permissions:
+        raise ValueError(f"Cannot preserve POSIX permissions for {entry.filename}. Choose a compatible filesystem.")
+
+
 def _check_installation(root: Path, entries: list[zipfile.ZipInfo], digests: dict[str, str]) -> None:
     """Compare a quiescent installation with the verified archive, including implicit directories."""
     pending = {entry.filename: entry for entry in entries}
@@ -2076,8 +2086,8 @@ def _verify_package(
                 raise ValueError("Package project instructions differ from the selected layout")
             if sha1 is not None and sha1.hexdigest() != blob:
                 raise ValueError(f"Package Git blob checksum differs: {name}")
-            if target is not None and os.name != "nt":
-                target.chmod(mode & 0o777)
+            if target is not None:
+                _install_permissions(target, member)
         for skill in skills:
             _verify_wrapper(archive, skill, maintained, inline=inline)
         raw.seek(0)
@@ -2086,8 +2096,7 @@ def _verify_package(
             target = destination / MANIFEST
             with target.open("xb") as copy:
                 copy.write(manifest_bytes)
-            if os.name != "nt":
-                target.chmod((archive.getinfo(MANIFEST).external_attr >> 16) & 0o777)
+            _install_permissions(target, archive.getinfo(MANIFEST))
         report: dict[str, Any] = {
             "collection_commit": revision,
             "skills": len(skills),

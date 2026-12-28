@@ -8508,7 +8508,8 @@
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_installed_search.py",
-        "tools/_package_library.py"
+        "tools/_package_library.py",
+        "tools/package_skills.py"
       ]
     },
     {
@@ -9458,7 +9459,8 @@
         "data/improved_skills_manifest.json",
         "docs/improvement-plan.md",
         "docs/installation.md",
-        "tests/test_installed_search.py"
+        "tests/test_installed_search.py",
+        "tests/test_package_skills.py"
       ]
     },
     {
@@ -9476,7 +9478,17 @@
         "sha256": "a19b6db322766e99ac12e9d23c566a2e4f25517ca07494eed288c128a213b8d8"
       },
       "superseded_sources": [
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "docs/installation.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/java-fixture/review.json",
+        "sha256": "28e26905cee5a96aa15bc8426df8219d1c70881864d1622c18d344798e40ce6b"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ]

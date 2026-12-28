@@ -4960,8 +4960,7 @@
         "sha256": "3e4eefce36b64e2ea7a20cc12b5588b0d251f46d16249715394a49159af12e72"
       },
       "sources": [
-        "tools/_package_search.py",
-        "tools/package_skills.py"
+        "tools/_package_search.py"
       ]
     },
     {
@@ -6007,7 +6006,6 @@
         "included/improved/skills/tdd-workflow-current/NOTICE.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "tests/test_improved_skills.py",
-        "tests/test_package_skills.py",
         "tools/_overlay_inventory.py",
         "tools/validate_improved_skills.py"
       ]
@@ -6024,7 +6022,6 @@
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-api-design-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-qa-response-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md.json",
-        "docs/installation.md",
         "included/improved/skills/api-design-current/NOTICE.md",
         "included/improved/skills/api-design-current/SKILL.md",
         "included/improved/skills/api-design-current/references/actions.json",
@@ -6056,7 +6053,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-28/java-fixture/comparison.json",
-        "docs/development-status.md",
         "tests/test_keyvault_security_overlay.py"
       ]
     },
@@ -6074,7 +6070,21 @@
         "tests/test_retrieval_cohorts.py",
         "tools/_retrieval_cohorts.py"
       ]
+    },
+    {
+      "id": "portable-permissions",
+      "review": {
+        "path": "artifacts/research/2026-12-28/portable-permissions/review.json",
+        "sha256": "e4dbfbbfe934aa46ffeb14d761dbe8cc0ad3d9ecadb5603d8f230b567b0e2250"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/portable-permissions/exchange.json",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "tests/test_package_skills.py",
+        "tools/package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "3b8afae96440f4413e666b691b9cb049793724ddffdd2e5d7ca7868ba1ea5094"
+  "history_sha256": "f3196df6d5d47c6074f0efb39c30f742cdb9def5f2e0bc2678c7115afe4c5136"
 }

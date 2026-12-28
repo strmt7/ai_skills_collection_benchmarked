@@ -777,6 +777,12 @@ $installation = Join-Path $work 'installation'
 
 ### Linux x86_64
 
+Choose a destination that preserves POSIX file permissions. Under WSL,
+use the Linux home directory if a mounted Windows drive ignores mode
+changes. Extraction checks the permissions of each staged file, including
+the manifest, before publishing the installation. You can keep the ZIP
+on a different drive.
+
 Activate the locked development environment in the collection checkout. The
 `--linux-cocoindex` flag includes the CPU setup and code search files. Use
 an admitted Crawl4AI profile for page research. [Locked setup](development.md#set-up-validation-from-a-fresh-clone) · [Linux Crawl4AI](../toolchains/crawl4ai/README.md#install-and-use-on-linux-x86_64)
@@ -806,6 +812,11 @@ skills, it rebuilds the wrapper from the installed instructions and checks
 for an exact match. Each wrapper and each maintained frontmatter block,
 including its closing line, must fit in 1 MiB. If verification fails, export
 again from the intended revision and compare the two manifests.
+
+Different compression libraries can produce different ZIP hashes for
+identical files. Check the hash of the archive you received against the
+publisher's value. Use `verify --rebuild` from the matching revision to
+compare the package manifest with the source.
 
 Use `verify --installed` on an idle installation before opening it in an
 agent. Look for `"installation_verified": true`. The check compares the

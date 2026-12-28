@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "archive_revision": "ffafaed0dd1222420baa9001fc550198f1d31d81",
+  "layout": "maintained portable library",
+  "skills": 130,
+  "members_including_manifest": 906,
+  "archives": {
+    "windows": {
+      "zlib": "1.3.1.zlib-ng",
+      "bytes": 2415983,
+      "sha256": "e838f66244d8e5cd366e12075c3ad06094088254a923c55a00f3bc6be5fc2914"
+    },
+    "linux": {
+      "zlib": "1.4",
+      "bytes": 2470567,
+      "sha256": "0c63952061cc6342be726ae904e05d60040cf6da6fa7cd7c45fdfb27de41ad05"
+    }
+  },
+  "different_compressed_streams": 899,
+  "different_member_payloads": 0,
+  "method": [
+    "Export all portable maintained guides on Windows and Linux with Python 3.14.11. Repeat each export and check its hash on the same host.",
+    "Compare member order, paths, extracted file hashes, modes, sizes, timestamps, CRCs, compression methods and ZIP flags. Compare the compressed data streams separately.",
+    "Extract each archive on Windows and on a native Linux filesystem. Relocate the installation and verify it against the ZIP with a rebuild from the pinned source. Both builds reproduced the manifest.",
+    "On a mounted Windows volume where Linux mode changes reported success without preserving permissions, the previous command published a tree that failed verification. The revised command returned an error before publication and left an empty parent directory.",
+    "Run the three simulated permission failures on Linux, then restore ordinary behavior and verify that each installation can be retried."
+  ]
+}

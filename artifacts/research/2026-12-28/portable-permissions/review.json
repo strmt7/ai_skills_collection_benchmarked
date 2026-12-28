@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "ffafaed0dd1222420baa9001fc550198f1d31d81",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/portable-permissions/exchange.json",
+      "sha256": "c1769c03918bf5dc941bb85143c7c0b3c1637cfea50f29a3d5214d909ad04f9a"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "43273f7648e08b11a6e2e203971a1f00cbcc8474b8589abceaabc61ac8beec43"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "205e1d77f3a26f0f27fe94f8f99d2bae6f041d4c02d4c9ce5fae3719bb219311"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "0e161e7f279014d7574bcaff826eb5f0f71df67d26dd1824e470934d78ae535a"
+    },
+    {
+      "path": "tools/package_skills.py",
+      "sha256": "d234adff11452fde1da8b7928a5beb30e4f5aa8e8d561dcc12a3ea3a4db9194b"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Portable installation and archive exchange. No skill efficacy results.",
+  "artifacts": {
+    "exchange.json": "c1769c03918bf5dc941bb85143c7c0b3c1637cfea50f29a3d5214d909ad04f9a"
+  },
+  "checks": [
+    "Reproduced publication with incorrect effective permissions on a mounted filesystem. Confirmed failure before publication and cleanup after the change. Verified ordinary installations on both platforms using the two recorded archives.",
+    "Three Linux regression cases failed before the change and passed after it. Ran 723 tests on Linux. Ran 481 selected tests on Windows with five POSIX skips. The full packaging module ran on Linux.",
+    "Checked formatting, lint, compilation and type compatibility with Python 3.11 through 3.14 on Linux and Windows.",
+    "Reconciled the hosted workflow outcomes at 94da8cea with the corresponding Windows and Ubuntu coverage job logs. This records a previous revision only."
+  ]
+}
