@@ -23,6 +23,26 @@
         {
           "path": "artifacts/research/2026-12-15/python-and-api-contracts/review.json",
           "sha256": "fcbfc94f74105cb320e1cc576750aabc79d1605d1e5e4634c2d3174582bb9ffe"
+        },
+        {
+          "path": "included/improved/skills/paired-api-regression/LICENSE",
+          "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+        },
+        {
+          "path": "included/improved/skills/paired-api-regression/SKILL.md",
+          "sha256": "1a627cf710b3138f033388870fabe2af80dc6d70cec38af7db3552f375ce1ca3"
+        },
+        {
+          "path": "included/improved/skills/paired-api-regression/examples/paired.test.mjs",
+          "sha256": "969a49d49c4a4a1bea360e608262d081731ce2f16d6730b2eb40d748d1e4ff4d"
+        },
+        {
+          "path": "included/improved/skills/paired-api-regression/provenance/original-SKILL.md",
+          "sha256": "e29260b01cad5684547130558d5a15b07b4a77f781e73fcabfde7902aaa5d085"
+        },
+        {
+          "path": "included/improved/skills/paired-api-regression/references/actions.json",
+          "sha256": "b0c74e09a93136640d6d3e901a010087823fa518ee312bc27f3596c8205b1905"
         }
       ],
       "status": "complete"

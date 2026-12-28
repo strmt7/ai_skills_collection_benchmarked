@@ -359,7 +359,6 @@
         "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
       },
       "sources": [
-        "included/improved/skills/coding-standards-current/SKILL.md",
         "included/improved/skills/frontend-patterns-current/SKILL.md"
       ]
     },
@@ -1720,7 +1719,6 @@
       },
       "sources": [
         "included/improved/skills/paired-api-regression/LICENSE",
-        "included/improved/skills/paired-api-regression/examples/paired.test.mjs",
         "included/improved/skills/paired-api-regression/provenance/original-SKILL.md",
         "included/improved/skills/pytest-required-cases/LICENSE",
         "included/improved/skills/pytest-required-cases/provenance/original-SKILL.md",
@@ -3715,7 +3713,6 @@
         "included/improved/skills/freshdesk-queue-review/SKILL.md",
         "included/improved/skills/intercom-conversation-review/SKILL.md",
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
-        "included/improved/skills/paired-api-regression/SKILL.md",
         "included/improved/skills/repository-conventions-current/SKILL.md",
         "included/improved/skills/show-hn-readiness/SKILL.md",
         "included/improved/skills/support-account-brief/SKILL.md",
@@ -4802,14 +4799,10 @@
       },
       "sources": [
         ".github/workflows/release.yml",
-        "benchmarks/component-controls/frontend/README.md",
         "benchmarks/component-controls/frontend/native/npm-audit.json",
         "benchmarks/component-controls/frontend/package-lock.json",
         "benchmarks/component-controls/frontend/package.json",
-        "benchmarks/component-controls/frontend/prepare.py",
-        "benchmarks/component-controls/frontend/result.json",
-        "docs/research-frontend-contracts.md",
-        "tests/test_frontend_control_evidence.py"
+        "docs/research-frontend-contracts.md"
       ]
     },
     {
@@ -5817,7 +5810,6 @@
         "sha256": "d4c6bee7f972b19c485d9106138b2f1ad202fd22b7e30dae85c855b931247e44"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-documentation-lookup-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-documentation-lookup-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-documentation-lookup-skill-md.json",
@@ -5882,14 +5874,41 @@
         "artifacts/research/2026-12-28/installed-task-batches/README.md",
         "artifacts/research/2026-12-28/installed-task-batches/verify.py",
         "docs/improvement-plan.md",
-        "docs/installation.md",
-        "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_installed_search.py",
         "tools/_package_library.py"
       ]
+    },
+    {
+      "id": "boundary-procedures",
+      "review": {
+        "path": "artifacts/research/2026-12-28/boundary-procedures/review.json",
+        "sha256": "d3d4743a43723fcf8ade76516c81073282f70308a58aa0a7b0203d3594ab0b72"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/boundary-procedures/README.md",
+        "artifacts/research/2026-12-28/boundary-procedures/requests.mjs",
+        "benchmarks/component-controls/frontend/README.md",
+        "benchmarks/component-controls/frontend/native/maintained-process.json",
+        "benchmarks/component-controls/frontend/prepare.py",
+        "benchmarks/component-controls/frontend/result.json",
+        "benchmarks/component-controls/frontend/run_native.py",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-claude-in-chrome-troubleshooting-skills-claude-in-chrome-troubleshooting-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md.json",
+        "docs/installation.md",
+        "included/improved/skills/coding-standards-current/SKILL.md",
+        "included/improved/skills/coding-standards-current/references/actions.json",
+        "included/improved/skills/coding-standards-current/references/contracts.ts",
+        "included/improved/skills/paired-api-regression/SKILL.md",
+        "included/improved/skills/paired-api-regression/examples/paired.test.mjs",
+        "included/improved/skills/paired-api-regression/references/actions.json",
+        "tests/test_frontend_control_evidence.py",
+        "tests/test_installed_search.py"
+      ]
     }
   ],
-  "history_sha256": "c324d27d92466a47ef9d6a7eddd6ab5a236b17b6d68a9ccd51fcb83aed615eb7"
+  "history_sha256": "a57e676eb972b2a3d5b44aa71713f8706c03df82bdc7b011834ef660de366a6c"
 }

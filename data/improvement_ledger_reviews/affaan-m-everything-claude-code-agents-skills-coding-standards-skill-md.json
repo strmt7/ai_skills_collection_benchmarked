@@ -32,12 +32,36 @@
     "revision": {
       "evidence": [
         {
-          "path": "included/improved/skills/coding-standards-current/SKILL.md",
-          "sha256": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc"
-        },
-        {
           "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
           "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+        },
+        {
+          "path": "included/improved/skills/coding-standards-current/LICENSE",
+          "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
+        },
+        {
+          "path": "included/improved/skills/coding-standards-current/NOTICE.md",
+          "sha256": "cf54d7163f892f99af80d8dac86f1849d86362b2753ee8cb5c7b02dc27f07204"
+        },
+        {
+          "path": "included/improved/skills/coding-standards-current/SKILL.md",
+          "sha256": "8fae596aa63c12c9449939b503d5a7a804daf6cb0c8b15a5ef07e4609e14a3f3"
+        },
+        {
+          "path": "included/improved/skills/coding-standards-current/provenance/original-SKILL.md",
+          "sha256": "f856f758c97fb62ddbfbd75d4570e03bf4ed04c258d13756fecdb313a04cc8d9"
+        },
+        {
+          "path": "included/improved/skills/coding-standards-current/provenance/original-agents/openai.yaml",
+          "sha256": "5661a2691330e2a64e41d2c38638809eeeafb44a62d3a5d434fdc234ad3bb235"
+        },
+        {
+          "path": "included/improved/skills/coding-standards-current/references/actions.json",
+          "sha256": "fc3db6781bd2fe4b9c781823c685a96208f3a3617c40b9eea46cbd875e8dc700"
+        },
+        {
+          "path": "included/improved/skills/coding-standards-current/references/contracts.ts",
+          "sha256": "f3bb7d9744db345f5ebf8f4aad443e701938474aee611618a7df42be109cd9d3"
         }
       ],
       "status": "in_progress"

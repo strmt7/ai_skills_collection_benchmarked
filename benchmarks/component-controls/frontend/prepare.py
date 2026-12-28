@@ -121,6 +121,40 @@ def environment_errors(result: dict, root: Path) -> list[str]:
     ]
 
 
+def outcomes(report: object, required: set[str]) -> dict[str, bool] | None:
+    """Reject missing, repeated or malformed observations before reducing to a map."""
+    if not isinstance(report, dict) or report.get("measurement_kind") != "component_contract_controls":
+        return None
+    rows = report.get("results")
+    if not isinstance(rows, list) or not required or len(rows) != len(required):
+        return None
+    observed = {}
+    for row in rows:
+        if not isinstance(row, dict) or type(row.get("passed")) is not bool:
+            return None
+        name = row.get("id")
+        if not isinstance(name, str) or name not in required or name in observed:
+            return None
+        observed[name] = row["passed"]
+    return observed
+
+
+def valid_process(receipt: object, code: int) -> bool:
+    """Check execution and cleanup independently of the recorded digest."""
+    return (
+        isinstance(receipt, dict)
+        and type(receipt.get("exit_code")) is int
+        and receipt["exit_code"] == code
+        and receipt.get("windows_job") is True
+        and receipt.get("kill_on_close") is True
+        and receipt.get("real_interpreter_gated_before_site") is True
+        and "termination_reason" in receipt
+        and receipt["termination_reason"] is None
+        and type(receipt.get("active_processes_after_cleanup")) is int
+        and receipt["active_processes_after_cleanup"] == 0
+    )
+
+
 def validate_result(result: dict, bindings: dict[str, str], artifact_root: Path = HERE) -> list[str]:
     errors = environment_errors(result, artifact_root)
     if result.get("input_sha256") != bindings:
@@ -143,16 +177,17 @@ def validate_result(result: dict, bindings: dict[str, str], artifact_root: Path 
             errors.append(f"{arm}: native controls missing or changed")
             continue
         raw = json.loads(path.read_text(encoding="utf-8"))
-        rows = raw.get("results", [])
-        if (
-            len(rows) != len(ids)
-            or {row.get("id") for row in rows} != ids
-            or any(type(row.get("passed")) is not bool for row in rows)
-        ):
+        observed = outcomes(raw, ids)
+        if observed is None:
             errors.append(f"{arm}: every declared contract needs one boolean result")
             continue
-        observed = {row["id"]: row["passed"] for row in rows}
-        if observed != record.get("results") or sum(observed.values()) != record.get("passed"):
+        summary = record.get("results")
+        if (
+            observed != summary
+            or any(type(value) is not bool for value in summary.values())
+            or type(record.get("passed")) is not int
+            or sum(observed.values()) != record["passed"]
+        ):
             errors.append(f"{arm}: summary differs from native observations")
         compile_log = artifact_root / "native" / (arm + "-compile.log")
         if not compile_log.is_file() or digest(compile_log) != record.get("compile_log_sha256"):
@@ -162,11 +197,17 @@ def validate_result(result: dict, bindings: dict[str, str], artifact_root: Path 
             errors.append(f"{arm}: native process evidence missing or changed")
         else:
             receipts = json.loads(process.read_text(encoding="utf-8"))
+            compiler_exit = record.get("typecheck_exit_code")
+            expected = {"compile": compiler_exit, "controls": 0}
+            if arm == "maintained":
+                expected["strict-options"] = 0
             if (
-                receipts["compile"]["exit_code"] != record.get("typecheck_exit_code")
-                or receipts["controls"]["exit_code"] != 0
+                type(compiler_exit) is not int
+                or not isinstance(receipts, dict)
+                or receipts.keys() != expected.keys()
+                or any(not valid_process(receipts[key], code) for key, code in expected.items())
             ):
-                errors.append(f"{arm}: summary differs from process exit evidence")
+                errors.append(f"{arm}: invalid process or cleanup evidence")
     lifecycle = artifact_root / "native/lifecycle.json"
     if not lifecycle.is_file() or digest(lifecycle) != result.get("lifecycle_sha256"):
         errors.append("Lifecycle qualification missing or changed")

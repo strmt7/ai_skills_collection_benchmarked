@@ -1,4 +1,4 @@
-// Run with node --test. Adapt the two public adapters to your own feature.
+// Run with node --test. Replace inventory with the project's real entry point.
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -14,16 +14,18 @@ const cases = [
   ["north", []],
 ];
 
-async function fixture(region) {
-  const inventory = new Map([
+function fixture(region) {
+  const values = new Map([
     ["east", ["a", 0, null]],
     ["west", ["b", 5, "ready"]],
   ]);
-  const row = inventory.get(region);
+  const row = values.get(region);
   return Response.json(row ? [{ id: row[0], stock: row[1], note: row[2] }] : []);
 }
 
-async function fromStore(region, read) {
+async function inventory(mode, region, read) {
+  if (mode === "fixture") return fixture(region);
+  if (mode !== "store") throw new RangeError("Unknown inventory mode");
   const rows = await read(region);
   return Response.json(
     rows.map(({ key, available, note }) => ({ id: key, stock: available, note })),
@@ -36,27 +38,44 @@ async function assertResult(response, expected) {
 }
 
 for (const [region, expected] of cases) {
-  test(`fixture / ${region}`, async () => {
-    await assertResult(await fixture(region), expected);
-  });
-
-  test(`store / ${region}`, async () => {
-    const calls = [];
-    const response = await fromStore(region, async (requested) => {
-      calls.push(requested);
-      return stored.filter((row) => row.region === requested);
+  for (const mode of ["fixture", "store"]) {
+    test(`${mode} / ${region}`, async () => {
+      const calls = [];
+      const response = await inventory(mode, region, async (requested) => {
+        calls.push(requested);
+        return stored.filter((row) => row.region === requested);
+      });
+      assert.deepEqual(calls, mode === "store" ? [region] : []);
+      await assertResult(response, expected);
     });
-    assert.deepEqual(calls, [region]);
-    await assertResult(response, expected);
-  });
+  }
 }
 
-test("unavailable store propagates a read error", async () => {
+test("store uses the returned rows even when the fixture differs", async () => {
+  const response = await inventory("store", "east", async () => [
+    { key: "changed", available: 2, note: null },
+  ]);
+  await assertResult(response, [{ id: "changed", stock: 2, note: null }]);
+});
+
+test("unavailable store propagates the original read error", async () => {
   const unavailable = new Error("offline");
   await assert.rejects(
-    fromStore("east", async () => {
+    inventory("store", "east", async () => {
       throw unavailable;
     }),
     (error) => error === unavailable,
   );
+});
+
+test("unknown mode rejects before reading", async () => {
+  const calls = [];
+  await assert.rejects(
+    inventory("other", "east", async (region) => {
+      calls.push(region);
+      return [];
+    }),
+    RangeError,
+  );
+  assert.deepEqual(calls, []);
 });

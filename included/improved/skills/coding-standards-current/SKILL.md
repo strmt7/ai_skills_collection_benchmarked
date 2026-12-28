@@ -1,50 +1,61 @@
 ---
 name: coding-standards-current
-description: Review or implement TypeScript and JavaScript changes using the project's actual types, ownership boundaries and failure contracts. Use for cross-cutting correctness reviews; load framework-specific guidance only when that framework is involved.
+description: Review TypeScript and JavaScript changes for runtime type checks, shared state mutation, optional properties, cancellation and error handling. Use when the change crosses an ownership or failure boundary.
 license: MIT
 ---
 
-# Coding standards
+# Review a JavaScript or TypeScript change
 
-Follow the target project's development instructions and use its required
-tools. The locked source is in `provenance/`. This revision has component
-evidence and remains experimental for agent use.
+Use the project's instructions, dependency versions, compiler settings and
+test runner. This experimental adaptation preserves the locked source in
+`provenance/`. The [procedure list](references/actions.json) separates reading,
+editing, supplying tests and running them. Use only permitted steps.
 
-Start with the installed versions, callers and observable acceptance criteria.
-Use the existing compiler, formatter and architecture. Introduce an abstraction
-only when a demonstrated boundary or repeated behavior needs it.
+## Trace one boundary
 
-- Treat incoming values as `unknown` until validated. A generic return type or
-  `as T` assertion does not validate JSON. Keep invalid input, transport failure
-  and programming errors distinct. With Zod 4, use `error.issues`, not the removed
-  `error.errors`. Validate at trust boundaries; do not impose a schema library
-  on a project that already has one.
-- Preserve ownership: never mutate props, shared inputs or existing state.
-  Mutating a newly created local array is fine. Copy before sorting a shared
-  array. Use functional state updates when the next value depends on previous
-  state; an independent replacement need not be a function.
-- Check HTTP status before interpreting a success body. Keep the original
-  exception or attach it as `cause` when adding useful context. Propagate
-  cancellation without converting it into a generic failure. Log once at the
-  appropriate boundary, excluding secrets and sensitive bodies.
-- Await independent work together only when its failure and resource semantics
-  permit it. `Promise.all` does not cancel sibling operations. Use explicit
-  cancellation or settlement when cleanup or all results are required.
-- Prefer a discriminated result type when success and failure carry different
-  fields. Match existing public contracts; a universal envelope or mandatory
-  REST shape is not a reason to break clients.
-- Name the behavior and its inputs clearly. Keep the patch scoped to the task.
-  Comments explain a nonobvious contract; they do not certify correctness with
-  a `GOOD` label. Avoid blanket bans on nesting, mutation or sequential work.
+For `trace-contract`, follow an input through a caller, the changed code
+and a consumer. Inspect existing tests. Identify who owns the value, which
+outcomes callers can distinguish and how the change could break them.
+Report the relevant code and a concrete counterexample or an unresolved
+question. Inspection alone cannot confirm runtime behavior.
 
-For copyable examples of sorting, status checks and Zod issues, read
-[contracts.ts](references/contracts.ts). Its JSON result deliberately remains
-`unknown`: callers must validate the expected payload. For React requests, use
-the framework's existing data layer and the request-lifecycle review in the
-separate frontend overlay.
+## Preserve callers' expectations
 
-Verify the changed boundary with meaningful failures: malformed input,
-non-success HTTP status, cancellation or a rejected dependency, and a frozen
-shared input where relevant. Type-check against the actual dependency versions.
-Report what ran and what remains untested. Component controls are not evidence
-that a skill improves an AI agent's performance.
+For `change-contract`, make the smallest change that preserves the agreed
+behavior. Match the project's architecture. Add an abstraction only when
+it isolates a demonstrated policy or repeated operation.
+
+- Treat incoming JSON as `unknown`. A generic type or `as T` cannot validate
+  it. Narrow with a runtime check or the project's schema library before
+  accessing fields. Keep transport, validation and programming failures
+  distinct. Preserve a public result type when consumers depend on it.
+- Distinguish an absent key from a present key with value `undefined`.
+  Spreading a supplied key can overwrite a default. With TypeScript's
+  `exactOptionalPropertyTypes`, omit an optional property unless its value
+  satisfies the declared type. Avoid truthiness checks that lose zero or false.
+- Copy shared arrays before sorting. A shallow copy still shares the
+  elements. Replace a changed child as well when the caller owns it.
+  Mutating a fresh private array is fine. Use a functional state update
+  when the next value depends on previous state.
+- Check HTTP status before interpreting a success body. Forward the
+  caller's cancellation signal. Preserve the original failure or attach
+  it as `cause` when adding context. Log once, excluding private bodies.
+  `Promise.all` rejects without stopping sibling operations. Arrange
+  cancellation or settlement when work must finish before cleanup.
+
+Use [contracts.ts](references/contracts.ts) for sorting, request options
+and Zod 4's `error.issues`. Its returned JSON still needs validation.
+Keep the existing schema library in projects that use something else.
+
+## Discriminate success from a false pass
+
+For `test-contract`, supply a focused case that would fail on the suspected
+defect. Freeze a shared input, compare missing and explicitly supplied
+options, or simulate a rejected request. For cancellation, check the
+signal reaches the operation and the original rejection reaches its caller.
+Do not claim a draft passed.
+
+For `verify-contract`, run the project's applicable checks and inspect
+the actual cases executed. Separate type-check results from runtime
+outcomes. Report remaining gaps, including unavailable compiler checks,
+untested dependencies and behavior outside the changed boundary.

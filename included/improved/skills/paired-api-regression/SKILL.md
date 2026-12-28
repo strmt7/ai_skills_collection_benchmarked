@@ -1,6 +1,6 @@
 ---
 name: paired-api-regression
-description: Use when testing a feature with multiple routes, backends, flags or modes. Exercise each path against an independent public contract and catch empty or misrouted checks.
+description: Test a feature served by multiple routes, backends, adapters or feature flags. Use when two implementations should agree on a public contract or one path appears to bypass a dependency.
 license: MIT
 metadata:
   source: ECC v1.10.0
@@ -8,44 +8,53 @@ metadata:
   revision-status: experimental-unbenchmarked
 ---
 
-# Testing a feature with multiple implementations
+# Test a feature with multiple implementations
 
-## Start with a concrete discrepancy
+Use the [procedure list](references/actions.json) to choose steps within
+your permissions. A single implementation usually needs a simpler test.
 
-Reproduce the user's symptom through the public entry point. Trace how the
-request selects an implementation. Write down which paths share a contract
-and which differ intentionally. Include flags, region or tenant, response
-status, public fields, ordering and side effects where relevant. Derive
-expected values from a documented example or an independently checked
-fixture. Two implementations can agree on the same error.
+## Map the contract
 
-## Build the smallest discriminating test
+With `trace-dispatch`, follow the public entry point to each implementation.
+Inspect the caller, selection rule and existing assertions. Record the input,
+the boundary you can observe, the expected result and intentional differences
+per path. Use a published contract or a separately checked fixture. Two
+implementations can agree on the same error. Stop at a proposed check if
+you cannot write or run tests.
 
-1. Seed distinguishable values in two partitions. Include zero, null or an
-   empty string when their meanings differ from absence. Require the exact
-   expected rows in a populated case. Test a genuine empty response separately.
-2. Run the same request through each affected path. Give each test a distinct
-   name. Check what actually served it using a boundary observation such as
-   a recorded adapter call or a value available only from that backend.
-   A flag alone cannot establish which code ran.
-3. Compare the public projection, including unwanted fields. For extensible
-   schemas check only guaranteed fields and explicit exclusions. Sort only
-   when order is irrelevant and preserve duplicate counts.
-4. Force a dependency failure. Check the promised error or fallback, then
-   verify that failed writes left no partial state. Use disposable resources
-   with cleanup registered before mutation. Keep live services out of unit tests.
+## Make the paths distinguishable
 
-[Run the example](examples/paired.test.mjs) with
-`node --test examples/paired.test.mjs` from this skill directory using
-Node.js 24. It uses in-memory adapters and the built-in test runner. Replace
-the adapters with calls through the project's real routing boundary. Keep
-the expected data independent of production transformations.
+With `test-dispatch`, supply a small regression test through that entry point.
 
-## Prove the checks discriminate
+1. Choose a populated case with recognizable values in two partitions.
+   Include zero or null when their meanings differ from absence. Require
+   exact expected rows. Test a genuine empty response separately.
+2. Hold the request fixed and switch paths. Check the dependency arguments
+   and call count, including zero where it must stay unused. Then change
+   only the dependency's reply. Require the dependent path to reflect it.
+   A call can occur even if its answer is discarded.
+3. Check status and the public projection, including forbidden fields. For
+   extensible schemas check only guaranteed fields and explicit exclusions.
+   Preserve duplicates and ignore order only if the contract allows it.
+4. Force a dependency failure. Verify the promised error or fallback.
+   For writes, check for partial state in a disposable store with cleanup
+   registered before mutation. Keep live services out of unit tests.
 
-In a disposable copy, break just one path, for example by dropping a
-required nullable field. Identify which case fails and why. Restore it,
-run both paths again and check adjacent consumers. Record the observed
-route, comparison and remaining gaps. An adapter test leaves routing,
-persistence, permissions and deployment behavior unverified until separately
-exercised in a suitable environment.
+Report unexecuted tests as drafts. Do not invent a fallback for an
+unsupported mode. Check what the public contract requires.
+
+## Demonstrate the difference
+
+With `verify-dispatch`, run the existing named cases and check which ran.
+Record observed calls and outcomes per path. Stop here unless you also
+have an authorized mutation runner.
+
+With `challenge-dispatch`, use that runner on an isolated copy. Deliberately
+misroute a request or drop a required field. Confirm the intended assertion
+fails, restore the copy and repeat. Keep the original workspace unchanged.
+
+The [Node.js 24 example](examples/paired.test.mjs) runs with
+`node --test examples/paired.test.mjs` from this guide's directory.
+It verifies an in-memory selector, including a changed reply. Replace the
+selector with the project's actual public boundary. The example alone
+cannot establish deployed routing, persistence or permissions.

@@ -444,7 +444,24 @@ case on the final code. If it passes before editing, you still need a
 reproduction. Leave the tests intact. The `write-regression-tests` and
 `red-green-refactor` procedures require permission to supply tests.
 
-Thirteen maintained guides declare procedures. One covers versioned API
+Fifteen maintained guides declare procedures. To review a feature flag
+that selects between two backends, try
+
+```sh
+python -I -B library/find --task "test a feature served by multiple backends" --can read-code --can read-tests --recommend
+```
+
+With those actions, `trace-dispatch` checks how the request reaches the
+selected backend. Add `--can write-tests` to draft a case or `--can run-tests`
+to execute existing ones. A mutation check also needs `--can run-mutations`.
+Recommendations look for cues such as "multiple backends" or "feature flag".
+The matcher also sees "feature flag" in "without a feature flag". Confirm
+there are distinct paths to check. Omit `--recommend` to browse when the
+task only implies the paths.
+For JavaScript and TypeScript reviews, `trace-contract` checks a boundary
+without editing it. Only declare `edit-code` when you can change the code.
+
+One guide covers versioned API
 documentation and compatibility checks. Two cover conditional reads and
 writes in Azure App Configuration for Python and TypeScript. Four cover Python
 settings, ordered transformations, Pydantic updates and FastAPI routes. To inspect why a partial

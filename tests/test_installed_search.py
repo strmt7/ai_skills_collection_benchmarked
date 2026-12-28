@@ -282,6 +282,74 @@ def test_procedure_requirements_do_not_equate_authoring_with_execution(name, rev
     assert all(f"`{label}`" in text for label in checks)
 
 
+@pytest.mark.parametrize(
+    ("name", "actions"),
+    [
+        (
+            "paired-api-regression",
+            {
+                "trace-dispatch": set(),
+                "test-dispatch": {"write-tests"},
+                "verify-dispatch": {"run-tests"},
+                "challenge-dispatch": {"run-tests", "run-mutations"},
+            },
+        ),
+        (
+            "coding-standards-current",
+            {
+                "trace-contract": set(),
+                "change-contract": {"edit-code"},
+                "test-contract": {"write-tests"},
+                "verify-contract": {"run-tests"},
+            },
+        ),
+    ],
+)
+def test_boundary_reviews_check_permissions_independently(tmp_path, library, name, actions):
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills" / name
+    rules = json.loads((root / "references/actions.json").read_bytes())
+    guide = (root / "SKILL.md").read_text(encoding="utf-8")
+    assert all(f"`{label}`" in guide for label in actions)
+    declare_actions(tmp_path, library, "alpha", rules)
+    entries = lookup.entries(library)
+    for count in range(len(lookup.ACTIONS) + 1):
+        for offered in itertools.combinations(sorted(lookup.ACTIONS), count):
+            available = set(offered)
+            allowed, _ = lookup.eligible(tmp_path, library, entries, available)
+            expected = sorted(
+                label for label, required in actions.items() if {"read-code", "read-tests"} | required <= available
+            )
+            assert allowed == ({"example-alpha": expected} if expected else {})
+
+
+@pytest.mark.parametrize(
+    ("name", "context", "decision"),
+    [
+        ("coding-standards-current", "TypeScript", "candidate"),
+        ("coding-standards-current", "JavaScript", "candidate"),
+        ("coding-standards-current", "Zod", "candidate"),
+        ("coding-standards-current", "Java", "no_topic"),
+        ("coding-standards-current", "TypeScriptish", "no_topic"),
+        ("paired-api-regression", "two implementations", "candidate"),
+        ("paired-api-regression", "feature flag", "candidate"),
+        ("paired-api-regression", "multiple backends", "candidate"),
+        ("paired-api-regression", "API parity", "candidate"),
+        ("paired-api-regression", "feature announcement", "no_topic"),
+        ("paired-api-regression", "single backend", "no_topic"),
+        ("paired-api-regression", "route map", "no_topic"),
+    ],
+)
+def test_boundary_recommendations_require_a_relevant_context(tmp_path, library, name, context, decision):
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills" / name
+    rules = json.loads((root / "references/actions.json").read_bytes())
+    declare_actions(tmp_path, library, "alpha", rules)
+    save(tmp_path, library)
+    result = lookup.search(
+        tmp_path, f"alpha {context}", exact=False, limit=1, can=["read-code", "read-tests"], recommend=True
+    )
+    assert result["decision"] == decision
+
+
 def test_existing_failure_repair_does_not_require_test_writes(tmp_path, library):
     """Check all independent combinations of the five relevant permissions."""
     actions = ("read-code", "read-tests", "edit-code", "run-tests", "write-tests")

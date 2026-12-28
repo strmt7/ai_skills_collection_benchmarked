@@ -22,6 +22,10 @@ StrictMode, cancellation, non-Error rejection, disabled refresh and unmount.
 
 [`result.json`](result.json) binds exact inputs, native output, compiler logs and
 process exit receipts. `native/` preserves failed checks, not just passes.
+The maintained module must also compile with `exactOptionalPropertyTypes`
+and `noUncheckedIndexedAccess`. This extra check has a separate process
+receipt and does not change the eight comparative contracts.
+
 CI runs `python benchmarks/component-controls/frontend/prepare.py --check` to
 check inputs, compiler exits, runtime versions, locked dependencies and the npm audit capture. A separate Windows job uses
 `run_native.py` to rerun Node and compare actual observations. Neither establishes

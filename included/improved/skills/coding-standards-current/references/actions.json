@@ -1,0 +1,28 @@
+{
+  "$topics": [
+    "javascript",
+    "typescript",
+    "zod",
+    "js",
+    "ts"
+  ],
+  "trace-contract": [
+    "read-code",
+    "read-tests"
+  ],
+  "change-contract": [
+    "read-code",
+    "read-tests",
+    "edit-code"
+  ],
+  "test-contract": [
+    "read-code",
+    "read-tests",
+    "write-tests"
+  ],
+  "verify-contract": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

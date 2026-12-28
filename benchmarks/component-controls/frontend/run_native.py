@@ -78,24 +78,41 @@ def main(argv: list[str] | None = None) -> int:
         or (output / "node-version.stdout.log").read_text().strip() != expected["environment"]["node_version"]
     ):
         raise SystemExit("Node runtime version differs from the recorded cohort")
+    required = set(json.loads((prepare.HERE / "contract.json").read_bytes())["requirements"])
     observations = {}
     errors = []
+    compiler = [
+        str(node),
+        str(dependency / "node_modules/typescript/bin/tsc"),
+        "--ignoreConfig",
+        "--module",
+        "NodeNext",
+        "--target",
+        "ES2022",
+        "--lib",
+        "ES2022,DOM",
+        "--types",
+        "react",
+        "--strict",
+    ]
+    # Keep the comparative study fixed. Check extra consumer settings separately.
+    strict = run(
+        "strict-options",
+        [
+            *compiler,
+            "--exactOptionalPropertyTypes",
+            "--noUncheckedIndexedAccess",
+            "--noEmit",
+            str(workspace / "maintained.mts"),
+        ],
+    )
+    if strict:
+        errors.append("Maintained examples failed the extra compiler checks")
     for arm in ("locked", "upstream", "maintained"):
         code = run(
             arm + "-compile",
             [
-                str(node),
-                str(dependency / "node_modules/typescript/bin/tsc"),
-                "--ignoreConfig",
-                "--module",
-                "NodeNext",
-                "--target",
-                "ES2022",
-                "--lib",
-                "ES2022,DOM",
-                "--types",
-                "react",
-                "--strict",
+                *compiler,
                 "--noEmitOnError",
                 "false",
                 "--outDir",
@@ -119,7 +136,8 @@ def main(argv: list[str] | None = None) -> int:
             continue
         observed = json.loads((output / (arm + "-controls.stdout.log")).read_text(encoding="utf-8"))
         observations[arm] = observed
-        if {row["id"]: row["passed"] for row in observed["results"]} != expected["arms"][arm]["results"]:
+        results = prepare.outcomes(observed, required)
+        if results is None or results != expected["arms"][arm]["results"]:
             errors.append(f"{arm}: component contract results changed")
     code = run(
         "lifecycle",

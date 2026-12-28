@@ -5,7 +5,7 @@ export function sorted<T extends { volume: number }>(items: readonly T[]): T[] {
 }
 
 export async function fetchData(url: string, signal?: AbortSignal): Promise<unknown> {
-  const response = await fetch(url, { signal });
+  const response = await fetch(url, signal === undefined ? {} : { signal });
   if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
   return response.json();
 }

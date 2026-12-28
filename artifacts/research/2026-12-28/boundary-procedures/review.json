@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "9da302d6a03a8f387ce70ef01a07bbbb933e20e9",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/boundary-procedures/README.md",
+      "sha256": "52761d87e27ab1742160b95f11f36d4c0296d10ab0a2813146e4886aea55de6c"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/boundary-procedures/requests.mjs",
+      "sha256": "7e9b8c9578053a0ddb95b53da6bd17a386d8f325233b556bf7e7ecad3500ce81"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/README.md",
+      "sha256": "5991e2cbe5ef89bcc1e583696cae57b19d02b5bd4e99ab979aa4115629460191"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/native/maintained-process.json",
+      "sha256": "7ff6e63d45d8f6d05046baa24561015b3304371cfc67e1950da021219d3d3996"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/prepare.py",
+      "sha256": "31a7a5a96f520b72be99c0206684c626a086e3921befeb29c5dfda834656700a"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/result.json",
+      "sha256": "a1060b54ed1acfd5db6c8ad634f3b2de03b3324cfff846d5a6ce1c8e3d29eea3"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/run_native.py",
+      "sha256": "c67bf877ddaead375875f840f3557396a1d077d483c9b10fcfcc302ffcbfa35a"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "ff51dbc7d0a8ca070d8c68a4ef4f092f95c83519781a8aacc397ac10ee0ff600"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md.json",
+      "sha256": "f9e874c593dcf980e1992e9f727828024f2f27da642fd4e35fde5f0a6c7c019c"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-claude-in-chrome-troubleshooting-skills-claude-in-chrome-troubleshooting-skill-md.json",
+      "sha256": "b1ef4e25d2f6749632d56a06de7393c5ada1cd95722328e9e96226d9f7337219"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md.json",
+      "sha256": "56fea3af1c2a74c3a96b4f17c1b1ff812dec128a498bd81764a5c244d2299d96"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "3d09e0c9bd1f0016ed6fcd1f36887821514ac45729d708b5adbd547ef3f09401"
+    },
+    {
+      "path": "included/improved/skills/coding-standards-current/SKILL.md",
+      "sha256": "8fae596aa63c12c9449939b503d5a7a804daf6cb0c8b15a5ef07e4609e14a3f3"
+    },
+    {
+      "path": "included/improved/skills/coding-standards-current/references/actions.json",
+      "sha256": "fc3db6781bd2fe4b9c781823c685a96208f3a3617c40b9eea46cbd875e8dc700"
+    },
+    {
+      "path": "included/improved/skills/coding-standards-current/references/contracts.ts",
+      "sha256": "f3bb7d9744db345f5ebf8f4aad443e701938474aee611618a7df42be109cd9d3"
+    },
+    {
+      "path": "included/improved/skills/paired-api-regression/SKILL.md",
+      "sha256": "1a627cf710b3138f033388870fabe2af80dc6d70cec38af7db3552f375ce1ca3"
+    },
+    {
+      "path": "included/improved/skills/paired-api-regression/examples/paired.test.mjs",
+      "sha256": "969a49d49c4a4a1bea360e608262d081731ce2f16d6730b2eb40d748d1e4ff4d"
+    },
+    {
+      "path": "included/improved/skills/paired-api-regression/references/actions.json",
+      "sha256": "b0c74e09a93136640d6d3e901a010087823fa518ee312bc27f3596c8205b1905"
+    },
+    {
+      "path": "tests/test_frontend_control_evidence.py",
+      "sha256": "cdd42c2dc776d42d78a0a6763f1878410df6d903c5bddcc0a94f5643da0ad5b8"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "c256fa8d00636977421e8fe9fb0a3f2165ade18d9a3985f741d3690f8d82d734"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Task discovery, procedures and native examples for paired API testing and JavaScript or TypeScript contracts. Development diagnostics only. No efficacy or release credit.",
+  "checks": [
+    "Verified both previous package inventories and retained the original licenses, provenance, source signatures and evaluation status. The coding standards overlay uses an earlier ECC revision than the catalog. No upstream source refresh. Renewed a ledger reference to the requalified frontend report without changing its research status.",
+    "Replayed the previous seven adapter tests, then added an unused selector that always chose the fixture. The seven passed again. The revised tests exercise the selector. Nine passed on Node 24.24.0 on Windows and Node 24.15.0 on Linux. Twelve separate broken copies each failed one or more tests. Restoring the source restored nine passes.",
+    "The original request example reproduced TS2379 and one runtime failure. The revised code passed the extra compiler checks and six runtime cases with TypeScript 7.1.2 and Zod 4.6.7. The additional checks are separate from the original eight comparative requirements.",
+    "Reproduced false acceptance of duplicate observations and numeric booleans. Rejected both in revised validation. One run of the earlier controller timed out after 30 seconds on the locked arm and cleaned up all owned processes. Kept the same budget. Two complete runs of the revised controller reproduced all three arms, compiler exits, strict options and lifecycle checks.",
+    "Checked both examples from all three package layouts. Verified every recorded file before and after the checks. Compared all 256 action sets with the previous library. Eligibility stayed identical for the other 128 guides. Two unrelated offers disappeared after requiring technical terms. Negation still triggered an offer and an implicit comparison was missed.",
+    "Replayed the previous 180 development inputs with their original four permissions and prompt handling. Four recommendations and 176 abstentions stayed the same. No independent relevance labels. Captures of the Node test and assertion documentation returned HTTP 403. Node behavior was checked by executing the examples.",
+    "Affected tests on Linux and Windows. Linux 1020 passed. Windows 1011 passed. Two POSIX-only tests skipped on Windows and passed on Linux. Windows ran first. After tightening validation, 465 affected Windows tests passed, including seven new checks also covered by the Linux suite. Ruff and compilation passed on the four edited Python modules. Mypy checked the two edited test modules for Python 3.11 through 3.14 on both targets."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html",
+      "native_result_sha256": "3e9ec164452989a40976cda8f28f05584b908de6d6f278f90800df0b8e4722f3"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.typescriptlang.org/tsconfig/exactOptionalPropertyTypes.html",
+      "native_result_sha256": "553ae3f311826dfafcec7c1e4acf4d67f82a623fd48f0a9376ba0ff9305fd7e6"
+    }
+  ],
+  "request_controls": {
+    "24": {
+      "before": {
+        "typecheck_exit": 2,
+        "failures": 1
+      },
+      "after": {
+        "typecheck_exit": 0,
+        "failures": 0
+      }
+    },
+    "26": {
+      "before": {
+        "typecheck_exit": 2,
+        "failures": 1
+      },
+      "after": {
+        "typecheck_exit": 0,
+        "failures": 0
+      }
+    }
+  },
+  "failed_cases_by_edit": {
+    "wrong selector": 5,
+    "missing field": 3,
+    "zero replaced": 1,
+    "empty store": 3,
+    "unexpected field": 3,
+    "wrong argument": 2,
+    "wrong status": 4,
+    "ignores returned data": 1,
+    "duplicate read": 3,
+    "unexpected fallback": 1,
+    "lost cause": 1,
+    "reads in fixture": 3
+  },
+  "discovery": {
+    "observation": {
+      "actions": [
+        "read-code",
+        "edit-code",
+        "read-tests",
+        "run-tests"
+      ],
+      "queries": 180,
+      "outcome_sha256": "1f6fd1d34c300049b7bcb35022c7c9719cdbeaf52f15717a63c37240e8a2dd14",
+      "first_choice": {
+        "python": {
+          "undeclared": 12,
+          "no_scope": 6,
+          "no_topic": 3,
+          "missing_actions": 3
+        },
+        "python-transfer": {
+          "no_scope": 2,
+          "undeclared": 19,
+          "candidate": 1,
+          "no_topic": 2
+        },
+        "bigcodebench": {
+          "undeclared": 21,
+          "no_scope": 4,
+          "no_topic": 3,
+          "candidate": 3,
+          "missing_actions": 1
+        },
+        "ifeval": {
+          "undeclared": 10,
+          "no_topic": 2
+        },
+        "ifeval-followup": {
+          "undeclared": 23,
+          "no_topic": 5
+        },
+        "aime25": {
+          "missing_actions": 8,
+          "undeclared": 21,
+          "no_scope": 1
+        },
+        "aime26": {
+          "undeclared": 16,
+          "no_topic": 2,
+          "missing_actions": 10,
+          "no_scope": 2
+        }
+      },
+      "available": {
+        "undeclared": 115,
+        "eligible": 11,
+        "missing_actions": 4
+      }
+    },
+    "transitions": {
+      "python": {
+        "abstained": 24
+      },
+      "python-transfer": {
+        "abstained": 23,
+        "same": 1
+      },
+      "bigcodebench": {
+        "abstained": 29,
+        "same": 3
+      },
+      "ifeval": {
+        "abstained": 12
+      },
+      "ifeval-followup": {
+        "abstained": 28
+      },
+      "aime25": {
+        "abstained": 30
+      },
+      "aime26": {
+        "abstained": 30
+      }
+    }
+  }
+}

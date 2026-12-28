@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+    "skill_dir_sha256": "a73e918ff2156a811e31dbf5630603222b75d337ffb2ffcd405bc9af94efed98",
+    "skill_file_sha256": "7ead464089964766aa2c9d58f4d84b63fc628f9a20f094f4d1a84134fb224985"
+  },
+  "base_phases_sha256": "1c9781bda916006302e9f8bc883c2bc7e95843bbf11802c7c534d3261b6bfd34",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/frontend-contracts/frontend-review.json",
+          "sha256": "b7e5e43f27280b5010636e9a8ede3ec9ee06c0d080e0394014726f3d649ff792"
+        },
+        {
+          "path": "docs/research-frontend-contracts.md",
+          "sha256": "9389d7623267a03031a0aaa5b66d27b5b61da55e64a58a1cd63104c6a0fdf266"
+        },
+        {
+          "path": "benchmarks/component-controls/frontend/result.json",
+          "sha256": "a1060b54ed1acfd5db6c8ad634f3b2de03b3324cfff846d5a6ce1c8e3d29eea3"
+        }
+      ],
+      "open_work": [
+        "See documented platform/framework and agent-trial qualification limits; reviewed instruction bodies are not runtime completion"
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "review_scope": "Complete instruction body and examples; source/version/platform and dependency contracts",
+          "sha256": "7ead464089964766aa2c9d58f4d84b63fc628f9a20f094f4d1a84134fb224985",
+          "status": "reviewed"
+        }
+      },
+      "status": "in_progress"
+    }
+  }
+}

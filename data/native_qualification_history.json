@@ -2496,6 +2496,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "included/improved/skills/coding-standards-current/SKILL.md",
         "included/improved/skills/nextjs-turbopack-cache/SKILL.md"
       ]
     },
@@ -3874,6 +3875,7 @@
         "data/improved_skills_manifest.json",
         "docs/skill-limitations.md",
         "included/improved/skills/paired-api-regression/SKILL.md",
+        "included/improved/skills/paired-api-regression/examples/paired.test.mjs",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
         "included/improved/skills/python-ordered-work/SKILL.md",
@@ -7163,6 +7165,7 @@
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
+        "included/improved/skills/paired-api-regression/SKILL.md",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
@@ -8252,7 +8255,11 @@
         "sha256": "9a69b0f64b6825a40c36cdbb1dbc724e75d1df91d417ba02da1b2a35370e83ec"
       },
       "superseded_sources": [
-        ".github/workflows/offline-validation.yml"
+        ".github/workflows/offline-validation.yml",
+        "benchmarks/component-controls/frontend/README.md",
+        "benchmarks/component-controls/frontend/prepare.py",
+        "benchmarks/component-controls/frontend/result.json",
+        "tests/test_frontend_control_evidence.py"
       ]
     },
     {
@@ -9225,6 +9232,7 @@
         "sha256": "d4c6bee7f972b19c485d9106138b2f1ad202fd22b7e30dae85c855b931247e44"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/installation.md",
         "tests/test_installed_search.py"
       ]
@@ -9236,6 +9244,16 @@
       },
       "superseded_sources": [
         "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/installed-task-batches/review.json",
+        "sha256": "046fe1208db74ed41870a1dc72705df57fb0d9913dd6843a3cfc07fd22a44ada"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_installed_search.py"
       ]
     }
   ]

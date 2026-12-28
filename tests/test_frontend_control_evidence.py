@@ -46,6 +46,64 @@ def test_stale_or_inflated_frontend_evidence_is_rejected(evidence, change):
     assert validate(result, bindings, root)
 
 
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("exit_code", 1),
+        ("exit_code", False),
+        ("active_processes_after_cleanup", 1),
+        ("active_processes_after_cleanup", False),
+        ("termination_reason", "timeout"),
+        ("windows_job", False),
+        ("kill_on_close", False),
+        ("real_interpreter_gated_before_site", False),
+        (None, None),
+    ],
+)
+def test_strict_options_require_a_real_clean_process_even_after_rehash(evidence, field, value):
+    validate, result, bindings, root = evidence
+    path = root / "native/maintained-process.json"
+    receipts = json.loads(path.read_bytes())
+    if field is None:
+        del receipts["strict-options"]
+    else:
+        receipts["strict-options"][field] = value
+    path.write_text(json.dumps(receipts), encoding="utf-8")
+    result["arms"]["maintained"]["process_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert "maintained: invalid process or cleanup evidence" in validate(result, bindings, root)
+
+
+@pytest.mark.parametrize("change", ["duplicate", "numeric", "bad_row", "unknown", "wrong_kind", "not_list"])
+def test_live_and_recorded_observations_require_one_boolean_for_each_contract(evidence, change):
+    validate, result, bindings, root = evidence
+    path = root / "native/maintained-controls.json"
+    data = json.loads(path.read_bytes())
+    rows = data["results"]
+    if change == "duplicate":
+        rows.append(rows[0])
+    elif change == "numeric":
+        rows[0]["passed"] = 1
+    elif change == "bad_row":
+        rows[0] = None
+    elif change == "unknown":
+        rows[0]["id"] = "other"
+    elif change == "wrong_kind":
+        data["measurement_kind"] = "model"
+    else:
+        data["results"] = {}
+    check = runpy.run_path(str(METHOD / "prepare.py"))["outcomes"]
+    assert check(data, set(result["arms"]["maintained"]["results"])) is None
+    path.write_text(json.dumps(data), encoding="utf-8")
+    result["arms"]["maintained"]["controls_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert any("every declared contract" in error for error in validate(result, bindings, root))
+
+
+def test_numeric_summary_must_not_stand_in_for_a_boolean(evidence):
+    validate, result, bindings, root = evidence
+    result["arms"]["maintained"]["results"]["sort-purity"] = 1
+    assert "maintained: summary differs from native observations" in validate(result, bindings, root)
+
+
 def test_repeated_contract_cannot_replace_an_omitted_failure(evidence):
     validate, result, bindings, root = evidence
     path = root / "native/locked-controls.json"

@@ -367,14 +367,15 @@
       "original_path": "included/improved/skills/coding-standards-current/provenance/original-SKILL.md",
       "original_raw_sha256": "f856f758c97fb62ddbfbd75d4570e03bf4ed04c258d13756fecdb313a04cc8d9",
       "overlay_path": "included/improved/skills/coding-standards-current",
-      "overlay_sha256": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc",
+      "overlay_sha256": "8fae596aa63c12c9449939b503d5a7a804daf6cb0c8b15a5ef07e4609e14a3f3",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
         "NOTICE.md": "cf54d7163f892f99af80d8dac86f1849d86362b2753ee8cb5c7b02dc27f07204",
-        "SKILL.md": "67c2be704ca38b8006899f97b9e008eab6db77b69f6def1fd6609d36d4487ffc",
+        "SKILL.md": "8fae596aa63c12c9449939b503d5a7a804daf6cb0c8b15a5ef07e4609e14a3f3",
         "provenance/original-SKILL.md": "f856f758c97fb62ddbfbd75d4570e03bf4ed04c258d13756fecdb313a04cc8d9",
         "provenance/original-agents/openai.yaml": "5661a2691330e2a64e41d2c38638809eeeafb44a62d3a5d434fdc234ad3bb235",
-        "references/contracts.ts": "12978d5c08eb4df70b36437932888741a58b7d4c041e2fd7ba46e83b6add260c"
+        "references/actions.json": "fc3db6781bd2fe4b9c781823c685a96208f3a3617c40b9eea46cbd875e8dc700",
+        "references/contracts.ts": "f3bb7d9744db345f5ebf8f4aad443e701938474aee611618a7df42be109cd9d3"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md",
@@ -876,12 +877,13 @@
       "original_path": "included/improved/skills/paired-api-regression/provenance/original-SKILL.md",
       "original_raw_sha256": "e29260b01cad5684547130558d5a15b07b4a77f781e73fcabfde7902aaa5d085",
       "overlay_path": "included/improved/skills/paired-api-regression",
-      "overlay_sha256": "6133f1ec5300b441a3410cad29db8a09f6fb6fb401ee714c1292ca90b18e31b6",
+      "overlay_sha256": "1a627cf710b3138f033388870fabe2af80dc6d70cec38af7db3552f375ce1ca3",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
-        "SKILL.md": "6133f1ec5300b441a3410cad29db8a09f6fb6fb401ee714c1292ca90b18e31b6",
-        "examples/paired.test.mjs": "ddf56d21b6751a7b85a7045f9faf60ae77433482ddae4a18398be9f226d894fa",
-        "provenance/original-SKILL.md": "e29260b01cad5684547130558d5a15b07b4a77f781e73fcabfde7902aaa5d085"
+        "SKILL.md": "1a627cf710b3138f033388870fabe2af80dc6d70cec38af7db3552f375ce1ca3",
+        "examples/paired.test.mjs": "969a49d49c4a4a1bea360e608262d081731ce2f16d6730b2eb40d748d1e4ff4d",
+        "provenance/original-SKILL.md": "e29260b01cad5684547130558d5a15b07b4a77f781e73fcabfde7902aaa5d085",
+        "references/actions.json": "b0c74e09a93136640d6d3e901a010087823fa518ee312bc27f3596c8205b1905"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md",

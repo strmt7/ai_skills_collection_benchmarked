@@ -1,0 +1,80 @@
+{
+  "$topics": [
+    [
+      "feature",
+      "flag"
+    ],
+    [
+      "feature",
+      "flags"
+    ],
+    [
+      "mock",
+      "real"
+    ],
+    [
+      "mock",
+      "live"
+    ],
+    [
+      "api",
+      "parity"
+    ],
+    [
+      "backend",
+      "parity"
+    ],
+    [
+      "route",
+      "parity"
+    ],
+    [
+      "api",
+      "routes"
+    ],
+    [
+      "two",
+      "backends"
+    ],
+    [
+      "two",
+      "implementations"
+    ],
+    [
+      "two",
+      "adapters"
+    ],
+    [
+      "multiple",
+      "backends"
+    ],
+    [
+      "multiple",
+      "implementations"
+    ],
+    [
+      "multiple",
+      "adapters"
+    ]
+  ],
+  "trace-dispatch": [
+    "read-code",
+    "read-tests"
+  ],
+  "test-dispatch": [
+    "read-code",
+    "read-tests",
+    "write-tests"
+  ],
+  "verify-dispatch": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ],
+  "challenge-dispatch": [
+    "read-code",
+    "read-tests",
+    "run-tests",
+    "run-mutations"
+  ]
+}
