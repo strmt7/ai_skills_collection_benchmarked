@@ -138,7 +138,7 @@ def test_checkout_search_files_match_current_package_pins():
         digest = hashlib.sha256((root / source).read_bytes()).hexdigest()
         assert digest == expected, f"Unqualified library program: {source}"
         current[installed] = {"sha256": digest, "git_blob": "0" * 40}
-    assert library.verify_search_program(current) is library.SearchVersion.REASONS
+    assert library.verify_search_program(current) is library.SearchVersion.PROMPT
 
 
 def test_library_accepts_complete_search_builds_only():
@@ -161,14 +161,17 @@ def test_library_accepts_complete_search_builds_only():
         (library._TOPICS_SEARCH, versions.TOPICS),
         (library._GROUPS_SEARCH, versions.GROUPS),
         (library._BATCH_SEARCH, versions.BATCH),
-        (current, versions.REASONS),
+        (library._REASONS_SEARCH, versions.REASONS),
+        (current, versions.PROMPT),
     ):
         files = {path: {"git_blob": "0" * 40, "sha256": digest} for path, digest in build.items()}
         assert library.verify_search_program(files) is expected
         router = library.directory([], search=expected)[library.ROUTER]
-        batches = (versions.BATCH, versions.REASONS)
+        reasons = (versions.REASONS, versions.PROMPT)
+        batches = (versions.BATCH, *reasons)
         groups = (versions.GROUPS, *batches)
-        assert ("unavailable_reason" in library.search_help(expected, None)) is (expected is versions.REASONS)
+        assert ("unavailable_reason" in library.search_help(expected, None)) is (expected in reasons)
+        assert ("--can read-prompt" in library.search_help(expected, None)) is (expected is versions.PROMPT)
         topics = (versions.TOPICS, *groups)
         recommendations = (versions.RECOMMEND, *topics)
         actions = (versions.ACTIONS, *recommendations)

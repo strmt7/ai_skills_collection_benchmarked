@@ -43,7 +43,7 @@
         },
         {
           "path": "included/improved/skills/python-ordered-work/SKILL.md",
-          "sha256": "cf6f70557b3e6d4276ef639b370d75cc92b30d0c371dd2ed38d2f15f1ded03e7"
+          "sha256": "5234a79a68ed80292aeb9a7f10c05877f1ae3fe49659c9fc56745e5539372e87"
         },
         {
           "path": "included/improved/skills/python-ordered-work/examples/run_lengths.py",
@@ -55,7 +55,7 @@
         },
         {
           "path": "included/improved/skills/python-ordered-work/references/actions.json",
-          "sha256": "5729dd9661a35878654b773c71048326d5a8d41c76b0bc60324db6e8f79bd9b2"
+          "sha256": "0d9fe44a929285d3399197ab2bfab17f235dfc73233d24b821aee5d662593b62"
         },
         {
           "path": "included/improved/skills/python-ordered-work/references/ordered-streams.md",

@@ -84,6 +84,17 @@ on independent tasks. All six changes occurred with the guided request
 first. Each order used different tasks. Check order effects before
 attributing gains to the text.
 
+### What if the agent has only the function description?
+
+The [repeat study](../artifacts/research/2026-12-28/python-order-results/README.md)
+delivered the earlier guide explicitly. Its single MBPP+ win disappeared
+when the order changed. The new guide now declares a procedure requiring
+only the supplied text. In a separate [library replay](../artifacts/research/2026-12-28/prompt-procedure/README.md),
+the installed command offered it for 2 of 48 complete Python requests and
+none of the 48 bare descriptions. This shows why forced delivery and
+normal discovery need separate measurements. Repeating the tasks or
+dropping the abstentions would overstate the evidence available.
+
 ### Did every gain occur when the guide went first?
 
 No. In the [scheduled order breakdown](muse-order.md), the only MBPP+

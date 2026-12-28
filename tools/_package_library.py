@@ -42,7 +42,7 @@ _PHRASE_RANKER = "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "befae2dcca3d426d600b20aedaf144490ddeaf0200063b877f012d4314045778",
+        "69e6b26ce367e3d55c5b8f3c02cd91632d9a69e619ca33884e09f8afa8c88dea",
     ),
     "tools/_package_ranking.py": ("library/find/_package_ranking.py", _PHRASE_RANKER),
 }
@@ -53,6 +53,7 @@ def _phrase_build(launcher: str) -> dict[str, str]:
     return {"library/find/__main__.py": launcher, "library/find/_package_ranking.py": _PHRASE_RANKER}
 
 
+_REASONS_SEARCH = _phrase_build("befae2dcca3d426d600b20aedaf144490ddeaf0200063b877f012d4314045778")
 _BATCH_SEARCH = _phrase_build("d315d0b3bf5b6bc600e60ab3b3c56a5e16935591d457ff13d72bf59ed070181d")
 _GROUPS_SEARCH = _phrase_build("7e0f299c3411277804b044b8b8d27472d854377e4b1e30ab2ea663aafa701174")
 _TOPICS_SEARCH = _phrase_build("baf1abe9391cb5b4ef18d45dea19ba1f5f9659797ad9c7bb99cc73cfcb249676")
@@ -100,10 +101,12 @@ class SearchVersion(Enum):
     GROUPS = "groups"
     BATCH = "batch"
     REASONS = "reasons"
+    PROMPT = "prompt"
 
 
 # Each historical pair reconstructs its own help even after new flags ship.
 _PREVIOUS_BUILDS = (
+    (_REASONS_SEARCH, SearchVersion.REASONS),
     (_BATCH_SEARCH, SearchVersion.BATCH),
     (_GROUPS_SEARCH, SearchVersion.GROUPS),
     (_TOPICS_SEARCH, SearchVersion.TOPICS),
@@ -131,7 +134,7 @@ def verify_search_program(files: dict[str, Any]) -> SearchVersion:
             raise ValueError(f"Package library search program differs: {path}")
         observed[path] = record.get("sha256")
     if observed == current:
-        return SearchVersion.REASONS
+        return SearchVersion.PROMPT
     for build, version in _PREVIOUS_BUILDS:
         if observed == build:
             return version
@@ -438,6 +441,13 @@ Only `candidate` returns a guide. Use `--details` or `--explain` for more
 context. For a list, paging or other filters, omit `--recommend`.
 """
 
+PROMPT_HELP = """
+Use `--can read-prompt` when the supplied text contains the task contract.
+For example, try `--task "Python sequence with duplicate values" --can read-prompt --recommend`.
+This action covers reasoning from the request alone. It implies no project
+access, file changes or execution. Inspect the suggested procedure before use.
+"""
+
 REASONS_HELP = """
 With `--recommend --explain`, an unavailable result includes
 `unavailable_reason` for the top guide. It has no procedure declaration
@@ -544,6 +554,7 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
         SearchVersion.GROUPS: groups,
         SearchVersion.BATCH: groups + BATCH_HELP,
         SearchVersion.REASONS: groups + BATCH_HELP + REASONS_HELP,
+        SearchVersion.PROMPT: groups + BATCH_HELP + REASONS_HELP + PROMPT_HELP,
     }[search]
 
 
@@ -571,7 +582,7 @@ def directory(
     skills: list[dict[str, Any]],
     *,
     version: int = ROUTING_VERSION,
-    search: SearchVersion = SearchVersion.REASONS,
+    search: SearchVersion = SearchVersion.PROMPT,
     legacy: LegacyRouter | None = None,
 ) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
@@ -629,6 +640,7 @@ def directory(
             SearchVersion.GROUPS: RECOMMEND_INSTRUCTIONS,
             SearchVersion.BATCH: BATCH_INSTRUCTIONS,
             SearchVersion.REASONS: BATCH_INSTRUCTIONS,
+            SearchVersion.PROMPT: BATCH_INSTRUCTIONS,
         }[search]
         files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else instructions).encode()
         files.update(_name_index(pages))

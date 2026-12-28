@@ -219,6 +219,7 @@ def check_compatibility(raw: bytes, row: dict[str, Any], *, original: bool) -> N
 
 ACTIONS = frozenset(
     {
+        "read-prompt",
         "read-code",
         "search-code",
         "edit-code",

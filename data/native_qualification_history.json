@@ -9198,10 +9198,13 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/installation.md",
         "docs/skill-effectiveness.md",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/python-ordered-work/references/actions.json",
         "tests/test_installed_search.py",
         "tests/test_muse_scorecard.py",
         "tools/muse_bigcodebench.py",
@@ -9276,6 +9279,7 @@
         "sha256": "d3d4743a43723fcf8ade76516c81073282f70308a58aa0a7b0203d3594ab0b72"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/installation.md",
         "tests/test_installed_search.py"
       ]
@@ -9286,7 +9290,14 @@
         "sha256": "a49da25c2b55cc388fc7b5e204de837b238b8828354369e8d223b91c73918982"
       },
       "superseded_sources": [
-        "docs/improvement-plan.md"
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     },
     {
@@ -9306,7 +9317,8 @@
       },
       "superseded_sources": [
         "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "docs/skill-effectiveness.md"
       ]
     },
     {
@@ -9325,6 +9337,15 @@
       },
       "superseded_sources": [
         "data/development_plan.json",
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/python-order-results/review.json",
+        "sha256": "f34cf7289b5723d834c7dd5edf49298f0b9d3dee07d63c64b811b84f8ac09099"
+      },
+      "superseded_sources": [
         "docs/development-status.md"
       ]
     }

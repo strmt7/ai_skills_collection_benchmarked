@@ -5734,11 +5734,8 @@
       },
       "sources": [
         "artifacts/research/2026-12-28/ordered-transformations/README.md",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
-        "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/python-ordered-work/examples/run_lengths.py",
-        "included/improved/skills/python-ordered-work/references/actions.json",
         "tests/test_muse_bigcodebench.py",
         "tests/test_skill_contract_examples.py",
         "tools/_muse_pair.py"
@@ -5869,7 +5866,6 @@
         "benchmarks/component-controls/frontend/prepare.py",
         "benchmarks/component-controls/frontend/result.json",
         "benchmarks/component-controls/frontend/run_native.py",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-claude-in-chrome-troubleshooting-skills-claude-in-chrome-troubleshooting-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md.json",
@@ -5889,18 +5885,11 @@
         "sha256": "a49da25c2b55cc388fc7b5e204de837b238b8828354369e8d223b91c73918982"
       },
       "sources": [
-        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "artifacts/research/2026-12-28/sparse-retrieval/README.md",
         "artifacts/research/2026-12-28/sparse-retrieval/hits.tsv",
         "artifacts/research/2026-12-28/sparse-retrieval/library.py",
         "artifacts/research/2026-12-28/sparse-retrieval/study.md",
-        "artifacts/research/2026-12-28/sparse-retrieval/verify.py",
-        "docs/installation.md",
-        "tests/test_installed_search.py",
-        "tests/test_package_ranking.py",
-        "tests/test_package_skills.py",
-        "tools/_installed_search.py",
-        "tools/_package_library.py"
+        "artifacts/research/2026-12-28/sparse-retrieval/verify.py"
       ]
     },
     {
@@ -5913,7 +5902,6 @@
         "artifacts/research/2026-12-28/muse-request-order/README.md",
         "artifacts/research/2026-12-28/muse-request-order/verify.py",
         "docs/muse-order.md",
-        "docs/skill-effectiveness.md",
         "tests/test_muse_scorecard.py",
         "tools/muse_scorecard.py"
       ]
@@ -5955,12 +5943,34 @@
         "artifacts/research/2026-12-28/python-order-results/comparison.svg",
         "artifacts/research/2026-12-28/python-order-results/measurements.csv",
         "data/development_plan.json",
-        "docs/development-status.md",
         "docs/improvement-plan.md",
         "tests/test_report_muse_python_order.py",
         "tools/report_muse_python_order.py"
       ]
+    },
+    {
+      "id": "prompt-procedure",
+      "review": {
+        "path": "artifacts/research/2026-12-28/prompt-procedure/review.json",
+        "sha256": "a6f14d0895bd83d749a16bbfb57b4423c8a8ba2a9f6b3f8d581a5de1442375e0"
+      },
+      "sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "artifacts/research/2026-12-28/prompt-procedure/README.md",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "docs/skill-effectiveness.md",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/python-ordered-work/references/actions.json",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
+      ]
     }
   ],
-  "history_sha256": "a19e43c38166a4d8251f9f6d1c9187a41fca4af5b43a1db69b3e9fa30891c290"
+  "history_sha256": "70d8700b48b39a694a386769f95adf3a64ace95f8119e68f91fb135bf87c9b3f"
 }

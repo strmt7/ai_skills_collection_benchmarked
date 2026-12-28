@@ -1840,6 +1840,7 @@ def test_action_search_in_verified_installation(published_source, tmp_path, manu
         (library_layout._TOPICS_SEARCH, library_layout.RECOMMEND_INSTRUCTIONS, "combination of words"),
         (library_layout._GROUPS_SEARCH, library_layout.RECOMMEND_INSTRUCTIONS, "--also"),
         (library_layout._BATCH_SEARCH, library_layout.BATCH_INSTRUCTIONS, "unavailable_reason"),
+        (library_layout._REASONS_SEARCH, library_layout.BATCH_INSTRUCTIONS, "--can read-prompt"),
     ],
 )
 def test_previous_library_retains_its_search_instructions(

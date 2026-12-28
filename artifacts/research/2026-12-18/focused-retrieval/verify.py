@@ -143,6 +143,7 @@ def verify():
         "7e0f299c3411277804b044b8b8d27472d854377e4b1e30ab2ea663aafa701174",
         "d315d0b3bf5b6bc600e60ab3b3c56a5e16935591d457ff13d72bf59ed070181d",
         "befae2dcca3d426d600b20aedaf144490ddeaf0200063b877f012d4314045778",
+        "69e6b26ce367e3d55c5b8f3c02cd91632d9a69e619ca33884e09f8afa8c88dea",
     }
     require(result["files"].pop(launcher) in builds, "Unverified search launcher")
     require(json.dumps(result, sort_keys=True) == json.dumps(expected, sort_keys=True), "Retrieval evidence changed")

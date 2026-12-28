@@ -422,6 +422,7 @@ python -I -B library/find --task "trace a caller before adding a helper" --can r
 
 | Action | What to check |
 |---|---|
+| `read-prompt` | Reason from the supplied task and examples. No file or tool access is implied. |
 | `read-code`, `search-code` | Read project code, or request additional source lookups, respectively. Fixed excerpts alone do not provide search. |
 | `edit-code`, `write-tests` | The task permits changing production code or supplying tests, respectively. |
 | `read-tests` | Inspect ordinary project tests, fixtures and configuration. |
@@ -431,6 +432,18 @@ Read the returned `procedures` and check the wrapper's `compatibility`
 before the relevant decision. A test author may be able to supply a
 regression test without running it. Only report execution when observed.
 These flags neither inspect your host nor grant access.
+
+If the request supplies a Python function description without a checkout, try
+
+```sh
+python -I -B library/find --task "Python sequence with duplicate values" --can read-prompt --recommend
+```
+
+The [Python guide](../included/improved/skills/python-ordered-work/SKILL.md)
+can suggest `reason-from-spec`. Trace the contract using the supplied
+examples. Reading a prompt does not authorize reading project files.
+Older installations may lack this action. Check `library/find --help`
+and browse the installed descriptions if necessary.
 
 If you can change production code but must keep tests intact, try
 

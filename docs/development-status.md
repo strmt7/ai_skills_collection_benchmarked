@@ -128,7 +128,11 @@ the guided MBPP+ score stayed at 9/12 while the baseline changed
 from 8/12 to 9/12. HumanEval+ tied in both orders. The study
 rebuilds the [pinned guide](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/1a775a53cca98aad1520cf370e5a2e2a6c0d44fd/included/improved/skills/python-ordered-work/SKILL.md).
 The [revised guide](../artifacts/research/2026-12-28/ordered-transformations/README.md)
-has package checks only. Test its effect and discovery separately.
+now supports [reasoning from the supplied request](../artifacts/research/2026-12-28/prompt-procedure/README.md)
+without project access. Offline search offered the guide on 2 of 48
+previously used full Python requests. Freeze the next sample independently
+of search results. Compare explicit delivery with the baseline and record
+discovery separately on the same task inputs. This revision has no Muse scores.
 
 The [BigCodeBench follow-up](../artifacts/research/2026-12-28/muse-library-results/README.md)
 used the earlier guide. Muse improved on five tasks, regressed on one

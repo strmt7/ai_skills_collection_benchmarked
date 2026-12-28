@@ -11,11 +11,20 @@ metadata:
 
 # Python transformations
 
-Start from the signature and the required result. What does one output represent? If you only have a function description, use it and its examples. Do the checks privately and return the requested format. With a checkout, trace a caller and the closest test before editing.
+## Work from supplied text (`reason-from-spec`)
+
+When the request gives a signature and examples, identify what one output
+represents. Trace a small input by hand. Change one value or its position
+and predict which outputs must change and which must stay fixed. Compare
+that prediction with your implementation, including its return type.
+Use the stated rule to settle ambiguities. If two interpretations still
+fit and lead to different answers, ask for the deciding case when possible.
+Return the requested format. A manual trace cannot establish that tests ran.
 
 ## Trace the contract (`trace-transformation`)
 
-Pick the smallest input that distinguishes plausible interpretations. For
+Trace a caller and the closest test before editing. Pick the smallest
+input that distinguishes plausible interpretations. For
 `[a, a, b, a]`, one result per occurrence gives four results, consecutive
 runs give three and global groups give two. Check what happens to order,
 multiplicity and the input itself. Follow the stated rule even if the

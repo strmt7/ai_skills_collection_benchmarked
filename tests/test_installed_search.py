@@ -275,11 +275,14 @@ def test_procedure_requirements_do_not_equate_authoring_with_execution(name, rev
     assert json.loads(raw)["$topics"]
     checks = lookup.procedures(raw)
     inspect = {"read-code", "read-tests"}
-    assert {label: set(needs) for label, needs in checks.items()} == {
+    expected = {
         review: inspect,
         write: inspect | {"write-tests"},
         verify: inspect | {"run-tests"},
     }
+    if name == "python-ordered-work":
+        expected["reason-from-spec"] = {"read-prompt"}
+    assert {label: set(needs) for label, needs in checks.items()} == expected
     text = (root / "SKILL.md").read_text(encoding="utf-8")
     assert all(f"`{label}`" in text for label in checks)
 
@@ -350,6 +353,40 @@ def test_boundary_recommendations_require_a_relevant_context(tmp_path, library, 
         tmp_path, f"alpha {context}", exact=False, limit=1, can=["read-code", "read-tests"], recommend=True
     )
     assert result["decision"] == decision
+
+
+def test_supplied_contract_is_independent_of_repository_actions(tmp_path, library):
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills/python-ordered-work"
+    declaration = json.loads((root / "references/actions.json").read_bytes())
+    declare_actions(tmp_path, library, "alpha", declaration)
+    save(tmp_path, library)
+    rows = lookup.entries(library)
+    flags = ["read-prompt", "read-code", "read-tests", "write-tests", "run-tests"]
+    for enabled in itertools.product((False, True), repeat=len(flags)):
+        prompt, code, tests, write, run = enabled
+        available = {name for name, active in zip(flags, enabled, strict=True) if active}
+        allowed, _ = lookup.eligible(tmp_path, library, rows, available)
+        expected = ["reason-from-spec"] if prompt else []
+        if code and tests:
+            expected.append("trace-transformation")
+            if write:
+                expected.append("test-transformation")
+            if run:
+                expected.append("verify-transformation")
+        assert allowed.get("example-alpha", []) == sorted(expected)
+
+    result = lookup.search(
+        tmp_path,
+        "alpha Python sequence",
+        exact=False,
+        limit=1,
+        can=["read-prompt"],
+        recommend=True,
+        also=("alpha JavaScript sequence",),
+    )
+    accepted, other = result["pages"]
+    assert accepted["matches"][0]["procedures"] == ["reason-from-spec"]
+    assert other["decision"] == "no_topic" and other["matches"] == []
 
 
 def test_existing_failure_repair_does_not_require_test_writes(tmp_path, library):

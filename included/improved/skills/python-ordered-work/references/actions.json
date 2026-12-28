@@ -3,6 +3,9 @@
     "python",
     "itertools"
   ],
+  "reason-from-spec": [
+    "read-prompt"
+  ],
   "trace-transformation": [
     "read-code",
     "read-tests"

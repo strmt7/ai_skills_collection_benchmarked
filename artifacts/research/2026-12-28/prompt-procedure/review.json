@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "a0e509d6d9327e04774f7b335ccc814228dd7982",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "374d723dcb4ab7dd32c1094bee5d9baf1998cf06117c3fb98998b0eff973743e"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/prompt-procedure/README.md",
+      "sha256": "7cb502b4ac5ff2b4ac8e9bbf97ffc4a77f2c64d78681eddb7eda619fae2ee607"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "3af1d780230f16bcafab89db966d1f925b4c1c60b1709abfc665a4dec4bbc503"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+      "sha256": "dae5bbc0858f93d53f2ca5b5d0c462814369c27349a9c145525f95b2978a8ece"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "76766212722aca6d9d4bbe6ccc476bac0a64df695775b229d7c5049ac681ff9f"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "1a9a7106fa63772541bdc257df1b4ebea43aaa10750f0931ab223728c718a29f"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "ac7a295ac63a42b078d2e9286a058357be120417c5c5c9f12fadd659b8ca1cfb"
+    },
+    {
+      "path": "included/improved/skills/python-ordered-work/SKILL.md",
+      "sha256": "5234a79a68ed80292aeb9a7f10c05877f1ae3fe49659c9fc56745e5539372e87"
+    },
+    {
+      "path": "included/improved/skills/python-ordered-work/references/actions.json",
+      "sha256": "0d9fe44a929285d3399197ab2bfab17f235dfc73233d24b821aee5d662593b62"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "222b07d83d5091a4785a586fded14922c5e506d4e3b01d1454e27c8286412701"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "fbe7c6616679d839187b9140d92445f93acca8ed7cf8dffd480c5451f3339c3c"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "6ae9932884fbe1bae5e09e538dd22ca615a7a1259db6a1ba722c9b66b459b372"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "69e6b26ce367e3d55c5b8f3c02cd91632d9a69e619ca33884e09f8afa8c88dea"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "c776fd7a8cf28a64366a62dd54983d20155970576b0af6e3be71baa0c4d68b2e"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Discovery from supplied text. No model evaluation or confirmation credit.",
+  "checks": [
+    "Exercised all 512 combinations of nine capabilities on the Python declaration. Direct, inline and library installations included the reviewed guide, the same seven package files and the expected 127-case example outcome.",
+    "Replayed 152 earlier requests, 48 complete Python requests and 12 local interface checks. The four-action decisions, selected IDs and procedures matched the previous build. Replayed all 212 with only read-prompt. The standalone installed command agreed with in-process results in both profiles. Independently ran the documented reproduction.",
+    "The permission test failed before implementation. The first affected Windows run rejected the unrecognized launcher. Replayed all 8,192 external SkillRet training requests on 10,123 skill records before registering the new launcher checksum. The complete default and focused outcome table remained byte-identical. Prior build support, original scores and rejection of unknown launchers remain in force.",
+    "Affected tests on Linux and Windows. Linux 1080 passed. Windows 1078 passed. Two POSIX-only tests skipped on Windows and passed on Linux. Ruff lint and formatting passed. Compiled all five tool and test modules and checked them with Mypy for Python 3.11 through 3.14 on both targets."
+  ],
+  "rank_replay": {
+    "requests": 8192,
+    "skills": 10123,
+    "hits_sha256": "2538ad393715673c7719aef0b46eb74f898b696d079153b8991aa0999759c1cd",
+    "launcher_sha256": "69e6b26ce367e3d55c5b8f3c02cd91632d9a69e619ca33884e09f8afa8c88dea"
+  },
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2605.05726",
+      "native_result_sha256": "fe7bc8c5119375018a70d9a5e9ef88956fa8d23533f9ddf1459b2c505e5e3f41"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2305.01210",
+      "native_result_sha256": "fba7f5617a8c60ef79a856a117905fb1f5b416fe8aad13b91a2c40653a13000e"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2411.00640",
+      "native_result_sha256": "86165a782d66f61f28f7b8df87ababc41c6959304857ba2c54b7aa18cc332a79"
+    }
+  ],
+  "lookup": {
+    "prior_library_manifest_sha256": "8882a598d3d64c1fa23e738806187fc11c8312eff6a8219a2b82217fb3b0f4d2",
+    "layouts": {
+      "direct": {
+        "skills": 130,
+        "files": 867,
+        "manifest_sha256": "e49da015761777e9eebdf1b9e92acc79e85a16881cd9660d907f85799f1520d2"
+      },
+      "inline": {
+        "skills": 130,
+        "files": 867,
+        "manifest_sha256": "3e0a5a891109cce12ef46c02ab7d982fa0f2bb3a2a03cc3b9fba3239ac8956c3"
+      },
+      "library": {
+        "skills": 130,
+        "files": 902,
+        "manifest_sha256": "33fe047133514870465c87b7e25fc1221ce8258396f6f2f1cbc953a9e5647057"
+      }
+    },
+    "profiles": {
+      "repository": {
+        "first_152_offers": 2,
+        "complete_python_offers": 4,
+        "local_control_offers": 6
+      },
+      "prompt": {
+        "first_152_offers": 0,
+        "complete_python_offers": 2,
+        "local_control_offers": 4
+      }
+    }
+  }
+}
