@@ -53,7 +53,8 @@ It gained three passes on NumPy or pandas tasks and one net pass on
 other libraries. All six changes occurred when the guide came first.
 Order and task differences remain confounded. Validation is pending.
 The [reverse-order check](#repeat-bigcodebench-in-the-opposite-order)
-keeps the original 32 tasks in development.
+keeps the original 32 tasks in development. The [repeat stopped](../artifacts/research/2026-12-28/library-order-interruption/README.md)
+during request 36. No answers from it were graded.
 
 ![Library tasks with and without the guide](../artifacts/research/2026-12-28/muse-library-results/comparison.svg)
 
@@ -503,6 +504,10 @@ families, sample exclusions and expected completion before choosing a size.
 ## Offline replay
 
 ### Repeat BigCodeBench in the opposite order
+
+The recorded comparison [ended without a score](../artifacts/research/2026-12-28/library-order-interruption/README.md).
+The commands below describe the original protocol. Use the interruption
+check for that run. Never resume it or grade a subset.
 
 Use the [order protocol](../benchmarks/agent-effectiveness/development/muse-library-functions/order.md)
 with the [original assets and controls](../artifacts/research/2026-12-28/muse-library-functions/README.md).

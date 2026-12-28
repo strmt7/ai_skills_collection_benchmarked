@@ -9087,6 +9087,7 @@
         "docs/development-status.md",
         "docs/muse-benchmarks.md",
         "docs/skill-effectiveness.md",
+        "tests/test_audit_muse_isolation.py",
         "tests/test_check_muse_exposure.py",
         "tests/test_development_plan_report.py",
         "tests/test_muse_evalplus.py",
@@ -9198,7 +9199,19 @@
         "sha256": "240245ef7dad82f016454475367a4e60c724c20032da835629de54b9e79b5512"
       },
       "superseded_sources": [
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/library-request-order/review.json",
+        "sha256": "f35fddb41435c6a6b20ffecf64c1ddcbb6f1a156c121e22720a3d30a2f6ba74f"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md",
+        "tools/audit_muse_isolation.py"
       ]
     }
   ]

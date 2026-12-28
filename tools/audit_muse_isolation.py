@@ -104,10 +104,11 @@ def identifier(value: Any) -> str:
     return value
 
 
-def verify_run(responses: Path, records: list[dict[str, Any]]) -> str:
+def verify_run(responses: Path, records: list[dict[str, Any]], *, pending: bytes | None = None) -> str:
     """Bind the control and all completions to one serial run, including failed-attempt detection."""
     for kind in ("attempt", "meta", "response"):
-        expected = {f"{i:03}.{kind}.json" for i in range(len(records))}
+        size = len(records) + int(kind == "attempt" and pending is not None)
+        expected = {f"{i:03}.{kind}.json" for i in range(size)}
         if {path.name for path in responses.glob(f"*.{kind}.json")} != expected:
             raise ValueError("Unexpected record inventory")
     if any(responses.glob("*.retry")):
@@ -127,6 +128,25 @@ def verify_run(responses: Path, records: list[dict[str, Any]]) -> str:
         if type(elapsed) is not int or not 0 <= elapsed <= 900000:
             raise ValueError("Invalid request duration")
         previous_end = end
+    if pending is not None:
+        attempt = read_metadata(responses / f"{len(records):03}.attempt.json")
+        start = datetime.fromisoformat(attempt["start"])
+        expected_attempt = dict(
+            run_id=run_id,
+            position=len(records),
+            start=attempt["start"],
+            plan_sha256=records[0]["plan_sha256"],
+            profile_revision=records[0]["profile_revision"],
+            request_sha256=sha256(pending),
+        )
+        if (
+            encode(attempt) != encode(expected_attempt)
+            or start.tzinfo is None
+            or previous_end is None
+            or start < previous_end
+        ):
+            raise ValueError("Invalid unanswered attempt")
+        return sha256(encode({"completed": records, "unanswered": attempt}))
     # Each record includes the original request, response and plan hashes.
     return sha256(encode(records))
 
@@ -163,8 +183,14 @@ def grade_aime26(
 def verify_responses(
     study: str, assets: Path, directory: Path, responses: Path, *, score: bool = False
 ) -> tuple[dict[str, Any], dict[int, str]]:
-    """Return aggregate diagnostics and the hashes of the exact audited responses for offline grading."""
-    if score and study != "aime26":
+    """Only complete studies can return response hashes for offline grading."""
+    return _inspect(study, assets, directory, responses, score=score, interrupted=False)
+
+
+def _inspect(
+    study: str, assets: Path, directory: Path, responses: Path, *, score: bool, interrupted: bool
+) -> tuple[dict[str, Any], dict[int, str]]:
+    if score and (study != "aime26" or interrupted):
         raise ValueError("Scoring requires the 2026 run records")
     plan = strict_json(pinned(directory / "plan.json", PLANS[study]))
     requests = messages(study, plan, assets)
@@ -181,7 +207,11 @@ def verify_responses(
     records = [start_meta]
     replies: dict[int, bytes] = {}
     digests: dict[int, str] = {}
-    for i, raw, meta in bound_records(directory, responses, plan, requests):
+    if interrupted and not serial:
+        raise ValueError("Interruption checks require a serial run")
+    for i, raw, meta in bound_records(directory, responses, plan, requests, allow_missing=interrupted):
+        if i != len(digests) + 1:
+            raise ValueError("Missing earlier completion")
         completion(raw)
         response = strict_json(raw)
         identity = identifier(response["id"])
@@ -218,6 +248,26 @@ def verify_responses(
         "after_other_condition": switches,
         "server_reset_verified": False,
     }
+    if interrupted:
+        completed = len(digests)
+        if completed == len(requests):
+            raise ValueError("No outstanding request")
+        digest = verify_run(responses, records, pending=requests[completed])
+        return dict(
+            scope="unanswered_attempt",
+            study=study,
+            complete=False,
+            scorable=False,
+            plan_sha256=PLANS[study],
+            messages_sha256=EXPECTED[study],
+            assigned=len(requests),
+            completed=completed,
+            unanswered_position=completed + 1,
+            unattempted=len(requests) - completed - 1,
+            complete_pairs=completed // 2,
+            prefix_sha256=digest,
+            server_reset_verified=False,
+        ), {}
     if serial:
         digest = verify_run(responses, records)
         result["records_sha256"] = digest
@@ -237,6 +287,11 @@ def build_parser() -> argparse.ArgumentParser:
     for arg in ("assets", "directory", "responses"):
         parser.add_argument("--" + arg, required=True, type=Path)
     parser.add_argument("--json", action="store_true", help="Include aggregate cache counters")
+    parser.add_argument(
+        "--interrupted",
+        action="store_true",
+        help="With --json, check a serial prefix and one unanswered attempt without scoring",
+    )
     parser.add_argument("--score", action="store_true", help="With --json, score the same audited AIME 2026 replies")
     return parser
 
@@ -244,9 +299,14 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        if args.score and not args.json:
-            raise ValueError("Scoring requires JSON output")
-        result = audit(args.study, args.assets, args.directory, args.responses, score=args.score)
+        if (args.interrupted or args.score) and not args.json:
+            raise ValueError("This operation requires JSON output")
+        if args.interrupted:
+            result, _ = _inspect(
+                args.study, args.assets, args.directory, args.responses, score=args.score, interrupted=True
+            )
+        else:
+            result = audit(args.study, args.assets, args.directory, args.responses, score=args.score)
     except (*REPORT_ERRORS, RuntimeError, subprocess.SubprocessError):
         print(json.dumps({"ok": False}) if args.json else "Request audit failed or evidence incomplete.")
         return 1

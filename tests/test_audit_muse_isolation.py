@@ -122,8 +122,8 @@ def test_audit_uses_the_bound_metadata_snapshot(
 ) -> None:
     original = paired.bound_records
 
-    def records(*args: Any) -> Iterator[tuple[int, bytes, dict[str, Any]]]:
-        for n, raw, meta in original(*args):
+    def records(*args: Any, **kwargs: Any) -> Iterator[tuple[int, bytes, dict[str, Any]]]:
+        for n, raw, meta in original(*args, **kwargs):
             (tmp_path / f"{n:03}.meta.json").write_bytes(b"replaced")
             yield n, raw, meta
 
@@ -192,10 +192,7 @@ def test_failed_control_is_private(
     assert json.loads(capsys.readouterr().out) == {"ok": False}
 
 
-@pytest.mark.parametrize("change", ["retry", "overlap", "changed", "extra", "missing"])
-def test_transfer_requires_one_ordered_uninterrupted_run(
-    study: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch, change: str
-) -> None:
+def serial_study(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     key = "python-transfer"
     monkeypatch.setitem(audit.EXPECTED, key, audit.EXPECTED["python"])
     monkeypatch.setitem(audit.PLANS, key, audit.PLANS["python"])
@@ -206,6 +203,14 @@ def test_transfer_requires_one_ordered_uninterrupted_run(
         path.write_bytes(paired.encode(meta))
         fields = ("run_id", "position", "start", "plan_sha256", "profile_revision", "request_sha256")
         (tmp_path / f"{i:03}.attempt.json").write_bytes(paired.encode({field: meta[field] for field in fields}))
+
+
+@pytest.mark.parametrize("change", ["retry", "overlap", "changed", "extra", "missing"])
+def test_transfer_requires_one_ordered_uninterrupted_run(
+    study: list[str], tmp_path: Path, monkeypatch: pytest.MonkeyPatch, change: str
+) -> None:
+    key = "python-transfer"
+    serial_study(tmp_path, monkeypatch)
     report, digests = audit.verify_responses(key, tmp_path, tmp_path, tmp_path)
     assert report["server_reset_verified"] is False
     assert set(digests) == set(range(1, 5))
@@ -228,3 +233,91 @@ def test_transfer_requires_one_ordered_uninterrupted_run(
         path.write_bytes(paired.encode(meta))
     with pytest.raises(ValueError):
         audit.verify_responses(key, tmp_path, tmp_path, tmp_path)
+
+
+@pytest.mark.parametrize("position", [1, 2, 3, 4])
+def test_interruptions_have_no_scorable_output(study, tmp_path, monkeypatch, capsys, position):
+    serial_study(tmp_path, monkeypatch)
+    study[1] = "python-transfer"
+    for i in range(position, 5):
+        for kind in ("meta", "response") if i == position else ("meta", "response", "attempt"):
+            (tmp_path / f"{i:03}.{kind}.json").unlink()
+    assert audit.main(study) == 1
+    assert json.loads(capsys.readouterr().out) == {"ok": False}
+    assert audit.main([*study, "--interrupted"]) == 0
+    text = capsys.readouterr().out
+    assert "private" not in text and "fixture" not in text
+    data = json.loads(text)
+    assert data["ok"] and not data["scorable"] and not data["complete"]
+    assert data["scope"] == "unanswered_attempt"
+    assert (data["assigned"], data["completed"], data["unanswered_position"], data["unattempted"]) == (
+        4,
+        position - 1,
+        position,
+        4 - position,
+    )
+    assert data["complete_pairs"] == (position - 1) // 2
+    assert "records_sha256" not in data and "grades" not in data
+    assert len(data["prefix_sha256"]) == 64
+    with pytest.raises((ValueError, OSError)):
+        audit.verify_responses("python-transfer", tmp_path, tmp_path, tmp_path)
+    assert audit.main([*study, "--interrupted", "--score"]) == 1
+    assert audit.main([*study[:-1], "--interrupted"]) == 1
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "complete",
+        "legacy",
+        "gap",
+        "retry",
+        "unplanned",
+        "extra",
+        "missing",
+        "leftover",
+        "request",
+        "position",
+        "run_id",
+        "profile_revision",
+        "plan_sha256",
+        "request_sha256",
+        "start",
+        "naive",
+        "later",
+        "field",
+    ],
+)
+def test_invalid_interruption_never_produces_a_report(study, tmp_path, monkeypatch, capsys, change):
+    serial_study(tmp_path, monkeypatch)
+    if change != "legacy":
+        study[1] = "python-transfer"
+    if change != "complete":
+        (tmp_path / "004.meta.json").unlink()
+        if change != "leftover":
+            (tmp_path / "004.response.json").unlink()
+    attempt = tmp_path / "004.attempt.json"
+    if change == "gap":
+        for kind in ("meta", "response"):
+            (tmp_path / f"001.{kind}.json").unlink()
+    elif change == "retry":
+        (tmp_path / "004.retry").touch()
+    elif change == "extra":
+        (tmp_path / "005.attempt.json").touch()
+    elif change == "missing":
+        attempt.unlink()
+    elif change == "request":
+        (tmp_path / "004.request.json").write_bytes(b"edited")
+    elif change == "unplanned":
+        (tmp_path / "006.response.json").touch()
+    elif change == "later":
+        (tmp_path / "005.meta.json").touch()
+    elif change not in ("complete", "legacy", "leftover"):
+        raw = json.loads(attempt.read_bytes())
+        if change == "naive":
+            raw["start"] = "2026-01-01T12:00:04"
+        else:
+            raw[change] = {"start": "2026-01-01T12:00:03+00:00", "position": 3}.get(change, "changed")
+        attempt.write_bytes(paired.encode(raw))
+    assert audit.main([*study, "--interrupted"]) == 1
+    assert json.loads(capsys.readouterr().out) == {"ok": False}

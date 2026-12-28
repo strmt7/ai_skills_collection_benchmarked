@@ -5650,7 +5650,6 @@
         "artifacts/research/2026-12-27/muse-python-transfer/measurements.csv",
         "artifacts/research/2026-12-27/muse-python-transfer/summary.json",
         "benchmarks/agent-effectiveness/development/muse-python-transfer/README.md",
-        "tests/test_audit_muse_isolation.py",
         "tests/test_evalplus_pilot.py",
         "tools/_evalplus_extraction.py"
       ]
@@ -5794,8 +5793,6 @@
         "artifacts/research/2026-12-28/muse-library-results/README.md",
         "artifacts/research/2026-12-28/muse-library-results/comparison.svg",
         "artifacts/research/2026-12-28/muse-library-results/measurements.json",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
         "docs/skill-effectiveness.md",
         "tests/test_muse_scorecard.py",
         "tools/muse_scorecard.py"
@@ -5860,14 +5857,28 @@
       },
       "sources": [
         "benchmarks/agent-effectiveness/development/muse-library-functions/order.md",
-        "docs/muse-benchmarks.md",
         "tests/test_bigcodebench_order.py",
         "tools/_bigcodebench_order.py",
-        "tools/audit_muse_isolation.py",
         "tools/muse_bigcodebench.py",
         "tools/verify_muse_inputs.py"
       ]
+    },
+    {
+      "id": "library-order-interruption",
+      "review": {
+        "path": "artifacts/research/2026-12-28/library-order-interruption/review.json",
+        "sha256": "a051b439fded10829027a0a456858be72158c8f8729011f9bb81f4b876869ea0"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/library-order-interruption/README.md",
+        "artifacts/research/2026-12-28/library-order-interruption/interruption.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_audit_muse_isolation.py",
+        "tools/audit_muse_isolation.py"
+      ]
     }
   ],
-  "history_sha256": "c081ef40e714e376cf38074e1a665a3237908fd99d41645ada8cd35d95cbba21"
+  "history_sha256": "ac9ec4027b746a2545b9d65100686f2c0ece4ec1247af648b58223783e66c9f6"
 }

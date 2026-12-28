@@ -1,0 +1,15 @@
+{
+  "scope": "unanswered_attempt",
+  "study": "bigcodebench-order",
+  "complete": false,
+  "scorable": false,
+  "plan_sha256": "db01e6fcdb906488a4add5062e30eee1ce07eaea029fdbf9222e2ac5f3f61a1a",
+  "messages_sha256": "3313accbae79378525a68c2d2705c07196c8043f2311e5be5c923eef794a9e84",
+  "assigned": 64,
+  "completed": 35,
+  "unanswered_position": 36,
+  "unattempted": 28,
+  "complete_pairs": 17,
+  "prefix_sha256": "2348261e0488815d723e0b63f0d92948c7611bee79a328e36c4a15dd45399d15",
+  "server_reset_verified": false
+}

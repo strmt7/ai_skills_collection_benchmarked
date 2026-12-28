@@ -15,8 +15,12 @@ preserves its original findings. Development uses one worker on `main`.
 
 1. **Validate transfer independently.** The [library study](../artifacts/research/2026-12-28/muse-library-results/README.md)
    met its development threshold. Preserve the exact installed version.
-   First repeat development tasks in both orders. Count each task once,
-   report sensitivity to order and distinguish repeatability from transfer.
+   The [order check](../artifacts/research/2026-12-28/library-order-interruption/README.md)
+   stopped before grading. Preserve its records. Qualify host headroom
+   before another study. Freeze the order schedule, collection blocks
+   and interruption rules up front. Compare both orders on the same
+   tasks and count each task once. Report order sensitivity separately
+   from transfer.
    Before sampling, fix the eligible publisher tasks, overlap exclusions,
    minimum useful gain, sample size, uncertainty method and decision rule.
    The current filter allows at most 108 fresh tasks in equal groups.

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "fddd9f6aedff3b5f1710ee16500e4900434eaad3",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/library-order-interruption/README.md",
+      "sha256": "f59b1e21d33304614ed310bb5ec0d4c006ec67bc47efc94893d3c8d6e83588a6"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/library-order-interruption/interruption.json",
+      "sha256": "6337dc0f2a3da902567c033b1a51e4120afea707c318fb5b4efeb2a86ed1dd33"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "72b486d500a093c09b2b785bfdcca9126d451968265a18e3059db75ee42a1e2f"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "805a448e72f83fa16e438bf052293a90eacf5b47c26363c19977ef9c986e9d7e"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "efc74035cadb9d2cf3193240f107e6e07e95ba5f95bcb4d83f0a15aa3e951a25"
+    },
+    {
+      "path": "tests/test_audit_muse_isolation.py",
+      "sha256": "54b300e209cb646cf6c94bb265c6401e1f3f1d391d12b00935a3f392aa9aa244"
+    },
+    {
+      "path": "tools/audit_muse_isolation.py",
+      "sha256": "e2a489112e376020608a1a8aeb388a05a0184626c8c189782a5d51f768fcc40a"
+    }
+  ],
+  "artifacts": {
+    "interruption.json": "6337dc0f2a3da902567c033b1a51e4120afea707c318fb5b4efeb2a86ed1dd33"
+  },
+  "model_invocations": 37,
+  "scope": "Interrupted BigCodeBench order diagnostic. Attempts include readiness and the unanswered request. No repeat scores or confirmation credit.",
+  "checks": [
+    "Verified the original 64 request bodies in the opposite order within each pair. The readiness check and 35 task replies completed. The client cancelled the next request at the shared memory limit. No retry or grading occurred.",
+    "Verified the serial prefix and unanswered attempt against the frozen assignment. Reconciled all 128 controlled inputs at collection. No captured response identity was reused from the first period. Server reset remains unverified.",
+    "Confirmed that the ordinary audit rejected this run. Replayed all grades from the original study with the revised auditor. The report remained byte identical.",
+    "Checked missing and out-of-order attempts, mismatched requests and identities, extra records, retries and attempts to combine interruption reporting with scoring.",
+    "Affected tests on Linux and Windows. Linux 448 passed. Windows 448 passed. Ruff lint and formatting passed. Mypy checked both changed modules for Python 3.11 through 3.14 on both targets."
+  ]
+}

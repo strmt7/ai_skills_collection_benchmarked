@@ -38,8 +38,11 @@ has package checks only. Test its effect and discovery separately.
 The [BigCodeBench follow-up](../artifacts/research/2026-12-28/muse-library-results/README.md)
 used the earlier guide. Muse improved on five tasks, regressed on one
 and tied on 26. Both groups gained passes. All 64 grades replayed.
-Every difference occurred when the guide came first. Test order effects
-on development tasks and keep this version fixed for validation.
+Every difference occurred when the guide came first. The
+[order diagnostic](../artifacts/research/2026-12-28/library-order-interruption/README.md)
+stopped during request 36 when the shared host reached its memory limit.
+It produced no grades. Keep the guide fixed. Resolve capacity and order
+effects before drawing independent validation tasks.
 
 These development samples and repository repair studies do not count toward the
 [final benchmark requirement](muse-benchmarks.md#final-benchmark-coverage).
@@ -197,13 +200,20 @@ cannot silently repair submissions or change the scoring rules.
 
 ## Current position
 
+At [fddd9f6a](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/fddd9f6aedff3b5f1710ee16500e4900434eaad3),
+all five [validation jobs](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52288524650)
+passed, including the Python inventory checks. The workflow was cancelled
+because [Windows report compatibility on Python 3.13](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52288524650/job/161706127858)
+was cancelled during checkout. Check its next result. The
+[dedicated inventory workflow](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52286822470)
+passed on the preceding revision. The three scanner failures remain open.
+
 At [5a288aa7](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/5a288aa7517c3a2a9e5b0c128e816c0f2189cc78),
 six of ten push workflows passed.
 [Offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52268858471)
 found a stale input digest in all five Python inventory checks. Fresh
 runs on the five target environments yielded 124 passes and one expected
 skip. See the [requalification](../artifacts/repaired-skill-readiness/docs-from-code-python-inventory-v1/qualification.json).
-Check the next hosted run before closing that failure.
 [pip-audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52268858576),
 [Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52268858549)
 and [CodeQL](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52268858515)
