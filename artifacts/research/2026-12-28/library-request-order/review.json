@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "2596f7ed85e9b0b32428ca9a512d8480a0a33df9",
+  "source_records": [
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-library-functions/order.md",
+      "sha256": "a637456247c2a5cc21f14117e9020eb0e68a9ff2222920b2039de1c51123ed9d"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "61f27ab1b08086e128fd8a0e1175f6bd5a5c506d8f13b2b3e67069f0774e7eb6"
+    },
+    {
+      "path": "tests/test_bigcodebench_order.py",
+      "sha256": "efe6f46a891ee002a293e336ce46fd49806d52f9f2ac0d3737a034a9c416d99b"
+    },
+    {
+      "path": "tools/_bigcodebench_order.py",
+      "sha256": "e2983e2c0bd642a92b4f11bd2bfb47048cf3c4c8a1093ed0b47719b642f7c2c0"
+    },
+    {
+      "path": "tools/audit_muse_isolation.py",
+      "sha256": "34a73169b10bbe5c7b9b11d5fd80382e8b76f56af40e08166436914ea77e09bd"
+    },
+    {
+      "path": "tools/muse_bigcodebench.py",
+      "sha256": "c5fd5f1b67d6403b15953b6cc9ce6aa77f6cf8ff56f8d2bfdd842765cbbf55dd"
+    },
+    {
+      "path": "tools/verify_muse_inputs.py",
+      "sha256": "72b683065817d3dd120b958288f044f521d5605602dd009d46830af227cd5b7f"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Freeze a diagnostic repeat of existing development tasks. No new grades, inference or confirmation credit.",
+  "checks": [
+    "Rechecked the 32 accepted references and 32 rejected empty modules. Replayed all original submissions against the previous study and reproduced the original report byte for byte.",
+    "Rebuilt the installed guide at its original revision. Compared each of the 64 request bodies to its exact position in the previous run. A separate reconstruction matched the entire repeat plan.",
+    "Checked all 16 possible changes in paired pass status. Verified stable answers and a simulated advantage for the first request. Rejected overlapping runs, repeated identities and changed assignments.",
+    "Affected tests on Linux and Windows. Linux 349 passed. Windows 349 passed. Ruff lint and formatting passed. Mypy checked all five changed modules for Python 3.11 through 3.14 on both targets."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2411.00640",
+      "native_result_sha256": "8290ec6118c8338462048a3eea0b12f8e2c6afd39ee015d5d377145892ec7e4e"
+    }
+  ],
+  "messages_sha256": "3313accbae79378525a68c2d2705c07196c8043f2311e5be5c923eef794a9e84",
+  "plan_sha256": "db01e6fcdb906488a4add5062e30eee1ce07eaea029fdbf9222e2ac5f3f61a1a"
+}

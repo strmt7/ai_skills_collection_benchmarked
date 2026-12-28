@@ -5683,9 +5683,7 @@
         "tests/test_development_plan_report.py",
         "tools/_bigcodebench.py",
         "tools/_bigcodebench_worker.py",
-        "tools/audit_muse_isolation.py",
-        "tools/check_muse_exposure.py",
-        "tools/verify_muse_inputs.py"
+        "tools/check_muse_exposure.py"
       ]
     },
     {
@@ -5770,8 +5768,7 @@
         "included/improved/skills/python-ordered-work/references/actions.json",
         "tests/test_muse_bigcodebench.py",
         "tests/test_skill_contract_examples.py",
-        "tools/_muse_pair.py",
-        "tools/muse_bigcodebench.py"
+        "tools/_muse_pair.py"
       ]
     },
     {
@@ -5799,7 +5796,6 @@
         "artifacts/research/2026-12-28/muse-library-results/measurements.json",
         "docs/development-status.md",
         "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
         "docs/skill-effectiveness.md",
         "tests/test_muse_scorecard.py",
         "tools/muse_scorecard.py"
@@ -5855,7 +5851,23 @@
         "included/repaired/skills/by-category/documents-spreadsheets-presentations/reddit-verified-gtm-registry/docs-from-code-python-inventory/repair.json",
         "tests/test_docs_python_inventory_evidence.py"
       ]
+    },
+    {
+      "id": "library-request-order",
+      "review": {
+        "path": "artifacts/research/2026-12-28/library-request-order/review.json",
+        "sha256": "f35fddb41435c6a6b20ffecf64c1ddcbb6f1a156c121e22720a3d30a2f6ba74f"
+      },
+      "sources": [
+        "benchmarks/agent-effectiveness/development/muse-library-functions/order.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_bigcodebench_order.py",
+        "tools/_bigcodebench_order.py",
+        "tools/audit_muse_isolation.py",
+        "tools/muse_bigcodebench.py",
+        "tools/verify_muse_inputs.py"
+      ]
     }
   ],
-  "history_sha256": "10b8259182ed7401d1be3cf0255556232cc64152c95153ca3de7d908257a01d3"
+  "history_sha256": "c081ef40e714e376cf38074e1a665a3237908fd99d41645ada8cd35d95cbba21"
 }

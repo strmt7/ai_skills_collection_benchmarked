@@ -9129,7 +9129,9 @@
         "tests/test_muse_bigcodebench.py",
         "tools/_bigcodebench_runtime.py",
         "tools/_confirmation.py",
-        "tools/muse_bigcodebench.py"
+        "tools/audit_muse_isolation.py",
+        "tools/muse_bigcodebench.py",
+        "tools/verify_muse_inputs.py"
       ]
     },
     {
@@ -9186,7 +9188,17 @@
         "docs/skill-effectiveness.md",
         "tests/test_installed_search.py",
         "tests/test_muse_scorecard.py",
+        "tools/muse_bigcodebench.py",
         "tools/muse_scorecard.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/muse-library-results/review.json",
+        "sha256": "240245ef7dad82f016454475367a4e60c724c20032da835629de54b9e79b5512"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md"
       ]
     }
   ]

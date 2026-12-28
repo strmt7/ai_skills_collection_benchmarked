@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any
 
 import _bigcodebench as bench
+import _bigcodebench_order as order
 import _bigcodebench_runtime as native
 import muse_evalplus as coding
 from _confirmation import development_tasks
@@ -139,9 +140,14 @@ def score(args: argparse.Namespace, tasks: list[dict[str, Any]]) -> dict[str, An
     """Finish the serial audit before grading. Replay the native bytes before counting any scores."""
     from audit_muse_isolation import PLANS, verify_responses
 
-    diagnostic, hashes = verify_responses(STUDY, args.assets, args.directory, args.responses)
-    stored = pinned(args.directory / "plan.json", PLANS[STUDY])
-    plan, _ = campaign(tasks, coding.installed_guide(), strict_json(stored)["options"]["model"])
+    study = order.STUDY if args.original_responses is not None else STUDY
+    diagnostic, hashes = verify_responses(study, args.assets, args.directory, args.responses)
+    stored = pinned(args.directory / "plan.json", PLANS[study])
+    plan, requests = campaign(tasks, coding.installed_guide(), strict_json(stored)["options"]["model"])
+    original = None
+    if args.original_responses is not None:
+        plan, _ = order.prepare(plan, requests)
+        original = order.verify_runs(args.original_responses, args.responses, diagnostic)
     if encode(plan) != stored or set(hashes) != set(range(1, 1 + len(plan["schedule"]))):
         raise ValueError("Incomplete or unrelated study")
     run = args.action == "grade"
@@ -176,7 +182,16 @@ def score(args: argparse.Namespace, tasks: list[dict[str, Any]]) -> dict[str, An
             f.write(index)
     if pinned(dest / "index.json", sha256(index)) != index:
         raise ValueError("Grade index mismatch")
-    return dict(isolation=diagnostic, receipts_sha256=sha256(index), measurements=rows, **summarize(rows))
+    result = dict(isolation=diagnostic, receipts_sha256=sha256(index), measurements=rows)
+    if original is None:
+        return {**result, **summarize(rows)}
+    # Summarize in the original condition order while retaining the actual sequence in measurements.
+    return dict(
+        result,
+        scope=plan["scope"],
+        groups=summarize(order.reverse_pairs(rows))["groups"],
+        order_diagnostics=order.diagnostics(original, rows),
+    )
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -192,9 +207,13 @@ def build_parser() -> argparse.ArgumentParser:
             command.add_argument("--directory", required=True, type=Path)
         if name == "freeze":
             command.add_argument("--model-file", required=True, type=Path)
+            command.add_argument(
+                "--reverse-order", action="store_true", help="Repeat the frozen tasks in opposite order"
+            )
         if name in ("grade", "replay"):
             command.add_argument("--responses", required=True, type=Path)
             command.add_argument("--results", required=True, type=Path)
+            command.add_argument("--original-responses", type=Path, help="Required for the order diagnostic only")
     return p
 
 
@@ -206,6 +225,8 @@ def main(argv: list[str] | None = None) -> int:
         if report["qualified"]:
             if args.action == "freeze":
                 plan, requests = campaign(tasks, coding.installed_guide(), read_model(args.model_file))
+                if args.reverse_order:
+                    plan, requests = order.prepare(plan, requests)
                 report.update(save(plan, requests, args.directory))
             elif args.action in ("grade", "replay"):
                 report.update(score(args, tasks))

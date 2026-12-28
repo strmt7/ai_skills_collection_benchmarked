@@ -17,6 +17,7 @@ from _trial_transcript import strict_json
 from verify_muse_inputs import EXPECTED, fingerprint, inputs
 
 PLANS = {
+    "bigcodebench-order": "db01e6fcdb906488a4add5062e30eee1ce07eaea029fdbf9222e2ac5f3f61a1a",
     "bigcodebench": "ac6aa24eaa0d27d914247c313f538b86d64b902bfddc270d3bb6f9b732787999",
     "python-transfer": "98791f56f429e8fdb9716487fdf7a9254cc9ebc975fa0ecec8bd1148e50947a4",
     "python": "6b5e4baca38746b73250616c7e36fbe1aa24aa6ea2ebf5a63cf88a2f72bd2673",
@@ -176,6 +177,7 @@ def verify_responses(
     lengths: dict[str, int] = {}
     previous = ""
     last = datetime.fromisoformat(start_meta["start"])
+    serial = study in ("aime26", "python-transfer", "bigcodebench", "bigcodebench-order")
     records = [start_meta]
     replies: dict[int, bytes] = {}
     digests: dict[int, str] = {}
@@ -201,7 +203,7 @@ def verify_responses(
             switches[arm][n] += 1
         previous = arm
         digests[i] = meta["response_sha256"]
-        if study in ("aime26", "python-transfer", "bigcodebench"):
+        if serial:
             records.append(meta)
             if score:
                 replies[i] = raw
@@ -216,7 +218,7 @@ def verify_responses(
         "after_other_condition": switches,
         "server_reset_verified": False,
     }
-    if study in ("aime26", "python-transfer", "bigcodebench"):
+    if serial:
         digest = verify_run(responses, records)
         result["records_sha256"] = digest
         if score:

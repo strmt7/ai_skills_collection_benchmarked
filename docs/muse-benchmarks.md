@@ -52,6 +52,8 @@ on [32 BigCodeBench Complete tasks](../artifacts/research/2026-12-28/muse-librar
 It gained three passes on NumPy or pandas tasks and one net pass on
 other libraries. All six changes occurred when the guide came first.
 Order and task differences remain confounded. Validation is pending.
+The [reverse-order check](#repeat-bigcodebench-in-the-opposite-order)
+keeps the original 32 tasks in development.
 
 ![Library tasks with and without the guide](../artifacts/research/2026-12-28/muse-library-results/comparison.svg)
 
@@ -499,6 +501,43 @@ credible task-specific effects. Account for shared repositories, prompt
 families, sample exclusions and expected completion before choosing a size.
 
 ## Offline replay
+
+### Repeat BigCodeBench in the opposite order
+
+Use the [order protocol](../benchmarks/agent-effectiveness/development/muse-library-functions/order.md)
+with the [original assets and controls](../artifacts/research/2026-12-28/muse-library-functions/README.md).
+Keep the original response folder as `$previous`. Use fresh private
+destinations for the repeat plan, replies and grades. The freeze command
+checks the original controls and reverses the requests within each task.
+
+```powershell
+$study = @('tools/muse_bigcodebench.py', '--assets', $assets, '--controls', $controls)
+python tools/verify_muse_inputs.py --study bigcodebench-order --assets $assets --json
+python @study freeze --reverse-order --model-file $modelFile --directory $paired
+```
+
+Stop on any failed check. Verify the frozen assignment before inference.
+Collect only through the authorized on-demand service. Use a new run,
+one readiness check and all 64 single-message requests in sequence.
+Keep admission, model identity, memory and cache checks in force.
+
+```powershell
+python tools/audit_muse_isolation.py --study bigcodebench-order --assets $assets `
+  --directory $paired --responses $responses --json
+$grade = @('--directory', $paired, '--responses', $responses,
+           '--original-responses', $previous, '--results', $grades)
+python @study grade @grade --runtime $runtime
+python @study replay @grade
+```
+
+Only `grade` executes submissions. The repeat requires the previous
+response records to check for overlap and reused identifiers. Compare
+the resulting report with the replay and retain failed attempts.
+Read the [original counts](../artifacts/research/2026-12-28/muse-library-results/README.md)
+alongside the repeat. Following the paired analysis described in
+[Adding Error Bars to Evals](https://arxiv.org/abs/2411.00640), keep
+each task as the unit of analysis. Repeating an answer cannot increase
+the number of independent tasks.
 
 ### Replay the search experiment without another model run
 
