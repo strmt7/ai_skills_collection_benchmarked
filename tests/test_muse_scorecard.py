@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import runpy
 import xml.etree.ElementTree as ET
 from math import comb
 from pathlib import Path
@@ -500,3 +501,117 @@ def test_library_comparison_rejects_drift(tmp_path, monkeypatch, change):
     monkeypatch.setattr(cards, "LIBRARY", tmp_path)
     assert cards.main(["--library-functions"]) == 1
     assert not (tmp_path / "comparison.svg").exists()
+
+
+def test_first_condition_reconciles_every_published_primary_pair() -> None:
+    report = cards.order_report()
+    assert len(report) == 14
+    assert sum(item["metrics"]["primary"]["measured_pairs"] for item in report.values()) == 196
+    for row in report.values():
+        primary = row["metrics"]["primary"]
+        split = row["by_first_condition"]
+        assert set(split) == set(cards.ARMS)
+        for key in ("measured_pairs", "wins", "losses", "ties", "unresolved", *cards.ARMS):
+            assert primary[key] == sum(part[key] for part in split.values())
+        for part in split.values():
+            assert part["measured_pairs"] * 2 == primary["measured_pairs"]
+            assert part["collection"] - part["default"] == part["wins"] - part["losses"]
+            assert part["percent"]["default"] == round(100 * part["default"] / part["measured_pairs"], 2)
+
+    # The same total can hide different scores or opposite changes within each schedule.
+    for family, expected in {
+        "MBPP+ · transfer": [(5, 6, 1, 0), (3, 3, 0, 0)],
+        "IFEval · follow-up": [(11, 10, 0, 1), (12, 13, 1, 0)],
+        "AIME 2026": [(6, 6, 1, 1), (10, 10, 1, 1)],
+        "Other libraries": [(7, 7, 0, 0), (6, 7, 2, 1)],
+    }.items():
+        split = report[family]["by_first_condition"]
+        assert [tuple(split[arm][key] for key in (*cards.ARMS, "wins", "losses")) for arm in cards.ARMS] == expected
+
+
+def test_order_requires_balanced_complete_binary_pairs() -> None:
+    d, g = cards.ARMS
+    first = [(d, False), (g, True)]
+    second = [(g, False), (d, True)]
+    for invalid in ([], first, first * 2, first + second[:1], first + first[::-1] + first, first + [(d, True)] * 2):
+        with pytest.raises(ValueError):
+            cards.by_order(invalid)
+    invalid_rows: list[Any] = [("other", True), (g, 1), (g, None)]
+    for malformed in invalid_rows:
+        with pytest.raises(ValueError):
+            cards.by_order([*first, malformed, second[1]])
+    split = cards.by_order(first + second)
+    assert split[d]["wins"] == split[g]["losses"] == 1
+    assert split[d]["delta_pp"] == 100 and split[g]["delta_pp"] == -100
+
+
+def test_order_report_is_reproducible_and_check_is_read_only(tmp_path, monkeypatch, capsys) -> None:
+    assert cards.main(["--order", "--check", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["pairs"] == 196 and len(data["families"]) == 14
+    target = tmp_path / "order.md"
+    monkeypatch.setattr(cards, "ORDER_REPORT", target)
+    assert cards.main(["--order"]) == 0
+    raw = target.read_bytes()
+    text = raw.decode()
+    assert all(family in text for family in data["families"])
+    assert "12/14 (85.71%)" in text and "13/14 (92.86%)" in text
+    assert "first" in text and "different tasks" in text
+    target.write_bytes(raw.replace(b"12/14", b"13/14"))
+    assert cards.main(["--order", "--check"]) == 1
+    assert target.read_bytes() != raw
+    with pytest.raises(SystemExit):
+        cards.main(["--order", "--library-functions"])
+
+
+def test_reject_order_totals_inconsistent_with_retained_pairs(monkeypatch) -> None:
+    report = cards.all_studies()
+    report["AIME 2026"]["by_first_condition"]["collection"]["wins"] += 1
+    monkeypatch.setattr(cards, "all_studies", lambda: report)
+    with pytest.raises(ValueError, match="Order totals"):
+        cards.order_report()
+
+
+def test_transfer_rehearsal_keeps_every_task_in_one_balanced_block() -> None:
+    study = runpy.run_path(str(cards.LIBRARY.parent / "muse-request-order" / "verify.py"))
+    schedule = [((family, pos), arm) for family, pos, arm in cards.schedule()[:48]]
+    blocks = study["partition"]()
+    study["validate"](blocks, schedule)
+    assert sorted(p for block in blocks for p in block) == sorted(list(range(1, 49)) * 2)
+    for block in blocks:
+        first = [schedule[p - 1] for p in block[:8]]
+        second = [schedule[p - 1] for p in block[8:]]
+        assert first[::2] == second[1::2]
+        assert first[1::2] == second[::2]
+        assert len({(task[0], arm) for task, arm in first[::2]}) == 4
+
+    for slot in zip(*blocks, strict=True):
+        assert sum(schedule[p - 1][0][0] == "HumanEval+" for p in slot) == 3
+        assert sum(schedule[p - 1][1] == "collection" for p in slot) == 3
+
+    for change in ("dropped", "duplicate", "position", "period", "balance", "condition", "warmup", "alternation"):
+        bad = [block[:] for block in blocks]
+        source = schedule[:]
+        if change == "dropped":
+            bad.pop()
+        elif change == "duplicate":
+            bad[-1] = bad[0]
+        elif change == "position":
+            bad[0][0] = 0
+        elif change == "period":
+            bad[1][8:] = bad[1][:8]
+        elif change == "balance":
+            for i in (0, 1, 8, 9):
+                # Exchange two HumanEval+ tasks with opposite leads across blocks.
+                bad[0][i], bad[1][i + 6] = bad[1][i + 6], bad[0][i]
+        elif change == "warmup":
+            for i in (0, 1, 8, 9):
+                bad[0][i], bad[0][i + 4] = bad[0][i + 4], bad[0][i]
+        elif change == "alternation":
+            for block in bad:
+                for i in (0, 1, 8, 9):
+                    block[i], block[i + 2] = block[i + 2], block[i]
+        else:
+            source[1] = source[0]
+        with pytest.raises(ValueError):
+            study["validate"](bad, source)

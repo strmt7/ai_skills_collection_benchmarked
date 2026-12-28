@@ -83,7 +83,24 @@ raised passes from 8 to 11 on 16 NumPy or pandas tasks and from 13 to
 on independent tasks. All six changes occurred with the guided request
 first. Each order used different tasks. Check order effects before
 attributing gains to the text.
-Keep the results separate from EvalPlus. The [benchmark inventory](recognized-skill-benchmarks.md)
+
+### Did every gain occur when the guide went first?
+
+No. In the [scheduled order breakdown](muse-order.md), the only MBPP+
+gain for the installed guide came when the baseline went first. On the
+IFEval follow-up the guided response lost one pass in that order and
+gained one in the other. On AIME 2026 both conditions passed 6/15
+when the baseline went first and 10/15 when guidance went first. Both
+subsets had one win and one loss. That four-pass difference between
+subsets affected both conditions equally.
+
+Each task was assigned to only one order in these studies. Difficulty,
+sampling variation and changes in the shared service could explain
+differences between subsets. The [block rehearsal](../artifacts/research/2026-12-28/muse-request-order/README.md)
+checks how to compare both orders on the same tasks. It has no new
+model responses.
+
+Keep the BigCodeBench results separate from EvalPlus. The [benchmark inventory](recognized-skill-benchmarks.md)
 distinguishes the full set from the overlapping Hard subset.
 
 ### Can the agent act on the advice?

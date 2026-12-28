@@ -20,7 +20,11 @@ preserves its original findings. Development uses one worker on `main`.
    before another study. Freeze the order schedule, collection blocks
    and interruption rules up front. Compare both orders on the same
    tasks and count each task once. Report order sensitivity separately
-   from transfer.
+   from transfer. The [order breakdown](muse-order.md) shows why the
+   current task subsets cannot estimate the effect of going first.
+   The [six-block rehearsal](../artifacts/research/2026-12-28/muse-request-order/README.md)
+   checks feasibility on previous Python tasks. Qualify collection,
+   cross-block isolation and scoring together before any new attempts.
    Before sampling, fix the eligible publisher tasks, overlap exclusions,
    minimum useful gain, sample size, uncertainty method and decision rule.
    The current filter allows at most 108 fresh tasks in equal groups.

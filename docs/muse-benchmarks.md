@@ -91,6 +91,13 @@ for the [separate Python chart](../artifacts/research/2026-12-27/muse-python-tra
 Use `python tools/muse_scorecard.py --library-functions --check --json`
 for the BigCodeBench comparison.
 
+[Compare results by scheduled request order](muse-order.md) for all 196
+pairs in these three charts. Each task contributes once. This excludes
+repair studies and the interrupted BigCodeBench repeat. Run
+`python tools/muse_scorecard.py --order --check --json` to reproduce
+the table. The `by_first_condition` key names the first scheduled
+request. Wins always favor the guide.
+
 ## How to read the comparison
 
 - **Without skills** receives the task and output contract in a fresh request.

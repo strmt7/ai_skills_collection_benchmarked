@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "59149336db224ff6c8b23245484218354df75386",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/muse-request-order/README.md",
+      "sha256": "ebce41eff1f31a503d9868a58355dbda4e494ae0757d6238da6bdc0a3d56702e"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/muse-request-order/verify.py",
+      "sha256": "132740d28fa56322fff81c7ba3dba3e2eb1fe5860c995287f9f8baa1bd018ddc"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "cbc273bf414eb8af60cb6a83f0cd7f9c752141b059563b920ffaeb810f9fb100"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "a6177db39bf214a0461a1a7c3052e6b234d2f8b0fd965a0aa4f6ca03dcdfbc18"
+    },
+    {
+      "path": "docs/muse-order.md",
+      "sha256": "1b08c9b13c553b83a85e8c4ae0c20f63e9189fc88588c26b25b17617ca31d010"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "03d89a062c88aa5df3206a701f8b0bf1f01883af0f6d33c712b0336556b8b55f"
+    },
+    {
+      "path": "tests/test_muse_scorecard.py",
+      "sha256": "cef695eed24ad31fa32b249aea65a812514fb519d839e4d7f50d2acbcbbcc2ea"
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "819c46b032a8c58132d4b14d43a34a38409d0924a9616ff21be4d68dab71e9c1"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Scheduled request order and offline Python crossover rehearsal. No new responses, grades, transfer claims or confirmation credit.",
+  "checks": [
+    "Rebuilt the eight frozen assignments from their original datasets and verified their message fingerprints. Independently tallied the anonymous primary grades using the reconstructed first condition for each request pair. All 28 order groups across 196 pairs matched the scorecard.",
+    "Compared every prior metric field against the previous source revision and checked that all four comparison charts reproduced byte for byte. Verified corruption and read-only behavior. Different tasks in each order prevent causal conclusions.",
+    "Rebuilt all 48 original Python transfer messages from the verified installation. The first six-block layout always started with the same dataset and condition. Rotated and complemented the task sequence, then checked every request position, all task memberships, partner reversal and the historical timing totals independently.",
+    "After the rotation one test swapped equivalent assignments and incorrectly expected a rejection. Changed that test to swap opposite leads and added an independent alternation check. Replayed the complete schedule after the correction. The 96 planned positions reuse 24 earlier development tasks. No earlier answers were used as new observations.",
+    "Affected tests on Linux and Windows. Linux 703 passed. Windows 703 passed. Ruff lint and formatting passed. Compiled all changed tool and test modules and checked them with Mypy for Python 3.11 through 3.14 on both targets."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "819c46b032a8c58132d4b14d43a34a38409d0924a9616ff21be4d68dab71e9c1",
+      "first_line": 88,
+      "last_line": 157,
+      "disposition": "Validated complete scheduled partners, Boolean grades, fixed condition direction, CSV row order and balanced splits."
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "819c46b032a8c58132d4b14d43a34a38409d0924a9616ff21be4d68dab71e9c1",
+      "first_line": 216,
+      "last_line": 462,
+      "disposition": "Checked whole-prompt grades, both mathematics schedules, anonymous transfer and library pair ordering and reconciliation."
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "819c46b032a8c58132d4b14d43a34a38409d0924a9616ff21be4d68dab71e9c1",
+      "first_line": 465,
+      "last_line": 522,
+      "disposition": "Reconciled schedule counts and generated table denominators."
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "819c46b032a8c58132d4b14d43a34a38409d0924a9616ff21be4d68dab71e9c1",
+      "first_line": 606,
+      "last_line": 648,
+      "disposition": "Verified mutually exclusive output choices and read-only drift checks."
+    },
+    {
+      "path": "artifacts/research/2026-12-28/muse-request-order/verify.py",
+      "sha256": "132740d28fa56322fff81c7ba3dba3e2eb1fe5860c995287f9f8baa1bd018ddc",
+      "first_line": 1,
+      "last_line": 117,
+      "disposition": "Reviewed original request digests, within-block counterbalancing, dataset alternation, position checks and timing projection."
+    },
+    {
+      "path": "tests/test_muse_scorecard.py",
+      "sha256": "cef695eed24ad31fa32b249aea65a812514fb519d839e4d7f50d2acbcbbcc2ea",
+      "first_line": 505,
+      "last_line": 617,
+      "disposition": "Reviewed corruption cases, split directions and the distinction between equivalent and invalid permutations."
+    }
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+      "native_result_sha256": "0b50acb8b8ddd3f1cab0f153d6fb3536a5863341a8026de121774fb8f03fd29b"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2509.24086",
+      "native_result_sha256": "9fc1864c93ebdfe023dc0d1ee7d17132914cb2ee13084356046e78dfd25e515c"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.12338",
+      "native_result_sha256": "a60170d855b980e680c051780b534c96665b4539649e6b74ce092c07ca374e2c"
+    }
+  ],
+  "rehearsal": {
+    "original_plan_sha256": "98791f56f429e8fdb9716487fdf7a9254cc9ebc975fa0ecec8bd1148e50947a4",
+    "blocks": [
+      [
+        9,
+        10,
+        35,
+        36,
+        29,
+        30,
+        47,
+        48,
+        10,
+        9,
+        36,
+        35,
+        30,
+        29,
+        48,
+        47
+      ],
+      [
+        3,
+        4,
+        17,
+        18,
+        31,
+        32,
+        21,
+        22,
+        4,
+        3,
+        18,
+        17,
+        32,
+        31,
+        22,
+        21
+      ],
+      [
+        27,
+        28,
+        13,
+        14,
+        39,
+        40,
+        33,
+        34,
+        28,
+        27,
+        14,
+        13,
+        40,
+        39,
+        34,
+        33
+      ],
+      [
+        1,
+        2,
+        7,
+        8,
+        5,
+        6,
+        11,
+        12,
+        2,
+        1,
+        8,
+        7,
+        6,
+        5,
+        12,
+        11
+      ],
+      [
+        37,
+        38,
+        23,
+        24,
+        41,
+        42,
+        19,
+        20,
+        38,
+        37,
+        24,
+        23,
+        42,
+        41,
+        20,
+        19
+      ],
+      [
+        15,
+        16,
+        45,
+        46,
+        43,
+        44,
+        25,
+        26,
+        16,
+        15,
+        46,
+        45,
+        44,
+        43,
+        26,
+        25
+      ]
+    ],
+    "request_order_sha256": "94c393b058c18367e00b0b4fdb97f29ba46db1c602d837d20af22abda4a1342f",
+    "historical_ms_per_block": [
+      219492,
+      163382,
+      361156,
+      289954,
+      202144,
+      236678
+    ]
+  }
+}

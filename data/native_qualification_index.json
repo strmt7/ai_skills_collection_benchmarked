@@ -5780,10 +5780,7 @@
       "sources": [
         "artifacts/research/2026-12-28/muse-library-results/README.md",
         "artifacts/research/2026-12-28/muse-library-results/comparison.svg",
-        "artifacts/research/2026-12-28/muse-library-results/measurements.json",
-        "docs/skill-effectiveness.md",
-        "tests/test_muse_scorecard.py",
-        "tools/muse_scorecard.py"
+        "artifacts/research/2026-12-28/muse-library-results/measurements.json"
       ]
     },
     {
@@ -5858,7 +5855,6 @@
         "artifacts/research/2026-12-28/library-order-interruption/README.md",
         "artifacts/research/2026-12-28/library-order-interruption/interruption.json",
         "docs/development-status.md",
-        "docs/muse-benchmarks.md",
         "tests/test_audit_muse_isolation.py",
         "tools/audit_muse_isolation.py"
       ]
@@ -5914,7 +5910,6 @@
         "artifacts/research/2026-12-28/sparse-retrieval/library.py",
         "artifacts/research/2026-12-28/sparse-retrieval/study.md",
         "artifacts/research/2026-12-28/sparse-retrieval/verify.py",
-        "docs/improvement-plan.md",
         "docs/installation.md",
         "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
@@ -5922,7 +5917,24 @@
         "tools/_installed_search.py",
         "tools/_package_library.py"
       ]
+    },
+    {
+      "id": "muse-request-order",
+      "review": {
+        "path": "artifacts/research/2026-12-28/muse-request-order/review.json",
+        "sha256": "16f1d0728272d210f5ba96aa384d67dc0f569613abd77b1122d57e5c9b86eea8"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/muse-request-order/README.md",
+        "artifacts/research/2026-12-28/muse-request-order/verify.py",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "docs/muse-order.md",
+        "docs/skill-effectiveness.md",
+        "tests/test_muse_scorecard.py",
+        "tools/muse_scorecard.py"
+      ]
     }
   ],
-  "history_sha256": "1d0709a1e1b6dddabbd6a2348dd9670e58326ba74517dc882cd808652e5218ae"
+  "history_sha256": "b6f8b2bd51fc6dd05c6957518a41781647eb4c3582f9adeb1f7ef4af1fbd8a53"
 }

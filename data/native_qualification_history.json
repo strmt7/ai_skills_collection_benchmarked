@@ -9213,7 +9213,10 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "docs/skill-effectiveness.md",
+        "tests/test_muse_scorecard.py",
+        "tools/muse_scorecard.py"
       ]
     },
     {
@@ -9243,7 +9246,8 @@
         "sha256": "a051b439fded10829027a0a456858be72158c8f8729011f9bb81f4b876869ea0"
       },
       "superseded_sources": [
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md"
       ]
     },
     {
@@ -9270,6 +9274,15 @@
       "superseded_sources": [
         "docs/installation.md",
         "tests/test_installed_search.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/sparse-retrieval/review.json",
+        "sha256": "a49da25c2b55cc388fc7b5e204de837b238b8828354369e8d223b91c73918982"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
       ]
     }
   ]

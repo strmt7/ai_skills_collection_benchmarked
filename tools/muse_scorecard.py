@@ -38,6 +38,7 @@ WRITING = (
     ),
 )
 OVERVIEW = writing.ROOT / "docs/muse-comparison.svg"
+ORDER_REPORT = OVERVIEW.with_name("muse-order.md")
 AIME26_REPORT = REPORT.parent.parent / "2026-12-27/muse-aime26"
 AIME_PLAN = "1a59dcb831d191900d32b97ec6fb0cf8486897dd03c517934e1fed9ec3a2eae0"
 AIME26_PLAN = "41ab3218230fc72d136c597a17625cb09eb5de4bf1ea1c8aeebffb679c934457"
@@ -84,6 +85,34 @@ def _python_diagnostics(pairs: list[Pair]) -> dict[str, Any]:
     return dict(raw=paired_status(raw), extracted=paired_status(extracted), extraction_changes=changes)
 
 
+def by_order(rows: list[tuple[str, bool]]) -> dict[str, dict[str, Any]]:
+    """Compare within scheduled order without treating the two subsets as repeated tasks.
+
+    Parameters
+    ----------
+    rows : list
+        Condition and primary outcome in assignment order, with adjacent partners.
+
+    Returns
+    -------
+    dict
+        Paired scores for each first condition. Wins always favor the guide.
+
+    Raises
+    ------
+    ValueError
+        If pairs are incomplete, outcomes are nonbinary or the schedule is unbalanced.
+    """
+    groups: dict[str, list[Pair]] = {arm: [] for arm in ARMS}
+    for left, right in zip(rows[::2], rows[1::2], strict=True):
+        if (left[0], right[0]) not in (ARMS, ARMS[::-1]) or type(left[1]) is not bool or type(right[1]) is not bool:
+            raise ValueError("Expected one binary grade per condition")
+        groups[left[0]].append({arm: {"passed": value} for arm, value in (left, right)})
+    if not rows or len(groups["default"]) != len(groups["collection"]):
+        raise ValueError("Expected a complete balanced schedule")
+    return {arm: compare(pairs, "passed") for arm, pairs in groups.items()}
+
+
 def measure(raw: bytes, *, python_only: bool = False) -> dict[str, Any]:
     """Accept only a complete paired export. Pending work belongs in the private progress report."""
     rows = csv.reader(io.StringIO(raw.decode()), strict=True)
@@ -94,6 +123,7 @@ def measure(raw: bytes, *, python_only: bool = False) -> dict[str, Any]:
     usage = {
         f: {arm: dict(truncated=0, prompt_tokens=0, generated_tokens=0, elapsed_ms=0) for arm in ARMS} for f in families
     }
+    ordered: dict[str, list[tuple[str, bool]]] = {name: [] for name in families}
     assigned = (slot for slot in schedule() if slot[0] in groups)
     for values, (name, i, arm) in zip(rows, assigned, strict=True):
         if len(values) != 11 or values[:3] != [name, str(i), arm]:
@@ -108,6 +138,7 @@ def measure(raw: bytes, *, python_only: bool = False) -> dict[str, Any]:
             if (scores["primary"] and not scores["base"]) or (scores["raw_plus"] and not scores["raw_base"]):
                 raise ValueError("Extended pass requires base pass")
         scores["truncated"] = bool(number(values[7], 0, 1))
+        ordered[name].append((arm, scores["primary"]))
         groups[name].setdefault(i, {})[arm] = scores
         counts = usage[name][arm]
         counts["truncated"] += int(scores["truncated"])
@@ -119,6 +150,7 @@ def measure(raw: bytes, *, python_only: bool = False) -> dict[str, Any]:
         pairs = list(by_id.values())
         metrics = ("primary",) if family in NAMES else ("primary", "base", "raw_plus", "raw_base")
         result[family] = {"arms": usage[family], "metrics": {k: compare(pairs, k) for k in metrics}}
+        result[family]["by_first_condition"] = by_order(ordered[family])
         if family not in NAMES:
             result[family]["diagnostics"] = _python_diagnostics(pairs)
     return result
@@ -195,6 +227,7 @@ def writing_report(path: Path, cohort: writing.Cohort, plan_hash: str) -> dict[s
     return {
         "arms": data["usage"],
         "metrics": {"primary": result["strict_prompt"], "instruction": result["strict_instruction"]},
+        "by_first_condition": by_order([(arm, all(bits)) for arm, bits in zip(order, grades, strict=True)]),
     }
 
 
@@ -244,7 +277,11 @@ def math_report(path: Path, *, study: str = "aime25") -> dict[str, Any]:
     metrics = {key: compare(pairs, key) for key in columns}
     if encode(metrics["primary"]) != encode(data.get("exact_match")):
         raise ValueError("Inconsistent match counts")
-    result: dict[str, Any] = {"arms": data["usage"], "metrics": metrics}
+    result: dict[str, Any] = {
+        "arms": data["usage"],
+        "metrics": metrics,
+        "by_first_condition": by_order(list(zip(order, grades, strict=True))),
+    }
     if randomized:
         test = balanced_test(list(zip(grades[::2], grades[1::2], strict=True)), guided_first)
         expected = {
@@ -387,10 +424,9 @@ def library_study() -> dict[str, Any]:
                 raise ValueError("Invalid resource measurement")
     summary = library.summarize(rows)
     deltas: Counter[str] = Counter()
-    orders: list[dict[str, list[Pair]]] = [{arm: [] for arm in ARMS} for _ in LIBRARY_GROUPS]
+    orders: list[list[tuple[str, bool]]] = [[] for _ in LIBRARY_GROUPS]
     for i, (left, right) in enumerate(zip(rows[::2], rows[1::2], strict=True)):
-        pair = {row["condition"]: {"passed": row["status"] == "pass"} for row in (left, right)}
-        orders[i % len(orders)][left["condition"]].append(pair)
+        orders[i % len(orders)].extend((row["condition"], row["status"] == "pass") for row in (left, right))
         lengths = {row["condition"]: row["prompt_tokens"] for row in (left, right)}
         deltas[str(lengths["collection"] - lengths["default"])] += 1
     if encode(deltas) != encode(audit["paired_prompt_token_deltas"]):
@@ -421,9 +457,69 @@ def library_study() -> dict[str, Any]:
             arms=group["usage"],
             metrics={"primary": group["primary"]},
             diagnostics=group["paired_status"],
-            by_first_condition={arm: compare(pairs, "passed") for arm, pairs in orders[index].items()},
+            by_first_condition=by_order(orders[index]),
         )
     return with_outcomes(data)
+
+
+def order_report() -> dict[str, Any]:
+    """Keep distinct cohorts separate and reconcile all order counts with their primary scores."""
+    report = all_studies()
+    report.update({f"{name} · transfer": row for name, row in transfer_study().items()})
+    report.update(library_study())
+    for item in report.values():
+        score = item["metrics"]["primary"]
+        split = item["by_first_condition"]
+        for key in ("measured_pairs", "wins", "losses", "ties", "unresolved", *ARMS):
+            if sum(split[arm][key] for arm in ARMS) != score[key]:
+                raise ValueError("Order totals disagree with the original comparison")
+    return report
+
+
+def order_table(report: dict[str, Any]) -> bytes:
+    """Render the paired denominators and both directions of change, even for ties."""
+    lines = [
+        "# Muse results by request order",
+        "",
+        "These [development comparisons](muse-benchmarks.md) group each pair by the",
+        "condition scheduled first. Read across a row to compare both answers on",
+        "the same tasks. The two tables use **different tasks** within each study.",
+        "A difference between tables cannot isolate an effect of request order.",
+        "",
+        "A win means only the guided answer passed. A loss means only the",
+        "unguided answer passed. The change is in percentage points. A zero",
+        "change can include both wins and losses.",
+    ]
+    for first, title in zip(ARMS, ("Without skills first", "With skill first"), strict=True):
+        lines.extend(
+            [
+                "",
+                f"## {title}",
+                "",
+                "| Study | Without skills | With skill | Change | Wins | Losses | Ties |",
+                "|---|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for name, entry in report.items():
+            score = entry["by_first_condition"][first]
+            rates = [f"{score[a]}/{score['measured_pairs']} ({score['percent'][a]:.2f}%)" for a in ARMS]
+            delta = f"{score['delta_pp']:+.2f}" if score["delta_pp"] else "0.00"
+            lines.append(
+                f"| {name} | {rates[0]} | {rates[1]} | {delta} | {score['wins']} | {score['losses']} | {score['ties']} |"
+            )
+    lines.extend(
+        [
+            "",
+            "The transfer rows use the installed Python guide. The last two rows",
+            "use that guide on BigCodeBench Complete. The interrupted repeat is",
+            "excluded. AIME uses exact match and formatting can affect the result.",
+            "The IFEval rows score whole prompts. Keep studies separate.",
+            "",
+            "Recheck the [source measurements](skill-effectiveness.md) and this table",
+            "with `python tools/muse_scorecard.py --order --check --json`.",
+        ]
+    )
+    return ("\n".join(lines) + "\n").encode()
 
 
 def outcome_cells(counts: dict[str, int] | None = None, y: int = 0) -> list[str]:
@@ -509,9 +605,10 @@ def chart(report: dict[str, Any]) -> bytes:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Verify the committed chart without rewriting it")
+    parser.add_argument("--check", action="store_true", help="Verify the committed report without rewriting it")
     parser.add_argument("--json", action="store_true", help="Include every metric and token count")
     selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--order", action="store_true", help="Compare primary results by first request in each pair")
     selection.add_argument("--library-functions", action="store_true", help="Verify the BigCodeBench comparison")
     selection.add_argument("--all-studies", action="store_true", help="Build the original direct guidance chart")
     selection.add_argument(
@@ -523,7 +620,9 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        if args.library_functions:
+        if args.order:
+            data, target = order_report(), ORDER_REPORT
+        elif args.library_functions:
             data, target = library_study(), LIBRARY / "comparison.svg"
         elif args.python_transfer:
             data, target = transfer_study(), TRANSFER / "comparison.svg"
@@ -531,7 +630,7 @@ def main(argv: list[str] | None = None) -> int:
             data, target = all_studies(), OVERVIEW
         else:
             data, target = original_studies(), REPORT / "comparison.svg"
-        payload = chart(data)
+        payload = order_table(data) if args.order else chart(data)
         if args.check:
             if target.read_bytes() != payload:
                 raise ValueError("Chart drift")
