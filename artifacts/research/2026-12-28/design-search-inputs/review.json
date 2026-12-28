@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "349bf9992cb717a6c38fef74711b2b79fd73412f",
+  "source_records": [
+    {
+      "path": ".github/workflows/design-search.yml",
+      "sha256": "3be6e21cf524377bd577a2a449cd8f0e64e5e8735384e97ac20f77a5c6b2b47b"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Limit design search compatibility checkout to the repaired package and bootstrap inputs.",
+  "checks": [
+    "The Ubuntu 3.13 job exhausted the 15-minute budget in the initial fetch. All eight jobs passed on a retry of the previous definition. Kept the same timeout, platforms, interpreters, dependency hashes and test commands.",
+    "Confirmed the pinned checkout implementation requests a filtered fetch when sparse paths are supplied. Verified a shallow filtered fetch and cone checkout on Windows and Linux. The checkout materialized 50 files at the measured revision. All matched their Git blobs, including the 32 under the two required directories.",
+    "Ran the original 23 search tests on each host with Python 3.14.11 and the locked dependency installed into a clean environment. Verified the dependency and test trees are unchanged from the measured revision.",
+    "Workflow contract and version tests passed on Windows and Linux, 29 on each. Checked the revised YAML with actionlint 1.7.12. Hosted performance of this change is unmeasured."
+  ],
+  "tested_source": "a0e509d6d9327e04774f7b335ccc814228dd7982",
+  "workflow_run": 52335846540,
+  "initial_job": 161866333416,
+  "retry_job": 161882414531,
+  "checkout_source": "https://github.com/actions/checkout/blob/3d3c42e5aac5ba805825da76410c181273ba90b1/src/git-source-provider.ts",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://git-scm.com/docs/git-sparse-checkout",
+      "native_result_sha256": "fb9cce9782ffdc41ccf9b460180d5e4a76401bdabed22ecad87fce108a58c92a"
+    }
+  ]
+}

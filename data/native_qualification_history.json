@@ -7015,6 +7015,7 @@
         "sha256": "48e2954c1a28316831b1a5330e2e644498fa2eb863cc6bb76275f843f10af2b5"
       },
       "superseded_sources": [
+        ".github/workflows/design-search.yml",
         ".github/workflows/offline-validation.yml",
         ".github/workflows/release.yml",
         "CONTRIBUTING.md",

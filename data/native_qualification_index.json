@@ -2660,7 +2660,6 @@
         ".github/workflows/azure-eventhub-dotnet.yml",
         ".github/workflows/azure-pipelines-node-control.yml",
         ".github/workflows/click-suffix-task.yml",
-        ".github/workflows/design-search.yml",
         ".github/workflows/docs-python-inventory.yml",
         ".github/workflows/image-cli-controls.yml",
         ".github/workflows/makefile-c.yml",
@@ -5970,7 +5969,17 @@
         "tools/_installed_search.py",
         "tools/_package_library.py"
       ]
+    },
+    {
+      "id": "design-search-inputs",
+      "review": {
+        "path": "artifacts/research/2026-12-28/design-search-inputs/review.json",
+        "sha256": "9ed16ee9b33a29954b5a7d5393691fe105d96cf52f770f36f61c1f7c6608dba6"
+      },
+      "sources": [
+        ".github/workflows/design-search.yml"
+      ]
     }
   ],
-  "history_sha256": "70d8700b48b39a694a386769f95adf3a64ace95f8119e68f91fb135bf87c9b3f"
+  "history_sha256": "10abeebe29fde2f883a8f4a7f081bf83f6f6ea5a308c751d4bbb0d1f141181a3"
 }
