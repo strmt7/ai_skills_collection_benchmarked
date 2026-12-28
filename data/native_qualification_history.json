@@ -8831,6 +8831,7 @@
         "sha256": "d6e5dac830427c2e4e93a1a0cc593b8d104a93f2598febd7eb49068f1978fda6"
       },
       "superseded_sources": [
+        "data/development_plan.json",
         "docs/development-status.md",
         "docs/muse-benchmarks.md"
       ]
@@ -9246,6 +9247,7 @@
         "sha256": "a051b439fded10829027a0a456858be72158c8f8729011f9bb81f4b876869ea0"
       },
       "superseded_sources": [
+        "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md"
       ]

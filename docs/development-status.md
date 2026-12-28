@@ -4,6 +4,99 @@ Continue single-session development on `main`. Check the current commit
 before applying any dated result.
 [Work order](../data/development_plan.json) · [Implementation plan](improvement-plan.md) · [Review queue](improvement-plan.md#next-bounded-cpu-review-queue)
 
+## Deployment decision for 28 December
+
+**Early alpha. Keep deployment on hold.** At [08d6211a](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/08d6211af73915d7e076ea6877874410c114b2da),
+the collection supports controlled development experiments. A successful
+installation cannot establish that the agent selected a useful guide or
+solved more tasks. There is no defensible deployment percentage or date.
+
+| Evidence | Verified scope | What would change the decision |
+| --- | --- | --- |
+| [Skill review](../data/improvement_ledger.json) | 673 entries across 15 categories. Research complete for 140 and revision complete for 73. Nine evaluations in progress, none complete. | Close the nine scoped evaluations first. Require an independent task, exact installed bytes and an evaluated outcome or document the specific missing capability. Resolve remaining entries by category. |
+| [Maintained versions](../data/improved_skills_manifest.json) | 132 packages marked unbenchmarked. Some earlier guide versions have development results. | Match the tested revision and delivered instructions to each package. Record explicit use and automatic selection separately. Never transfer an earlier score to a changed version. |
+| [Paired development](muse-order.md) | 196 task pairs. Original task subsets differ by request order. | Finish the [fixed repeat study](muse-benchmarks.md#repeat-the-installed-python-comparison-in-both-orders) without missing attempts. Report both periods and both orders or retain an unscored interruption. |
+| [Independent evidence](muse-benchmarks.md#final-benchmark-coverage) | Zero qualifying tasks and zero qualifying suites. The inventory has 4,154 unshared prompt rows after exact exclusions. | Verify rights, overlap and native grading. Register at least 2,000 distinct tasks across at least four established benchmarks. Adjust for related tasks and multiple claims. No development repeats count. |
+| Distribution | The [Python project](../pyproject.toml) declares an empty package list. The [skill archives](installation.md) are a separate deliverable. | Define the intended payload, notices and supported hosts. Verify isolated installation, relocation, rollback and cleanup on a clean host. Compare actual contents to the proposed revision. |
+| Hosted checks | Three verified failures on this revision. A push runs only a subset of workflows. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
+
+### Hosted failures and repair order
+
+1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52321726742/job/161820743366).**
+   The analyses ran. The gate counted 84 open alerts against a limit of
+   two. All 84 mapped to 23 files in 13 locked skill directories from
+   eight sources. Reconcile the original alert IDs privately by source
+   revision. Start with the two projects below. A repaired overlay does
+   not correct an alert in an unchanged mirror.
+   - The PowerPoint source accounts for 50. Compare the pinned v6.6.0
+     with [v8.3.0](https://github.com/hugohe3/ppt-master/releases/tag/v8.3.0).
+     The [recorded hold](../data/source_admission_holds.json) concerns
+     a different candidate. Require a fresh source, license, resource
+     and compatibility review. Keep the [editor notice](ppt-master-security.md).
+   - The DevOps source accounts for 17. Its [latest stable release](https://github.com/akin-ozer/cc-devops-skills/releases/tag/v1.0.0)
+     still matches the pin. Require corrected upstream content before
+     refreshing it. Even fixing both groups would leave 17 alerts across
+     six other sources. Verify each affected package, regenerate from
+     accepted upstream revisions and reconcile the same IDs after analysis.
+     A missing analyzer or excluded path cannot establish closure.
+2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52321726743/job/161817929082).**
+   The audit reported one affected version in three locks. Follow the
+   [Pillow update procedure](#p7-dependency-and-workflow-maintenance).
+   Keep the dependency gate blocking until all three environments pass.
+3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52321726756/job/161817928399).**
+   Gitleaks reported 674 historical matches. This does not identify 674
+   distinct secrets. Keep raw diagnostics private. Reconcile occurrences
+   by detector, distinct content and introducing revision. Preserve a
+   mapping from every reported occurrence to its disposition. Escalate
+   confirmed exposure for revocation before considering history changes.
+   A clean current patch cannot clear historical matches. Require full
+   history verification and keep the original detector coverage.
+
+The read-only source check resolved 11 current pins and 14 newer
+revisions among 31 lock records. Four owner sources stayed outside
+the check. Two EvoLinkAI repository lookups returned HTTP 404 through
+both authenticated and public requests. Preserve their provenance and
+verify the source identities before any replacement. Of the 84 open
+alerts, 65 map to six sources with newer revisions. The remaining 19
+map to two sources already current under their selection policies.
+An update may resolve **none** of these alerts. Check the original
+inventory after each admitted source change. Require a reviewed upstream
+correction for anything still present.
+
+The inventory describes existing hosted results. Keep the P8 boundaries
+on scanner and history changes. Preserve all thresholds and workflow
+failures. A later source release or an advisory listing alone is
+insufficient evidence that a problem has been resolved.
+
+### Sequence for the next candidate
+
+- **P7 and P9.** Reconcile each failing job with the exact source tree.
+  Prepare affected lock graphs and source candidates separately. Verify
+  each installation and workflow before combining changes.
+- **P1–P5.** Complete one isolated end-to-end comparison first. The
+  six-block diagnostic tests repeatability only. Keep the earlier
+  BigCodeBench interruption sealed. For repository repairs, give both
+  conditions the same public feedback and confirm the failing behavior
+  separately from ordinary tests.
+- **P3 and P6.** Work by candidate. Check delivery, withheld
+  recommendations, independent grades and practical regressions before
+  using untouched tasks. The filtered library cohort allows at most
+  108 balanced fresh tasks. Under the [illustrative assumptions](muse-benchmarks.md#how-much-confirmation-is-enough),
+  the chance of clearing both rules at that size is 58.16% for one
+  claim or 36.15% per claim across four Bonferroni-adjusted comparisons.
+  These are planning calculations. Increase independent coverage through
+  separately justified populations before sampling.
+- **P10 and P11.** Complete the compatibility and layout review after
+  the evidence gates. Reproduce the final package, documentation,
+  approvals, native results and hosted checks from one revision. Report
+  residual gaps to the owner. Do not tag or release.
+
+Recheck the [work order](../data/development_plan.json) with
+`python tools/report_development_plan.py --task P11 --blocking --json`.
+Recount skill stages with `python tools/manage_improvement_ledger.py --check --json`.
+Stages overlap. Never add their percentages or infer completion from
+the number of work packages.
+
 ## Release decision and next implementation steps
 
 **Hold release.** The current evidence supports local package and SDK behavior.
@@ -200,11 +293,14 @@ cannot silently repair submissions or change the scoring rules.
 
 ## Current position
 
+See the [deployment decision](#deployment-decision-for-28-december) for the
+latest reviewed revision. The following checkpoints preserve earlier failures.
+
 At [fddd9f6a](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/fddd9f6aedff3b5f1710ee16500e4900434eaad3),
 all five [validation jobs](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52288524650)
 passed, including the Python inventory checks. The workflow was cancelled
 because [Windows report compatibility on Python 3.13](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52288524650/job/161706127858)
-was cancelled during checkout. Check its next result. The
+was cancelled during checkout. The later [validation run](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52314194454) passed. The
 [dedicated inventory workflow](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52286822470)
 passed on the preceding revision. The three scanner failures remain open.
 
@@ -466,13 +562,22 @@ results, or dependency decisions for a specific change.
 
 ### P7 dependency and workflow maintenance
 
-The [December 26 audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/51985827560)
-identified Pillow 13.0.0 in the report, Crawl4AI and native PowerPoint locks.
-At that check the [upstream advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
-listed no fixed release. When a stable fix is available, regenerate the three
-hash sets together. Verify the report installation and rendering, the crawler
-and the native presentation controls, then rerun `python tools/audit_dependency_locks.py`.
-Keep the audit blocking while any affected version remains.
+On 28 December the [upstream advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9)
+named 13.1.0 as patched. [PyPI](https://pypi.org/project/pillow/) and the
+[official releases](https://github.com/python-pillow/Pillow/releases)
+still offered 13.0.0 as the latest stable version. Both version-specific
+endpoints returned HTTP 404 for 13.1.0. No earlier version cleared the
+published affected range.
+
+The declared graphs require Pillow through Matplotlib 3.11.2 for reports,
+Crawl4AI 0.9.6 for browsing and python-pptx 1.0.2 for presentations.
+Removing one pin would leave a transitive dependency. When a stable
+corrected build is available, check the advisory and actual wheel
+availability for every supported target. Regenerate all three hashed
+locks and dependent admission records. Resolve the combined report,
+test and coverage environments. Run a report render, an isolated
+crawler capture and the native presentation controls. Repeat the
+locked installations and dependency audit before accepting the change.
 
 Use exact official artifacts and run the compatibility controls for each
 affected platform before changing dependency pins. The uv 0.13.12 checkpoint passed Windows setup, both provider controls, and all five validation lanes in the retained retry. Repeat a cold crawler setup on a separate supported Linux host and capture the browser prerequisites and live result. The hosted freshness check still reports the already-qualified setup-uv v10.4.2 pin in the disabled Release workflow. Its pin-only publication was previously denied. Preserve the existing workflow without retrying the change, dispatching, or enabling it. A separate owner decision remains necessary. [Windows setup](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47304897857) · [Coverage retry](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/47304897856/job/144975839763)

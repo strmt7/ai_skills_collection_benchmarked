@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "08d6211af73915d7e076ea6877874410c114b2da",
+  "source_records": [
+    {
+      "path": "data/development_plan.json",
+      "sha256": "93457de9044c4ba5e51da12b9983310ca33ad388900ea43d843f03e0afaf9e70"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "26174fb5f010584b6d71d08d1149ef6c2a168ff82425522ef1fb974fbe690f40"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Deployment planning and read-only review of existing workflow results. No changes to findings, workflows, history, packages or release authorization.",
+  "checks": [
+    "Verified the 673-skill ledger across 15 categories, 132 maintained package records and the release work order. The release plan has ten unfinished prerequisite nodes. No independent studies have been admitted.",
+    "Compared the three failed push jobs with their actual logs. Counted 674 history matches, not unique secrets. Compared the 84 open alert records on main with the completed gate count. Each mapped to one locked skill directory. No raw scanner records or private identifiers are included.",
+    "Resolved source metadata using the declared selection policy. Two public source lookups also returned HTTP 404 on an independent request. Four owner sources stayed outside the check. A newer revision alone does not establish a fix.",
+    "Compared complete public source tree listings for the pinned and newer PowerPoint packages. All five previously flagged paths were present. One blob retained its exact identity. Neither a changed blob nor a missing path is evidence of remediation.",
+    "Checked the maintained Pillow advisory and the latest stable package metadata independently. The listed patched release was unavailable from both official release endpoints. Verified the three direct parent requirements using published package metadata.",
+    "Verified that the six edited next actions leave the task graph, states, release hold and all acceptance rules unchanged. Rechecked the numerical example by independent enumeration of paired outcome probabilities.",
+    "Affected tests on Linux and Windows. Linux 184 passed. Windows 184 passed. Verified the work-order interpreter, unchanged prerequisite graph, unchanged confirmation counts and documentation links."
+  ],
+  "observed_at_utc": "2026-12-28T15:16:03Z",
+  "source_lock_sha256": "1b3a8c2615f839fbc8d1af9fbc115e6bdd15c050d90c2ceec3111c76efaf74e1",
+  "sources_by_status": {
+    "current": 11,
+    "update_available": 14,
+    "error": 2,
+    "deferred": 4
+  },
+  "source_groups": [
+    {
+      "source": "ahmedasmar/devops-claude-skills",
+      "locked": "1489c33ad8829a11219e423327d6b59f8339cee4",
+      "observed": "1489c33ad8829a11219e423327d6b59f8339cee4",
+      "alerts": 2
+    },
+    {
+      "source": "akin-ozer/cc-devops-skills",
+      "locked": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "observed": "7fe7595e4512f8ce43dcf956aa5190b96d627dd1",
+      "alerts": 17
+    },
+    {
+      "source": "anthropics/skills",
+      "locked": "2c7ec5e78b8e5d43ea02e90bb8826f6b9f147b0c",
+      "observed": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "alerts": 1
+    },
+    {
+      "source": "hugohe3/ppt-master",
+      "locked": "a50758ac29ec027e85966db33e2ae80031446756",
+      "observed": "5dbe3a2cd13697d61d062cc7f2fe8850e4fb3444",
+      "alerts": 50
+    },
+    {
+      "source": "K-Dense-AI/scientific-agent-skills",
+      "locked": "eb20fb0dcb0b1dadaa3db2737188f0755bbc4770",
+      "observed": "526ebce143bc326f44471554e33d66a19c840360",
+      "alerts": 6
+    },
+    {
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "locked": "07f4ef3ac2568c25a3b0c8ef5165a86abc3e56e4",
+      "observed": "a38d04c3d5c298c851dbe5e6ee1965ee3de42cb5",
+      "alerts": 2
+    },
+    {
+      "source": "trailofbits/skills",
+      "locked": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
+      "observed": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "alerts": 3
+    },
+    {
+      "source": "Varnan-Tech/opendirectory",
+      "locked": "bc01f7c1c31f0af54c2924c1ec1abbb472ab1df4",
+      "observed": "caac7cda5621e289591e4e74b400e66ac72ad25b",
+      "alerts": 3
+    }
+  ],
+  "package_tree_comparison": {
+    "previous_files": 12994,
+    "candidate_files": 13259,
+    "prior_names": 5,
+    "unchanged": 1,
+    "same_content_anywhere": 1,
+    "missing": 0,
+    "common": 12908,
+    "entrypoint": true
+  },
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://pypi.org/project/pillow/",
+      "native_result_sha256": "ab0772be67594c7c49e97699ffa222e836a887061c60574932e09e4ac5f4656a"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9",
+      "native_result_sha256": "cbce3555e8cc0537535673aa5a8809752685b19c2c6fc0b2f02cdce464536fe2"
+    }
+  ],
+  "jobs": {
+    "dependency_audit": 161817929082,
+    "history": 161817928399,
+    "alert_budget": 161820743366
+  }
+}

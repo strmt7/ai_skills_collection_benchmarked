@@ -5375,7 +5375,6 @@
         "artifacts/research/2026-12-27/muse-transfer/README.md",
         "artifacts/research/2026-12-27/muse-transfer/observations.json",
         "artifacts/research/2026-12-27/muse-transfer/summary.json",
-        "data/development_plan.json",
         "docs/muse-transfer.md",
         "tests/test_report_muse_navigation.py",
         "tools/report_muse_navigation.py"
@@ -5843,7 +5842,6 @@
       "sources": [
         "artifacts/research/2026-12-28/library-order-interruption/README.md",
         "artifacts/research/2026-12-28/library-order-interruption/interruption.json",
-        "docs/development-status.md",
         "tests/test_audit_muse_isolation.py",
         "tools/audit_muse_isolation.py"
       ]
@@ -5937,7 +5935,18 @@
         "tools/muse_evalplus.py",
         "tools/muse_evalplus_order.py"
       ]
+    },
+    {
+      "id": "deployment-review",
+      "review": {
+        "path": "artifacts/research/2026-12-28/deployment-review/review.json",
+        "sha256": "d3a171293f7733e18acf051946b7c4ca84ec32d6235ab1d84ad809ec31b44f0a"
+      },
+      "sources": [
+        "data/development_plan.json",
+        "docs/development-status.md"
+      ]
     }
   ],
-  "history_sha256": "ed89289a4a0c5fdda969501c36d9a0f7ca9d5cfd44ac6844f723b1b41ed4a4b4"
+  "history_sha256": "98cf9c697b16970d9ab699cb72f753ded8426c55fea650521402c56a5256dd03"
 }
