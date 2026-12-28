@@ -42,7 +42,7 @@ ROUTING_VERSION = 3
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "7e0f299c3411277804b044b8b8d27472d854377e4b1e30ab2ea663aafa701174",
+        "d315d0b3bf5b6bc600e60ab3b3c56a5e16935591d457ff13d72bf59ed070181d",
     ),
     "tools/_package_ranking.py": (
         "library/find/_package_ranking.py",
@@ -52,6 +52,10 @@ SEARCH_FILES = {
 
 # Preserve complete version 3 builds. The single-request launcher works
 # with both the original single-request ranker and its phrase-aware successor.
+_GROUPS_SEARCH = {
+    "library/find/__main__.py": "7e0f299c3411277804b044b8b8d27472d854377e4b1e30ab2ea663aafa701174",
+    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+}
 _TOPICS_SEARCH = {
     "library/find/__main__.py": "baf1abe9391cb5b4ef18d45dea19ba1f5f9659797ad9c7bb99cc73cfcb249676",
     "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
@@ -120,6 +124,7 @@ class SearchVersion(Enum):
     RECOMMEND = "recommend"
     TOPICS = "topics"
     GROUPS = "groups"
+    BATCH = "batch"
 
 
 def verify_search_program(files: dict[str, Any]) -> SearchVersion:
@@ -132,6 +137,8 @@ def verify_search_program(files: dict[str, Any]) -> SearchVersion:
             raise ValueError(f"Package library search program differs: {path}")
         observed[path] = record.get("sha256")
     if observed == current:
+        return SearchVersion.BATCH
+    if observed == _GROUPS_SEARCH:
         return SearchVersion.GROUPS
     if observed == _TOPICS_SEARCH:
         return SearchVersion.TOPICS
@@ -454,6 +461,14 @@ Only `candidate` returns a guide. Use `--details` or `--explain` for more
 context. For a list, paging or other filters, omit `--recommend`.
 """
 
+BATCH_HELP = """
+To look up independent tasks together, add `--also "another task"` to
+`--task` up to seven times. Read `pages` with the main task first, then the
+extra tasks in order, including empty results. All tasks use the same options.
+Run separate searches if permissions differ. An invalid request fails the
+entire batch. Nothing is cached on disk.
+"""
+
 GROUP_HELP = """
 Some guides need a technology name or a combination of words such as a
 product and its programming language. For `no_topic`, provide the missing
@@ -465,6 +480,28 @@ TOPIC_HELP = """
 Some guides also require an explicit technology name for recommendations.
 `no_topic` means the task lacks every declared term. Include the relevant
 framework or language if known. Ordinary lists remain available without it.
+"""
+
+BATCH_INSTRUCTIONS = """---
+name: skill-library
+description: Find installed skills by task, name or ID.
+---
+
+[Agent tools](../../../docs/agent-tools.md) are optional.
+Open `../../../library/skills/<name>/SKILL.md`, browse the [index](../../../library/index.md)
+or run from [root](../../../README.md):
+
+`python -I -B library/find --task "task"` or `--id ID`.
+Repeat `--also "task"` up to 7 times with the same permissions.
+
+Start with unfiltered results. Use `--offset 3` for more, `--details` for IDs, `--explain` for overlap,
+`--distinct` for copies or `--varied` for several goals. A nonempty filtered list can omit
+the right guide with `--focused`.
+If maintained, repeat `--can` per action. Add `--recommend` to skip substitutes.
+
+Check [limits](../../../docs/benchmark-results.md). Honor
+`disable-model-invocation: true` unless the user explicitly requests that skill.
+Skip unrelated guides. Verify results.
 """
 
 RECOMMEND_INSTRUCTIONS = """---
@@ -518,6 +555,7 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
         SearchVersion.RECOMMEND: varied + ACTIONS_HELP + RECOMMEND_HELP,
         SearchVersion.TOPICS: varied + ACTIONS_HELP + RECOMMEND_HELP + TOPIC_HELP,
         SearchVersion.GROUPS: varied + ACTIONS_HELP + RECOMMEND_HELP + GROUP_HELP,
+        SearchVersion.BATCH: varied + ACTIONS_HELP + RECOMMEND_HELP + GROUP_HELP + BATCH_HELP,
     }[search]
 
 
@@ -545,7 +583,7 @@ def directory(
     skills: list[dict[str, Any]],
     *,
     version: int = ROUTING_VERSION,
-    search: SearchVersion = SearchVersion.GROUPS,
+    search: SearchVersion = SearchVersion.BATCH,
     legacy: LegacyRouter | None = None,
 ) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
@@ -601,6 +639,7 @@ def directory(
             SearchVersion.RECOMMEND: RECOMMEND_INSTRUCTIONS,
             SearchVersion.TOPICS: RECOMMEND_INSTRUCTIONS,
             SearchVersion.GROUPS: RECOMMEND_INSTRUCTIONS,
+            SearchVersion.BATCH: BATCH_INSTRUCTIONS,
         }[search]
         files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else instructions).encode()
         files.update(_name_index(pages))

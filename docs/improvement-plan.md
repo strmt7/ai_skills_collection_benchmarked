@@ -34,10 +34,13 @@ preserves its original findings. Development uses one worker on `main`.
    to the target environment. Measure whether the model checks uncertain
    calls, whether its answer improves and whether correct answers regress.
    Compare the revised guide separately. Never encode case answers in it.
-3. **Test discovery separately.** A directly supplied guide can help
-   without ever being selected. Measure selection on fresh tasks with
-   relevant and unrelated options. Record skipped and mistaken choices.
-   Keep the original baseline free of catalog text.
+3. **Test discovery separately.** The [discovery replay](../artifacts/research/2026-12-28/installed-task-batches/README.md)
+   offered a guide for 4 of 80 earlier coding prompts. In 53 cases the
+   top guide lacked a procedure declaration. Review missing declarations
+   by category against actual permission needs. On fresh tasks, label
+   relevant and unrelated guides independently, including cases where
+   none should apply. Measure missed and mistaken choices before comparing
+   outcomes with an unguided baseline free of catalog text.
 4. **Review the remaining catalog by category.** The 28 December ledger
    covers 673 entries across 15 categories. Research is complete for 140,
    revision for 73 and evaluation for none. Start with the nine ongoing

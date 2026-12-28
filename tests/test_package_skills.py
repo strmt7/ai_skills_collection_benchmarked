@@ -1702,6 +1702,15 @@ def test_library_cli_installs_a_single_router(published_source, tmp_path, monkey
         else:
             assert focused.returncode == 0
             assert json.loads(focused.stdout) == json.loads(result.stdout)
+            batch = subprocess.run(
+                [*command, *args, "--also", "zznomatchzz", "--also", args[1]],
+                cwd=tmp_path,
+                check=True,
+                capture_output=True,
+                timeout=15,
+            )
+            single = json.loads(result.stdout)
+            assert json.loads(batch.stdout) == {"pages": [single, {"matches": [], "more": False}, single]}
         explained = subprocess.run(
             [*command, *args, "--details", "--explain"], cwd=tmp_path, capture_output=True, timeout=15
         )
@@ -1822,6 +1831,7 @@ def test_action_search_in_verified_installation(published_source, tmp_path, manu
         (library_layout._ACTIONS_SEARCH, library_layout.ACTIONS_INSTRUCTIONS, "--recommend"),
         (library_layout._RECOMMEND_SEARCH, library_layout.RECOMMEND_INSTRUCTIONS, "no_topic"),
         (library_layout._TOPICS_SEARCH, library_layout.RECOMMEND_INSTRUCTIONS, "combination of words"),
+        (library_layout._GROUPS_SEARCH, library_layout.RECOMMEND_INSTRUCTIONS, "--also"),
     ],
 )
 def test_previous_library_retains_its_search_instructions(

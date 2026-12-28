@@ -5712,7 +5712,6 @@
         "sha256": "0758ddd0b4a22ad9fd0c47839b8620590c1184e6187b16cd1820105b205c83d4"
       },
       "sources": [
-        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "artifacts/research/2026-12-28/app-configuration/README.md",
         "artifacts/research/2026-12-28/app-configuration/check_node.ts",
         "artifacts/research/2026-12-28/app-configuration/check_python.py",
@@ -5731,11 +5730,7 @@
         "included/improved/skills/azure-appconfiguration-typescript/SKILL.md",
         "included/improved/skills/azure-appconfiguration-typescript/examples/settings.ts",
         "included/improved/skills/azure-appconfiguration-typescript/provenance/original-SKILL.md",
-        "included/improved/skills/azure-appconfiguration-typescript/references/actions.json",
-        "tests/test_package_ranking.py",
-        "tests/test_package_skills.py",
-        "tools/_installed_search.py",
-        "tools/_package_library.py"
+        "included/improved/skills/azure-appconfiguration-typescript/references/actions.json"
       ]
     },
     {
@@ -5826,10 +5821,8 @@
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-documentation-lookup-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-documentation-lookup-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-documentation-lookup-skill-md.json",
-        "docs/installation.md",
         "included/improved/skills/verify-versioned-documentation/SKILL.md",
-        "included/improved/skills/verify-versioned-documentation/references/actions.json",
-        "tests/test_installed_search.py"
+        "included/improved/skills/verify-versioned-documentation/references/actions.json"
       ]
     },
     {
@@ -5873,12 +5866,30 @@
         "artifacts/research/2026-12-28/library-order-interruption/README.md",
         "artifacts/research/2026-12-28/library-order-interruption/interruption.json",
         "docs/development-status.md",
-        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_audit_muse_isolation.py",
         "tools/audit_muse_isolation.py"
       ]
+    },
+    {
+      "id": "installed-task-batches",
+      "review": {
+        "path": "artifacts/research/2026-12-28/installed-task-batches/review.json",
+        "sha256": "046fe1208db74ed41870a1dc72705df57fb0d9913dd6843a3cfc07fd22a44ada"
+      },
+      "sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "artifacts/research/2026-12-28/installed-task-batches/README.md",
+        "artifacts/research/2026-12-28/installed-task-batches/verify.py",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
+      ]
     }
   ],
-  "history_sha256": "ac9ec4027b746a2545b9d65100686f2c0ece4ec1247af648b58223783e66c9f6"
+  "history_sha256": "c324d27d92466a47ef9d6a7eddd6ab5a236b17b6d68a9ccd51fcb83aed615eb7"
 }

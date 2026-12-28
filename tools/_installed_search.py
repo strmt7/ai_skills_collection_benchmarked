@@ -73,6 +73,23 @@ class TaskBatch:
         """Count distinct task words for the visible representatives only."""
         return self._index.explain(self._requests[position], visible)
 
+    def decide(
+        self,
+        position: int,
+        keys: list[str],
+        allowed: Collection[str],
+        topics: dict[str, _Topics],
+        overlap: dict[str, dict[str, int]],
+    ) -> str:
+        """Check only the winner and only against the words in this task."""
+        best = keys[0] if keys else None
+        decision = recommendation(best, allowed, overlap[best]["scope"] if best is not None else 0)
+        if decision == "candidate" and best is not None and best in topics:
+            words = set(self._requests[position])
+            if not any(group <= words for group in topics[best]):
+                return "no_topic"
+        return decision
+
 
 def instruction_groups(keys: Iterable[str], digests: dict[str, str]) -> dict[str, list[str]]:
     """Keep the first ranked match for each exact file and preserve the other matching IDs in order."""
@@ -290,6 +307,7 @@ def _availability(
             continue
         options, terms = _rules(_checked(root, manifest, path, MAX_ACTIONS_FILE))
         wrapper = _checked(root, manifest, row["entrypoint"], MAX_INSTRUCTIONS)
+        check_compatibility(wrapper, row, original=False)
         # Maintained library wrappers use a single canonical frontmatter flag.
         if b"\ndisable-model-invocation: true\n" in wrapper:
             counts["manual_only"] += 1
@@ -329,8 +347,9 @@ def search(
     distinct: bool = False,
     can: Iterable[str] | None = None,
     recommend: bool = False,
+    also: tuple[str, ...] = (),
 ) -> dict[str, Any]:
-    """Return a short list of entrypoints. An unknown ID never falls back to ranking."""
+    """Verify one library and return a page per query. Exact IDs never fall back to ranking."""
     available = None if can is None else set(can)
     if recommend and (exact or not available or offset is not None or varied or focused or distinct or limit != 1):
         raise ValueError("--recommend requires --task, --can and a single result without paging or other filters")
@@ -346,7 +365,12 @@ def search(
         raise ValueError("--focused requires --task")
     if exact and explain:
         raise ValueError("--explain requires --task")
-    if not query.strip() or len(query) > 4096 or not 1 <= limit <= 5:
+    if exact and also:
+        raise ValueError("--also requires --task")
+    if len(also) > 7:
+        raise ValueError("Supply at most eight searches per lookup")
+    queries = (query, *also)
+    if not 1 <= limit <= 5 or any(not text.strip() or len(text) > 4096 for text in queries):
         raise ValueError("Supply 1–4096 characters and a limit from 1 to 5")
     manifest = json.loads(_read(root, "package-manifest.json", MAX_MANIFEST), object_pairs_hook=_unique)
     if (
@@ -359,64 +383,73 @@ def search(
     ):
         raise ValueError("Expected a version 3 library directory")
     rows = entries(manifest)
-    result: dict[str, Any] = {}
+    availability: dict[str, int] | None = None
     usable: dict[str, list[str]] = {}
     topics: dict[str, _Topics] = {}
     if available is not None:
         usable, excluded, topics = _availability(root, manifest, rows, available)
         if not recommend:
             rows = {key: rows[key] for key in usable}
-        result["availability"] = {"eligible": len(usable), **excluded}
+        availability = {"eligible": len(usable), **excluded}
+
     start = offset or 0
     end = start + limit
-    overlap: dict[str, dict[str, int]] = {}
-    groups: dict[str, list[str]] = {}
+    digests: dict[str, str] | None = {} if distinct else None
+    batch = None
     if exact:
-        keys = [query] if query in rows else []
+        rankings = [[query] if query in rows else []]
     else:
-        digests: dict[str, str] | None = {} if distinct else None
-        batch = TaskBatch(_documents(root, manifest, rows, digests), (query,))
-        (keys,) = batch.rank(varied=varied)
-        if focused:
-            overlap = batch.explain(0, keys)
-            keys = [key for key in keys if _focused(overlap[key])]
-        if digests is not None:
+        batch = TaskBatch(_documents(root, manifest, rows, digests), queries)
+        rankings = batch.rank(varied=varied)
+        if digests is not None and available is not None:
+            # The same instructions can have different usable procedures.
+            digests = {key: digest + ":" + ",".join(usable[key]) for key, digest in digests.items()}
+
+    # Eligibility already verified every usable wrapper in this invocation.
+    checked = set(usable)
+    pages = []
+    for position, keys in enumerate(rankings):
+        result: dict[str, Any] = {}
+        if availability is not None:
+            result["availability"] = availability.copy()
+        overlap: dict[str, dict[str, int]] = {}
+        groups: dict[str, list[str]] = {}
+        if batch is not None:
+            if focused:
+                overlap = batch.explain(position, keys)
+                keys = [key for key in keys if _focused(overlap[key])]
+            if digests is not None:
+                groups = instruction_groups(keys, digests)
+                keys = list(groups)
+            if (explain or recommend) and not focused:
+                overlap = batch.explain(position, keys[start:end])
+            if recommend:
+                decision = batch.decide(position, keys, usable, topics, overlap)
+                result["decision"] = decision
+                keys = keys[:1] if decision == "candidate" else []
+        matches = []
+        for key in keys[start:end]:
+            row = rows[key]
+            if key not in checked:
+                wrapper = _checked(root, manifest, row["entrypoint"], MAX_INSTRUCTIONS)
+                check_compatibility(wrapper, row, original=manifest["variant"] == "original")
+                checked.add(key)
+            scope = {"id": key, "description": row["search_description"]} if details else {"preview": row["preview"]}
+            match: dict[str, Any] = {"entrypoint": row["entrypoint"], **scope}
             if available is not None:
-                # The same instructions can have different usable procedures.
-                digests = {key: digests[key] + ":" + ",".join(usable[key]) for key in keys}
-            groups = instruction_groups(keys, digests)
-            keys = list(groups)
-        if (explain or recommend) and not focused:
-            overlap = batch.explain(0, keys[start:end])
-        if recommend:
-            best = keys[0] if keys else None
-            decision = recommendation(best, usable, overlap[best]["scope"] if best is not None else 0)
-            if decision == "candidate" and best is not None and best in topics:
-                words = set(_tokens(query))
-                if not any(group <= words for group in topics[best]):
-                    decision = "no_topic"
-            result["decision"] = decision
-            keys = keys[:1] if decision == "candidate" else []
-    matches = []
-    for key in keys[start:end]:
-        row = rows[key]
-        wrapper = _checked(root, manifest, row["entrypoint"], MAX_INSTRUCTIONS)
-        check_compatibility(wrapper, row, original=manifest["variant"] == "original")
-        scope = {"id": key, "description": row["search_description"]} if details else {"preview": row["preview"]}
-        match: dict[str, Any] = {"entrypoint": row["entrypoint"], **scope}
-        if available is not None:
-            match["procedures"] = usable[key]
-        if "compatibility" in row:
-            match["compatibility"] = row["compatibility"]
-        if explain:
-            match["overlap"] = overlap[key]
-        if distinct:
-            if details:
-                match["same_instruction_ids"] = groups[key]
-            else:
-                match["other_matches"] = len(groups[key])
-        matches.append(match)
-    return {**result, "matches": matches, "more": len(keys) > end}
+                match["procedures"] = usable[key].copy()
+            if "compatibility" in row:
+                match["compatibility"] = row["compatibility"]
+            if explain:
+                match["overlap"] = overlap[key]
+            if distinct:
+                if details:
+                    match["same_instruction_ids"] = groups[key]
+                else:
+                    match["other_matches"] = len(groups[key])
+            matches.append(match)
+        pages.append({**result, "matches": matches, "more": len(keys) > end})
+    return {"pages": pages} if also else pages[0]
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -425,6 +458,9 @@ def build_parser() -> argparse.ArgumentParser:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--task", help="Short task description to rank against installed instructions")
     mode.add_argument("--id", help="Exact catalog ID")
+    parser.add_argument(
+        "--also", action="append", default=[], help="Add up to seven independent tasks with the same options"
+    )
     parser.add_argument(
         "--can",
         action="append",
@@ -469,6 +505,7 @@ def main(argv: list[str] | None = None) -> int:
             Path(__file__).resolve().parents[2],
             args.id if exact else args.task,
             exact=exact,
+            also=tuple(args.also),
             limit=args.limit if args.limit is not None else (1 if args.recommend else 3),
             recommend=args.recommend,
             offset=args.offset,

@@ -148,15 +148,18 @@ def test_library_accepts_complete_search_builds_only():
         (library._ACTIONS_SEARCH, versions.ACTIONS),
         (library._RECOMMEND_SEARCH, versions.RECOMMEND),
         (library._TOPICS_SEARCH, versions.TOPICS),
-        (current, versions.GROUPS),
+        (library._GROUPS_SEARCH, versions.GROUPS),
+        (current, versions.BATCH),
     ):
         files = {path: {"git_blob": "0" * 40, "sha256": digest} for path, digest in build.items()}
         assert library.verify_search_program(files) is expected
         router = library.directory([], search=expected)[library.ROUTER]
-        recommendations = (versions.RECOMMEND, versions.TOPICS, versions.GROUPS)
+        groups = (versions.GROUPS, versions.BATCH)
+        topics = (versions.TOPICS, *groups)
+        recommendations = (versions.RECOMMEND, *topics)
         actions = (versions.ACTIONS, *recommendations)
-        assert ("no_topic" in library.search_help(expected, None)) is (expected in (versions.TOPICS, versions.GROUPS))
-        assert ("combination of words" in library.search_help(expected, None)) is (expected is versions.GROUPS)
+        assert ("no_topic" in library.search_help(expected, None)) is (expected in topics)
+        assert ("combination of words" in library.search_help(expected, None)) is (expected in groups)
         varied = (versions.VARIED, *actions)
         assert (b"--explain" in router) is (expected in (versions.OVERLAP, versions.FOCUSED, versions.PAGED, *varied))
         assert (b"--focused" in router) is (expected in (versions.FOCUSED, versions.PAGED, *varied))
@@ -164,7 +167,7 @@ def test_library_accepts_complete_search_builds_only():
         for flag in ("--varied", "--distinct"):
             assert (flag.encode() in router) is (expected in varied)
             assert (flag in library.search_help(expected, None)) is (expected in varied)
-        for flag, supported in (("--can", actions), ("--recommend", recommendations)):
+        for flag, supported in (("--can", actions), ("--recommend", recommendations), ("--also", (versions.BATCH,))):
             assert (flag.encode() in router) is (expected in supported)
             assert (flag in library.search_help(expected, None)) is (expected in supported)
         assert (b"--details" in router) is (expected is not versions.PREVIEW)

@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "95e98a07d9a1b13b1e6f7e1547dfe46e2ce280ba",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "e10c74ffc617a06dd74c2a733b9ad1069d912fc16d03d3fed2cda60d23c3af31"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/installed-task-batches/README.md",
+      "sha256": "38653fc8a65d3af4c4e55bfb4fee7d3864b511ba04357782ce6c3fcbc61c4a30"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/installed-task-batches/verify.py",
+      "sha256": "7577340f83750ae50bf9af6e01bee3ba73fa3da53e64a0601631a6c523e0b3f0"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "d3ad7b288a6a3903451d8f0b5c15b9f685778c559fec3525a11bfc263a205896"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "a80bebf9f91f26dd7cc071ce44a7ffb193c6ee033f7e92f1d34d0f4828839f8c"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "d843f1b18d5df11fcc813e442c5055fb6da11651d3e7b772e72fa8cfcff2e050"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "74e81c449b1c7fd72ffaf2de56de8d9445a122b5329e580b1e2e79dcb0c157f7"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "6321ca7ac8b32eea851b26426a08edbb3249ba1dc68e8c8b4850cfed3a936054"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "d315d0b3bf5b6bc600e60ab3b3c56a5e16935591d457ff13d72bf59ed070181d"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "f95efc74959c61dab0ba8d62fb84a31d08d25556d7d8859bf049f5a63105feee"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Installed library discovery and lookup cost. Development inputs only. No model evaluation or confirmation credit.",
+  "checks": [
+    "Verified the previous 130-guide library against its commit. Compared 144 lookups across four option sets including filtering, grouped results, pagination, recommendations and explanations. Every page agreed with its separate lookup in the previous build. Replayed another 180 previously assigned publisher prompts and checked all recommendation pages against separate calls.",
+    "Verified the command from outside the installation on Windows with Python 3.11 through 3.14 and the PowerShell launcher. Checked all 900 manifest entries after use. Restored explicit consent wording after two packaging test failures and reran both suites.",
+    "Measured eight task searches in a 130-guide maintained library using Python 3.14.11 on Windows. Compared eight interpreter launches with one using --also. Warmed both paths, then alternated which ran first over six rounds per build. Timings include process startup and JSON parsing under shared host load. Separate instrumentation counted application reads and bytes, not physical disk traffic. The second build includes the revised router and help.",
+    "Rebuilt the pinned library for the discovery replay. Swapping two decision counts or modifying one dataset caused verification to fail. The study has no relevance judgments. An offer, omission or faster lookup alone does not establish a model benefit.",
+    "Replayed all 8,192 SkillRet training requests over 10,123 guides before accepting the launcher digest. The ordered outcome file was byte identical. Separately replayed the prior completed BigCodeBench grades without changing the report.",
+    "Affected tests on Linux and Windows. Linux 2081 passed. Windows 2079 passed. Two POSIX-only tests skipped on Windows and passed on Linux. Ruff lint and formatting passed. Compiled all changed tool and test modules and checked them with Mypy for Python 3.11 through 3.14 on both targets."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.python.org/3.14/library/argparse.html",
+      "native_result_sha256": "ce95e18f2bb4af6ffd284e349b7c7943b0152a0bf94ead3ed84636159ca2c80e"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.python.org/3.14/library/timeit.html",
+      "native_result_sha256": "caf38089da1e5b37edddb996b59f8e13f5a7451849c0e4d570c29ff2a2e0699d"
+    }
+  ],
+  "discovery": {
+    "actions": [
+      "read-code",
+      "edit-code",
+      "read-tests",
+      "run-tests"
+    ],
+    "outcome_sha256": "0db66ec02f940b724bbb266e32b35bc368e111f58fb430ad63de12d5fd5ec34b",
+    "first_choice": {
+      "python": {
+        "undeclared": 13,
+        "no_scope": 6,
+        "no_topic": 2,
+        "missing_actions": 3
+      },
+      "python-transfer": {
+        "no_scope": 2,
+        "undeclared": 19,
+        "candidate": 1,
+        "no_topic": 2
+      },
+      "bigcodebench": {
+        "undeclared": 21,
+        "no_scope": 4,
+        "no_topic": 3,
+        "candidate": 3,
+        "missing_actions": 1
+      },
+      "ifeval": {
+        "undeclared": 10,
+        "no_topic": 2
+      },
+      "ifeval-followup": {
+        "undeclared": 23,
+        "no_topic": 5
+      },
+      "aime25": {
+        "missing_actions": 8,
+        "undeclared": 21,
+        "no_scope": 1
+      },
+      "aime26": {
+        "undeclared": 16,
+        "no_topic": 2,
+        "missing_actions": 10,
+        "no_scope": 2
+      }
+    },
+    "available": {
+      "undeclared": 117,
+      "eligible": 9,
+      "missing_actions": 4
+    },
+    "queries": 180
+  },
+  "focused_replay_sha256": "2538ad393715673c7719aef0b46eb74f898b696d079153b8991aa0999759c1cd",
+  "timing": {
+    "tasks": [
+      "Verify an API migration against versioned release notes",
+      "Review the Python command line and environment settings when a false option overrides an INI value",
+      "Check whether a Pydantic PATCH payload preserves an omitted field and an explicit null",
+      "Trace Python transformation when duplicate values vanish after grouping",
+      "Generate API documentation from source",
+      "List changes in a release",
+      "Trace a FastAPI APIRouter status code mismatch in a mounted route through the client",
+      "Trace AzureAppConfigurationClient conditional writes in Python"
+    ],
+    "flags": [
+      "--can",
+      "read-code",
+      "--can",
+      "read-tests",
+      "--recommend",
+      "--details",
+      "--explain"
+    ],
+    "python": [
+      "3.11.18",
+      "3.12.16",
+      "3.13.18",
+      "3.14.11"
+    ],
+    "first": {
+      "separate_seconds": [
+        1.2216,
+        1.3876,
+        1.3206,
+        1.3494,
+        1.241,
+        1.4471
+      ],
+      "batch_seconds": [
+        0.1624,
+        0.163,
+        0.1588,
+        0.1634,
+        0.1813,
+        0.3108
+      ],
+      "separate_reads": 1264,
+      "batch_reads": 158,
+      "separate_bytes": 6825360,
+      "batch_bytes": 853170
+    },
+    "final": {
+      "separate_seconds": [
+        1.5694,
+        1.5314,
+        1.552,
+        1.5609,
+        1.6512,
+        1.6305
+      ],
+      "batch_seconds": [
+        0.2095,
+        0.2091,
+        0.1858,
+        0.1906,
+        0.1854,
+        0.1941
+      ],
+      "separate_reads": 1264,
+      "batch_reads": 158,
+      "separate_bytes": 6825360,
+      "batch_bytes": 853170
+    }
+  }
+}

@@ -389,6 +389,19 @@ python -I -B library/find --task "check that required pytest cases actually ran"
 python -I -B library/find --id "<catalog-id>"
 ```
 
+For two to eight independent tasks with the same permissions, add
+`--also` once per extra task. Check `python -I -B library/find --help` for
+support in older installations.
+
+```sh
+python -I -B library/find --task "review a partial update" --also "check a build pipeline"
+```
+
+Read `pages` in order. Each page has the same fields as a separate search,
+including empty results. Options apply to every task. Use separate calls
+for different permissions or exact IDs. The program shares one scan within
+the call and returns no pages if any request or checked file is invalid.
+
 On Windows x64 without Python, the included launcher can provision its
 locked environment. The initial setup requires downloads.
 

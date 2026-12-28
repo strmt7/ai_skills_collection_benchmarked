@@ -61,6 +61,87 @@ def declare_actions(root: Path, manifest: dict[str, Any], name: str, rules: dict
     return root / path
 
 
+@pytest.mark.parametrize(
+    "options",
+    [
+        {},
+        {"details": True, "explain": True, "offset": 1},
+        {"focused": True, "distinct": True, "varied": True, "explain": True},
+        {"distinct": True, "details": True, "can": ["read-code"]},
+    ],
+)
+def test_batch_matches_single_pages_and_reads_each_path_once(tmp_path, library, monkeypatch, options):
+    declare_actions(tmp_path, library, "alpha", {"review": ["read-code"]})
+    declare_actions(tmp_path, library, "beta", {"check": ["read-code"]})
+    save(tmp_path, library)
+    queries = ("alpha beta", "shared", "hiddenbeta", "unknown", "alpha", "gamma", "delta", "shared")
+    expected = [lookup.search(tmp_path, text, exact=False, limit=1, **options) for text in queries]
+    reads = set()
+    original = lookup._read
+
+    def observe(root, path, limit):
+        assert path not in reads
+        reads.add(path)
+        return original(root, path, limit)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(lookup, "_read", observe)
+        result = lookup.search(tmp_path, queries[0], also=queries[1:], exact=False, limit=1, **options)
+    assert "package-manifest.json" in reads and library["skills"][0]["maintained_entrypoint"] in reads
+    assert result == {"pages": expected}
+    (tmp_path / library["skills"][0]["maintained_entrypoint"]).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        lookup.search(tmp_path, queries[0], also=queries[1:], exact=False, limit=1, **options)
+
+
+def test_batch_never_combines_topics_or_substitutes_an_available_runner_up(tmp_path, library):
+    declare_actions(tmp_path, library, "alpha", {"$topics": [["rust", "client"]], "review": ["read-code"]})
+    declare_actions(tmp_path, library, "beta", {"change": ["edit-code"]})
+    save(tmp_path, library)
+    queries = ("alpha Rust", "alpha client", "alpha Rust client", "beta beta alpha", "unknown", "alpha Rust client")
+    pages = lookup.search(
+        tmp_path, queries[0], also=queries[1:], exact=False, limit=1, can=["read-code"], recommend=True, explain=True
+    )["pages"]
+    assert [page["decision"] for page in pages] == [
+        "no_topic",
+        "no_topic",
+        "candidate",
+        "unavailable",
+        "no_match",
+        "candidate",
+    ]
+    assert [bool(page["matches"]) for page in pages] == [False, False, True, False, False, True]
+    assert pages[2] == pages[5]
+    pages[2]["matches"][0]["procedures"].clear()
+    pages[2]["availability"].clear()
+    assert pages[5]["matches"][0]["procedures"] == ["review"] and pages[5]["availability"]["eligible"] == 1
+
+
+@pytest.mark.parametrize(
+    ("mode", "extra", "reason"),
+    [
+        ("--id", ["alpha"], "--task"),
+        ("--task", ["beta", " "], "4096"),
+        ("--task", ["a" * 4097], "4096"),
+        ("--task", ["beta"] * 8, "eight"),
+    ],
+)
+def test_batch_rejects_all_invalid_requests_before_io(monkeypatch, capsys, mode, extra, reason):
+    monkeypatch.setattr(lookup, "_read", lambda *_: pytest.fail("unexpected read"))
+    assert lookup.main([mode, "alpha", *(arg for text in extra for arg in ("--also", text))]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out and reason in json.loads(captured.err)["error"]
+
+
+def test_batch_never_prints_partial_results_if_a_later_wrapper_changed(tmp_path, library, monkeypatch, capsys):
+    save(tmp_path, library)
+    monkeypatch.setattr(lookup, "__file__", str(tmp_path / "library/find/__main__.py"))
+    (tmp_path / library["skills"][1]["entrypoint"]).write_bytes(b"changed")
+    assert lookup.main(["--task", "alpha", "--also", "beta"]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out and "digest mismatch" in json.loads(captured.err)["error"]
+
+
 @pytest.mark.parametrize("text", ["alpha", "alpha pytorchlight", "alpha pytorch2"])
 def test_topic_mismatch_abstains_without_hiding_an_available_guide(tmp_path, library, text):
     declare_actions(tmp_path, library, "alpha", {"$topics": ["pytorch"], "review": ["read-code"]})

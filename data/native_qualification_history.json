@@ -9159,10 +9159,15 @@
         "sha256": "0758ddd0b4a22ad9fd0c47839b8620590c1184e6187b16cd1820105b205c83d4"
       },
       "superseded_sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "data/improved_skills_manifest.json",
         "docs/improvement-plan.md",
         "docs/installation.md",
-        "tests/test_installed_search.py"
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     },
     {
@@ -9212,6 +9217,25 @@
       "superseded_sources": [
         "docs/muse-benchmarks.md",
         "tools/audit_muse_isolation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/api-compatibility/review.json",
+        "sha256": "d4c6bee7f972b19c485d9106138b2f1ad202fd22b7e30dae85c855b931247e44"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_installed_search.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/library-order-interruption/review.json",
+        "sha256": "a051b439fded10829027a0a456858be72158c8f8729011f9bb81f4b876869ea0"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
       ]
     }
   ]
