@@ -6,7 +6,7 @@ before applying any dated result.
 
 ## Deployment decision for 28 December
 
-**Early alpha. Keep deployment on hold.** At [b14af926](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b14af926268c248ba80a50c000d9ef8ea6232e91),
+**Early alpha. Keep deployment on hold.** At [acb46005](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/acb460059f4440735ccfa5397a08d9c2da73e4b3),
 the collection supports controlled development experiments. A successful
 installation cannot establish that the agent selected a useful guide or
 solved more tasks. There is no defensible deployment percentage or date.
@@ -18,11 +18,20 @@ solved more tasks. There is no defensible deployment percentage or date.
 | [Paired development](muse-order.md) | 196 original pairs. [Repeating 24 Python tasks](../artifacts/research/2026-12-28/python-order-results/README.md) added no independent evidence. The only guided win disappeared in the other order. | Keep the guide experimental. Evaluate a new version on separate development tasks with a frozen comparison and a test of automatic selection. |
 | [Independent evidence](muse-benchmarks.md#final-benchmark-coverage) | Zero qualifying tasks and zero qualifying suites. The inventory has 4,154 unshared prompt rows after exact exclusions. | Verify rights, overlap and native grading. Register at least 2,000 distinct tasks across at least four established benchmarks. Adjust for related tasks and multiple claims. No development repeats count. |
 | Distribution | The [Python project](../pyproject.toml) declares an empty package list. The [skill archives](installation.md) are a separate deliverable. | Define the intended payload, notices and supported hosts. Verify isolated installation, relocation, rollback and cleanup on a clean host. Compare actual contents to the proposed revision. |
-| Hosted checks | Seven of ten push workflows passed, including offline validation. The three failures below block deployment. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
+| Hosted checks | Seven of ten push workflows passed, including [offline validation](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393445). Two additional workflows last failed on earlier commits. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
 
 ### Hosted failures and repair order
 
-1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52324884110/job/161831227260).**
+The latest observed main run for each of the 48 active workflow files
+gave 43 passes and five failures. Only 11 of those latest runs used
+the revision above. The release workflow remained disabled.
+[Design search](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393504)
+passed on all eight targets. [Profile cleanup](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576707)
+also passed after its earlier failure. Recheck the [run history](https://docs.github.com/en/rest/actions/workflow-runs)
+by workflow path and event. A newer scheduled pass cannot clear a failed
+push. Look up missing paths separately when the search reaches 1,000 runs.
+
+1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393447/job/161894889259).**
    The analyses ran. The gate counted 84 open alerts against a limit of
    two. All 84 mapped to 23 files in 13 locked skill directories from
    eight sources. Reconcile the original alert IDs privately by source
@@ -39,11 +48,11 @@ solved more tasks. There is no defensible deployment percentage or date.
      six other sources. Verify each affected package, regenerate from
      accepted upstream revisions and reconcile the same IDs after analysis.
      A missing analyzer or excluded path cannot establish closure.
-2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52324884178/job/161828696528).**
+2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393637/job/161892233883).**
    The audit reported CVE-2026-137940 for Pillow 13.0.0 in three locks. Follow the
    [Pillow update procedure](#p7-dependency-and-workflow-maintenance).
    Keep the dependency gate blocking until all three environments pass.
-3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52324884253/job/161828696202).**
+3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52343393474/job/161892272036).**
    Gitleaks reported 674 historical matches. This does not identify 674
    distinct secrets. Keep raw diagnostics private. Reconcile occurrences
    by detector, distinct content and introducing revision. Preserve a
@@ -51,6 +60,17 @@ solved more tasks. There is no defensible deployment percentage or date.
    confirmed exposure for revocation before considering history changes.
    A clean current patch cannot clear historical matches. Require full
    history verification and keep the original detector coverage.
+4. **[Windows baseline discovery](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576635/job/161311584583).**
+   The worker lacked the process container API. The [standard hosted
+   inventory](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+   lists Windows 11 on Arm64. This trial requires x64. No repository
+   runner was registered at review. Qualify an isolated compatible x64
+   worker with the [existing controls](native-benchmark-controller.md#screen-a-worker-before-context-capture)
+   before changing the workflow target. Require all 19 scripted sessions.
+5. **[Native controls](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52166576577/job/161311584496).**
+   The latest stable LLVM release differed from the pin. After the P8
+   hold ends, requalify the official archive and its consumers together.
+   Preserve the latest-release check.
 
 The read-only source check resolved 11 current pins and 14 newer
 revisions among 31 lock records. Four owner sources stayed outside
@@ -574,6 +594,25 @@ named 13.1.0 as patched. [PyPI](https://pypi.org/project/pillow/) and the
 still offered 13.0.0 as the latest stable version. Both version-specific
 endpoints returned HTTP 404 for 13.1.0. No earlier version cleared the
 published affected range.
+
+Use the [Pillow update planner](../tools/plan_pillow_update.py) in a
+validation environment. Save the version-specific JSON document from
+`https://pypi.org/pypi/pillow/<version>/json` outside the checkout.
+Keep its original bytes. First verify the locked version with its own
+document, then stage a new release using a fresh document and patch path.
+
+```sh
+python tools/plan_pillow_update.py --version "$current" --metadata "$current_json" --check --json
+python tools/plan_pillow_update.py --version "$candidate" --metadata "$candidate_json" --patch "$patch" --json
+git apply --check "$patch"
+```
+
+The planner reads local files. It checks release identity, interpreter
+tags and the Windows and Linux wheel inventory. Verify the source of the
+document and the downloaded wheel hashes independently. Review the diff
+in isolation. It preserves the report lock's CRLF and both tool locks'
+LF. The two proposed runtime digests are for comparison only. Keep the
+admitted profile unchanged until the new Linux runtime passes its controls.
 
 The declared graphs require Pillow through Matplotlib 3.11.2 for reports,
 Crawl4AI 0.9.6 for browsing and python-pptx 1.0.2 for presentations.

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "acb460059f4440735ccfa5397a08d9c2da73e4b3",
+  "source_records": [
+    {
+      "path": "docs/development-status.md",
+      "sha256": "3c71a57af5b6505c638aae8e0c7dab6f0b793bb0b7792568c74253588660622a"
+    },
+    {
+      "path": "tests/test_plan_pillow_update.py",
+      "sha256": "b78d07f5d023ffbd6ce3b58b6bb5050417aec416f6a01c0b31a8836be364693c"
+    },
+    {
+      "path": "tools/plan_pillow_update.py",
+      "sha256": "6e3c4d3ed25294a014e5f73e63c676367e1070e737b0be719a90a2a02a025005"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Offline release planning only. No package upgrade, crawler admission, workflow exception or deployment.",
+  "checks": [
+    "Compared the 13.0.0 version document from PyPI with all three pins. Verified all eight downloaded Windows and Linux wheels against the listed SHA-256 values. Both operating systems produced identical review records.",
+    "Built a temporary three-lock fixture with the 87 published 12.3.0 distribution hashes and a matching test profile. The initial text-normalizing proposal failed git apply on the CRLF report lock. The corrected diff passed git apply --check and reproduced all three 13.0.0 files byte for byte. The previous fixture profile rejected the new Linux runtime lock. No earlier release was installed.",
+    "Checked a 1,000-run main history window and supplemented missing paths from per-workflow queries. The latest observed run for each of 48 active workflow files gave 43 successes and five failures across revisions. Seven of the ten push runs on the previous revision passed. The disabled release workflow was excluded.",
+    "Affected tests on Linux and Windows. Linux 350 passed. Windows 346 passed. Four Linux setup tests skipped on Windows and passed on Linux. Ruff lint and formatting passed. Compiled both changed Python modules and checked them with Mypy for Python 3.11 through 3.14 on both targets."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://pypi.org/project/pillow/",
+      "native_result_sha256": "8ad5bf14487b4dc4fa400b180a555f1073e397af5fd5f39c4e68203935ab937b"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9",
+      "native_result_sha256": "d7bcf409960537e5c759f48133aad80a71d005b3ac00f7ee8ab1ee8041cfbf99"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.github.com/en/rest/actions/workflow-runs?apiVersion=2026-03-10",
+      "native_result_sha256": "b94b70638500177440bce428bcdefb163bb2e8c66dd2aadfbf68acd17e8b3f33"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners",
+      "native_result_sha256": "b941c44241dc3bd37a64bfb8b4393a9a4382d5cddfbc79b341b3da9e51e4fa7f"
+    }
+  ],
+  "release_replay": {
+    "from": "12.3.0",
+    "to": "13.0.0",
+    "metadata_sha256": "e6483bc523d9733e48f8f93fac998afa1db6feab6c3ed63d04bf595d11fed7fe",
+    "files": 83,
+    "wheel_sha256": {
+      "cp311-linux": "a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c",
+      "cp311-windows": "d7710eb676e9bb68965cb045be0d333b4c0d7f9dfbaa7fbf121385b1588683d3",
+      "cp312-linux": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+      "cp312-windows": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+      "cp313-linux": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582",
+      "cp313-windows": "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42",
+      "cp314-linux": "e91c2b1cbeae768c98752e67e717e283d68dae45717b41f2d91eaee648e37b7d",
+      "cp314-windows": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a"
+    },
+    "proposed_crawler_lock_sha256": {
+      "windows": "aedee8033662ecfa2d89b641c485201fecbb5f64d2fa4003aa83edf3205dad9a",
+      "linux": "73fce49d09b0a0de213e88036837bcb217d66c1293253ff35861247065579ff5"
+    },
+    "earlier_metadata_sha256": "4201c3b788d13cf6fcc940c7808f7a72defb632c501f366d0b4f78b69278792e",
+    "patch_sha256": "738727c48b62f5004dba2da64f1b3db3dff08584711045ed4c37047f2f8ef74e"
+  }
+}

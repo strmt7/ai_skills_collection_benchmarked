@@ -9349,6 +9349,15 @@
       "superseded_sources": [
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/prompt-procedure/review.json",
+        "sha256": "a6f14d0895bd83d749a16bbfb57b4423c8a8ba2a9f6b3f8d581a5de1442375e0"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
     }
   ]
 }

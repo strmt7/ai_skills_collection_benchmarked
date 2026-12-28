@@ -5958,7 +5958,6 @@
         "artifacts/research/2026-12-28/prompt-procedure/README.md",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
-        "docs/development-status.md",
         "docs/installation.md",
         "docs/skill-effectiveness.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
@@ -5979,7 +5978,19 @@
       "sources": [
         ".github/workflows/design-search.yml"
       ]
+    },
+    {
+      "id": "shared-pillow-locks",
+      "review": {
+        "path": "artifacts/research/2026-12-28/shared-pillow-locks/review.json",
+        "sha256": "e98c719db8b8054812687fe28500cb6be964fc5460f4e9e4f1a3df87b84b55d7"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "tests/test_plan_pillow_update.py",
+        "tools/plan_pillow_update.py"
+      ]
     }
   ],
-  "history_sha256": "10abeebe29fde2f883a8f4a7f081bf83f6f6ea5a308c751d4bbb0d1f141181a3"
+  "history_sha256": "861af668d2ea8ee3dbafe32b56e5708cc61f3b19337304a7eb8295fa39894186"
 }
