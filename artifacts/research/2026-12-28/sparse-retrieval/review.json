@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "5f5f897aacc0a0c8945a0801701cde577d114c67",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "0ed05bd6bbf86ce5edf2e7d77bbdbbcf7be7615a184d2ee42f9accf407c1dc20"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/sparse-retrieval/README.md",
+      "sha256": "8a22a35b367ef52295a2ef1373a5db3e83298079a6be72aa1ba316e99fc05f3d"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/sparse-retrieval/hits.tsv",
+      "sha256": "7146534c47de77122a556646d5597e9d0243647a384559a6cb83eea0a8da87cc"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/sparse-retrieval/library.py",
+      "sha256": "bce9dc63b0eb64254050db3819c93e3023471818760085daa72c44bf3de4363c"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/sparse-retrieval/study.md",
+      "sha256": "ddf158e8d851a9847cb7ee1fc8cc8136c5c0aab8a33ce2cbdeeda0e7d663fbd9"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/sparse-retrieval/verify.py",
+      "sha256": "8d1dd25f861bf94e916012185810703dea37368a9d979d09663521d48782990b"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "acb6113eb5b7567d02848d3967e6cdea209c6bb463c9af537d8ea97fdc144c06"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "3e73d043375b5b3973b2647a8d4b7bed6b485273f9379818b0df3662c00d9e9e"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "5aac5c9b55726ad1d0e1f3d7c09281bf7986649144ee9cdf3c08491ccb8576a0"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "3396a22f921514c34a6cc0110ded794c3e753311e2cdabf28d7108a9d7e09d51"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "a11db96dbb3c4f90940f0afb5e95fae813d789b882a606350f1255910b7c5fa3"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "befae2dcca3d426d600b20aedaf144490ddeaf0200063b877f012d4314045778"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "e7571575fbf958aad751a464d57c5a7abb7cfc00f032ad18308aaffeadb71d29"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Installed library explanations and retrieval under limited availability. Development inputs only. No model evaluation or confirmation credit.",
+  "checks": [
+    "Five tests reproduced missing unavailable reasons. The first Windows packaging run had 41 failures with an unrecognized launcher. Registered the new launcher with its exact ranker and versioned help, preserved historical pairs and added a checkout digest check before rerunning both suites.",
+    "Compared all 56 combinations of known launchers and rankers against the previous verifier. All 14 earlier pairs kept identical help and empty-library directory bytes, 41 unsupported pairs remained rejected and only the new pair gained acceptance.",
+    "Verified the previous ZIP against its commit. Rendered all 130 guides with the revised code and checked all 902 files before and after use. Exercised 56 requests with and without explanations from outside the rendered library on each listed Windows interpreter. Compared the 180 earlier development decisions and checked the category counts against the prior manifest.",
+    "Replayed all 8,192 previous SkillRet training requests over 10,123 guides before accepting the new launcher in the focused study. The ordered outcome file matched byte for byte.",
+    "Selected two further panels and fixed one prediction digest across both panels before scoring. Replayed on Linux and compared every row. Separately enumerated all twelve availability groups per request and reproduced every count. The runner-up rules did not meet the study criterion and were not enabled.",
+    "The maintained guide categories describe first choices without independent relevance labels. The external study uses training queries and artificial availability. Neither establishes a model benefit.",
+    "Affected tests on Linux and Windows. Linux 2100 passed. Windows 2098 passed. Two POSIX-only tests skipped on Windows and passed on Linux. Ruff lint and formatting passed. Compiled all changed tool and test modules and checked them with Mypy for Python 3.11 through 3.14 on both targets."
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "befae2dcca3d426d600b20aedaf144490ddeaf0200063b877f012d4314045778",
+      "first_line": 1,
+      "last_line": 537,
+      "disposition": "Traced query normalization, bounded reads, action and topic checks, exclusion precedence, distinct results, page copies and CLI errors. Only the unavailable branch reads the exclusion for the nonempty first match. No substitution or permission change."
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "e7571575fbf958aad751a464d57c5a7abb7cfc00f032ad18308aaffeadb71d29",
+      "first_line": 40,
+      "last_line": 138,
+      "disposition": "Compared the packaged digest pairs with the previous revision. The ranker shared by the recent launchers stays pinned. Legacy pairs using different rankers are retained separately."
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "e7571575fbf958aad751a464d57c5a7abb7cfc00f032ad18308aaffeadb71d29",
+      "first_line": 526,
+      "last_line": 635,
+      "disposition": "Traced help reconstruction, router selection, explicit legacy options, sorted category pages and the batch router used in both modern builds. Only the newest help describes unavailable reasons."
+    },
+    {
+      "path": "artifacts/research/2026-12-28/sparse-retrieval/verify.py",
+      "sha256": "8d1dd25f861bf94e916012185810703dea37368a9d979d09663521d48782990b",
+      "first_line": 1,
+      "last_line": 162,
+      "disposition": "Checked prior selection, phrase boundaries, group collisions, prediction binding before labels, disjoint rows and aggregate denominators against an independent enumeration."
+    },
+    {
+      "path": "artifacts/research/2026-12-28/sparse-retrieval/library.py",
+      "sha256": "bce9dc63b0eb64254050db3819c93e3023471818760085daa72c44bf3de4363c",
+      "first_line": 1,
+      "last_line": 81,
+      "disposition": "Checked pinned data loading, previous library reconstruction and per-query reasons. Compared the aggregated categories with a separate ledger-based count."
+    }
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2605.05726",
+      "native_result_sha256": "a81e5196b391a6bb015e90e5d63947d532847000494fad17f9f658a5fc407cef"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2606.17819",
+      "native_result_sha256": "196780ab2430b93ff07b45cbd26d6164fe8aef8e671922e2ff71c08cdc0f304f"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2602.12670",
+      "native_result_sha256": "88c9cee2e95db70424f6fc489c36416377d772e3fa4f801d34a01b2efb8d521a"
+    }
+  ],
+  "discovery": {
+    "actions": [
+      "read-code",
+      "edit-code",
+      "read-tests",
+      "run-tests"
+    ],
+    "queries": 180,
+    "outcome_sha256": "1f6fd1d34c300049b7bcb35022c7c9719cdbeaf52f15717a63c37240e8a2dd14",
+    "first_choice": {
+      "python": {
+        "undeclared": 12,
+        "no_scope": 6,
+        "no_topic": 3,
+        "missing_actions": 3
+      },
+      "python-transfer": {
+        "no_scope": 2,
+        "undeclared": 19,
+        "candidate": 1,
+        "no_topic": 2
+      },
+      "bigcodebench": {
+        "undeclared": 21,
+        "no_scope": 4,
+        "no_topic": 3,
+        "candidate": 3,
+        "missing_actions": 1
+      },
+      "ifeval": {
+        "undeclared": 10,
+        "no_topic": 2
+      },
+      "ifeval-followup": {
+        "undeclared": 23,
+        "no_topic": 5
+      },
+      "aime25": {
+        "missing_actions": 8,
+        "undeclared": 21,
+        "no_scope": 1
+      },
+      "aime26": {
+        "undeclared": 16,
+        "no_topic": 2,
+        "missing_actions": 10,
+        "no_scope": 2
+      }
+    },
+    "available": {
+      "undeclared": 115,
+      "eligible": 11,
+      "missing_actions": 4
+    }
+  },
+  "undeclared_categories": {
+    "python": {
+      "Cloud, Azure & Microsoft SDKs": 2,
+      "Security, compliance & risk": 7,
+      "Communication, productivity & support": 3
+    },
+    "python-transfer": {
+      "Communication, productivity & support": 9,
+      "Security, compliance & risk": 6,
+      "Documents, spreadsheets & presentations": 1,
+      "Cloud, Azure & Microsoft SDKs": 2,
+      "Testing, QA & benchmarking": 1
+    },
+    "bigcodebench": {
+      "Cloud, Azure & Microsoft SDKs": 12,
+      "Creative, media & design": 2,
+      "Coding, refactoring & repository automation": 3,
+      "Security, compliance & risk": 1,
+      "Communication, productivity & support": 1,
+      "DevOps, cloud & operations": 2
+    }
+  },
+  "portable": {
+    "previous_archive_sha256": "1bba3257ac07ff9550ec2d3f5fb5147f47e925d1ff5bc9c44f3e94d7e9708e52",
+    "python": [
+      "Python 3.11.18",
+      "Python 3.12.16",
+      "Python 3.13.18",
+      "Python 3.14.11"
+    ],
+    "requests_per_version": 56
+  },
+  "focused_replay_sha256": "2538ad393715673c7719aef0b46eb74f898b696d079153b8991aa0999759c1cd",
+  "predictions_sha256": "00acf77f9701cc52f70f9e7fd0a490daa0ec017e090311db0aef21cf517278b3",
+  "retrieval": {
+    "first": {
+      "requests": 2048,
+      "available": 3909,
+      "winner": {
+        "hits": 1729,
+        "unjudged": 307,
+        "without_label": 267
+      },
+      "second": {
+        "hits": 381,
+        "unjudged": 1462,
+        "without_label": 1334
+      },
+      "pair": {
+        "hits": 228,
+        "unjudged": 690,
+        "without_label": 629
+      }
+    },
+    "second": {
+      "requests": 2048,
+      "available": 3898,
+      "winner": {
+        "hits": 1751,
+        "unjudged": 284,
+        "without_label": 244
+      },
+      "second": {
+        "hits": 380,
+        "unjudged": 1459,
+        "without_label": 1334
+      },
+      "pair": {
+        "hits": 228,
+        "unjudged": 716,
+        "without_label": 654
+      }
+    },
+    "both": {
+      "requests": 4096,
+      "available": 7807,
+      "winner": {
+        "hits": 3480,
+        "unjudged": 591,
+        "without_label": 511
+      },
+      "second": {
+        "hits": 761,
+        "unjudged": 2921,
+        "without_label": 2668
+      },
+      "pair": {
+        "hits": 456,
+        "unjudged": 1406,
+        "without_label": 1283
+      }
+    }
+  }
+}

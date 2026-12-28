@@ -9252,6 +9252,22 @@
         "sha256": "046fe1208db74ed41870a1dc72705df57fb0d9913dd6843a3cfc07fd22a44ada"
       },
       "superseded_sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/boundary-procedures/review.json",
+        "sha256": "d3d4743a43723fcf8ade76516c81073282f70308a58aa0a7b0203d3594ab0b72"
+      },
+      "superseded_sources": [
         "docs/installation.md",
         "tests/test_installed_search.py"
       ]

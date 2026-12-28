@@ -5870,14 +5870,8 @@
         "sha256": "046fe1208db74ed41870a1dc72705df57fb0d9913dd6843a3cfc07fd22a44ada"
       },
       "sources": [
-        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "artifacts/research/2026-12-28/installed-task-batches/README.md",
-        "artifacts/research/2026-12-28/installed-task-batches/verify.py",
-        "docs/improvement-plan.md",
-        "tests/test_package_ranking.py",
-        "tests/test_package_skills.py",
-        "tools/_installed_search.py",
-        "tools/_package_library.py"
+        "artifacts/research/2026-12-28/installed-task-batches/verify.py"
       ]
     },
     {
@@ -5898,17 +5892,37 @@
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-claude-in-chrome-troubleshooting-skills-claude-in-chrome-troubleshooting-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md.json",
-        "docs/installation.md",
         "included/improved/skills/coding-standards-current/SKILL.md",
         "included/improved/skills/coding-standards-current/references/actions.json",
         "included/improved/skills/coding-standards-current/references/contracts.ts",
         "included/improved/skills/paired-api-regression/SKILL.md",
         "included/improved/skills/paired-api-regression/examples/paired.test.mjs",
         "included/improved/skills/paired-api-regression/references/actions.json",
-        "tests/test_frontend_control_evidence.py",
-        "tests/test_installed_search.py"
+        "tests/test_frontend_control_evidence.py"
+      ]
+    },
+    {
+      "id": "sparse-retrieval",
+      "review": {
+        "path": "artifacts/research/2026-12-28/sparse-retrieval/review.json",
+        "sha256": "a49da25c2b55cc388fc7b5e204de837b238b8828354369e8d223b91c73918982"
+      },
+      "sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "artifacts/research/2026-12-28/sparse-retrieval/README.md",
+        "artifacts/research/2026-12-28/sparse-retrieval/hits.tsv",
+        "artifacts/research/2026-12-28/sparse-retrieval/library.py",
+        "artifacts/research/2026-12-28/sparse-retrieval/study.md",
+        "artifacts/research/2026-12-28/sparse-retrieval/verify.py",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     }
   ],
-  "history_sha256": "a57e676eb972b2a3d5b44aa71713f8706c03df82bdc7b011834ef660de366a6c"
+  "history_sha256": "1d0709a1e1b6dddabbd6a2348dd9670e58326ba74517dc882cd808652e5218ae"
 }

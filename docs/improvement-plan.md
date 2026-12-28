@@ -36,8 +36,13 @@ preserves its original findings. Development uses one worker on `main`.
    Compare the revised guide separately. Never encode case answers in it.
 3. **Test discovery separately.** The [discovery replay](../artifacts/research/2026-12-28/installed-task-batches/README.md)
    offered a guide for 4 of 80 earlier coding prompts. In 53 cases the
-   top guide lacked a procedure declaration. Review missing declarations
-   by category against actual permission needs. On fresh tasks, label
+   top guide lacked a procedure declaration. The [limited availability study](../artifacts/research/2026-12-28/sparse-retrieval/README.md)
+   found more unjudged offers than additional hits under both fallback
+   rules. Keep strict recommendations opt-in. In the [updated library](../artifacts/research/2026-12-28/sparse-retrieval/README.md#what-blocked-the-maintained-guides),
+   48 of 52 undeclared winners on coding prompts were outside coding
+   and testing categories. Test relevance before adding declarations.
+   Use `--recommend --explain` with explicit actions to separate missing
+   procedures from permission gaps. On fresh tasks, label
    relevant and unrelated guides independently, including cases where
    none should apply. Measure missed and mistaken choices before comparing
    outcomes with an unguided baseline free of catalog text.
@@ -649,7 +654,8 @@ Choose the next comparison according to the question it answers.
 
 | Question | Independent check | Research basis |
 | --- | --- | --- |
-| Does the procedure help? | Freeze a single focused module and a complete package. Compare each against matched unguided Muse runs. | [SkillsBench](https://arxiv.org/abs/2602.12670) |
+| Can the agent discover the guide? | Separate missing declarations, unavailable actions and task mismatches. Keep unjudged offers separate from confirmed mistakes. | [SkillRet](https://arxiv.org/abs/2605.05726) and the [limited availability replay](../artifacts/research/2026-12-28/sparse-retrieval/README.md) |
+| Does the procedure help? | Freeze a single focused module and a complete package. Compare each against matched unguided Muse runs. Score every assignment with the same independent verifier, including cases where no guide was found. | [SkillsBench](https://arxiv.org/abs/2602.12670v4) |
 | Can it interfere with the user’s request? | Include tasks with explicit project constraints that override a generic default. Score the requested outcome. | [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) |
 | Could extra context interfere? | Record truncation, missing inputs and conflicting instructions in the two Muse conditions. These observations cannot isolate a length effect. | [Signal or Noise?](https://arxiv.org/abs/2608.23067) |
 | Did the agent follow the procedure? | Measure adherence separately. A task derived from the skill can diagnose activation but cannot independently prove utility. | [A Framework for Evaluating Agentic Skills at Scale](https://arxiv.org/abs/2606.17819) |

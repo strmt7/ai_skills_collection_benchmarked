@@ -1798,7 +1798,8 @@ def test_action_search_in_verified_installation(published_source, tmp_path, manu
     package_skills.extract(path, root)
     package_skills.verify(path, installed=root, rebuild_from=published_source)
     assert "--can" in (root / library_layout.ROUTER).read_text(encoding="utf-8")
-    assert "--can" in (root / "README.md").read_text(encoding="utf-8")
+    guide = (root / "README.md").read_text(encoding="utf-8")
+    assert "--can" in guide and "unavailable_reason" in guide
 
     def query(*args):
         return json.loads(
@@ -1811,7 +1812,13 @@ def test_action_search_in_verified_installation(published_source, tmp_path, manu
     assert query("--task", "maintained")["matches"]
     limited = query("--task", "maintained", "--can", "read-code")
     assert not limited["matches"]
-    assert query("--task", "maintained", "--can", "read-code", "--recommend")["decision"] == "unavailable"
+    limited_args = ("--task", "maintained", "--can", "read-code", "--recommend")
+    blocked = query(*limited_args)
+    assert blocked == {**limited, "decision": "unavailable"}
+    assert query(*limited_args, "--explain") == {
+        **blocked,
+        "unavailable_reason": "manual_only" if manual else "missing_actions",
+    }
     args = ("--task", "maintained", "--can", "read-code", "--can", "run-tests")
     complete = query(*args)
     expected = {**complete, "decision": "unavailable" if manual else "candidate"}
@@ -1832,6 +1839,7 @@ def test_action_search_in_verified_installation(published_source, tmp_path, manu
         (library_layout._RECOMMEND_SEARCH, library_layout.RECOMMEND_INSTRUCTIONS, "no_topic"),
         (library_layout._TOPICS_SEARCH, library_layout.RECOMMEND_INSTRUCTIONS, "combination of words"),
         (library_layout._GROUPS_SEARCH, library_layout.RECOMMEND_INSTRUCTIONS, "--also"),
+        (library_layout._BATCH_SEARCH, library_layout.BATCH_INSTRUCTIONS, "unavailable_reason"),
     ],
 )
 def test_previous_library_retains_its_search_instructions(

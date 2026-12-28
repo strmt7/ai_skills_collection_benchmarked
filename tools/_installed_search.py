@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import sys
+from collections import Counter
 from collections.abc import Collection, Iterable, Iterator
 from itertools import pairwise
 from pathlib import Path
@@ -287,30 +288,36 @@ def eligible(
     root: Path, manifest: dict[str, Any], rows: dict[str, dict[str, str]], available: set[str]
 ) -> tuple[dict[str, list[str]], dict[str, int]]:
     """Identify usable procedures. Never infer permissions or available tools from the host."""
-    allowed, counts, _ = _availability(root, manifest, rows, available)
-    return allowed, counts
+    allowed, excluded, _ = _availability(root, manifest, rows, available)
+    return allowed, _exclusion_counts(excluded)
+
+
+def _exclusion_counts(excluded: dict[str, str]) -> dict[str, int]:
+    counts = Counter(excluded.values())
+    return {reason: counts[reason] for reason in ("undeclared", "missing_actions", "manual_only")}
 
 
 def _availability(
     root: Path, manifest: dict[str, Any], rows: dict[str, dict[str, str]], available: set[str]
-) -> tuple[dict[str, list[str]], dict[str, int], dict[str, _Topics]]:
+) -> tuple[dict[str, list[str]], dict[str, str], dict[str, _Topics]]:
+    """Record exactly one reason per excluded guide so counts and explanations always agree."""
     if manifest["variant"] != "maintained":
         raise ValueError("--can requires a maintained library")
     topics: dict[str, _Topics] = {}
     allowed: dict[str, list[str]] = {}
-    counts = {"undeclared": 0, "missing_actions": 0, "manual_only": 0}
+    excluded: dict[str, str] = {}
     for key, row in rows.items():
         source = instruction_paths(manifest, row)[0]
         path = source.removesuffix("SKILL.md") + "references/actions.json"
         if path not in manifest["files"]:
-            counts["undeclared"] += 1
+            excluded[key] = "undeclared"
             continue
         options, terms = _rules(_checked(root, manifest, path, MAX_ACTIONS_FILE))
         wrapper = _checked(root, manifest, row["entrypoint"], MAX_INSTRUCTIONS)
         check_compatibility(wrapper, row, original=False)
         # Maintained library wrappers use a single canonical frontmatter flag.
         if b"\ndisable-model-invocation: true\n" in wrapper:
-            counts["manual_only"] += 1
+            excluded[key] = "manual_only"
             continue
         usable = sorted(label for label, required in options.items() if available.issuperset(required))
         if usable:
@@ -318,8 +325,8 @@ def _availability(
             if terms:
                 topics[key] = terms
         else:
-            counts["missing_actions"] += 1
-    return allowed, counts, topics
+            excluded[key] = "missing_actions"
+    return allowed, excluded, topics
 
 
 def recommendation(best: str | None, allowed: Collection[str], scope: int) -> str:
@@ -385,12 +392,13 @@ def search(
     rows = entries(manifest)
     availability: dict[str, int] | None = None
     usable: dict[str, list[str]] = {}
+    excluded: dict[str, str] = {}
     topics: dict[str, _Topics] = {}
     if available is not None:
         usable, excluded, topics = _availability(root, manifest, rows, available)
         if not recommend:
             rows = {key: rows[key] for key in usable}
-        availability = {"eligible": len(usable), **excluded}
+        availability = {"eligible": len(usable), **_exclusion_counts(excluded)}
 
     start = offset or 0
     end = start + limit
@@ -426,6 +434,8 @@ def search(
             if recommend:
                 decision = batch.decide(position, keys, usable, topics, overlap)
                 result["decision"] = decision
+                if explain and decision == "unavailable":
+                    result["unavailable_reason"] = excluded[keys[0]]
                 keys = keys[:1] if decision == "candidate" else []
         matches = []
         for key in keys[start:end]:
@@ -480,7 +490,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--explain",
         action="store_true",
-        help="Count distinct task words in the name or description, only in instructions, and missing",
+        help="Count task words by match location. With --recommend, explain why the winner was unavailable.",
     )
     parser.add_argument(
         "--focused",

@@ -37,58 +37,32 @@ Apply the [mandatory agent tools](../../../docs/agent-tools.md).
 
 
 ROUTING_VERSION = 3
-# Paths and SHA-256 values belong to the format. Never accept a replacement
-# program just because its ZIP manifest was rehashed.
+# Pin complete pairs. Matching one file never qualifies a different partner.
+_PHRASE_RANKER = "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7"
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "d315d0b3bf5b6bc600e60ab3b3c56a5e16935591d457ff13d72bf59ed070181d",
+        "befae2dcca3d426d600b20aedaf144490ddeaf0200063b877f012d4314045778",
     ),
-    "tools/_package_ranking.py": (
-        "library/find/_package_ranking.py",
-        "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
-    ),
+    "tools/_package_ranking.py": ("library/find/_package_ranking.py", _PHRASE_RANKER),
 }
 
-# Preserve complete version 3 builds. The single-request launcher works
-# with both the original single-request ranker and its phrase-aware successor.
-_GROUPS_SEARCH = {
-    "library/find/__main__.py": "7e0f299c3411277804b044b8b8d27472d854377e4b1e30ab2ea663aafa701174",
-    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
-}
-_TOPICS_SEARCH = {
-    "library/find/__main__.py": "baf1abe9391cb5b4ef18d45dea19ba1f5f9659797ad9c7bb99cc73cfcb249676",
-    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
-}
-_RECOMMEND_SEARCH = {
-    "library/find/__main__.py": "dfc8d8ba003e1921bc501c03e1b2809a3e52251e47f0c3c69f06f0d2901ad50c",
-    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
-}
-_ACTIONS_SEARCH = {
-    "library/find/__main__.py": "cd0233730e31aa9912a13e5d4263c8b9f1ccdf3b7ced7bff80915a6b36d56272",
-    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
-}
-_VARIED_SEARCH = {
-    "library/find/__main__.py": "df9d983e40e04bc3089616927282c4007673b1cc5a5d6f4c68383e1ce2db2181",
-    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
-}
-_PAGED_SEARCH = {
-    "library/find/__main__.py": "068b1e189e0c58f828e8cf9b2aaa1d6552930e51594dcae0a52eaa9f521199b2",
-    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
-}
-_COMPATIBILITY_SEARCH = {
-    "library/find/__main__.py": "68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84",
-    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
-}
-_FOCUSED_SEARCH = {
-    "library/find/__main__.py": "0c932e6facc51e80557adb409cb0f7afe62c976de39586b084bbb343b6b96308",
-    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
-}
 
-_OVERLAP_SEARCH = {
-    "library/find/__main__.py": "e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d",
-    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
-}
+def _phrase_build(launcher: str) -> dict[str, str]:
+    """These historical launchers shipped with exactly the same phrase-aware ranker."""
+    return {"library/find/__main__.py": launcher, "library/find/_package_ranking.py": _PHRASE_RANKER}
+
+
+_BATCH_SEARCH = _phrase_build("d315d0b3bf5b6bc600e60ab3b3c56a5e16935591d457ff13d72bf59ed070181d")
+_GROUPS_SEARCH = _phrase_build("7e0f299c3411277804b044b8b8d27472d854377e4b1e30ab2ea663aafa701174")
+_TOPICS_SEARCH = _phrase_build("baf1abe9391cb5b4ef18d45dea19ba1f5f9659797ad9c7bb99cc73cfcb249676")
+_RECOMMEND_SEARCH = _phrase_build("dfc8d8ba003e1921bc501c03e1b2809a3e52251e47f0c3c69f06f0d2901ad50c")
+_ACTIONS_SEARCH = _phrase_build("cd0233730e31aa9912a13e5d4263c8b9f1ccdf3b7ced7bff80915a6b36d56272")
+_VARIED_SEARCH = _phrase_build("df9d983e40e04bc3089616927282c4007673b1cc5a5d6f4c68383e1ce2db2181")
+_PAGED_SEARCH = _phrase_build("068b1e189e0c58f828e8cf9b2aaa1d6552930e51594dcae0a52eaa9f521199b2")
+_COMPATIBILITY_SEARCH = _phrase_build("68da72106f2aceb4cbfc9599db857c0c729884ae64e2a0e15d94f24665948d84")
+_FOCUSED_SEARCH = _phrase_build("0c932e6facc51e80557adb409cb0f7afe62c976de39586b084bbb343b6b96308")
+_OVERLAP_SEARCH = _phrase_build("e55e3df1ff6db8d1538ce417419fa264a1b1ef47e67f1254025a79d44edf9d7d")
 
 _DETAILS_SEARCH = {
     "library/find/__main__.py": "597a7308575f3b5808bb7fd0cca2f5ba39b452952a44bbcf196957c11ce3db05",
@@ -125,6 +99,26 @@ class SearchVersion(Enum):
     TOPICS = "topics"
     GROUPS = "groups"
     BATCH = "batch"
+    REASONS = "reasons"
+
+
+# Each historical pair reconstructs its own help even after new flags ship.
+_PREVIOUS_BUILDS = (
+    (_BATCH_SEARCH, SearchVersion.BATCH),
+    (_GROUPS_SEARCH, SearchVersion.GROUPS),
+    (_TOPICS_SEARCH, SearchVersion.TOPICS),
+    (_RECOMMEND_SEARCH, SearchVersion.RECOMMEND),
+    (_ACTIONS_SEARCH, SearchVersion.ACTIONS),
+    (_VARIED_SEARCH, SearchVersion.VARIED),
+    (_COMPATIBILITY_SEARCH, SearchVersion.PAGED),
+    (_PAGED_SEARCH, SearchVersion.PAGED),
+    (_FOCUSED_SEARCH, SearchVersion.FOCUSED),
+    (_OVERLAP_SEARCH, SearchVersion.OVERLAP),
+    (_DETAILS_SEARCH, SearchVersion.DETAILS),
+    (_PREVIEW_SEARCH, SearchVersion.PREVIEW),
+    (_SINGLE_REQUEST_SEARCH, SearchVersion.PREVIEW),
+    (_ORIGINAL_SEARCH, SearchVersion.PREVIEW),
+)
 
 
 def verify_search_program(files: dict[str, Any]) -> SearchVersion:
@@ -137,27 +131,10 @@ def verify_search_program(files: dict[str, Any]) -> SearchVersion:
             raise ValueError(f"Package library search program differs: {path}")
         observed[path] = record.get("sha256")
     if observed == current:
-        return SearchVersion.BATCH
-    if observed == _GROUPS_SEARCH:
-        return SearchVersion.GROUPS
-    if observed == _TOPICS_SEARCH:
-        return SearchVersion.TOPICS
-    if observed == _RECOMMEND_SEARCH:
-        return SearchVersion.RECOMMEND
-    if observed == _ACTIONS_SEARCH:
-        return SearchVersion.ACTIONS
-    if observed == _VARIED_SEARCH:
-        return SearchVersion.VARIED
-    if observed in (_COMPATIBILITY_SEARCH, _PAGED_SEARCH):
-        return SearchVersion.PAGED
-    if observed == _FOCUSED_SEARCH:
-        return SearchVersion.FOCUSED
-    if observed == _OVERLAP_SEARCH:
-        return SearchVersion.OVERLAP
-    if observed == _DETAILS_SEARCH:
-        return SearchVersion.DETAILS
-    if observed in (_PREVIEW_SEARCH, _SINGLE_REQUEST_SEARCH, _ORIGINAL_SEARCH):
-        return SearchVersion.PREVIEW
+        return SearchVersion.REASONS
+    for build, version in _PREVIOUS_BUILDS:
+        if observed == build:
+            return version
     raise ValueError("Package library search program differs from known builds")
 
 
@@ -461,6 +438,14 @@ Only `candidate` returns a guide. Use `--details` or `--explain` for more
 context. For a list, paging or other filters, omit `--recommend`.
 """
 
+REASONS_HELP = """
+With `--recommend --explain`, an unavailable result includes
+`unavailable_reason` for the top guide. It has no procedure declaration
+(`undeclared`), requires explicit selection (`manual_only`), or needs
+actions outside the supplied set (`missing_actions`). Keep permissions
+unchanged. The library never substitutes another guide in this mode.
+"""
+
 BATCH_HELP = """
 To look up independent tasks together, add `--also "another task"` to
 `--task` up to seven times. Read `pages` with the main task first, then the
@@ -544,6 +529,8 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
     details = LOOKUP_HELP + DETAILS_HELP
     overlap = details + OVERLAP_HELP
     varied = overlap + FOCUSED_HELP + PAGING_HELP + VARIED_HELP
+    recommend = varied + ACTIONS_HELP + RECOMMEND_HELP
+    groups = recommend + GROUP_HELP
     return {
         SearchVersion.PREVIEW: LOOKUP_HELP,
         SearchVersion.DETAILS: details,
@@ -552,10 +539,11 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
         SearchVersion.PAGED: overlap + FOCUSED_HELP + PAGING_HELP,
         SearchVersion.VARIED: varied,
         SearchVersion.ACTIONS: varied + ACTIONS_HELP,
-        SearchVersion.RECOMMEND: varied + ACTIONS_HELP + RECOMMEND_HELP,
-        SearchVersion.TOPICS: varied + ACTIONS_HELP + RECOMMEND_HELP + TOPIC_HELP,
-        SearchVersion.GROUPS: varied + ACTIONS_HELP + RECOMMEND_HELP + GROUP_HELP,
-        SearchVersion.BATCH: varied + ACTIONS_HELP + RECOMMEND_HELP + GROUP_HELP + BATCH_HELP,
+        SearchVersion.RECOMMEND: recommend,
+        SearchVersion.TOPICS: recommend + TOPIC_HELP,
+        SearchVersion.GROUPS: groups,
+        SearchVersion.BATCH: groups + BATCH_HELP,
+        SearchVersion.REASONS: groups + BATCH_HELP + REASONS_HELP,
     }[search]
 
 
@@ -583,7 +571,7 @@ def directory(
     skills: list[dict[str, Any]],
     *,
     version: int = ROUTING_VERSION,
-    search: SearchVersion = SearchVersion.BATCH,
+    search: SearchVersion = SearchVersion.REASONS,
     legacy: LegacyRouter | None = None,
 ) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
@@ -640,6 +628,7 @@ def directory(
             SearchVersion.TOPICS: RECOMMEND_INSTRUCTIONS,
             SearchVersion.GROUPS: RECOMMEND_INSTRUCTIONS,
             SearchVersion.BATCH: BATCH_INSTRUCTIONS,
+            SearchVersion.REASONS: BATCH_INSTRUCTIONS,
         }[search]
         files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else instructions).encode()
         files.update(_name_index(pages))

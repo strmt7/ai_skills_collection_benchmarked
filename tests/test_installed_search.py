@@ -68,6 +68,7 @@ def declare_actions(root: Path, manifest: dict[str, Any], name: str, rules: dict
         {"details": True, "explain": True, "offset": 1},
         {"focused": True, "distinct": True, "varied": True, "explain": True},
         {"distinct": True, "details": True, "can": ["read-code"]},
+        {"recommend": True, "explain": True, "can": ["read-code"]},
     ],
 )
 def test_batch_matches_single_pages_and_reads_each_path_once(tmp_path, library, monkeypatch, options):
@@ -111,6 +112,7 @@ def test_batch_never_combines_topics_or_substitutes_an_available_runner_up(tmp_p
         "candidate",
     ]
     assert [bool(page["matches"]) for page in pages] == [False, False, True, False, False, True]
+    assert [i for i, page in enumerate(pages) if "unavailable_reason" in page] == [3]
     assert pages[2] == pages[5]
     pages[2]["matches"][0]["procedures"].clear()
     pages[2]["availability"].clear()
@@ -436,6 +438,31 @@ def first_result(root: Path, query: str, *, restrict: bool = True, recommend: bo
     )
 
 
+def test_explain_attributes_the_winner_without_exposing_excluded_guides(tmp_path, library):
+    declare_actions(tmp_path, library, "alpha", {"read": ["read-code"]})
+    declare_actions(tmp_path, library, "beta", {"test": ["read-code", "run-tests"], "edit": ["edit-code"]})
+    declare_actions(tmp_path, library, "gamma", {"edit": ["edit-code"]})
+    install_record(tmp_path, library, library["skills"][2]["entrypoint"], b"---\ndisable-model-invocation: true\n---\n")
+    save(tmp_path, library)
+    queries = ("gamma", "alpha", "delta", "beta", "hiddenalpha", "unmatched", "gamma")
+    pages = lookup.search(
+        tmp_path, queries[0], also=queries[1:], exact=False, limit=1, can=["read-code"], recommend=True, explain=True
+    )["pages"]
+    reasons = ("manual_only", None, "undeclared", "missing_actions", None, None, "manual_only")
+    for page, reason in zip(pages, reasons, strict=True):
+        assert page["availability"] == {"eligible": 1, "undeclared": 1, "manual_only": 1, "missing_actions": 1}
+        if reason is None:
+            assert "unavailable_reason" not in page
+        else:
+            assert page == {
+                "availability": pages[0]["availability"],
+                "decision": "unavailable",
+                "unavailable_reason": reason,
+                "matches": [],
+                "more": False,
+            }
+
+
 def test_recommendation_returns_only_the_available_winner(tmp_path, library):
     for name in ("alpha", "beta"):
         declare_actions(tmp_path, library, name, {"review": ["read-code"], "check": ["run-tests"]})
@@ -465,7 +492,9 @@ def test_recommendation_does_not_promote_a_weaker_match(tmp_path, library, reaso
     ordinary = first_result(tmp_path, query)
     assert ordinary["matches"][0]["id"] == "example-alpha"
     result = first_result(tmp_path, query, recommend=True)
-    assert result == {"availability": ordinary["availability"], "decision": "unavailable", "matches": [], "more": False}
+    plain = lookup.search(tmp_path, query, exact=False, limit=1, can=["read-code"], recommend=True)
+    assert plain == {"availability": ordinary["availability"], "decision": "unavailable", "matches": [], "more": False}
+    assert result == {**plain, "unavailable_reason": reason}
     assert result["availability"][reason]
     (tmp_path / library["skills"][1]["maintained_entrypoint"]).write_bytes(b"changed")
     with pytest.raises(ValueError, match="digest mismatch"):
@@ -772,6 +801,30 @@ def test_eligibility_study_rejects_impossible_pairs(pair, labels, hit):
     study = runpy.run_path(str(root / "artifacts/research/2026-12-27/skill-routing/verify.py"))
     with pytest.raises(ValueError):
         study["validate"](pair, (labels, 0, hit))
+
+
+def test_sparse_retrieval_recounts_disjoint_panels_and_rejects_impossible_offers(monkeypatch):
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.chdir(root)
+    folder = root / "artifacts/research/2026-12-28/sparse-retrieval"
+    study = runpy.run_path(str(folder / "verify.py"))
+    scores = study["verify"]()
+    for method in ("winner", "second", "pair"):
+        total = scores["both"][method]
+        for metric, count in total.items():
+            assert count == scores["first"][method][metric] + scores["second"][method][metric]
+        assert total["without_label"] <= total["unjudged"]
+    assert scores["both"]["pair"] == {"hits": 456, "unjudged": 1406, "without_label": 1283}
+    raw = (folder / "hits.tsv").read_bytes()
+    header, row, rest = raw.split(b"\n", 2)
+    key, _ = row.split(b"\t", 1)
+    for bad in (b"1\tH\tU\t.", b"12\tN\t.\t.", b"1\t.\tU\tH", b"2\t.\t.\tU", b"0\t.\t.\t.", b"2\t?\t.\t."):
+        with pytest.raises(ValueError):
+            study["summarize"](b"\n".join((header, key + b"\t" + bad, rest)), set())
+    with pytest.raises(ValueError, match="Invalid query"):
+        study["summarize"](raw, {key.decode()})
+    with pytest.raises(ValueError, match="Prediction drift"):
+        study["grade"]({}, None, {}, set())
 
 
 def test_focused_study_recognizes_only_replayed_launchers(monkeypatch):

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import itertools
 import json
 import runpy
@@ -130,6 +131,16 @@ def test_one_request_and_reusable_index_match_for_empty_unicode_and_repeated_pai
         assert index.rank(query) == rank_task(reversed(docs), query)
 
 
+def test_checkout_search_files_match_current_package_pins():
+    root = Path(__file__).resolve().parents[1]
+    current = {}
+    for source, (installed, expected) in library.SEARCH_FILES.items():
+        digest = hashlib.sha256((root / source).read_bytes()).hexdigest()
+        assert digest == expected, f"Unqualified library program: {source}"
+        current[installed] = {"sha256": digest, "git_blob": "0" * 40}
+    assert library.verify_search_program(current) is library.SearchVersion.REASONS
+
+
 def test_library_accepts_complete_search_builds_only():
     current = dict(library.SEARCH_FILES.values())
     original = library._ORIGINAL_SEARCH
@@ -149,12 +160,15 @@ def test_library_accepts_complete_search_builds_only():
         (library._RECOMMEND_SEARCH, versions.RECOMMEND),
         (library._TOPICS_SEARCH, versions.TOPICS),
         (library._GROUPS_SEARCH, versions.GROUPS),
-        (current, versions.BATCH),
+        (library._BATCH_SEARCH, versions.BATCH),
+        (current, versions.REASONS),
     ):
         files = {path: {"git_blob": "0" * 40, "sha256": digest} for path, digest in build.items()}
         assert library.verify_search_program(files) is expected
         router = library.directory([], search=expected)[library.ROUTER]
-        groups = (versions.GROUPS, versions.BATCH)
+        batches = (versions.BATCH, versions.REASONS)
+        groups = (versions.GROUPS, *batches)
+        assert ("unavailable_reason" in library.search_help(expected, None)) is (expected is versions.REASONS)
         topics = (versions.TOPICS, *groups)
         recommendations = (versions.RECOMMEND, *topics)
         actions = (versions.ACTIONS, *recommendations)
@@ -167,7 +181,7 @@ def test_library_accepts_complete_search_builds_only():
         for flag in ("--varied", "--distinct"):
             assert (flag.encode() in router) is (expected in varied)
             assert (flag in library.search_help(expected, None)) is (expected in varied)
-        for flag, supported in (("--can", actions), ("--recommend", recommendations), ("--also", (versions.BATCH,))):
+        for flag, supported in (("--can", actions), ("--recommend", recommendations), ("--also", batches)):
             assert (flag.encode() in router) is (expected in supported)
             assert (flag in library.search_help(expected, None)) is (expected in supported)
         assert (b"--details" in router) is (expected is not versions.PREVIEW)

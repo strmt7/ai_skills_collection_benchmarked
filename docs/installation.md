@@ -520,7 +520,20 @@ For `no_topic`, include the technology if known or browse without
 `--recommend`. A framework name in a comparison or a negated instruction
 can still match. Check what the user actually wants to change.
 
-You can add `--details` or `--explain`. For paging, alternative matches
+Add `--explain` to see why the top guide was unavailable. The
+`unavailable_reason` field describes that guide alone. The `availability`
+counts cover the entire library.
+
+| Reason | What to do |
+|---|---|
+| `undeclared` | No procedure is declared. Review the guide manually before use. |
+| `manual_only` | The guide requires explicit selection. Leave it out of automatic suggestions. |
+| `missing_actions` | No procedure fits the actions you supplied. Keep the existing permissions and look for another approach. |
+
+The explanation omits the excluded guide's identity and text. With
+`--also`, check each page separately. Other decisions omit this field.
+
+You can add `--details` for descriptions. For paging, alternative matches
 or other filters, omit `--recommend`. In an [external retrieval study](../artifacts/research/2026-12-27/skill-routing/README.md)
 this option also skipped useful guides.
 
