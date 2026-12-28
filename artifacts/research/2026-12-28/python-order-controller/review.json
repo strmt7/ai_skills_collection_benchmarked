@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "06c0f859702ef0263fe209767c072667d6d6f589",
+  "source_records": [
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-python-order/README.md",
+      "sha256": "51d2cb0cb524fb3a969b1c227ac168f2c139ebcb6361b7a2b6661919b0745aa2"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "9eb0349e0b419e0068df7157368847d76e47252f5e3f3094c7075adf4c6c170f"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "1e47aa4fee3bf0aa8ebe75ee6e6ddf7e51d8bd2266f460001254bf6e70bcd0a8"
+    },
+    {
+      "path": "tests/test_muse_evalplus.py",
+      "sha256": "f85cc999e39ee094b5edf12fc44a8c0ef53f29bc7a2665c2e7fc86c400d20fa2"
+    },
+    {
+      "path": "tests/test_muse_evalplus_order.py",
+      "sha256": "85b92c5c6d0a583605a4cda396b7ab0fed2115e18f3b58c694ffa6399b047452"
+    },
+    {
+      "path": "tools/muse_evalplus.py",
+      "sha256": "69df8baf9fd02923bb4d204bd1017d15ae176943f9e61fa1ad8f26fd6e4f9476"
+    },
+    {
+      "path": "tools/muse_evalplus_order.py",
+      "sha256": "980f06f75de9b7c00c6d48ee4b96909d78ab28ad11b24d8c074caad9716a7264"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Python order controller qualification only. No new Muse outcomes, task enrollment or confirmation credit.",
+  "checks": [
+    "Reproduced the duplicate-assignment error by doubling the original plan without supplying any answers. The previous tool showed 24 assignments per condition but only 12 unresolved pairs per dataset. Its single-pass report now rejects missing or repeated pairs.",
+    "Rebuilt the installed Python transfer requests, verified the original 49 response identities including readiness and replayed all 48 audited native grades. Compared every scheduled position with the frozen request bytes. All 48 appeared exactly twice and in opposite orders within the same block.",
+    "On the pinned isolated runtime, ran a publisher reference and an invalid submission for one prior development task per dataset. Both references passed base and extended tests. Invalid submissions failed before and after extraction. All six container leases closed.",
+    "Verified the recorded plan and six block digests. The controller performs no inference. Cache agreement cannot prove a server reset.",
+    "An independent enumeration of all 1,024 binary outcome and first-condition assignments for two tasks matched the order contrast, mean change, per-condition status changes, directional counts and denominators.",
+    "The initial synthetic control used a different readiness serialization and overlapping timestamps. Corrected both fixtures. A complete audit now precedes independent rejection cases with specific failure reasons. A missing final response record prevents the first grading call. Simulated grades tested both orders and periods, including a zero mean despite opposite changes. No fixture contributes to model results.",
+    "Affected tests on Linux and Windows. Linux 708 passed. Windows 708 passed. Ruff lint and formatting passed. Compiled all changed tool and test modules and checked them with Mypy for Python 3.11 through 3.14 on both targets."
+  ],
+  "study_sha256": "9d79e0a2a42f78bcfbf3c6fd170bc5291aa5e2d2059b56344ce1c4a4dd85135e",
+  "block_plan_sha256": {
+    "01": "a66472fdc21a281b1204c685c21bf0482e7f35379f30837322d4563f6ec6ba17",
+    "02": "cef7ad3f8128ea8a82a071c6c1257439a38e1be1bb01f800f4449264dc064669",
+    "03": "4cf495affd05892c76782013bfa81987420138f172bed8ae2a80dffcb1e23060",
+    "04": "d28b99fa16fed6a135740107aa460a54ca422a24ca5f041a597069faef9d7d12",
+    "05": "9b48831d829a1a5778dfad3295d2f3f11062428fb9aa87cda494d21760be001f",
+    "06": "73609ae6de96fd2930500daebdeaf6b3c0c026cdddaa14be247766c3d64385ae"
+  },
+  "protocol_sha256": "51d2cb0cb524fb3a969b1c227ac168f2c139ebcb6361b7a2b6661919b0745aa2",
+  "original_plan_sha256": "98791f56f429e8fdb9716487fdf7a9254cc9ebc975fa0ecec8bd1148e50947a4",
+  "original_records_sha256": "849bf7d85d6cf970cdcfd565fd8eb3ac440d4cfc4548a92f2aeda424f214aada",
+  "rehearsal_sha256": "16f1d0728272d210f5ba96aa384d67dc0f569613abd77b1122d57e5c9b86eea8",
+  "native_controls_sha256": "0bcd2eb782ad97330da22f9acd382aa1fb19d35cbfd4a187f490dd80647d6fbb",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2305.01210",
+      "native_result_sha256": "fba7f5617a8c60ef79a856a117905fb1f5b416fe8aad13b91a2c40653a13000e"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2411.00640",
+      "native_result_sha256": "86165a782d66f61f28f7b8df87ababc41c6959304857ba2c54b7aa18cc332a79"
+    }
+  ],
+  "code_read_ranges": [
+    {
+      "path": "tools/muse_evalplus.py",
+      "sha256": "69df8baf9fd02923bb4d204bd1017d15ae176943f9e61fa1ad8f26fd6e4f9476",
+      "first_line": 292,
+      "last_line": 327,
+      "disposition": "Reviewed assignment cardinality and original per-dataset score extraction. Replayed all 48 prior observations."
+    },
+    {
+      "path": "tools/muse_evalplus_order.py",
+      "sha256": "980f06f75de9b7c00c6d48ee4b96909d78ab28ad11b24d8c074caad9716a7264",
+      "first_line": 45,
+      "last_line": 102,
+      "disposition": "Checked the frozen source, guide delivery, block plans, request order and read-only identity checks."
+    },
+    {
+      "path": "tools/muse_evalplus_order.py",
+      "sha256": "980f06f75de9b7c00c6d48ee4b96909d78ab28ad11b24d8c074caad9716a7264",
+      "first_line": 103,
+      "last_line": 165,
+      "disposition": "Traced readiness, attempts, chronology, metadata binding, memory ceiling, deployment and cache checks."
+    },
+    {
+      "path": "tools/muse_evalplus_order.py",
+      "sha256": "980f06f75de9b7c00c6d48ee4b96909d78ab28ad11b24d8c074caad9716a7264",
+      "first_line": 166,
+      "last_line": 237,
+      "disposition": "Reviewed task-level changes, period balance, preserved loss directions and native receipt chain."
+    },
+    {
+      "path": "tools/muse_evalplus_order.py",
+      "sha256": "980f06f75de9b7c00c6d48ee4b96909d78ab28ad11b24d8c074caad9716a7264",
+      "first_line": 238,
+      "last_line": 305,
+      "disposition": "Checked study selection, grading isolation, audit before execution and private diagnostics."
+    },
+    {
+      "path": "tests/test_muse_evalplus_order.py",
+      "sha256": "85b92c5c6d0a583605a4cda396b7ab0fed2115e18f3b58c694ffa6399b047452",
+      "first_line": 1,
+      "last_line": 275,
+      "disposition": "Checked controller fixtures, corrupted final block and opposite changes with a zero mean. Synthetic controls supply no model evidence."
+    },
+    {
+      "path": "tests/test_muse_evalplus.py",
+      "sha256": "f85cc999e39ee094b5edf12fc44a8c0ef53f29bc7a2665c2e7fc86c400d20fa2",
+      "first_line": 160,
+      "last_line": 188,
+      "disposition": "Checked that missing and repeated assignments fail independently of ordinary partial grade reporting."
+    }
+  ]
+}

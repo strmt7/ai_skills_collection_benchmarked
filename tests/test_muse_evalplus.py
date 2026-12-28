@@ -179,6 +179,15 @@ def test_matched_denominators_and_separate_base_results() -> None:
     assert "private" not in card and "HumanEval/0" not in card
 
 
+def test_single_pass_summary_refuses_repeated_or_missing_assignments() -> None:
+    tasks = cohort()
+    plan, _ = m.campaign(tasks, SOURCE, GUIDE, MODEL)
+    rows = plan["schedule"]
+    for schedule in (rows * 2, rows[:-1], [rows[1], *rows[1:]]):
+        with pytest.raises(ValueError, match="one pair"):
+            m.summarize(dict(plan, schedule=schedule), tasks, {})
+
+
 def test_all_pairs_accounted() -> None:
     plan, _ = m.campaign(cohort(), SOURCE, GUIDE, MODEL)
     hits = {n: observation(plan, n, slot["condition"] == "default") for n, slot in enumerate(plan["schedule"], 1)}

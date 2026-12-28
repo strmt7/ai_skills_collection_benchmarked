@@ -5648,17 +5648,6 @@
       ]
     },
     {
-      "id": "evalplus-scope-validation",
-      "review": {
-        "path": "artifacts/research/2026-12-28/evalplus-scope-validation/review.json",
-        "sha256": "9b95a0659633ec0afb6f443d52720d9762c0a4b4588699a72e40ab66c306b340"
-      },
-      "sources": [
-        "tests/test_muse_evalplus.py",
-        "tools/muse_evalplus.py"
-      ]
-    },
-    {
       "id": "muse-library-functions",
       "review": {
         "path": "artifacts/research/2026-12-28/muse-library-functions/review.json",
@@ -5927,14 +5916,28 @@
       "sources": [
         "artifacts/research/2026-12-28/muse-request-order/README.md",
         "artifacts/research/2026-12-28/muse-request-order/verify.py",
-        "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
         "docs/muse-order.md",
         "docs/skill-effectiveness.md",
         "tests/test_muse_scorecard.py",
         "tools/muse_scorecard.py"
       ]
+    },
+    {
+      "id": "python-order-controller",
+      "review": {
+        "path": "artifacts/research/2026-12-28/python-order-controller/review.json",
+        "sha256": "689be1270a7e72a43dcfbc87373a0162de5822e68530b58a17a321625a0c4a01"
+      },
+      "sources": [
+        "benchmarks/agent-effectiveness/development/muse-python-order/README.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_evalplus.py",
+        "tests/test_muse_evalplus_order.py",
+        "tools/muse_evalplus.py",
+        "tools/muse_evalplus_order.py"
+      ]
     }
   ],
-  "history_sha256": "b6f8b2bd51fc6dd05c6957518a41781647eb4c3582f9adeb1f7ef4af1fbd8a53"
+  "history_sha256": "ed89289a4a0c5fdda969501c36d9a0f7ca9d5cfd44ac6844f723b1b41ed4a4b4"
 }

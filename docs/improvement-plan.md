@@ -23,8 +23,10 @@ preserves its original findings. Development uses one worker on `main`.
    from transfer. The [order breakdown](muse-order.md) shows why the
    current task subsets cannot estimate the effect of going first.
    The [six-block rehearsal](../artifacts/research/2026-12-28/muse-request-order/README.md)
-   checks feasibility on previous Python tasks. Qualify collection,
-   cross-block isolation and scoring together before any new attempts.
+   checks feasibility on previous Python tasks. The [offline controller](muse-benchmarks.md#repeat-the-installed-python-comparison-in-both-orders)
+   verifies six runs together and keeps repeated grades separate. Check
+   service readiness and resource headroom before starting a block.
+   A broken run remains unscorable.
    Before sampling, fix the eligible publisher tasks, overlap exclusions,
    minimum useful gain, sample size, uncertainty method and decision rule.
    The current filter allows at most 108 fresh tasks in equal groups.

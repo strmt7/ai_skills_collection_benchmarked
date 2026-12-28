@@ -9284,6 +9284,26 @@
       "superseded_sources": [
         "docs/improvement-plan.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/evalplus-scope-validation/review.json",
+        "sha256": "9b95a0659633ec0afb6f443d52720d9762c0a4b4588699a72e40ab66c306b340"
+      },
+      "superseded_sources": [
+        "tests/test_muse_evalplus.py",
+        "tools/muse_evalplus.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/muse-request-order/review.json",
+        "sha256": "16f1d0728272d210f5ba96aa384d67dc0f569613abd77b1122d57e5c9b86eea8"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md"
+      ]
     }
   ]
 }

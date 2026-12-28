@@ -510,6 +510,56 @@ families, sample exclusions and expected completion before choosing a size.
 
 ## Offline replay
 
+### Repeat the installed Python comparison in both orders
+
+The [six-block protocol](../benchmarks/agent-effectiveness/development/muse-python-order/README.md)
+uses 24 earlier development tasks. It can reveal a change in the paired
+results when the same tasks run in both orders. It cannot confirm
+generalization. The controller performs no inference. Only `grade`
+executes submissions in the isolated publisher runtime.
+
+Use the [original assets and runtime](../artifacts/research/2026-12-27/muse-python-transfer/README.md).
+Keep the approved model ID file and all run files private. Choose
+a fresh plan directory and a fresh grading directory under `.venv`.
+Use the following commands in PowerShell. Stop on any nonzero exit.
+Compare the study digest with the [preparation record](../artifacts/research/2026-12-28/python-order-controller/review.json)
+before collecting any responses.
+
+```powershell
+$tool = 'tools/muse_evalplus_order.py'
+$inputs = @('--assets', $evalplus, '--model-file', $modelFile, '--directory', $plan)
+$frozen = python $tool @inputs freeze | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Freeze failed' }
+$study = @('--study-sha256', $frozen.study_sha256)
+python $tool @inputs check @study
+```
+
+For offline replay use the original transfer response folder as
+`$previous`. Keep six separate response folders named `01` to `06`
+under `$responses`. Each must match its numbered plan, with one control
+at position 000 and the 16 attempts, responses and metadata at positions
+001–016. Include the control attempt, metadata and response. The
+auditor verifies every block before grading begins. Never repair an
+incomplete run by combining captures.
+
+```powershell
+$runs = $study + @('--previous', $previous, '--responses', $responses)
+python $tool @inputs audit @runs
+if ($LASTEXITCODE -ne 0) { throw 'Incomplete or invalid run' }
+$grading = $runs + @('--results', $results)
+$graded = python $tool @inputs grade @grading --runtime $runtime | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0) { throw 'Grading failed' }
+python $tool @inputs score @grading --grades-sha256 $graded.grades_sha256
+```
+
+Read `extracted` for the primary outcome. Within each dataset,
+`mean_delta_pp` averages the two differences per task. A positive
+`order_contrast_pp` means the guide's advantage was larger when it
+came first. This contrast can range from −200 to +200 points.
+`changed_status` counts tasks whose outcome for the same condition
+changed between periods. Inspect both directions and all losses.
+Never add the period counts to the order counts.
+
 ### Repeat BigCodeBench in the opposite order
 
 The recorded comparison [ended without a score](../artifacts/research/2026-12-28/library-order-interruption/README.md).

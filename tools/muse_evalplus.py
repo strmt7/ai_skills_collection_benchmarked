@@ -292,6 +292,10 @@ def scores(record: dict[str, Any], task: dict[str, Any]) -> dict[str, bool]:
 
 def summarize(plan: dict[str, Any], tasks: dict[str, Any], hits: dict[int, dict[str, Any]]) -> dict[str, Any]:
     """Preserve all scheduled rows. Never mix unpaired successes into an accuracy comparison."""
+    expected = {(task, arm) for task in tasks for arm in ARMS}
+    assigned = [(slot["task_id"], slot["condition"]) for slot in plan["schedule"]]
+    if not tasks or len(assigned) != len(expected) or set(assigned) != expected:
+        raise ValueError("Expected exactly one pair per task")
     digest = sha256(encode(plan))
     seen: set[str] = set()
     datasets: dict[str, Any] = {}
