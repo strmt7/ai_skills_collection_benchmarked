@@ -1,0 +1,66 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-28/app-configuration/README.md",
+          "sha256": "d6a4e149129de2d03de8aef1d230c8fd126733174ee2201d1702bf814c09a17e"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/app-configuration/check_python.py",
+          "sha256": "ea9c473360a05c6863dfca4477e21e6784de5cabb36cf2ead9334a394d0c733f"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/app-configuration/requirements.lock",
+          "sha256": "974432142b97593dad5edbed1c1e607d09fa29ae3682ff1b09fb89c3598674cb"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "aef1c3043a35744414f84e68be95dc35bd8794608ddfd7e7ce977a7521679738",
+          "status": "reviewed",
+          "review_scope": "Reviewed labels, writes, async cleanup and snapshots. The single-filter import fails in 1.10.1 and the creation call needs filters directly."
+        },
+        "references/acceptance-criteria.md": {
+          "sha256": "4472ce19466a389bb247476e364fb0d767b52f6d56a5ca5810473ac9cd4f559b",
+          "status": "reviewed",
+          "review_scope": "Checked the snapshot models and async context management. The positive filter example repeats the unsupported import. Bound the plural filter type to the client signature."
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "included/improved/skills/azure-appconfiguration-python/LICENSE",
+          "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+        },
+        {
+          "path": "included/improved/skills/azure-appconfiguration-python/SKILL.md",
+          "sha256": "55ba3ff46c8fadfd43badf50ce08536c4923ad5d996d8227b901edcc95cec4cb"
+        },
+        {
+          "path": "included/improved/skills/azure-appconfiguration-python/examples/settings.py",
+          "sha256": "dee3d6ab50a4a737e48ffaa2ae8a54abc7283d5b0dc96521608a4ae29841db25"
+        },
+        {
+          "path": "included/improved/skills/azure-appconfiguration-python/provenance/original-SKILL.md",
+          "sha256": "016ef88508072f2d48efec031b9e3914985287962218d4684ee786737f0d2d03"
+        },
+        {
+          "path": "included/improved/skills/azure-appconfiguration-python/references/actions.json",
+          "sha256": "5b1fce9c500e9210a9a40b2b0b70d191689c7202fde58dfc39402e5274271c49"
+        }
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "ca9ff88afb3a1f6ca587a377c95b94fde626de99b5c979771af6f0624eaf2b66",
+    "skill_file_sha256": "aef1c3043a35744414f84e68be95dc35bd8794608ddfd7e7ce977a7521679738"
+  }
+}

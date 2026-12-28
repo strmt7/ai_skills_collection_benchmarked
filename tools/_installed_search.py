@@ -219,21 +219,36 @@ def procedures(raw: bytes) -> dict[str, list[str]]:
     return _rules(raw)[0]
 
 
-def _rules(raw: bytes) -> tuple[dict[str, list[str]], list[str]]:
+_Topics = set[frozenset[str]]
+
+
+def _topic_groups(raw: object) -> _Topics:
+    """A topic is a word or an unordered group of required words. Any complete topic suffices."""
+    if not isinstance(raw, list) or not 1 <= len(raw) <= 16:
+        raise ValueError("Expected one to sixteen topics")
+    groups: _Topics = set()
+    for item in raw:
+        if isinstance(item, str):
+            words = [item]
+        elif isinstance(item, list) and 2 <= len(item) <= 8:
+            words = item
+        else:
+            raise ValueError("Expected a word or a group of two to eight words")
+        if any(not isinstance(word, str) or not 2 <= len(word) <= 64 or _tokens(word) != [word] for word in words):
+            raise ValueError("Expected normalized topic words")
+        group = frozenset(words)
+        if len(group) != len(words) or group in groups:
+            raise ValueError("Duplicate topic or repeated word within a group")
+        groups.add(group)
+    return groups
+
+
+def _rules(raw: bytes) -> tuple[dict[str, list[str]], _Topics]:
     """Topic terms constrain suggestions only. They never confer permissions."""
     data = json.loads(raw, object_pairs_hook=_unique)
     if not isinstance(data, dict):
         raise ValueError("Invalid procedure declaration")
-    topics: list[str] = []
-    if "$topics" in data:
-        topics = data.pop("$topics")
-        if (
-            not isinstance(topics, list)
-            or not 1 <= len(topics) <= 16
-            or any(not isinstance(word, str) or not 2 <= len(word) <= 64 or _tokens(word) != [word] for word in topics)
-            or len(set(topics)) != len(topics)
-        ):
-            raise ValueError("Expected distinct normalized topic words")
+    topics = _topic_groups(data.pop("$topics")) if "$topics" in data else set()
     if not 1 <= len(data) <= 8:
         raise ValueError("Expected one to eight procedures")
     result = {}
@@ -261,10 +276,10 @@ def eligible(
 
 def _availability(
     root: Path, manifest: dict[str, Any], rows: dict[str, dict[str, str]], available: set[str]
-) -> tuple[dict[str, list[str]], dict[str, int], dict[str, list[str]]]:
+) -> tuple[dict[str, list[str]], dict[str, int], dict[str, _Topics]]:
     if manifest["variant"] != "maintained":
         raise ValueError("--can requires a maintained library")
-    topics: dict[str, list[str]] = {}
+    topics: dict[str, _Topics] = {}
     allowed: dict[str, list[str]] = {}
     counts = {"undeclared": 0, "missing_actions": 0, "manual_only": 0}
     for key, row in rows.items():
@@ -346,7 +361,7 @@ def search(
     rows = entries(manifest)
     result: dict[str, Any] = {}
     usable: dict[str, list[str]] = {}
-    topics: dict[str, list[str]] = {}
+    topics: dict[str, _Topics] = {}
     if available is not None:
         usable, excluded, topics = _availability(root, manifest, rows, available)
         if not recommend:
@@ -376,13 +391,10 @@ def search(
         if recommend:
             best = keys[0] if keys else None
             decision = recommendation(best, usable, overlap[best]["scope"] if best is not None else 0)
-            if (
-                decision == "candidate"
-                and best is not None
-                and best in topics
-                and set(topics[best]).isdisjoint(_tokens(query))
-            ):
-                decision = "no_topic"
+            if decision == "candidate" and best is not None and best in topics:
+                words = set(_tokens(query))
+                if not any(group <= words for group in topics[best]):
+                    decision = "no_topic"
             result["decision"] = decision
             keys = keys[:1] if decision == "candidate" else []
     matches = []

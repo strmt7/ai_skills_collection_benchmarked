@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "08c1ef7620ff1ac8a88ea571e08f2d8bddc01337",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "6f0ed3558896403904d52904441718bbca82e833826d3ac20996713bf28f570e"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/app-configuration/README.md",
+      "sha256": "d6a4e149129de2d03de8aef1d230c8fd126733174ee2201d1702bf814c09a17e"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/app-configuration/check_node.ts",
+      "sha256": "f413d75d25d60f48bcb4c70ef80f91e1b43d03fc21440aa0476a55f62c45aaa9"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/app-configuration/check_python.py",
+      "sha256": "ea9c473360a05c6863dfca4477e21e6784de5cabb36cf2ead9334a394d0c733f"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/app-configuration/package-lock.json",
+      "sha256": "b04b5e223ec4bb0778cb214d860eaacb2acc3c7e3259d50394d332a8ef27af13"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/app-configuration/package.json",
+      "sha256": "12781ad87db324a3c1ffe2eed8f9ef3f2b6c4761df93769bfe74973fd4ec73bc"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/app-configuration/requirements.lock",
+      "sha256": "974432142b97593dad5edbed1c1e607d09fa29ae3682ff1b09fb89c3598674cb"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "3fc3e2578c79369bfa57e23959f2f8d477ffa917ded1b3646d6e52b095e923ac"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-appconfiguration-py-skill-md.json",
+      "sha256": "56374353c2f750b7e374ad4eef6388dc4cae05383d6131986913e0746a3db3db"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-typescript-skills-azure-appconfiguration-ts-skill-md.json",
+      "sha256": "2d71d69caccb2729bad9f3fbd6170e404740e7285582b7299a9cc330f488f06f"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "9ceb138219d7e74b77fea3b5807030fd713f510607e60305e04772a424330a43"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "11734b7f4fc701fd5b35647e56508acbeda9c1b6dc33088558a99192b99ab147"
+    },
+    {
+      "path": "docs/skill-improvement-method.md",
+      "sha256": "83258a2e3fdc2eb1efb2f3c59a93defdcf6d25c1ca81154b71f86628b4dec979"
+    },
+    {
+      "path": "included/improved/skills/azure-appconfiguration-python/LICENSE",
+      "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+    },
+    {
+      "path": "included/improved/skills/azure-appconfiguration-python/SKILL.md",
+      "sha256": "55ba3ff46c8fadfd43badf50ce08536c4923ad5d996d8227b901edcc95cec4cb"
+    },
+    {
+      "path": "included/improved/skills/azure-appconfiguration-python/examples/settings.py",
+      "sha256": "dee3d6ab50a4a737e48ffaa2ae8a54abc7283d5b0dc96521608a4ae29841db25"
+    },
+    {
+      "path": "included/improved/skills/azure-appconfiguration-python/provenance/original-SKILL.md",
+      "sha256": "016ef88508072f2d48efec031b9e3914985287962218d4684ee786737f0d2d03"
+    },
+    {
+      "path": "included/improved/skills/azure-appconfiguration-python/references/actions.json",
+      "sha256": "5b1fce9c500e9210a9a40b2b0b70d191689c7202fde58dfc39402e5274271c49"
+    },
+    {
+      "path": "included/improved/skills/azure-appconfiguration-typescript/LICENSE",
+      "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+    },
+    {
+      "path": "included/improved/skills/azure-appconfiguration-typescript/SKILL.md",
+      "sha256": "310280c47ed20ea98942399c28b1676d7bbef345353e495f8069d12648831b07"
+    },
+    {
+      "path": "included/improved/skills/azure-appconfiguration-typescript/examples/settings.ts",
+      "sha256": "eddaab09c9153cb0ad5dc59e7525fafa3986f2b2b175c8aae8bf70ef31aae375"
+    },
+    {
+      "path": "included/improved/skills/azure-appconfiguration-typescript/provenance/original-SKILL.md",
+      "sha256": "f579dd669da901400cd06552a027e1414ebc8582652946d87d0c9fb19c9ceb3c"
+    },
+    {
+      "path": "included/improved/skills/azure-appconfiguration-typescript/references/actions.json",
+      "sha256": "7caead6169d093b19dc7505ae62fedabbb7ef0fc68e7b4fc0738dc711c214fcd"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "78277d2ff2260b61e703eebc16309e206e4bdfcaa9cb85a4d849139e69c707e5"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "4df58b8b748be6419cf1e57bfdc16c9603740fab7039282e3e3c931db5507d5d"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "9d44c4100e3d755fd56ee518a488a9ac6eee94fef616c810eab815ceefac1da1"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "7e0f299c3411277804b044b8b8d27472d854377e4b1e30ab2ea663aafa701174"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "1c46f1e98f51e58d37e861aa43124b7f2c7cd42ab514662fb8e928e7e2ee8d98"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Azure App Configuration SDK contracts and technology selection in a 130-guide installation. No model outcomes or confirmation credit.",
+  "checks": [
+    "Verified both preserved sources against pinned Git blobs and validated the complete improvement ledger. Two whitespace-only lines belong to the original Python guide.",
+    "Reproduced the Python snapshot import failure and a TypeScript excess property error. Observed the missing conditional header when the misplaced option was supplied via a variable.",
+    "Used locked dependencies in an isolated installation. Checked both examples from direct, inline and library layouts against in-memory transports. Verified every installed file before and after each replay. No service access.",
+    "An initial product-name request missed both language guides. The first grouped rules still suggested TypeScript for a Java client name. Required language context for that client. Checked 26 development requests with permission variants. A package spelling that tokenizes like the product name can still require explicit language context.",
+    "Compared all 256 action sets to the previous library. Eligibility of the original 128 guides was unchanged. Verified that the previous archive rebuilds and retains its own help.",
+    "Replayed 48 earlier coding prompts, 40 instruction prompts, 60 math problems and four issue descriptions with fixed actions. The recommended ID or abstention stayed unchanged on all 152. Two produced candidates. This does not establish relevance.",
+    "Replayed all 8,192 previous SkillRet training requests against 10,123 external documents before recording the launcher digest. Ordered outcomes were byte-identical. That study does not test the new word groups.",
+    "Rechecked the 32 BigCodeBench controls and verified that the plan and all 64 requests remain byte-identical. Two POSIX-specific checks were skipped on Windows and passed on Linux.",
+    "Affected tests on Linux and Windows. Linux 1132 passed. Windows 1130 passed. Ruff lint, formatting and compilation checked locally. Mypy checked the five changed tool and test modules for Python 3.11 through 3.14 on both targets."
+  ],
+  "previous_library_sha256": "cc3c399589a8b6610cdef0e870650572447ca17cbcdd3640ed1ee9c1888aa526",
+  "focused_replay_sha256": "2538ad393715673c7719aef0b46eb74f898b696d079153b8991aa0999759c1cd",
+  "secondary_routing_sha256": "f1be533f5a1cab8796527b1fb616f34299995caa787c06a4d8e076dbf41c67f3",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://learn.microsoft.com/en-us/python/api/azure-appconfiguration/azure.appconfiguration.azureappconfigurationclient?view=azure-python",
+      "native_result_sha256": "9cc7ddf59916c84fbcfc018ca9d7d0837cd38e0526768b0a0696347ae307a244"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://learn.microsoft.com/en-us/javascript/api/%40azure/app-configuration/appconfigurationclient?view=azure-node-latest",
+      "native_result_sha256": "761cc01b7b25804e3938c72d7d01e21c61504e293bde0b39e0c5a9f6204f366d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/rest-api-key-value",
+      "native_result_sha256": "770ada1bff99c5037442091ebf70de94651998f2193e247e05a38f3e37042bee"
+    }
+  ]
+}

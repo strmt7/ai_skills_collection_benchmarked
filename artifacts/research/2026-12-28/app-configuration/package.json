@@ -1,0 +1,12 @@
+{
+  "name": "appconfiguration-checks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@azure/app-configuration": "1.13.2",
+    "@azure/core-rest-pipeline": "1.25.1",
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2"
+  }
+}

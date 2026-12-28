@@ -26,9 +26,10 @@ preserves its original findings. Development uses one worker on `main`.
    relevant and unrelated options. Record skipped and mistaken choices.
    Keep the original baseline free of catalog text.
 4. **Review the remaining catalog by category.** The 28 December ledger
-   covers 673 entries across 15 categories. Research is complete for 138,
-   revision for 71 and evaluation for none. Start with the nine ongoing
-   evaluations. Require an independent source, reproducible grader and
+   covers 673 entries across 15 categories. Research is complete for 140,
+   revision for 73 and evaluation for none. Start with the nine ongoing
+   evaluations. The [App Configuration checks](../artifacts/research/2026-12-28/app-configuration/README.md)
+   cover SDK requests only. Require an independent source, reproducible grader and
    evidence linked to the exact delivered version before closing each.
 5. **Protect confirmation.** Exclude every development assignment. Keep
    the final coverage requirement separate from pilot results, control

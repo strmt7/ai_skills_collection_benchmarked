@@ -2736,6 +2736,48 @@
       "source_commit": "e8cc5baf9329ccb491bfa200e82eacbac83b1ead",
       "source_file_sha256": "e8cfa4498fc16db656a9ec3a116c385dc38afd2ff22e0949884cc1dbb4ef8b07",
       "source_url": "https://github.com/trailofbits/skills/blob/e8cc5baf9329ccb491bfa200e82eacbac83b1ead/plugins/git-cleanup/skills/git-cleanup/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "license_source_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "original_path": "included/improved/skills/azure-appconfiguration-python/provenance/original-SKILL.md",
+      "original_raw_sha256": "016ef88508072f2d48efec031b9e3914985287962218d4684ee786737f0d2d03",
+      "overlay_path": "included/improved/skills/azure-appconfiguration-python",
+      "overlay_sha256": "55ba3ff46c8fadfd43badf50ce08536c4923ad5d996d8227b901edcc95cec4cb",
+      "package_file_sha256": {
+        "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "SKILL.md": "55ba3ff46c8fadfd43badf50ce08536c4923ad5d996d8227b901edcc95cec4cb",
+        "examples/settings.py": "dee3d6ab50a4a737e48ffaa2ae8a54abc7283d5b0dc96521608a4ae29841db25",
+        "provenance/original-SKILL.md": "aef1c3043a35744414f84e68be95dc35bd8794608ddfd7e7ce977a7521679738",
+        "references/actions.json": "5b1fce9c500e9210a9a40b2b0b70d191689c7202fde58dfc39402e5274271c49"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-azure-appconfiguration-py-skill-md",
+      "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "source_file_sha256": "aef1c3043a35744414f84e68be95dc35bd8794608ddfd7e7ce977a7521679738",
+      "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-python/skills/azure-appconfiguration-py/SKILL.md"
+    },
+    {
+      "license": "MIT",
+      "license_file_sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "license_source_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "original_path": "included/improved/skills/azure-appconfiguration-typescript/provenance/original-SKILL.md",
+      "original_raw_sha256": "f579dd669da901400cd06552a027e1414ebc8582652946d87d0c9fb19c9ceb3c",
+      "overlay_path": "included/improved/skills/azure-appconfiguration-typescript",
+      "overlay_sha256": "310280c47ed20ea98942399c28b1676d7bbef345353e495f8069d12648831b07",
+      "package_file_sha256": {
+        "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+        "SKILL.md": "310280c47ed20ea98942399c28b1676d7bbef345353e495f8069d12648831b07",
+        "examples/settings.ts": "eddaab09c9153cb0ad5dc59e7525fafa3986f2b2b175c8aae8bf70ef31aae375",
+        "provenance/original-SKILL.md": "f579dd669da901400cd06552a027e1414ebc8582652946d87d0c9fb19c9ceb3c",
+        "references/actions.json": "7caead6169d093b19dc7505ae62fedabbb7ef0fc68e7b4fc0738dc711c214fcd"
+      },
+      "performance_status": "unbenchmarked",
+      "skill_id": "microsoft-skills-github-plugins-azure-sdk-typescript-skills-azure-appconfiguration-ts-skill-md",
+      "source_commit": "a2c05249c4a20103dd954ca702467aa328aac031",
+      "source_file_sha256": "f579dd669da901400cd06552a027e1414ebc8582652946d87d0c9fb19c9ceb3c",
+      "source_url": "https://github.com/microsoft/skills/blob/a2c05249c4a20103dd954ca702467aa328aac031/.github/plugins/azure-sdk-typescript/skills/azure-appconfiguration-ts/SKILL.md"
     }
   ]
 }

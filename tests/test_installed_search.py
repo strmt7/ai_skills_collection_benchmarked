@@ -55,7 +55,7 @@ def install_record(root: Path, manifest: dict[str, Any], name: str, data: bytes)
     manifest["files"][name] = {"sha256": hashlib.sha256(data).hexdigest()}
 
 
-def declare_actions(root: Path, manifest: dict[str, Any], name: str, rules: dict[str, list[str]]) -> Path:
+def declare_actions(root: Path, manifest: dict[str, Any], name: str, rules: dict[str, Any]) -> Path:
     path = f"included/improved/skills/{name}/references/actions.json"
     install_record(root, manifest, path, json.dumps(rules).encode())
     return root / path
@@ -81,6 +81,55 @@ def test_any_topic_matches_a_whole_normalized_word(tmp_path, library, text):
     assert strict["decision"] == "candidate" and strict["matches"][0]["procedures"] == ["review"]
 
 
+@pytest.mark.parametrize(
+    ("text", "decision"),
+    [
+        ("client", "candidate"),
+        ("ＡＣＭＥ reader in Rust", "candidate"),
+        ("RUST acme-reader", "candidate"),
+        ("reader acme", "no_topic"),
+        ("reader in Rust", "no_topic"),
+        ("Rust acme readers", "no_topic"),
+        ("acme in Go", "no_topic"),
+        ("reader", "no_topic"),
+    ],
+)
+def test_topic_group_requires_every_word_without_changing_lists(tmp_path, library, text, decision):
+    rules = {"review": ["read-code"], "$topics": ["client", ["acme", "reader", "rust"]]}
+    declare_actions(tmp_path, library, "alpha", rules)
+    declare_actions(tmp_path, library, "beta", {"review": ["read-code"]})
+    save(tmp_path, library)
+    query = "alpha alpha beta " + text
+    assert first_result(tmp_path, query)["matches"][0]["id"] == "example-alpha"
+    result = first_result(tmp_path, query, recommend=True)
+    assert result["decision"] == decision
+    assert [row["id"] for row in result["matches"]] == (["example-alpha"] if decision == "candidate" else [])
+
+
+@pytest.mark.parametrize(
+    ("language", "text", "decision"),
+    [
+        ("python", "Python Azure App Configuration", "candidate"),
+        ("python", "Azure App Configuration", "no_topic"),
+        ("python", "Python app configuration", "no_topic"),
+        ("typescript", "TypeScript AppConfigurationClient", "candidate"),
+        ("typescript", "AppConfigurationClient for Java", "no_topic"),
+        ("typescript", "Azure App Configuration JSON", "no_topic"),
+        ("typescript", "Azure App Configuration in Node.js", "candidate"),
+    ],
+)
+def test_app_configuration_uses_the_declared_sdk_context(tmp_path, library, language, text, decision):
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills"
+    declaration = root / f"azure-appconfiguration-{language}/references/actions.json"
+    rules = json.loads(declaration.read_bytes())
+    declare_actions(tmp_path, library, "alpha", rules)
+    save(tmp_path, library)
+    result = lookup.search(
+        tmp_path, "alpha " + text, exact=False, limit=1, can=["read-code", "read-tests"], recommend=True
+    )
+    assert result["decision"] == decision
+
+
 def test_topic_does_not_grant_an_action_or_promote_an_alternative(tmp_path, library):
     declare_actions(tmp_path, library, "alpha", {"review": ["read-code"], "$topics": ["kotlin"]})
     declare_actions(tmp_path, library, "beta", {"review": ["read-code"]})
@@ -104,6 +153,15 @@ def test_topic_does_not_grant_an_action_or_promote_an_alternative(tmp_path, libr
         ["Python"],
         [1],
         ["http", "http"],
+        [[]],
+        [["rust"]],
+        [["rust", "rust"]],
+        [["rust", "sdk"], ["sdk", "rust"]],
+        [["rust", "SDK"]],
+        [["rust", "client library"]],
+        [["rust", ["client"]]],
+        [["rust", 1]],
+        [["sdk" + str(i) for i in range(9)]],
         ["a" * 65],
         ["sdk" + str(i) for i in range(17)],
     ],
@@ -120,12 +178,14 @@ def test_bad_topics_rejected_by_export_and_search(topics):
 @pytest.mark.parametrize(
     ("name", "review", "write", "verify"),
     [
+        ("azure-appconfiguration-python", "trace-setting", "test-setting", "verify-setting"),
+        ("azure-appconfiguration-typescript", "trace-setting", "test-setting", "verify-setting"),
         ("python-config-precedence", "trace-setting", "test-precedence", "verify-setting"),
         ("pydantic-partial-updates", "trace-update", "test-merge", "verify-update"),
         ("fastapi-router-contracts", "trace-route", "test-endpoint", "verify-endpoint"),
     ],
 )
-def test_python_procedure_requirements_do_not_equate_authoring_with_execution(name, review, write, verify):
+def test_procedure_requirements_do_not_equate_authoring_with_execution(name, review, write, verify):
     root = Path(__file__).resolve().parents[1] / "included/improved/skills" / name
     raw = (root / "references/actions.json").read_bytes()
     assert json.loads(raw)["$topics"]

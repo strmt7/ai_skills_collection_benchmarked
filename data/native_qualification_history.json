@@ -9101,7 +9101,25 @@
         "sha256": "c9da52561f64ac759126f646b0891ccac2d436939ab7f3efc267ea44009806d9"
       },
       "superseded_sources": [
+        "docs/improvement-plan.md",
         "docs/skill-effectiveness.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/python-procedures/review.json",
+        "sha256": "9453e36f4cb1cdee7b2f4c94bfa76ad57a24934cac86885c7c8c9674b281c9b3"
+      },
+      "superseded_sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "data/improved_skills_manifest.json",
+        "docs/installation.md",
+        "docs/skill-improvement-method.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     }
   ]

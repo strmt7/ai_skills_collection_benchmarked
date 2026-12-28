@@ -28,12 +28,23 @@ or implying permission to edit from permission to run both mislead users.
 
 For a technology-specific guide you can add `"$topics"` beside the
 procedure names. See the [Pydantic example](../included/improved/skills/pydantic-partial-updates/references/actions.json).
-Use one to sixteen distinct normalized words, each 2–64 characters.
-Choose real product or library names from the supported environment.
-Avoid generic task words, benchmark phrases and exception lists.
-An ordinary list uses only action availability. A recommendation also
-needs one of these words in the task after the normal search tokenizer
-applies Unicode normalization, case folding and stop-word removal.
+Declare one to sixteen alternatives. Each is a normalized word or a group
+of two to eight distinct normalized words, each 2–64 characters. Use real
+product and library names. Avoid generic task words, benchmark phrases
+and exception lists. For example,
+
+```json
+{
+  "$topics": [["appconfigurationclient", "typescript"], ["azure", "app", "configuration", "typescript"]],
+  "trace-setting": ["read-code", "read-tests"]
+}
+```
+
+Ordinary lists use only action availability. A recommendation needs one
+complete alternative after Unicode normalization, case folding and stop-word
+removal. Group order and adjacency do not matter. Test missing words and
+similar products. A group can match words in different clauses. Review the
+surrounding request before acting.
 
 Declare each new file explicitly in the package manifest before refreshing
 its hashes. Verify the installed command with a relevant request, nearby

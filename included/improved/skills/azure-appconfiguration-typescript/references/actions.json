@@ -1,0 +1,48 @@
+{
+  "$topics": [
+    [
+      "appconfigurationclient",
+      "typescript"
+    ],
+    [
+      "appconfigurationclient",
+      "javascript"
+    ],
+    [
+      "appconfigurationclient",
+      "node"
+    ],
+    [
+      "azure",
+      "app",
+      "configuration",
+      "typescript"
+    ],
+    [
+      "azure",
+      "app",
+      "configuration",
+      "javascript"
+    ],
+    [
+      "azure",
+      "app",
+      "configuration",
+      "node"
+    ]
+  ],
+  "trace-setting": [
+    "read-code",
+    "read-tests"
+  ],
+  "test-setting": [
+    "read-code",
+    "read-tests",
+    "write-tests"
+  ],
+  "verify-setting": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

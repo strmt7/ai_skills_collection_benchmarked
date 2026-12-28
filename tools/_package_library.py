@@ -42,7 +42,7 @@ ROUTING_VERSION = 3
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "baf1abe9391cb5b4ef18d45dea19ba1f5f9659797ad9c7bb99cc73cfcb249676",
+        "7e0f299c3411277804b044b8b8d27472d854377e4b1e30ab2ea663aafa701174",
     ),
     "tools/_package_ranking.py": (
         "library/find/_package_ranking.py",
@@ -52,6 +52,10 @@ SEARCH_FILES = {
 
 # Preserve complete version 3 builds. The single-request launcher works
 # with both the original single-request ranker and its phrase-aware successor.
+_TOPICS_SEARCH = {
+    "library/find/__main__.py": "baf1abe9391cb5b4ef18d45dea19ba1f5f9659797ad9c7bb99cc73cfcb249676",
+    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+}
 _RECOMMEND_SEARCH = {
     "library/find/__main__.py": "dfc8d8ba003e1921bc501c03e1b2809a3e52251e47f0c3c69f06f0d2901ad50c",
     "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
@@ -115,6 +119,7 @@ class SearchVersion(Enum):
     ACTIONS = "actions"
     RECOMMEND = "recommend"
     TOPICS = "topics"
+    GROUPS = "groups"
 
 
 def verify_search_program(files: dict[str, Any]) -> SearchVersion:
@@ -127,6 +132,8 @@ def verify_search_program(files: dict[str, Any]) -> SearchVersion:
             raise ValueError(f"Package library search program differs: {path}")
         observed[path] = record.get("sha256")
     if observed == current:
+        return SearchVersion.GROUPS
+    if observed == _TOPICS_SEARCH:
         return SearchVersion.TOPICS
     if observed == _RECOMMEND_SEARCH:
         return SearchVersion.RECOMMEND
@@ -447,6 +454,13 @@ Only `candidate` returns a guide. Use `--details` or `--explain` for more
 context. For a list, paging or other filters, omit `--recommend`.
 """
 
+GROUP_HELP = """
+Some guides need a technology name or a combination of words such as a
+product and its programming language. For `no_topic`, provide the missing
+context if known or omit `--recommend` to browse. A match can still be
+negated or refer to a different part of the task. Confirm the intended use.
+"""
+
 TOPIC_HELP = """
 Some guides also require an explicit technology name for recommendations.
 `no_topic` means the task lacks every declared term. Include the relevant
@@ -503,6 +517,7 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
         SearchVersion.ACTIONS: varied + ACTIONS_HELP,
         SearchVersion.RECOMMEND: varied + ACTIONS_HELP + RECOMMEND_HELP,
         SearchVersion.TOPICS: varied + ACTIONS_HELP + RECOMMEND_HELP + TOPIC_HELP,
+        SearchVersion.GROUPS: varied + ACTIONS_HELP + RECOMMEND_HELP + GROUP_HELP,
     }[search]
 
 
@@ -530,7 +545,7 @@ def directory(
     skills: list[dict[str, Any]],
     *,
     version: int = ROUTING_VERSION,
-    search: SearchVersion = SearchVersion.TOPICS,
+    search: SearchVersion = SearchVersion.GROUPS,
     legacy: LegacyRouter | None = None,
 ) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
@@ -585,6 +600,7 @@ def directory(
             SearchVersion.ACTIONS: ACTIONS_INSTRUCTIONS,
             SearchVersion.RECOMMEND: RECOMMEND_INSTRUCTIONS,
             SearchVersion.TOPICS: RECOMMEND_INSTRUCTIONS,
+            SearchVersion.GROUPS: RECOMMEND_INSTRUCTIONS,
         }[search]
         files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else instructions).encode()
         files.update(_name_index(pages))

@@ -147,14 +147,16 @@ def test_library_accepts_complete_search_builds_only():
         (library._VARIED_SEARCH, versions.VARIED),
         (library._ACTIONS_SEARCH, versions.ACTIONS),
         (library._RECOMMEND_SEARCH, versions.RECOMMEND),
-        (current, versions.TOPICS),
+        (library._TOPICS_SEARCH, versions.TOPICS),
+        (current, versions.GROUPS),
     ):
         files = {path: {"git_blob": "0" * 40, "sha256": digest} for path, digest in build.items()}
         assert library.verify_search_program(files) is expected
         router = library.directory([], search=expected)[library.ROUTER]
-        recommendations = (versions.RECOMMEND, versions.TOPICS)
+        recommendations = (versions.RECOMMEND, versions.TOPICS, versions.GROUPS)
         actions = (versions.ACTIONS, *recommendations)
-        assert ("no_topic" in library.search_help(expected, None)) is (expected is versions.TOPICS)
+        assert ("no_topic" in library.search_help(expected, None)) is (expected in (versions.TOPICS, versions.GROUPS))
+        assert ("combination of words" in library.search_help(expected, None)) is (expected is versions.GROUPS)
         varied = (versions.VARIED, *actions)
         assert (b"--explain" in router) is (expected in (versions.OVERLAP, versions.FOCUSED, versions.PAGED, *varied))
         assert (b"--focused" in router) is (expected in (versions.FOCUSED, versions.PAGED, *varied))

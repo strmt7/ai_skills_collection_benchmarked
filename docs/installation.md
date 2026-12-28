@@ -431,8 +431,9 @@ case on the final code. If it passes before editing, you still need a
 reproduction. Leave the tests intact. The `write-regression-tests` and
 `red-green-refactor` procedures require permission to supply tests.
 
-Nine maintained guides declare procedures. Three cover Python settings,
-Pydantic updates and FastAPI routes. For example, to inspect why a partial
+Eleven maintained guides declare procedures. Two cover conditional reads and
+writes in Azure App Configuration for Python and TypeScript. Three cover Python
+settings, Pydantic updates and FastAPI routes. To inspect why a partial
 update loses a value, try
 
 ```sh
@@ -464,7 +465,16 @@ the whole maintained library. It must have an eligible
 procedure and share a normalized task word with its name or description.
 The program reads all guides before deciding, even those it cannot offer.
 
-Some specific procedures also need a technology name in the task.
+Some guides need more than a product name. For Azure App Configuration,
+include the programming language. A client name can be shared by several
+SDKs. For example,
+
+```sh
+python -I -B library/find --task "Inspect Azure App Configuration conditional reads in Python" --can read-code --can read-tests --recommend
+```
+
+This checks for the declared words anywhere in the task. It does not infer
+a language from the checkout or grant permission to access the store.
 A `candidate` decision returns one guide for review. These decisions
 return an empty list.
 
@@ -473,7 +483,7 @@ return an empty list.
 | `no_match` | No matching words. |
 | `unavailable` | The winner has no eligible procedure. |
 | `no_scope` | The match came only from the instructions. |
-| `no_topic` | The task lacked a declared technology term. |
+| `no_topic` | No complete technology name or word group matched. |
 
 For `no_topic`, include the technology if known or browse without
 `--recommend`. A framework name in a comparison or a negated instruction

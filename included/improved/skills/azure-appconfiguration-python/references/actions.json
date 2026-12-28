@@ -1,0 +1,29 @@
+{
+  "$topics": [
+    "azureappconfigurationclient",
+    [
+      "azure",
+      "appconfiguration"
+    ],
+    [
+      "azure",
+      "app",
+      "configuration",
+      "python"
+    ]
+  ],
+  "trace-setting": [
+    "read-code",
+    "read-tests"
+  ],
+  "test-setting": [
+    "read-code",
+    "read-tests",
+    "write-tests"
+  ],
+  "verify-setting": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

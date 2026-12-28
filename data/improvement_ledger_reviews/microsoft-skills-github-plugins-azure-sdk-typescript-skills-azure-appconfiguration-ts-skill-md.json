@@ -1,0 +1,70 @@
+{
+  "base_phases_sha256": "7964467a08e2a82a966655b90c7359bef9278b446f5afcbe21ca0e4a2cc8840a",
+  "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-12-28/app-configuration/README.md",
+          "sha256": "d6a4e149129de2d03de8aef1d230c8fd126733174ee2201d1702bf814c09a17e"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/app-configuration/check_node.ts",
+          "sha256": "f413d75d25d60f48bcb4c70ef80f91e1b43d03fc21440aa0476a55f62c45aaa9"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/app-configuration/package-lock.json",
+          "sha256": "b04b5e223ec4bb0778cb214d860eaacb2acc3c7e3259d50394d332a8ef27af13"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/app-configuration/package.json",
+          "sha256": "12781ad87db324a3c1ffe2eed8f9ef3f2b6c4761df93769bfe74973fd4ec73bc"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "SKILL.md": {
+          "sha256": "f579dd669da901400cd06552a027e1414ebc8582652946d87d0c9fb19c9ceb3c",
+          "status": "reviewed",
+          "review_scope": "Reviewed direct setting writes, provider refresh and the feature flag and Key Vault boundaries. Kept the transport example separate from the provider cache."
+        },
+        "references/acceptance-criteria.md": {
+          "sha256": "3d3f3a156e005eed4db3a2d5d4e7e044793f4fc1992a7e2b1d73bb8cbfe5f24c",
+          "status": "reviewed",
+          "review_scope": "Checked the conditional read and write examples. Placing the version in the read options fails strict literal checking and omitted the conditional header when passed via a variable."
+        }
+      },
+      "status": "complete"
+    },
+    "revision": {
+      "status": "complete",
+      "evidence": [
+        {
+          "path": "included/improved/skills/azure-appconfiguration-typescript/LICENSE",
+          "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
+        },
+        {
+          "path": "included/improved/skills/azure-appconfiguration-typescript/SKILL.md",
+          "sha256": "310280c47ed20ea98942399c28b1676d7bbef345353e495f8069d12648831b07"
+        },
+        {
+          "path": "included/improved/skills/azure-appconfiguration-typescript/examples/settings.ts",
+          "sha256": "eddaab09c9153cb0ad5dc59e7525fafa3986f2b2b175c8aae8bf70ef31aae375"
+        },
+        {
+          "path": "included/improved/skills/azure-appconfiguration-typescript/provenance/original-SKILL.md",
+          "sha256": "f579dd669da901400cd06552a027e1414ebc8582652946d87d0c9fb19c9ceb3c"
+        },
+        {
+          "path": "included/improved/skills/azure-appconfiguration-typescript/references/actions.json",
+          "sha256": "7caead6169d093b19dc7505ae62fedabbb7ef0fc68e7b4fc0738dc711c214fcd"
+        }
+      ]
+    }
+  },
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "a2c05249c4a20103dd954ca702467aa328aac031",
+    "skill_dir_sha256": "d55ced761badaafe9203cfeff8f1e102f1591fd667810ff078a7717596946bef",
+    "skill_file_sha256": "f579dd669da901400cd06552a027e1414ebc8582652946d87d0c9fb19c9ceb3c"
+  }
+}

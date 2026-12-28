@@ -5694,7 +5694,6 @@
         "data/muse_development_content.json",
         "data/muse_development_tasks.json",
         "docs/development-status.md",
-        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_check_muse_exposure.py",
         "tests/test_development_plan_report.py",
@@ -5716,22 +5715,50 @@
         "sha256": "9453e36f4cb1cdee7b2f4c94bfa76ad57a24934cac86885c7c8c9674b281c9b3"
       },
       "sources": [
-        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "artifacts/research/2026-12-28/python-procedures/README.md",
         "artifacts/research/2026-12-28/python-procedures/observations.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
-        "docs/installation.md",
         "docs/skill-effectiveness.md",
-        "docs/skill-improvement-method.md",
         "included/improved/skills/fastapi-router-contracts/SKILL.md",
         "included/improved/skills/fastapi-router-contracts/references/actions.json",
         "included/improved/skills/pydantic-partial-updates/SKILL.md",
         "included/improved/skills/pydantic-partial-updates/references/actions.json",
         "included/improved/skills/python-config-precedence/SKILL.md",
-        "included/improved/skills/python-config-precedence/references/actions.json",
+        "included/improved/skills/python-config-precedence/references/actions.json"
+      ]
+    },
+    {
+      "id": "app-configuration",
+      "review": {
+        "path": "artifacts/research/2026-12-28/app-configuration/review.json",
+        "sha256": "0758ddd0b4a22ad9fd0c47839b8620590c1184e6187b16cd1820105b205c83d4"
+      },
+      "sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "artifacts/research/2026-12-28/app-configuration/README.md",
+        "artifacts/research/2026-12-28/app-configuration/check_node.ts",
+        "artifacts/research/2026-12-28/app-configuration/check_python.py",
+        "artifacts/research/2026-12-28/app-configuration/package-lock.json",
+        "artifacts/research/2026-12-28/app-configuration/package.json",
+        "artifacts/research/2026-12-28/app-configuration/requirements.lock",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-appconfiguration-py-skill-md.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-typescript-skills-azure-appconfiguration-ts-skill-md.json",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "docs/skill-improvement-method.md",
+        "included/improved/skills/azure-appconfiguration-python/LICENSE",
+        "included/improved/skills/azure-appconfiguration-python/SKILL.md",
+        "included/improved/skills/azure-appconfiguration-python/examples/settings.py",
+        "included/improved/skills/azure-appconfiguration-python/provenance/original-SKILL.md",
+        "included/improved/skills/azure-appconfiguration-python/references/actions.json",
+        "included/improved/skills/azure-appconfiguration-typescript/LICENSE",
+        "included/improved/skills/azure-appconfiguration-typescript/SKILL.md",
+        "included/improved/skills/azure-appconfiguration-typescript/examples/settings.ts",
+        "included/improved/skills/azure-appconfiguration-typescript/provenance/original-SKILL.md",
+        "included/improved/skills/azure-appconfiguration-typescript/references/actions.json",
         "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
@@ -5740,5 +5767,5 @@
       ]
     }
   ],
-  "history_sha256": "30507708b874a3cfddddae66753002bad06292327e9b1ba98b966001c5bd0af3"
+  "history_sha256": "ab064b9ebf87c733117f3b11195f20e666bf8affa0fcc95488e4a751704fd0b8"
 }
