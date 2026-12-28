@@ -9469,6 +9469,15 @@
       "superseded_sources": [
         "tests/test_keyvault_security_overlay.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/prompt-review/review.json",
+        "sha256": "a19b6db322766e99ac12e9d23c566a2e4f25517ca07494eed288c128a213b8d8"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
+      ]
     }
   ]
 }

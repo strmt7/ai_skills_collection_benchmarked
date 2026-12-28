@@ -45,6 +45,11 @@ preserves its original findings. Development uses one worker on `main`.
    The [SkillRet overlap](../artifacts/research/2026-12-28/skillret-transfer/README.md)
    covers only five original guide texts. It supplies no direct labels
    for the three revised guides. Keep that small sample in development.
+   The [request overlap check](../artifacts/research/2026-12-28/retrieval-cohorts/README.md)
+   linked 38 of its 62 requests to earlier training rosters. Before the
+   next retrieval comparison, exclude those families, incorporate later
+   assignments and freeze the selected IDs. Keep the 20,050 remaining
+   development candidates separate from model confirmation.
    Compare top-result and permission-aware retrieval on independently labeled
    requests. Include unrelated and ambiguous requests. Report incorrect
    offers, useful offers, abstentions and unavailable actions separately.

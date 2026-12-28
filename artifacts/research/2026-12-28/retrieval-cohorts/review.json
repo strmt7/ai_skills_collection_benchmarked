@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "94da8cea37b3307b04b119f58f342218ecf2d755",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/retrieval-cohorts/README.md",
+      "sha256": "35d685f9468ef2a7960b3c7b9d6eeeb25c8c883a6c8b1c2a9507b8f3da1c52b2"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/retrieval-cohorts/results.json",
+      "sha256": "f8652d4ee36680a98233eadd48895172093f47edf1d43df38c03af8f95936f6d"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/retrieval-cohorts/verify.py",
+      "sha256": "59e5259f8305765dc6d2d6f50974cce51593e4d2e7bd5d66e4ebdeb72c7301c2"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "64fc7ec7c2d368d525debc4a62c5f05dded3fb0e06c17125aa32fbe6bda8b028"
+    },
+    {
+      "path": "tests/test_retrieval_cohorts.py",
+      "sha256": "77e49cb0357d97fbf358cba8a2ed2c9a477ef4de130643735d80401a586ab3c7"
+    },
+    {
+      "path": "tools/_retrieval_cohorts.py",
+      "sha256": "ad795956670256e1dfc0fe83a873f72591fd63c3058cbd40cfda66e42eff0f3c"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Retrospective SkillRet training exposure. No model or confirmation outcomes.",
+  "artifacts": {
+    "results.json": "f8652d4ee36680a98233eadd48895172093f47edf1d43df38c03af8f95936f6d"
+  },
+  "checks": [
+    "Reconstructed nine earlier request rosters and the catalog comparison. Reproduced its ordered top five digest and hit counts. Linked publisher families and equivalent ranking inputs before applying usability limits.",
+    "Verified the 40,403 excluded and 20,050 representative identities against a separate implementation that propagated minimum labels through all 63,259 rows. Replayed on Windows and Linux with identical scores and byte-identical exported ID lists.",
+    "Exercised order changes, transitive links, long inputs, duplicate normalized text with no searchable words, invalid identities and absent roster members. Confirmed rejection of altered data and results and refusal to overwrite an existing export.",
+    "Ran 387 affected tests on each platform. Checked compilation, lint and formatting and checked Python 3.11 through 3.14 types for the selector and its tests on both target platforms."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2605.05726",
+      "native_result_sha256": "fe7bc8c5119375018a70d9a5e9ef88956fa8d23533f9ddf1459b2c505e5e3f41"
+    }
+  ]
+}

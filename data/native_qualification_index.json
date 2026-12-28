@@ -6024,7 +6024,6 @@
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-api-design-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-qa-response-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md.json",
-        "docs/improvement-plan.md",
         "docs/installation.md",
         "included/improved/skills/api-design-current/NOTICE.md",
         "included/improved/skills/api-design-current/SKILL.md",
@@ -6060,7 +6059,22 @@
         "docs/development-status.md",
         "tests/test_keyvault_security_overlay.py"
       ]
+    },
+    {
+      "id": "retrieval-cohorts",
+      "review": {
+        "path": "artifacts/research/2026-12-28/retrieval-cohorts/review.json",
+        "sha256": "995e33c6efcf055407de98facf923a78e36a15baf5af5c20daa876d2e45b30a2"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/retrieval-cohorts/README.md",
+        "artifacts/research/2026-12-28/retrieval-cohorts/results.json",
+        "artifacts/research/2026-12-28/retrieval-cohorts/verify.py",
+        "docs/improvement-plan.md",
+        "tests/test_retrieval_cohorts.py",
+        "tools/_retrieval_cohorts.py"
+      ]
     }
   ],
-  "history_sha256": "28f1fd70ef25fab8747c214cce78654c2f25cfd8e1a3d629fdf77697091a7057"
+  "history_sha256": "3b8afae96440f4413e666b691b9cb049793724ddffdd2e5d7ca7868ba1ea5094"
 }

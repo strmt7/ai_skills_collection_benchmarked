@@ -1,0 +1,43 @@
+{
+  "previous": {
+    "count": 35328,
+    "sha256": "365b38486dec2c306ccd12beb3bab76febe5f6bd437a8051d8ab9c45103bfca9"
+  },
+  "previous_exposed": {
+    "count": 40371,
+    "sha256": "185350ad15f4c018de25138d7373c71d190a19a57a6cefaa71f878e19bb1f037"
+  },
+  "catalog_study": {
+    "count": 62,
+    "sha256": "7c72819f59d50be5d5b815004625a070d4b6e1ad54db9283ed1756f26a8bfbac"
+  },
+  "same_id": {
+    "requests": 35,
+    "families": 35,
+    "top_1": 18,
+    "top_3": 18,
+    "top_5": 21
+  },
+  "related_only": {
+    "requests": 3,
+    "families": 3,
+    "top_1": 1,
+    "top_3": 1,
+    "top_5": 1
+  },
+  "separate": {
+    "requests": 24,
+    "families": 24,
+    "top_1": 9,
+    "top_3": 12,
+    "top_5": 15
+  },
+  "combined_exposed": {
+    "count": 40403,
+    "sha256": "1bc561dd3980228b35ba1655c2bfe75ade3c9c1352ca9eff34536357c4a05fd0"
+  },
+  "remaining_representatives": {
+    "count": 20050,
+    "sha256": "ffc81a7fb02c1fcc89bf5169ef11e272f65b537b8d02e2a25bb09745e42f91cb"
+  }
+}
