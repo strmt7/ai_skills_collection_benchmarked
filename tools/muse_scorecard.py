@@ -12,7 +12,7 @@ from typing import Any
 import muse_aime as aime
 import muse_evalplus as coding
 import muse_ifeval as writing
-from _muse_pair import ARMS, MAX_TOKENS, Pair, compare, encode, sha256
+from _muse_pair import ARMS, MAX_TOKENS, Pair, compare, encode, paired_status, sha256
 from _paired_randomization import balanced_test
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
@@ -60,6 +60,28 @@ def number(value: str, minimum: int, maximum: int) -> int:
     return int(value)
 
 
+def _python_diagnostics(pairs: list[Pair]) -> dict[str, Any]:
+    """Distinguish failures on the original tests from failures revealed by the extended tests."""
+    stages = ("base_failed", "base_only", "pass")
+    raw = []
+    extracted = []
+    changes = {arm: dict(improved=0, worsened=0) for arm in ARMS}
+    for pair in pairs:
+        before = {}
+        after = {}
+        for arm in ARMS:
+            scores = pair[arm]
+            original = int(scores["raw_base"]) + int(scores["raw_plus"])
+            processed = int(scores["base"]) + int(scores["primary"])
+            before[arm] = stages[original], scores["truncated"]
+            after[arm] = stages[processed], scores["truncated"]
+            changes[arm]["improved"] += int(processed > original)
+            changes[arm]["worsened"] += int(processed < original)
+        raw.append(before)
+        extracted.append(after)
+    return dict(raw=paired_status(raw), extracted=paired_status(extracted), extraction_changes=changes)
+
+
 def measure(raw: bytes, *, python_only: bool = False) -> dict[str, Any]:
     """Accept only a complete paired export. Pending work belongs in the private progress report."""
     rows = csv.reader(io.StringIO(raw.decode()), strict=True)
@@ -83,19 +105,21 @@ def measure(raw: bytes, *, python_only: bool = False) -> dict[str, Any]:
                 scores[k] = bool(number(v, 0, 1))
             if (scores["primary"] and not scores["base"]) or (scores["raw_plus"] and not scores["raw_base"]):
                 raise ValueError("Extended pass requires base pass")
+        scores["truncated"] = bool(number(values[7], 0, 1))
         groups[name].setdefault(i, {})[arm] = scores
         counts = usage[name][arm]
-        counts["truncated"] += number(values[7], 0, 1)
+        counts["truncated"] += int(scores["truncated"])
         counts["prompt_tokens"] += number(values[8], 1, 524288)
         counts["generated_tokens"] += number(values[9], 0, MAX_TOKENS)
         counts["elapsed_ms"] += number(values[10], 0, 900000)
-    return {
-        family: {
-            "arms": usage[family],
-            "metrics": {k: compare(list(rows_by_id.values()), k) for k in rows_by_id[1]["default"]},
-        }
-        for family, rows_by_id in groups.items()
-    }
+    result: dict[str, Any] = {}
+    for family, by_id in groups.items():
+        pairs = list(by_id.values())
+        metrics = ("primary",) if family in NAMES else ("primary", "base", "raw_plus", "raw_base")
+        result[family] = {"arms": usage[family], "metrics": {k: compare(pairs, k) for k in metrics}}
+        if family not in NAMES:
+            result[family]["diagnostics"] = _python_diagnostics(pairs)
+    return result
 
 
 def flags(values: Any, size: int) -> list[bool]:

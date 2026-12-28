@@ -38,16 +38,32 @@
           "sha256": "ecadc7da7c1a33b69577058677d4515760954d03d0497005e132d646f88686e7"
         },
         {
-          "path": "included/improved/skills/python-ordered-work/SKILL.md",
-          "sha256": "afc01c855d042e02f8656a2b16acae46cc06de558d2b879a869b73797e32ae47"
+          "path": "included/improved/skills/python-ordered-work/LICENSE",
+          "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2"
         },
         {
-          "path": "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
-          "sha256": "04d284c5d51ca5cb8141b158f8aa84acfdfad96074ae02c9efeebf8b9970354b"
+          "path": "included/improved/skills/python-ordered-work/SKILL.md",
+          "sha256": "cf6f70557b3e6d4276ef639b370d75cc92b30d0c371dd2ed38d2f15f1ded03e7"
+        },
+        {
+          "path": "included/improved/skills/python-ordered-work/examples/run_lengths.py",
+          "sha256": "92a6cede4187e91f7aa85a7d5f7c0804ef6962f722e69d64db889f3d3490dd11"
+        },
+        {
+          "path": "included/improved/skills/python-ordered-work/provenance/original-SKILL.md",
+          "sha256": "df0c0abbbd0e6a01811d1b1d10d8fa7a8a19ce73afdc9432d24843f62649cdd2"
+        },
+        {
+          "path": "included/improved/skills/python-ordered-work/references/actions.json",
+          "sha256": "5729dd9661a35878654b773c71048326d5a8d41c76b0bc60324db6e8f79bd9b2"
         },
         {
           "path": "included/improved/skills/python-ordered-work/references/ordered-streams.md",
           "sha256": "d9923d68d78a68d198ea2c29ed835bb1ff4ead2dbb9d95580f8a11ee72eea1a2"
+        },
+        {
+          "path": "included/improved/skills/python-ordered-work/scripts/ordered_window.py",
+          "sha256": "04d284c5d51ca5cb8141b158f8aa84acfdfad96074ae02c9efeebf8b9970354b"
         }
       ],
       "status": "complete"

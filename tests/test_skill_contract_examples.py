@@ -13,6 +13,7 @@ import threading
 import weakref
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from itertools import product, repeat
 from pathlib import Path
 
 import pytest
@@ -20,6 +21,34 @@ import pytest
 SKILLS = Path(__file__).resolve().parents[1] / "included/improved/skills"
 GUARD = SKILLS / "pytest-required-cases/scripts/require_cases.py"
 ordered_window = runpy.run_path(str(SKILLS / "python-ordered-work/scripts/ordered_window.py"))["ordered_window"]
+
+
+def test_ordered_groups_match_independent_boundaries_and_accept_unhashable_values() -> None:
+    example = runpy.run_path(str(SKILLS / "python-ordered-work/examples/run_lengths.py"))
+    runs = example["runs"]
+    assert example["check"](runs) == 127
+    for length in range(6):
+        for source in product(("a", "b", "c"), repeat=length):
+            starts = [i for i in range(length) if i == 0 or source[i] != source[i - 1]]
+            ends = starts[1:] + [length] if starts else []
+            expected = [(source[i], j - i) for i, j in zip(starts, ends, strict=True)]
+            assert list(runs(iter(source))) == expected
+    values = [[1], [1], [2], [1]]
+    assert list(runs(iter(values))) == [([1], 2), ([2], 1), ([1], 1)]
+
+
+def test_ordered_group_checks_reject_plausible_mistakes() -> None:
+    example = runpy.run_path(str(SKILLS / "python-ordered-work/examples/run_lengths.py"))
+    check = example["check"]
+    runs = example["runs"]
+    with pytest.raises(AssertionError, match="split run"):
+        check(lambda source: ((value, 1) for value in source))
+    with pytest.raises(AssertionError, match="changed sequence"):
+        check(lambda source: runs(sorted(source)))
+    with pytest.raises(AssertionError, match="invalid count"):
+        check(lambda source: ((value, True) for value in source))
+    with pytest.raises(AssertionError, match="invalid shape"):
+        check(lambda source: repeat((0, 1)))
 
 
 def test_window_is_lazy_bounded_and_preserves_input_order_and_duplicates() -> None:

@@ -11,7 +11,7 @@
       "evidence": [
         {
           "path": "docs/research-docs-from-code.md",
-          "sha256": "d029cdfc232ebaffda56bb844fdf8e2b6c6e06c406a866c7000b9f3b37bdef63"
+          "sha256": "d692c61e742e48eb5a592715a3a1294f05d1e87b56a63847ae5a8d53852f96c5"
         },
         {
           "path": "artifacts/research/2026-10-30/docs-from-code-python-extractor/reproduce.py",
@@ -47,7 +47,7 @@
         },
         {
           "path": "benchmarks/dependency-regressions/docs_from_code_controls.py",
-          "sha256": "603aba1358a60fca87aae86e257d6de836cef33b65e3fdafd690e9d107c1633a"
+          "sha256": "da1bce2858b0b2296a7a72ce55aa59f3adf463d11651f5047bd4f9ef7f69f39d"
         },
         {
           "path": "benchmarks/dependency-regressions/docs_from_code_fixture.py",
@@ -55,7 +55,7 @@
         },
         {
           "path": "tests/test_docs_from_code_controls.py",
-          "sha256": "938fbda91839728d4a398ad3eb8565d6d5bf13c419bebf265062b2686745ead1"
+          "sha256": "77842af079e2bcfc656a5290fe31df0e9d62bcd4efd09bfdbeef314f1fa4b23b"
         },
         {
           "path": "docs/research-docs-from-code-python-inventory.md",

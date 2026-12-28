@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "6929137f749d75a165940c0fef56fe77d5571cad",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/ordered-transformations/README.md",
+      "sha256": "1afe198e6ce45674c23251edffe18e543e1de8ed3de747e5a4e69262732c9bbf"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "e18579e88609a400d9abec42b3c8e4eec2cc8199bbca772ff478a3cc95bb700e"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+      "sha256": "e2f39e015dae5cf97a420cf847c518099fc8f82d5c0cff5b74799f7325f409dc"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+      "sha256": "835ddda1c0c529e9f3297ec0ee53f68b78e0de4f77f804759b86e8852713ee77"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "e205c7f20db7319d03748b6c9894b16575b4f990355f2917a57e3544c221cd39"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "0fb15e7d08ae3732cebb4e0168813fe4de3aa2a562085770574d0aaae9b0ee18"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "dfc8939023c3707b6df0c079967ee2583400a3119d79ce6d87b4a83a4bacc45f"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "ac9a6dc62cc5005c2ec13ea69ec1119acb91e9e340b0edb455f21c5f1c03474d"
+    },
+    {
+      "path": "included/improved/skills/python-ordered-work/SKILL.md",
+      "sha256": "cf6f70557b3e6d4276ef639b370d75cc92b30d0c371dd2ed38d2f15f1ded03e7"
+    },
+    {
+      "path": "included/improved/skills/python-ordered-work/examples/run_lengths.py",
+      "sha256": "92a6cede4187e91f7aa85a7d5f7c0804ef6962f722e69d64db889f3d3490dd11"
+    },
+    {
+      "path": "included/improved/skills/python-ordered-work/references/actions.json",
+      "sha256": "5729dd9661a35878654b773c71048326d5a8d41c76b0bc60324db6e8f79bd9b2"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "e4ada3434a1c566e971b3e9478856a1bf6808cf35d06646908b3ad64fc1ea2b7"
+    },
+    {
+      "path": "tests/test_muse_bigcodebench.py",
+      "sha256": "b148ab441db55d41c1e35df6c39b8871005715aa363b9998342d135d59b07c55"
+    },
+    {
+      "path": "tests/test_muse_scorecard.py",
+      "sha256": "59c12a87be4c81a3db6b36e97d63ac99fadc49bdab0fb444a9d9ba6f156e8763"
+    },
+    {
+      "path": "tests/test_skill_contract_examples.py",
+      "sha256": "c862f0ce23893551eeb6db3052959372ee61fade00031c095926dbbf09230bec"
+    },
+    {
+      "path": "tools/_muse_pair.py",
+      "sha256": "ba60d47bac541c8055cac039a401ae1de52cb949bd0b5554ba557ad75736f00a"
+    },
+    {
+      "path": "tools/muse_bigcodebench.py",
+      "sha256": "6f54b0e60a89a8ab5862479c9aea80b3293e786b3648231c4431d531f07e9a56"
+    },
+    {
+      "path": "tools/muse_scorecard.py",
+      "sha256": "f923310ce5d99572c7d5aaa004a344d0313d8c5d5bf60e471a362f64fb6226b8"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Paired verdict diagnostics and a revised experimental Python guide. No new model results or confirmation credit.",
+  "checks": [
+    "Recounted all 48 prior Python pairs from archived measurements. Verified matched verdicts before and after extraction, changes by arm and absence of truncation. Replayed the existing study summaries.",
+    "Qualified the frozen BigCodeBench controls for 32 tasks and reproduced all 64 requests and the plan byte for byte with the earlier guide.",
+    "Ran the new standard library example in direct, inline and library layouts. Verified installed bytes before and after each run. Compared all 256 permission combinations with the previous 130-guide library. Only the revised guide changed eligibility.",
+    "Checked 16 local lookup cases. Replayed 152 prior development searches. The selected ID or abstention stayed unchanged. One abstention changed reason.",
+    "Verified the improvement ledger across 673 entries. The shared example test file retained every prior statement.",
+    "Affected tests on Linux and Windows. Linux 2005 passed. Windows 2003 passed. Two POSIX tests skipped on Windows and passed on Linux. Ruff lint and formatting passed. Mypy checked the seven changed tool and test modules for Python 3.11 through 3.14 on both targets."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://hypothesis.readthedocs.io/en/latest/tutorial/introduction.html",
+      "native_result_sha256": "ebef3138a88691d188aaf4f59155910fa3cc712381b741900e1447a92450907a"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.python.org/3.14/library/itertools.html",
+      "native_result_sha256": "2c5cda5446e27f01561b7b41f3719793f2b04f45899070ffcc845b924c7f9fc7"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://github.com/evalplus/evalplus",
+      "native_result_sha256": "0f217e7b3545317f30a8f1badb5aa999654991184496907c3c672b33b1812abf"
+    }
+  ],
+  "secondary_routing_sha256": "308d14c47a43dd2804905ab5eeebf2ba4ee2dd2f2e1fedf0487f0a661b7c37ed",
+  "permission_matrix_sha256": "21d8ebbea02c8ceeba0b5f2318680d39610bfa971d61c5b36e8682eb07053201"
+}

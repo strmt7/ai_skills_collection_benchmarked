@@ -364,3 +364,38 @@ def test_reject_inconsistent_transfer_results(tmp_path: Path, monkeypatch: pytes
             p.write_bytes(cards.encode(doc))
     assert cards.main(["--python-transfer"]) == 1
     assert not (tmp_path / "comparison.svg").exists()
+
+
+def test_extended_results_count_pairs_before_explaining_failures():
+    first = cards.original_studies()
+    transfer = cards.transfer_study()
+    assert "diagnostics" not in first["GSM8K"]
+    for study in (first, transfer):
+        for family in cards.FAMILIES[:2]:
+            diag = study[family]["diagnostics"]
+            for form in ("raw", "extracted"):
+                assert sum(r["pairs"] for r in diag[form]) == 12
+                assert not any(r["default_truncated"] or r["collection_truncated"] for r in diag[form])
+    first_mbpp = first["MBPP+"]["diagnostics"]
+    assert {r["default"]: r["pairs"] for r in first_mbpp["extracted"]} == {"pass": 11, "base_failed": 1}
+    assert [r["default"] for r in first_mbpp["raw"]] == ["pass"]
+    for family, failures in (("HumanEval+", 1), ("MBPP+", 3)):
+        diag = transfer[family]["diagnostics"]
+        assert diag["raw"] == diag["extracted"]
+        both = [r for r in diag["raw"] if r["default"] == r["collection"] == "base_only"]
+        assert len(both) == 1 and both[0]["pairs"] == failures
+        for arm in cards.ARMS:
+            assert diag["extraction_changes"][arm] == {"improved": 0, "worsened": 0}
+
+
+def test_extraction_changes_and_truncation_cannot_cancel_out():
+    lines = (cards.TRANSFER / "measurements.csv").read_text(encoding="utf-8").splitlines()
+    for pos, grades in [(1, "0,0,1,1,1"), (2, "0,0,1,1,1"), (5, "1,1,0,1,0"), (6, "1,1,0,0,0")]:
+        values = lines[pos].split(",")
+        values[3:8] = grades.split(",")
+        lines[pos] = ",".join(values)
+    result = cards.measure(("\n".join(lines) + "\n").encode(), python_only=True)["HumanEval+"]
+    diag = result["diagnostics"]
+    assert diag["extraction_changes"] == {arm: {"improved": 1, "worsened": 1} for arm in cards.ARMS}
+    assert any(r["default"] == r["collection"] == "base_failed" and r["both_truncated"] == 1 for r in diag["extracted"])
+    assert result["metrics"]["primary"]["measured_pairs"] == 12

@@ -220,3 +220,42 @@ def test_matching_verdict_counts_do_not_admit_substituted_controls(
     report = study.check_controls([example() for _ in range(32)], tmp_path, tmp_path)
     assert report["references"] == report["invalid_rejected"] == 32
     assert not report["qualified"]
+
+
+def test_paired_failures_distinguish_timeouts_and_truncated_passes():
+    rows = []
+    for i in range(32):
+        order = study.ARMS[::-1] if i % 4 in (1, 2) else study.ARMS
+        for arm in order:
+            status = "timeout" if i % 2 == 0 and arm == "default" else "fail" if i % 2 == 0 else "pass"
+            rows.append(
+                dict(
+                    condition=arm,
+                    status=status,
+                    prompt_tokens=12,
+                    generated_tokens=4096,
+                    finish_reason="length" if arm == "collection" or i == 0 else "stop",
+                )
+            )
+    result = study.summarize(rows)
+    left, right = (result["groups"][name] for name in study.bench.GROUPS)
+    assert left["paired_status"] == [
+        dict(
+            default="timeout",
+            collection="fail",
+            pairs=16,
+            default_truncated=1,
+            collection_truncated=16,
+            both_truncated=1,
+        )
+    ]
+    assert right["paired_status"] == [
+        dict(
+            default="pass", collection="pass", pairs=16, default_truncated=0, collection_truncated=16, both_truncated=0
+        )
+    ]
+    assert right["primary"]["collection"] == 16 and left["primary"]["ties"] == 16
+    assert not result["advance_to_validation"]
+    rows[0]["finish_reason"] = "unknown"
+    with pytest.raises(ValueError):
+        study.summarize(rows)

@@ -180,6 +180,7 @@ def test_bad_topics_rejected_by_export_and_search(topics):
     [
         ("azure-appconfiguration-python", "trace-setting", "test-setting", "verify-setting"),
         ("azure-appconfiguration-typescript", "trace-setting", "test-setting", "verify-setting"),
+        ("python-ordered-work", "trace-transformation", "test-transformation", "verify-transformation"),
         ("python-config-precedence", "trace-setting", "test-precedence", "verify-setting"),
         ("pydantic-partial-updates", "trace-update", "test-merge", "verify-update"),
         ("fastapi-router-contracts", "trace-route", "test-endpoint", "verify-endpoint"),

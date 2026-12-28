@@ -1,0 +1,20 @@
+{
+  "$topics": [
+    "python",
+    "itertools"
+  ],
+  "trace-transformation": [
+    "read-code",
+    "read-tests"
+  ],
+  "test-transformation": [
+    "read-code",
+    "read-tests",
+    "write-tests"
+  ],
+  "verify-transformation": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

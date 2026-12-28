@@ -21,6 +21,10 @@ preserves its original findings. Development uses one worker on `main`.
    Distinguish invalid modules, incorrect results, timeouts and truncated
    output. Check paired regressions as well as improvements. Resolve
    infrastructure errors before interpreting a model result.
+   The [paired Python results](../artifacts/research/2026-12-28/ordered-transformations/README.md)
+   separate extraction effects from failures on stronger tests. Inspect
+   development submissions before assigning a cause. Test the revised
+   guide separately on fresh tasks after the frozen comparison.
 3. **Test discovery separately.** A directly supplied guide can help
    without ever being selected. Measure selection on fresh tasks with
    relevant and unrelated options. Record skipped and mistaken choices.

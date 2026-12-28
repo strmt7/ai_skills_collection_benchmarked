@@ -30,8 +30,10 @@ Only 24 received text matching a portable guide. A separate
 [installed Python study](../artifacts/research/2026-12-27/muse-python-transfer/README.md)
 assigned the installed guide on 24 new tasks. HumanEval+ tied at
 11/12. MBPP+ rose from 8/12 to 9/12. One additional pass qualifies
-this version for a larger development comparison only. Keep the
-package fixed and test discovery separately.
+this version for a larger development comparison only. The study
+rebuilds the [pinned guide](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/1a775a53cca98aad1520cf370e5a2e2a6c0d44fd/included/improved/skills/python-ordered-work/SKILL.md).
+Keep it fixed for the follow-up. The [revised guide](../artifacts/research/2026-12-28/ordered-transformations/README.md)
+has package checks only. Test its effect and discovery separately.
 
 The [BigCodeBench follow-up](../artifacts/research/2026-12-28/muse-library-functions/README.md)
 has 32 qualified tasks and 64 frozen requests. Resume at the capacity

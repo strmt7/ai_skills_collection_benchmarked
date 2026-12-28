@@ -2719,8 +2719,7 @@
         "sha256": "5e2c8a06d35078f9c2ef9450db7b2fc0b4df67ecbf1a082acae13b8a113daa8c"
       },
       "sources": [
-        "included/improved/skills/pytest-required-cases/scripts/require_cases.py",
-        "tests/test_skill_contract_examples.py"
+        "included/improved/skills/pytest-required-cases/scripts/require_cases.py"
       ]
     },
     {
@@ -4142,7 +4141,6 @@
         "sha256": "206ae92151e33a3e1a9b3625f59d0dfaf1a4af8749cc7e419e4e94729832d669"
       },
       "sources": [
-        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json",
         "included/improved/skills/docs-from-code-current/references/example.md",
         "included/improved/skills/docs-from-code-current/scripts/declarations.py",
         "tests/test_documentation_helpers.py"
@@ -4929,8 +4927,6 @@
         "sha256": "66c17ce0cb0813e78caa20a160c12475f92bfb27d6426c99a90dd7b44a5c9bfe"
       },
       "sources": [
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
-        "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/python-ordered-work/references/ordered-streams.md",
         "tools/_evalplus_extract_worker.py",
         "tools/_evalplus_worker.py"
@@ -5292,7 +5288,6 @@
         "benchmarks/agent-effectiveness/development/muse-repair-v2/plans.json",
         "tests/test_muse_navigation.py",
         "tests/test_muse_repair.py",
-        "tools/_muse_pair.py",
         "tools/_swebench_editor.py",
         "tools/_swebench_navigation.py",
         "tools/muse_navigation.py",
@@ -5460,7 +5455,6 @@
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-mutation-testing-skills-mutation-testing-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-property-based-testing-skills-property-based-testing-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-search-first-skill-md.json",
         "included/improved/skills/mutation-testing-current/NOTICE.md",
         "included/improved/skills/mutation-testing-current/SKILL.md",
@@ -5663,9 +5657,7 @@
         "benchmarks/agent-effectiveness/development/muse-python-transfer/README.md",
         "tests/test_audit_muse_isolation.py",
         "tests/test_evalplus_pilot.py",
-        "tests/test_muse_scorecard.py",
-        "tools/_evalplus_extraction.py",
-        "tools/muse_scorecard.py"
+        "tools/_evalplus_extraction.py"
       ]
     },
     {
@@ -5692,16 +5684,13 @@
         "benchmarks/agent-effectiveness/development/muse-library-functions/wheels.json",
         "data/muse_development_content.json",
         "data/muse_development_tasks.json",
-        "docs/development-status.md",
         "tests/test_check_muse_exposure.py",
         "tests/test_development_plan_report.py",
-        "tests/test_muse_bigcodebench.py",
         "tools/_bigcodebench.py",
         "tools/_bigcodebench_runtime.py",
         "tools/_bigcodebench_worker.py",
         "tools/audit_muse_isolation.py",
         "tools/check_muse_exposure.py",
-        "tools/muse_bigcodebench.py",
         "tools/verify_muse_inputs.py"
       ]
     },
@@ -5717,7 +5706,6 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
-        "docs/skill-effectiveness.md",
         "included/improved/skills/fastapi-router-contracts/SKILL.md",
         "included/improved/skills/fastapi-router-contracts/references/actions.json",
         "included/improved/skills/pydantic-partial-updates/SKILL.md",
@@ -5740,10 +5728,8 @@
         "artifacts/research/2026-12-28/app-configuration/package-lock.json",
         "artifacts/research/2026-12-28/app-configuration/package.json",
         "artifacts/research/2026-12-28/app-configuration/requirements.lock",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-appconfiguration-py-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-typescript-skills-azure-appconfiguration-ts-skill-md.json",
-        "docs/installation.md",
         "docs/skill-improvement-method.md",
         "included/improved/skills/azure-appconfiguration-python/LICENSE",
         "included/improved/skills/azure-appconfiguration-python/SKILL.md",
@@ -5755,7 +5741,6 @@
         "included/improved/skills/azure-appconfiguration-typescript/examples/settings.ts",
         "included/improved/skills/azure-appconfiguration-typescript/provenance/original-SKILL.md",
         "included/improved/skills/azure-appconfiguration-typescript/references/actions.json",
-        "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_installed_search.py",
@@ -5771,14 +5756,53 @@
       "sources": [
         "artifacts/research/2026-12-28/publisher-population/README.md",
         "artifacts/research/2026-12-28/publisher-population/inventory.json",
-        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_report_muse_population.py",
         "tools/_confirmation.py",
         "tools/_evalplus_pilot.py",
         "tools/report_muse_population.py"
       ]
+    },
+    {
+      "id": "ordered-transformations",
+      "review": {
+        "path": "artifacts/research/2026-12-28/ordered-transformations/review.json",
+        "sha256": "f7c3e307017dd8372248b52c5d5bad960649ef30d334a8b4a9747743d8b7921d"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/ordered-transformations/README.md",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "docs/skill-effectiveness.md",
+        "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/python-ordered-work/examples/run_lengths.py",
+        "included/improved/skills/python-ordered-work/references/actions.json",
+        "tests/test_installed_search.py",
+        "tests/test_muse_bigcodebench.py",
+        "tests/test_muse_scorecard.py",
+        "tests/test_skill_contract_examples.py",
+        "tools/_muse_pair.py",
+        "tools/muse_bigcodebench.py",
+        "tools/muse_scorecard.py"
+      ]
+    },
+    {
+      "id": "extractor-control-diagnostics",
+      "review": {
+        "path": "artifacts/research/2026-12-28/extractor-control-diagnostics/review.json",
+        "sha256": "e1f2aba548283bc37f2635a298b6fe0ac86e3a313dd2bf7df99fa72367e2e9cf"
+      },
+      "sources": [
+        "benchmarks/dependency-regressions/docs_from_code_controls.py",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json",
+        "docs/research-docs-from-code.md",
+        "tests/test_docs_from_code_controls.py"
+      ]
     }
   ],
-  "history_sha256": "3323510658ce3f4d039819bf0452abc290cbe9653cba0761ac59f2693fb9f525"
+  "history_sha256": "712775d94f02fd520213cbaedd3b9fd1dea46093164fa9f851f421f155336ec6"
 }

@@ -57,7 +57,7 @@
         },
         {
           "path": "tests/test_skill_contract_examples.py",
-          "sha256": "5058ad601e1afe9bae52f8e2a439b897768f5096740244e6b2d4088dce8212d0",
+          "sha256": "c862f0ce23893551eeb6db3052959372ee61fade00031c095926dbbf09230bec",
           "scope": "Required pytest subtest counts or exact labels per parent, phase order, incomplete execution, serial collection and whole-file checks of neighboring tests. No agent evaluation."
         },
         {

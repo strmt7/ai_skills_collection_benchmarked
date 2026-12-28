@@ -14,7 +14,7 @@ import _bigcodebench as bench
 import _bigcodebench_runtime as native
 import muse_evalplus as coding
 from _confirmation import development_tasks
-from _muse_pair import ARMS, compare, completion, encode, options, pinned, read_model, save, sha256
+from _muse_pair import ARMS, compare, completion, encode, options, paired_status, pinned, read_model, save, sha256
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
@@ -108,22 +108,30 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     gains = []
     for j, group in enumerate(bench.GROUPS):
         pairs = []
+        statuses = []
         usage = {arm: Counter(prompt_tokens=0, generated_tokens=0, truncated=0) for arm in ARMS}
         for i in range(j, 2 * bench.PER_GROUP, 2):
             pair = {}
+            status = {}
             for arm, row in zip(ARMS[::-1] if i % 4 in (1, 2) else ARMS, rows[2 * i : 2 * i + 2], strict=True):
-                if row["condition"] != arm or row["status"] not in ("pass", "fail", "timeout"):
+                if (
+                    row["condition"] != arm
+                    or row["status"] not in ("pass", "fail", "timeout")
+                    or row["finish_reason"] not in ("stop", "length")
+                ):
                     raise ValueError("Unexpected paired grade")
                 pair[arm] = {"correct": row["status"] == "pass"}
+                status[arm] = row["status"], row["finish_reason"] == "length"
                 usage[arm].update(
                     prompt_tokens=row["prompt_tokens"],
                     generated_tokens=row["generated_tokens"],
                     truncated=int(row["finish_reason"] == "length"),
                 )
             pairs.append(pair)
+            statuses.append(status)
         metric = compare(pairs, "correct")
         gains.append(metric["wins"] - metric["losses"])
-        groups[group] = dict(primary=metric, usage=usage)
+        groups[group] = dict(primary=metric, usage=usage, paired_status=paired_status(statuses))
     return dict(groups=groups, advance_to_validation=min(gains) >= 0 and sum(gains) >= 2)
 
 

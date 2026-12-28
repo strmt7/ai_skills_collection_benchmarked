@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "6929137f749d75a165940c0fef56fe77d5571cad",
+  "source_records": [
+    {
+      "path": "benchmarks/dependency-regressions/docs_from_code_controls.py",
+      "sha256": "da1bce2858b0b2296a7a72ce55aa59f3adf463d11651f5047bd4f9ef7f69f39d"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json",
+      "sha256": "9e95afe6c2a06797613862b270b730331ed0f49f22f2b4eadeea44e05d7cbb23"
+    },
+    {
+      "path": "docs/research-docs-from-code.md",
+      "sha256": "d692c61e742e48eb5a592715a3a1294f05d1e87b56a63847ae5a8d53852f96c5"
+    },
+    {
+      "path": "tests/test_docs_from_code_controls.py",
+      "sha256": "77842af079e2bcfc656a5290fe31df0e9d62bcd4efd09bfdbeef314f1fa4b23b"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Documentation extractor control diagnostics. No changes to the immutable extractor, fixture or isolated runtime.",
+  "checks": [
+    "Reproduced missing diagnostic receipts and acceptance of invalid observations. Exercised failure status, cleanup, fixture validation, incomplete cases, signal termination, changed behavior and protection against overwriting a receipt.",
+    "Ran the original and revised controls with the same pinned Linux image. The responses matched and both runs verified cleanup. All five known extractor defects reproduced. The failed historical job lacked enough evidence to identify a specific cause.",
+    "Fourteen control tests passed on Windows and Linux. Ruff lint and formatting passed. Mypy checked both changed modules for Python 3.11 through 3.14 on both targets."
+  ]
+}

@@ -161,6 +161,21 @@ def progress(plan: dict[str, Any], replies: dict[int, bytes]) -> dict[str, Any]:
     }
 
 
+def paired_status(rows: Iterable[dict[str, tuple[str, bool]]]) -> list[dict[str, Any]]:
+    """Cross-tabulate matched verdicts. Truncation is an observation, never a score override."""
+    groups: dict[tuple[str, str], Counter[str]] = {}
+    for pair in rows:
+        left, right = pair["default"], pair["collection"]
+        counts = groups.setdefault((left[0], right[0]), Counter())
+        counts.update(
+            pairs=1,
+            default_truncated=int(left[1]),
+            collection_truncated=int(right[1]),
+            both_truncated=int(left[1] and right[1]),
+        )
+    return [dict(default=left, collection=right, **groups[left, right]) for left, right in sorted(groups)]
+
+
 def compare(pairs: list[Pair], metric: str) -> dict[str, Any]:
     """Compute percentages over the same observed pairs, with worst/best bounds over all assignments."""
     counts: Counter[str] = Counter(wins=0, losses=0, ties=0, unresolved=0, default=0, collection=0)

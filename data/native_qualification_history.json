@@ -6535,6 +6535,7 @@
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
+        "tests/test_skill_contract_examples.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/manage_improvement_ledger.py",
         "tools/package_skills.py",
@@ -7577,7 +7578,8 @@
         "sha256": "206ae92151e33a3e1a9b3625f59d0dfaf1a4af8749cc7e419e4e94729832d669"
       },
       "superseded_sources": [
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json"
       ]
     },
     {
@@ -8405,9 +8407,11 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "docs/development-status.md",
         "docs/evalplus.md",
         "docs/recognized-skill-benchmarks.md",
+        "included/improved/skills/python-ordered-work/SKILL.md",
         "tests/test_evalplus_pilot.py",
         "tools/_evalplus_extraction.py",
         "tools/_evalplus_pilot.py",
@@ -8750,6 +8754,7 @@
         "artifacts/external-benchmark-integrations/swe-multilingual-v1/README.md",
         "docs/muse-benchmarks.md",
         "docs/muse-navigation.md",
+        "tools/_muse_pair.py",
         "tools/qualify_swebench_multilingual.py"
       ]
     },
@@ -8898,6 +8903,7 @@
         "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "docs/installation.md",
         "docs/skill-effectiveness.md",
         "included/improved/skills/tdd-workflow-current/NOTICE.md",
@@ -9072,11 +9078,13 @@
         "tests/test_check_muse_exposure.py",
         "tests/test_development_plan_report.py",
         "tests/test_muse_evalplus.py",
+        "tests/test_muse_scorecard.py",
         "tools/_confirmation.py",
         "tools/_evalplus_pilot.py",
         "tools/audit_muse_isolation.py",
         "tools/check_muse_exposure.py",
         "tools/muse_evalplus.py",
+        "tools/muse_scorecard.py",
         "tools/verify_muse_inputs.py"
       ]
     },
@@ -9102,10 +9110,13 @@
         "sha256": "c9da52561f64ac759126f646b0891ccac2d436939ab7f3efc267ea44009806d9"
       },
       "superseded_sources": [
+        "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "docs/skill-effectiveness.md",
-        "tools/_confirmation.py"
+        "tests/test_muse_bigcodebench.py",
+        "tools/_confirmation.py",
+        "tools/muse_bigcodebench.py"
       ]
     },
     {
@@ -9117,6 +9128,7 @@
         "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "data/improved_skills_manifest.json",
         "docs/installation.md",
+        "docs/skill-effectiveness.md",
         "docs/skill-improvement-method.md",
         "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
@@ -9129,6 +9141,18 @@
       "review": {
         "path": "artifacts/research/2026-12-28/app-configuration/review.json",
         "sha256": "0758ddd0b4a22ad9fd0c47839b8620590c1184e6187b16cd1820105b205c83d4"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "tests/test_installed_search.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/publisher-population/review.json",
+        "sha256": "6ec75182f7d20a4249828a2282e713485626eb7354a495d306385b7341d7cdc1"
       },
       "superseded_sources": [
         "docs/improvement-plan.md"
