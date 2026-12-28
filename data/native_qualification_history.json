@@ -9490,6 +9490,24 @@
       "superseded_sources": [
         "docs/development-status.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/retrieval-cohorts/review.json",
+        "sha256": "995e33c6efcf055407de98facf923a78e36a15baf5af5c20daa876d2e45b30a2"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/portable-permissions/review.json",
+        "sha256": "e4dbfbbfe934aa46ffeb14d761dbe8cc0ad3d9ecadb5603d8f230b567b0e2250"
+      },
+      "superseded_sources": [
+        "docs/installation.md"
+      ]
     }
   ]
 }

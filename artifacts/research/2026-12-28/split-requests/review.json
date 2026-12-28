@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "c10ce43e203b759df41728aaa530fa7f1d8a0da8",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/split-requests/README.md",
+      "sha256": "b8c1307f5a2182dbd46d785e71990d175c32b468a7c6594526813ac3ff20f16d"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/split-requests/hits.tsv",
+      "sha256": "6970c563bf8d47bc99a21d2ca7d7f152aa7362efdfe8dbfac2562c1146e42b76"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/split-requests/results.json",
+      "sha256": "e9c5f8993fc2ff549f2ae396a5214be703aa0d743acd7a97f73b601e242f82a5"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/split-requests/study.md",
+      "sha256": "0be566295b9c367c2ae4e8c59b8ea15ecad60b48ea9dbf8fbc381fb34da87183"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/split-requests/verify.py",
+      "sha256": "b2724ee99de1bdac9cd37af11a0664b07faf8e38cedf8f1bed56059ed7d013ca"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "12006786d45286d001aa255704baaf4ce90f2a552707cfa97085a8d58929976f"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "37d96591bbc77a0392f386eeb3f57c279ae270dd4886f80a7e8b7aed04bb8481"
+    },
+    {
+      "path": "tests/test_split_requests.py",
+      "sha256": "c328f7566b41fd790d1b12e6a04b14f4d6a249d73ab203d792e3cf574202e560"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Development comparison on SkillRet training requests. Neither panel met the manual review criteria. No change to recommendations.",
+  "artifacts": {
+    "study.md": "0be566295b9c367c2ae4e8c59b8ea15ecad60b48ea9dbf8fbc381fb34da87183",
+    "results.json": "e9c5f8993fc2ff549f2ae396a5214be703aa0d743acd7a97f73b601e242f82a5",
+    "hits.tsv": "6970c563bf8d47bc99a21d2ca7d7f152aa7362efdfe8dbfac2562c1146e42b76"
+  },
+  "checks": [
+    "Verified the original 20,050-ID roster before selecting two panels. The Windows prediction process used query and guide records only. Froze the ordered output before the separate scoring step used relevance labels.",
+    "Checked all 49,152 simulated conditions by enumerating the twelve availability groups per request. Recomputed the intervals separately. Replayed all predictions and scores on Linux. Checked the remaining ID list on Windows across Python 3.11 through 3.14 and on Linux.",
+    "Verified six recommendation examples in a relocated library of 130 maintained guides. Both decisions in the two-goal example matched the corresponding standalone lookups. No benchmark request was used as a documentation example.",
+    "Ran 429 affected tests on each platform. Checked formatting, lint and compilation of the replay and tests and checked the tests against Linux and Windows Python 3.11 through 3.14 type targets."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2605.05726",
+      "native_result_sha256": "fe7bc8c5119375018a70d9a5e9ef88956fa8d23533f9ddf1459b2c505e5e3f41"
+    }
+  ],
+  "assignment_sha256": "c465261568b8a0f129a862e59724086ff5e50ce72f53cc83b0599e862d3f77f3",
+  "predictions_sha256": "709e9aa4e17aeb874de0fec3bd209d0eba85be5c634ab4e47e958795bb9078b6",
+  "remaining_ids_sha256": "8851c8169f5222baa93f15ae5cd8da1915ae2dcbeea61250c1a0e012ce4d0a2c"
+}

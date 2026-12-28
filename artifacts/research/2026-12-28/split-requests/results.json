@@ -1,0 +1,404 @@
+{
+  "first": {
+    "all": {
+      "requests": 2048,
+      "eligible_splits": 1306,
+      "available": 3862,
+      "winner": {
+        "offers": 2040,
+        "hits": 1738,
+        "unjudged": 302,
+        "no_label_available": 265,
+        "labeled_share": 0.851961,
+        "interval": [
+          0.835889,
+          0.86671
+        ],
+        "total_abstentions": 22536,
+        "total_missed_available": 2124
+      },
+      "second": {
+        "offers": 1869,
+        "hits": 371,
+        "unjudged": 1498,
+        "no_label_available": 1366,
+        "labeled_share": 0.198502,
+        "interval": [
+          0.181045,
+          0.217196
+        ],
+        "total_abstentions": 20667,
+        "total_missed_available": 1753
+      },
+      "split": {
+        "offers": 236,
+        "hits": 112,
+        "unjudged": 124,
+        "no_label_available": 113,
+        "labeled_share": 0.474576,
+        "interval": [
+          0.411786,
+          0.538181
+        ],
+        "total_abstentions": 22300,
+        "total_missed_available": 2012
+      }
+    },
+    "single": {
+      "requests": 705,
+      "eligible_splits": 419,
+      "available": 705,
+      "winner": {
+        "offers": 701,
+        "hits": 566,
+        "unjudged": 135,
+        "no_label_available": 124,
+        "labeled_share": 0.807418,
+        "interval": [
+          0.776583,
+          0.834902
+        ],
+        "total_abstentions": 7759,
+        "total_missed_available": 139
+      },
+      "second": {
+        "offers": 640,
+        "hits": 34,
+        "unjudged": 606,
+        "no_label_available": 596,
+        "labeled_share": 0.053125,
+        "interval": [
+          0.038263,
+          0.073319
+        ],
+        "total_abstentions": 7119,
+        "total_missed_available": 105
+      },
+      "split": {
+        "offers": 47,
+        "hits": 5,
+        "unjudged": 42,
+        "no_label_available": 42,
+        "labeled_share": 0.106383,
+        "interval": [
+          0.046305,
+          0.225943
+        ],
+        "total_abstentions": 7712,
+        "total_missed_available": 134
+      }
+    },
+    "multiple": {
+      "requests": 1343,
+      "eligible_splits": 887,
+      "available": 3157,
+      "winner": {
+        "offers": 1339,
+        "hits": 1172,
+        "unjudged": 167,
+        "no_label_available": 141,
+        "labeled_share": 0.87528,
+        "interval": [
+          0.856502,
+          0.891911
+        ],
+        "total_abstentions": 14777,
+        "total_missed_available": 1985
+      },
+      "second": {
+        "offers": 1229,
+        "hits": 337,
+        "unjudged": 892,
+        "no_label_available": 770,
+        "labeled_share": 0.274207,
+        "interval": [
+          0.249998,
+          0.299822
+        ],
+        "total_abstentions": 13548,
+        "total_missed_available": 1648
+      },
+      "split": {
+        "offers": 189,
+        "hits": 107,
+        "unjudged": 82,
+        "no_label_available": 71,
+        "labeled_share": 0.566138,
+        "interval": [
+          0.494858,
+          0.634782
+        ],
+        "total_abstentions": 14588,
+        "total_missed_available": 1878
+      }
+    }
+  },
+  "second": {
+    "all": {
+      "requests": 2048,
+      "eligible_splits": 1276,
+      "available": 3901,
+      "winner": {
+        "offers": 2035,
+        "hits": 1730,
+        "unjudged": 305,
+        "no_label_available": 268,
+        "labeled_share": 0.850123,
+        "interval": [
+          0.833955,
+          0.864971
+        ],
+        "total_abstentions": 22541,
+        "total_missed_available": 2171
+      },
+      "second": {
+        "offers": 1853,
+        "hits": 376,
+        "unjudged": 1477,
+        "no_label_available": 1362,
+        "labeled_share": 0.202914,
+        "interval": [
+          0.185226,
+          0.221831
+        ],
+        "total_abstentions": 20688,
+        "total_missed_available": 1795
+      },
+      "split": {
+        "offers": 237,
+        "hits": 111,
+        "unjudged": 126,
+        "no_label_available": 120,
+        "labeled_share": 0.468354,
+        "interval": [
+          0.405837,
+          0.531882
+        ],
+        "total_abstentions": 22304,
+        "total_missed_available": 2060
+      }
+    },
+    "single": {
+      "requests": 679,
+      "eligible_splits": 397,
+      "available": 679,
+      "winner": {
+        "offers": 674,
+        "hits": 532,
+        "unjudged": 142,
+        "no_label_available": 129,
+        "labeled_share": 0.789318,
+        "interval": [
+          0.756935,
+          0.818421
+        ],
+        "total_abstentions": 7474,
+        "total_missed_available": 147
+      },
+      "second": {
+        "offers": 612,
+        "hits": 37,
+        "unjudged": 575,
+        "no_label_available": 565,
+        "labeled_share": 0.060458,
+        "interval": [
+          0.044177,
+          0.082221
+        ],
+        "total_abstentions": 6862,
+        "total_missed_available": 110
+      },
+      "split": {
+        "offers": 56,
+        "hits": 5,
+        "unjudged": 51,
+        "no_label_available": 50,
+        "labeled_share": 0.089286,
+        "interval": [
+          0.038742,
+          0.19256
+        ],
+        "total_abstentions": 7418,
+        "total_missed_available": 142
+      }
+    },
+    "multiple": {
+      "requests": 1369,
+      "eligible_splits": 879,
+      "available": 3222,
+      "winner": {
+        "offers": 1361,
+        "hits": 1198,
+        "unjudged": 163,
+        "no_label_available": 139,
+        "labeled_share": 0.880235,
+        "interval": [
+          0.861906,
+          0.896424
+        ],
+        "total_abstentions": 15067,
+        "total_missed_available": 2024
+      },
+      "second": {
+        "offers": 1241,
+        "hits": 339,
+        "unjudged": 902,
+        "no_label_available": 797,
+        "labeled_share": 0.273167,
+        "interval": [
+          0.249104,
+          0.298629
+        ],
+        "total_abstentions": 13826,
+        "total_missed_available": 1685
+      },
+      "split": {
+        "offers": 181,
+        "hits": 106,
+        "unjudged": 75,
+        "no_label_available": 70,
+        "labeled_share": 0.585635,
+        "interval": [
+          0.512818,
+          0.654893
+        ],
+        "total_abstentions": 14886,
+        "total_missed_available": 1918
+      }
+    }
+  },
+  "both": {
+    "all": {
+      "requests": 4096,
+      "eligible_splits": 2582,
+      "available": 7763,
+      "winner": {
+        "offers": 4075,
+        "hits": 3468,
+        "unjudged": 607,
+        "no_label_available": 533,
+        "labeled_share": 0.851043,
+        "interval": [
+          0.839781,
+          0.861644
+        ],
+        "total_abstentions": 45077,
+        "total_missed_available": 4295
+      },
+      "second": {
+        "offers": 3722,
+        "hits": 747,
+        "unjudged": 2975,
+        "no_label_available": 2728,
+        "labeled_share": 0.200699,
+        "interval": [
+          0.188143,
+          0.213872
+        ],
+        "total_abstentions": 41355,
+        "total_missed_available": 3548
+      },
+      "split": {
+        "offers": 473,
+        "hits": 223,
+        "unjudged": 250,
+        "no_label_available": 233,
+        "labeled_share": 0.471459,
+        "interval": [
+          0.426884,
+          0.516494
+        ],
+        "total_abstentions": 44604,
+        "total_missed_available": 4072
+      }
+    },
+    "single": {
+      "requests": 1384,
+      "eligible_splits": 816,
+      "available": 1384,
+      "winner": {
+        "offers": 1375,
+        "hits": 1098,
+        "unjudged": 277,
+        "no_label_available": 253,
+        "labeled_share": 0.798545,
+        "interval": [
+          0.776527,
+          0.8189
+        ],
+        "total_abstentions": 15233,
+        "total_missed_available": 286
+      },
+      "second": {
+        "offers": 1252,
+        "hits": 71,
+        "unjudged": 1181,
+        "no_label_available": 1161,
+        "labeled_share": 0.056709,
+        "interval": [
+          0.045202,
+          0.070929
+        ],
+        "total_abstentions": 13981,
+        "total_missed_available": 215
+      },
+      "split": {
+        "offers": 103,
+        "hits": 10,
+        "unjudged": 93,
+        "no_label_available": 92,
+        "labeled_share": 0.097087,
+        "interval": [
+          0.053594,
+          0.169554
+        ],
+        "total_abstentions": 15130,
+        "total_missed_available": 276
+      }
+    },
+    "multiple": {
+      "requests": 2712,
+      "eligible_splits": 1766,
+      "available": 6379,
+      "winner": {
+        "offers": 2700,
+        "hits": 2370,
+        "unjudged": 330,
+        "no_label_available": 280,
+        "labeled_share": 0.877778,
+        "interval": [
+          0.864883,
+          0.889599
+        ],
+        "total_abstentions": 29844,
+        "total_missed_available": 4009
+      },
+      "second": {
+        "offers": 2470,
+        "hits": 676,
+        "unjudged": 1794,
+        "no_label_available": 1567,
+        "labeled_share": 0.273684,
+        "interval": [
+          0.256463,
+          0.291608
+        ],
+        "total_abstentions": 27374,
+        "total_missed_available": 3333
+      },
+      "split": {
+        "offers": 370,
+        "hits": 213,
+        "unjudged": 157,
+        "no_label_available": 141,
+        "labeled_share": 0.575676,
+        "interval": [
+          0.524792,
+          0.625005
+        ],
+        "total_abstentions": 29474,
+        "total_missed_available": 3796
+      }
+    }
+  }
+}

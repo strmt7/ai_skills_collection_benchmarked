@@ -48,8 +48,10 @@ preserves its original findings. Development uses one worker on `main`.
    The [request overlap check](../artifacts/research/2026-12-28/retrieval-cohorts/README.md)
    linked 38 of its 62 requests to earlier training rosters. Before the
    next retrieval comparison, exclude those families, incorporate later
-   assignments and freeze the selected IDs. Keep the 20,050 remaining
-   development candidates separate from model confirmation.
+   assignments and freeze the selected IDs. The [split-request study](../artifacts/research/2026-12-28/split-requests/README.md)
+   used 4,096 of the 20,050 development candidates. Use its export
+   of 15,954 remaining IDs for the next comparison. Keep every training
+   request separate from model confirmation.
    Compare top-result and permission-aware retrieval on independently labeled
    requests. Include unrelated and ambiguous requests. Report incorrect
    offers, useful offers, abstentions and unavailable actions separately.
@@ -73,7 +75,11 @@ preserves its original findings. Development uses one worker on `main`.
    offered a guide for 4 of 80 earlier coding prompts. In 53 cases the
    top guide lacked a procedure declaration. The [limited availability study](../artifacts/research/2026-12-28/sparse-retrieval/README.md)
    found more unjudged offers than additional hits under both fallback
-   rules. Keep strict recommendations opt-in. In the [updated library](../artifacts/research/2026-12-28/sparse-retrieval/README.md#what-blocked-the-maintained-guides),
+   rules. The split-request study increased the labeled share of
+   additional offers from 20.1% to 47.1% but missed its threshold on
+   both panels. Test user-specified goals against independent judgments
+   before adding fallback behavior. Keep strict recommendations opt-in.
+   In the [updated library](../artifacts/research/2026-12-28/sparse-retrieval/README.md#what-blocked-the-maintained-guides),
    48 of 52 undeclared winners on coding prompts were outside coding
    and testing categories. Test relevance before adding declarations.
    Use `--recommend --explain` with explicit actions to separate missing

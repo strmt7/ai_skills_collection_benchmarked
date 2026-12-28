@@ -6066,7 +6066,6 @@
         "artifacts/research/2026-12-28/retrieval-cohorts/README.md",
         "artifacts/research/2026-12-28/retrieval-cohorts/results.json",
         "artifacts/research/2026-12-28/retrieval-cohorts/verify.py",
-        "docs/improvement-plan.md",
         "tests/test_retrieval_cohorts.py",
         "tools/_retrieval_cohorts.py"
       ]
@@ -6080,11 +6079,27 @@
       "sources": [
         "artifacts/research/2026-12-28/portable-permissions/exchange.json",
         "docs/development-status.md",
-        "docs/installation.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
+    },
+    {
+      "id": "split-requests",
+      "review": {
+        "path": "artifacts/research/2026-12-28/split-requests/review.json",
+        "sha256": "728199200208f93b7f22b17b7ee4d2d173fa7af9229499818d25d8b661a7cdad"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/split-requests/README.md",
+        "artifacts/research/2026-12-28/split-requests/hits.tsv",
+        "artifacts/research/2026-12-28/split-requests/results.json",
+        "artifacts/research/2026-12-28/split-requests/study.md",
+        "artifacts/research/2026-12-28/split-requests/verify.py",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "tests/test_split_requests.py"
+      ]
     }
   ],
-  "history_sha256": "f3196df6d5d47c6074f0efb39c30f742cdb9def5f2e0bc2678c7115afe4c5136"
+  "history_sha256": "c3eb0e39f27dfa8d36405179a59b0c0b2beb42330a90ff4dad0441f5acfc3288"
 }

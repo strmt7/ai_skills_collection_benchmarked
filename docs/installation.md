@@ -466,8 +466,7 @@ case on the final code. If it passes before editing, you still need a
 reproduction. Leave the tests intact. The `write-regression-tests` and
 `red-green-refactor` procedures require permission to supply tests.
 
-Fifteen maintained guides declare procedures. To review a feature flag
-that selects between two backends, try
+To review a feature flag that selects between two backends, try
 
 ```sh
 python -I -B library/find --task "test a feature served by multiple backends" --can read-code --can read-tests --recommend
@@ -552,8 +551,21 @@ counts cover the entire library.
 | `manual_only` | The guide requires explicit selection. Leave it out of automatic suggestions. |
 | `missing_actions` | No procedure fits the actions you supplied. Keep the existing permissions and look for another approach. |
 
-The explanation omits the excluded guide's identity and text. With
-`--also`, check each page separately. Other decisions omit this field.
+The explanation omits the excluded guide's identity and text. Other
+decisions omit this field.
+
+For two independent goals with the same permissions, search for both in
+one invocation. Check each page separately. For example, to review an API
+change and clarify a separate requirement from the supplied text, run
+
+```sh
+python -I -B library/find --task "Review this HTTP API pagination change for backwards compatibility" --also "Which missing requirements need clarification before I proceed?" --can read-prompt --recommend --explain
+```
+
+Keep constraints and exceptions together with the task they qualify.
+Use separate invocations when permissions differ. Splitting a request
+at every sentence can [suggest unrelated work](../artifacts/research/2026-12-28/split-requests/README.md).
+When a guide is unavailable, check the scope and keep existing permissions.
 
 You can add `--details` for descriptions. For paging, alternative matches
 or other filters, omit `--recommend`. In an [external retrieval study](../artifacts/research/2026-12-27/skill-routing/README.md)
