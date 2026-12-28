@@ -1820,6 +1820,7 @@ def test_action_search_in_verified_installation(published_source, tmp_path, manu
     [
         (library_layout._VARIED_SEARCH, library_layout.VARIED_INSTRUCTIONS, "--can"),
         (library_layout._ACTIONS_SEARCH, library_layout.ACTIONS_INSTRUCTIONS, "--recommend"),
+        (library_layout._RECOMMEND_SEARCH, library_layout.RECOMMEND_INSTRUCTIONS, "no_topic"),
     ],
 )
 def test_previous_library_retains_its_search_instructions(

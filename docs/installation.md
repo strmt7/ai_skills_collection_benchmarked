@@ -431,7 +431,19 @@ case on the final code. If it passes before editing, you still need a
 reproduction. Leave the tests intact. The `write-regression-tests` and
 `red-green-refactor` procedures require permission to supply tests.
 
-Coverage starts with six maintained guides for code reuse and testing.
+Nine maintained guides declare procedures. Three cover Python settings,
+Pydantic updates and FastAPI routes. For example, to inspect why a partial
+update loses a value, try
+
+```sh
+python -I -B library/find --task "Trace an omitted field through a Pydantic partial update" --can read-code --can read-tests --recommend
+```
+
+With those two actions the agent can trace the update. Add
+`--can write-tests` to design a test or `--can run-tests` to verify behavior
+with an existing case. Use an isolated test store for persistence checks.
+Being able to write a test does not mean you can run it.
+
 `availability` counts entries before ranking. Undeclared guides, procedures
 with missing actions and manual-only guides are excluded. An empty result
 can mean no declared procedure fits. Omit the filter for ordinary search
@@ -452,9 +464,21 @@ the whole maintained library. It must have an eligible
 procedure and share a normalized task word with its name or description.
 The program reads all guides before deciding, even those it cannot offer.
 
-`decision` is `candidate` for one result. Otherwise the list is empty
-with `no_match` (no matching words), `unavailable` (no eligible procedure
-for the first result) or `no_scope` (matched only in instructions).
+Some specific procedures also need a technology name in the task.
+A `candidate` decision returns one guide for review. These decisions
+return an empty list.
+
+| Decision | Why the library abstained |
+|---|---|
+| `no_match` | No matching words. |
+| `unavailable` | The winner has no eligible procedure. |
+| `no_scope` | The match came only from the instructions. |
+| `no_topic` | The task lacked a declared technology term. |
+
+For `no_topic`, include the technology if known or browse without
+`--recommend`. A framework name in a comparison or a negated instruction
+can still match. Check what the user actually wants to change.
+
 You can add `--details` or `--explain`. For paging, alternative matches
 or other filters, omit `--recommend`. In an [external retrieval study](../artifacts/research/2026-12-27/skill-routing/README.md)
 this option also skipped useful guides.

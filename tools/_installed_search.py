@@ -215,9 +215,26 @@ MAX_ACTIONS_FILE = 4096
 
 
 def procedures(raw: bytes) -> dict[str, list[str]]:
-    """Read only the declared alternatives. Each procedure requires every action in its list."""
+    """Validate the entire declaration even when the caller only needs required actions."""
+    return _rules(raw)[0]
+
+
+def _rules(raw: bytes) -> tuple[dict[str, list[str]], list[str]]:
+    """Topic terms constrain suggestions only. They never confer permissions."""
     data = json.loads(raw, object_pairs_hook=_unique)
-    if not isinstance(data, dict) or not 1 <= len(data) <= 8:
+    if not isinstance(data, dict):
+        raise ValueError("Invalid procedure declaration")
+    topics: list[str] = []
+    if "$topics" in data:
+        topics = data.pop("$topics")
+        if (
+            not isinstance(topics, list)
+            or not 1 <= len(topics) <= 16
+            or any(not isinstance(word, str) or not 2 <= len(word) <= 64 or _tokens(word) != [word] for word in topics)
+            or len(set(topics)) != len(topics)
+        ):
+            raise ValueError("Expected distinct normalized topic words")
+    if not 1 <= len(data) <= 8:
         raise ValueError("Expected one to eight procedures")
     result = {}
     for label, required in data.items():
@@ -231,15 +248,23 @@ def procedures(raw: bytes) -> dict[str, list[str]]:
         ):
             raise ValueError("Invalid procedure or required actions")
         result[label] = required
-    return result
+    return result, topics
 
 
 def eligible(
     root: Path, manifest: dict[str, Any], rows: dict[str, dict[str, str]], available: set[str]
 ) -> tuple[dict[str, list[str]], dict[str, int]]:
     """Identify usable procedures. Never infer permissions or available tools from the host."""
+    allowed, counts, _ = _availability(root, manifest, rows, available)
+    return allowed, counts
+
+
+def _availability(
+    root: Path, manifest: dict[str, Any], rows: dict[str, dict[str, str]], available: set[str]
+) -> tuple[dict[str, list[str]], dict[str, int], dict[str, list[str]]]:
     if manifest["variant"] != "maintained":
         raise ValueError("--can requires a maintained library")
+    topics: dict[str, list[str]] = {}
     allowed: dict[str, list[str]] = {}
     counts = {"undeclared": 0, "missing_actions": 0, "manual_only": 0}
     for key, row in rows.items():
@@ -248,7 +273,7 @@ def eligible(
         if path not in manifest["files"]:
             counts["undeclared"] += 1
             continue
-        options = procedures(_checked(root, manifest, path, MAX_ACTIONS_FILE))
+        options, terms = _rules(_checked(root, manifest, path, MAX_ACTIONS_FILE))
         wrapper = _checked(root, manifest, row["entrypoint"], MAX_INSTRUCTIONS)
         # Maintained library wrappers use a single canonical frontmatter flag.
         if b"\ndisable-model-invocation: true\n" in wrapper:
@@ -257,9 +282,11 @@ def eligible(
         usable = sorted(label for label, required in options.items() if available.issuperset(required))
         if usable:
             allowed[key] = usable
+            if terms:
+                topics[key] = terms
         else:
             counts["missing_actions"] += 1
-    return allowed, counts
+    return allowed, counts, topics
 
 
 def recommendation(best: str | None, allowed: Collection[str], scope: int) -> str:
@@ -319,8 +346,9 @@ def search(
     rows = entries(manifest)
     result: dict[str, Any] = {}
     usable: dict[str, list[str]] = {}
+    topics: dict[str, list[str]] = {}
     if available is not None:
-        usable, excluded = eligible(root, manifest, rows, available)
+        usable, excluded, topics = _availability(root, manifest, rows, available)
         if not recommend:
             rows = {key: rows[key] for key in usable}
         result["availability"] = {"eligible": len(usable), **excluded}
@@ -348,6 +376,13 @@ def search(
         if recommend:
             best = keys[0] if keys else None
             decision = recommendation(best, usable, overlap[best]["scope"] if best is not None else 0)
+            if (
+                decision == "candidate"
+                and best is not None
+                and best in topics
+                and set(topics[best]).isdisjoint(_tokens(query))
+            ):
+                decision = "no_topic"
             result["decision"] = decision
             keys = keys[:1] if decision == "candidate" else []
     matches = []

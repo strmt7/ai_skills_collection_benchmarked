@@ -42,7 +42,7 @@ ROUTING_VERSION = 3
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "dfc8d8ba003e1921bc501c03e1b2809a3e52251e47f0c3c69f06f0d2901ad50c",
+        "baf1abe9391cb5b4ef18d45dea19ba1f5f9659797ad9c7bb99cc73cfcb249676",
     ),
     "tools/_package_ranking.py": (
         "library/find/_package_ranking.py",
@@ -52,6 +52,10 @@ SEARCH_FILES = {
 
 # Preserve complete version 3 builds. The single-request launcher works
 # with both the original single-request ranker and its phrase-aware successor.
+_RECOMMEND_SEARCH = {
+    "library/find/__main__.py": "dfc8d8ba003e1921bc501c03e1b2809a3e52251e47f0c3c69f06f0d2901ad50c",
+    "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
+}
 _ACTIONS_SEARCH = {
     "library/find/__main__.py": "cd0233730e31aa9912a13e5d4263c8b9f1ccdf3b7ced7bff80915a6b36d56272",
     "library/find/_package_ranking.py": "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524f7",
@@ -110,6 +114,7 @@ class SearchVersion(Enum):
     VARIED = "varied"
     ACTIONS = "actions"
     RECOMMEND = "recommend"
+    TOPICS = "topics"
 
 
 def verify_search_program(files: dict[str, Any]) -> SearchVersion:
@@ -122,6 +127,8 @@ def verify_search_program(files: dict[str, Any]) -> SearchVersion:
             raise ValueError(f"Package library search program differs: {path}")
         observed[path] = record.get("sha256")
     if observed == current:
+        return SearchVersion.TOPICS
+    if observed == _RECOMMEND_SEARCH:
         return SearchVersion.RECOMMEND
     if observed == _ACTIONS_SEARCH:
         return SearchVersion.ACTIONS
@@ -440,6 +447,12 @@ Only `candidate` returns a guide. Use `--details` or `--explain` for more
 context. For a list, paging or other filters, omit `--recommend`.
 """
 
+TOPIC_HELP = """
+Some guides also require an explicit technology name for recommendations.
+`no_topic` means the task lacks every declared term. Include the relevant
+framework or language if known. Ordinary lists remain available without it.
+"""
+
 RECOMMEND_INSTRUCTIONS = """---
 name: skill-library
 description: Find installed skills by task, name or ID.
@@ -489,6 +502,7 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
         SearchVersion.VARIED: varied,
         SearchVersion.ACTIONS: varied + ACTIONS_HELP,
         SearchVersion.RECOMMEND: varied + ACTIONS_HELP + RECOMMEND_HELP,
+        SearchVersion.TOPICS: varied + ACTIONS_HELP + RECOMMEND_HELP + TOPIC_HELP,
     }[search]
 
 
@@ -516,7 +530,7 @@ def directory(
     skills: list[dict[str, Any]],
     *,
     version: int = ROUTING_VERSION,
-    search: SearchVersion = SearchVersion.RECOMMEND,
+    search: SearchVersion = SearchVersion.TOPICS,
     legacy: LegacyRouter | None = None,
 ) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
@@ -570,6 +584,7 @@ def directory(
             SearchVersion.VARIED: VARIED_INSTRUCTIONS,
             SearchVersion.ACTIONS: ACTIONS_INSTRUCTIONS,
             SearchVersion.RECOMMEND: RECOMMEND_INSTRUCTIONS,
+            SearchVersion.TOPICS: RECOMMEND_INSTRUCTIONS,
         }[search]
         files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else instructions).encode()
         files.update(_name_index(pages))

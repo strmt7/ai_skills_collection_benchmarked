@@ -1,12 +1,31 @@
 ---
 name: fastapi-router-contracts
 description: Implement or diagnose FastAPI APIRouter endpoints when mounted paths, PATCH behavior, response schemas or HTTP status codes disagree with clients. Use for request and response tests with TestClient and OpenAPI. Excludes deployment and database provisioning.
+compatibility: Read the mounted application and client tests. Adding cases requires permission to write tests. Run requests only against an isolated test app with disposable state.
 license: MIT
 ---
 
 # Check a FastAPI router through the application
 
 Start with one client request. Find the application factory, each `include_router` call, the route decorator and the service operation. Write down the effective method and path, request shape, status, response fields and resulting stored state. Preserve the existing versioning and error conventions.
+
+## Choose the check
+
+- **Trace a route** (`trace-route`). Compare a client test with the
+  mounted application. Follow one request from registration through the
+  handler to response serialization. Identify the first boundary where
+  the client's expectation and the implementation differ.
+- **Test the endpoint** (`test-endpoint`). If you may write tests, pair a
+  successful request with one that changes a single input. Use the same
+  application factory and dependency overrides. Check both the response
+  and what a later read observes. Restore overrides after the case.
+- **Verify the endpoint** (`verify-endpoint`). Run the project tests on
+  an isolated application with disposable state. Check which handler ran
+  when several routes can return the same status. A direct handler call
+  cannot establish route selection or the public response encoding.
+
+With read access alone, report the predicted boundary and the request
+that would distinguish the alternatives. Label unexecuted tests clearly.
 
 ## Check the document before validation
 

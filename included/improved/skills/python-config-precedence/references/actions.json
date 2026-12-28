@@ -1,0 +1,6 @@
+{
+  "$topics": ["python", "argparse", "configparser"],
+  "trace-setting": ["read-code", "read-tests"],
+  "test-precedence": ["read-code", "read-tests", "write-tests"],
+  "verify-setting": ["read-code", "read-tests", "run-tests"]
+}

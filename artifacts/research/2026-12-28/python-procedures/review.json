@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "50b6985c25df6b1bb99da9944372723be43e829f",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "c27bbae00fc1b05f34822c88102d7ff242ab2ca3bf9e1b89e1a4ae7df2ae7a30"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/python-procedures/README.md",
+      "sha256": "05d92755996b2f7f0b87d78187697e9d543fa0abf826c8150bd35c48559eaa73"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/python-procedures/observations.json",
+      "sha256": "8b6d59f263755babfd6d67abd6977649637cf5007917727590287a276f99c9a6"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "50cfa833119cb0f352d1b51b65765ab537a3c140a709d906818bc911fbe001c5"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
+      "sha256": "a5dae5f5fab13423e02277528a7e09b491e18dd2c18de02df29ea0bc3ffe8c3b"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+      "sha256": "1a994632606c3315382b8ce48c682cf0b914a2ba87e0ec96d5146e55cabe619f"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
+      "sha256": "debe5f0108d60d5605526a8b102604031deeff1dcdccbe929637cb095326a512"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "3da7ed297593fb77983ba6e240d591389cedac4f1e08a1fe57bde949af6bd7e1"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "c12cf686e0f6895d28f0bbdd6cf9dae50c1f8437b2bc4be2151fcbbb634dedab"
+    },
+    {
+      "path": "docs/skill-improvement-method.md",
+      "sha256": "190a23ee1bded6c7e5c3e08eed4d76a42dbd087abe0143fc6dc091a63de57507"
+    },
+    {
+      "path": "included/improved/skills/fastapi-router-contracts/SKILL.md",
+      "sha256": "5987f0e2459e1e234a0714cc1f2377663f7f7c1aec7959913b0c337003f1a394"
+    },
+    {
+      "path": "included/improved/skills/fastapi-router-contracts/references/actions.json",
+      "sha256": "0609c08f18a638e62240d53fa55e00901b5f8c9555533fcbb6fad4a382b22587"
+    },
+    {
+      "path": "included/improved/skills/pydantic-partial-updates/SKILL.md",
+      "sha256": "e072c3bd053048c12e3d9ffe78a72995ab3d3bf6bdca1ac005b6d7fcf6eb6c5a"
+    },
+    {
+      "path": "included/improved/skills/pydantic-partial-updates/references/actions.json",
+      "sha256": "8b0520ff07939a2c88eb2882e30d86f7ff83ba26df3071568c0d731b8b6e1a70"
+    },
+    {
+      "path": "included/improved/skills/python-config-precedence/SKILL.md",
+      "sha256": "6422948299ebafd0e33e22c2e9472e6db13022bf76ec7ac5c99b0f64928401c0"
+    },
+    {
+      "path": "included/improved/skills/python-config-precedence/references/actions.json",
+      "sha256": "da124699bb1ae9fb28c535f75bb3f9d6c90920ebab0c7f303b16b05bbbf741d7"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "5d1ac9b84ec74165521df47e6f763dc3e52f174bafba52b4d5f2f10dc3e8eabb"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "5f1647fb2385ed29b69f5b36a5ebd5917787b1e2d2d853e65d0b00c0f220a742"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "a5a05f9e914f492677dedbd68c230f8eceb049eef9c516053d835b64ce110b1e"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "baf1abe9391cb5b4ef18d45dea19ba1f5f9659797ad9c7bb99cc73cfcb249676"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "c5a80e9da3b62d84582588987f76beff46d4e0ca85534ce4e1373686e417ce32"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Procedure selection in a 128-guide installation. No model evaluation or confirmation credit.",
+  "checks": [
+    "Reproduced three unavailable recommendations on the previous archive. Rebuilt and verified that same archive after the change. Checked all 256 action sets before and after the change. Availability stayed identical for the other guides.",
+    "Exercised the settings example and web contracts in direct, inline and library layouts. Verified every rendered file against its manifest before and after running the checks. Rechecked the improvement ledger and unchanged source provenance.",
+    "Compared the previous build with two development revisions on 60 prior math problems and four prior issue descriptions. Checked implicit technology names and negative instructions separately. The matcher cannot resolve negation.",
+    "Replayed all 8,192 prior SkillRet training requests against 10,123 external documents before admitting the launcher digest to the focused retrieval verifier. The ordered outcome file matched byte for byte. This preserves earlier retrieval behavior and does not measure technology selection.",
+    "Separately replayed the 48 earlier EvalPlus prompts without formatting instructions and 40 earlier IFEval prompts. Used the same declared actions as in the math controls. The recommended ID or abstention stayed identical for all 88. Both versions offered one candidate across the coding prompts and none across the instruction tasks. No relevance judgment or model outcome was inferred.",
+    "The two Linux-only tests were skipped on Windows and passed on Linux. Requalified the frozen BigCodeBench controls and rebuilt its plan and all 64 requests without changing any bytes.",
+    "Affected tests on Linux and Windows. Linux 1105 passed. Windows 1103 passed. Verified Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "secondary_routing_sha256": "f8eeff5f36c43a776dac01a4d077a48c85c9d7f1514cbfbd38744e06c3a4a38e",
+  "focused_replay_sha256": "2538ad393715673c7719aef0b46eb74f898b696d079153b8991aa0999759c1cd",
+  "observations_sha256": "8b6d59f263755babfd6d67abd6977649637cf5007917727590287a276f99c9a6",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/skill-creation/optimizing-descriptions",
+      "native_result_sha256": "869ead59e7fa7fc712c2d9be8b37e7ba8416e4503d7a6258cc87a8a2a9062127"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/specification",
+      "native_result_sha256": "4b6c6360ff0af10277d19215c389310d908bc43c1a6f966093e700610529013d"
+    }
+  ]
+}

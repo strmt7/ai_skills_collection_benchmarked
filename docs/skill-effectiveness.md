@@ -121,7 +121,7 @@ can surface if production edits are authorized. The filter cannot know
 whether the failure is relevant. Check that before editing.
 These options do not change the inputs or results of the earlier experiment.
 
-Six maintained guides now describe which steps require execution.
+The first six maintained guides described which steps require execution.
 The [routing checks](../artifacts/research/2026-12-27/skill-actions/observations.json)
 cover all combinations of eight actions in that six-guide installation.
 They test declared requirements. They cannot demonstrate that the model
@@ -164,6 +164,17 @@ eligible. The stricter `--focused` mode returned nothing for either
 group. These are offline search results. They did not affect the
 earlier math trials. Use the operation the user needs to decide whether
 to offer a procedure at all.
+
+### What happens when more guides become eligible?
+
+[Three more guides](../artifacts/research/2026-12-28/python-procedures/README.md)
+now distinguish tracing, writing tests and running them. Making those
+procedures available also exposed a cost. On the same math controls,
+the first revision suggested a specific technology twice. The revised
+recommendation checks for an explicit technology term before offering
+one of those guides. It abstained on all 60. A task may omit the relevant
+framework or mention an unrelated one. Treat these checks as diagnostics.
+The effect on Muse remains unknown.
 
 ### Would running existing tests solve the repair problem?
 

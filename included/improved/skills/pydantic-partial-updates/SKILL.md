@@ -1,12 +1,31 @@
 ---
 name: pydantic-partial-updates
 description: Design or debug Pydantic v2 partial updates when omitted keys, explicit nulls, aliases or defaults change stored values. Use for validating PATCH payloads and merged model invariants. For HTTP routing or response status issues, inspect the web framework separately.
+compatibility: Inspect the Pydantic v2 models and caller tests. Adding tests requires permission to write them. Verify persistence only in an isolated test store with the project's dependencies.
 license: MIT
 ---
 
 # Preserve intent in Pydantic updates
 
 Trace one failing payload from the wire through the update object to the value read back. Check the installed Pydantic version, the published schema and the existing client's spelling of each key. Determine whether the caller is replacing the resource or changing individual fields.
+
+## Choose the check
+
+- **Trace an update** (`trace-update`). Read a caller test and the model
+  definitions. Follow a single field through input, supplied keys, merge,
+  validation and storage. Mark the first step where two requests that
+  should have different effects become indistinguishable.
+- **Test the merge** (`test-merge`). If you may add tests, start each case
+  from the same nondefault record. Compare omission with an explicit
+  reset. Include null when the contract allows it. Assert the complete
+  reloaded state, including a neighboring field the request never named.
+- **Verify an update** (`verify-update`). Run the relevant project tests.
+  For persistence claims, use an isolated test store. Read through a fresh
+  model instance after the transaction ends. On rejection check both the
+  stored values and the revision when the store has one.
+
+Keep predictions, written tests and observed outcomes separate. If the
+runner exercises only model validation, leave persistence unverified.
 
 ## Specify the difference between absent and empty
 

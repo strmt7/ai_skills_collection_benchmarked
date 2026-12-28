@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "previous_revision": "50b6985c25df6b1bb99da9944372723be43e829f",
+  "scope": "Installed procedure and recommendation checks. No change to a model study.",
+  "model_invocations": 0,
+  "previous_archive_sha256": "c769231ed1b9630f3889a9001d8d4dc8ef5544deb5cf9d35e238032c01a16f0f",
+  "combinations": 256,
+  "unchanged_eligibility_for_other_guides": true,
+  "layouts": {
+    "direct": {
+      "skills": 128,
+      "files": 850,
+      "manifest_sha256": "9166f63a2e636ffe47a59237bb92d3eb02c7dcf0dae9af5272feed7a15c4bdea",
+      "example": "{\"enabled\": false, \"retries\": 0}"
+    },
+    "inline": {
+      "skills": 128,
+      "files": 850,
+      "manifest_sha256": "f31d43003d81da604ebf94a25c4b2d38c164fe7d6b9292cdee6e077206a659c3",
+      "example": "{\"enabled\": false, \"retries\": 0}"
+    },
+    "library": {
+      "skills": 128,
+      "files": 885,
+      "manifest_sha256": "dc22e2be97bd00a7f56fb3cdfcc725dc7071f797d61b3252d6c0f2f9f1e85386",
+      "example": "{\"enabled\": false, \"retries\": 0}"
+    }
+  },
+  "examples": {
+    "python-config-precedence": {
+      "skill_id": "zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md",
+      "previous_sha256": "37f6d99e17a88a2e4321f8e3529a3d7fc6d0e05139fee47ed326325342a58de9",
+      "source_records": [
+        {
+          "path": "included/improved/skills/python-config-precedence/SKILL.md",
+          "sha256": "6422948299ebafd0e33e22c2e9472e6db13022bf76ec7ac5c99b0f64928401c0"
+        },
+        {
+          "path": "included/improved/skills/python-config-precedence/references/actions.json",
+          "sha256": "da124699bb1ae9fb28c535f75bb3f9d6c90920ebab0c7f303b16b05bbbf741d7"
+        }
+      ],
+      "procedure_counts": {
+        "trace-setting": 64,
+        "verify-setting": 32,
+        "test-precedence": 32
+      },
+      "query": "Review the Python command line and environment settings when a false option overrides an INI value",
+      "observed": {
+        "inspect": [
+          "trace-setting"
+        ],
+        "design": [
+          "test-precedence",
+          "trace-setting"
+        ],
+        "run": [
+          "trace-setting",
+          "verify-setting"
+        ],
+        "limited": [],
+        "all": [
+          "test-precedence",
+          "trace-setting",
+          "verify-setting"
+        ]
+      }
+    },
+    "pydantic-partial-updates": {
+      "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md",
+      "previous_sha256": "b808e2c1b3a4e6c40478e45bed6def511f6b69c84fe6b0473252a91911bbfab8",
+      "source_records": [
+        {
+          "path": "included/improved/skills/pydantic-partial-updates/SKILL.md",
+          "sha256": "e072c3bd053048c12e3d9ffe78a72995ab3d3bf6bdca1ac005b6d7fcf6eb6c5a"
+        },
+        {
+          "path": "included/improved/skills/pydantic-partial-updates/references/actions.json",
+          "sha256": "8b0520ff07939a2c88eb2882e30d86f7ff83ba26df3071568c0d731b8b6e1a70"
+        }
+      ],
+      "procedure_counts": {
+        "trace-update": 64,
+        "verify-update": 32,
+        "test-merge": 32
+      },
+      "query": "Check whether a Pydantic PATCH payload preserves an omitted field and an explicit null",
+      "observed": {
+        "inspect": [
+          "trace-update"
+        ],
+        "design": [
+          "test-merge",
+          "trace-update"
+        ],
+        "run": [
+          "trace-update",
+          "verify-update"
+        ],
+        "limited": [],
+        "all": [
+          "test-merge",
+          "trace-update",
+          "verify-update"
+        ]
+      }
+    },
+    "fastapi-router-contracts": {
+      "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md",
+      "previous_sha256": "826024d62ca247fef95efc8c0faf98a36f0ac165e181f5db5832645c217c932a",
+      "source_records": [
+        {
+          "path": "included/improved/skills/fastapi-router-contracts/SKILL.md",
+          "sha256": "5987f0e2459e1e234a0714cc1f2377663f7f7c1aec7959913b0c337003f1a394"
+        },
+        {
+          "path": "included/improved/skills/fastapi-router-contracts/references/actions.json",
+          "sha256": "0609c08f18a638e62240d53fa55e00901b5f8c9555533fcbb6fad4a382b22587"
+        }
+      ],
+      "procedure_counts": {
+        "trace-route": 64,
+        "verify-endpoint": 32,
+        "test-endpoint": 32
+      },
+      "query": "Trace a FastAPI APIRouter status code mismatch in a mounted route through the client",
+      "observed": {
+        "inspect": [
+          "trace-route"
+        ],
+        "design": [
+          "test-endpoint",
+          "trace-route"
+        ],
+        "run": [
+          "trace-route",
+          "verify-endpoint"
+        ],
+        "limited": [],
+        "all": [
+          "test-endpoint",
+          "trace-route",
+          "verify-endpoint"
+        ]
+      }
+    }
+  },
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/skill-creation/optimizing-descriptions",
+      "native_result_sha256": "869ead59e7fa7fc712c2d9be8b37e7ba8416e4503d7a6258cc87a8a2a9062127"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/specification",
+      "native_result_sha256": "4b6c6360ff0af10277d19215c389310d908bc43c1a6f966093e700610529013d"
+    }
+  ],
+  "contexts": [
+    {
+      "guide": "python-config-precedence",
+      "context": "explicit",
+      "decision": "candidate",
+      "same_guide": true
+    },
+    {
+      "guide": "python-config-precedence",
+      "context": "implicit",
+      "decision": "no_topic",
+      "same_guide": false
+    },
+    {
+      "guide": "python-config-precedence",
+      "context": "excluded",
+      "decision": "candidate",
+      "same_guide": true
+    },
+    {
+      "guide": "pydantic-partial-updates",
+      "context": "explicit",
+      "decision": "candidate",
+      "same_guide": true
+    },
+    {
+      "guide": "pydantic-partial-updates",
+      "context": "implicit",
+      "decision": "no_topic",
+      "same_guide": false
+    },
+    {
+      "guide": "pydantic-partial-updates",
+      "context": "excluded",
+      "decision": "candidate",
+      "same_guide": true
+    },
+    {
+      "guide": "fastapi-router-contracts",
+      "context": "explicit",
+      "decision": "candidate",
+      "same_guide": true
+    },
+    {
+      "guide": "fastapi-router-contracts",
+      "context": "implicit",
+      "decision": "no_topic",
+      "same_guide": false
+    },
+    {
+      "guide": "fastapi-router-contracts",
+      "context": "excluded",
+      "decision": "candidate",
+      "same_guide": true
+    }
+  ],
+  "prior_inputs": {
+    "previous": {
+      "aime25": {
+        "queries": 30,
+        "lists": 30,
+        "new_guides_first": 0,
+        "recommendations": 0
+      },
+      "aime26": {
+        "queries": 30,
+        "lists": 30,
+        "new_guides_first": 0,
+        "recommendations": 0
+      },
+      "issues": {
+        "queries": 4,
+        "lists": 4,
+        "new_guides_first": 0,
+        "recommendations": 1
+      }
+    },
+    "without_topics": {
+      "aime25": {
+        "queries": 30,
+        "lists": 30,
+        "new_guides_first": 26,
+        "recommendations": 0
+      },
+      "aime26": {
+        "queries": 30,
+        "lists": 30,
+        "new_guides_first": 26,
+        "recommendations": 2
+      },
+      "issues": {
+        "queries": 4,
+        "lists": 4,
+        "new_guides_first": 3,
+        "recommendations": 1
+      }
+    },
+    "current": {
+      "aime25": {
+        "queries": 30,
+        "lists": 30,
+        "new_guides_first": 26,
+        "recommendations": 0
+      },
+      "aime26": {
+        "queries": 30,
+        "lists": 30,
+        "new_guides_first": 26,
+        "recommendations": 0
+      },
+      "issues": {
+        "queries": 4,
+        "lists": 4,
+        "new_guides_first": 3,
+        "recommendations": 1
+      }
+    }
+  },
+  "query_order_sha256": "b6e81c26ded20bec4b28ba738a56db556967b6319a3aee5a6108570583cf6b03",
+  "launcher_sha256": "baf1abe9391cb5b4ef18d45dea19ba1f5f9659797ad9c7bb99cc73cfcb249676"
+}

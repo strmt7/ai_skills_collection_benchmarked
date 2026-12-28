@@ -61,6 +61,85 @@ def declare_actions(root: Path, manifest: dict[str, Any], name: str, rules: dict
     return root / path
 
 
+@pytest.mark.parametrize("text", ["alpha", "alpha pytorchlight", "alpha pytorch2"])
+def test_topic_mismatch_abstains_without_hiding_an_available_guide(tmp_path, library, text):
+    declare_actions(tmp_path, library, "alpha", {"$topics": ["pytorch"], "review": ["read-code"]})
+    declare_actions(tmp_path, library, "beta", {"check": ["read-code"]})
+    save(tmp_path, library)
+    listing = first_result(tmp_path, text)
+    assert listing["matches"][0]["procedures"] == ["review"]
+    strict = first_result(tmp_path, text, recommend=True)
+    assert strict["availability"] == listing["availability"]
+    assert strict["decision"] == "no_topic" and strict["matches"] == [] and not strict["more"]
+
+
+@pytest.mark.parametrize("text", ["alpha PyTorch", "alpha (ＴＯＲＣＨ)", "alpha torch.nn"])
+def test_any_topic_matches_a_whole_normalized_word(tmp_path, library, text):
+    declare_actions(tmp_path, library, "alpha", {"review": ["read-code"], "$topics": ["pytorch", "torch"]})
+    save(tmp_path, library)
+    strict = first_result(tmp_path, text, recommend=True)
+    assert strict["decision"] == "candidate" and strict["matches"][0]["procedures"] == ["review"]
+
+
+def test_topic_does_not_grant_an_action_or_promote_an_alternative(tmp_path, library):
+    declare_actions(tmp_path, library, "alpha", {"review": ["read-code"], "$topics": ["kotlin"]})
+    declare_actions(tmp_path, library, "beta", {"review": ["read-code"]})
+    save(tmp_path, library)
+    text = "alpha alpha beta"
+    assert first_result(tmp_path, text)["matches"][0]["id"] == "example-alpha"
+    assert first_result(tmp_path, text, recommend=True)["decision"] == "no_topic"
+    declare_actions(tmp_path, library, "alpha", {"review": ["read-tests"], "$topics": ["kotlin"]})
+    save(tmp_path, library)
+    assert first_result(tmp_path, text + " Kotlin", recommend=True)["decision"] == "unavailable"
+
+
+@pytest.mark.parametrize(
+    "topics",
+    [
+        None,
+        [],
+        "python",
+        ["a b"],
+        ["a"],
+        ["Python"],
+        [1],
+        ["http", "http"],
+        ["a" * 65],
+        ["sdk" + str(i) for i in range(17)],
+    ],
+)
+def test_bad_topics_rejected_by_export_and_search(topics):
+    from _overlay_inventory import check_actions
+
+    data = json.dumps({"review": ["read-code"], "$topics": topics}).encode()
+    for validate in (lookup.procedures, check_actions):
+        with pytest.raises(ValueError):
+            validate(data)
+
+
+@pytest.mark.parametrize(
+    ("name", "review", "write", "verify"),
+    [
+        ("python-config-precedence", "trace-setting", "test-precedence", "verify-setting"),
+        ("pydantic-partial-updates", "trace-update", "test-merge", "verify-update"),
+        ("fastapi-router-contracts", "trace-route", "test-endpoint", "verify-endpoint"),
+    ],
+)
+def test_python_procedure_requirements_do_not_equate_authoring_with_execution(name, review, write, verify):
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills" / name
+    raw = (root / "references/actions.json").read_bytes()
+    assert json.loads(raw)["$topics"]
+    checks = lookup.procedures(raw)
+    inspect = {"read-code", "read-tests"}
+    assert {label: set(needs) for label, needs in checks.items()} == {
+        review: inspect,
+        write: inspect | {"write-tests"},
+        verify: inspect | {"run-tests"},
+    }
+    text = (root / "SKILL.md").read_text(encoding="utf-8")
+    assert all(f"`{label}`" in text for label in checks)
+
+
 def test_existing_failure_repair_does_not_require_test_writes(tmp_path, library):
     """Check all independent combinations of the five relevant permissions."""
     actions = ("read-code", "read-tests", "edit-code", "run-tests", "write-tests")

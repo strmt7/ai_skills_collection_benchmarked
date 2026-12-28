@@ -31,7 +31,7 @@
         },
         {
           "path": "included/improved/skills/python-config-precedence/SKILL.md",
-          "sha256": "37f6d99e17a88a2e4321f8e3529a3d7fc6d0e05139fee47ed326325342a58de9",
+          "sha256": "6422948299ebafd0e33e22c2e9472e6db13022bf76ec7ac5c99b0f64928401c0",
           "scope": "Command-line overrides, single environment lookup per unmasked setting, strict UTF-8 decoding with optional signature, INI validation and source-aware errors. No agent evaluation."
         },
         {
@@ -43,6 +43,14 @@
           "path": "tests/test_python_delivery.py",
           "sha256": "24e0179eed9a282df00912b95128e336b93d72ee4cd3410fcaa531a28ec9053a",
           "scope": "Command-line overrides, single environment lookup per unmasked setting, strict UTF-8 decoding with optional signature, INI validation and source-aware errors. No agent evaluation."
+        },
+        {
+          "path": "included/improved/skills/python-config-precedence/references/actions.json",
+          "sha256": "da124699bb1ae9fb28c535f75bb3f9d6c90920ebab0c7f303b16b05bbbf741d7"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/python-procedures/observations.json",
+          "sha256": "8b6d59f263755babfd6d67abd6977649637cf5007917727590287a276f99c9a6"
         }
       ],
       "status": "complete"

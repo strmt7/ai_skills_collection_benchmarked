@@ -6477,6 +6477,7 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
+        "included/improved/skills/python-config-precedence/SKILL.md",
         "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_python_delivery.py",
@@ -6493,6 +6494,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-agents-skills-python-testing-skill-md.json",
         "included/improved/skills/pytest-split-coverage/SKILL.md",
         "tests/test_improved_skills.py",
@@ -8001,7 +8003,9 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+        "included/improved/skills/fastapi-router-contracts/SKILL.md",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -8095,6 +8099,8 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md.json",
+        "included/improved/skills/pydantic-partial-updates/SKILL.md",
         "tests/skill_sdk_replay.py"
       ]
     },
@@ -8284,7 +8290,8 @@
         "sha256": "ca36228f6dfab68eb50b1e20b644d5e1b9facb0fff8ffcad6493946b77ce9e92"
       },
       "superseded_sources": [
-        "AGENTS.md"
+        "AGENTS.md",
+        "docs/skill-improvement-method.md"
       ]
     },
     {
@@ -8944,8 +8951,13 @@
         "sha256": "51836a6c07a90f2a61a7f12182b6ac01831e62a77070634ce7ae24e7729fcf0b"
       },
       "superseded_sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "docs/installation.md",
-        "tests/test_installed_search.py"
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     },
     {
@@ -8978,9 +8990,11 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "docs/installation.md",
         "docs/skill-effectiveness.md",
         "included/improved/skills/tdd-workflow-current/NOTICE.md",
-        "included/improved/skills/tdd-workflow-current/SKILL.md"
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "tests/test_installed_search.py"
       ]
     },
     {
@@ -9021,6 +9035,7 @@
         "sha256": "676860e6e32fe09aa0bc714190f43aaff661f414624a3c3e75210e51f890d7cf"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/skill-effectiveness.md"
       ]
     },
@@ -9078,6 +9093,15 @@
         "tests/test_development_plan_report.py",
         "tools/_confirmation.py",
         "tools/check_muse_exposure.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/muse-library-functions/review.json",
+        "sha256": "c9da52561f64ac759126f646b0891ccac2d436939ab7f3efc267ea44009806d9"
+      },
+      "superseded_sources": [
+        "docs/skill-effectiveness.md"
       ]
     }
   ]

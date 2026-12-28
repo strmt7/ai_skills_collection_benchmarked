@@ -1,0 +1,6 @@
+{
+  "$topics": ["pydantic"],
+  "trace-update": ["read-code", "read-tests"],
+  "test-merge": ["read-code", "read-tests", "write-tests"],
+  "verify-update": ["read-code", "read-tests", "run-tests"]
+}

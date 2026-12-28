@@ -69,7 +69,7 @@
         },
         {
           "path": "included/improved/skills/fastapi-router-contracts/SKILL.md",
-          "sha256": "826024d62ca247fef95efc8c0faf98a36f0ac165e181f5db5832645c217c932a"
+          "sha256": "5987f0e2459e1e234a0714cc1f2377663f7f7c1aec7959913b0c337003f1a394"
         },
         {
           "path": "artifacts/research/2026-12-17/partial-update-formats/review.json",
@@ -98,6 +98,14 @@
         {
           "path": "tests/fixtures/check_book_media.py",
           "sha256": "0b44b3eb5233a8ad364375037cd99e5ec8f4e8eb2c5bf53cfa55e346c0193dbb"
+        },
+        {
+          "path": "included/improved/skills/fastapi-router-contracts/references/actions.json",
+          "sha256": "0609c08f18a638e62240d53fa55e00901b5f8c9555533fcbb6fad4a382b22587"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/python-procedures/observations.json",
+          "sha256": "8b6d59f263755babfd6d67abd6977649637cf5007917727590287a276f99c9a6"
         }
       ],
       "disposition": "Maintained UTF-8 application/json create and partial update contracts. Checked media types, byte encodings, decimal path identity, public validation errors, router isolation and stored state. Scope excludes database concurrency and model efficacy."

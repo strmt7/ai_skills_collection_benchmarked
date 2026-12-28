@@ -1,0 +1,6 @@
+{
+  "$topics": ["fastapi", "apirouter"],
+  "trace-route": ["read-code", "read-tests"],
+  "test-endpoint": ["read-code", "read-tests", "write-tests"],
+  "verify-endpoint": ["read-code", "read-tests", "run-tests"]
+}

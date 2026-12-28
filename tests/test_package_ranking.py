@@ -146,12 +146,15 @@ def test_library_accepts_complete_search_builds_only():
         (library._COMPATIBILITY_SEARCH, versions.PAGED),
         (library._VARIED_SEARCH, versions.VARIED),
         (library._ACTIONS_SEARCH, versions.ACTIONS),
-        (current, versions.RECOMMEND),
+        (library._RECOMMEND_SEARCH, versions.RECOMMEND),
+        (current, versions.TOPICS),
     ):
         files = {path: {"git_blob": "0" * 40, "sha256": digest} for path, digest in build.items()}
         assert library.verify_search_program(files) is expected
         router = library.directory([], search=expected)[library.ROUTER]
-        actions = (versions.ACTIONS, versions.RECOMMEND)
+        recommendations = (versions.RECOMMEND, versions.TOPICS)
+        actions = (versions.ACTIONS, *recommendations)
+        assert ("no_topic" in library.search_help(expected, None)) is (expected is versions.TOPICS)
         varied = (versions.VARIED, *actions)
         assert (b"--explain" in router) is (expected in (versions.OVERLAP, versions.FOCUSED, versions.PAGED, *varied))
         assert (b"--focused" in router) is (expected in (versions.FOCUSED, versions.PAGED, *varied))
@@ -159,7 +162,7 @@ def test_library_accepts_complete_search_builds_only():
         for flag in ("--varied", "--distinct"):
             assert (flag.encode() in router) is (expected in varied)
             assert (flag in library.search_help(expected, None)) is (expected in varied)
-        for flag, supported in (("--can", actions), ("--recommend", (versions.RECOMMEND,))):
+        for flag, supported in (("--can", actions), ("--recommend", recommendations)):
             assert (flag.encode() in router) is (expected in supported)
             assert (flag in library.search_help(expected, None)) is (expected in supported)
         assert (b"--details" in router) is (expected is not versions.PREVIEW)

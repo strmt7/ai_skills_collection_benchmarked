@@ -1,12 +1,13 @@
 ---
 name: python-config-precedence
 description: Resolve Python settings across command-line options, environment variables, INI files and defaults. Preserve false and zero, diagnose invalid overrides and test precedence.
+compatibility: Trace settings with access to the caller and its tests. Adding cases requires permission to write tests. Verify startup or reload behavior only with an isolated project runner.
 license: AGPL-3.0
 metadata:
   source: ZMB-UZH/omero-docker-extended
   source-commit: b7c7cfa2a057f08eb872aadae49d89f521480114
   revision-status: experimental-unbenchmarked
-  modified: "2026-12-20"
+  modified: "2026-12-28"
 ---
 
 # Resolve configuration once
@@ -15,6 +16,26 @@ Start at the public entrypoint. Trace where each setting is read and which
 value reaches the caller. Write down the existing precedence and when settings
 take effect. Match the application's configuration library and validation
 rules. Preserve a documented reload policy when moving reads out of imports.
+
+## Choose the check
+
+- **Trace a setting** (`trace-setting`). Read the entrypoint and a caller
+  test. For one option, record each source as absent, supplied or invalid,
+  then predict the value at the point of use. Check when defaults enter
+  the parser. If an omitted flag produces a concrete default, it can hide
+  an environment override before the resolver sees the inputs.
+- **Test precedence** (`test-precedence`). When you may add tests, give
+  adjacent sources different values. Remove just the winner and expect
+  the next source to take over. Repeat with an explicit false or zero.
+  Keep configuration files and environment overrides local to the test.
+- **Verify a setting** (`verify-setting`). Run the relevant project tests
+  with isolated inputs. Compare the observed caller behavior with your
+  prediction. An in-process test of the resolver alone cannot establish
+  what a new process loaded.
+
+If you can only inspect the code, give the predicted result and identify
+the missing observation. Report a newly written case as unrun until it
+executes.
 
 ## Choose a source before converting
 

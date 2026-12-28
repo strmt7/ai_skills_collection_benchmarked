@@ -69,7 +69,7 @@
         },
         {
           "path": "included/improved/skills/pydantic-partial-updates/SKILL.md",
-          "sha256": "b808e2c1b3a4e6c40478e45bed6def511f6b69c84fe6b0473252a91911bbfab8"
+          "sha256": "e072c3bd053048c12e3d9ffe78a72995ab3d3bf6bdca1ac005b6d7fcf6eb6c5a"
         },
         {
           "path": "artifacts/research/2026-12-17/partial-update-formats/review.json",
@@ -98,6 +98,14 @@
         {
           "path": "tests/fixtures/check_interval_state.py",
           "sha256": "0a86c41a1f02c8a33f04018880c994017b8c5cdbc4e6bd5c5a6de9206a6106b7"
+        },
+        {
+          "path": "included/improved/skills/pydantic-partial-updates/references/actions.json",
+          "sha256": "8b0520ff07939a2c88eb2882e30d86f7ff83ba26df3071568c0d731b8b6e1a70"
+        },
+        {
+          "path": "artifacts/research/2026-12-28/python-procedures/observations.json",
+          "sha256": "8b6d59f263755babfd6d67abd6977649637cf5007917727590287a276f99c9a6"
         }
       ],
       "disposition": "Maintained complete and partial interval readers with duplicate detection, frozen scalar snapshots and validated replacement. Sparse replacements distinguish an omitted static default from an explicit reset, preserve field presence during selection and skip unchanged writes. SQLite updates check the expected revision at read and write. Coverage includes an interleaved second connection and rollback. Other databases and model efficacy remain untested."

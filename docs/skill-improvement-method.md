@@ -17,6 +17,29 @@ ordinary development may continue in a separately identified revision. Preserve
 the earlier bytes and outcomes instead of making the entire catalog wait for
 one runner or model-access dependency.
 
+## Declare procedures for limited access
+
+When a maintained guide has separable steps, record the minimum actions
+for each in `references/actions.json`. Use the [installed
+action vocabulary](installation.md#choose-a-procedure-before-acting).
+Name the steps in the guide, explain where each stops and state what
+evidence the agent can report. Requiring execution for an inspection
+or implying permission to edit from permission to run both mislead users.
+
+For a technology-specific guide you can add `"$topics"` beside the
+procedure names. See the [Pydantic example](../included/improved/skills/pydantic-partial-updates/references/actions.json).
+Use one to sixteen distinct normalized words, each 2–64 characters.
+Choose real product or library names from the supported environment.
+Avoid generic task words, benchmark phrases and exception lists.
+An ordinary list uses only action availability. A recommendation also
+needs one of these words in the task after the normal search tokenizer
+applies Unicode normalization, case folding and stop-word removal.
+
+Declare each new file explicitly in the package manifest before refreshing
+its hashes. Verify the installed command with a relevant request, nearby
+unrelated requests and incomplete permissions. Include cases where the
+technology is implicit. Preserve earlier package and study identities.
+
 ## Record individual skill reviews
 
 The [base ledger](../data/improvement_ledger.json) tracks source identities and

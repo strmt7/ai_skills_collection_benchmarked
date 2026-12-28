@@ -960,13 +960,14 @@
       "original_path": "included/improved/skills/python-config-precedence/provenance/original-SKILL.md",
       "original_raw_sha256": "a7365901325753daf319c138cb192904e0b6f03a38f6617f62530955dce35220",
       "overlay_path": "included/improved/skills/python-config-precedence",
-      "overlay_sha256": "37f6d99e17a88a2e4321f8e3529a3d7fc6d0e05139fee47ed326325342a58de9",
+      "overlay_sha256": "6422948299ebafd0e33e22c2e9472e6db13022bf76ec7ac5c99b0f64928401c0",
       "package_file_sha256": {
         "LICENSE": "4b39b53a4c5d402a2268907a0e9c08cebd3b64b24f7a022ec8f08ae295b335ce",
-        "SKILL.md": "37f6d99e17a88a2e4321f8e3529a3d7fc6d0e05139fee47ed326325342a58de9",
+        "SKILL.md": "6422948299ebafd0e33e22c2e9472e6db13022bf76ec7ac5c99b0f64928401c0",
         "examples/settings.py": "d534f6429392ec608fcacb6dcf933e0f9ea791673c4ad1209f85cd2db5840903",
         "provenance/original-SKILL.md": "a7365901325753daf319c138cb192904e0b6f03a38f6617f62530955dce35220",
-        "provenance/original-openai.yaml": "5e7c1057a497b396d2446ee95931e3cc4f66610a5b37923cf9044b8819984e66"
+        "provenance/original-openai.yaml": "5e7c1057a497b396d2446ee95931e3cc4f66610a5b37923cf9044b8819984e66",
+        "references/actions.json": "da124699bb1ae9fb28c535f75bb3f9d6c90920ebab0c7f303b16b05bbbf741d7"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "zmb-uzh-omero-docker-extended-agents-skills-python-patterns-skill-md",
@@ -981,12 +982,13 @@
       "original_path": "included/improved/skills/fastapi-router-contracts/provenance/original-SKILL.md",
       "original_raw_sha256": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742",
       "overlay_path": "included/improved/skills/fastapi-router-contracts",
-      "overlay_sha256": "826024d62ca247fef95efc8c0faf98a36f0ac165e181f5db5832645c217c932a",
+      "overlay_sha256": "5987f0e2459e1e234a0714cc1f2377663f7f7c1aec7959913b0c337003f1a394",
       "package_file_sha256": {
         "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-        "SKILL.md": "826024d62ca247fef95efc8c0faf98a36f0ac165e181f5db5832645c217c932a",
+        "SKILL.md": "5987f0e2459e1e234a0714cc1f2377663f7f7c1aec7959913b0c337003f1a394",
         "examples/books.py": "f4ef5d7f5649606653d7eca7f61d5645a32ff7cd56fc28470c583377465d6168",
-        "provenance/original-SKILL.md": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742"
+        "provenance/original-SKILL.md": "72b0082798998090cd673f39dd94799d9aec73638511122e9180ab1fbc1a9742",
+        "references/actions.json": "0609c08f18a638e62240d53fa55e00901b5f8c9555533fcbb6fad4a382b22587"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-fastapi-router-py-skill-md",
@@ -1001,12 +1003,13 @@
       "original_path": "included/improved/skills/pydantic-partial-updates/provenance/original-SKILL.md",
       "original_raw_sha256": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043",
       "overlay_path": "included/improved/skills/pydantic-partial-updates",
-      "overlay_sha256": "b808e2c1b3a4e6c40478e45bed6def511f6b69c84fe6b0473252a91911bbfab8",
+      "overlay_sha256": "e072c3bd053048c12e3d9ffe78a72995ab3d3bf6bdca1ac005b6d7fcf6eb6c5a",
       "package_file_sha256": {
         "LICENSE": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
-        "SKILL.md": "b808e2c1b3a4e6c40478e45bed6def511f6b69c84fe6b0473252a91911bbfab8",
+        "SKILL.md": "e072c3bd053048c12e3d9ffe78a72995ab3d3bf6bdca1ac005b6d7fcf6eb6c5a",
         "examples/bounds.py": "7a8cadbbf56eb36c66061706e94219a5b03be9b7e20ea028fc721d8929a5f771",
-        "provenance/original-SKILL.md": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043"
+        "provenance/original-SKILL.md": "6509f16f612918ae118e36fb7bbbca7326037248300760f4c0f97daa34af8043",
+        "references/actions.json": "8b0520ff07939a2c88eb2882e30d86f7ff83ba26df3071568c0d731b8b6e1a70"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "microsoft-skills-github-plugins-azure-sdk-python-skills-pydantic-models-py-skill-md",
