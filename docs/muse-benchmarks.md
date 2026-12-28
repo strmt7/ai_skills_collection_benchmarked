@@ -451,7 +451,10 @@ request** using [the coverage checker](../tools/_confirmation.py).
    only an ID and a copy appeared first in another family. This check
    cannot recover a missing prompt from an ID absent from the source
    files. Keep the reservation ledger current across batches and review
-   overlap beyond exact matches before collecting data.
+   overlap beyond exact matches before collecting data. Add
+   `--review-overlap --json` to [locate related prompts](../artifacts/research/2026-12-28/publisher-overlap/README.md)
+   by draft and row position. Exact exclusions still apply. Keep these
+   private positions out of public results.
 4. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
    checker. Verify the registration in published history before inference.
    The digest is independent of scores and reporting order.

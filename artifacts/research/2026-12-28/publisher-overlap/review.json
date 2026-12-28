@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "31c5eea1f4d89b03d3969352724564c0eb4ecea8",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/publisher-overlap/README.md",
+      "sha256": "17436ba2f488d93cb4260cdeb1d88d03f6a3beae952df6ae3502f64acfbdca2e"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/publisher-overlap/inventory.json",
+      "sha256": "dce70ab2d352f2fdce53ec884194378e1d2c875c491362d0f65acbcf9ff731e7"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/publisher-overlap/sensitivity.json",
+      "sha256": "ef7fa10b57687755264c9b3e46de748d3937a24e09e28df864e6392cc1f32e6c"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "66b76ce49a08861041acc3082658b6005984e5534a4d37f5688c93d0dae98e23"
+    },
+    {
+      "path": "tests/test_report_muse_population.py",
+      "sha256": "1daa6adc067b39514bce5a3d4f803a21cfa1e5fad88592f75522cae6de1dca27"
+    },
+    {
+      "path": "tools/_publisher_overlap.py",
+      "sha256": "c3175f5a45ef75dbe32ff584dcdfb761e880a49ee88084dc7cd7423c3f938929"
+    },
+    {
+      "path": "tools/report_muse_population.py",
+      "sha256": "cd43cc5551ad96a3371c1885b034b2c3e741f42ff9b5bfb83dfe2bf5b63fb15d"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Advisory lexical review of publisher inputs and unscored draft groups. No changes to enrollment, grading or exact exclusions.",
+  "artifacts": {
+    "inventory.json": "dce70ab2d352f2fdce53ec884194378e1d2c875c491362d0f65acbcf9ff731e7",
+    "sensitivity.json": "ef7fa10b57687755264c9b3e46de748d3937a24e09e28df864e6392cc1f32e6c"
+  },
+  "checks": [
+    "Verified the default inventory was unchanged on all 4,292 source rows. Tested normalization, short prompts, exact matches, transitive links across families, ordering and draft positions. Compared all 780 pairs of a separate synthetic corpus with direct set operations.",
+    "Considered all 9,199,905 screenable pairs independently of the postings index. Checked 1,457,861 size-compatible pairs by direct intersection. Compared all draft flags and group links on six unscored manifests in both source orders. Repeated the comparison at seven thresholds for aggregate sensitivity only.",
+    "Used the CLI with six temporary drafts totaling 4,130 pairs. Compared all review entries and groups on the same extracted inputs across Windows Python 3.11 through 3.14 and Linux. The Unicode version label varied as expected.",
+    "Ran 331 affected tests on each of Windows and Linux. Verified compilation, formatting, lint and type checks for the changed Python files, with type targets covering Python 3.11 through 3.14 on both platforms."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://aclanthology.org/2025.eval4nlp-1.3/",
+      "native_result_sha256": "2dab61592a3de55916bb3f5a793e2983ebedb2ce897306ad69439a4707c9fa89"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2107.06499",
+      "native_result_sha256": "ef653bb2226b4392bb560f89413a15a2f3e11cb786ef50bb0e528f887c3fa037"
+    }
+  ]
+}

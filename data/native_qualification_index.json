@@ -6098,17 +6098,33 @@
       ]
     },
     {
-      "id": "publisher-reservations",
+      "id": "publisher-overlap",
       "review": {
-        "path": "artifacts/research/2026-12-28/publisher-reservations/review.json",
-        "sha256": "f3ba628c5efc00eae9735db6a5af8ce492315982fdfac25382946bed8d930def"
+        "path": "artifacts/research/2026-12-28/publisher-overlap/review.json",
+        "sha256": "8a95f0de179799f08761358e684c96c805dde756016928d99a5dc82eac971cbf"
       },
       "sources": [
+        "artifacts/research/2026-12-28/publisher-overlap/README.md",
+        "artifacts/research/2026-12-28/publisher-overlap/inventory.json",
+        "artifacts/research/2026-12-28/publisher-overlap/sensitivity.json",
         "docs/muse-benchmarks.md",
         "tests/test_report_muse_population.py",
+        "tools/_publisher_overlap.py",
         "tools/report_muse_population.py"
+      ]
+    },
+    {
+      "id": "library-block-design",
+      "review": {
+        "path": "artifacts/research/2026-12-28/library-block-design/review.json",
+        "sha256": "77c2ba155bbea3b8bb0d6efbd9ea7cbe425b6544677c6cf4e8bdd037cb45d600"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/library-block-design/README.md",
+        "artifacts/research/2026-12-28/library-block-design/schedule.json",
+        "artifacts/research/2026-12-28/library-block-design/verify.py"
       ]
     }
   ],
-  "history_sha256": "33c078359f4a15d24af90a789ac9c77921ff4da2da15ac6992ca77a5aa4002d7"
+  "history_sha256": "dc79dca12e20b498de93f3095b9daa3ba10ae8c8ea8b13e98870b9edf763fd56"
 }

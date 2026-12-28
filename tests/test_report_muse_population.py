@@ -275,3 +275,110 @@ def test_cli_plain_summary_does_not_claim_confirmation(frames, monkeypatch, tmp_
     assert "At most 2 distinct inputs" in text
     assert "1 proposed" in text and "No grading or confirmation credit" in text
     assert str(path) not in text
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_review_tracks_cross_family_links_including_an_unselected_bridge(monkeypatch, reverse):
+    # 18 distinct windows per row. Each step retains 16 of 20 in the union.
+    base = [f"private{i}" for i in range(22)]
+    bridge = ["start", "here", *base[2:]]
+    endpoint = [*bridge[:-2], "finish", "there"]
+    rows = [
+        ("bbh", "reserved", " ".join(base)),
+        ("gsm8k", "bridge", " ".join(bridge)),
+        ("bbh", "endpoint", " ".join(endpoint)),
+        ("gsm8k", "short", " ".join(base[:13])),
+        ("gsm8k", "unrelated", " ".join(f"other{i}" for i in range(14))),
+    ]
+    monkeypatch.setattr(audit, "development_content", lambda: {})
+    monkeypatch.setattr(audit, "reserved_ids", lambda records: {audit.publisher_digest("bbh", "reserved")})
+    first = manifest(*rows[4])
+    first["pairs"].extend(manifest(*rows[3])["pairs"])
+    second = manifest(*rows[2], "another plan")
+    drafts = [first, second]
+    if reverse:
+        rows.reverse()
+    result = audit.summarize(iter(rows), iter(drafts), review_overlap=True)
+    overlap = result.pop("overlap")
+    assert result == audit.summarize(rows, drafts)
+    assert overlap["screened_rows"] == 4 and overlap["too_short"] == 1
+    assert overlap["linked_pairs"] == 2 and overlap["linked_rows"] == 3
+    assert overlap["groups"] == 1 and overlap["largest_group"] == 3
+    assert overlap["direct_candidates"] == 1 and overlap["candidates_in_exposed_groups"] == 2
+    assert overlap["draft_review"] == [
+        {"manifest": 1, "pair": 2, "reason": "too_short"},
+        {"manifest": 2, "pair": 1, "reason": "indirect", "group": 1},
+    ]
+    excluded_position, bridge_position, endpoint_position = (5, 4, 3) if reverse else (1, 2, 3)
+    assert overlap["draft_groups"] == [
+        {
+            "group": 1,
+            "rows": sorted([excluded_position, bridge_position, endpoint_position]),
+            "excluded_rows": [excluded_position],
+            "links": [[3, 4], [4, 5]] if reverse else [[1, 2], [2, 3]],
+        }
+    ]
+    direct = manifest("gsm8k", "bridge", " ".join(bridge))
+    assert audit.summarize(rows, [direct], review_overlap=True)["overlap"]["draft_review"] == [
+        {"manifest": 1, "pair": 1, "reason": "direct", "group": 1}
+    ]
+    assert audit.summarize(rows, review_overlap=True)["overlap"]["draft_groups"] == []
+    assert "private" not in str(overlap)
+    assert all(value not in str(overlap) for value in second["pairs"][0].values())
+
+
+def test_review_normalizes_for_matching_only_and_counts_distinct_windows(frames):
+    prompt = " ".join(f"b{i}" for i in range(14))
+    first = ("bbh", "first", prompt)
+    second = ("bbh", "second", prompt.replace("b", "Ｂ"))
+    rows = [*frames, first, second, ("gsm8k", "repeats", "token " * 90)]
+    drafts = [manifest(*first), manifest(*second, "another plan")]
+    result = audit.summarize(rows, drafts, review_overlap=True)
+    assert result["preflight"]["pairs"] == 2
+    review = result["overlap"]
+    assert review["screened_rows"] == 2 and review["too_short"] == 5
+    assert review["linked_pairs"] == review["groups"] == 1
+    assert review["direct_candidates"] == review["candidates_in_exposed_groups"] == 0
+    assert review["draft_groups"] == [{"group": 1, "rows": [5, 6], "excluded_rows": [], "links": [[5, 6]]}]
+    assert review["draft_review"] == [{"manifest": i, "pair": 1, "reason": "related", "group": 1} for i in (1, 2)]
+
+
+def test_overlap_cli_preserves_exact_errors_and_private_inputs(frames, monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(audit, "population", lambda args: iter(frames))
+    args = [
+        arg for option in ("evalplus", "reasoning", "ifeval", "bigcodebench") for arg in ("--" + option, str(tmp_path))
+    ]
+    path = tmp_path / "confidential"
+    path.write_text(json.dumps(manifest("gsm8k", "1", "one")))
+    args.extend(["--review-overlap", "--manifest", str(path)])
+    assert audit.main(args) == 0
+    text = capsys.readouterr().out
+    assert "0 linked pairs" in text and "4 too short" in text and str(path) not in text
+    assert audit.main([*args, "--json"]) == 0
+    review = json.loads(capsys.readouterr().out)["overlap"]
+    assert review["groups"] == review["largest_group"] == 0
+    assert review["draft_review"] == [{"manifest": 1, "pair": 1, "reason": "too_short"}]
+    path.write_text(json.dumps(manifest("gsm8k", "0", "example")))
+    assert audit.main([*args, "--json"]) == 1
+    assert json.loads(capsys.readouterr().out) == {"ok": False}
+
+
+def test_index_matches_exhaustive_set_comparison_on_repeated_and_unequal_windows(monkeypatch):
+    monkeypatch.setattr(audit, "development_content", lambda: {})
+    monkeypatch.setattr(audit, "reserved_ids", lambda records: set())
+    base = [f"word{i}" for i in range(24)]
+    series = [base[:end] + base[:repeat] for end in range(17, 25) for repeat in (0, 1, 5, 6, 12)]
+    rows = [("bbh", str(i), " ".join(seq)) for i, seq in enumerate(series)]
+    windows = [set(zip(seq, seq[1:], seq[2:], seq[3:], seq[4:], strict=False)) for seq in series]
+    expected = {
+        (i + 1, j + 1)
+        for i, left in enumerate(windows)
+        for j, right in enumerate(windows)
+        if i < j and len(left & right) / len(left | right) >= 0.8
+    }
+    draft = manifest(*rows[0])
+    draft["pairs"] = [manifest(*row)["pairs"][0] for row in rows]
+    review = audit.summarize(rows, [draft], review_overlap=True)["overlap"]
+    actual = {tuple(link) for group in review["draft_groups"] for link in group["links"]}
+    assert 0 < len(expected) < len(rows) * (len(rows) - 1) // 2
+    assert actual == expected and review["linked_pairs"] == len(expected)

@@ -9514,6 +9514,17 @@
         "docs/development-status.md",
         "docs/installation.md"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/publisher-reservations/review.json",
+        "sha256": "f3ba628c5efc00eae9735db6a5af8ce492315982fdfac25382946bed8d930def"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md",
+        "tests/test_report_muse_population.py",
+        "tools/report_muse_population.py"
+      ]
     }
   ]
 }

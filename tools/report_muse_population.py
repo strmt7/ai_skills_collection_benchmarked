@@ -15,6 +15,7 @@ import muse_ifeval as writing
 import muse_reasoning as reasoning
 from _confirmation import ENROLLMENT_INPUTS, development_content, enrollment_digest, publisher_digest, reserved_ids
 from _muse_pair import encode, pinned, sha256
+from _publisher_overlap import OverlapIndex
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
@@ -75,12 +76,14 @@ def sources() -> dict[str, str]:
     }
 
 
-def _preflight(manifests: Iterable[object], remaining: dict[str, tuple[str, str]]) -> dict[str, int]:
+def _preflight(
+    manifests: Iterable[object], remaining: dict[str, tuple[str, str]], overlap: OverlapIndex | None
+) -> dict[str, int]:
     """Validate all proposed comparisons together, before enrollment or inference."""
     pins = sources()
     plans: set[str] = set()
     seen: set[str] = set()
-    for study in manifests:
+    for index, study in enumerate(manifests, 1):
         if not isinstance(study, dict) or set(study) != {"benchmark", "pairs", *ENROLLMENT_INPUTS}:
             raise ValueError("Expected an unscored manifest")
         enrollment_digest(study)
@@ -89,18 +92,21 @@ def _preflight(manifests: Iterable[object], remaining: dict[str, tuple[str, str]
         if plan in plans or study["source_sha256"] != pins.get(family):
             raise ValueError("Repeated plan or wrong publisher source")
         plans.add(plan)
-        for pair in study["pairs"]:
+        for position, pair in enumerate(study["pairs"], 1):
             if set(pair) != {"publisher_id_sha256", "task_sha256"}:
                 raise ValueError("Expected an unscored pair")
             content = pair["task_sha256"]
             if remaining.get(pair["publisher_id_sha256"]) != (family, content) or content in seen:
                 raise ValueError("Unmatched or repeated publisher input")
             seen.add(content)
+            if overlap is not None:
+                overlap.draft(index, position, pair["publisher_id_sha256"])
     return {"manifests": len(plans), "pairs": len(seen)}
 
 
-def summarize(rows: Iterable[Row], manifests: Iterable[object] = ()) -> dict[str, Any]:
+def summarize(rows: Iterable[Row], manifests: Iterable[object] = (), *, review_overlap: bool = False) -> dict[str, Any]:
     """Count ID exclusions first, then match exact content against every development family."""
+    overlap = OverlapIndex() if review_overlap else None
     known = development_content()
     reserved = reserved_ids(known)
     excluded = {digest for group in known.values() for digest in group.values()}
@@ -112,6 +118,8 @@ def summarize(rows: Iterable[Row], manifests: Iterable[object] = ()) -> dict[str
         if identity in observed or not isinstance(prompt, str) or not prompt.strip():
             raise ValueError("Invalid or repeated publisher task")
         observed.add(identity)
+        if overlap is not None:
+            overlap.add(identity, prompt)
         content = sha256(prompt.encode())
         original = known.get(family, {}).get(key)
         if original is not None and original != content:
@@ -141,15 +149,18 @@ def summarize(rows: Iterable[Row], manifests: Iterable[object] = ()) -> dict[str
     for family, content in remaining.values():
         bucket = "unshared_rows" if frequencies[content] == 1 else "repeated_content"
         families[family][bucket] += 1
-    return {
+    result: dict[str, Any] = {
         "scope": "publisher_inventory_only",
-        "preflight": _preflight(manifests, remaining),
+        "preflight": _preflight(manifests, remaining, overlap),
         "source_sha256": sources(),
         "families": families,
         "rows": len(observed),
         "available_distinct_upper_bound": len(frequencies),
         "unshared_rows": sum(n == 1 for n in frequencies.values()),
     }
+    if overlap is not None:
+        result["overlap"] = overlap.report(remaining.keys())
+    return result
 
 
 def read_draft(path: Path) -> object:
@@ -177,6 +188,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=[],
         help="Unscored draft. Repeat for all plans in the proposed batch.",
     )
+    parser.add_argument(
+        "--review-overlap",
+        action="store_true",
+        help="Flag similar prompts for manual review. Add --json for one-based draft positions.",
+    )
     parser.add_argument("--json", action="store_true")
     return parser
 
@@ -184,7 +200,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        result = summarize(population(args), (read_draft(path) for path in args.manifest))
+        drafts = (read_draft(path) for path in args.manifest)
+        result = summarize(population(args), drafts, review_overlap=args.review_overlap)
     except REPORT_ERRORS:
         print(
             '{"ok":false}'
@@ -201,6 +218,12 @@ def main(argv: list[str] | None = None) -> int:
         checked = result["preflight"]
         if checked["manifests"]:
             print(f"Checked {checked['pairs']} proposed pairs across {checked['manifests']} draft manifests.")
+        if args.review_overlap:
+            review = result["overlap"]
+            print(
+                f"Overlap review found {review['linked_pairs']} linked pairs and {review['too_short']} too short "
+                f"to screen. Review {len(review['draft_review'])} draft positions with --json."
+            )
         print("No grading or confirmation credit. Related tasks still need review.")
     return 0
 

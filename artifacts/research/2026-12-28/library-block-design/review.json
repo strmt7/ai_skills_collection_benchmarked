@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "31c5eea1f4d89b03d3969352724564c0eb4ecea8",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/library-block-design/README.md",
+      "sha256": "b9cfb08e6fca0a2a5bc7cfae694ec4dd2e35f84700a07a8905bf27efada5ba3f"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/library-block-design/schedule.json",
+      "sha256": "4064017beef58240a50fcaa52ee4dd4090cb7c0ebb68e7704cf2db3702f504af"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/library-block-design/verify.py",
+      "sha256": "95e9084ddc4b9cf401498126a9494b4eb4b960a252e042d18c062d6abe68457c"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Timing and assignment rehearsal only. No response was reused for grading.",
+  "artifacts": {
+    "schedule.json": "4064017beef58240a50fcaa52ee4dd4090cb7c0ebb68e7704cf2db3702f504af"
+  },
+  "checks": [
+    "Rebuilt all 64 original request bodies using the installed guide and verified prompts. Reconciled each with the independent reconstruction and frozen request. Checked each body appears twice, once in each order. Froze the assignment before summing elapsed times.",
+    "Verified every library group and leading condition at every position, and all 12 transitions between different task types twice per period within windows. Checked seven negative cases including unbalanced positions, transitions and changed conditions.",
+    "Replayed the schedule on Windows Python 3.11 through 3.14 and Linux. Checked formatting, lint and types. Ran 134 affected tests on both Windows and Linux."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://online.stat.psu.edu/stat509/Lesson12",
+      "native_result_sha256": "7152f910f13fab3d73366a8c6fe1dda9ceeeb3010193d4041f73365f1a691c62"
+    }
+  ],
+  "ordered_body_digests_sha256": "9e6c64e3b688f394dc02b3e2966d3d3ebfd048bc5766eaa049f0733332eaa270"
+}
