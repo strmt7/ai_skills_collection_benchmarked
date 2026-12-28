@@ -7,6 +7,7 @@ import json
 import subprocess
 from pathlib import Path
 
+import _bigcodebench as libraries
 import muse_aime as math
 import muse_evalplus as coding
 import muse_ifeval as writing
@@ -17,6 +18,7 @@ from _trial_report_cli import REPORT_ERRORS, ReportParser
 
 # Each digest covers the ordered [condition, SHA-256(user text)] rows from the frozen requests.
 EXPECTED = {
+    "bigcodebench": "3a14812ba026fc8e8737a4fbb47302b0796265f90029503ff466138c81947ead",
     "python-transfer": "b9e9addd67fa30e9c3457042be158fed79bd836d81622e39718cbb0d2d77eb37",
     "python": "48f35f88e1111d99640ea11c16b87b5d72e6bad59b801b2b0115b6eef9e1dc83",
     "reasoning": "8c4402bc5e3936a74ffbdd657b9e7e89f68b0f237d6dae4c1544d6ec807a45ef",
@@ -31,6 +33,13 @@ PYTHON_SOURCE = "9eed3a7defd688f8933a85a76fde53b3845ce9a7"
 def inputs(study: str, assets: Path) -> tuple[list[tuple[str, bool]], bytes]:
     """Reconstruct messages and check the same rows against the development inventory."""
     reserved = development_tasks()
+    if study == "bigcodebench":
+        library_prompts = libraries.prompts(assets / libraries.DATASET)
+        if list(library_prompts) != reserved["bigcodebench"]:
+            raise ValueError("Unexpected library tasks")
+        return [
+            (coding.PREFIX + value, i % 4 in (1, 2)) for i, value in enumerate(library_prompts.values())
+        ], coding.installed_guide()
     if study in ("python", "python-transfer"):
         followup = study == "python-transfer"
         guide = (

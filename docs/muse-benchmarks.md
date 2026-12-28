@@ -362,9 +362,9 @@ Keep development observations in the skill's review history. Use them
 to propose a general change, state what could go wrong and test that
 mechanism independently. Use a fresh population for the next comparison.
 Once a result informs an edit, its tasks cannot confirm that edit.
-The checker excludes **343 reserved IDs** at registration and again
+The checker excludes **375 reserved IDs** at registration and again
 during final review. The [development inventory](../data/muse_development_tasks.json)
-covers 314 tasks with [exact source fingerprints](../data/muse_development_content.json).
+covers 346 tasks with [exact source fingerprints](../data/muse_development_content.json).
 Three earlier allocations add 29 ID exclusions, including aliases. These
 counts measure different things. See the [source records and ID conventions](../artifacts/research/2026-12-27/muse-exposure/README.md).
 
@@ -374,19 +374,22 @@ before adding formatting instructions. Use `prompt` for HumanEval+,
 MBPP+ and IFEval, `question` for GSM8K, `input` for BBH, `problem` for
 AIME and `problem_statement` for SWE-bench. TestEval supplies the
 program under test (`python_solution`). SkillsBench uses the complete
-original `task.md` file. Keep the original ID across variants. Review
+original `task.md` file. BigCodeBench uses `complete_prompt`. Keep the
+original ID across variants. Review
 aliases, paraphrases, translations and shared code separately.
 
 To reproduce the inventory offline, use Python with PyArrow. Supply
-directories for the first five inputs. The last three arguments are the
+directories for the first five inputs. The last four arguments are the
 pinned SWE-bench Multilingual Parquet file, [TestEval dataset](https://github.com/LLM4SoftwareTesting/TestEval/blob/6f67dee71de6ccda1767b8c219a93f4ae0a7ce90/data/leetcode-py.jsonl)
-and [SkillsBench task file](https://github.com/benchflow-ai/skillsbench/blob/f860ecf02ef53412a030f8661c83d644b739ff01/tasks/dialogue-parser/task.md).
+[SkillsBench task file](https://github.com/benchflow-ai/skillsbench/blob/f860ecf02ef53412a030f8661c83d644b739ff01/tasks/dialogue-parser/task.md)
+and [BigCodeBench Full Parquet file](../artifacts/research/2026-12-28/muse-library-functions/README.md).
 Use the original bytes. Keep development data outside the checkout.
 
 ```powershell
 python tools/check_muse_exposure.py --check --json --evalplus $evalplus `
   --reasoning $reasoning --ifeval $ifeval --aime25 $aime25 --aime26 $aime26 `
-  --parquet $parquet --testeval $testeval --skillsbench $skillsbench
+  --parquet $parquet --testeval $testeval --skillsbench $skillsbench `
+  --bigcodebench $bigcodebench
 ```
 
 For a new development allocation, update its ID inventory and recheck

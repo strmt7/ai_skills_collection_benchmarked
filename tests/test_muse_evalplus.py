@@ -263,11 +263,19 @@ def test_installed_transfer_cannot_use_another_source_or_silently_switch_to_pilo
         data = (folder / f"{row['position']:03}.request.json").read_bytes()
         assert b"private reference" not in data and b"old " not in data
         assert (GUIDE in data) == (row["condition"] == "collection")
-    plan["scope"] = "public_exposed_development"
-    raw = m.encode(plan)
-    (folder / "plan.json").write_bytes(raw)
-    with pytest.raises(ValueError):
-        m.verify_plan(tmp_path, folder, m.sha256(raw))
+    monkeypatch.setattr(m, "historical_guide", lambda _: pytest.fail("unexpected historical lookup"))
+    monkeypatch.setattr(m, "installed_guide", lambda: pytest.fail("unexpected package assembly"))
+    for patch in (
+        {"scope": "public_exposed_development"},
+        {"scope": "unknown"},
+        {"evaluator_memory_bytes": 1},
+        {"manifest_sha256": "0" * 64},
+        {"source": SOURCE},
+    ):
+        raw = m.encode({**plan, **patch})
+        (folder / "plan.json").write_bytes(raw)
+        with pytest.raises(ValueError):
+            m.verify_plan(tmp_path, folder, m.sha256(raw))
 
 
 @pytest.mark.parametrize("change", ["previous", "repeat", "substitution"])

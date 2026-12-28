@@ -175,7 +175,8 @@ def test_exposed_tasks_cannot_be_enrolled_under_another_suite(receipts: Path, or
 
 def test_development_inventory_binds_the_original_split() -> None:
     groups = confirmation.development_tasks()
-    assert sum(map(len, groups.values())) == 314
+    assert sum(map(len, groups.values())) == 346
+    assert len(groups["bigcodebench"]) == 32
     assert groups["skillsbench"] == ["dialogue-parser"]
     assert len(groups["testeval"]) == 25
     assert len(groups["humaneval"]) == len(groups["mbpp"]) == 24
@@ -437,7 +438,8 @@ def test_summary_requirements_are_independent_of_the_source_plan(plan: dict[str,
 
 
 @pytest.mark.parametrize(
-    "origin", ["aime", "bbh", "gsm8k", "humaneval", "ifeval", "mbpp", "swe-bench", "testeval", "skillsbench"]
+    "origin",
+    ["aime", "bbh", "gsm8k", "humaneval", "ifeval", "mbpp", "swe-bench", "testeval", "skillsbench", "bigcodebench"],
 )
 def test_development_prompt_cannot_be_relabelled(receipts: Path, origin: str) -> None:
     content = json.loads(confirmation.CONTENT.read_bytes())
@@ -452,7 +454,7 @@ def test_content_exclusion_checks_inventory_without_results(
     receipts: Path, monkeypatch: pytest.MonkeyPatch, change: str
 ) -> None:
     content = json.loads(confirmation.CONTENT.read_bytes())
-    assert sum(map(len, content.values())) == 314
+    assert sum(map(len, content.values())) == 346
     assert len(content["humaneval"]) == len(content["mbpp"]) == 24
     if change == "missing":
         del content["bbh"]
@@ -474,8 +476,8 @@ def test_content_exclusion_checks_inventory_without_results(
 
 def test_metadata_reservations_do_not_claim_prompt_coverage() -> None:
     reserved, content = confirmation._exposure()
-    assert len(reserved) == 343
-    assert len(content) == 314
+    assert len(reserved) == 375
+    assert len(content) == 346
     sources = json.loads(confirmation.ENGINEERING.read_bytes())["tasks"]
     assert sum(row["partition"] == "development" for row in sources) == 12
     assert sum(row["partition"] == "holdout" for row in sources) == 11

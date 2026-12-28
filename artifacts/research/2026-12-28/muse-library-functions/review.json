@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "b35ba5bb437690e2a63ae96da92917b6fddcc5db",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-27/muse-exposure/README.md",
+      "sha256": "d2bcc26b95c2df9b8098bf078a91509729cfb4b3cd86cdad1ad1cf2fb021e2f8"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/muse-library-functions/README.md",
+      "sha256": "52174bab14f044ad414a1e8881a9012d1a6f536a79682e88e04891db719cc29b"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-library-functions/README.md",
+      "sha256": "7e5ced6c9dd5b3ee132af315f8d7f58906c11687e07abe2890dd17433db02bd3"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-library-functions/wheels.json",
+      "sha256": "73c256d79b591e557d724e9c325fd66a4da5cc7d2185c963379d006c859ddcf2"
+    },
+    {
+      "path": "data/muse_development_content.json",
+      "sha256": "86623c023d0969625a862840b7073de1a9d2efa90a369007bf381ef5471df6c9"
+    },
+    {
+      "path": "data/muse_development_tasks.json",
+      "sha256": "538ac41eacb785274f32012d1d84ea3778e97e393414e9cc9369997cfae2358e"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "8585ee5c787ed104c51e1469b08432f08c5653fd0b3fad64933ce023a98257d5"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "71e87ea571bf92f247f44dba8cbf8fb9946ef50633869d29cffcf5f1f6cccdb5"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "1be2f332c0ca3018d69d744c91fad1dc346df2d8ac549ababcfd34d1df463e59"
+    },
+    {
+      "path": "docs/skill-effectiveness.md",
+      "sha256": "dd63124f9769ad82640c110f6863b5d7dbc76e97e3b77fea5f02aaf2c0dd7c8d"
+    },
+    {
+      "path": "tests/test_check_muse_exposure.py",
+      "sha256": "9dde7c62d957e19c29d49682772d7d57a7948b16258f7d797cf7acaed73508d8"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "ce0524f64b2e485d05c4b668457a21e035313d222bf903aa0d1109f0f80ac695"
+    },
+    {
+      "path": "tests/test_muse_bigcodebench.py",
+      "sha256": "06ccfa4bc1a7916f6efbd3dfaa8c50e0e1206d4565dc5191c0afbd3b1e862bfe"
+    },
+    {
+      "path": "tools/_bigcodebench.py",
+      "sha256": "b69cd7ee557d1810e89d764d1ade560d45bbf7571efe74d0f69f061300ba3860"
+    },
+    {
+      "path": "tools/_bigcodebench_runtime.py",
+      "sha256": "9d04bac1f3a38e311e420b8fc591524f130b21a29dcb1e639cd5545e7b467dc7"
+    },
+    {
+      "path": "tools/_bigcodebench_worker.py",
+      "sha256": "75d040c5e950d0e49e50939725badbcca0e474700c051ba1b297b5b77a4f919e"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "cc4da85ed5c3b9ae5c37d0b0a627fe366d5926a0da0bc15ba51bb645432b3d21"
+    },
+    {
+      "path": "tools/audit_muse_isolation.py",
+      "sha256": "9a909d12151b2f0c87229e4aea766de595a90defb6c75003dcc672ab91e7a3c7"
+    },
+    {
+      "path": "tools/check_muse_exposure.py",
+      "sha256": "242a8907a9752f272e316b93a33437bba928ac5325e87bd185c6a7e6ad96650d"
+    },
+    {
+      "path": "tools/muse_bigcodebench.py",
+      "sha256": "57f55234393c898bec09412fb4063b8a07605cb20aec5a2becfbac9375240da4"
+    },
+    {
+      "path": "tools/verify_muse_inputs.py",
+      "sha256": "25e9d6fc24a2506d07d5816783648626bdb7c4e6054b3d56744c74bcd29ed741"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "BigCodeBench development allocation and offline grader controls. No model outcomes or confirmation credit.",
+  "checks": [
+    "Rebuilt the 32 assignments from the pinned Full data using only prompts, library metadata and IDs. Checked every reference and empty module against the original tests. Confirmed closure of each lease and cleanup of its clients.",
+    "Reconstructed 64 frozen single-message requests independently from the publisher prompts and installed guide. Matched all request files byte for byte.",
+    "Reproduced five accepted evidence inconsistencies before adding process, transfer and aggregate digest checks. Replayed all controls after the change.",
+    "Reconstructed 346 source fingerprints. The registration check rejected all 375 reserved IDs with altered content and all fingerprints under new IDs. It accepted an unrelated control.",
+    "Affected tests on Linux and Windows. Linux 644 passed. Windows 644 passed. Verified Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://github.com/bigcode-project/bigcodebench",
+      "native_result_sha256": "d9675b8cbed4cf019a1c11b3f33aa235cc79e64f7d1bf44adeaad77a463b3613"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://huggingface.co/datasets/bigcode/bigcodebench/blob/main/README.md",
+      "native_result_sha256": "25ae3e5e54333d939d50ce2f6360c224a447d55b42eb925d7e537813b3eff49d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2406.15877",
+      "native_result_sha256": "4665d8567567c42d9d129dfa121cf952b962dc14e780176b890b59b5e9b7f25e"
+    }
+  ],
+  "excluded_ids": 375,
+  "content_fingerprints": 346,
+  "references": 32,
+  "invalid_rejected": 32,
+  "tasks": 32,
+  "declared_tests": 205,
+  "controls_sha256": "3c62a124146ebbc3dbc882e4d236b0bed4e158dbb8d9cf14b7dbc1b31d98c930",
+  "plan_sha256": "ac6aa24eaa0d27d914247c313f538b86d64b902bfddc270d3bb6f9b732787999",
+  "requests": 64
+}

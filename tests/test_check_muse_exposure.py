@@ -14,6 +14,7 @@ import pytest
 @pytest.fixture
 def inventory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, list[str]]:
     ids = {
+        "bigcodebench": ["BigCodeBench/11"],
         "aime": ["2025/0", "2026/1"],
         "bbh": ["group/3"],
         "gsm8k": ["test.jsonl/10"],
@@ -24,6 +25,7 @@ def inventory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, list
         "testeval": ["10"],
         "skillsbench": ["dialogue-parser"],
     }
+    monkeypatch.setattr(exposure.libraries, "prompts", lambda path: {"BigCodeBench/11": "complete"})
     monkeypatch.setattr(exposure, "development_tasks", lambda: ids)
     monkeypatch.setattr(
         exposure, "reserved_ids", lambda groups: {i for keys in groups.values() for i in keys} | {"alias"}
@@ -63,7 +65,17 @@ def inventory(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> dict[str, list
 def cli() -> list[str]:
     return [
         arg
-        for option in ("evalplus", "reasoning", "ifeval", "aime25", "aime26", "parquet", "testeval", "skillsbench")
+        for option in (
+            "evalplus",
+            "reasoning",
+            "ifeval",
+            "aime25",
+            "aime26",
+            "parquet",
+            "testeval",
+            "skillsbench",
+            "bigcodebench",
+        )
         for arg in ("--" + option, ".")
     ]
 
@@ -75,8 +87,8 @@ def test_hash_exact_task_before_instruction_or_answer(
     output = args + ["--output", str(exposure.REGISTRY)]
     assert exposure.main(output) == 0
     result = json.loads(capsys.readouterr().out)
-    assert result["tasks"] == 14
-    assert result["reserved_ids"] == 15
+    assert result["tasks"] == 15
+    assert result["reserved_ids"] == 16
     assert exposure.main(output) == 1
     assert exposure.main(args + ["--check"]) == 0
     data = json.loads(exposure.REGISTRY.read_bytes())
@@ -84,6 +96,7 @@ def test_hash_exact_task_before_instruction_or_answer(
     assert data["humaneval"]["HumanEval/0"] == exposure.sha256(b"hello\n")
     assert data["humaneval"]["HumanEval/1"] == exposure.sha256(b"new")
     assert data["mbpp"]["Mbpp/9"] == exposure.sha256(b"newer")
+    assert data["bigcodebench"]["BigCodeBench/11"] == exposure.sha256(b"complete")
     assert data["gsm8k"]["test.jsonl/10"] == exposure.sha256(b"word")
     assert data["swe-bench"]["issue-2"] == exposure.sha256(b"second")
     assert data["testeval"]["10"] == exposure.sha256(b"code\n")

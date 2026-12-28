@@ -1,14 +1,16 @@
 # Which tasks are unavailable for final evaluation?
 
 The [inventory](../../../../data/muse_development_tasks.json) binds
-314 tasks to exact source content. The [original Muse comparisons](../../../../docs/muse-benchmarks.md)
+346 tasks to exact source content. The [original Muse comparisons](../../../../docs/muse-benchmarks.md)
 account for 140. The full SWE-bench Multilingual development group adds
 124. The [installed Python comparison](../muse-python-transfer/README.md)
-adds 24. Earlier TestEval and SkillsBench work adds another 26. Include
+adds 24. Earlier TestEval and SkillsBench work adds another 26. The
+[BigCodeBench allocation](../../2026-12-28/muse-library-functions/README.md)
+reserves 32 more. Include
 controls and entire allocations even when Muse never received the task.
 
 We also reserve IDs from earlier development selections. The combined
-**343 IDs include aliases**. They do not measure unique tasks, attempts
+**375 IDs include aliases**. They do not measure unique tasks, attempts
 or model successes.
 
 The [registration check](../../../../tools/_confirmation.py) rejects
@@ -27,6 +29,7 @@ when a task is translated, given extra tests or presented differently.
 | `swe-bench` | Original `instance_id` across benchmark variants | 124 |
 | `testeval` | Decimal publisher `task_num` | 25 |
 | `skillsbench` | Publisher task directory name | 1 |
+| `bigcodebench` | Full publisher ID including `BigCodeBench/` | 32 |
 
 ## Check the selection
 

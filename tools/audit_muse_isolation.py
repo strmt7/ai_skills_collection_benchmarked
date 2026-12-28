@@ -17,6 +17,7 @@ from _trial_transcript import strict_json
 from verify_muse_inputs import EXPECTED, fingerprint, inputs
 
 PLANS = {
+    "bigcodebench": "ac6aa24eaa0d27d914247c313f538b86d64b902bfddc270d3bb6f9b732787999",
     "python-transfer": "98791f56f429e8fdb9716487fdf7a9254cc9ebc975fa0ecec8bd1148e50947a4",
     "python": "6b5e4baca38746b73250616c7e36fbe1aa24aa6ea2ebf5a63cf88a2f72bd2673",
     "reasoning": "c7936ec91af3074098db3fa955df4e1c7133a4b70882ed10c620d8b9f3bf9d59",
@@ -200,7 +201,7 @@ def verify_responses(
             switches[arm][n] += 1
         previous = arm
         digests[i] = meta["response_sha256"]
-        if study in ("aime26", "python-transfer"):
+        if study in ("aime26", "python-transfer", "bigcodebench"):
             records.append(meta)
             if score:
                 replies[i] = raw
@@ -215,7 +216,7 @@ def verify_responses(
         "after_other_condition": switches,
         "server_reset_verified": False,
     }
-    if study in ("aime26", "python-transfer"):
+    if study in ("aime26", "python-transfer", "bigcodebench"):
         digest = verify_run(responses, records)
         result["records_sha256"] = digest
         if score:

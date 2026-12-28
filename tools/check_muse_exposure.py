@@ -7,6 +7,7 @@ import json
 from importlib import import_module
 from pathlib import Path
 
+import _bigcodebench as libraries
 import muse_aime as math
 import muse_ifeval as writing
 import muse_reasoning as reasoning
@@ -66,6 +67,8 @@ def collect(args: argparse.Namespace) -> dict[str, dict[str, str]]:
             raise ValueError("Invalid task identity or content")
         target[key] = sha256(content.encode())
 
+    for task, prompt in libraries.prompts(args.bigcodebench).items():
+        add("bigcodebench", task, prompt)
     for followup in (False, True):
         for key, problem in problems(args.evalplus, followup=followup).items():
             add(key.split("/")[0].lower(), key, problem["prompt"])
@@ -91,7 +94,17 @@ def collect(args: argparse.Namespace) -> dict[str, dict[str, str]]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
-    for name in ("evalplus", "reasoning", "ifeval", "aime25", "aime26", "parquet", "testeval", "skillsbench"):
+    for name in (
+        "evalplus",
+        "reasoning",
+        "ifeval",
+        "aime25",
+        "aime26",
+        "parquet",
+        "testeval",
+        "skillsbench",
+        "bigcodebench",
+    ):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--json", action="store_true")
     mode = parser.add_mutually_exclusive_group(required=True)

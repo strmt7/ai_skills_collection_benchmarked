@@ -31,7 +31,12 @@ Only 24 received text matching a portable guide. A separate
 assigned the installed guide on 24 new tasks. HumanEval+ tied at
 11/12. MBPP+ rose from 8/12 to 9/12. One additional pass qualifies
 this version for a larger development comparison only. Keep the
-package fixed, reserve fresh tasks and test discovery separately.
+package fixed and test discovery separately.
+
+The [BigCodeBench follow-up](../artifacts/research/2026-12-28/muse-library-functions/README.md)
+has 32 qualified tasks and 64 frozen requests. Resume at the capacity
+and identity checks before collecting any replies. If the run is
+incomplete, keep the full assignment and withhold the score.
 
 Neither sample nor any repository repair study counts toward the
 [final benchmark requirement](muse-benchmarks.md#final-benchmark-coverage).

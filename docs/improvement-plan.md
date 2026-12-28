@@ -11,6 +11,30 @@ holds. [Development history](development-history.md) links exact-revision
 results and the [17 November assessment](../artifacts/research/2026-11-17/repository-state/audit.json)
 preserves its original findings. Development uses one worker on `main`.
 
+## Next implementation decisions
+
+1. **Test transfer.** Run the [frozen library study](../artifacts/research/2026-12-28/muse-library-functions/README.md)
+   when the shared host has room. Keep both groups, all 32 tasks and the
+   installed guide fixed. Verify the response history and replay grades.
+   Advance only with two net additional passes and no group loss.
+2. **Locate the failure.** Compare failures by mechanism after scoring.
+   Distinguish invalid modules, incorrect results, timeouts and truncated
+   output. Check paired regressions as well as improvements. Resolve
+   infrastructure errors before interpreting a model result.
+3. **Test discovery separately.** A directly supplied guide can help
+   without ever being selected. Measure selection on fresh tasks with
+   relevant and unrelated options. Record skipped and mistaken choices.
+   Keep the original baseline free of catalog text.
+4. **Review the remaining catalog by category.** The 28 December ledger
+   covers 673 entries across 15 categories. Research is complete for 138,
+   revision for 71 and evaluation for none. Start with the nine ongoing
+   evaluations. Require an independent source, reproducible grader and
+   evidence linked to the exact delivered version before closing each.
+5. **Protect confirmation.** Exclude every development assignment. Keep
+   the final coverage requirement separate from pilot results, control
+   counts and packaging checks. Reassess release readiness only after the
+   remaining plan gates have evidence.
+
 ## Current repository overview
 
 ### Product, evidence and architecture

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "b35ba5bb437690e2a63ae96da92917b6fddcc5db",
+  "source_records": [
+    {
+      "path": "tests/test_muse_evalplus.py",
+      "sha256": "db741b6ce55dd3122be8e0c46fc57607ccb380f86245005da27843be8b7472b6"
+    },
+    {
+      "path": "tools/muse_evalplus.py",
+      "sha256": "4f63e93e10e975ed84cad4e2399c88d31f2901a549374362c22a57d65ce0e450"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Reject inconsistent Python study metadata before reading historical package sources.",
+  "checks": [
+    "All five failing hosted validation jobs on the previous revision failed the same transfer test. Reproduced the missing historical revision error in a depth-one checkout.",
+    "The same checkout passed 57 focused tests after the change. Invalid scope, revision, evaluator memory and manifest values cannot trigger package loading in the transfer test.",
+    "Replayed the prior 24 installed pairs from the complete repository. The summary matched byte for byte. Historical replay still requires the source revision.",
+    "Affected tests on Linux and Windows. Linux 644 passed. Windows 644 passed. Verified Ruff lint, format, compilation and type checks for Python 3.11 through 3.14 on both targets."
+  ]
+}

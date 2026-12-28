@@ -37,6 +37,7 @@ from evalplus_pilot import historical_guide, outcome, require_digest
 SKILL = "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md"
 TRANSFER_SOURCE = "1a775a53cca98aad1520cf370e5a2e2a6c0d44fd"
 TRANSFER_MANIFEST = "262a8a5c16e00b389b0c81e46eb4abfdf6363281af6ca50bb1d514900da27b2f"
+PILOT_SCOPE = "public_exposed_development"
 TRANSFER_SCOPE = "installed_python_development"
 PREFIX = (
     "Implement the requested Python function in a complete module, including necessary imports. "
@@ -74,7 +75,7 @@ def campaign(tasks: dict[str, Any], source: str, guide: bytes, model: str) -> tu
         raise ValueError("Incomplete public development cohort")
     plan = {
         "schema_version": 1,
-        "scope": "public_exposed_development",
+        "scope": PILOT_SCOPE,
         "source": source,
         "skill": SKILL,
         "guide_sha256": sha256(guide),
@@ -148,9 +149,17 @@ def verify_plan(assets: Path, directory: Path, digest: str) -> tuple[dict[str, A
     folder = checked_path(directory)
     raw = read_pin(checked_path(folder / "plan.json"), digest)
     plan = strict_json(raw)
-    expected, requests, tasks = prepare(
-        assets, plan["source"], plan["options"]["model"], plan["scope"] == TRANSFER_SCOPE
-    )
+    # Reject inconsistent study metadata before choosing a source reader.
+    followup = plan["scope"] == TRANSFER_SCOPE
+    if followup:
+        if (
+            plan.get("manifest_sha256") != TRANSFER_MANIFEST
+            or plan.get("evaluator_memory_bytes") != TRANSFER_MEMORY_BYTES
+        ):
+            raise ValueError("Invalid transfer configuration")
+    elif plan["scope"] != PILOT_SCOPE or "manifest_sha256" in plan or "evaluator_memory_bytes" in plan:
+        raise ValueError("Invalid pilot configuration")
+    expected, requests, tasks = prepare(assets, plan["source"], plan["options"]["model"], followup)
     if encode(expected) != raw:
         raise ValueError("Plan differs from the declared study")
     for position, body in enumerate(requests, 1):

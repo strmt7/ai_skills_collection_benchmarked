@@ -8910,6 +8910,7 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
+        "docs/improvement-plan.md",
         "docs/installation.md",
         "docs/muse-benchmarks.md",
         "docs/muse-lookup.md",
@@ -9045,6 +9046,28 @@
       "review": {
         "path": "artifacts/research/2026-12-27/muse-python-transfer/review.json",
         "sha256": "92867d7ef1e5d6ae4d1b335e8f4dd27f59839bb192f71c73e4e5937e2a986a71"
+      },
+      "superseded_sources": [
+        "artifacts/research/2026-12-27/muse-exposure/README.md",
+        "data/muse_development_content.json",
+        "data/muse_development_tasks.json",
+        "docs/development-status.md",
+        "docs/muse-benchmarks.md",
+        "docs/skill-effectiveness.md",
+        "tests/test_check_muse_exposure.py",
+        "tests/test_development_plan_report.py",
+        "tests/test_muse_evalplus.py",
+        "tools/_confirmation.py",
+        "tools/audit_muse_isolation.py",
+        "tools/check_muse_exposure.py",
+        "tools/muse_evalplus.py",
+        "tools/verify_muse_inputs.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/prior-development-exclusions/review.json",
+        "sha256": "83f1fd4344dce2bc9af544a3683b163da1aa3a8621a55eb7ff924244ba6ae389"
       },
       "superseded_sources": [
         "artifacts/research/2026-12-27/muse-exposure/README.md",

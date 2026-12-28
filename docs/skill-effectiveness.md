@@ -71,9 +71,10 @@ the environment supports the actions the guide recommends.
 
 [BigCodeBench](https://arxiv.org/abs/2406.15877) offers a different
 test of transfer through Python tasks that combine multiple library
-calls. Before using it, fix the prompt variant, check dependencies
-and verify reference solutions and negative controls. Publish its
-results separately. The [benchmark inventory](recognized-skill-benchmarks.md)
+calls. The [development study](../artifacts/research/2026-12-28/muse-library-functions/README.md)
+has passed reference and negative checks for 32 Complete prompts.
+The paired model comparison remains outstanding. Keep its results
+separate from EvalPlus. The [benchmark inventory](recognized-skill-benchmarks.md)
 distinguishes the full set from the overlapping Hard subset.
 
 ### Can the agent act on the advice?
