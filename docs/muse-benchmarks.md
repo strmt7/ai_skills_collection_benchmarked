@@ -446,8 +446,12 @@ request** using [the coverage checker](../tools/_confirmation.py).
    Include assignment order, retry policy and decision thresholds in the
    protocol. Keep machine details and restricted data private.
 3. For the six inventory families, [check the entire draft batch](../artifacts/research/2026-12-28/publisher-population/README.md#check-proposed-tasks)
-   against the pinned sources. Keep the reservation ledger current across
-   batches. Review overlap beyond exact matches before collecting data.
+   against the pinned sources. The inventory excludes every exact copy
+   of a reserved prompt it reads, even if the earlier record contained
+   only an ID and a copy appeared first in another family. This check
+   cannot recover a missing prompt from an ID absent from the source
+   files. Keep the reservation ledger current across batches and review
+   overlap beyond exact matches before collecting data.
 4. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
    checker. Verify the registration in published history before inference.
    The digest is independent of scores and reporting order.

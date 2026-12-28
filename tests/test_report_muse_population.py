@@ -148,6 +148,31 @@ def frames(monkeypatch):
     return [("gsm8k", "0", "example"), ("gsm8k", "1", "one"), ("gsm8k", "2", "two"), ("bbh", "3", "one")]
 
 
+@pytest.mark.parametrize("reverse", [False, True])
+def test_reserved_id_without_a_stored_digest_excludes_copies_across_families(frames, monkeypatch, reverse):
+    reserved = {audit.publisher_digest("gsm8k", key) for key in ("0", "older")}
+    monkeypatch.setattr(audit, "reserved_ids", lambda records: reserved)
+    rows = [
+        *frames,
+        ("bbh", "copy", "reserved prompt"),
+        ("gsm8k", "older", "reserved prompt"),
+        ("gsm8k", "also-copy", "reserved prompt"),
+    ]
+    if reverse:
+        rows.reverse()
+    summary = audit.summarize(iter(rows))
+    assert summary["families"]["gsm8k"]["reserved_id"] == 2
+    assert summary["families"]["gsm8k"]["reserved_content_only"] == 1
+    assert summary["families"]["bbh"]["reserved_content_only"] == 1
+    assert summary["available_distinct_upper_bound"] == 2
+    assert summary["unshared_rows"] == 1
+    assert "reserved prompt" not in str(summary)
+    for family, key in (("bbh", "copy"), ("gsm8k", "also-copy")):
+        with pytest.raises(ValueError, match="Unmatched or repeated publisher input"):
+            audit.summarize(iter(rows), [manifest(family, key, "reserved prompt")])
+    assert audit.summarize(iter(rows), [manifest("gsm8k", "2", "two")])["preflight"]["pairs"] == 1
+
+
 def test_batch_preflight_binds_ids_to_sources_without_reading_answers(frames):
     first = manifest("gsm8k", "1", "one")
     second = manifest("gsm8k", "2", "two", "other")

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "f579253cc7d4225b010c04e9f49d040630abab97",
+  "source_records": [
+    {
+      "path": "docs/development-status.md",
+      "sha256": "2cab069cd9c87b4785b48398f4f03f2ca4a9e8975e8c0bc2102497b25b703059"
+    },
+    {
+      "path": "tests/test_plan_pillow_update.py",
+      "sha256": "6b2b79fedd6a5db909ba0113100c24c1ef7faee1d47f12cc3f0610b528e3227c"
+    },
+    {
+      "path": "tools/plan_pillow_update.py",
+      "sha256": "cccdf4c274101ff559c99dbbdc374e0b4aecbda5eb640d164ed09bd3fd9b4eea"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Offline update planning and published wheel verification. No change to dependency pins or admission.",
+  "artifacts": {},
+  "checks": [
+    "Reproduced the sole advisory on 195 locked versions. The current Pillow 13.0.0 pin is affected. The 13.1.0 PyPI release document was unavailable. The audit remains blocking.",
+    "Verified the published 13.0.0 release document against all three current locks and eight downloaded wheels. Exercised missing, damaged and ambiguous downloads, missing current metadata and current record drift.",
+    "Rehearsed the planner on Windows and Linux using isolated fixtures built with 12.2.0 metadata and the repository attributes. Applying the patch to 13.0.0 reproduced the three real locks byte for byte and matched both runtime digests. This does not qualify a patched release.",
+    "Ran 326 affected tests on each of Windows and Linux. Checked lint, formatting, compilation and types for the changed Python files. Type targets covered Python 3.11 through 3.14 on both platforms."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://pypi.org/project/pillow/",
+      "native_result_sha256": "ab0772be67594c7c49e97699ffa222e836a887061c60574932e09e4ac5f4656a"
+    }
+  ],
+  "rehearsal": {
+    "from": "12.2.0",
+    "to": "13.0.0",
+    "metadata_sha256": "e6483bc523d9733e48f8f93fac998afa1db6feab6c3ed63d04bf595d11fed7fe",
+    "current_metadata_sha256": "69a90608d9540599a6a2c0e6bd50d111c92d006da3bb41928f21256f1ddffb34",
+    "verified_wheels": 8,
+    "files": 83,
+    "wheel_sha256": {
+      "cp311-linux": "a625df9a2a5597fa5e5266e01aefc82604bb85d291e3547981e863560d75da6c",
+      "cp311-windows": "d7710eb676e9bb68965cb045be0d333b4c0d7f9dfbaa7fbf121385b1588683d3",
+      "cp312-linux": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+      "cp312-windows": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b",
+      "cp313-linux": "5f56499c1a74d2b862beb0c33b8016f99d095858455df9d21583bbbc1c15b582",
+      "cp313-windows": "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42",
+      "cp314-linux": "e91c2b1cbeae768c98752e67e717e283d68dae45717b41f2d91eaee648e37b7d",
+      "cp314-windows": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a"
+    },
+    "proposed_crawler_lock_sha256": {
+      "windows": "aedee8033662ecfa2d89b641c485201fecbb5f64d2fa4003aa83edf3205dad9a",
+      "linux": "73fce49d09b0a0de213e88036837bcb217d66c1293253ff35861247065579ff5"
+    }
+  }
+}

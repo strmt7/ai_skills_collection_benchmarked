@@ -5675,9 +5675,7 @@
       },
       "sources": [
         "artifacts/research/2026-12-28/publisher-population/README.md",
-        "artifacts/research/2026-12-28/publisher-population/inventory.json",
-        "tests/test_report_muse_population.py",
-        "tools/report_muse_population.py"
+        "artifacts/research/2026-12-28/publisher-population/inventory.json"
       ]
     },
     {
@@ -5918,17 +5916,6 @@
       ]
     },
     {
-      "id": "shared-pillow-locks",
-      "review": {
-        "path": "artifacts/research/2026-12-28/shared-pillow-locks/review.json",
-        "sha256": "e98c719db8b8054812687fe28500cb6be964fc5460f4e9e4f1a3df87b84b55d7"
-      },
-      "sources": [
-        "tests/test_plan_pillow_update.py",
-        "tools/plan_pillow_update.py"
-      ]
-    },
-    {
       "id": "revised-python-controller",
       "review": {
         "path": "artifacts/research/2026-12-28/revised-python-controller/review.json",
@@ -5965,7 +5952,6 @@
         "artifacts/research/2026-12-28/revised-python-results/comparison.svg",
         "artifacts/research/2026-12-28/revised-python-results/measurements.csv",
         "data/development_plan.json",
-        "docs/muse-benchmarks.md",
         "tests/test_report_muse_python_order.py",
         "tools/report_muse_python_order.py"
       ]
@@ -6078,7 +6064,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-28/portable-permissions/exchange.json",
-        "docs/development-status.md",
         "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
@@ -6099,7 +6084,31 @@
         "docs/installation.md",
         "tests/test_split_requests.py"
       ]
+    },
+    {
+      "id": "pillow-wheel-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-28/pillow-wheel-replay/review.json",
+        "sha256": "e9451fa861392de1c45f82217542f8507fe12c4e8c5c3ff52adb30d4a213d8a6"
+      },
+      "sources": [
+        "docs/development-status.md",
+        "tests/test_plan_pillow_update.py",
+        "tools/plan_pillow_update.py"
+      ]
+    },
+    {
+      "id": "publisher-reservations",
+      "review": {
+        "path": "artifacts/research/2026-12-28/publisher-reservations/review.json",
+        "sha256": "f3ba628c5efc00eae9735db6a5af8ce492315982fdfac25382946bed8d930def"
+      },
+      "sources": [
+        "docs/muse-benchmarks.md",
+        "tests/test_report_muse_population.py",
+        "tools/report_muse_population.py"
+      ]
     }
   ],
-  "history_sha256": "c3eb0e39f27dfa8d36405179a59b0c0b2beb42330a90ff4dad0441f5acfc3288"
+  "history_sha256": "33c078359f4a15d24af90a789ac9c77921ff4da2da15ac6992ca77a5aa4002d7"
 }

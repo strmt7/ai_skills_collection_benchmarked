@@ -107,21 +107,81 @@ def test_plan_only_changes_the_three_records_and_does_not_admit_a_new_runtime(tm
     common = ["--json", "--metadata", str(metadata), "--version"]
     metadata.write_text(json.dumps(data), encoding="utf-8")
     assert planner.main([*common, "1.0.0", "--check"]) == 0
-    assert json.loads(capsys.readouterr().out)["wheel_sha256"]["cp314-windows"] == windows
+    replay = json.loads(capsys.readouterr().out)
+    assert replay["wheel_sha256"]["cp314-windows"] == windows
+    assert replay["verified_wheels"] == 0
     assert planner.main([*common, "1.0.0", "--patch", str(patch)]) == 1
     assert not patch.exists()
-    metadata.write_text(json.dumps(release("2.0.0")), encoding="utf-8")
+    current = tmp_path / "current.json"
+    current.write_bytes(metadata.read_bytes())
+    candidate = release("2.0.0")
+    metadata.write_text(json.dumps(candidate), encoding="utf-8")
     assert planner.main([*common, "2.0.0", "--check"]) == 1
-    assert planner.main([*common, "2.0.0", "--patch", str(patch)]) == 0
+    request = [*common, "2.0.0", "--patch", str(patch)]
+    assert planner.main(request) == 1
+    assert not patch.exists()
+    inputs = ["--current-metadata", str(current), "--wheel-dir", str(tmp_path)]
+    upgrade = [*request, *inputs]
+    assert planner.main(upgrade) == 1
+    assert not patch.exists()
+    for item in candidate["urls"][:2]:
+        (tmp_path / item["filename"]).write_bytes(item["filename"].encode())
+    for missing in (inputs[:2], inputs[2:]):
+        assert planner.main([*request, *missing]) == 1
+        assert not patch.exists()
+    report = tmp_path / planner.REPORT
+    report.write_bytes(before[planner.REPORT].replace(windows.encode(), b"b" * 64))
+    assert planner.main(upgrade) == 1
+    assert not patch.exists()
+    report.write_bytes(before[planner.REPORT])
+    assert planner.main(upgrade) == 0
+    record = json.loads(capsys.readouterr().out)
+    assert record["current_metadata_sha256"] == hashlib.sha256(current.read_bytes()).hexdigest()
+    assert record["verified_wheels"] == 2
     diff = patch.read_bytes()
     assert diff.count(b"+pillow==2.0.0") == 3 and diff.count(b"-pillow==1.0.0") == 3
     assert diff.count(b"+pillow==2.0.0 \\\r\n") == diff.count(b"-pillow==1.0.0 \\\r\n") == 1
     assert diff.count(b"+pillow==2.0.0 \\\n") == diff.count(b"-pillow==1.0.0 \\\n") == 1
     assert b"+other" not in diff and b"-other" not in diff and b"linux.json" not in diff
-    assert planner.main([*common, "2.0.0", "--patch", str(patch)]) == 1
+    assert planner.main(upgrade) == 1
     assert patch.read_bytes() == diff
     assert {name: (tmp_path / name).read_bytes() for name in planner.OWNERS} == before
     for version in ("0.9.0", "2.0.0"):
         metadata.write_text(json.dumps(release("0.9.0")), encoding="utf-8")
-        assert planner.main([*common, version, "--patch", str(tmp_path / "wrong.patch")]) == 1
+        assert planner.main([*common, version, "--patch", str(tmp_path / "wrong.patch"), *inputs]) == 1
         assert not (tmp_path / "wrong.patch").exists()
+
+
+@pytest.mark.parametrize("index", [0, 1])
+def test_each_platform_requires_the_matching_download(tmp_path: Path, index: int):
+    data = release("1.0.0")
+    for item in data["urls"][:2]:
+        name = item["filename"]
+        (tmp_path / name).write_bytes(name.encode())
+    selected = tmp_path / data["urls"][index]["filename"]
+    selected.write_bytes(b"truncated")
+    with pytest.raises(ValueError, match="Wheel digest mismatch"):
+        planner.release_hashes(data, "1.0.0", {"cp314": "3.14.11"}, wheel_dir=tmp_path)
+    selected.unlink()
+    with pytest.raises(FileNotFoundError):
+        planner.release_hashes(data, "1.0.0", {"cp314": "3.14.11"}, wheel_dir=tmp_path)
+
+
+def test_distinct_linux_variants_are_all_verified_and_shared_tags_are_ambiguous(tmp_path: Path):
+    data = release("1.0.0")
+    variant = "pillow-1.0.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl"
+    extra = dict(data["urls"][1], filename=variant, digests={"sha256": hashlib.sha256(variant.encode()).hexdigest()})
+    data["urls"].append(extra)
+    for item in data["urls"][:2]:
+        name = item["filename"]
+        (tmp_path / name).write_bytes(name.encode())
+    with pytest.raises(FileNotFoundError):
+        planner.release_hashes(data, "1.0.0", {"cp314": "3.14.11"}, wheel_dir=tmp_path)
+    (tmp_path / variant).write_bytes(variant.encode())
+    _, wheels = planner.release_hashes(data, "1.0.0", {"cp314": "3.14.11"}, wheel_dir=tmp_path)
+    assert len(wheels) == 3 and extra["digests"]["sha256"] in wheels.values()
+    data["urls"].reverse()
+    assert planner.release_hashes(data, "1.0.0", {"cp314": "3.14.11"})[1] == wheels
+    extra["filename"] = variant.replace("2_17", "2_28")
+    with pytest.raises(ValueError, match="ambiguous"):
+        planner.release_hashes(data, "1.0.0", {"cp314": "3.14.11"})

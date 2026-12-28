@@ -105,7 +105,7 @@ def summarize(rows: Iterable[Row], manifests: Iterable[object] = ()) -> dict[str
     reserved = reserved_ids(known)
     excluded = {digest for group in known.values() for digest in group.values()}
     observed: set[str] = set()
-    remaining: dict[str, tuple[str, str]] = {}
+    candidates: dict[str, tuple[str, str]] = {}
     families: dict[str, dict[str, int]] = {}
     for family, key, prompt in rows:
         identity = publisher_digest(family, key)
@@ -122,15 +122,21 @@ def summarize(rows: Iterable[Row], manifests: Iterable[object] = ()) -> dict[str
         counts["rows"] += 1
         if identity in reserved:
             counts["reserved_id"] += 1
-        elif content in excluded:
-            counts["reserved_content_only"] += 1
+            excluded.add(content)
         else:
-            remaining[identity] = family, content
+            candidates[identity] = family, content
     if not families or any(
         publisher_digest(family, key) not in observed for family in families for key in known.get(family, {})
     ):
         raise ValueError("Missing development IDs in publisher population")
 
+    # A reserved row may supply a previously unknown digest after a copy in another family.
+    remaining: dict[str, tuple[str, str]] = {}
+    for identity, (family, content) in candidates.items():
+        if content in excluded:
+            families[family]["reserved_content_only"] += 1
+        else:
+            remaining[identity] = family, content
     frequencies = Counter(content for _, content in remaining.values())
     for family, content in remaining.values():
         bucket = "unshared_rows" if frequencies[content] == 1 else "repeated_content"

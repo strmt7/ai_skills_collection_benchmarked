@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "f579253cc7d4225b010c04e9f49d040630abab97",
+  "source_records": [
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "1ffa0d02827019fb4ac00b7a995cd7de68a46b6ccd92c16b36b5492fc2572b04"
+    },
+    {
+      "path": "tests/test_report_muse_population.py",
+      "sha256": "0e7323a296de019ba10fac71c8b5f870c701efe7007a9b1d9671551691fc71f5"
+    },
+    {
+      "path": "tools/report_muse_population.py",
+      "sha256": "b97ccfeba1c66a4621c21a040b938117db10f76c80b7e570f754c5146990b95c"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Exact exclusion preflight. No enrollment, model run or confirmation credit.",
+  "artifacts": {},
+  "checks": [
+    "Replayed 4,292 source rows and six unscored draft sets with 4,130 unshared rows in both orders. The inventory stayed identical. None of the 29 ID-only reservations appeared in these sources.",
+    "Temporarily reserved one member of the exact BigCodeBench duplicate pair in memory. Confirmed rejection of its copy in either order. Tested aliases across families separately. This check does not resolve semantic overlap.",
+    "Ran 326 affected tests on each of Windows and Linux. Checked lint, formatting, compilation and types for the changed Python files. Type targets covered Python 3.11 through 3.14 on both platforms."
+  ],
+  "inventory_sha256": "8452d3645d804b7d1c8dfcc9ba7edb5a508c5396ef1e33e7e0b6b4ed8e804869"
+}

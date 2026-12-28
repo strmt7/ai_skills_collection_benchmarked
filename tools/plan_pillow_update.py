@@ -39,8 +39,10 @@ def matrix(root: Path) -> dict[str, str]:
     return result
 
 
-def release_hashes(data: dict[str, Any], version: str, targets: dict[str, str]) -> tuple[list[str], dict[str, str]]:
-    """Require one standard x64 wheel for each report interpreter and OS."""
+def release_hashes(
+    data: dict[str, Any], version: str, targets: dict[str, str], *, wheel_dir: Path | None = None
+) -> tuple[list[str], dict[str, str]]:
+    """Verify x64 coverage and every distinct target wheel, including multiple Linux baselines."""
     info = data["info"]
     if (
         not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version)
@@ -56,7 +58,7 @@ def release_hashes(data: dict[str, Any], version: str, targets: dict[str, str]) 
     identity = ("pillow", Version(version))
     files: dict[str, str] = {}
     source = False
-    wheels: dict[str, str] = {}
+    variants: dict[str, dict[str, str]] = {}
     for item in data["urls"]:
         name = item["filename"]
         digest = item["digests"]["sha256"]
@@ -90,13 +92,26 @@ def release_hashes(data: dict[str, Any], version: str, targets: dict[str, str]) 
                 continue
             key = f"{abi}-{platform}"
             requirement = SpecifierSet(item["requires_python"] or "")
-            if targets[abi] not in requirement or wheels.setdefault(key, name) != name:
+            platforms = variants.setdefault(key, {})
+            if targets[abi] not in requirement or platforms.setdefault(tag.platform, name) != name:
                 raise ValueError(f"Incompatible or ambiguous wheel for {key}")
-    missing = {f"{abi}-{os_name}" for abi in targets for os_name in ("windows", "linux")} - wheels.keys()
+    missing = {f"{abi}-{os_name}" for abi in targets for os_name in ("windows", "linux")} - variants.keys()
     if not source or len(set(files.values())) != len(files):
         raise ValueError("Expected distinct files and one source distribution")
     if missing:
         raise ValueError(f"Missing release wheels for {sorted(missing)}")
+    wheels: dict[str, str] = {}
+    for key, platforms in variants.items():
+        names = set(platforms.values())
+        for name in names:
+            # One archive may advertise several compatible glibc versions.
+            label = key if len(names) == 1 else f"{key}/{name}"
+            wheels[label] = name
+    if wheel_dir is not None:
+        for name in sorted(set(wheels.values())):
+            with (wheel_dir / name).open("rb") as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != files[name]:
+                    raise ValueError(f"Wheel digest mismatch for {name}")
     return sorted(files.values()), {key: files[name] for key, name in sorted(wheels.items())}
 
 
@@ -112,15 +127,29 @@ def replace_pin(text: str, old: str, new: str, hashes: list[str], *, native: boo
     return result
 
 
-def plan(root: Path, metadata: bytes, version: str) -> tuple[dict[str, Any], bytes]:
+def plan(
+    root: Path,
+    metadata: bytes,
+    version: str,
+    *,
+    current_metadata: bytes | None = None,
+    wheel_dir: Path | None = None,
+) -> tuple[dict[str, Any], bytes]:
     """Derive the candidate lock diff and both runtime digests without changing admission."""
     pins = {k: v for k, v in locked_versions(root).items() if k.startswith("pillow==")}
     if len(pins) != 1 or next(iter(pins.values())).locks != OWNERS:
         raise ValueError("Expected one shared Pillow version in the three reviewed locks")
     old = next(iter(pins)).split("==")[1]
-    hashes, wheels = release_hashes(json.loads(metadata), version, matrix(root))
+    targets = matrix(root)
     if Version(version) < Version(old):
         raise ValueError("Refusing to downgrade Pillow")
+    if version != old and (current_metadata is None or wheel_dir is None):
+        raise ValueError("Upgrades require --current-metadata and --wheel-dir")
+    hashes, wheels = release_hashes(json.loads(metadata), version, targets, wheel_dir=wheel_dir)
+    baseline = metadata if current_metadata is None else current_metadata
+    old_hashes, old_wheels = (
+        (hashes, wheels) if current_metadata is None else release_hashes(json.loads(baseline), old, targets)
+    )
     patch: list[str] = []
     for path in sorted(OWNERS):
         raw = (root / path).read_bytes().decode("utf-8")
@@ -130,12 +159,15 @@ def plan(root: Path, metadata: bytes, version: str) -> tuple[dict[str, Any], byt
         if "\r" in current or current.replace("\n", newline) != raw or not current.endswith("\n"):
             raise ValueError(f"Unexpected line endings in {path}")
         native = path == PRESENTATION
+        previous = [old_wheels["cp314-windows"]] if native else old_hashes
+        if replace_pin(current, old, old, previous, native=native) != current:
+            raise ValueError(f"Current release hashes differ in {path}. Reconcile them before upgrading")
         selected = [wheels["cp314-windows"]] if native else hashes
         candidate = replace_pin(current, old, version, selected, native=native)
         candidate = candidate.replace("\n", newline)
         patch.extend(difflib.unified_diff(raw.splitlines(True), candidate.splitlines(True), "a/" + path, "b/" + path))
     if patch and Version(version) == Version(old):
-        raise ValueError("Current release hashes differ from the locks. Reconcile them before upgrading")
+        raise ValueError("Release metadata disagrees for the same version")
     runtime = {}
     for platform in ("windows", "linux"):
         _, admitted = runtime_inputs(root, linux_x86_64=platform == "linux")
@@ -145,6 +177,8 @@ def plan(root: Path, metadata: bytes, version: str) -> tuple[dict[str, Any], byt
         "from": old,
         "to": version,
         "metadata_sha256": hashlib.sha256(metadata).hexdigest(),
+        "current_metadata_sha256": hashlib.sha256(baseline).hexdigest(),
+        "verified_wheels": len(set(wheels.values())) if wheel_dir is not None else 0,
         "files": len(hashes),
         "wheel_sha256": wheels,
         "proposed_crawler_lock_sha256": runtime,
@@ -154,6 +188,8 @@ def plan(root: Path, metadata: bytes, version: str) -> tuple[dict[str, Any], byt
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metadata", type=Path, required=True, help="Local PyPI version JSON")
+    parser.add_argument("--current-metadata", type=Path, help="Locked PyPI version JSON, required for upgrades")
+    parser.add_argument("--wheel-dir", type=Path, help="Downloaded target wheels, required for upgrades")
     parser.add_argument("--json", action="store_true", help="Print the full review record")
     parser.add_argument("--version", required=True, help="Exact stable release to review")
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -165,7 +201,13 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        result, patch = plan(ROOT, args.metadata.read_bytes(), args.version)
+        result, patch = plan(
+            ROOT,
+            args.metadata.read_bytes(),
+            args.version,
+            current_metadata=args.current_metadata.read_bytes() if args.current_metadata is not None else None,
+            wheel_dir=args.wheel_dir,
+        )
         if args.check and patch:
             raise ValueError("Release differs from current locks")
         if args.patch is not None:

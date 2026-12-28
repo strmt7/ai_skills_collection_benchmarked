@@ -41,7 +41,11 @@ workflow also passed coverage processing and portable parity. The latest
 compatible dependency job runs on schedule or manual dispatch. A push
 does not exercise that job.
 
-1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52380296841/job/162021063708).**
+The first three failures below recurred on
+[f579253c](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/f579253cc7d4225b010c04e9f49d040630abab97).
+The other two come from separate runs. Use each job's own revision.
+
+1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52387751881/job/162046949840).**
    The analyses ran. The gate counted 84 open alerts against a limit of
    two. In the earlier inventory all 84 mapped to 23 files in 13 locked skill directories from
    eight sources. Reconcile the original alert IDs privately by source
@@ -58,11 +62,12 @@ does not exercise that job.
      six other sources. Verify each affected package, regenerate from
      accepted upstream revisions and reconcile the same IDs after analysis.
      A missing analyzer or excluded path cannot establish closure.
-2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52380296771/job/162018811844).**
-   The audit reported CVE-2026-137940 for Pillow 13.0.0 in three locks. Follow the
+2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52387751919/job/162044235052).**
+   The local replay checked 195 locked versions and reproduced the sole
+   finding, CVE-2026-137940 for Pillow 13.0.0 in three locks. Follow the
    [Pillow update procedure](#p7-dependency-and-workflow-maintenance).
    Keep the dependency gate blocking until all three environments pass.
-3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52380296637/job/162018811296).**
+3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52387751998/job/162044235069).**
    Gitleaks reported 674 historical matches. This does not identify 674
    distinct secrets. Keep raw diagnostics private. Reconcile occurrences
    by detector, distinct content and introducing revision. Preserve a
@@ -613,19 +618,26 @@ Use the [Pillow update planner](../tools/plan_pillow_update.py) in a
 validation environment. Save the version-specific JSON document from
 `https://pypi.org/pypi/pillow/<version>/json` outside the checkout.
 Keep its original bytes. First verify the locked version with its own
-document, then stage a new release using a fresh document and patch path.
+document. For the candidate, download the standard CPython x64 Windows
+and manylinux wheels for each [report interpreter](../.github/workflows/offline-validation.yml)
+from the official PyPI release into a separate directory. Keep their
+original filenames. Include each distinct manylinux build. Supply a
+new patch path. Run Git in a checkout with the repository attributes
+so that lock line endings survive on Windows.
 
 ```sh
 python tools/plan_pillow_update.py --version "$current" --metadata "$current_json" --check --json
-python tools/plan_pillow_update.py --version "$candidate" --metadata "$candidate_json" --patch "$patch" --json
+python tools/plan_pillow_update.py --version "$candidate" --metadata "$candidate_json" \
+  --current-metadata "$current_json" --wheel-dir "$downloads" --patch "$patch" --json
 git apply --check "$patch"
 ```
 
-The planner reads local files. It checks release identity, interpreter
-tags and the Windows and Linux wheel inventory. Verify the source of the
-document and the downloaded wheel hashes independently. Review the diff
-in isolation. It preserves the report lock's CRLF and both tool locks'
-LF. The two proposed runtime digests are for comparison only. Keep the
+The planner reads local files. Confirm the origin of both PyPI documents.
+Before writing a patch it reproduces the current records, checks the
+candidate's interpreter and platform tags and hashes every target wheel
+against the release document. A metadata-only check reports zero verified
+wheels. Inspect the diff in isolation. It preserves the report lock's CRLF
+and both tool locks' LF. The two proposed runtime digests are for comparison only. Keep the
 admitted profile unchanged until the new Linux runtime passes its controls.
 
 The declared graphs require Pillow through Matplotlib 3.11.2 for reports,
