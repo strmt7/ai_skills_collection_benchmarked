@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "b14af926268c248ba80a50c000d9ef8ea6232e91",
+  "source_records": [
+    {
+      "path": "tests/test_crawl4ai_source.py",
+      "sha256": "ea34302339304b38825760d374179b82c898bc4069eb72312c3950efe4b63cd5"
+    },
+    {
+      "path": "tools/verify_crawl4ai_wheel.py",
+      "sha256": "15f2172fb35639e9f10bb8180226d04beab41e09dd3e7cb7edf24e66c0cf19a3"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "scope": "Reproduce the two crawler installation locks before accepting a dependency change.",
+  "checks": [
+    "An offline wheel fixture reproduced acceptance of a second conflicting public requirement before the change. The same fixture now fails. A similarly named package remains intact.",
+    "Derived both installation locks from the checked-in dependency list. Only the upstream crawler line changes. Verified the full Linux digest. These checks do not qualify a new dependency, build a release wheel or resolve the open dependency audit.",
+    "Affected tests on Linux and Windows. Linux 892 passed. Windows 888 passed and four Linux-only checks skipped. All four passed on Linux. Ruff lint and formatting passed. Compiled all changed tool and test modules and checked them with Mypy for Python 3.11 through 3.14 on both targets."
+  ]
+}

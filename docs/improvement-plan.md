@@ -22,11 +22,12 @@ preserves its original findings. Development uses one worker on `main`.
    tasks and count each task once. Report order sensitivity separately
    from transfer. The [order breakdown](muse-order.md) shows why the
    current task subsets cannot estimate the effect of going first.
-   The [six-block rehearsal](../artifacts/research/2026-12-28/muse-request-order/README.md)
-   checks feasibility on previous Python tasks. The [offline controller](muse-benchmarks.md#repeat-the-installed-python-comparison-in-both-orders)
-   verifies six runs together and keeps repeated grades separate. Check
-   service readiness and resource headroom before starting a block.
-   A broken run remains unscorable.
+   The [completed Python repeat](../artifacts/research/2026-12-28/python-order-results/README.md)
+   found one guided win in one order only. Retire these tasks from
+   selection and tuning. Extended tests caught 16 failures that the
+   base tests missed. Extraction changed no pass decisions. Evaluate
+   the next installed version on new development tasks that exercise
+   behavior beyond the examples. Measure automatic selection separately.
    Before sampling, fix the eligible publisher tasks, overlap exclusions,
    minimum useful gain, sample size, uncertainty method and decision rule.
    The current filter allows at most 108 fresh tasks in equal groups.

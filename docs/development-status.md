@@ -6,7 +6,7 @@ before applying any dated result.
 
 ## Deployment decision for 28 December
 
-**Early alpha. Keep deployment on hold.** At [08d6211a](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/08d6211af73915d7e076ea6877874410c114b2da),
+**Early alpha. Keep deployment on hold.** At [b14af926](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/b14af926268c248ba80a50c000d9ef8ea6232e91),
 the collection supports controlled development experiments. A successful
 installation cannot establish that the agent selected a useful guide or
 solved more tasks. There is no defensible deployment percentage or date.
@@ -15,14 +15,14 @@ solved more tasks. There is no defensible deployment percentage or date.
 | --- | --- | --- |
 | [Skill review](../data/improvement_ledger.json) | 673 entries across 15 categories. Research complete for 140 and revision complete for 73. Nine evaluations in progress, none complete. | Close the nine scoped evaluations first. Require an independent task, exact installed bytes and an evaluated outcome or document the specific missing capability. Resolve remaining entries by category. |
 | [Maintained versions](../data/improved_skills_manifest.json) | 132 packages marked unbenchmarked. Some earlier guide versions have development results. | Match the tested revision and delivered instructions to each package. Record explicit use and automatic selection separately. Never transfer an earlier score to a changed version. |
-| [Paired development](muse-order.md) | 196 task pairs. Original task subsets differ by request order. | Finish the [fixed repeat study](muse-benchmarks.md#repeat-the-installed-python-comparison-in-both-orders) without missing attempts. Report both periods and both orders or retain an unscored interruption. |
+| [Paired development](muse-order.md) | 196 original pairs. [Repeating 24 Python tasks](../artifacts/research/2026-12-28/python-order-results/README.md) added no independent evidence. The only guided win disappeared in the other order. | Keep the guide experimental. Evaluate a new version on separate development tasks with a frozen comparison and a test of automatic selection. |
 | [Independent evidence](muse-benchmarks.md#final-benchmark-coverage) | Zero qualifying tasks and zero qualifying suites. The inventory has 4,154 unshared prompt rows after exact exclusions. | Verify rights, overlap and native grading. Register at least 2,000 distinct tasks across at least four established benchmarks. Adjust for related tasks and multiple claims. No development repeats count. |
 | Distribution | The [Python project](../pyproject.toml) declares an empty package list. The [skill archives](installation.md) are a separate deliverable. | Define the intended payload, notices and supported hosts. Verify isolated installation, relocation, rollback and cleanup on a clean host. Compare actual contents to the proposed revision. |
-| Hosted checks | Three verified failures on this revision. A push runs only a subset of workflows. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
+| Hosted checks | Seven of ten push workflows passed, including offline validation. The three failures below block deployment. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
 
 ### Hosted failures and repair order
 
-1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52321726742/job/161820743366).**
+1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52324884110/job/161831227260).**
    The analyses ran. The gate counted 84 open alerts against a limit of
    two. All 84 mapped to 23 files in 13 locked skill directories from
    eight sources. Reconcile the original alert IDs privately by source
@@ -39,11 +39,11 @@ solved more tasks. There is no defensible deployment percentage or date.
      six other sources. Verify each affected package, regenerate from
      accepted upstream revisions and reconcile the same IDs after analysis.
      A missing analyzer or excluded path cannot establish closure.
-2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52321726743/job/161817929082).**
-   The audit reported one affected version in three locks. Follow the
+2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52324884178/job/161828696528).**
+   The audit reported CVE-2026-137940 for Pillow 13.0.0 in three locks. Follow the
    [Pillow update procedure](#p7-dependency-and-workflow-maintenance).
    Keep the dependency gate blocking until all three environments pass.
-3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52321726756/job/161817928399).**
+3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52324884253/job/161828696202).**
    Gitleaks reported 674 historical matches. This does not identify 674
    distinct secrets. Keep raw diagnostics private. Reconcile occurrences
    by detector, distinct content and introducing revision. Preserve a
@@ -74,7 +74,8 @@ insufficient evidence that a problem has been resolved.
   Prepare affected lock graphs and source candidates separately. Verify
   each installation and workflow before combining changes.
 - **P1–P5.** Complete one isolated end-to-end comparison first. The
-  six-block diagnostic tests repeatability only. Keep the earlier
+  completed six-block diagnostic found no consistent advantage.
+  Keep the earlier
   BigCodeBench interruption sealed. For repository repairs, give both
   conditions the same public feedback and confirm the failing behavior
   separately from ordinary tests.
@@ -122,8 +123,9 @@ The [original chart](skill-effectiveness.md) contains 140 pairs.
 Only 24 received text matching a portable guide. A separate
 [installed Python study](../artifacts/research/2026-12-27/muse-python-transfer/README.md)
 assigned the installed guide on 24 new tasks. HumanEval+ tied at
-11/12. MBPP+ rose from 8/12 to 9/12. One additional pass qualifies
-this version for a larger development comparison only. The study
+11/12. MBPP+ rose from 8/12 to 9/12. In the [repeat](../artifacts/research/2026-12-28/python-order-results/README.md),
+the guided MBPP+ score stayed at 9/12 while the baseline changed
+from 8/12 to 9/12. HumanEval+ tied in both orders. The study
 rebuilds the [pinned guide](https://github.com/strmt7/ai_skills_collection_benchmarked/blob/1a775a53cca98aad1520cf370e5a2e2a6c0d44fd/included/improved/skills/python-ordered-work/SKILL.md).
 The [revised guide](../artifacts/research/2026-12-28/ordered-transformations/README.md)
 has package checks only. Test its effect and discovery separately.
@@ -574,7 +576,12 @@ Crawl4AI 0.9.6 for browsing and python-pptx 1.0.2 for presentations.
 Removing one pin would leave a transitive dependency. When a stable
 corrected build is available, check the advisory and actual wheel
 availability for every supported target. Regenerate all three hashed
-locks and dependent admission records. Resolve the combined report,
+locks and dependent admission records. Run
+`python -m pytest -q tests/test_crawl4ai_source.py` before rebuilding.
+The [wheel verifier](../tools/verify_crawl4ai_wheel.py) derives both
+platform locks. A Pillow change affects the full Linux runtime digest
+even if the crawler wheel itself stays the same. Requalify the Linux
+installation before accepting that digest. Resolve the combined report,
 test and coverage environments. Run a report render, an isolated
 crawler capture and the native presentation controls. Repeat the
 locked installations and dependency audit before accepting the change.

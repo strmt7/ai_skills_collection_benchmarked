@@ -809,8 +809,7 @@
         ".github/workflows/soma-anndata-ingestion.yml",
         ".github/workflows/workflow-call-inputs.yml",
         ".github/workflows/yarn-cache-install.yml",
-        ".github/workflows/zarr-python-basics.yml",
-        "tests/test_crawl4ai_source.py"
+        ".github/workflows/zarr-python-basics.yml"
       ]
     },
     {
@@ -1127,8 +1126,7 @@
       "sources": [
         "tools/check_crawl4ai_browser.py",
         "tools/check_crawl4ai_contracts.py",
-        "tools/verify_cocoindex_wheel.py",
-        "tools/verify_crawl4ai_wheel.py"
+        "tools/verify_cocoindex_wheel.py"
       ]
     },
     {
@@ -5928,7 +5926,6 @@
       },
       "sources": [
         "benchmarks/agent-effectiveness/development/muse-python-order/README.md",
-        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_muse_evalplus.py",
         "tests/test_muse_evalplus_order.py",
@@ -5937,16 +5934,33 @@
       ]
     },
     {
-      "id": "deployment-review",
+      "id": "crawler-lock-validation",
       "review": {
-        "path": "artifacts/research/2026-12-28/deployment-review/review.json",
-        "sha256": "d3a171293f7733e18acf051946b7c4ca84ec32d6235ab1d84ad809ec31b44f0a"
+        "path": "artifacts/research/2026-12-28/crawler-lock-validation/review.json",
+        "sha256": "ab0a8ff1a94315e416f99e54595d4ab6301ad12fdd1672853ae84de34032f2d5"
       },
       "sources": [
+        "tests/test_crawl4ai_source.py",
+        "tools/verify_crawl4ai_wheel.py"
+      ]
+    },
+    {
+      "id": "python-order-results",
+      "review": {
+        "path": "artifacts/research/2026-12-28/python-order-results/review.json",
+        "sha256": "f34cf7289b5723d834c7dd5edf49298f0b9d3dee07d63c64b811b84f8ac09099"
+      },
+      "sources": [
+        "artifacts/research/2026-12-28/python-order-results/README.md",
+        "artifacts/research/2026-12-28/python-order-results/comparison.svg",
+        "artifacts/research/2026-12-28/python-order-results/measurements.csv",
         "data/development_plan.json",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "tests/test_report_muse_python_order.py",
+        "tools/report_muse_python_order.py"
       ]
     }
   ],
-  "history_sha256": "98cf9c697b16970d9ab699cb72f753ded8426c55fea650521402c56a5256dd03"
+  "history_sha256": "a19e43c38166a4d8251f9f6d1c9187a41fca4af5b43a1db69b3e9fa30891c290"
 }

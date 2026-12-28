@@ -1,0 +1,193 @@
+"""Reproduce the two-order Muse comparison from anonymous, chronological EvalPlus observations."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+from collections import Counter
+from typing import Any
+
+import muse_evalplus_order as order
+from _muse_pair import ARMS, MAX_TOKENS, Pair, encode, pinned, sha256
+from _trial_report_cli import REPORT_ERRORS, ReportParser
+from _trial_transcript import strict_json
+from muse_scorecard import FAMILIES, number, schedule
+
+STUDY = order.REHEARSAL.parent.parent / "python-order-controller/review.json"
+RESULTS = order.REHEARSAL.parent.parent / "python-order-results"
+HEADER = "block,slot,source_position,extracted,extracted_base,raw,raw_base,truncated,prompt_tokens,generated_tokens,elapsed_ms"
+DATASETS = dict(zip(FAMILIES[:2], ("HumanEval", "Mbpp"), strict=True))
+Groups = dict[str, list[tuple[Pair, Pair]]]
+
+
+def calculate(raw: bytes) -> tuple[Groups, dict[str, Any]]:
+    """Assign the two repeated answers per condition to the same original task."""
+    layout = strict_json(pinned(order.REHEARSAL, order.REHEARSAL_SHA256))["rehearsal"]["blocks"]
+    slots = schedule()[:48]
+    stream = csv.reader(io.StringIO(raw.decode("utf8")), strict=True)
+    if next(stream, []) != HEADER.split(","):
+        raise ValueError("Unexpected columns")
+    expected = (
+        (block, i, n) for block, positions in zip(order.BLOCKS, layout, strict=True) for i, n in enumerate(positions, 1)
+    )
+    usage = {
+        family: {arm: Counter(prompt_tokens=0, generated_tokens=0, truncated=0) for arm in ARMS} for family in DATASETS
+    }
+    elapsed = {name: Counter({arm: 0 for arm in ARMS}) for name in DATASETS.values()}
+    seen: dict[tuple[str, int], tuple[Pair, Pair]] = {}
+    for row, (block, i, n) in zip(stream, expected, strict=True):
+        if len(row) != 11 or row[:3] != [block, str(i), str(n)]:
+            raise ValueError("Unexpected request assignment")
+        family, task, arm = slots[n - 1]
+        periods = seen.setdefault((family, task), ({}, {}))
+        pair = periods[(i - 1) // 8]
+        if arm in pair:
+            raise ValueError("Duplicate observation")
+        ex, base, raw_plus, raw_base, cut = [bool(number(val, 0, 1)) for val in row[3:8]]
+        if (ex and not base) or (raw_plus and not raw_base):
+            raise ValueError("Extended pass requires base pass")
+        pair[arm] = dict(extracted=ex, extracted_base=base, raw=raw_plus, raw_base=raw_base)
+        counts = usage[family][arm]
+        counts["truncated"] += cut
+        counts["prompt_tokens"] += number(row[8], 1, 524288)
+        counts["generated_tokens"] += number(row[9], 0, MAX_TOKENS)
+        elapsed[DATASETS[family]][arm] += number(row[10], 0, 900000)
+    tasks = {family: [seen[family, n] for n in range(1, 13)] for family in DATASETS}
+    result = {
+        DATASETS[family]: dict(usage=usage[family], metrics={name: order.analyze(rows, name) for name in order.METRICS})
+        for family, rows in tasks.items()
+    }
+    return tasks, {"datasets": result, "elapsed_ms": elapsed}
+
+
+def chart(rows: Groups) -> bytes:
+    """Align the same task across orders. Shape and color both identify outcomes."""
+    out = [
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img" aria-labelledby="title desc">',
+        '<title id="title">Muse with and without the installed Python guide</title>',
+        '<desc id="desc">Each column represents one development task, repeated in both request orders. A plus is a guide win, a minus a loss, a filled dot two passes and an empty dot two failures.</desc>',
+        '<rect width="1060" height="470" fill="#ffffff"/>',
+        '<g font-family="Segoe UI, Arial, sans-serif" fill="#152942" font-size="16">',
+        '<text x="30" y="40" font-weight="700" font-size="25">Which tasks pass in both request orders?</text>',
+        '<text x="30" y="69" fill="#465a70">Muse  /  Installed Python guide  /  24 development tasks  /  Base and extended tests after extraction</text>',
+    ]
+    for j, (label, rows_for_family) in enumerate(rows.items()):
+        y = 114 + j * 151
+        out.append(f'<text x="30" y="{y}" font-weight="700" font-size="20">{label}</text>')
+        for n in range(12):
+            out.append(
+                f'<text x="{264 + n * 34}" y="{y}" text-anchor="middle" fill="#516479" font-size="14">{n + 1}</text>'
+            )
+        for x, t in ((749, "Without guide"), (884, "With guide"), (994, "Change")):
+            out.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-weight="600">{t}</text>')
+        for k, arm in enumerate(ARMS):
+            center = y + 35 + k * 43
+            title = ("Without guide first", "With guide first")[k]
+            out.extend(
+                [
+                    f'<rect x="21" y="{center - 19}" width="1018" height="38" rx="6" fill="#f3f6fa"/>',
+                    f'<text x="30" y="{center + 5}">{title}</text>',
+                ]
+            )
+            counts = Counter({a: 0 for a in ARMS})
+            for n, periods in enumerate(rows_for_family):
+                (pair,) = [p for p in periods if next(iter(p)) == arm]
+                a, b = (pair[key]["extracted"] for key in ARMS)
+                counts["default"] += a
+                counts["collection"] += b
+                out.append(marker(264 + n * 34, center, a, b))
+            for x, key in zip((749, 884), ARMS, strict=True):
+                out.append(
+                    f'<text x="{x}" y="{center + 5}" text-anchor="middle">{counts[key]}/12 ({100 * counts[key] / 12:.1f}%)</text>'
+                )
+            delta = counts["collection"] - counts["default"]
+            gain = f"{delta * 100 / 12:+.1f}" if delta else "0.0"
+            out.append(f'<text x="994" y="{center + 5}" text-anchor="middle" font-weight="600">{gain} pp</text>')
+    for x, label, a, b in (
+        (41, "Guide win", False, True),
+        (214, "Guide loss", True, False),
+        (385, "Both passed", True, True),
+        (590, "Both failed", False, False),
+    ):
+        out.extend([marker(x, 400, a, b), f'<text x="{x + 20}" y="405">{label}</text>'])
+    out.extend(
+        [
+            '<text x="30" y="447" fill="#465a70">Each column within a dataset is one task. The two rows reuse those tasks. Changes are in percentage points.</text>',
+            "</g>",
+            "</svg>",
+        ]
+    )
+    return ("\n".join(out) + "\n").encode()
+
+
+def marker(x: int, y: int, baseline: bool, guided: bool) -> str:
+    if baseline == guided:
+        fill = "#445978" if baseline else "white"
+        return f'<circle cx="{x}" cy="{y}" r="7" fill="{fill}" stroke="#445978" stroke-width="2"/>'
+    color = "#006c5f" if guided else "#b54220"
+    path = "M-5 0h10 M0 -5v10" if guided else "M-5 0h10"
+    return (
+        f'<g transform="translate({x} {y})"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="{color}"/>'
+        f'<path d="{path}" stroke="white" stroke-width="3" stroke-linecap="round"/></g>'
+    )
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = ReportParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Verify the committed chart without rewriting it")
+    parser.add_argument("--json", action="store_true", help="Print all four matched comparisons and usage")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        review = strict_json((RESULTS / "review.json").read_bytes())
+        controller = strict_json(pinned(STUDY, review["controller_sha256"]))
+        scope = dict(model_invocations=102, development_tasks=24, confirmation_tasks=0)
+        if encode({k: review[k] for k in scope}) != encode(scope):
+            raise ValueError("Unexpected study size")
+        audit = dict(
+            study_sha256=controller["study_sha256"],
+            scope="python_order_development",
+            confirmation_tasks=0,
+            isolation=review["isolation"],
+        )
+        index = dict(audit_sha256=sha256(encode(audit)), blocks=review["receipt_indexes"])
+        if (
+            audit["isolation"]["server_reset_verified"] is not False
+            or set(review["receipt_indexes"]) != set(order.BLOCKS)
+            or set(audit["isolation"]["blocks"]) != set(order.BLOCKS)
+            or sha256(encode(index)) != review["grades_sha256"]
+        ):
+            raise ValueError("Inconsistent grade index")
+        raw = pinned(RESULTS / "measurements.csv", review["artifacts"]["measurements.csv"])
+        groups, result = calculate(raw)
+        if (
+            review["study_sha256"] != controller["study_sha256"]
+            or review["summary_sha256"] != sha256(encode(result))
+            or controller["rehearsal_sha256"] != order.REHEARSAL_SHA256
+            or controller["protocol_sha256"] != order.PROTOCOL_SHA256
+            or review["datasets_sha256"] != sha256(encode(result["datasets"]))
+        ):
+            raise ValueError("Unbound comparison")
+        image = chart(groups)
+        if sha256(image) != review["artifacts"]["comparison.svg"]:
+            raise ValueError("Chart does not match the reviewed bytes")
+        target = RESULTS / "comparison.svg"
+        if args.check:
+            if target.read_bytes() != image:
+                raise ValueError("Stale chart")
+        else:
+            target.write_bytes(image)
+    except (*REPORT_ERRORS, csv.Error):
+        print('{"ok":false}')
+        return 1
+    print(json.dumps({"ok": True, **scope, **(result if args.json else {})}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

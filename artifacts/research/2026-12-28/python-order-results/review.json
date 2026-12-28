@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-28",
+  "previous_revision": "b14af926268c248ba80a50c000d9ef8ea6232e91",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-28/python-order-results/README.md",
+      "sha256": "014d5598b7d3154066e7859819b14dda8ad016c39324b6b451d9f3133d210ed5"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/python-order-results/comparison.svg",
+      "sha256": "b36341fe00cb6802eaf33d9b2429f964f1199878242a2131e45955bc3010b5a8"
+    },
+    {
+      "path": "artifacts/research/2026-12-28/python-order-results/measurements.csv",
+      "sha256": "c516b493ebffa871a6c998aca490d3dfb03b9a9bbb2c298eb63424da585ce17b"
+    },
+    {
+      "path": "data/development_plan.json",
+      "sha256": "c5846ddf32d55ddda28c388bfc21bd016a0860f0bb2bb16833ce3332239f0079"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "92ff9c781b27476ebb59c9acab7a7d7c429f07115d4998d5192d9c476f7558af"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "7527089063e32d300dd29967783f054a031b62adee78c44aece01cc5b5afd55a"
+    },
+    {
+      "path": "tests/test_report_muse_python_order.py",
+      "sha256": "06ca91a275d5bf05b507396d8227077998e714c4db59cb315f229c6b7d84ffc3"
+    },
+    {
+      "path": "tools/report_muse_python_order.py",
+      "sha256": "77ae7f38338dc68c0dd1fa57eb47cf1b4d158569fcd8892ba01414dc452e0bf7"
+    }
+  ],
+  "controller_sha256": "689be1270a7e72a43dcfbc87373a0162de5822e68530b58a17a321625a0c4a01",
+  "study_sha256": "9d79e0a2a42f78bcfbf3c6fd170bc5291aa5e2d2059b56344ce1c4a4dd85135e",
+  "summary_sha256": "f90b7e553fefac46d53c3b46083f9d3afe4738b2f826e2545d192467683a1aab",
+  "datasets_sha256": "3d44f14c797e425a12ff98fa95fd094239743cfed326e60c3f02d219ec6001b3",
+  "grades_sha256": "e8e0d5b4208681bf104a392d4e1090810d8da8cb3c18ff342e5adf0890508412",
+  "receipt_indexes": {
+    "01": "ce04052a51bb2357588cfab1762a449d4644cca32bd1aedad4681c3b53cfdef7",
+    "02": "bba7cb6e96220a9c710d8199c5a34c6759b0e5b0854efdbc2acebfa4d85c8f16",
+    "03": "90b98b166e309ba416826d155aa2be9c95967d0c5f9a436810f872052cdb1884",
+    "04": "4192728bee063e884a8ba20e6290e65bec8622b6feee65cf5691cfb6e7153c18",
+    "05": "cc083067d9bfa8f8bc8fa9f3496303f75a5424672f7f3ffc7fbfb9b2f947702d",
+    "06": "7f0f27ea35cef2f4435f3e46827996b398c5a750cd8706f13da584cc32ef03b5"
+  },
+  "artifacts": {
+    "measurements.csv": "c516b493ebffa871a6c998aca490d3dfb03b9a9bbb2c298eb63424da585ce17b",
+    "comparison.svg": "b36341fe00cb6802eaf33d9b2429f964f1199878242a2131e45955bc3010b5a8"
+  },
+  "model_invocations": 102,
+  "development_tasks": 24,
+  "confirmation_tasks": 0,
+  "isolation": {
+    "blocks": {
+      "01": {
+        "records_sha256": "71e57d9a2e5509a833e2cc143793e0923db82fcb28d5966deae170bc13368cd0",
+        "readiness_cached_tokens": 30,
+        "cached_tokens_histogram": {
+          "default": {
+            "138": 6,
+            "161": 2
+          },
+          "collection": {
+            "138": 5,
+            "625": 2,
+            "0": 1
+          }
+        }
+      },
+      "02": {
+        "records_sha256": "ba78062e37579b8cbbaf471fa249208797c10380cda94093fb2da7207e858628",
+        "readiness_cached_tokens": 138,
+        "cached_tokens_histogram": {
+          "default": {
+            "138": 5,
+            "161": 3
+          },
+          "collection": {
+            "138": 6,
+            "625": 2
+          }
+        }
+      },
+      "03": {
+        "records_sha256": "c8bf1634e6af75b220a18c3b2118f6535cdbef3b9c114a1d7d93840031df740e",
+        "readiness_cached_tokens": 138,
+        "cached_tokens_histogram": {
+          "default": {
+            "0": 4,
+            "138": 4
+          },
+          "collection": {
+            "138": 6,
+            "0": 2
+          }
+        }
+      },
+      "04": {
+        "records_sha256": "2bf694e4051a753ddfd97de834f635b2a9f8a765218669a3cdff9b69cc5d3165",
+        "readiness_cached_tokens": 138,
+        "cached_tokens_histogram": {
+          "default": {
+            "138": 6,
+            "0": 1,
+            "161": 1
+          },
+          "collection": {
+            "138": 6,
+            "625": 1,
+            "0": 1
+          }
+        }
+      },
+      "05": {
+        "records_sha256": "2a2aa347886d436e145b35d8a4c69dee5e7b6ed37fd880031e5eecce48e20807",
+        "readiness_cached_tokens": 138,
+        "cached_tokens_histogram": {
+          "default": {
+            "0": 1,
+            "161": 3,
+            "138": 4
+          },
+          "collection": {
+            "138": 6,
+            "625": 1,
+            "0": 1
+          }
+        }
+      },
+      "06": {
+        "records_sha256": "76277549a6f2a6100407734b3d3bb1af4f95087c4cb71251eb64dafb529088cc",
+        "readiness_cached_tokens": 138,
+        "cached_tokens_histogram": {
+          "default": {
+            "138": 4,
+            "0": 2,
+            "161": 2
+          },
+          "collection": {
+            "138": 3,
+            "0": 3,
+            "625": 2
+          }
+        }
+      }
+    },
+    "server_reset_verified": false
+  },
+  "checks": [
+    "Verified all six blocks against the frozen requests, earlier run and service identity before grading. Kept raw evidence private. No internal service reset could be verified.",
+    "Checked the native grade chain and independently reconstructed all four outcomes, both periods and both leading conditions from the private receipts. Compared the public reconstruction against all dataset summaries including usage.",
+    "Tested reversed effects with a zero average, malformed observations, mismatched source assignments, stale charts and invalid review references. Synthetic fixtures contribute no observations.",
+    "Affected tests on Linux and Windows. Linux 892 passed. Windows 888 passed and four Linux-only checks skipped. All four passed on Linux. Ruff lint and formatting passed. Compiled all changed tool and test modules and checked them with Mypy for Python 3.11 through 3.14 on both targets."
+  ],
+  "scope": "Muse Python development repeat. No confirmation tasks or promotion."
+}

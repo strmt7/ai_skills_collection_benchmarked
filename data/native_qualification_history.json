@@ -2812,7 +2812,8 @@
       "superseded_sources": [
         "docs/development-history.md",
         "docs/development-status.md",
-        "tools/verify_cocoindex_linux.py"
+        "tools/verify_cocoindex_linux.py",
+        "tools/verify_crawl4ai_wheel.py"
       ]
     },
     {
@@ -3519,7 +3520,8 @@
         ".github/workflows/npm-cache-install.yml",
         ".github/workflows/offline-validation.yml",
         ".github/workflows/pnpm-cache-install.yml",
-        ".github/workflows/ruff.yml"
+        ".github/workflows/ruff.yml",
+        "tests/test_crawl4ai_source.py"
       ]
     },
     {
@@ -9305,6 +9307,25 @@
       "superseded_sources": [
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/python-order-controller/review.json",
+        "sha256": "689be1270a7e72a43dcfbc87373a0162de5822e68530b58a17a321625a0c4a01"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/deployment-review/review.json",
+        "sha256": "d3a171293f7733e18acf051946b7c4ca84ec32d6235ab1d84ad809ec31b44f0a"
+      },
+      "superseded_sources": [
+        "data/development_plan.json",
+        "docs/development-status.md"
       ]
     }
   ]

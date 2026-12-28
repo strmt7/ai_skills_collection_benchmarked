@@ -299,3 +299,31 @@ def test_runtime_inventory_rejects_duplicate_files():
         source.runtime_sources(
             {"runtime_files": [{"path": "source.py", "sha256": "a"}, {"path": "source.py", "sha256": "b"}]}
         )
+
+
+@pytest.mark.parametrize("linux_x86_64", [False, True])
+def test_current_crawler_lock_matches_admission(linux_x86_64: bool) -> None:
+    """Catch dependency updates that pass resolution but invalidate an installed profile."""
+    directory = source.ROOT / source.INPUTS
+    pin, lock = wheel.runtime_inputs(source.ROOT, linux_x86_64=linux_x86_64)
+    profile = json.loads((directory / ("linux.json" if linux_x86_64 else "source.json")).read_bytes())
+    original = (directory / "requirements.txt").read_text(encoding="utf-8").splitlines()
+    replacement = f"Crawl4AI=={pin['version']} --hash=sha256:{profile['qualified_wheel_sha256']}"
+    expected = [replacement if line.lower().startswith("crawl4ai==") else line for line in original]
+    assert expected.count(replacement) == 1
+    assert lock.decode().splitlines() == expected
+
+
+def test_conflicting_upstream_pin_cannot_survive_substitution(tmp_path: Path) -> None:
+    directory = tmp_path / source.INPUTS
+    directory.mkdir(parents=True)
+    for name in ("source.json", "requirements.txt"):
+        (directory / name).write_bytes((source.ROOT / source.INPUTS / name).read_bytes())
+    with (directory / "requirements.txt").open("a", encoding="utf-8") as stream:
+        stream.write("\ncrawl4ai-extra==1 --hash=sha256:" + "b" * 64 + "\n")
+    _, lock = wheel.runtime_inputs(tmp_path, linux_x86_64=False)
+    assert b"crawl4ai-extra==1 " in lock
+    with (directory / "requirements.txt").open("a", encoding="utf-8") as stream:
+        stream.write("\n  crawl4ai==0.0.1 --hash=sha256:" + "a" * 64 + "\n")
+    with pytest.raises(ValueError, match="one public Crawl4AI"):
+        wheel.runtime_inputs(tmp_path, linux_x86_64=False)

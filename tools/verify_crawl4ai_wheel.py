@@ -52,6 +52,35 @@ def linux_profile(root: Path, *, source_pin: bytes | None = None) -> tuple[dict[
     return profile, raw
 
 
+def runtime_inputs(root: Path, *, linux_x86_64: bool) -> tuple[dict[str, Any], bytes]:
+    """Derive the installation lock without building or accepting a wheel.
+
+    Offline validation and wheel admission must use the same substitution.
+    A change anywhere in the shared dependency lock needs a new Linux digest.
+    """
+    directory = root / INPUTS
+    source_pin = (directory / "source.json").read_bytes()
+    pin = json.loads(source_pin)
+    profile = None
+    if linux_x86_64:
+        profile, _ = linux_profile(root, source_pin=source_pin)
+        pin = pin | {"qualified_wheel_sha256": profile["qualified_wheel_sha256"]}
+    # Retain public upstream coordinates in version-control for advisory services.
+    # Only this generated install lock substitutes the admitted downstream wheel.
+    lock = (directory / "requirements.txt").read_text(encoding="utf-8")
+    if len(re.findall(r"(?im)^[ \t]*crawl4ai(?![\w.-])", lock)) != 1:
+        raise ValueError("Expected one public Crawl4AI requirement")
+    upstream = re.escape(pin["upstream_version"])
+    pattern = rf"(?im)^crawl4ai=={upstream} --hash=sha256:[0-9a-f]{{64}}$"
+    lock, count = re.subn(pattern, f"Crawl4AI=={pin['version']} --hash=sha256:{pin['qualified_wheel_sha256']}", lock)
+    if count != 1:
+        raise ValueError("public runtime lock must contain exactly one pinned upstream Crawl4AI record")
+    install_lock = lock.encode("utf-8")
+    if profile is not None and digest(install_lock) != profile["runtime_lock_sha256"]:
+        raise ValueError("Linux crawler admission requires the qualified runtime lock")
+    return pin, install_lock
+
+
 def verify_wheel(root: Path, wheel: Path, *, linux_x86_64: bool = False) -> tuple[dict[str, Any], bytes]:
     """Verify a Crawl4AI wheel and derive the platform install lock.
 
@@ -75,12 +104,7 @@ def verify_wheel(root: Path, wheel: Path, *, linux_x86_64: bool = False) -> tupl
         If the supplied wheel, lock or admission inputs differ from their pins.
     """
     directory = root / INPUTS
-    source_pin = (directory / "source.json").read_bytes()
-    pin = json.loads(source_pin)
-    profile = None
-    if linux_x86_64:
-        profile, _ = linux_profile(root, source_pin=source_pin)
-        pin = pin | {"qualified_wheel_sha256": profile["qualified_wheel_sha256"]}
+    pin, install_lock = runtime_inputs(root, linux_x86_64=linux_x86_64)
     raw = wheel.read_bytes()
     if digest(raw) != pin["qualified_wheel_sha256"]:
         raise ValueError("wheel differs from qualified reproducible build")
@@ -102,17 +126,6 @@ def verify_wheel(root: Path, wheel: Path, *, linux_x86_64: bool = False) -> tupl
             candidates = [item for item in names if item.endswith("/licenses/" + name)]
             if len(candidates) != 1 or archive.read(candidates[0]) != expected.read_bytes():
                 raise ValueError("wheel license or attribution differs")
-    # Retain public upstream coordinates in version-control for advisory services.
-    # Only this generated install lock substitutes the admitted downstream wheel.
-    lock = (directory / "requirements.txt").read_text(encoding="utf-8")
-    upstream = re.escape(pin["upstream_version"])
-    pattern = rf"(?im)^crawl4ai=={upstream} --hash=sha256:[0-9a-f]{{64}}$"
-    lock, count = re.subn(pattern, f"Crawl4AI=={pin['version']} --hash=sha256:{pin['qualified_wheel_sha256']}", lock)
-    if count != 1:
-        raise ValueError("public runtime lock must contain exactly one pinned upstream Crawl4AI record")
-    install_lock = lock.encode("utf-8")
-    if profile is not None and digest(install_lock) != profile["runtime_lock_sha256"]:
-        raise ValueError("Linux crawler admission requires the qualified runtime lock")
     return pin, install_lock
 
 
