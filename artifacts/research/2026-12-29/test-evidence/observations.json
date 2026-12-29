@@ -1,0 +1,473 @@
+{
+  "scope": "component_checks_only",
+  "previous_revision": "78575e229a9ff0f7b8058b975f9996e4615970fe",
+  "model_invocations": 0,
+  "comparison": {
+    "report_fixture": {
+      "python": "3.14.11",
+      "pytest": "9.2.0",
+      "defusedxml": "0.7.1",
+      "fixture": "3748f681c361d5a330a1cecc98f09cc32ac1bc9084427fbf4daf224d88031cc4",
+      "reports": {
+        "before": {
+          "exit": 1,
+          "tests": 2,
+          "failure_count": 1,
+          "skipped": 0
+        },
+        "after": {
+          "exit": 0,
+          "tests": 2,
+          "failure_count": 0,
+          "skipped": 0
+        },
+        "unfiltered": {
+          "exit": 1,
+          "tests": 3,
+          "failure_count": 1,
+          "skipped": 0
+        },
+        "skipped": {
+          "exit": 0,
+          "tests": 3,
+          "failure_count": 0,
+          "skipped": 1
+        },
+        "xfail": {
+          "exit": 0,
+          "tests": 3,
+          "failure_count": 0,
+          "skipped": 1
+        },
+        "positive": {
+          "exit": 0,
+          "tests": 3,
+          "failure_count": 0,
+          "skipped": 0
+        },
+        "inverse": {
+          "exit": 0,
+          "tests": 2,
+          "failure_count": 0,
+          "skipped": 0
+        },
+        "empty": {
+          "exit": 5,
+          "tests": 0,
+          "failure_count": 0,
+          "skipped": 0
+        }
+      },
+      "original_sha256": "fc9d0cb40b85bef9b62d4127d3d6ec59b9f03e7bd61346a59de20584e701600e",
+      "original_limited": {
+        "exit": 0,
+        "record": {
+          "added": 0,
+          "after": {
+            "reported_pass": 2
+          },
+          "before": {
+            "failure": 1,
+            "reported_pass": 1
+          },
+          "examples": [],
+          "exit_codes": [
+            1,
+            0
+          ],
+          "issues": {},
+          "required_fixes": {
+            "failure_to_pass": 1,
+            "requested": 1
+          },
+          "status": "retained"
+        }
+      },
+      "new_sha256": "37d7fd36893c764b18e36dfbd98506c07ba686eb6fa0f53b5088eaa48a287398",
+      "cases": {
+        "after": {
+          "exit": 1,
+          "pass_count": 0,
+          "status": "review",
+          "issues": {
+            "required_case_missing": 1
+          }
+        },
+        "unfiltered": {
+          "exit": 1,
+          "pass_count": 0,
+          "status": "review",
+          "issues": {
+            "failure": 1,
+            "required_case_not_passing": 1,
+            "unsuccessful_after_run": 1
+          }
+        },
+        "skipped": {
+          "exit": 1,
+          "pass_count": 0,
+          "status": "review",
+          "issues": {
+            "new_or_changed_skip": 1,
+            "required_case_not_passing": 1
+          }
+        },
+        "xfail": {
+          "exit": 1,
+          "pass_count": 0,
+          "status": "review",
+          "issues": {
+            "new_or_changed_skip": 1,
+            "required_case_not_passing": 1
+          }
+        },
+        "positive": {
+          "exit": 0,
+          "pass_count": 1,
+          "status": "retained",
+          "issues": {}
+        },
+        "inverse": {
+          "exit": 1,
+          "pass_count": 1,
+          "status": "review",
+          "issues": {
+            "missing": 1,
+            "target_not_passing_after": 1
+          }
+        },
+        "empty": {
+          "exit": 2,
+          "pass_count": null,
+          "status": "invalid",
+          "issues": {}
+        }
+      },
+      "source": "78575e229a9ff0f7b8058b975f9996e4615970fe"
+    },
+    "paired_pass_count": {
+      "repetitions": 2,
+      "patterns": 625,
+      "binary_completions": 4096
+    }
+  },
+  "library": {
+    "before": {
+      "portable": 130,
+      "declared": 25,
+      "manual_only": 41,
+      "manual_with_actions": 1,
+      "procedures": 70,
+      "prompt_only": 10,
+      "undeclared": 105
+    },
+    "after": {
+      "portable": 130,
+      "declared": 29,
+      "manual_only": 41,
+      "manual_with_actions": 1,
+      "procedures": 86,
+      "prompt_only": 15,
+      "undeclared": 101
+    },
+    "action_combinations_per_guide": 512,
+    "reviewed": [
+      "verification-loop-shell-status",
+      "eval-harness-integrity",
+      "webapp-testing-current",
+      "e2e-testing-current"
+    ],
+    "routes": [
+      {
+        "version": "before",
+        "query": "Check which CI checks passed and confirm project test results from a JUnit report",
+        "top_three": [
+          "verification-loop-shell-status",
+          "azure-pipelines-generator",
+          "bun-runtime-current"
+        ],
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "version": "before",
+        "query": "Review paired outcomes in an agent evaluation with matched trials",
+        "top_three": [
+          "skill-authoring-current",
+          "eval-harness-integrity",
+          "gpu-workload-evaluation"
+        ],
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "version": "before",
+        "query": "Trace a Playwright end-to-end search journey with a delayed response",
+        "top_three": [
+          "e2e-testing-current",
+          "search-first-current",
+          "webapp-testing-current"
+        ],
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "version": "before",
+        "query": "Check the local application preview server before browser smoke tests",
+        "top_three": [
+          "webapp-testing-current",
+          "e2e-testing-current",
+          "mcp-server-patterns-current"
+        ],
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "version": "after",
+        "query": "Check which CI checks passed and confirm project test results from a JUnit report",
+        "top_three": [
+          "verification-loop-shell-status",
+          "azure-pipelines-generator",
+          "bun-runtime-current"
+        ],
+        "decision": "candidate",
+        "reason": null
+      },
+      {
+        "version": "after",
+        "query": "Review paired outcomes in an agent evaluation with matched trials",
+        "top_three": [
+          "skill-authoring-current",
+          "eval-harness-integrity",
+          "gpu-workload-evaluation"
+        ],
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "version": "after",
+        "query": "Trace a Playwright end-to-end search journey with a delayed response",
+        "top_three": [
+          "e2e-testing-current",
+          "webapp-testing-current",
+          "search-first-current"
+        ],
+        "decision": "candidate",
+        "reason": null
+      },
+      {
+        "version": "after",
+        "query": "Check the local application preview server before browser smoke tests",
+        "top_three": [
+          "webapp-testing-current",
+          "e2e-testing-current",
+          "mcp-server-patterns-current"
+        ],
+        "decision": "candidate",
+        "reason": null
+      }
+    ]
+  },
+  "browser": {
+    "node": "v26.15.1",
+    "npm": "12.2.3",
+    "programs": {
+      "@playwright/test": "1.66.1",
+      "typescript": "7.1.2",
+      "@types/node": "26.6.12"
+    },
+    "engine": "161.0.8219.4",
+    "guards_by_file_and_title": {
+      "ready": [
+        "health",
+        "write",
+        "read"
+      ],
+      "other-instance": [
+        "health"
+      ],
+      "wrong-app": [
+        "health"
+      ],
+      "warming": [
+        "health"
+      ],
+      "redirect": [
+        "health"
+      ],
+      "unavailable": [
+        "health"
+      ],
+      "malformed": [
+        "health"
+      ],
+      "missing-id": [],
+      "different-origin": [],
+      "rotated": [
+        "health",
+        "write",
+        "read",
+        "health"
+      ]
+    },
+    "search": {
+      "prior": {
+        "source": "b23ca81b5f1cc453c263f1f19b5b68604d362a571d93cf3f43fd69d802c3dcbe",
+        "control": "6a3a26855455f08a0d4680780c695afe2fc3499c1abeb159c8710bf368bc94f9",
+        "result": {
+          "replace": [
+            "passed",
+            null
+          ],
+          "already": [
+            "passed",
+            null
+          ],
+          "hidden": [
+            "passed",
+            null
+          ],
+          "stale": [
+            "failed",
+            "toHaveText"
+          ],
+          "duplicate": [
+            "failed",
+            "toHaveText"
+          ],
+          "http": [
+            "failed",
+            "toBe"
+          ]
+        }
+      },
+      "revised": {
+        "source": "054d1c34e8b1e9c6f7b4a51986e305659d20212522249a2362f4490a461b86cf",
+        "control": "6a3a26855455f08a0d4680780c695afe2fc3499c1abeb159c8710bf368bc94f9",
+        "result": {
+          "replace": [
+            "passed",
+            null
+          ],
+          "already": [
+            "failed",
+            "toHaveText"
+          ],
+          "hidden": [
+            "failed",
+            "toBeVisible"
+          ],
+          "stale": [
+            "failed",
+            "toHaveText"
+          ],
+          "duplicate": [
+            "failed",
+            "toHaveText"
+          ],
+          "http": [
+            "failed",
+            "toBe"
+          ]
+        }
+      }
+    },
+    "waits": {
+      "late_subscription_misses_completed_response": true,
+      "prearmed_query_matched_response_and_ui": true,
+      "failed_query_reaches_error_state": true,
+      "immediate_count_is_stale": true,
+      "web_assertion_waits_for_complete_results": true,
+      "network_idle_fails_while_ui_ready": true,
+      "no_external_requests": true
+    },
+    "remaining_owned_processes": 0
+  },
+  "compiler": {
+    "cross_checks": [
+      {
+        "typescript": "7.0.2",
+        "playwright": "1.63.0",
+        "fixture": "negative.spec.ts",
+        "codes": [
+          "TS2769",
+          "TS2353"
+        ],
+        "exit": 1,
+        "diagnostic_sha256": "f583c10629a037004f75553fa2a673fe5b873192d3787e989eb667f67580f095"
+      },
+      {
+        "typescript": "7.0.2",
+        "playwright": "1.63.0",
+        "fixture": "positive.spec.ts",
+        "codes": [],
+        "exit": 0,
+        "diagnostic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "typescript": "7.0.2",
+        "playwright": "1.66.1",
+        "fixture": "negative.spec.ts",
+        "codes": [
+          "TS2769",
+          "TS2353"
+        ],
+        "exit": 1,
+        "diagnostic_sha256": "f583c10629a037004f75553fa2a673fe5b873192d3787e989eb667f67580f095"
+      },
+      {
+        "typescript": "7.0.2",
+        "playwright": "1.66.1",
+        "fixture": "positive.spec.ts",
+        "codes": [],
+        "exit": 0,
+        "diagnostic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "typescript": "7.1.2",
+        "playwright": "1.63.0",
+        "fixture": "negative.spec.ts",
+        "codes": [
+          "TS2769",
+          "TS2353"
+        ],
+        "exit": 2,
+        "diagnostic_sha256": "f583c10629a037004f75553fa2a673fe5b873192d3787e989eb667f67580f095"
+      },
+      {
+        "typescript": "7.1.2",
+        "playwright": "1.63.0",
+        "fixture": "positive.spec.ts",
+        "codes": [],
+        "exit": 0,
+        "diagnostic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "typescript": "7.1.2",
+        "playwright": "1.66.1",
+        "fixture": "negative.spec.ts",
+        "codes": [
+          "TS2769",
+          "TS2353"
+        ],
+        "exit": 2,
+        "diagnostic_sha256": "f583c10629a037004f75553fa2a673fe5b873192d3787e989eb667f67580f095"
+      },
+      {
+        "typescript": "7.1.2",
+        "playwright": "1.66.1",
+        "fixture": "positive.spec.ts",
+        "codes": [],
+        "exit": 0,
+        "diagnostic_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "first_candidate_accepted": false,
+    "windows_linux_report_sha256": "3352e29f88929ac9d1d65d956d7f008a1bcf5f544403d2c29ac2717b0c6c50ac",
+    "current_exits": {
+      "negative.spec.ts": 2,
+      "positive.spec.ts": 0,
+      "unsupported_test_cli_slowmo_flag": 1
+    }
+  }
+}

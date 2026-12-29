@@ -79,11 +79,13 @@ graph and API qualification; a current entrypoint is insufficient.
 
 ## Public compiler controls
 
-The frozen package/lock and original negative/positive TypeScript fixtures now
-live in `benchmarks/dependency-regressions/fixtures/playwright-current/`. The
-public driver checks staged bytes and direct package identities, bounds compiler
-execution, requires exactly the intended two errors, and rejects infrastructure
-failures as negative successes. Both current controls pass.
+Use the [current compiler and browser controls](../benchmarks/dependency-regressions/fixtures/playwright-current/README.md)
+with their exact lock. The driver checks staged bytes and direct package
+identities, bounds execution and checks each diagnostic against its source
+location. The [December comparison](../artifacts/research/2026-12-29/test-evidence/README.md)
+separates a compiler exit change from the unsupported options themselves.
+The original [1.63.0 fixture](https://github.com/strmt7/ai_skills_collection_benchmarked/tree/78575e229a9ff0f7b8058b975f9996e4615970fe/benchmarks/dependency-regressions/fixtures/playwright-current)
+remains available for replay with its original driver.
 
 The first public driver attempted an unexported TypeScript 7 subpath and failed
 before compilation. That infrastructure failure is preserved separately. The

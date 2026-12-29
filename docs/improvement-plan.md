@@ -18,7 +18,7 @@ On [24 fresh tasks](../artifacts/research/2026-12-29/screened-python-results/REA
 the same installed text gained 4.17 points on HumanEval+ and tied on
 MBPP+. One answer accounts for the gain. MBPP base-only results fell
 8.33 points here and in the [previous study](muse-benchmarks.md#how-sensitive-are-the-python-gains).
-No guide was offered on either sample. Keep automatic delivery on hold.
+Automatic search abstained on both samples. Keep automatic delivery on hold.
 
 **Continue development.** As of 29 December 2026, no
 registered confirmation results meet the [final assessment](#p6--confirm-meaningful-gains-on-untouched-material)
@@ -155,10 +155,13 @@ The advancement decisions above are project criteria for future studies.
    separate drafting and snippet review from code inspection, edits and
    execution. The [C++ build guide](../included/improved/skills/makefile-generator-cpp/SKILL.md)
    and [Makefile validator](../included/improved/skills/makefile-validator-current/SKILL.md)
-   now distinguish a rule review from a verified rebuild. Of 130
-   installed guides, 25 declare procedures and 105 still need review.
-   Check availability separately from relevance before
-   enabling more procedures. Keep text reviews separate from runtime results.
+   now distinguish a rule review from a verified rebuild. Four
+   [testing guides](../artifacts/research/2026-12-29/test-evidence/README.md)
+   now separate review of supplied evidence from running checks. Of 130
+   installed guides, 29 declare 86 procedures. Review access requirements
+   for the remaining 61 guides eligible for search suggestions and 40
+   manual guides. Preserve explicit selection where required. Check
+   availability separately from relevance and reported results.
    The [SkillRet overlap](../artifacts/research/2026-12-28/skillret-transfer/README.md)
    covers only five original guide texts. It supplies no direct labels
    for the three revised guides. Keep that small sample in development.

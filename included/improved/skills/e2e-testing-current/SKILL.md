@@ -10,10 +10,15 @@ metadata:
 
 # Reliable browser journeys
 
-This maintained derivative
-is unbenchmarked for agent efficacy; original guidance remains in `provenance/`.
+## Review a supplied wait (`review-wait`)
 
-## Establish the test contract
+Identify the user action, the event it should cause and the visible change.
+Could the assertion already pass before the action? Could the right text
+exist only in a hidden element? Could the expected request fail while a
+background request succeeds? Use the supplied snippet to identify a
+specific false pass or missed event. Stop at a proposed correction.
+
+## Trace the journey (`trace-journey`)
 
 Inspect the actual journey, expected outcomes, existing runner, lockfile, browser
 matrix and test data. Cover the important successful path and a meaningful
@@ -21,12 +26,17 @@ failure or empty state. Derive expected results from product requirements or
 independent fixtures. A screenshot, HTTP success or nonzero result count alone
 does not establish that the intended behavior occurred.
 
-Use the project's declared runtime and matching Playwright/browser versions.
-Discover installations; provision missing dependencies through its locked setup
-in an owned environment. Do not replace the runner, install global packages or
-silently download a different tool through an unpinned command.
+Find the event handler and follow the result to the rendered state. Check
+where setup puts the application before each test. Report the first point
+where a stale result could satisfy the assertion. This inspection needs
+neither an edit nor a browser run.
 
-## Synchronize with observable behavior
+## Write the journey (`write-journey`)
+
+Keep the project's runner and browser matrix. Use an owned fixture with
+distinct starting and expected results. Include a failure case that
+would expose the defect. Without execution access, report the test as
+written and unrun.
 
 - Assert the relevant UI state with awaited, retrying locator assertions.
   Prefer roles and accessible names when they identify the intended control;
@@ -49,7 +59,9 @@ silently download a different tool through an unpinned command.
   response can overwrite the latest selection. See [out-of-order results](references/out-of-order-results.md)
   for a controlled response order and a check that both results were handled.
 
-For example, adapt this contract to the actual application's API and UI:
+For a search that replaces one visible item, seed the initial list with
+only `beta`. Searching for `alpha` must replace it with one visible card.
+Adapt the fixture, API and assertions together.
 
 ```typescript
 import { test, expect } from '@playwright/test'
@@ -59,6 +71,9 @@ test('search displays the expected item', async ({ page, baseURL }) => {
   const origin = new URL(baseURL).origin
   await page.goto('/items', { waitUntil: 'domcontentloaded' })
   await expect(page.getByRole('heading', { name: 'Items', exact: true })).toBeVisible()
+  const cards = page.getByTestId('item-card')
+  await expect(cards).toHaveText(['beta'])
+  await expect(cards).toBeVisible()
   const query = 'alpha'
   const [response] = await Promise.all([
     page.waitForResponse(response => {
@@ -69,15 +84,24 @@ test('search displays the expected item', async ({ page, baseURL }) => {
     page.getByTestId('search-input').fill(query),
   ])
   expect(response.status()).toBe(200)
-  await expect(page.getByTestId('item-card')).toHaveText([query])
+  await expect(cards).toHaveText([query])
+  await expect(cards).toBeVisible()
 })
 ```
 
-## Diagnose failures and own resources
+## Diagnose the run (`diagnose-journey`)
+
+Use the declared runtime and matching Playwright browser. Provision
+missing dependencies through the locked setup in an owned environment.
+Run the selected test independently. Confirm it rejects a stale or hidden
+result with the right assertion. An initial-state failure means the
+fixture did not establish the starting condition.
 
 Reproduce a failure with retries disabled. Use targeted repetitions when they
 test a specific race hypothesis. Preserve the first failure and distinguish
-failed, retried, flaky and skipped tests. Do not skip a failing critical journey
+failed, retried, flaky and skipped tests. A [retry](https://playwright.dev/docs/test-retries)
+may run in a fresh worker and browser while server data persists. Check
+both the starting data and the failed attempt. Do not skip a failing critical journey
 in CI, add retries or raise timeouts merely to obtain a green result. Explain
 any explicitly approved quarantine and keep its failed behavior visible.
 

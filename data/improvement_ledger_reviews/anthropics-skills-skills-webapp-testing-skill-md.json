@@ -7,11 +7,80 @@
   },
   "base_phases_sha256": "8f0109c23dbce95167f9b8894fe3977adefa0672720c65762fd9b5f1ae6e1c36",
   "phases": {
+    "research": {
+      "evidence": [
+        {
+          "path": "docs/research-browser-testing-packages.md",
+          "sha256": "3a9fa192aa0e744fe91a660a9308f61ca86c05829c14844aa0b4cfd7547b6f90"
+        },
+        {
+          "path": "artifacts/research/2026-10-02/webapp-server-runtime-controls-v2.json",
+          "sha256": "054d9d999de78cd69e3558861b7d979d3530e753a74357ba2442a8cca0c94cfd"
+        },
+        {
+          "path": "artifacts/research/2026-10-02/playwright-helper-runtime-controls.json",
+          "sha256": "ea8eabdba61d34ba43d1349d0ab8df0c5e79d2b07503fbf09c151d9e01948c21"
+        },
+        {
+          "path": "artifacts/research/2026-10-02/playwright-public-type-runtime-controls-v3.json",
+          "sha256": "0d9f06b731611f668d4ce0dd1c5d0af287887d2527fbd865cf192f817218b159"
+        },
+        {
+          "path": "artifacts/research/2026-11-01/anthropic-upstream-tree-delta.json",
+          "scope": "Raw upstream Git tree comparison only; content, license, runtime and agent-effectiveness reviews remain separate.",
+          "sha256": "8627febb9e9ec18df126c1805a32e7f04060e5c62f7ccb76d9fc55ae4763d663"
+        },
+        {
+          "path": "artifacts/research/2026-11-25/webapp-managed-service/review.json",
+          "sha256": "aea4fb728aa36f2b2027aff6a44ad7b3a208662be5b3fb7b7238c112e280572f"
+        }
+      ],
+      "resource_hash_policy": "catalog-canonical-v1",
+      "resources": {
+        "LICENSE.txt": {
+          "captured_raw_sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+          "review_scope": "Complete text/configuration/license review; runtime qualification is separately scoped in the research document and control receipts.",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "status": "reviewed"
+        },
+        "SKILL.md": {
+          "captured_raw_sha256": "4f50750c77f8c7972da336df8ac892943745a3fdbd739c55a8627949839cd340",
+          "review_scope": "Complete text/configuration/license review; runtime qualification is separately scoped in the research document and control receipts.",
+          "sha256": "1f77d7de1954dd311fbd319e993f54ce8de4f5855e59289630adb414d9bfdabc",
+          "status": "reviewed"
+        },
+        "examples/console_logging.py": {
+          "captured_raw_sha256": "e4236735be7684dd66817881ed9e25b508d1fb602f3635fc8fe4489a08ce5d14",
+          "review_scope": "Complete text/configuration/license review; runtime qualification is separately scoped in the research document and control receipts.",
+          "sha256": "d0f24ba7d23ec82cf9e8fe70c912826c0f67955e395bcd6a433d8c396ee57a7b",
+          "status": "reviewed"
+        },
+        "examples/element_discovery.py": {
+          "captured_raw_sha256": "aca3ffbf6d6f0692395d111c1cc2f61a5d952bb2a0fbab6c8d00514219912691",
+          "review_scope": "Complete text/configuration/license review; runtime qualification is separately scoped in the research document and control receipts.",
+          "sha256": "d5e9d1aca53e69a730cd11adec008ee7107cb172686b676fe18a96bc274e6667",
+          "status": "reviewed"
+        },
+        "examples/static_html_automation.py": {
+          "captured_raw_sha256": "3ca15c3aab69693e5f02c554b8bd501bd8134ff1d82136466f23369b5cf348b2",
+          "review_scope": "Complete text/configuration/license review; runtime qualification is separately scoped in the research document and control receipts.",
+          "sha256": "3cc4a8cc4b8c9142a15f3a9b517eafabf1496541539b0fed2c25434f4189377b",
+          "status": "reviewed"
+        },
+        "scripts/with_server.py": {
+          "captured_raw_sha256": "bad569c06e313d8a4290bbbef37bd53673ac7515754b04f5c67ddc55f7649094",
+          "review_scope": "Complete text/configuration/license review; runtime qualification is separately scoped in the research document and control receipts.",
+          "sha256": "c558ba21a3cea020cdf9c059e9c1e3119e01c23509227ee23fb4ae4f556e1373",
+          "status": "reviewed"
+        }
+      },
+      "status": "complete"
+    },
     "revision": {
       "evidence": [
         {
           "path": "included/improved/skills/webapp-testing-current/SKILL.md",
-          "sha256": "534929ff6b0a102ee079c3e79e646e30491d6f963823895c9342939f933f6fb3"
+          "sha256": "03862d67d4cde43a22ed4ce60a652b8898cbde28ba8865aef46509530db56620"
         },
         {
           "path": "artifacts/research/2026-10-02/improved-skills-manifest-six-overlays.json",
@@ -24,9 +93,22 @@
         {
           "path": "artifacts/research/2026-12-15/webapp-selected-journeys/review.json",
           "sha256": "a9850e736e0c58ebd32d28b315bd8e54794bba90dd17ef95fa019cb028aabc91"
+        },
+        {
+          "path": "included/improved/skills/webapp-testing-current/references/actions.json",
+          "sha256": "dca567a8858cef6f0662f4eae6197dc20f76d385f1331b0a9635eca9273c8922"
+        },
+        {
+          "path": "included/improved/skills/webapp-testing-current/NOTICE.md",
+          "sha256": "b92405b5a856dcae9dabd1773f3e0ad2db43ab44ad5c7faf4965925c522374e9"
+        },
+        {
+          "path": "artifacts/research/2026-12-29/test-evidence/observations.json",
+          "sha256": "b5400a16e6e0503d8f601196cbe2a24660f935e47b4d496526cd3b9f243621cd"
         }
       ],
-      "status": "complete"
+      "status": "complete",
+      "disposition": "Verify the intended application instance before each selected test writes. Distinguish plan review, live observation and changes to a test."
     }
   }
 }

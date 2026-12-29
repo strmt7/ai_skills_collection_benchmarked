@@ -1,0 +1,7 @@
+{
+  "$topics": ["playwright", "e2e", ["browser", "journey"], ["page", "object"], ["page", "objects"]],
+  "review-wait": ["read-prompt"],
+  "trace-journey": ["read-code", "read-tests"],
+  "write-journey": ["read-code", "read-tests", "write-tests"],
+  "diagnose-journey": ["read-code", "read-tests", "run-tests"]
+}

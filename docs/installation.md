@@ -110,6 +110,9 @@ For overlapping testing skills, choose by the decision you need to make.
 | Does a rule hold across generated inputs and boundary cases? | `property-testing-current` |
 | Would the existing tests catch a deliberate fault? | `mutation-testing-current` |
 | Did the required checks pass on the build users actually receive? | `verification-loop-shell-status` |
+| Are both sides of an agent comparison graded fairly, including incomplete trials? | `eval-harness-integrity` |
+| Does each selected test reach the intended local application before it writes data? | `webapp-testing-current` |
+| Does a Playwright check prove the user saw a change? | `e2e-testing-current` |
 
 In the parser example, the maintained search puts property-based testing
 first. Omit `--maintained` to search the originals. The same request can
@@ -506,6 +509,18 @@ apply to automatic suggestions only. If present, one group must match in
 full. Always respect `manual_only` and the task's permissions even when no
 actions are missing. Older installations may lack these options. Check
 `python -I -B library/find --help` before using them.
+
+For example, if you have a comparison report but no access to the grader,
+look up the evaluation guide in a library that includes it.
+
+```sh
+python -I -B library/find --id affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md --requirements --can read-prompt
+```
+
+Use `review-outcomes` to check how missing trials could change the result.
+To inspect the grader you also need `read-code` and `read-tests`. To run
+its controls you need `run-tests` as well. See the [worked comparison and
+testing examples](../artifacts/research/2026-12-29/test-evidence/README.md).
 
 For a backend job with an uncertain result, supply the delivery contract.
 

@@ -83,6 +83,36 @@ def test_bad_usage_on_unscored_slot_is_rejected(usage):
         compare(rows, "a", "b", [1])
 
 
+def test_unscored_pass_bounds_match_every_binary_completion():
+    choices = {
+        "task_passed": (1,),
+        "task_failed": (0,),
+        "harness_error": (0, 1),
+        "timed_out": (0, 1),
+        "invalid_scope": (0, 1),
+    }
+    for states in itertools.product(choices, repeat=4):
+        rows = [
+            attempt(name, rep, 1, state)
+            for (name, rep), state in zip(itertools.product(("old", "new"), (2, 4)), states, strict=True)
+        ]
+        possible = [c + d - a - b for a, b, c, d in itertools.product(*(choices[s] for s in states))]
+        expected = {"planned_pairs": 2, "minimum": min(possible), "maximum": max(possible)}
+        assert compare(reversed(rows), "old", "new", [4, 2])["pass_count_delta"] == expected
+
+
+def test_known_side_of_an_unscored_pair_still_constrains_the_range():
+    rows = [
+        attempt("a", 1, 1, "task_failed"),
+        attempt("b", 1, 1),
+        attempt("a", 2, 1),
+        attempt("b", 2, 1, "timed_out"),
+    ]
+    result = compare(rows, "a", "b", [1, 2])
+    assert result["outcomes"]["gain"] == result["outcomes"]["unscored"] == 1
+    assert result["pass_count_delta"] == {"planned_pairs": 2, "minimum": 0, "maximum": 1}
+
+
 def test_input_schedule_is_independent_of_observed_rows():
     rows = [attempt(name, 1, 1) for name in ("a", "b", "c")]
     assert compare(rows, "a", "b", [1])["outcomes"]["both_passed"] == 1

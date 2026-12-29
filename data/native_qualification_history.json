@@ -647,6 +647,7 @@
       },
       "superseded_sources": [
         "docs/benchmark-execution-plan.md",
+        "included/improved/skills/e2e-testing-current/NOTICE.md",
         "included/improved/skills/e2e-testing-current/SKILL.md",
         "included/improved/skills/eval-harness-integrity/SKILL.md",
         "included/improved/skills/verification-loop-shell-status/NOTICE.md",
@@ -4098,6 +4099,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "included/improved/skills/webapp-testing-current/NOTICE.md",
         "included/improved/skills/webapp-testing-current/SKILL.md",
         "tools/_windows_owned_python.py"
       ]
@@ -6717,10 +6719,14 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "included/improved/skills/eval-harness-integrity/SKILL.md",
+        "included/improved/skills/eval-harness-integrity/examples/paired_usage.py",
+        "included/improved/skills/eval-harness-integrity/references/repeated-attempts.md",
         "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tests/test_paired_usage_example.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
@@ -6754,6 +6760,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tests/test_paired_usage_example.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
@@ -6790,6 +6797,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tests/test_paired_usage_example.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
@@ -6832,6 +6840,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tests/test_paired_usage_example.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
@@ -6854,6 +6863,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tests/test_paired_usage_example.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
@@ -6888,6 +6898,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tests/test_paired_usage_example.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
@@ -6910,6 +6921,7 @@
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
+        "tests/test_paired_usage_example.py",
         "tests/test_summarize_multi_task_trials.py",
         "tools/_installed_search.py",
         "tools/manage_improvement_ledger.py",
@@ -7174,6 +7186,7 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-gitlab-ci-generator-skill-md.json",
+        "data/improvement_ledger_reviews/anthropics-skills-skills-webapp-testing-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-qa-response-skill-md.json",
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md.json",
@@ -7191,6 +7204,7 @@
         "included/improved/skills/backend-patterns-current/SKILL.md",
         "included/improved/skills/clarify-when-needed/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
+        "included/improved/skills/e2e-testing-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "included/improved/skills/paired-api-regression/SKILL.md",
@@ -7198,6 +7212,7 @@
         "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/support-reply-review/SKILL.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "included/improved/skills/webapp-testing-current/SKILL.md",
         "tests/test_azure_pipeline_sequence_preflight.py",
         "tests/test_docs_python_inventory_evidence.py",
         "tests/test_documentation_contracts.py",
@@ -9130,9 +9145,14 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
         "docs/skill-effectiveness.md",
         "included/improved/skills/tdd-workflow-current/NOTICE.md",
-        "included/improved/skills/tdd-workflow-current/SKILL.md"
+        "included/improved/skills/tdd-workflow-current/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/NOTICE.md",
+        "included/improved/skills/verification-loop-shell-status/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+        "tests/test_pytest_inventory_skill.py"
       ]
     },
     {
@@ -9842,6 +9862,7 @@
         "sha256": "e65c0b1dd8ad3cdc3ac441768fdc4bcbdf8b46226991d87d64c548b4073fba57"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/improvement-plan.md",
         "tests/test_installed_search.py"
       ]
@@ -9853,7 +9874,8 @@
       },
       "superseded_sources": [
         "docs/improvement-plan.md",
-        "docs/installation.md"
+        "docs/installation.md",
+        "tests/test_installed_search.py"
       ]
     },
     {
@@ -9902,6 +9924,7 @@
       },
       "superseded_sources": [
         "docs/improvement-plan.md",
+        "docs/installation.md",
         "docs/muse-benchmarks.md"
       ]
     },
@@ -9927,6 +9950,16 @@
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/procedure-qualification/review.json",
+        "sha256": "9d4655c0b0dd377c4624bcba4fd77b1659dc648e5acd3324ed7527d9aea5ae71"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/improvement-plan.md"
       ]
     }
   ]

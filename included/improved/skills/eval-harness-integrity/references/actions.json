@@ -1,0 +1,7 @@
+{
+  "$topics": [["agent", "evaluation"], ["agent", "evaluations"], ["agent", "benchmark"], ["matched", "trials"], ["paired", "outcomes"], ["eval", "harness"]],
+  "review-comparison": ["read-prompt"],
+  "review-outcomes": ["read-prompt"],
+  "inspect-grader": ["read-code", "read-tests"],
+  "qualify-grader": ["read-code", "read-tests", "run-tests"]
+}

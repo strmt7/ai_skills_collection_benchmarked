@@ -10,61 +10,61 @@ metadata:
 
 # Controlled agent evaluation
 
-Read the repository's operating instructions and apply its mandatory development
-tools.
+## Check the proposed comparison (`review-comparison`)
 
-Define the decision, comparison, target task population, primary metric, and
-smallest useful effect before looking at confirmatory results. Keep the task
-inputs and acceptance checks independent of the instructions under evaluation.
+From the supplied design, name the decision, population, primary measure
+and smallest useful change. Match task, model, effort, ordinary tools,
+dependencies and budget. Vary only the declared intervention. Distinguish
+finding a guide, delivering it and completing the task. If the treatment
+changes both tools and guidance, the result covers that combination.
 
-1. **Choose tasks and conditions.** Pin real issues, workflows, or independently
-   specified requirements. Include meaningful regressions and cases beyond the
-   failure that motivated the change. Freeze the candidate and reserve tasks
-   that were never used to select or revise it. In a matched block, use the same
-   task, model, reasoning effort, ordinary tools, dependencies, and budgets.
-   Change only the declared intervention. Use fresh subject state. Check condition
-   order across the full sample and within planned strata before running. Record
-   the requested and observed model identities separately.
-2. **Qualify the evaluator.** Check the unchanged input, a known valid result,
-   a plausible wrong result, and an incomplete run. Try a valid equivalent
-   submission and verify the scorer applies the declared input contract.
-   Report input-format limitations separately from behavioral failures. An
-   unchanged input can already meet the scoring ceiling. For a repair task,
-   reproduce the original defect and keep unrelated valid behavior passing. Keep expected answers outside the
-   subject workspace. Score observable behavior. Use blinded judgment only
-   for criteria that executable checks cannot settle.
-   For generated tests, measure reference correctness, coverage and defect
-   detection separately. Run the same suite on the verified reference before
-   attributing a failure to a known defect. Use a wrong assertion and a
-   passing no-call or shape-only test to qualify what each metric detects.
-3. **Admit each result.** Keep the declared task and scorer revisions, actual
-   submission, native reports, exit or completion signal, scope checks, and
-   resource observations together. Check that the scorer graded the submitted
-   bytes. Reconcile the expected case IDs and counts with the reported outcomes
-   before accepting a score. A script can exit zero after an internal test
-   failure. A reporter can merge cases and use a different denominator from
-   the underlying test runner. Preserve the official metric and its unit.
-   Label other counts as diagnostics.
-   Verify the resolved framework and project-code origins. An installed copy
-   can hide an untested submission. Read
-   [grader admission](references/grader-admission.md) when qualifying a new
-   runtime, source handoff, skip rule or reporting format.
-4. **Account for every attempt.** Distinguish a complete task failure from an
-   interrupted run, unavailable grader, or invalid scope. Keep unscored
-   attempts visible and leave unavailable usage or timing unknown. Compare
-   paired task outcomes and report uncertainty, coverage, and exclusions.
-   Treat repeated samples on one task as repeated observations of that task.
-   Record shared repository or environment groups and account for their
-   dependence when estimating uncertainty.
-   Use [repeated-attempt metrics](references/repeated-attempts.md) for retry
-   budgets, consistency, missing outcomes and token comparisons. Before
-   attributing savings to a skill, check whether removing one matched run
-   reverses the result.
-5. **Iterate on development evidence.** Fix a general failure mechanism, rerun
-   affected checks, and compare with the frozen baselines on untouched tasks.
-   Compare resource use for comparable outcomes. Report neutral, harmful, and
-   inconclusive effects alongside improvements.
+Require independent tasks and acceptance checks. Reserve untouched cases
+before tuning. Freeze selection, order, stopping and retry rules in advance.
+Balance order within planned groups. Check how a fresh baseline excludes
+guides, earlier answers, memory and development context. A design review
+can identify a missing control. It cannot certify isolation or a result.
 
-Package checks, oracle controls, and native runner qualification measure their
-own scopes. A skill-effect claim requires measured outcomes from the declared
-agent comparisons.
+## Check the scorer's inputs (`inspect-grader`)
+
+Trace one candidate from submission to its actual score through the
+runner, tests and reports. Identify the submitted bytes, expected case
+IDs and unit of scoring. A wrapper can exit successfully after an internal
+failure. A report can merge cases. Compare the planned denominator with
+what the scorer actually counts. Keep reference answers outside the
+subject's accessible inputs. Record unresolved assumptions without
+claiming a result from source inspection.
+
+## Exercise the scorer (`qualify-grader`)
+
+Use the project's isolated test runner and pre-existing controls.
+Verify the resolved framework, imported code, inputs and scorer revision
+before accepting native results. Run the unchanged input, a known valid
+answer, an equivalent solution, a plausible mistake and an interrupted
+run. Check that the right cases ran and each decision has the expected
+cause. If a necessary control is unavailable, state the gap. This step
+does not authorize model calls or changes to the evaluator.
+
+For a repair, reproduce the defect and retain unrelated valid behavior.
+For generated tests, check the suite on the verified reference before
+measuring defect detection. A wrong assertion may fail on both versions.
+A passing no-call test can miss the behavior entirely. Keep coverage,
+reference correctness and fault detection separate. See [grader
+admission](references/grader-admission.md) for missing output and skips.
+
+## Interpret matched results (`review-outcomes`)
+
+Use the supplied schedule and outcomes. Match by task and repetition.
+Report planned, attempted, graded and missing counts. Preserve each
+failure and distinguish timeouts, invalid scope and harness errors.
+A missing score on one side leaves the other side's known result intact.
+For a sensitivity check, vary only unknown binary outcomes between
+failure and success. If those assignments change the decision, say so.
+Never present an assignment as a measured result.
+
+Count gains, regressions and ties. Show outcomes by order and check
+whether removing one task reverses the conclusion. Treat repeated
+answers as observations of one task. Account for shared repositories
+and environments in uncertainty estimates. Compare costs on comparable
+outcomes and leave missing usage unknown. See [repeated attempts](references/repeated-attempts.md)
+for worked examples. Report neutral and harmful effects. Investigate
+mechanisms on development material and test transfer on fresh tasks.

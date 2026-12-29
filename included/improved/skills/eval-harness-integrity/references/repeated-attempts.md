@@ -58,7 +58,24 @@ and `usage`. Use `task_passed`, `task_failed`, `invalid_scope`, `timed_out` or
 `harness_error`. Usage is null or contains nonnegative integer `input_tokens`,
 `output_tokens` and optionally `cached_input_tokens`.
 
-Positive deltas mean more tokens for the candidate. Missing pairs block
+### How much could missing results matter?
+
+`pass_count_delta` bounds candidate passes minus baseline passes over
+the planned pairs for this task. The bounds coincide when all slots
+have binary grades. With one observed gain and a second pair where
+the baseline passed and the candidate timed out, the range is zero
+to one extra pass over two pairs. The missing candidate can tie or
+lose that pair. It cannot win it.
+
+The range assumes each unscored slot could receive either binary grade.
+It cannot establish a score or statistical confidence. Preserve the
+publisher's policy for timeouts or invalid runs. Record a timeout as a
+scored failure only when the protocol actually grades it that way.
+Keep its original status in the run record.
+
+### Compare resource use
+
+Positive token deltas mean more tokens for the candidate. Missing pairs block
 analysis. Missing usage leaves the affected totals unknown. For a complete
 series of at least two pairs, inspect the range of totals after removing
 each pair in turn. Deltas of −100, +20 and +30 sum to −50, yet removing the

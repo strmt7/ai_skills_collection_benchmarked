@@ -19,9 +19,14 @@ const require = createRequire(resolve(values['package-root'], 'package.json'));
 const { chromium, expect, errors } = require('@playwright/test');
 const packageVersion = require('@playwright/test/package.json').version;
 const html = `<!doctype html><label>Search<input aria-label="Search"></label>
-<ul aria-label="Search results"></ul><script>
+<ul aria-label="Search results"></ul><output></output><script>
 document.querySelector('input').addEventListener('input', async event => {
   const response = await fetch('/api/search?q=' + encodeURIComponent(event.target.value));
+  if (!response.ok) {
+    document.querySelector('ul').replaceChildren();
+    document.querySelector('output').textContent = 'Search failed';
+    return;
+  }
   const data = await response.json();
   document.querySelector('ul').replaceChildren(...data.map(text => {
     const row = document.createElement('li'); row.textContent = text; return row;
@@ -29,15 +34,19 @@ document.querySelector('input').addEventListener('input', async event => {
 });
 window.pollTimer = setInterval(() => fetch('/poll').catch(() => {}), 100);
 </script>`;
+// Hold the result until the test has taken the initial snapshot.
+const slow = Promise.withResolvers();
 const server = createServer((request, response) => {
   const url = new URL(request.url, 'http://fixture.invalid');
   if (url.pathname === '/api/search') {
     const query = url.searchParams.get('q');
     const rows = query === 'slow' ? ['slow one', 'slow two', 'slow three'] : [query + ' result'];
-    setTimeout(() => {
-      response.writeHead(200, { 'content-type': 'application/json' });
+    const send = () => {
+      response.writeHead(query === 'unavailable' ? 503 : 200, { 'content-type': 'application/json' });
       response.end(JSON.stringify(rows));
-    }, query === 'slow' ? 600 : 0);
+    };
+    if (query === 'slow') slow.promise.then(send);
+    else send();
   } else if (url.pathname === '/poll') {
     setTimeout(() => response.end('poll'), 350);
   } else {
@@ -72,16 +81,24 @@ try {
     if (!(error instanceof errors.TimeoutError)) throw error;
     lateWaitTimedOut = true;
   }
-  const responsePromise = page.waitForResponse(response => {
-    const url = new URL(response.url());
-    return url.pathname === '/api/search' && url.searchParams.get('q') === 'second'
-      && response.request().method() === 'GET' && response.status() === 200;
-  }, { timeout: 2000 });
-  await input.fill('second');
-  await responsePromise;
-  await expect(results).toHaveText('second result');
+  async function search(query) {
+    const [response] = await Promise.all([
+      page.waitForResponse(reply => {
+        const url = new URL(reply.url());
+        return url.origin === origin && url.pathname === '/api/search'
+          && url.searchParams.get('q') === query && reply.request().method() === 'GET';
+      }, { timeout: 5000 }),
+      input.fill(query),
+    ]);
+    return response.status();
+  }
+  expect(await search('second')).toBe(200);
+  const items = results.getByRole('listitem');
+  await expect(items).toHaveText(['second result']);
+  await expect(items).toBeVisible();
   await input.fill('slow');
-  const immediateCount = await results.getByRole('listitem').count();
+  const immediateCount = await items.count();
+  slow.resolve();
   await expect(results.getByRole('listitem')).toHaveCount(3, { timeout: 3000 });
   let networkIdleTimedOut = false;
   try { await page.waitForLoadState('networkidle', { timeout: 1500 }); }
@@ -89,11 +106,15 @@ try {
     if (!(error instanceof errors.TimeoutError)) throw error;
     networkIdleTimedOut = true;
   }
-  await expect(results).toHaveText('slow oneslow twoslow three');
+  await expect(items).toHaveText(['slow one', 'slow two', 'slow three']);
+  expect(await search('unavailable')).toBe(503);
+  await expect(page.getByRole('status')).toHaveText('Search failed');
+  await expect(items).toHaveCount(0);
   await page.evaluate(() => clearInterval(window.pollTimer));
   const checks = {
     late_subscription_misses_completed_response: lateWaitTimedOut,
     prearmed_query_matched_response_and_ui: true,
+    failed_query_reaches_error_state: true,
     immediate_count_is_stale: immediateCount === 1,
     web_assertion_waits_for_complete_results: true,
     network_idle_fails_while_ui_ready: networkIdleTimedOut,
@@ -108,8 +129,12 @@ try {
   };
   await context.close();
 } finally {
-  if (browser) await browser.close();
-  await new Promise(done => { server.close(done); server.closeIdleConnections(); });
+  slow.resolve();
+  try {
+    if (browser) await browser.close();
+  } finally {
+    await new Promise(done => { server.close(done); server.closeAllConnections(); });
+  }
 }
 await mkdir(dirname(resolve(values.output)), { recursive: true });
 await writeFile(values.output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });

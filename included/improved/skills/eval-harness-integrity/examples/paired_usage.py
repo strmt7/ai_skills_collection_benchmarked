@@ -49,7 +49,8 @@ def compare(
 ) -> dict[str, Any]:
     """Compare two named conditions for one task against a separately supplied schedule.
 
-    Other conditions are ignored. Positive deltas mean the candidate used more.
+    Other conditions are ignored. Deltas subtract baseline from candidate.
+    The pass range varies only unscored slots over both possible binary outcomes.
     A reversal means that removing just that repetition changes the sign.
     """
     if not all(isinstance(name, str) and name.strip() for name in (baseline, candidate)) or baseline == candidate:
@@ -73,11 +74,15 @@ def compare(
     deltas: dict[str, dict[int, int]] = {metric: {} for metric in metrics}
     outcomes = {key: 0 for key in ("both_passed", "both_failed", "gain", "regression", "unscored")}
     successes = set()
+    minimum = maximum = 0
     for i, block in blocks.items():
         if len(block) != 2:
             raise ValueError("Missing planned attempt")
         left, right = block[baseline], block[candidate]
         pair = left["status"], right["status"]
+        # A recorded pass is certain. An unscored attempt can add at most one pass.
+        minimum += int(pair[1] == "task_passed") - int(pair[0] != "task_failed")
+        maximum += int(pair[1] != "task_failed") - int(pair[0] == "task_passed")
         if any(s not in ("task_passed", "task_failed") for s in pair):
             outcomes["unscored"] += 1
         elif pair[0] == pair[1] == "task_passed":
@@ -97,6 +102,7 @@ def compare(
         "baseline": baseline,
         "candidate": candidate,
         "outcomes": outcomes,
+        "pass_count_delta": {"planned_pairs": len(order), "minimum": minimum, "maximum": maximum},
         "all_pairs": {key: _sensitivity(values, len(order)) for key, values in deltas.items()},
         "both_passed": {
             key: _sensitivity({i: value for i, value in values.items() if i in successes}, len(successes))

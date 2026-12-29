@@ -10,3 +10,6 @@ package continues to hold the original helper and examples.
 
 The included example and its independent controls have their own source
 bindings. The overlay's agent-effectiveness status is unbenchmarked.
+
+On 29 December 2026 the overlay separated plan review and test authoring
+from execution and added checks for writes before setup and stale UI state.

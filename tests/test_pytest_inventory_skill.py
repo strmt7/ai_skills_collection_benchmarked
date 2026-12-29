@@ -286,6 +286,61 @@ def test_native_recovery_must_match_every_selected_parameter(tmp_path, capsys, m
     assert result["required_fixes"] == {"requested": 2, "failure_to_pass": 2}
 
 
+def test_repair_can_pass_while_both_runs_omit_a_required_case(tmp_path, capsys):
+    failure = report(CASE.replace("/>", "><failure/></testcase>"), failures=1)
+    fix = ("--exit-codes", "1", "0", "--require-fix", "mod", "test_previously_collected")
+    assert compare(tmp_path, capsys, failure, report(CASE), *fix)[0] == 0
+    gate = (*fix, "--require-pass", "mod", HIDDEN)
+    status, result = compare(tmp_path, capsys, failure, report(CASE), *gate)
+    assert status == 1 and result["issues"] == {"required_case_missing": 1}
+    assert result["required_fixes"] == {"requested": 1, "failure_to_pass": 1}
+    assert result["required_passes"] == {"requested": 1, "reported_pass": 0}
+    assert HIDDEN not in json.dumps(result)
+
+    extra = CASE.replace("test_previously_collected", HIDDEN)
+    wrong = report(CASE + extra.replace("mod", "other"), tests=2)
+    assert compare(tmp_path, capsys, failure, wrong, *gate)[0] == 1
+    status, result = compare(tmp_path, capsys, failure, report(CASE + extra, tests=2), *gate)
+    assert status == 0 and result["required_passes"] == {"requested": 1, "reported_pass": 1}
+    assert HIDDEN not in json.dumps(result)
+
+
+@pytest.mark.parametrize("kind", ["pytest.skip", "pytest.xfail"])
+def test_persistent_skip_cannot_satisfy_an_independent_case_list(tmp_path, capsys, kind):
+    skipped = CASE.replace("test_previously_collected", HIDDEN).replace("/>", f'><skipped type="{kind}"/></testcase>')
+    data = report(CASE + skipped, tests=2, skipped=1)
+    gate = (
+        "--exit-codes",
+        "0",
+        "0",
+        "--require-pass",
+        "mod",
+        "test_previously_collected",
+        "--require-pass",
+        "mod",
+        HIDDEN,
+    )
+    assert compare(tmp_path, capsys, data, data)[0] == 0
+    status, result = compare(tmp_path, capsys, data, data, *gate)
+    assert status == 1 and result["issues"] == {"required_case_not_passing": 1}
+    assert result["required_passes"] == {"requested": 2, "reported_pass": 1}
+    assert HIDDEN not in json.dumps(result)
+
+
+def test_required_final_cases_are_unambiguous_and_need_exits(tmp_path, capsys):
+    target = ("--require-pass", "mod", HIDDEN)
+    exits = ("--exit-codes", "0", "0")
+    for args in (
+        target,
+        (*exits, *target, *target),
+        (*exits, *target, "--require-fix", "mod", HIDDEN),
+        (*exits, "--require-pass", "   ", HIDDEN),
+    ):
+        status, result = compare(tmp_path, capsys, report(CASE), report(CASE), *args)
+        assert status == 2 and result["status"] == "invalid"
+        assert HIDDEN not in json.dumps(result)
+
+
 def test_strict_unexpected_pass_is_not_a_reproduced_bug(tmp_path, capsys):
     event = CASE.replace("/>", f'><failure message="[XPASS(strict)] {HIDDEN}"/></testcase>')
     strict = report(event, failures=1)

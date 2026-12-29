@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "6c92d5f2861dd2ffde8fbd1ce47ede85d82b510ea6d0765096a2c5d228924986",
+    "skill_file_sha256": "8cfa22c35e5370c1f85400921d27e259cc99ba67a890625412bf2fc650a1d038"
+  },
+  "base_phases_sha256": "c37528018652080bff03fed8f6e7df7fd1f830ff8f7abd5b61b5f1724b87db21",
+  "phases": {
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-25/ecc-testing-requalification/review.json",
+          "sha256": "d7be0e096565bfc9122823d9a4e28c68877b63551f6d7364fd9df93abb966050"
+        },
+        {
+          "path": "artifacts/research/2026-11-25/evaluation-and-verification-workflows/review.json",
+          "sha256": "67a10994edabb7d1af2c356ae219f065a33a49c3d8a845aa6077d0f1caf48868"
+        },
+        {
+          "path": "included/improved/skills/e2e-testing-current/SKILL.md",
+          "sha256": "9352a6a6190a53df195ec26a302f72bef2292c54d775ec3ee19d3e6fa5f6d0c0"
+        },
+        {
+          "path": "included/improved/skills/e2e-testing-current/references/actions.json",
+          "sha256": "d234e684520b12806f802478e8198f12e8b77a3c884a96e111e1e0e2803ed170"
+        },
+        {
+          "path": "included/improved/skills/e2e-testing-current/NOTICE.md",
+          "sha256": "211d93c39d72944bf880bdf92b3c105e96088c842985e5fee3d8cc818683f2f2"
+        },
+        {
+          "path": "benchmarks/dependency-regressions/playwright_type_controls.mjs",
+          "sha256": "43c3ebc564201433e8d20e84b2519eee2212694fba6b565f568d558faf1da58e"
+        },
+        {
+          "path": "benchmarks/dependency-regressions/playwright_wait_controls.mjs",
+          "sha256": "c134786211e603bd58bea3c972b7bf3565621786d81f417b2a99e291f3d8931e"
+        },
+        {
+          "path": "benchmarks/dependency-regressions/fixtures/playwright-current/positive.spec.ts",
+          "sha256": "2caeed677a0e0f178227b36fc1abe41285903ab761d3074ce2081e1498029676"
+        },
+        {
+          "path": "benchmarks/dependency-regressions/fixtures/playwright-current/search-fixture.ts",
+          "sha256": "6a3a26855455f08a0d4680780c695afe2fc3499c1abeb159c8710bf368bc94f9"
+        },
+        {
+          "path": "artifacts/research/2026-12-29/test-evidence/observations.json",
+          "sha256": "b5400a16e6e0503d8f601196cbe2a24660f935e47b4d496526cd3b9f243621cd"
+        }
+      ],
+      "status": "complete",
+      "disposition": "Check the starting state, relevant request, response status and visible replacement separately. Exercise a stale result and a failed response before trusting the test."
+    }
+  }
+}

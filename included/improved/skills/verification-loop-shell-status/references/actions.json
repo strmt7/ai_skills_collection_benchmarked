@@ -1,0 +1,7 @@
+{
+  "$topics": ["junit", "pytest", ["exit", "status"], ["exit", "code"], ["ci", "checks"], ["test", "results"]],
+  "review-reported-outcome": ["read-prompt"],
+  "plan-verification": ["read-code", "read-tests"],
+  "verify-change": ["read-code", "read-tests", "run-tests"],
+  "verify-pytest-cases": ["read-code", "read-tests", "run-pytest"]
+}

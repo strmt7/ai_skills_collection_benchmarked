@@ -28,21 +28,30 @@ const versions = Object.fromEntries(['@playwright/test', 'typescript', '@types/n
 const declared = require('./package.json').devDependencies;
 if (Object.entries(versions).some(([name, version]) => declared[name] !== version))
   throw new Error('Installed direct versions differ from frozen graph');
+// The pinned 7.1 compiler reports type diagnostics with status 2 under --noEmit.
+// Require both exact source locations and bind each option to its own diagnostic.
+function rejectedOptions(diagnostics) {
+  const lines = diagnostics.replaceAll('\r\n', '\n').trimEnd().split('\n');
+  return lines.length === 4 &&
+    lines[0] === 'negative.spec.ts(2,51): error TS2769: No overload matches this call.' &&
+    lines[1].trim() === 'The last overload gave the following error.' &&
+    lines[2].trim().startsWith("Object literal may only specify known properties, and 'videosPath' does not exist in type ") &&
+    lines[3].startsWith("negative.spec.ts(4,87): error TS2353: Object literal may only specify known properties, and 'snapshots' does not exist in type ");
+}
+
 const controls = [];
 const compiler = resolve(dirname(require.resolve('typescript/package.json')), require('typescript/package.json').bin.tsc);
 for (const name of ['negative.spec.ts', 'positive.spec.ts']) {
-  const command = [compiler, '--noEmit', '--strict',
+  const command = [compiler, '--noEmit', '--listEmittedFiles', '--pretty', 'false', '--locale', 'en', '--strict',
     '--target', 'es2022', '--module', 'node16', '--moduleResolution', 'node16',
     '--types', 'node', name];
   const result = spawnSync(process.execPath, command, {
     cwd: root, timeout: 60000, maxBuffer: 1024 * 1024, encoding: 'utf8',
   });
   const diagnostics = result.stdout + result.stderr;
-  const codes = [...diagnostics.matchAll(/error (TS\d+):/g)].map(match => match[1]);
-  const passed = !result.error && !result.signal && (name === 'negative.spec.ts'
-    ? result.status === 1 && codes.length === 2 && codes[0] === 'TS2769' && codes[1] === 'TS2353'
-      && diagnostics.includes("'videosPath'") && diagnostics.includes("'snapshots'")
-    : result.status === 0 && diagnostics === '');
+  const passed = !result.error && !result.signal && result.stderr === '' && (name === 'negative.spec.ts'
+    ? result.status === 2 && rejectedOptions(result.stdout)
+    : result.status === 0 && result.stdout === '');
   controls.push({ control: name, passed, returncode: result.status, signal: result.signal,
     diagnostics, error: result.error?.message ?? null, compiler_arguments: command.slice(1) });
 }
@@ -52,7 +61,7 @@ const unsupportedFlag = spawnSync(process.execPath, [
 ], { cwd: root, timeout: 10000, maxBuffer: 262144, encoding: 'utf8' });
 controls.push({ control: 'unsupported_test_cli_slowmo_flag',
   passed: !unsupportedFlag.error && !unsupportedFlag.signal && unsupportedFlag.status === 1
-    && unsupportedFlag.stderr.includes("unknown option '--slowmo=1000'"),
+    && unsupportedFlag.stdout === '' && unsupportedFlag.stderr.trim() === "error: unknown option '--slowmo=1000'",
   returncode: unsupportedFlag.status, diagnostics: unsupportedFlag.stdout + unsupportedFlag.stderr,
   error: unsupportedFlag.error?.message ?? null });
 for (const name of names)

@@ -19,7 +19,7 @@
         },
         {
           "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
-          "sha256": "56f743f2eb1f399a94a488c9fc28a40a237335484948ec65c3b4fc3bf710ef70"
+          "sha256": "c876b2eeef61fe124934b96f25fbd93e0e01ff6c3b3394f3bbe31fc7c125aa35"
         },
         {
           "path": "artifacts/research/2026-12-15/testing-workflows/review.json",
@@ -47,7 +47,7 @@
         },
         {
           "path": "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
-          "sha256": "fc9d0cb40b85bef9b62d4127d3d6ec59b9f03e7bd61346a59de20584e701600e"
+          "sha256": "37d7fd36893c764b18e36dfbd98506c07ba686eb6fa0f53b5088eaa48a287398"
         },
         {
           "path": "artifacts/research/2026-12-27/muse-review/final-checks.json",
@@ -59,15 +59,23 @@
         },
         {
           "path": "included/improved/skills/verification-loop-shell-status/NOTICE.md",
-          "sha256": "3b6b2734c0484220ad9dd1f2f5812735c2e85df0d98bdfe157d0cc8d5c16d40f"
+          "sha256": "5a005ef5bb41f91290fe5cc710d796e6664e190da19b681169e1067cb3cc7ba0"
         },
         {
           "path": "tests/test_pytest_inventory_skill.py",
-          "sha256": "3f5e8733cf4a9865e39fce3c8173b16a8d451fe578fb0ba5f54db29851b567d5"
+          "sha256": "d5691ad2a77e5fb8198f60d3c9048ac371f7d8fad06b2f6881d173ccb0728830"
+        },
+        {
+          "path": "included/improved/skills/verification-loop-shell-status/references/actions.json",
+          "sha256": "0fec8195c98e4b16f437857fba4f74874b38427d9bf2c571a24fe9835d50ce84"
+        },
+        {
+          "path": "artifacts/research/2026-12-29/test-evidence/observations.json",
+          "sha256": "b5400a16e6e0503d8f601196cbe2a24660f935e47b4d496526cd3b9f243621cd"
         }
       ],
       "status": "complete",
-      "disposition": "Distinguish setup, case results and process exits, including failures hidden by cleanup. Compare reported identities and real pytest statuses when available. Check delegated work and cleanup independently."
+      "disposition": "Compare reported identities, required passes and confirmed recoveries. Check selection and omissions even when both reports agree. Preserve setup, cleanup and delegated process failures."
     },
     "evaluation": {
       "status": "in_progress",

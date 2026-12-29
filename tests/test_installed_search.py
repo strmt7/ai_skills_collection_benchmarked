@@ -1249,70 +1249,89 @@ def test_react_procedures_respect_scope_and_available_actions(tmp_path, library,
 
 
 @pytest.mark.parametrize(
-    ("skill", "text", "prompt", "trace", "edit", "permission", "verify"),
+    ("skill", "topic", "reviews", "inspect", "extra"),
     [
         (
             "bash-script-generator-current",
             "write Bash",
-            "draft-script",
+            ["draft-script"],
             "trace-caller",
-            "edit-script",
-            "edit-code",
-            "verify-script",
+            {"edit-code": "edit-script", "run-tests": "verify-script"},
         ),
         (
             "bash-script-validator-current",
             "review shell",
-            "review-shell",
+            ["review-shell"],
             "inspect-shell",
-            "test-shell",
-            "write-tests",
-            "verify-shell",
+            {"write-tests": "test-shell", "run-tests": "verify-shell"},
         ),
         (
             "makefile-generator-cpp",
             "C++ Makefile",
-            "draft-rules",
+            ["draft-rules"],
             "trace-build",
-            "edit-build",
-            "edit-code",
-            "verify-build",
+            {"edit-code": "edit-build", "run-tests": "verify-build"},
         ),
         (
             "makefile-validator-current",
             "check Makefile",
-            "review-rules",
+            ["review-rules"],
             "inspect-graph",
-            "test-rebuild",
-            "write-tests",
-            "verify-rebuild",
+            {"write-tests": "test-rebuild", "run-tests": "verify-rebuild"},
+        ),
+        (
+            "e2e-testing-current",
+            "Playwright response events",
+            ["review-wait"],
+            "trace-journey",
+            {"write-tests": "write-journey", "run-tests": "diagnose-journey"},
+        ),
+        (
+            "webapp-testing-current",
+            "local application setup",
+            ["review-instance-plan"],
+            "trace-startup",
+            {"write-tests": "write-instance-check", "run-tests": "run-local-journey"},
+        ),
+        (
+            "verification-loop-shell-status",
+            "JUnit",
+            ["review-reported-outcome"],
+            "plan-verification",
+            {"run-pytest": "verify-pytest-cases", "run-tests": "verify-change"},
+        ),
+        (
+            "eval-harness-integrity",
+            "paired outcomes",
+            ["review-comparison", "review-outcomes"],
+            "inspect-grader",
+            {"run-tests": "qualify-grader"},
         ),
     ],
 )
-def test_build_procedures_separate_text_edits_and_execution(
-    tmp_path, library, skill, text, prompt, trace, edit, permission, verify
+def test_review_inspection_editing_and_execution_are_independent(
+    tmp_path, library, skill, topic, reviews, inspect, extra
 ):
     root = Path(__file__).resolve().parents[1] / "included/improved/skills" / skill
-    declare_actions(tmp_path, library, "alpha", json.loads((root / "references/actions.json").read_bytes()))
+    rules = json.loads((root / "references/actions.json").read_bytes())
+    declare_actions(tmp_path, library, "alpha", rules)
     save(tmp_path, library)
     guide = (root / "SKILL.md").read_text(encoding="utf-8")
-    assert all(f"`{label}`" in guide for label in (prompt, trace, edit, verify))
+    assert all(f"`{label}`" in guide for label in (*reviews, inspect, *extra.values()))
     rows = lookup.entries(library)
-    flags = ["read-prompt", "read-code", "read-tests", "edit-code", "write-tests", "run-tests"]
+    flags = ["read-prompt", "read-code", "read-tests", "edit-code", "write-tests", "run-tests", "run-pytest"]
     for enabled in itertools.product((False, True), repeat=len(flags)):
         actions = {name for name, active in zip(flags, enabled, strict=True) if active}
-        expected = [prompt] if "read-prompt" in actions else []
+        expected = list(reviews) if "read-prompt" in actions else []
         if actions >= {"read-code", "read-tests"}:
-            expected.append(trace)
-            if permission in actions:
-                expected.append(edit)
-            if "run-tests" in actions:
-                expected.append(verify)
+            expected.append(inspect)
+            expected.extend(label for permission, label in extra.items() if permission in actions)
         allowed, _ = lookup.eligible(tmp_path, library, rows, actions)
         assert allowed.get("example-alpha", []) == sorted(expected)
 
     def suggest(query: str) -> dict[str, Any]:
         return lookup.search(tmp_path, query, exact=False, limit=1, can=["read-prompt"], recommend=True)
 
-    assert suggest(f"alpha {text}")["matches"][0]["procedures"] == [prompt]
-    assert suggest("alpha Python files")["decision"] == "no_topic"
+    assert suggest(f"alpha {topic}")["matches"][0]["procedures"] == reviews
+    for unrelated in ("alpha Python files", "alpha trial"):
+        assert suggest(unrelated)["decision"] == "no_topic"

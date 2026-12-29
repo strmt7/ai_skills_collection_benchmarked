@@ -10,3 +10,6 @@ and useful failure evidence. Each control records the revision it exercised.
 On 25 November 2026, the maintained guidance was reviewed against the current
 locked source and newly qualified native controls. Earlier evidence remains
 associated with the exact historical revisions it tested.
+
+The 29 December 2026 revision separates review, tracing, writing and running.
+Its example checks the initial state, replacement content and visibility.

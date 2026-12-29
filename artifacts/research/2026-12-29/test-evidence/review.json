@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "78575e229a9ff0f7b8058b975f9996e4615970fe",
+  "scope": "Review observed test outcomes separately from verification of the full selection, grader, application and browser journey.",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/test-evidence/README.md",
+      "sha256": "e8420bbec664af1ab5ccf84cecd1df19e20f84160e4cf983cb055f419058eb77"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/test-evidence/observations.json",
+      "sha256": "b5400a16e6e0503d8f601196cbe2a24660f935e47b4d496526cd3b9f243621cd"
+    },
+    {
+      "path": "benchmarks/dependency-regressions/fixtures/playwright-current/README.md",
+      "sha256": "0567e1fb07ee3d46b9dbd52d8e42959c8f49f94269c2a27b5f6c989c873cc65f"
+    },
+    {
+      "path": "benchmarks/dependency-regressions/fixtures/playwright-current/package-lock.json",
+      "sha256": "7d98d1ef0dcce80fd158e31fbf1e184aaa470b958238930e5713fe3f4d24bfaf"
+    },
+    {
+      "path": "benchmarks/dependency-regressions/fixtures/playwright-current/package.json",
+      "sha256": "7f1442e39b64c49659fa363ec8eb4319b4b0b3b317caf369c899cd5095a6054b"
+    },
+    {
+      "path": "benchmarks/dependency-regressions/fixtures/playwright-current/positive.spec.ts",
+      "sha256": "2caeed677a0e0f178227b36fc1abe41285903ab761d3074ce2081e1498029676"
+    },
+    {
+      "path": "benchmarks/dependency-regressions/fixtures/playwright-current/search-fixture.ts",
+      "sha256": "6a3a26855455f08a0d4680780c695afe2fc3499c1abeb159c8710bf368bc94f9"
+    },
+    {
+      "path": "benchmarks/dependency-regressions/playwright_type_controls.mjs",
+      "sha256": "43c3ebc564201433e8d20e84b2519eee2212694fba6b565f568d558faf1da58e"
+    },
+    {
+      "path": "benchmarks/dependency-regressions/playwright_wait_controls.mjs",
+      "sha256": "c134786211e603bd58bea3c972b7bf3565621786d81f417b2a99e291f3d8931e"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "04aa174cf20302e704fc448a2eec06bdb4ffad11aa7302b9ba53bd884695ea76"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md.json",
+      "sha256": "6c95bd19309fcb23a9e32c2927299cd2f4677f6c85877607e0eb550f183de98f"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md.json",
+      "sha256": "e7ab5eb55fcdb50a78303010f842a95c952488ae13e2782ac724399489b1016c"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+      "sha256": "bbce3783f722ac98e6f740830f07d2f45dc81debb1d3df1e8c2d48c26c25bf15"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/anthropics-skills-skills-webapp-testing-skill-md.json",
+      "sha256": "8f8c324e3f0190b7a8b3f9df251722b8d8553b13a31a3b880bc203af1f8bdf75"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "ce52be29a20f815912d8130d21ad0ddc8ddad45ad6323db4bc2e21a375db4589"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "cad897af672c3dc31c636003ebb8406cb74644bad9f05bfb862abe1d0d34adf3"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "ff6a234c00ee3fa5fce1d306b72d3df9297a24c1c899d7fb1df698fb0421bf07"
+    },
+    {
+      "path": "docs/research-browser-testing-packages.md",
+      "sha256": "3a9fa192aa0e744fe91a660a9308f61ca86c05829c14844aa0b4cfd7547b6f90"
+    },
+    {
+      "path": "included/improved/skills/e2e-testing-current/NOTICE.md",
+      "sha256": "211d93c39d72944bf880bdf92b3c105e96088c842985e5fee3d8cc818683f2f2"
+    },
+    {
+      "path": "included/improved/skills/e2e-testing-current/SKILL.md",
+      "sha256": "9352a6a6190a53df195ec26a302f72bef2292c54d775ec3ee19d3e6fa5f6d0c0"
+    },
+    {
+      "path": "included/improved/skills/e2e-testing-current/references/actions.json",
+      "sha256": "d234e684520b12806f802478e8198f12e8b77a3c884a96e111e1e0e2803ed170"
+    },
+    {
+      "path": "included/improved/skills/eval-harness-integrity/SKILL.md",
+      "sha256": "d199c24a47495e07809f4eef0a5ba416e1938e06ca2a55e7cb044192826d1db1"
+    },
+    {
+      "path": "included/improved/skills/eval-harness-integrity/examples/paired_usage.py",
+      "sha256": "769f1cb3be307a2b6f574c1845b74e6165132ae073dfc908dde62983975742fe"
+    },
+    {
+      "path": "included/improved/skills/eval-harness-integrity/references/actions.json",
+      "sha256": "a49c422906704dca6f972bb690b69cd62b6a2ffdfb0fa299670f68e68053d111"
+    },
+    {
+      "path": "included/improved/skills/eval-harness-integrity/references/repeated-attempts.md",
+      "sha256": "dd91c7685e6c9ded4505c5bc9819fa696d782efe52c484be1b3453eb0af43625"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/NOTICE.md",
+      "sha256": "5a005ef5bb41f91290fe5cc710d796e6664e190da19b681169e1067cb3cc7ba0"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/SKILL.md",
+      "sha256": "c876b2eeef61fe124934b96f25fbd93e0e01ff6c3b3394f3bbe31fc7c125aa35"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/references/actions.json",
+      "sha256": "0fec8195c98e4b16f437857fba4f74874b38427d9bf2c571a24fe9835d50ce84"
+    },
+    {
+      "path": "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+      "sha256": "37d7fd36893c764b18e36dfbd98506c07ba686eb6fa0f53b5088eaa48a287398"
+    },
+    {
+      "path": "included/improved/skills/webapp-testing-current/NOTICE.md",
+      "sha256": "b92405b5a856dcae9dabd1773f3e0ad2db43ab44ad5c7faf4965925c522374e9"
+    },
+    {
+      "path": "included/improved/skills/webapp-testing-current/SKILL.md",
+      "sha256": "03862d67d4cde43a22ed4ce60a652b8898cbde28ba8865aef46509530db56620"
+    },
+    {
+      "path": "included/improved/skills/webapp-testing-current/references/actions.json",
+      "sha256": "dca567a8858cef6f0662f4eae6197dc20f76d385f1331b0a9635eca9273c8922"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "b226af24315cbc41e18857a9607fc95c047582cd4431f5c4f01ad099b7fa4956"
+    },
+    {
+      "path": "tests/test_paired_usage_example.py",
+      "sha256": "c38b7c7d236e70a574d6093a049bceff46faa42231474884c6572dc5b83310c6"
+    },
+    {
+      "path": "tests/test_pytest_inventory_skill.py",
+      "sha256": "d5691ad2a77e5fb8198f60d3c9048ac371f7d8fad06b2f6881d173ccb0728830"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "checks": [
+    "Before the revisions, four report checks and two paired outcome checks failed. All 42 checks passed after the changes. Compared seven pytest selections and enumerated 4,096 binary completions across 625 patterns of paired results.",
+    "Exercised six browser states with the earlier and revised journey, including two prior false passes. Checked ten application identity cases by file and by test title. No owned Windows processes remained.",
+    "Crossed two TypeScript releases with both dependency sets. Verified positive and negative builds and CLI reports for the new dependency set on Linux and Windows.",
+    "Verified 130 portable guides in three relocated layouts and all 512 action combinations on four guides in the library. One local evaluation request still produced no recommendation. These controls do not establish better agent performance.",
+    "On Windows Python 3.14.11, 1,536 affected tests passed and five POSIX cases were skipped. All 1,541 passed on Linux with Python 3.11.18 and 3.14.11. Ten additional subtests passed in each run. Ruff and full mypy passed. Compiled all five changed Python files and checked their types for Python 3.11 through 3.14 with Linux and Windows targets."
+  ],
+  "test_targets": [
+    "tests/test_pytest_inventory_skill.py",
+    "tests/test_paired_usage_example.py",
+    "tests/test_installed_search.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_improved_skills.py",
+    "tests/test_improvement_ledger.py",
+    "tests/test_installed_guides.py",
+    "tests/test_overlay_metadata_contracts.py",
+    "tests/test_package_activation.py",
+    "tests/test_package_library.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_search.py",
+    "tests/test_package_skills.py",
+    "tests/test_eval_harness_sampling_receipt.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_paired_randomization.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_verify_skillsbench_pytest_reports.py",
+    "tests/test_playwright_executor_repair.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_readme_badges.py",
+    "tests/test_retrieval_cohorts.py",
+    "tests/test_muse_procedure.py",
+    "tests/test_muse_installed.py",
+    "tests/test_report_muse_installed.py",
+    "tests/test_locked_install_names.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2610.08875",
+      "native_result_sha256": "d46ecfbd47a481912e4e282e18a76b1073fc8822f19cfd6b80a1289a6b30a777"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2604.04323",
+      "native_result_sha256": "30986255d5aa965ef7a1cf851905dfc194c7e4a8bb178d9ea6ba277690aa3269"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/specification",
+      "native_result_sha256": "ffba1e038ae8276e01615aca50f30b9e86fb86d2b989cd5777f033446c41c5bf"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://playwright.dev/docs/test-retries",
+      "native_result_sha256": "2c58a545fd19d79bb08badb22a2ba95a5c62a61c91f02796e68456ca86e24cd6"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://playwright.dev/docs/test-assertions",
+      "native_result_sha256": "0fdb5884bb89e482deccf504a1c18bc07d5a255256d0b3efd18afc6240760b50"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.pytest.org/en/stable/reference/exit-codes.html",
+      "native_result_sha256": "69fada7c8596adc5401b4e851693fad2dc9656346649a673444b26bfe1c1fa31"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "native_result_sha256": "0a6f294391880b96668f3379a2e299eaed4ff4d3c8b9591d688fde88fc165a58"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://raw.githubusercontent.com/microsoft/TypeScript/715a8bf8d11b6ffac48be74167ea8caefa09e7a7/tsc/internal/execute/tsc/compile.go",
+      "native_result_sha256": "555ac832567a93d380f1a4ddbd140f5a3cbdeb275ee1165e3b7cd79e70762aaa"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://raw.githubusercontent.com/microsoft/TypeScript/715a8bf8d11b6ffac48be74167ea8caefa09e7a7/tsc/internal/execute/tsc/emit.go",
+      "native_result_sha256": "ae4fdb64da9e5b09762f24d3d609f202489fdd7d9fe24f2fff8ddfad2738ce23"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://playwright.dev/docs/release-notes",
+      "native_result_sha256": "640249143444fe13c35155337256f180e305bfc4949a6548a314c924ad76f7ba"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://nodejs.org/en/about/previous-releases",
+      "native_result_sha256": "da881fa38eb8425a31bcb5243d3d756d0fe48aeeb3340e40d6cdc9c8b75fcd62"
+    }
+  ],
+  "observations_sha256": "b5400a16e6e0503d8f601196cbe2a24660f935e47b4d496526cd3b9f243621cd"
+}

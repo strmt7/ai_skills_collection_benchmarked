@@ -76,8 +76,16 @@ def compare(
     limit: int,
     exit_codes: tuple[int, int] | None = None,
     required: tuple[Identity, ...] = (),
+    required_passes: tuple[Identity, ...] = (),
 ) -> dict[str, object]:
     """Surface reductions in scope separately from failures in the second run."""
+    targets = required + required_passes
+    if targets and (
+        exit_codes is None
+        or len(set(targets)) != len(targets)
+        or any(not part.strip() for key in targets for part in key)
+    ):
+        raise ValueError("Named checks need distinct case identities and both process exits")
     issues: Counter[str] = Counter()
     examples: list[dict[str, object]] = []
     for key in sorted(before.keys() | after.keys()):
@@ -106,18 +114,24 @@ def compare(
         elif any(issues[reason] for reason in UNSUCCESSFUL):
             issues["after_exit_mismatch"] = 1
     recovered = 0
-    if required:
-        if exit_codes is None or len(set(required)) != len(required) or any(not all(key) for key in required):
-            raise ValueError("A fix needs unique case identities and both process exits")
-        for key in required:
-            failed = before.get(key) == "failure"
-            passed = after.get(key) == PASS
-            if not failed:
-                issues["target_not_failing_before"] += 1
-            if not passed:
-                issues["target_not_passing_after"] += 1
-            if failed and passed:
-                recovered += 1
+    for key in required:
+        failed = before.get(key) == "failure"
+        passed = after.get(key) == PASS
+        if not failed:
+            issues["target_not_failing_before"] += 1
+        if not passed:
+            issues["target_not_passing_after"] += 1
+        if failed and passed:
+            recovered += 1
+    # Either run may have applied the same incorrect selection filter.
+    confirmed = 0
+    for key in required_passes:
+        if key not in after:
+            issues["required_case_missing"] += 1
+        elif after[key] != PASS:
+            issues["required_case_not_passing"] += 1
+        else:
+            confirmed += 1
     result: dict[str, object] = {
         "status": "review" if issues else "retained",
         "exit_codes": exit_codes,
@@ -129,6 +143,8 @@ def compare(
     }
     if required:
         result["required_fixes"] = {"requested": len(required), "failure_to_pass": recovered}
+    if required_passes:
+        result["required_passes"] = {"requested": len(required_passes), "reported_pass": confirmed}
     return result
 
 
@@ -152,6 +168,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="Require a reported failure then a pass for this exact JUnit case. Repeat for more. Needs --exit-codes.",
     )
     parser.add_argument(
+        "--require-pass",
+        nargs=2,
+        action="append",
+        default=[],
+        metavar=("CLASSNAME", "NAME"),
+        help="Require a reported pass in the final run, even for a new case. Repeat for more. Needs --exit-codes.",
+    )
+    parser.add_argument(
         "--show-cases", type=int, default=0, help="Include up to 100 local case IDs. May reveal test data."
     )
     return parser
@@ -165,7 +189,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         codes = (args.exit_codes[0], args.exit_codes[1]) if args.exit_codes else None
         required = tuple((group, name) for group, name in args.require_fix)
-        result = compare(inventory(args.before), inventory(args.after), args.show_cases, codes, required)
+        passes = tuple((group, name) for group, name in args.require_pass)
+        result = compare(inventory(args.before), inventory(args.after), args.show_cases, codes, required, passes)
     except (OSError, ValueError, LookupError, DefusedXmlException, ParseError):
         print(
             json.dumps(

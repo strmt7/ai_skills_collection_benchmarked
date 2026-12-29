@@ -1,0 +1,7 @@
+{
+  "$topics": [["local", "app"], ["local", "application"], "playwright", ["browser", "smoke"], ["preview", "server"]],
+  "review-instance-plan": ["read-prompt"],
+  "trace-startup": ["read-code", "read-tests"],
+  "write-instance-check": ["read-code", "read-tests", "write-tests"],
+  "run-local-journey": ["read-code", "read-tests", "run-tests"]
+}

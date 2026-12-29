@@ -224,7 +224,6 @@
       "sources": [
         "benchmarks/agent-effectiveness/development/testeval-pilot-v2/frame.json",
         "benchmarks/agent-effectiveness/development/testeval-pilot-v2/selection.json",
-        "included/improved/skills/e2e-testing-current/NOTICE.md",
         "included/improved/skills/e2e-testing-current/provenance/original-SKILL.md",
         "included/improved/skills/eval-harness-integrity/provenance/original-SKILL.md",
         "included/improved/skills/verification-loop-shell-status/provenance/original-SKILL.md",
@@ -1818,7 +1817,6 @@
       },
       "sources": [
         "benchmarks/dependency-regressions/preview_selection_fixture.py",
-        "included/improved/skills/webapp-testing-current/NOTICE.md",
         "included/improved/skills/webapp-testing-current/assets/preview-test.cjs",
         "included/improved/skills/webapp-testing-current/references/controls.md",
         "included/improved/skills/webapp-testing-current/references/playwright-managed-server.md"
@@ -2737,19 +2735,6 @@
       ]
     },
     {
-      "id": "paired-usage",
-      "review": {
-        "path": "artifacts/research/2026-12-20/paired-usage/review.json",
-        "sha256": "4ce2ae201174adeef38a46a9e2fcbc167259d7bbef4bc00dab091a29f1a1fa07"
-      },
-      "sources": [
-        "included/improved/skills/eval-harness-integrity/SKILL.md",
-        "included/improved/skills/eval-harness-integrity/examples/paired_usage.py",
-        "included/improved/skills/eval-harness-integrity/references/repeated-attempts.md",
-        "tests/test_paired_usage_example.py"
-      ]
-    },
-    {
       "id": "support-replies",
       "review": {
         "path": "artifacts/research/2026-12-20/support-replies/review.json",
@@ -2926,7 +2911,6 @@
         ".agents/skills/crawl4ai-research/SKILL.md",
         "CONTRIBUTING.md",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-github-actions-generator-skill-md.json",
-        "data/improvement_ledger_reviews/anthropics-skills-skills-webapp-testing-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-angry-customer-playbook-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-auto-tag-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-bug-report-skill-md.json",
@@ -3652,7 +3636,6 @@
         "included/improved/skills/azure-cosmos-container/SKILL.md",
         "included/improved/skills/context-budget-current/SKILL.md",
         "included/improved/skills/cover-image-workflow-current/SKILL.md",
-        "included/improved/skills/e2e-testing-current/SKILL.md",
         "included/improved/skills/explain-pull-request/SKILL.md",
         "included/improved/skills/freshdesk-queue-review/SKILL.md",
         "included/improved/skills/intercom-conversation-review/SKILL.md",
@@ -3693,7 +3676,6 @@
         "included/improved/skills/support-tone-rewrite/SKILL.md",
         "included/improved/skills/support-weekly-report/SKILL.md",
         "included/improved/skills/support-whatsapp-queue/SKILL.md",
-        "included/improved/skills/webapp-testing-current/SKILL.md",
         "included/improved/skills/workflow-call-inputs/SKILL.md",
         "included/improved/skills/zendesk-queue-review/SKILL.md",
         "included/improved/skills/zoho-department-triage/SKILL.md",
@@ -5457,12 +5439,7 @@
       },
       "sources": [
         "artifacts/research/2026-12-27/repair-verification/README.md",
-        "artifacts/research/2026-12-27/repair-verification/controls.json",
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
-        "included/improved/skills/verification-loop-shell-status/NOTICE.md",
-        "included/improved/skills/verification-loop-shell-status/SKILL.md",
-        "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
-        "tests/test_pytest_inventory_skill.py"
+        "artifacts/research/2026-12-27/repair-verification/controls.json"
       ]
     },
     {
@@ -6210,7 +6187,6 @@
         "sha256": "e65c0b1dd8ad3cdc3ac441768fdc4bcbdf8b46226991d87d64c548b4073fba57"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
         "docs/skill-limitations.md",
@@ -6233,7 +6209,6 @@
         "artifacts/research/2026-12-29/scope-filter/README.md",
         "artifacts/research/2026-12-29/scope-filter/results.json",
         "artifacts/research/2026-12-29/scope-filter/verify.py",
-        "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_installed_search.py",
@@ -6284,8 +6259,7 @@
         "artifacts/research/2026-12-29/retrieval-fusion/results.json",
         "artifacts/research/2026-12-29/retrieval-fusion/study.md",
         "artifacts/research/2026-12-29/retrieval-fusion/verify.py",
-        "docs/benchmark-subject-policy.md",
-        "docs/installation.md"
+        "docs/benchmark-subject-policy.md"
       ]
     },
     {
@@ -6333,8 +6307,6 @@
         "artifacts/research/2026-12-29/procedure-qualification/verify.py",
         "benchmarks/agent-effectiveness/development/muse-python-procedure/README.md",
         "benchmarks/agent-effectiveness/development/muse-python-procedure/allocation.json",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_development_plan_report.py",
         "tests/test_documentation_contracts.py",
@@ -6342,7 +6314,51 @@
         "tools/_confirmation.py",
         "tools/muse_procedure.py"
       ]
+    },
+    {
+      "id": "test-evidence",
+      "review": {
+        "path": "artifacts/research/2026-12-29/test-evidence/review.json",
+        "sha256": "c53d87a6692ccc5f41c8b9037b821931dfca00bdc47bf7f5868a627bae9605fd"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/test-evidence/README.md",
+        "artifacts/research/2026-12-29/test-evidence/observations.json",
+        "benchmarks/dependency-regressions/fixtures/playwright-current/README.md",
+        "benchmarks/dependency-regressions/fixtures/playwright-current/package-lock.json",
+        "benchmarks/dependency-regressions/fixtures/playwright-current/package.json",
+        "benchmarks/dependency-regressions/fixtures/playwright-current/positive.spec.ts",
+        "benchmarks/dependency-regressions/fixtures/playwright-current/search-fixture.ts",
+        "benchmarks/dependency-regressions/playwright_type_controls.mjs",
+        "benchmarks/dependency-regressions/playwright_wait_controls.mjs",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+        "data/improvement_ledger_reviews/anthropics-skills-skills-webapp-testing-skill-md.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "docs/research-browser-testing-packages.md",
+        "included/improved/skills/e2e-testing-current/NOTICE.md",
+        "included/improved/skills/e2e-testing-current/SKILL.md",
+        "included/improved/skills/e2e-testing-current/references/actions.json",
+        "included/improved/skills/eval-harness-integrity/SKILL.md",
+        "included/improved/skills/eval-harness-integrity/examples/paired_usage.py",
+        "included/improved/skills/eval-harness-integrity/references/actions.json",
+        "included/improved/skills/eval-harness-integrity/references/repeated-attempts.md",
+        "included/improved/skills/verification-loop-shell-status/NOTICE.md",
+        "included/improved/skills/verification-loop-shell-status/SKILL.md",
+        "included/improved/skills/verification-loop-shell-status/references/actions.json",
+        "included/improved/skills/verification-loop-shell-status/scripts/compare_pytest.py",
+        "included/improved/skills/webapp-testing-current/NOTICE.md",
+        "included/improved/skills/webapp-testing-current/SKILL.md",
+        "included/improved/skills/webapp-testing-current/references/actions.json",
+        "tests/test_installed_search.py",
+        "tests/test_paired_usage_example.py",
+        "tests/test_pytest_inventory_skill.py"
+      ]
     }
   ],
-  "history_sha256": "e153d2b0034b91b3d8ff13db1fe54f4fde5442cba78b9d573b1e6a641bcd970d"
+  "history_sha256": "debd39a814f7ddbb70607426b713838e552d597a18cae62426d98298e7284308"
 }

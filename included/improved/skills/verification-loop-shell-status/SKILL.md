@@ -10,18 +10,33 @@ metadata:
 
 # Verify a change
 
+## Review a supplied run (`review-reported-outcome`)
+
+Use only the supplied evidence. Identify the requested outcome, selected
+cases, setup status and command exit. A green report may cover a smaller
+selection than the request. Name a missing check or contradicting result
+before accepting the claim. If all you have is a summary, say what it
+reports and what remains unknown. Stop here without project access.
+
+## Choose cases before running (`plan-verification`)
+
 Identify the intended base, changed behavior, affected callers and required
 gates from the request, instructions, manifests and CI. Include generated
 outputs, staged and unstaged edits and relevant untracked files. Preserve
 unrelated work.
 
-## Start with the claim
+Inspect the caller and the assertions guarding it. Select the reproducer
+and a nearby behavior that must survive the fix. Record their identities
+from the required scope before looking at passing reports. The same filter
+can silently omit a case twice. Stop with the proposed cases and expected
+outcomes if you cannot execute them.
 
-Reproduce the defect when practical. Name the outcome that distinguishes
-a repair from a plausible wrong result. Use the project's runner and
-configuration. Check the focused behavior, direct consumers and required
-wider gates. Inspect uncovered paths and the assertions protecting them.
-A syntax check or a coverage number cannot establish a runtime claim.
+## Run the project checks (`verify-change`)
+
+Use the project's configured runner. Reproduce the defect when practical
+and verify the predicted failure. Check the focused behavior, direct
+consumers and required wider gates. A syntax check or coverage number
+alone cannot establish a runtime claim.
 
 Check the reported example separately from the suite. If it still
 fails, keep the repair open. If both pass, try a nearby case that
@@ -34,7 +49,7 @@ propagation](references/native-command-status.md). Verify the payload
 and diagnostic callers receive. Keep raw logs private. Preserve failed
 attempts and retry only for a stated reason.
 
-## Check what actually ran
+### Check what actually ran
 
 Compare case identities and outcomes. A new passing test can hide a lost
 regression in the totals. Separate assertion failures from setup errors,
@@ -46,13 +61,18 @@ A later cleanup step can return success after a failure. A passing
 subset can omit a failing case. Reproduce unrelated failures on the
 unchanged revision and report them separately.
 
-For two single-suite pytest JUnit reports from the same scope, optionally
-run [the report comparison](scripts/compare_pytest.py) from this skill's
-directory. Use an isolated environment with Python 3.11+ and defusedxml,
-or let uv resolve the inline dependency.
+## Compare pytest outcomes (`verify-pytest-cases`)
+
+Run the selected pytest scope on the two revisions. Keep both exits and
+fresh single-suite JUnit reports. Use the [report comparison](scripts/compare_pytest.py)
+in this skill's directory with isolated Python 3.11+ and defusedxml, or use
+uv with the inline dependency. Choose case names from the test contract.
 
 ```sh
-uv run --no-project --script scripts/compare_pytest.py before.xml after.xml --exit-codes "$before" "$after"
+uv run --no-project --script scripts/compare_pytest.py before.xml after.xml \
+  --exit-codes "$before" "$after" \
+  --require-fix test_totals 'test_rounding[zero]' \
+  --require-pass test_totals 'test_rounding[negative]'
 ```
 
 Use the two observed pytest exits. A failing baseline with matching
@@ -60,14 +80,19 @@ failures in its report can recover. A nonzero final exit needs review
 even if all cases passed. Without `--exit-codes`, only the reports
 are compared. Never fill in missing statuses.
 
-For a repair, identify the failing test before the edit. Append
-`--require-fix test_totals 'test_rounding[zero]'` using the exact
-JUnit `classname` and `name`. Repeat for each required case. This needs
-both exits and checks that every named case went from a reported
-failure to a reported pass. Missing cases, setup errors, skips and
-pytest's explicit strict unexpected passes do not demonstrate that
-transition. Verify the original failure reason and unchanged assertion
-yourself. A non-strict unexpected pass can look like a pass in XML.
+Both flags take exact JUnit `classname` and `name` values and require
+both exits. Repeat a flag for additional distinct cases.
+
+- Use `--require-fix` for a reported failure that must become a pass.
+  Setup errors, skips and strict unexpected passes cannot establish
+  the initial failure.
+- Use `--require-pass` for a case that must pass in the final run,
+  even if absent from the baseline. A skip in both runs still fails
+  this requirement.
+
+Inspect the actual failure, assertion, inputs and expected-failure
+markers. A non-strict unexpected pass can look like a pass in XML.
+The comparator cannot infer unnamed requirements or prove assertions ran.
 
 Exit 0 means the requested comparisons passed. Exit 1 requests review
 of missing cases, failures, errors, changed skips, unmet targets or

@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "bbe6528d38bb325b7355b23d5e59b1079c668b308d1e703e9c2eccb37a185db2",
+    "skill_file_sha256": "49a5a10975860bb2d7e3c4e260ff19b6580e43f5fbc7770b32dece02dde48e49"
+  },
+  "base_phases_sha256": "86b1c0748b876c3b3a15d9fdd43a088989edcb32f4bd120fbce9f52829a9a085",
+  "phases": {
+    "revision": {
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-25/ecc-testing-requalification/review.json",
+          "sha256": "d7be0e096565bfc9122823d9a4e28c68877b63551f6d7364fd9df93abb966050"
+        },
+        {
+          "path": "artifacts/research/2026-11-25/swt-bench-calibration/review.json",
+          "sha256": "c935b137990030308319bd4d16480c8206cc84ad8d48a5605ccd643672b44ff6"
+        },
+        {
+          "path": "artifacts/research/2026-11-25/testeval-grader-calibration/manifest.json",
+          "scope": "Independent TestEval and pytest calibration checks actual test outcomes separately from publisher coverage. Zero model attempts.",
+          "sha256": "454a45e7006df4a5351dda80de50cafd34c21cf41e74d1a1877be52d30bacfc6"
+        },
+        {
+          "path": "artifacts/research/2026-11-25/evaluation-and-verification-workflows/review.json",
+          "sha256": "67a10994edabb7d1af2c356ae219f065a33a49c3d8a845aa6077d0f1caf48868"
+        },
+        {
+          "path": "artifacts/research/2026-11-25/testeval-pilot-grading/review.json",
+          "sha256": "556301f1e03e67e7c9c38809b746776e7c88994f5890dc2fab8e2a3f66dedbda",
+          "scope": "General evaluator qualification guidance is bound to independently replayed public controls."
+        },
+        {
+          "path": "included/improved/skills/eval-harness-integrity/SKILL.md",
+          "sha256": "d199c24a47495e07809f4eef0a5ba416e1938e06ca2a55e7cb044192826d1db1"
+        },
+        {
+          "path": "included/improved/skills/eval-harness-integrity/references/actions.json",
+          "sha256": "a49c422906704dca6f972bb690b69cd62b6a2ffdfb0fa299670f68e68053d111"
+        },
+        {
+          "path": "included/improved/skills/eval-harness-integrity/examples/paired_usage.py",
+          "sha256": "769f1cb3be307a2b6f574c1845b74e6165132ae073dfc908dde62983975742fe"
+        },
+        {
+          "path": "included/improved/skills/eval-harness-integrity/references/repeated-attempts.md",
+          "sha256": "dd91c7685e6c9ded4505c5bc9819fa696d782efe52c484be1b3453eb0af43625"
+        },
+        {
+          "path": "tests/test_paired_usage_example.py",
+          "sha256": "c38b7c7d236e70a574d6093a049bceff46faa42231474884c6572dc5b83310c6"
+        },
+        {
+          "path": "artifacts/research/2026-12-29/test-evidence/observations.json",
+          "sha256": "b5400a16e6e0503d8f601196cbe2a24660f935e47b4d496526cd3b9f243621cd"
+        }
+      ],
+      "status": "complete",
+      "disposition": "Review the comparison design and bound outcomes from incomplete pairs. Require native controls before trusting the grader."
+    }
+  }
+}
