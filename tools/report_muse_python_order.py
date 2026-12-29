@@ -69,6 +69,33 @@ def calculate(raw: bytes) -> tuple[Groups, dict[str, Any]]:
     return tasks, {"datasets": result, "elapsed_ms": elapsed}
 
 
+def task_sensitivity(tasks: list[tuple[Pair, Pair]], metric: str) -> dict[str, Any]:
+    """Describe repeatability and the range of means after removing one whole task at a time."""
+    if len(tasks) < 2:
+        raise ValueError("Sensitivity requires at least two distinct tasks")
+    labels = {-2: "lost_twice", -1: "lost_once", 0: "tied_twice", 1: "won_once", 2: "won_twice"}
+    directions = dict.fromkeys((*labels.values(), "reversed"), 0)
+    net = []
+    for periods in tasks:
+        first, second = (int(pair["collection"][metric]) - int(pair["default"][metric]) for pair in periods)
+        delta = first + second
+        net.append(delta)
+        label = "reversed" if first * second == -1 else labels[delta]
+        directions[label] += 1
+
+    total = sum(net)
+    attempts = 2 * len(tasks)
+    rates = {arm: sum(pair[arm][metric] for task in tasks for pair in task) for arm in ARMS}
+    return {
+        "directions": directions,
+        "rates_pct": {arm: round(100 * count / attempts, 2) for arm, count in rates.items()},
+        "mean_delta_pp": round(100 * total / attempts, 2),
+        "leave_one_task_out_pp": [
+            round(100 * (total - omitted) / (attempts - 2), 2) for omitted in (max(net), min(net))
+        ],
+    }
+
+
 def chart(rows: Groups, *, revised: bool = False) -> bytes:
     """Align the same task across orders. Shape and color both identify outcomes."""
     label = "Revised Python guide" if revised else "Installed Python guide"
@@ -228,6 +255,12 @@ def main(argv: list[str] | None = None) -> int:
         image = chart(groups, revised=args.revised)
         if sha256(image) != review["artifacts"]["comparison.svg"]:
             raise ValueError("Chart does not match the reviewed bytes")
+        # Keep post-study diagnostics separate from the frozen summary and its digest.
+        if args.json:
+            result["task_sensitivity"] = {
+                DATASETS[family]: {metric: task_sensitivity(rows, metric) for metric in order.METRICS}
+                for family, rows in groups.items()
+            }
         target = folder / "comparison.svg"
         if args.check:
             if target.read_bytes() != image:

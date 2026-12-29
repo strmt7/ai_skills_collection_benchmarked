@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "plan_date": "2026-12-28",
+  "plan_date": "2026-12-29",
   "objective_status": "active_and_incomplete",
   "controller_mode": "single_development_session",
   "benchmark_subject_mode": "serial_isolated_conditions_under_approved_exception",
@@ -74,7 +74,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Validate the original deployment and all six serial block captures together before grading. Preserve every interruption and audit readiness, request identity, capacity and cleanup. Qualify actual edits, tool execution, cancellation, clean workspaces and private grader separation independently of single responses.",
+      "next_action": "Recheck the shared Muse route under the private operating guide before any collection. Defer on stale status or contention. Preserve interrupted runs and audit deployment, request history, cache use, capacity and cleanup. Qualify actual edits, execution, cancellation, clean workspaces and private grader separation independently of single responses.",
       "deliverables": [
         "Maintained qualification entrypoint and frozen input assets",
         "Provider/model identity and capability admission",
@@ -147,7 +147,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Keep prior schedules for audit only. Freeze two-condition Muse tasks, prompts, delivery, candidate hashes and objective scoring before launch. Preserve selection failures and missing pairs. Separate public development from untouched confirmation.",
+      "next_action": "Rebuild the pinned Python delivery and freeze a fresh publisher development population distinct from confirmation. Qualify reference and empty controls for every selected task. Commit the request order, exposure exclusions, scoring, loss limits and stopping rules before collection. Retain every unresolved pair.",
       "deliverables": [
         "Frozen public-development frame",
         "Candidate and intervention hashes",
@@ -241,7 +241,7 @@
         "R10",
         "R12"
       ],
-      "next_action": "Resolve the nine ongoing evaluations against the exact delivered versions first. For each category, separate source review, supported revisions, activation and independent outcomes. Keep mirrors immutable. Preserve unresolved runtime and redistribution evidence explicitly.",
+      "next_action": "Reconcile the nine open evaluations with delivered bytes and scope holds. Audit minimum permissions for the 25 portable candidates with procedure declarations. Review the other 105 for genuine supported operations. Verify applicability and abstention on independent labels. Preserve mirrors and separate complete resource review from measured efficacy.",
       "deliverables": [
         "Complete resource and license dispositions",
         "Verified upstream/API/dependency observations",
@@ -335,7 +335,7 @@
         "R9",
         "R12"
       ],
-      "next_action": "Keep both Python order studies in development. The revised guide improved full-suite outcomes under explicit delivery but regressed on MBPP base tests and received zero automatic offers. Verify action declarations and test relevance and abstention on independent labels. Freeze a separate transfer population before evaluating the guide again. Preserve the interrupted library study without grading.",
+      "next_action": "Repeat the revised Python intervention on fresh tasks in both orders. Review full and base outcomes, per-task reversals and single-task sensitivity together. Compare automatic delivery separately against the no-library baseline, retaining abstentions. Preserve the interrupted library study without grading. No development score counts toward confirmation.",
       "deliverables": [
         "All attempt transcripts and native results",
         "Usage and failure accounting",
@@ -427,7 +427,7 @@
         "R4",
         "R12"
       ],
-      "next_action": "Admit a frozen candidate only after its P3 and P5 evidence passes. Check rights, related tasks, exclusions and independent graders across at least four publisher suites. Size each claim with multiplicity and missingness before enrollment. Require at least 2,000 distinct tasks overall. Keep the release decision dependent on every skill disposition.",
+      "next_action": "Require candidate-specific P3 and P5 acceptance. Verify rights, overlap, native controls, power and published enrollment for every selected suite. Reconcile all run and response fingerprints, timestamps and cache evidence before counting at least 2,000 distinct tasks over four or more established benchmarks. Require practical gains and acceptable losses per claim. Full catalog review remains a release gate.",
       "deliverables": [
         "Paired results by task family on one Muse deployment with and without skills",
         "Paired uncertainty and sensitivity analysis",

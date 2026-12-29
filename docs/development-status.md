@@ -6,6 +6,13 @@ before applying any dated result.
 
 ## Deployment decision for 29 December
 
+**First decision.** Test the installed Python guide on fresh development
+tasks before expanding its use. The [task sensitivity analysis](muse-benchmarks.md#how-sensitive-are-the-python-gains)
+finds one repeated HumanEval+ win and two repeated MBPP+ wins. The latter
+gain survives every single-task omission, as does a base-test regression.
+Follow the [implementation sequence](improvement-plan.md#implementation-sequence-by-expected-impact)
+to distinguish explicit delivery, automatic discovery and real repairs.
+
 **Early alpha. Keep deployment on hold.** The collection supports
 controlled development experiments. A successful
 installation cannot establish that the agent selected a useful guide or
@@ -48,8 +55,12 @@ The [same matrix job](https://github.com/strmt7/ai_skills_collection_benchmarked
 passed with Git 2.56.1. It recorded 8,670 passes and 267 skips.
 
 The first three failures below recurred on
-[d24353df](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/d24353df65be7ac7bff3795d8513f972dcbf72d7).
-The other two come from separate runs. Use each job's own revision.
+[e7612c90](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/{load("parent")}).
+The [alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52533577440/job/162535913279)
+counted 84 against two allowed. The [dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52533577400/job/162532991620)
+reported the same Pillow advisory and the [history scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52533577327/job/162532990012)
+reported 674 matches. The other two failures come from separate runs.
+Use each job's own revision.
 
 1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52496620632/job/162411191699).**
    The analyses ran. The gate counted 84 open alerts against a limit of
@@ -344,7 +355,7 @@ cannot silently repair submissions or change the scoring rules.
 
 ## Current position
 
-See the [deployment decision](#deployment-decision-for-28-december) for the
+See the [deployment decision](#deployment-decision-for-29-december) for the
 latest reviewed revision. The following checkpoints preserve earlier failures.
 
 At [fddd9f6a](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/fddd9f6aedff3b5f1710ee16500e4900434eaad3),

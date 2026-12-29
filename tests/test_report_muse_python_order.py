@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 import report_muse_python_order as report
+from _muse_pair import Pair
 
 
 def first_wins() -> bytes:
@@ -31,6 +32,12 @@ def test_order_can_reverse_despite_identical_averages() -> None:
                 assert outcome["changed_status"][arm] == (12 if effect else 0)
                 assert dataset["usage"][arm] == dict(prompt_tokens=4320, generated_tokens=2160, truncated=0)
                 assert comparison["elapsed_ms"][name][arm] == 30000
+    for rows in groups.values():
+        sensitivity = report.task_sensitivity(rows, "extracted")
+        assert sensitivity["directions"]["reversed"] == 12
+        assert sensitivity["directions"]["tied_twice"] == 0
+        assert sensitivity["leave_one_task_out_pp"] == [0.0, 0.0]
+        assert report.task_sensitivity(rows, "raw_base")["directions"]["tied_twice"] == 12
     image = report.chart(groups)
     assert image.count(b"+100.0 pp") == image.count(b"-100.0 pp") == 2
     assert image.count(b"12/12 (100.0%)") == image.count(b"0/12 (0.0%)") == 4
@@ -50,6 +57,29 @@ def test_bad_row_rejected(index: int, value: str) -> None:
         report.calculate(b"\n".join(lines))
 
 
+def test_sensitivity_keeps_both_periods_of_every_task_together() -> None:
+    def pair(baseline: bool, guided: bool) -> Pair:
+        return {"default": {"raw": baseline}, "collection": {"raw": guided}}
+
+    win = pair(False, True)
+    loss = pair(True, False)
+    tie = pair(True, True)
+    with pytest.raises(ValueError, match="two distinct tasks"):
+        report.task_sensitivity([(win, win)], "raw")
+    tasks = [(win, win), (loss, loss), (win, tie), (tie, loss), (win, loss), (tie, tie)]
+    result = report.task_sensitivity(tasks, "raw")
+    assert result["directions"] == {
+        "won_twice": 1,
+        "won_once": 1,
+        "reversed": 1,
+        "tied_twice": 1,
+        "lost_once": 1,
+        "lost_twice": 1,
+    }
+    assert result["mean_delta_pp"] == 0
+    assert result["leave_one_task_out_pp"] == [-20.0, 20.0]
+
+
 def test_exact_cohort_and_header_required() -> None:
     raw = first_wins()
     for data in (raw[1:], raw.rsplit(b"\n", 2)[0], raw + raw.splitlines()[-1], raw.replace(b",90,", b",90,,", 1)):
@@ -67,6 +97,23 @@ def test_reviewed_comparison(
     assert data["development_tasks"] == 24 and data["confirmation_tasks"] == 0
     proof = report.REVISED_STUDY if revised else report.STUDY
     assert data["study_sha256"] == json.loads(proof.read_bytes())["study_sha256"]
+    effects = data["task_sensitivity"]
+    assert set(effects) == {"HumanEval", "Mbpp"}
+    for family, metrics in effects.items():
+        assert set(metrics) == set(report.order.METRICS)
+        for key, summary in metrics.items():
+            assert sum(summary["directions"].values()) == 12
+            assert summary["mean_delta_pp"] == data["datasets"][family]["metrics"][key]["mean_delta_pp"]
+    mbpp = effects["Mbpp"]["extracted"]
+    assert mbpp["rates_pct"] == (
+        {"default": 50.0, "collection": 62.5} if revised else {"default": 70.83, "collection": 75.0}
+    )
+    assert mbpp["directions"]["won_twice"] == (2 if revised else 0)
+    assert mbpp["directions"]["lost_once"] == int(revised)
+    assert mbpp["leave_one_task_out_pp"] == ([4.55, 18.18] if revised else [0.0, 4.55])
+    assert effects["HumanEval"]["extracted"]["leave_one_task_out_pp"] == ([0.0, 9.09] if revised else [0.0, 0.0])
+    if revised:
+        assert effects["Mbpp"]["extracted_base"]["leave_one_task_out_pp"] == [-9.09, -4.55]
     original = report.REVISED_RESULTS if revised else report.RESULTS
     for name in ("review.json", "measurements.csv"):
         (tmp_path / name).write_bytes((original / name).read_bytes())

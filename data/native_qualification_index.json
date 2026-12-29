@@ -5830,10 +5830,7 @@
         "README.md",
         "artifacts/research/2026-12-28/revised-python-results/README.md",
         "artifacts/research/2026-12-28/revised-python-results/comparison.svg",
-        "artifacts/research/2026-12-28/revised-python-results/measurements.csv",
-        "data/development_plan.json",
-        "tests/test_report_muse_python_order.py",
-        "tools/report_muse_python_order.py"
+        "artifacts/research/2026-12-28/revised-python-results/measurements.csv"
       ]
     },
     {
@@ -6186,7 +6183,6 @@
       },
       "sources": [
         "data/muse_publisher_reservations.json",
-        "docs/development-status.md",
         "tests/test_draw_muse_sample.py",
         "tools/draw_muse_sample.py"
       ]
@@ -6275,15 +6271,28 @@
         "sha256": "0c13fee18f999c611e737ed7b9e58d7480ee5c1f6f1635821a590af7f5755994"
       },
       "sources": [
-        "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
         "tests/test_development_plan_report.py",
         "tests/test_muse_publisher_windows.py",
         "tools/_confirmation.py",
         "tools/_muse_windows.py",
         "tools/muse_publisher_windows.py"
       ]
+    },
+    {
+      "id": "muse-transfer-plan",
+      "review": {
+        "path": "artifacts/research/2026-12-29/muse-transfer-plan/review.json",
+        "sha256": "57be0fd8fca328aa5c33227e3bb1e35b3d943ef114a03431d87bb8b542a2c361"
+      },
+      "sources": [
+        "data/development_plan.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_report_muse_python_order.py",
+        "tools/report_muse_python_order.py"
+      ]
     }
   ],
-  "history_sha256": "c33a69a9298a526f0018f58817550bf72b725ca6c98a183065b377a41c8b1c75"
+  "history_sha256": "52d5b26f3c31a855bb90968fdf9b9e988b6d61489b25e59ce05ab820e15af239"
 }

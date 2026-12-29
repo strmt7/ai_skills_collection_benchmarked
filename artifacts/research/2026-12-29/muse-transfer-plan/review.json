@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "e7612c907df90d162468bdb1b3bd6b1e909afbb7",
+  "source_records": [
+    {
+      "path": "data/development_plan.json",
+      "sha256": "01110dc0f5f903b594c257d891e6e0b5f3235b681c241e277c32468f956cca51"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "a8352de1fef14c8ad00fea7508f38fa63d5bdc3d523251f94dc2b480615cf846"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "2a622ec6fa9e58d6420842dd1bde99517d4dd74aa5f12f57bcdf8b2c0147c1b8"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "dacf703a1a716cf4adc31c9c91f74a42f8655f8ba3885c8f050a54b84530d111"
+    },
+    {
+      "path": "tests/test_report_muse_python_order.py",
+      "sha256": "fd9ea91920688221a69a33c9d289bb7ecdabdb229bf637b71e5e31014d93712b"
+    },
+    {
+      "path": "tools/report_muse_python_order.py",
+      "sha256": "7cf3378e815b6c27b0eab43d2db39bc0be1c4aeabe7a5ecd79b4dcdea8ecf320"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Repository inventory, implementation priorities and descriptive task sensitivity in previously graded Muse development studies. No new grades, registrations or confirmation tasks.",
+  "checks": [
+    "Read every distinct Git blob at the parent and checked its Git identity. Parsed Python under tools and tests, verified the 388 work-order references and joined the effective ledger to the catalog and maintained manifest. Matched all declared overlay payloads with normalized inventories and preserved original digests. This is a structural inventory, not behavioral validation of every file.",
+    "Rebuilt the single-guide package at the parent and checked extracted delivery against both frozen Python interventions. Only the revised one matched. Reconstructed the two six-block studies and verified their schedule hashes. Replayed the existing scorecards and order reports.",
+    "Independently regrouped both 96-row measurement files by source position. Checked rates, direction of repeat wins and losses, mean changes and every single-task omission across datasets and all four scoring views. These are exploratory diagnostics on previous outcomes, not confidence intervals.",
+    "Verified the community baseline branch at 2c606141936f1eeef17fa3043a72095b4765b9c2. Rechecked failing hosted jobs at the parent. Checked work-order prerequisites, local links and changed anchors.",
+    "894 targeted tests passed separately on Windows Python 3.14.11 and Linux Python 3.11 and 3.14.11. Ruff and full mypy passed. Compiled changed Python files and checked types for Linux and Windows on Python 3.11 through 3.14."
+  ],
+  "inventory": {
+    "revision": "e7612c907df90d162468bdb1b3bd6b1e909afbb7",
+    "tree": "90c4a85829c2dbad2e63ecbcbcca1c4c3849195f",
+    "paths": 25906,
+    "unique_blobs": 24569,
+    "paths_by_area": {
+      "other": 707,
+      ".github/workflows": 49,
+      "artifacts": 4392,
+      "tools": 302,
+      "toolchains": 49,
+      "benchmarks": 217,
+      "included/repaired": 398,
+      "included/improved": 695,
+      "included/skills": 17675,
+      "data": 199,
+      "docs": 866,
+      "tests": 357
+    },
+    "bytes_by_area": {
+      "other": 2064914,
+      ".github/workflows": 213137,
+      "artifacts": 91439012,
+      "tools": 3702498,
+      "toolchains": 2768522,
+      "benchmarks": 999142,
+      "included/repaired": 2666235,
+      "included/improved": 3099850,
+      "included/skills": 236409756,
+      "data": 12546388,
+      "docs": 4566208,
+      "tests": 3801630
+    },
+    "python_source_lines": {
+      "tools": 87849,
+      "tests": 83059
+    },
+    "python_function_definitions": {
+      "tools": 2821,
+      "tests": 5003
+    },
+    "work_order_references": 388,
+    "different_or_absent": 0,
+    "ledger_review_files": 174,
+    "phase_totals": {
+      "research": {
+        "complete": 140,
+        "in_progress": 264,
+        "not_applicable": 0,
+        "pending": 269
+      },
+      "revision": {
+        "complete": 74,
+        "in_progress": 83,
+        "not_applicable": 9,
+        "pending": 507
+      },
+      "evaluation": {
+        "complete": 0,
+        "in_progress": 9,
+        "not_applicable": 0,
+        "pending": 664
+      }
+    },
+    "categories": {
+      "Coding, refactoring & repository automation": {
+        "skills": 30,
+        "research": {
+          "complete": 11,
+          "in_progress": 9,
+          "pending": 10
+        },
+        "revision": {
+          "complete": 8,
+          "in_progress": 6,
+          "pending": 16
+        },
+        "evaluation": {
+          "pending": 27,
+          "in_progress": 3
+        },
+        "maintained": 14,
+        "portable": 12,
+        "actions": 5
+      },
+      "Creative, media & design": {
+        "skills": 30,
+        "research": {
+          "complete": 4,
+          "in_progress": 24,
+          "pending": 2
+        },
+        "revision": {
+          "in_progress": 4,
+          "pending": 26
+        },
+        "evaluation": {
+          "pending": 30
+        },
+        "maintained": 4,
+        "portable": 4,
+        "actions": 0
+      },
+      "Testing, QA & benchmarking": {
+        "skills": 19,
+        "research": {
+          "complete": 10,
+          "in_progress": 9
+        },
+        "revision": {
+          "complete": 8,
+          "in_progress": 9,
+          "not_applicable": 1,
+          "pending": 1
+        },
+        "evaluation": {
+          "pending": 16,
+          "in_progress": 3
+        },
+        "maintained": 16,
+        "portable": 16,
+        "actions": 4
+      },
+      "Agent infrastructure & skill creation": {
+        "skills": 8,
+        "research": {
+          "complete": 6,
+          "pending": 1,
+          "in_progress": 1
+        },
+        "revision": {
+          "in_progress": 5,
+          "pending": 2,
+          "complete": 1
+        },
+        "evaluation": {
+          "pending": 7,
+          "in_progress": 1
+        },
+        "maintained": 5,
+        "portable": 5,
+        "actions": 0
+      },
+      "Frontend, UI & browser automation": {
+        "skills": 3,
+        "research": {
+          "complete": 2,
+          "in_progress": 1
+        },
+        "revision": {
+          "in_progress": 2,
+          "pending": 1
+        },
+        "evaluation": {
+          "pending": 3
+        },
+        "maintained": 2,
+        "portable": 2,
+        "actions": 2
+      },
+      "Communication, productivity & support": {
+        "skills": 59,
+        "research": {
+          "complete": 40,
+          "in_progress": 16,
+          "pending": 3
+        },
+        "revision": {
+          "in_progress": 4,
+          "pending": 19,
+          "complete": 36
+        },
+        "evaluation": {
+          "pending": 59
+        },
+        "maintained": 40,
+        "portable": 40,
+        "actions": 0
+      },
+      "Search, retrieval & web automation": {
+        "skills": 16,
+        "research": {
+          "complete": 3,
+          "in_progress": 11,
+          "pending": 2
+        },
+        "revision": {
+          "in_progress": 3,
+          "pending": 13
+        },
+        "evaluation": {
+          "pending": 16
+        },
+        "maintained": 3,
+        "portable": 3,
+        "actions": 1
+      },
+      "Documents, spreadsheets & presentations": {
+        "skills": 12,
+        "research": {
+          "complete": 2,
+          "in_progress": 10
+        },
+        "revision": {
+          "pending": 9,
+          "in_progress": 3
+        },
+        "evaluation": {
+          "pending": 12
+        },
+        "maintained": 1,
+        "portable": 1,
+        "actions": 0
+      },
+      "Finance, commerce & forecasting": {
+        "skills": 2,
+        "research": {
+          "complete": 1,
+          "in_progress": 1
+        },
+        "revision": {
+          "in_progress": 1,
+          "pending": 1
+        },
+        "evaluation": {
+          "pending": 2
+        },
+        "maintained": 1,
+        "portable": 1,
+        "actions": 0
+      },
+      "Security, compliance & risk": {
+        "skills": 57,
+        "research": {
+          "in_progress": 2,
+          "complete": 9,
+          "pending": 46
+        },
+        "revision": {
+          "pending": 48,
+          "in_progress": 7,
+          "complete": 2
+        },
+        "evaluation": {
+          "pending": 57
+        },
+        "maintained": 9,
+        "portable": 9,
+        "actions": 2
+      },
+      "DevOps, cloud & operations": {
+        "skills": 40,
+        "research": {
+          "complete": 9,
+          "in_progress": 29,
+          "pending": 2
+        },
+        "revision": {
+          "in_progress": 9,
+          "pending": 30,
+          "complete": 1
+        },
+        "evaluation": {
+          "pending": 39,
+          "in_progress": 1
+        },
+        "maintained": 10,
+        "portable": 10,
+        "actions": 1
+      },
+      "Cloud, Azure & Microsoft SDKs": {
+        "skills": 178,
+        "research": {
+          "in_progress": 8,
+          "pending": 152,
+          "complete": 18
+        },
+        "revision": {
+          "in_progress": 15,
+          "pending": 152,
+          "complete": 11
+        },
+        "evaluation": {
+          "pending": 178
+        },
+        "maintained": 19,
+        "portable": 19,
+        "actions": 4
+      },
+      "Game, mobile & visual QA": {
+        "skills": 25,
+        "research": {
+          "in_progress": 7,
+          "pending": 18
+        },
+        "revision": {
+          "pending": 24,
+          "in_progress": 1
+        },
+        "evaluation": {
+          "pending": 25
+        },
+        "maintained": 1,
+        "portable": 1,
+        "actions": 0
+      },
+      "Science, research & data analysis": {
+        "skills": 148,
+        "research": {
+          "in_progress": 133,
+          "complete": 9,
+          "pending": 6
+        },
+        "revision": {
+          "pending": 132,
+          "in_progress": 12,
+          "not_applicable": 4
+        },
+        "evaluation": {
+          "pending": 148
+        },
+        "maintained": 0,
+        "portable": 0,
+        "actions": 0
+      },
+      "OMERO, Django, Docker & lab infrastructure": {
+        "skills": 46,
+        "research": {
+          "in_progress": 3,
+          "pending": 27,
+          "complete": 16
+        },
+        "revision": {
+          "pending": 33,
+          "in_progress": 2,
+          "complete": 7,
+          "not_applicable": 4
+        },
+        "evaluation": {
+          "pending": 45,
+          "in_progress": 1
+        },
+        "maintained": 7,
+        "portable": 7,
+        "actions": 6
+      }
+    }
+  },
+  "delivery": {
+    "python-order-results": {
+      "study_sha256": "9d79e0a2a42f78bcfbf3c6fd170bc5291aa5e2d2059b56344ce1c4a4dd85135e",
+      "guide_sha256": "8828667f109221c6a818a16b9629771885076d54380862750ad279aa77f6885c"
+    },
+    "revised-python-results": {
+      "study_sha256": "848004663b5c92d4b37a0507b0ca794f82ea4b65f860e63530d4948b7842cce9",
+      "guide_sha256": "775780ac767b0c84b0ad796c2a64acda851e6bd8b0cbb2719d3b3beff2e50b8e"
+    },
+    "revision": "e7612c907df90d162468bdb1b3bd6b1e909afbb7",
+    "current_guide": "775780ac767b0c84b0ad796c2a64acda851e6bd8b0cbb2719d3b3beff2e50b8e",
+    "current_manifest": "e6d099e27500ba2ace82ad40d085f030defafe730d455d217986dff1dafa7d60"
+  },
+  "revised_task_sensitivity": {
+    "HumanEval": {
+      "extracted": {
+        "directions": {
+          "lost_twice": 0,
+          "lost_once": 0,
+          "tied_twice": 11,
+          "won_once": 0,
+          "won_twice": 1,
+          "reversed": 0
+        },
+        "rates_pct": {
+          "default": 91.67,
+          "collection": 100.0
+        },
+        "mean_delta_pp": 8.33,
+        "leave_one_task_out_pp": [
+          0.0,
+          9.09
+        ]
+      },
+      "extracted_base": {
+        "directions": {
+          "lost_twice": 0,
+          "lost_once": 0,
+          "tied_twice": 11,
+          "won_once": 0,
+          "won_twice": 1,
+          "reversed": 0
+        },
+        "rates_pct": {
+          "default": 91.67,
+          "collection": 100.0
+        },
+        "mean_delta_pp": 8.33,
+        "leave_one_task_out_pp": [
+          0.0,
+          9.09
+        ]
+      }
+    },
+    "Mbpp": {
+      "extracted": {
+        "directions": {
+          "lost_twice": 0,
+          "lost_once": 1,
+          "tied_twice": 9,
+          "won_once": 0,
+          "won_twice": 2,
+          "reversed": 0
+        },
+        "rates_pct": {
+          "default": 50.0,
+          "collection": 62.5
+        },
+        "mean_delta_pp": 12.5,
+        "leave_one_task_out_pp": [
+          4.55,
+          18.18
+        ]
+      },
+      "extracted_base": {
+        "directions": {
+          "lost_twice": 0,
+          "lost_once": 2,
+          "tied_twice": 10,
+          "won_once": 0,
+          "won_twice": 0,
+          "reversed": 0
+        },
+        "rates_pct": {
+          "default": 100.0,
+          "collection": 91.67
+        },
+        "mean_delta_pp": -8.33,
+        "leave_one_task_out_pp": [
+          -9.09,
+          -4.55
+        ]
+      }
+    }
+  },
+  "test_targets": [
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_bigcodebench.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_transfer.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_check_swe_gate.py",
+    "tests/test_swe_task_overlap.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_report_muse_python_order.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "native_result_sha256": "3ba681babbbd6437f79a36ae55ad7bad9da4ab9086f489b8e493906f8d27150f"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://agentskills.io/specification",
+      "native_result_sha256": "624648b97fd4c0fd57943db613f547e996bb143b3686b8c48c71e1ae94bf6a49"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://packaging.python.org/en/latest/flow/",
+      "native_result_sha256": "a2cfbe70bab8f232f8f830b590abd24d7ef55917c8dd63ed66cadb485325b90e"
+    }
+  ]
+}

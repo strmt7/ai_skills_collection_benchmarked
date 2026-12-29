@@ -98,6 +98,40 @@ repair studies and the interrupted BigCodeBench repeat. Run
 the table. The `by_first_condition` key names the first scheduled
 request. Wins always favor the guide.
 
+## How sensitive are the Python gains?
+
+The [revised Python comparison](../artifacts/research/2026-12-28/revised-python-results/README.md)
+used 12 distinct tasks per dataset and two attempts per condition on each
+task, once in each request order. The rates below average those attempts.
+A repeated win means the guide beat the baseline on the same task in both
+orders. The last column shows how the average change varies when omitting
+one task at a time, keeping both orders together.
+
+| Tests | Without guide | Explicit guide | Change in points | Repeated wins | Range after one omission |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| HumanEval+ | 91.67% | 100.00% | +8.33 | 1 | 0.00 to +9.09 |
+| MBPP+ | 50.00% | 62.50% | +12.50 | 2 | +4.55 to +18.18 |
+| MBPP base only | 100.00% | 91.67% | −8.33 | 0 | −9.09 to −4.55 |
+
+The HumanEval+ gain disappears without one task. MBPP+ retains a gain
+despite one loss in one order. The base-only regression also persists.
+The base and extended rows use the same MBPP answers. These ranges
+describe sensitivity to individual tasks. They provide no confidence
+level or estimate of future performance.
+
+Run `python tools/report_muse_python_order.py --revised --check --json`.
+The `task_sensitivity` section derives these diagnostics after the original
+study and grade checks. A win or loss once means a tie in the other order.
+A reversal means one win and one loss. Two ties can include both passing
+and failing answers. Leave out `--revised` to review the earlier guide
+on its own sample. The samples differ, so subtracting their gains would
+not isolate the effect of revising the guide.
+
+The [frozen discovery check](../artifacts/research/2026-12-28/revised-python-controller/review.json)
+offered no guide on these 24 requests. This measured explicit delivery.
+A separate trial must compare automatic selection with the same model
+without the library and retain every missed or mistaken offer.
+
 ## How to read the comparison
 
 - **Without skills** receives the task and output contract in a fresh request.

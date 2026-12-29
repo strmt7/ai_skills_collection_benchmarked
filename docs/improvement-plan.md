@@ -11,6 +11,83 @@ holds. [Development history](development-history.md) links exact-revision
 results and the [17 November assessment](../artifacts/research/2026-11-17/repository-state/audit.json)
 preserves its original findings. Development uses one worker on `main`.
 
+## Does the collection improve Muse?
+
+**Explicit Python guidance helped on small development samples. Automatic
+benefit remains unproven.** On [24 tasks](muse-benchmarks.md#how-sensitive-are-the-python-gains),
+the revised guide gained 8.33 points on HumanEval+ and 12.50 on MBPP+.
+One task accounts for the entire HumanEval+ gain. On ordinary MBPP tests
+the guide lost 8.33 points. The historical library offered nothing on those
+24 requests. Do not extrapolate to new tasks, other guides or other models.
+Keep recommendations opt-in.
+
+**Continue development.** As of 29 December 2026, no
+registered confirmation results meet the [final assessment](#p6--confirm-meaningful-gains-on-untouched-material)
+criteria. The minimum is 2,000 distinct tasks across at least four established
+benchmarks. Check the [work order](../data/development_plan.json) for the
+separate engineering gates. Closing those gates cannot establish uplift.
+
+### Implementation sequence by expected impact
+
+1. **Test transfer of the exact Python guide (P1–P5).** Rebuild the
+   single-guide archive with `tools/package_skills.py` at a pinned
+   commit. Compare the delivered wrapper and guide with the revised
+   controller digest. Record which supporting files actually reach Muse.
+   Freeze a new development sample by publisher metadata before reading
+   answers. Check boundary behavior with separate controls.
+   Withhold those IDs, equivalent prompts and related tasks from P6.
+   Require reference passes and empty-answer failures with the original
+   graders on every admitted task. Record unavailable dependencies and
+   unresolved controls before enrollment.
+2. **Measure explicit delivery and discovery separately (P2–P5).**
+   Use the approved shared Muse route only when its private preflight
+   passes. Counterbalance order, repeat both orders on the same development
+   tasks and keep each task as one observation. Give the baseline no
+   catalog, wrapper, guide or previous answer. Hold messages outside the
+   intervention, budgets, environment and access fixed. Compare explicit
+   delivery first. Report native base and extended tests, losses, truncation,
+   order changes and the effect of removing any one task. Stop expansion if
+   a gain depends on one task or masks a material regression. Diagnose the
+   behavior on separate examples and qualify the next version afresh.
+3. **Test the installed product (P3–P5).** Before changing ranking, freeze
+   independent relevance judgments for supported, ambiguous and unrelated
+   requests. Check required actions with one permission removed at a time.
+   Keep the same task and tool permissions when comparing automatic routing
+   against no library. Log what was offered, opened, applied and graded.
+   Count abstentions and wrong recommendations in the original denominator.
+   If explicit delivery helps but routing fails, revise discovery and
+   descriptions. If delivery itself fails, revise the procedure. Never use
+   final answers to decide which skill applies.
+4. **Recover real repair performance (P1, P2, P4, P5).** In the existing
+   repository repair runner, qualify identical source access, test feedback
+   and edit budgets in both conditions. Prove a known fix passes and a
+   regression fails the unchanged native suite. Record localization, patch
+   application, resolution and preservation separately, including missing
+   results. Resolve the two incomplete early lookup pairs before interpreting
+   them. Use fresh repositories and issues for a transfer claim.
+5. **Lock independent confirmation (P2, P6).** Advance only an unchanged
+   candidate with replicated development gains and acceptable regressions.
+   Freeze the target population, practical minimum gain, tolerable loss,
+   power, related-task grouping and analysis per claim. Do not use unrelated
+   domains to make up the sample size for one skill. Verify rights, native
+   graders, control coverage, prior exposure and the published enrollment
+   before collection. Reconcile all attempts, including controls, across
+   batches. Report each suite separately. Unfavorable results reopen
+   development on separate material.
+6. **Complete the product and release checks (P3, P7–P11).** Work through
+   the [category queue](#complete-category-work-queue) while model access is
+   unavailable. Prioritize the nine open evaluations, honoring scope holds.
+   Verify the portable archive independently of Python tooling. Exercise
+   install, relocation, rollback and cleanup on clean supported hosts.
+   Reconcile all workflow triggers, upstream pins, licenses, manual findings
+   and held gates before the final structural pass. Repeat the exact-revision
+   review after that pass. No release or tag is authorized.
+
+The design separates [repeated trials and grader behavior](https://www.anthropic.com/research/demystifying-evals-for-ai-agents),
+[discovery metadata and loaded instructions](https://agentskills.io/specification#progressive-disclosure)
+and [build outputs and installed files](https://packaging.python.org/en/latest/flow/).
+The advancement decisions above are project criteria for future studies.
+
 ## Next implementation decisions
 
 1. **Validate transfer independently.** The [library study](../artifacts/research/2026-12-28/muse-library-results/README.md)
@@ -114,9 +191,9 @@ preserves its original findings. Development uses one worker on `main`.
    relevant and unrelated guides independently, including cases where
    none should apply. Measure missed and mistaken choices before comparing
    outcomes with an unguided baseline free of catalog text.
-4. **Review the remaining catalog by category.** The 28 December ledger
+4. **Review the remaining catalog by category.** The 29 December ledger
    covers 673 entries across 15 categories. Research is complete for 140,
-   revision for 73 and evaluation for none. Start with the nine ongoing
+   revision for 74 and evaluation for none. Start with the nine ongoing
    evaluations. The [App Configuration checks](../artifacts/research/2026-12-28/app-configuration/README.md)
    cover SDK requests only. Require an independent source, reproducible grader and
    evidence linked to the exact delivered version before closing each.
@@ -188,9 +265,15 @@ also breaks down each stage by category. A source refresh can reopen a review
 while preserving its earlier evidence. Completed research requires an inventory
 and a scoped review for every package resource.
 
+At [the 29 December snapshot](https://github.com/strmt7/ai_skills_collection_benchmarked/tree/e7612c907df90d162468bdb1b3bd6b1e909afbb7),
+25,906 tracked paths referenced 24,569 distinct Git blobs. The inventory
+verified each blob identity and all 388 work-order evidence references.
+Of those paths, 17,675 were in the immutable skill tree and 4,392 held
+artifacts. Python under `tools/` and `tests/` parsed successfully across
+87,849 and 83,059 lines respectively. These checks cover file identity
+and syntax. Behavioral review and publisher qualification remain separate.
 The [17 November inventory](../artifacts/research/2026-11-17/repository-state/audit.json)
-records 22,693 tracked files and 357 maintained Python modules across tooling,
-tests, and graders. Mirrored programs are outside that module count.
+uses a different module scope.
 
 | Boundary | Responsibilities and invariants |
 | --- | --- |
@@ -221,7 +304,7 @@ and [earlier qualifications](development-history.md#earlier-qualification-eviden
 Compare jobs by commit and trigger. A skipped job supplies no execution
 evidence.
 
-On 27 December 2026, the community baseline's main branch still matched
+On 29 December 2026, the community baseline's main branch still matched
 2c606141936f1eeef17fa3043a72095b4765b9c2 in
 [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills),
 formerly forrestchang/andrej-karpathy-skills. This is a community Karpathy-inspired
@@ -389,24 +472,12 @@ Do not wait on a supposed publisher job without an actual job identity.
 
 ### Immediate work sequence
 
-1. Verify [early lookup](muse-lookup.md) against the frozen requests,
-   two publisher runs and the full cohort. Check whether source selection,
-   edit applicability and task resolution changed. Use a separate comparison
-   to test new ordinary tools. Keep their access, limits and failure handling
-   identical on both sides. Never expose the hidden evaluator to a subject.
-2. Freeze each P9 checkpoint with its Git modes. Run focused controls and the
-   serial CPU suite, then publish through an expected-head update. Match
-   available hosted coverage to the exact tooling blobs and retain failures.
-3. Verify regular bootstrap and native provider jobs at each adopted
-   toolchain revision. Reproduce managed setup and recovery on supported hosts.
-   The Windows LLVM native-fuzzing qualification follows the held cybersecurity
-   scope. [Delivery steps](development-implementation-guide.md#p7-dependency-and-workflow-maintenance)
-4. Preserve historical schedules. Qualify Muse on the original task and
-   grader for each study. Account for failed and missing attempts. Reserve
-   the frozen confirmation frame. [Execution handoff](development-status.md)
-5. Resolve distribution contents and licensing with the owner. Reconcile held
-   P8 and remaining P10 and P11 evidence under existing authorization. The
-   owner retains the release decision.
+Follow the [implementation sequence](#implementation-sequence-by-expected-impact)
+and preserve historical schedules. For each P9 checkpoint verify the
+candidate tree with its Git modes, run the affected controls, use an
+expected-head update and match terminal hosted results to the published
+revision. Keep the hidden grader outside subject access. Consult the
+[execution handoff](development-status.md) for missing capabilities.
 
 ## P1 — qualify one complete model-execution route
 
@@ -530,36 +601,36 @@ completed work.
 
 ### Complete category work queue
 
-At [the measured revision](https://github.com/strmt7/ai_skills_collection_benchmarked/tree/e1033cb173c13692db9941604d95641edbfc49b7),
-the ledger check applied 169 individual review records over the base
-ledger. Reading the base JSON alone misses those reviews. The table
-joins the effective ledger and maintained manifest to the
-[installed library](../artifacts/research/2026-12-27/muse-lookup/routing.md)
-by catalog ID. Research and revision count completed work. Evaluation
+At [the measured revision](https://github.com/strmt7/ai_skills_collection_benchmarked/tree/e7612c907df90d162468bdb1b3bd6b1e909afbb7),
+the ledger check applied 174 individual review records over the base
+ledger. This table joins the effective ledger to the maintained
+manifest by catalog ID. Portable counts exclude checkout-only repairs.
+The actions column counts portable packages with a verified procedure
+declaration. Research and revision count completed work. Evaluation
 counts work **in progress**. None was complete. A maintained candidate
 can exist before a review closes. Columns overlap.
 
 | Category | Skills | Research | Revision | Maintained | Portable | Actions declared | Evaluation started |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Agent infrastructure & skill creation | 8 | 6 | 1 | 5 | 5 | 0 | 1 |
-| Cloud, Azure & Microsoft SDKs | 178 | 16 | 9 | 17 | 17 | 0 | 0 |
-| Coding, refactoring & repository automation | 30 | 11 | 7 | 14 | 12 | 0 | 3 |
+| Cloud, Azure & Microsoft SDKs | 178 | 18 | 11 | 19 | 19 | 4 | 0 |
+| Coding, refactoring & repository automation | 30 | 11 | 8 | 14 | 12 | 5 | 3 |
 | Communication, productivity & support | 59 | 40 | 36 | 40 | 40 | 0 | 0 |
 | Creative, media & design | 30 | 4 | 0 | 4 | 4 | 0 | 0 |
-| DevOps, cloud & operations | 40 | 9 | 1 | 10 | 10 | 0 | 1 |
+| DevOps, cloud & operations | 40 | 9 | 1 | 10 | 10 | 1 | 1 |
 | Documents, spreadsheets & presentations | 12 | 2 | 0 | 1 | 1 | 0 | 0 |
 | Finance, commerce & forecasting | 2 | 1 | 0 | 1 | 1 | 0 | 0 |
-| Frontend, UI & browser automation | 3 | 2 | 0 | 2 | 2 | 0 | 0 |
+| Frontend, UI & browser automation | 3 | 2 | 0 | 2 | 2 | 2 | 0 |
 | Game, mobile & visual QA | 25 | 0 | 0 | 1 | 1 | 0 | 0 |
-| OMERO, Django, Docker & lab infrastructure | 46 | 16 | 7 | 7 | 7 | 3 | 1 |
+| OMERO, Django, Docker & lab infrastructure | 46 | 16 | 7 | 7 | 7 | 6 | 1 |
 | Science, research & data analysis | 148 | 9 | 0 | 0 | 0 | 0 | 0 |
-| Search, retrieval & web automation | 16 | 3 | 0 | 3 | 3 | 0 | 0 |
-| Security, compliance & risk | 57 | 9 | 2 | 9 | 9 | 0 | 0 |
-| Testing, QA & benchmarking | 19 | 10 | 8 | 16 | 16 | 3 | 3 |
-| **Total** | 673 | 138 | 71 | 130 | 128 | 6 | 9 |
+| Search, retrieval & web automation | 16 | 3 | 0 | 3 | 3 | 1 | 0 |
+| Security, compliance & risk | 57 | 9 | 2 | 9 | 9 | 2 | 0 |
+| Testing, QA & benchmarking | 19 | 10 | 8 | 16 | 16 | 4 | 3 |
+| **Total** | 673 | 140 | 74 | 132 | 130 | 25 | 9 |
 
-There are 664 pending evaluations, 509 pending revisions and nine
-revisions marked inapplicable. All 130 maintained candidates still
+There are 664 pending evaluations, 507 pending revisions and nine
+revisions marked inapplicable. All 132 maintained candidates still
 carry the unbenchmarked label. Preserve those distinctions when
 planning work. Category labels follow the catalog. For example, a
 reusable source search procedure can reside in a project-specific
