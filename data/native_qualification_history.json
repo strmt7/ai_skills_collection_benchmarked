@@ -7897,6 +7897,7 @@
       "superseded_sources": [
         "docs/agent-trial-protocol.md",
         "tests/test_analyze_paired_task_outcomes.py",
+        "tools/_paired_interval.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py"
       ]
@@ -8011,7 +8012,9 @@
         "sha256": "506eca7994f2b1aa9ab2f45708ba0347565464dc52f1b93188d69c0423ad561a"
       },
       "superseded_sources": [
-        "docs/agent-trial-protocol.md"
+        "docs/agent-trial-protocol.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tools/analyze_paired_task_outcomes.py"
       ]
     },
     {
@@ -8106,7 +8109,9 @@
         "sha256": "c27acf0992f9c3fc1ffa50d2928e27a20a25e779282fe87e3c35ef4c67dbe922"
       },
       "superseded_sources": [
-        "docs/agent-trial-protocol.md"
+        "docs/agent-trial-protocol.md",
+        "tests/test_plan_paired_task_power.py",
+        "tools/plan_paired_task_power.py"
       ]
     },
     {
@@ -8383,6 +8388,7 @@
       "superseded_sources": [
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-tdd-workflow-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
+        "docs/agent-trial-protocol.md",
         "docs/development-status.md",
         "tests/test_improved_skills.py",
         "tools/validate_improved_skills.py"
@@ -9549,6 +9555,7 @@
         "sha256": "728199200208f93b7f22b17b7ee4d2d173fa7af9229499818d25d8b661a7cdad"
       },
       "superseded_sources": [
+        "docs/improvement-plan.md",
         "docs/installation.md"
       ]
     },
@@ -9559,6 +9566,15 @@
       },
       "superseded_sources": [
         "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/library-window-controller/review.json",
+        "sha256": "aeefd467656ecb1e0c8cd3113de5a7b296a1b8099447b9eb4b0eeb387e79825e"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md"
       ]
     }
   ]

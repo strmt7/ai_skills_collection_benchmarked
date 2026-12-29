@@ -17,6 +17,7 @@ from itertools import combinations
 from pathlib import Path
 from typing import Any
 
+from _paired_interval import MAX_PAIRED_TASKS
 from _paired_interval import binomial_upper as _binomial_upper
 from _trial_report_cli import REPORT_ERRORS, ReportParser, diagnostic
 from _trial_summary import fraction
@@ -136,12 +137,12 @@ def exact_p_value(candidate_only: int, baseline_only: int, alternative: str) -> 
     Raises
     ------
     ValueError
-        If counts are invalid, total discordance exceeds 1,000 or the alternative is unsupported.
+        If counts are invalid, total discordance exceeds 5,000 or the alternative is unsupported.
     """
     if any(type(x) is not int or x < 0 for x in (candidate_only, baseline_only)):
         raise ValueError("Discordant counts must be nonnegative integers")
     n = candidate_only + baseline_only
-    if n > 1000 or alternative not in ("greater", "two-sided"):
+    if n > MAX_PAIRED_TASKS or alternative not in ("greater", "two-sided"):
         raise ValueError("Unsupported discordance count or alternative")
     if not n:
         return Fraction(1)
@@ -169,7 +170,7 @@ def paired_difference_interval(
     losses : int
         Number of baseline-only passes.
     n : int
-        Number of scored pairs, from 1 through 1,000.
+        Number of scored pairs, from 1 through 5,000.
     family_alpha : fractions.Fraction
         Family error probability strictly between zero and one.
     family_size : int
@@ -187,7 +188,7 @@ def paired_difference_interval(
     """
     if (
         any(type(value) is not int for value in (wins, losses, n, family_size))
-        or not 1 <= n <= 1000
+        or not 1 <= n <= MAX_PAIRED_TASKS
         or wins < 0
         or losses < 0
         or wins + losses > n
@@ -247,11 +248,11 @@ def analyze(report: dict[str, Any], plan: dict[str, Any]) -> dict[str, Any]:
     tasks = report["tasks"]
     if (
         not isinstance(tasks, list)
-        or not 1 <= len(tasks) <= 1000
+        or not 1 <= len(tasks) <= MAX_PAIRED_TASKS
         or type(report["task_count"]) is not int
         or report["task_count"] != len(tasks)
     ):
-        raise ValueError("One to 1000 verified tasks are required")
+        raise ValueError(f"One to {MAX_PAIRED_TASKS} verified tasks are required")
     ids = [task["task_id"] for task in tasks]
     if any(not isinstance(task_id, str) or not task_id.strip() for task_id in ids) or len(set(ids)) != len(ids):
         raise ValueError("Task identities must be unique nonempty strings")

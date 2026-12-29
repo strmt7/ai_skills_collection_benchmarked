@@ -510,7 +510,9 @@ probability of satisfying both rules depends strongly on sample size.
 python tools/plan_paired_task_power.py --tasks 180 --candidate-only .15 --baseline-only .05 --alpha .05 --comparisons 1 --alternative two-sided --minimum-observed-gain .05
 ```
 
-These are hypothetical probabilities, not measured success rates.
+The [six-suite planning example](../artifacts/research/2026-12-29/paired-study-size/README.md)
+applies both an observed threshold and a population margin at larger
+sample sizes. These are hypothetical probabilities, not measured success rates.
 An observed five-point gain does not establish a five-point population
 gain. Recalculate for the actual number of primary comparisons and
 credible task-specific effects. Account for shared repositories, prompt

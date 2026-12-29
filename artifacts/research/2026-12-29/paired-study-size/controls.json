@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "b60e1d5a3faf715c3acd65bc36148f8038055fd7",
+  "scope": "Prospective calculations and component controls only. All effect rates are assumptions.",
+  "model_invocations": 0,
+  "confirmation_tasks": 0,
+  "inventory": {
+    "path": "artifacts/research/2026-12-28/publisher-overlap/inventory.json",
+    "sha256": "dce70ab2d352f2fdce53ec884194378e1d2c875c491362d0f65acbcf9ff731e7"
+  },
+  "screen": {
+    "bbh": {
+      "unshared": 738,
+      "unflagged": 549
+    },
+    "bigcodebench": {
+      "unshared": 1106,
+      "unflagged": 1103
+    },
+    "gsm8k": {
+      "unshared": 1315,
+      "unflagged": 1315
+    },
+    "humaneval": {
+      "unshared": 128,
+      "unflagged": 128
+    },
+    "ifeval": {
+      "unshared": 501,
+      "unflagged": 499
+    },
+    "mbpp": {
+      "unshared": 342,
+      "unflagged": 342
+    }
+  },
+  "settings": {
+    "comparisons": 6,
+    "family_alpha": "0.05",
+    "alternative": "two-sided",
+    "minimum_observed_gain": "0.05",
+    "minimum_population_gain": "0.05"
+  },
+  "independent_checks": {
+    "scipy": "1.18.1",
+    "numpy": "2.6.0",
+    "sizes": [
+      549,
+      1103,
+      1315,
+      128,
+      499,
+      342,
+      1000,
+      2000,
+      5000
+    ],
+    "endpoints": 11936,
+    "cases": {
+      "bbh": [
+        {
+          "candidate_only": 0.15,
+          "baseline_only": 0.05,
+          "tasks": 549,
+          "observed_and_test": 0.996102392633938,
+          "also_lower_bound": 0.10398310269395034,
+          "max_absolute_difference": 4.163336342344337e-17
+        },
+        {
+          "candidate_only": 0.2,
+          "baseline_only": 0.1,
+          "tasks": 549,
+          "observed_and_test": 0.9484529803632092,
+          "also_lower_bound": 0.04845904191399336,
+          "max_absolute_difference": 5.551115123125783e-16
+        }
+      ],
+      "bigcodebench": [
+        {
+          "candidate_only": 0.15,
+          "baseline_only": 0.05,
+          "tasks": 1103,
+          "observed_and_test": 0.9999327783767676,
+          "also_lower_bound": 0.4691021388869936,
+          "max_absolute_difference": 1.1102230246251565e-16
+        },
+        {
+          "candidate_only": 0.2,
+          "baseline_only": 0.1,
+          "tasks": 1103,
+          "observed_and_test": 0.9989205173541208,
+          "also_lower_bound": 0.23475376214668556,
+          "max_absolute_difference": 6.661338147750939e-16
+        }
+      ],
+      "gsm8k": [
+        {
+          "candidate_only": 0.15,
+          "baseline_only": 0.05,
+          "tasks": 1315,
+          "observed_and_test": 0.9999873506527405,
+          "also_lower_bound": 0.610770175560031,
+          "max_absolute_difference": 1.1102230246251565e-16
+        },
+        {
+          "candidate_only": 0.2,
+          "baseline_only": 0.1,
+          "tasks": 1315,
+          "observed_and_test": 0.9996421643322934,
+          "also_lower_bound": 0.3324437244531906,
+          "max_absolute_difference": 6.661338147750939e-16
+        }
+      ],
+      "humaneval": [
+        {
+          "candidate_only": 0.15,
+          "baseline_only": 0.05,
+          "tasks": 128,
+          "observed_and_test": 0.40240376354737484,
+          "also_lower_bound": 0.002206923817108289,
+          "max_absolute_difference": 5.551115123125783e-17
+        },
+        {
+          "candidate_only": 0.2,
+          "baseline_only": 0.1,
+          "tasks": 128,
+          "observed_and_test": 0.23642376281071084,
+          "also_lower_bound": 0.0018875136224674003,
+          "max_absolute_difference": 8.673617379884035e-19
+        }
+      ],
+      "ifeval": [
+        {
+          "candidate_only": 0.15,
+          "baseline_only": 0.05,
+          "tasks": 499,
+          "observed_and_test": 0.9927244093761838,
+          "also_lower_bound": 0.08189064390169014,
+          "max_absolute_difference": 2.7755575615628914e-17
+        },
+        {
+          "candidate_only": 0.2,
+          "baseline_only": 0.1,
+          "tasks": 499,
+          "observed_and_test": 0.9221717959933073,
+          "also_lower_bound": 0.03809093240164673,
+          "max_absolute_difference": 4.440892098500626e-16
+        }
+      ],
+      "mbpp": [
+        {
+          "candidate_only": 0.15,
+          "baseline_only": 0.05,
+          "tasks": 342,
+          "observed_and_test": 0.9359934142229671,
+          "also_lower_bound": 0.030731390997479836,
+          "max_absolute_difference": 2.220446049250313e-16
+        },
+        {
+          "candidate_only": 0.2,
+          "baseline_only": 0.1,
+          "tasks": 342,
+          "observed_and_test": 0.7526456387917777,
+          "also_lower_bound": 0.015925489515534356,
+          "max_absolute_difference": 2.220446049250313e-16
+        }
+      ]
+    }
+  },
+  "performance": {
+    "scope": "Elapsed seconds in _margin_limits for 1000 tasks, adjusted alpha 1/80 and margin 1/20. CPython 3.14.11 on Windows x64, same process with alternating order. No runtime guarantee.",
+    "order": [
+      "parent first",
+      "current first",
+      "parent first",
+      "current first"
+    ],
+    "seconds": {
+      "parent": [
+        11.629063,
+        11.668468,
+        11.638892,
+        11.66097
+      ],
+      "current": [
+        0.21365,
+        0.212549,
+        0.210717,
+        0.21145
+      ]
+    },
+    "same_limits_as_parent": [
+      200,
+      500,
+      1000
+    ]
+  }
+}

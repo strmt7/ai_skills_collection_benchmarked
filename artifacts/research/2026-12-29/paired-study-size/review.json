@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "b60e1d5a3faf715c3acd65bc36148f8038055fd7",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/paired-study-size/README.md",
+      "sha256": "a850fbc0edd0b7f1a17cd1dbcd0074a79fb064e37ee0b2ee19567b0cd26746ab"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/paired-study-size/controls.json",
+      "sha256": "bc63514e2b7b1b8e1085e210e3df8c12acde32a91a25ca8dfeea899646a2cd7e"
+    },
+    {
+      "path": "docs/agent-trial-protocol.md",
+      "sha256": "a7551ca0b1b7267b44c57ee34648626f6ed5dcfa2cded9a312494cbb63c1c3f0"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "f80ca6e717ea8c87bf5875b3c3d5523c777ac9fcda512ea938ed1e74c2130aff"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "ea5fea918d161f678bf86fcfd4414c27defd5f21fa0c56d090f06ac6fae72093"
+    },
+    {
+      "path": "tests/test_analyze_paired_task_outcomes.py",
+      "sha256": "c839e84c4c2869de9e20c7c585679e3eceaefbc64226e64371a537e2b525749a"
+    },
+    {
+      "path": "tests/test_plan_paired_task_power.py",
+      "sha256": "644afcc6ca03d7f6a9264ab715a6b69626ed47043383a1d30aa36e029249e86a"
+    },
+    {
+      "path": "tools/_paired_interval.py",
+      "sha256": "b8d7e881fde2e86b6259c362b8ca7af95565b763601f2e6cd5d665caa1a00918"
+    },
+    {
+      "path": "tools/analyze_paired_task_outcomes.py",
+      "sha256": "c88a659fda01f86b634ea56f165ef73d8de6dfa7e77bb7569ac72c0bdb8b70e6"
+    },
+    {
+      "path": "tools/plan_paired_task_power.py",
+      "sha256": "60dfcd97eee1e6f7ef1e79a7ecb87681cd6951d08a7dd158cd56a18d25b6f4ad"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Prospective study size and exact comparisons for up to 5000 independent task pairs. No enrollment, model outcomes or evidence of independence.",
+  "artifacts": {
+    "controls.json": "bc63514e2b7b1b8e1085e210e3df8c12acde32a91a25ca8dfeea899646a2cd7e"
+  },
+  "checks": [
+    "Replayed the 4292 publisher rows. Of 4130 unshared prompts, 194 triggered lexical or length review. For sensitivity analysis only, used counts without those 194. No prompts or labels were used to design guidance.",
+    "Compared 11936 endpoints at nine sample sizes with outward-rounded inverse beta quantiles. Independently integrated prospective probabilities over discordant counts and wins for twelve scenarios. All absolute differences were below 1e-12.",
+    "The previous code rejected the new 5000-task controls. The revised analyzer retained the exact rational p-value in a JSON round trip for 5000 simulated candidate-only wins and rejected repeated identifiers. Verified comparisons at and adjacent to exact equality.",
+    "Checked all 5001 loss counts at the maximum size. For each attainable decision boundary verified the first accepted win count and rejected one fewer. For every other loss count the best possible result failed. Compared directly with the outcome test and confidence functions.",
+    "Ran 518 affected tests on Windows and 518 on Linux. Checked all changed Python sources for Python 3.11 through 3.14 type targets on both platforms. Full lint, format and Windows Python 3.14 type checks passed across 644 files."
+  ],
+  "decision_table": {
+    "args": "--tasks 5000 --candidate-only .15 --baseline-only .05 --alpha .05 --comparisons 6 --minimum-observed-gain .05 --minimum-population-gain .05 --alternative two-sided --decision-table",
+    "checked": 5001,
+    "sha256": "7c19b6d56d30c7c072f4ab286e6c0852f9079632637d0577aa3197cd00427244",
+    "last": 2273
+  },
+  "test_files": [
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_summarize_multi_task_trials.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_report_muse_population.py"
+  ]
+}

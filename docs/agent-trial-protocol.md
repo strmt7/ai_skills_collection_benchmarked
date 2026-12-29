@@ -671,8 +671,10 @@ splitting evaluation data is also discussed in the
 Before collecting a new experiment, consider how many independent tasks are
 needed under several plausible outcome distributions. The prospective planner
 enumerates the rejection probability of an exact conditional McNemar test, with
-a Bonferroni adjustment for a prespecified number of comparisons. Its default
-is the two-sided alternative:
+a Bonferroni adjustment for a prespecified number of comparisons.
+The planner and paired analyzer support up to 5,000 tasks per comparison
+and up to 1,000 comparisons. See the [large-study calculations](../artifacts/research/2026-12-29/paired-study-size/README.md)
+for independent numerical checks. The default alternative is two-sided.
 
 ```bash
 python tools/plan_paired_task_power.py --tasks 100 --candidate-only 0.15 --baseline-only 0.05 --comparisons 2

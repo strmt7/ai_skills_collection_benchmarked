@@ -1,4 +1,4 @@
-"""Independent small-sample checks for prospective paired-task power."""
+"""Independent numerical checks for prospective paired-task power."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from decimal import Decimal
 from fractions import Fraction
 
 import pytest
-from _paired_interval import INTERVAL_GRID, binomial_upper
+from _paired_interval import INTERVAL_GRID, _binomial_cdf_at_most, binomial_upper
 from analyze_paired_task_outcomes import exact_p_value, paired_difference_interval
 from plan_paired_task_power import (
     _binomial_row,
@@ -161,6 +161,7 @@ def test_cli_reports_assumptions_and_exact_threshold(capsys: pytest.CaptureFixtu
 @pytest.mark.parametrize(
     "arguments",
     [
+        ["--tasks", "5001", "--candidate-only", "0.3", "--baseline-only", "0.1"],
         ["--tasks", "0", "--candidate-only", "0.3", "--baseline-only", "0.1"],
         ["--tasks", "1", "--candidate-only", "0.9", "--baseline-only", "0.2"],
         [
@@ -593,3 +594,52 @@ def test_decision_table_distinguishes_impossibility_from_zero_probability(capsys
         table = result["decision_table"]
         assert table["minimum_candidate_only_by_baseline_only"] == [threshold] + [None] * n
         assert table["maximum_baseline_passes"] == (None if n == 6 else 0)
+
+
+def test_large_paired_plan_at_supported_limit(capsys):
+    args = "--tasks 5000 --candidate-only .5 --baseline-only .5 --comparisons 4 --decision-table"
+    assert main(args.split()) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["independent_scored_task_pairs"] == 5000
+    thresholds = report["decision_table"]["minimum_candidate_only_by_baseline_only"]
+    assert len(thresholds) == 5001
+    assert thresholds[0] == 8 and thresholds[-1] is None
+    # Complete discordance. Independent lower-tail check with SciPy 1.18.1 binom.ppf and binom.cdf.
+    assert critical_tail(5000, Fraction(1, 80)) == 2411
+    expected = 0.006150707903156143
+    assert report["favorable_probability"] == pytest.approx(expected, rel=1e-12)
+    assert report["power"] == pytest.approx(2 * expected, rel=1e-12)
+
+
+def test_large_paired_plan_with_ties_and_a_population_margin(capsys):
+    # Independent integration over discordant counts and wins with SciPy 1.18.1.
+    args = (
+        "--tasks 1103 --candidate-only .15 --baseline-only .05 --comparisons 6 "
+        "--minimum-observed-gain .05 --minimum-population-gain .05"
+    )
+    assert main(args.split()) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["favorable_probability"] == pytest.approx(0.9999327783767676, abs=1e-12)
+    assert report["favorable_and_margin_probability"] == pytest.approx(0.4691021388869936, abs=1e-12)
+
+
+@pytest.mark.parametrize("n", [63, 64, 127])
+def test_tail_comparison_matches_integer_expansion_on_both_sides_of_the_mode(n):
+    for p in (1, INTERVAL_GRID // 3, INTERVAL_GRID // 2, INTERVAL_GRID - 1):
+        prefix = 0
+        for k in range(n):
+            prefix += math.comb(n, k) * p**k * (INTERVAL_GRID - p) ** (n - k)
+            for tail in (Fraction(1, 10**80), Fraction(1, 320), Fraction(2, 3)):
+                expected = prefix * tail.denominator <= INTERVAL_GRID**n * tail.numerator
+                assert _binomial_cdf_at_most(n, k, p, tail) == expected
+
+
+@pytest.mark.parametrize("numerator", [1, 2**30, 2**31, 2**32 - 1])
+def test_tail_comparison_retains_exact_equality(numerator):
+    n, k = 72, 31
+    p = Fraction(numerator, INTERVAL_GRID)
+    cdf = sum((math.comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(k + 1)), Fraction(0))
+    epsilon = Fraction(1, 2 * INTERVAL_GRID**n)
+    assert _binomial_cdf_at_most(n, k, numerator, cdf)
+    assert _binomial_cdf_at_most(n, k, numerator, cdf + epsilon)
+    assert not _binomial_cdf_at_most(n, k, numerator, cdf - epsilon)

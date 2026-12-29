@@ -14,7 +14,7 @@ from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from itertools import accumulate
 
-from _paired_interval import binomial_upper
+from _paired_interval import MAX_PAIRED_TASKS, binomial_upper
 
 
 def _decimal_probability_error(value: object) -> str | None:
@@ -362,7 +362,9 @@ def build_parser() -> argparse.ArgumentParser:
         Parser for task count, discordant probabilities, family size, alpha and alternative.
     """
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--tasks", type=int, required=True, help="Independent scored task pairs (1 to 1000)")
+    parser.add_argument(
+        "--tasks", type=int, required=True, help=f"Independent scored task pairs (1 to {MAX_PAIRED_TASKS})"
+    )
     parser.add_argument("--candidate-only", type=probability, required=True, help="P(candidate passes, baseline fails)")
     parser.add_argument("--baseline-only", type=probability, required=True, help="P(baseline passes, candidate fails)")
     parser.add_argument("--alpha", type=probability, default=Decimal("0.05"), help="Family significance level")
@@ -419,8 +421,8 @@ def main(argv: list[str] | None = None) -> int:
     """
     parser = build_parser()
     args = parser.parse_args(argv)
-    if not 1 <= args.tasks <= 1000:
-        parser.error("--tasks must be between 1 and 1000")
+    if not 1 <= args.tasks <= MAX_PAIRED_TASKS:
+        parser.error(f"--tasks must be between 1 and {MAX_PAIRED_TASKS}")
     candidate = Fraction(args.candidate_only)
     baseline = Fraction(args.baseline_only)
     if candidate + baseline > 1:

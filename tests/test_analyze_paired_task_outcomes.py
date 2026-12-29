@@ -874,3 +874,31 @@ def test_joint_stability_requires_two_baselines_and_both_thresholds():
         analysis_plan(schema_version=3, minimum_population_gain=".05", minimum_observed_gain=".2"),
     ):
         assert "joint_snapshot_sensitivity" not in target.analyze(report, plan)
+
+
+def test_large_paired_report_preserves_tiny_probabilities_and_rejects_reuse():
+    report = task_report([("task_failed", "task_passed")] * 5000)
+    result = json.loads(json.dumps(target.analyze(report, analysis_plan())))
+    assert result["tasks"] == 5000
+    assert Fraction(**result["exact_conditional_p_value"]) == Fraction(1, 2**5000)
+    assert Fraction(**result["bonferroni_adjusted_p_value"]) == Fraction(1, 2**4999)
+    assert not result["quality_superiority_established"]
+    report["tasks"][-1]["task_id"] = "0"
+    with pytest.raises(ValueError, match="unique"):
+        target.analyze(report, analysis_plan())
+
+
+def test_large_paired_limits_are_consistent():
+    with pytest.raises(ValueError, match="verified tasks"):
+        target.analyze(task_report([("task_failed", "task_passed")] * 5001), analysis_plan())
+    with pytest.raises(ValueError):
+        target.exact_p_value(2501, 2500, "greater")
+    with pytest.raises(ValueError):
+        target.paired_difference_interval(1, 1, 5001, Fraction(1, 20), 1)
+
+
+def test_large_paired_interval_matches_independent_beta_quantiles():
+    # scipy.stats.beta.isf(1/320, k+1, 5000-k), rounded outward on the 32-bit grid.
+    lower, upper = target.paired_difference_interval(2500, 1177, 5000, Fraction(1, 20), 4)
+    assert lower == 1 - Fraction(2230920298 + 1083120170, 2**32)
+    assert upper == Fraction(2230920298 + 3353580180, 2**32) - 1

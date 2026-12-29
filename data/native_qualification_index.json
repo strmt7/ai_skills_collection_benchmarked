@@ -4413,27 +4413,6 @@
       ]
     },
     {
-      "id": "paired-outcome-sensitivity",
-      "review": {
-        "path": "artifacts/research/2026-12-21/paired-outcome-sensitivity/review.json",
-        "sha256": "a63412e0c7f44bc12b338185c09f3a640168c67f361da44efff6171244ddabfb"
-      },
-      "sources": [
-        "tools/_paired_interval.py"
-      ]
-    },
-    {
-      "id": "joint-snapshot-sensitivity",
-      "review": {
-        "path": "artifacts/research/2026-12-21/joint-snapshot-sensitivity/review.json",
-        "sha256": "506eca7994f2b1aa9ab2f45708ba0347565464dc52f1b93188d69c0423ad561a"
-      },
-      "sources": [
-        "tests/test_analyze_paired_task_outcomes.py",
-        "tools/analyze_paired_task_outcomes.py"
-      ]
-    },
-    {
       "id": "make-directory-output",
       "review": {
         "path": "artifacts/research/2026-12-21/make-directory-output/review.json",
@@ -4468,17 +4447,6 @@
         "tests/fixtures/check_files_resume.py",
         "tests/fixtures/check_table_writes.py",
         "tests/fixtures/check_web_numbers.py"
-      ]
-    },
-    {
-      "id": "paired-decision-table",
-      "review": {
-        "path": "artifacts/research/2026-12-21/paired-decision-table/review.json",
-        "sha256": "c27acf0992f9c3fc1ffa50d2928e27a20a25e779282fe87e3c35ef4c67dbe922"
-      },
-      "sources": [
-        "tests/test_plan_paired_task_power.py",
-        "tools/plan_paired_task_power.py"
       ]
     },
     {
@@ -4845,7 +4813,6 @@
         "sha256": "90b4a8312f3edb23381eec5b868b4d9d6a756db52a74f8357a753edd20c9e676"
       },
       "sources": [
-        "docs/agent-trial-protocol.md",
         "docs/research-skillsbench-native.md",
         "tools/verify_skill_intervention.py"
       ]
@@ -6063,7 +6030,6 @@
         "artifacts/research/2026-12-28/split-requests/results.json",
         "artifacts/research/2026-12-28/split-requests/study.md",
         "artifacts/research/2026-12-28/split-requests/verify.py",
-        "docs/improvement-plan.md",
         "tests/test_split_requests.py"
       ]
     },
@@ -6113,7 +6079,6 @@
       },
       "sources": [
         "benchmarks/agent-effectiveness/development/muse-library-functions/windows.md",
-        "docs/muse-benchmarks.md",
         "tests/muse_window_records.py",
         "tests/test_muse_bigcodebench_windows.py",
         "tests/test_muse_evalplus_order.py",
@@ -6140,7 +6105,26 @@
         "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md",
         "tests/test_installed_search.py"
       ]
+    },
+    {
+      "id": "paired-study-size",
+      "review": {
+        "path": "artifacts/research/2026-12-29/paired-study-size/review.json",
+        "sha256": "7f2f168db4c3954140e0eb6487a6caeaba8f612e2d5e01f48591b1631b6c9f00"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/paired-study-size/README.md",
+        "artifacts/research/2026-12-29/paired-study-size/controls.json",
+        "docs/agent-trial-protocol.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_analyze_paired_task_outcomes.py",
+        "tests/test_plan_paired_task_power.py",
+        "tools/_paired_interval.py",
+        "tools/analyze_paired_task_outcomes.py",
+        "tools/plan_paired_task_power.py"
+      ]
     }
   ],
-  "history_sha256": "c5d31528bcfc413678b990f4fa0ef6c9950f85a71909792e33b3a0419ba83113"
+  "history_sha256": "9620f703a2d61816951aee2ed272c4e4c8c347f37daabd4a412ff507be693f4b"
 }

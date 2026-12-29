@@ -38,8 +38,9 @@ preserves its original findings. Development uses one worker on `main`.
    at a time. Check what the agent actually does and where it stops.
    The [next review](../artifacts/research/2026-12-28/prompt-review/observations.json)
    added clarification and API contract comparison for text-only tasks.
-   The support reply guide still requires explicit selection. Of 130
-   installed guides, 112 still lack declarations. Review their actual
+   The support reply guide still requires explicit selection. After
+   [separating Next.js review from execution](../artifacts/research/2026-12-29/turbopack-cache/observations.json),
+   111 of 130 installed guides still lack declarations. Review their actual
    input requirements before proposing any more. Keep text reviews
    separate from checks against running software.
    The [SkillRet overlap](../artifacts/research/2026-12-28/skillret-transfer/README.md)
@@ -61,7 +62,10 @@ preserves its original findings. Development uses one worker on `main`.
    Before sampling, fix the eligible publisher tasks, overlap exclusions,
    minimum useful gain, sample size, uncertainty method and decision rule.
    The current filter allows at most 108 fresh tasks in equal groups.
-   Check power before committing to a sample. Register other populations
+   Check power before committing to a sample. The [larger planning
+   example](../artifacts/research/2026-12-29/paired-study-size/README.md)
+   shows how an observed gain can pass while the lower confidence bound
+   remains inconclusive. Register other populations
    separately. Freeze requests before seeing answers. Keep every regression and
    unresolved pair. No development task can count toward confirmation.
 2. **Separate missing evidence from bad reasoning.** The
