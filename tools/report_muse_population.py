@@ -13,7 +13,7 @@ import _bigcodebench as libraries
 import _evalplus_pilot as coding
 import muse_ifeval as writing
 import muse_reasoning as reasoning
-from _confirmation import ENROLLMENT_INPUTS, development_content, enrollment_digest, publisher_digest, reserved_ids
+from _confirmation import ENROLLMENT_INPUTS, development_content, publisher_digest, reserved_ids, validate_population
 from _muse_pair import encode, pinned, sha256
 from _publisher_overlap import OverlapIndex
 from _trial_report_cli import REPORT_ERRORS, ReportParser
@@ -86,7 +86,7 @@ def check_drafts(
     for index, study in enumerate(manifests, 1):
         if not isinstance(study, dict) or set(study) != {"benchmark", "pairs", *ENROLLMENT_INPUTS}:
             raise ValueError("Expected an unscored manifest")
-        enrollment_digest(study)
+        validate_population(study)
         family = study["benchmark"]
         plan = study["plan_sha256"]
         if plan in plans or study["source_sha256"] != pins.get(family):

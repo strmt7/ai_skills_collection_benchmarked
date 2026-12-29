@@ -490,9 +490,15 @@ request** using [the coverage checker](../tools/_confirmation.py).
    selected reference and empty control before freeze, and report
    the original module results as a subset. Each scorer rechecks all
    windows, including those assigned to other graders.
-4. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
-   checker. Verify the registration in published history before inference.
-   The digest is independent of scores and reporting order.
+4. **Bind the exact collection before the first request.** Follow the
+   [verification commands](#verify-the-frozen-registration) to register every
+   plan in the draw. Each enrollment binds the population and protocol
+   to the verified `study_sha256`. That digest covers all window plans
+   together, including first condition, request order, exact request
+   digests and collection boundary. Reordering the rows in a later
+   report leaves the enrollment unchanged. Changing the actual schedule
+   requires new review. Do not edit the draft to include the freeze
+   digest. The freeze already depends on the draft.
 5. Replay each grader with the **full audit** digest and a fresh private
    `--outcomes` file. Verify its bytes against `outcomes_sha256`. Review
    each `studies[benchmark]` against its unscored manifest, assigned
@@ -501,6 +507,37 @@ request** using [the coverage checker](../tools/_confirmation.py).
    add `scope` set to `muse_publisher_confirmation` and `conditions` set to
    `["default", "collection"]`. Pin each receipt separately in `REVIEWS`.
    Never publish the private batch, prompts, responses or host records.
+
+#### Verify the frozen registration
+
+Start with the [frozen draw and request files](../artifacts/research/2026-12-29/publisher-windows/README.md#prepare-the-private-inputs).
+Use the same `$tool`, `$common` and independently saved `$study` for both
+checks. Include the required grader inputs for every selected suite.
+IFEval needs the [isolated scorer and tokenizer tables](../artifacts/research/2026-12-29/publisher-ifeval/README.md).
+BigCodeBench needs the [prior control evidence and assets](../artifacts/research/2026-12-29/publisher-bigcodebench/README.md).
+Keep the JSON flag in `$common`.
+
+```powershell
+$proposal = python $tool verify @common --study-sha256 $study --enrollment propose | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or !$proposal.ok) { throw 'Registration review failed' }
+```
+
+Check the proposed `enrollments` map against all reviewed plans. The command
+writes nothing to the registry. Commit the reviewed plan-to-digest entries
+together in [ENROLLMENTS](../tools/_confirmation.py). Verify the published
+revision and its date before collection. From that revision, run
+
+```powershell
+$check = python $tool verify @common --study-sha256 $study --enrollment require | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or !$check.ok -or !$check.registered) { throw 'Stop before inference' }
+```
+
+Both modes recheck each request and the selected grader inputs. A draft
+check alone cannot establish registration. Ordinary development can still
+use an unregistered batch. Once any plan in the batch is registered,
+verification, audit and grading reject partial or conflicting registrations.
+These checks read the local registry. They cannot establish publication
+time, approval, model isolation or a successful grading run.
 
 ### Reading a mixed benchmark batch
 

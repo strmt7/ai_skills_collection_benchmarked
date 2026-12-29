@@ -265,6 +265,7 @@ def test_omitting_an_entire_study_blocks_completion_above_the_floor(receipts: Pa
         "omission",
         "replacement",
         "id_swap",
+        "study",
         "source",
         "grader",
         "settings",
@@ -410,6 +411,18 @@ def test_large_study_preserves_all_scores_without_partial_intervals(receipts: Pa
     assert report["breadth_met"] and report["distinct_tasks"] == 5004
     assert report["uncertainty"] == {"status": "outside_method_limits"}
     assert all("simultaneous_interval_pp" not in row for row in report["results"])
+
+
+@pytest.mark.parametrize("value", [None, "", "a" * 63, "Z" * 64, True, 1])
+def test_registration_cannot_omit_the_verified_study(receipts: Path, value: object) -> None:
+    _register(receipts, "suite", 0, 3)
+    record = json.loads((receipts / "suite-0.json").read_bytes())
+    if value is None:
+        del record["study_sha256"]
+    else:
+        record["study_sha256"] = value
+    with pytest.raises(ValueError, match="fingerprint"):
+        confirmation.enrollment_digest(record)
 
 
 def test_enrollment_precedes_outcomes_and_ignores_reporting_order(receipts: Path) -> None:

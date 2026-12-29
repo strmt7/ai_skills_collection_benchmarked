@@ -152,11 +152,22 @@ ENROLLMENT_INPUTS = (
 
 
 def enrollment_digest(study: dict[str, Any]) -> str:
-    """Bind the frozen population and protocol without reading any model outcomes."""
+    """Bind a verified request freeze, population and protocol without reading outcomes."""
     return _enrollment(study, *_exposure())
 
 
 def _enrollment(study: dict[str, Any], reserved: set[str], excluded: set[str]) -> str:
+    manifest = _population(study, reserved, excluded)
+    manifest["study_sha256"] = _digest(study.get("study_sha256"))
+    return sha256(encode(manifest))
+
+
+def validate_population(study: dict[str, Any]) -> None:
+    """Check proposed tasks before a request schedule exists. No enrollment is issued."""
+    _population(study, *_exposure())
+
+
+def _population(study: dict[str, Any], reserved: set[str], excluded: set[str]) -> dict[str, Any]:
     benchmark = study.get("benchmark")
     pairs = study.get("pairs")
     if not isinstance(benchmark, str) or not benchmark or not isinstance(pairs, list) or not pairs:
@@ -177,9 +188,22 @@ def _enrollment(study: dict[str, Any], reserved: set[str], excluded: set[str]) -
         tasks[key] = content
     if len(set(tasks.values())) != len(tasks):
         raise ValueError("Repeated task content")
-    manifest = {"benchmark": benchmark, "inputs": inputs, "tasks": tasks}
-    payload = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode()
-    return hashlib.sha256(payload).hexdigest()
+    return {"benchmark": benchmark, "inputs": inputs, "tasks": tasks}
+
+
+def check_enrollments(drafts: Mapping[str, dict[str, Any]], study_sha256: str, *, required: bool) -> dict[str, Any]:
+    """Bind every plan in this verified batch to the same freeze, or reject a partial registration."""
+    exposure = _exposure()
+    pins = {
+        draft["plan_sha256"]: _enrollment(dict(draft, study_sha256=study_sha256), *exposure)
+        for draft in drafts.values()
+    }
+    if not pins or len(pins) != len(drafts):
+        raise ValueError("Missing or repeated plan in preregistration")
+    registered = bool(pins.keys() & ENROLLMENTS.keys())
+    if (required or registered) and any(ENROLLMENTS.get(plan) != value for plan, value in pins.items()):
+        raise ValueError("Incomplete or changed batch preregistration")
+    return {"enrollments": pins, "registered": registered}
 
 
 def window_digest(windows: object, pairs: int) -> str:
@@ -262,7 +286,7 @@ def coverage() -> dict[str, Any]:
             raise ValueError("Expected a reviewed Muse publisher comparison")
         plan = _digest(study.get("plan_sha256"))
         if plan not in pending or _enrollment(study, *exposure) != ENROLLMENTS[plan]:
-            raise ValueError("Comparison does not match a pending preregistration")
+            raise ValueError("Comparison does not match a pending batch preregistration")
         evidence.admit(study)
         pending.remove(plan)
         suites.add(suite)

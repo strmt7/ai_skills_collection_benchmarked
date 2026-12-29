@@ -127,8 +127,11 @@ preserves its original findings. Development uses one worker on `main`.
    For the six pinned sources, [replay the selection](../artifacts/research/2026-12-29/publisher-draw/README.md)
    and check all proposed task identities together before registering them.
    [Verify the request order](../artifacts/research/2026-12-29/publisher-windows/README.md)
-   against the draw before grading. Replay the native graders on those
-   exact audited responses and reconcile response IDs across studies.
+   against the draw. Before inference, [register the verified schedule](muse-benchmarks.md#verify-the-frozen-registration)
+   and check all plans from the published revision. An [offline rehearsal](../artifacts/research/2026-12-29/publisher-registration/review.json)
+   verified 5,662 request bodies across five benchmarks. It registered
+   no studies and measured no model outcomes. Replay the native graders
+   on actual audited responses and reconcile response IDs across studies.
    [Reasoning replay](../artifacts/research/2026-12-29/publisher-reasoning/README.md)
    covers GSM8K and three BBH groups. [Strict instruction replay](../artifacts/research/2026-12-29/publisher-ifeval/README.md)
    covers IFEval, including detector errors. [EvalPlus controls](../artifacts/research/2026-12-29/publisher-evalplus/README.md)

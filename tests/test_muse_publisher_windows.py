@@ -64,6 +64,7 @@ def make_study(tmp_path, monkeypatch, rows, counts):
     monkeypatch.setattr(audit, "reserved_ids", lambda known: set())
     args = Namespace(
         action="freeze",
+        enrollment=None,
         withhold=None,
         directory=tmp_path / "requests",
         plan=tmp_path / "plan",
@@ -138,6 +139,103 @@ def collect(args: Namespace) -> None:
         responses(args.responses / key, json.loads((args.directory / key / "plan.json").read_bytes()), index)
 
 
+@pytest.fixture
+def registration_batch(tmp_path, monkeypatch):
+    rows = [
+        (family, f"{source}/{n}", " ".join(f"{family}{n}word{i}" for i in range(24)))
+        for family, source in (("gsm8k", "test.jsonl"), ("bbh", "multistep_arithmetic_two.json"))
+        for n in range(6)
+    ]
+    return make_study(tmp_path, monkeypatch, rows, {"gsm8k": 5, "bbh": 3})
+
+
+def test_enrollment_requires_a_verified_schedule_and_the_entire_batch(registration_batch, monkeypatch, capsys):
+    study = registration_batch
+    monkeypatch.setattr(confirmation, "ENROLLMENTS", {})
+    study.study_sha256 = runner.execute(study)["study_sha256"]
+    study.action = "verify"
+    command = arguments(study)
+    assert runner.main([*command, "--enrollment", "require"]) == 1
+    assert json.loads(capsys.readouterr().out) == {"ok": False}
+    assert runner.main([*command, "--enrollment", "propose"]) == 0
+    proposal = json.loads(capsys.readouterr().out)
+    drafts = [json.loads(path.read_bytes()) for path in study.manifest]
+    expected = {
+        row["plan_sha256"]: confirmation.enrollment_digest(dict(row, study_sha256=study.study_sha256)) for row in drafts
+    }
+    assert proposal["enrollments"] == expected
+    assert not proposal["registered"] and proposal["confirmation_tasks"] == 0
+    assert not confirmation.ENROLLMENTS and not study.responses
+    assert all(row["pairs"][0]["task_sha256"] not in str(proposal) for row in drafts)
+    assert not any(word in str(proposal) for word in ("private", "word0", str(study.directory)))
+    first, second = expected
+    confirmation.ENROLLMENTS[first] = expected[first]
+    for mode in ("propose", "require"):
+        assert runner.main([*command, "--enrollment", mode]) == 1
+        assert json.loads(capsys.readouterr().out) == {"ok": False}
+    confirmation.ENROLLMENTS[second] = expected[second]
+    assert runner.main([*command, "--enrollment", "require"]) == 0
+    assert json.loads(capsys.readouterr().out) == dict(proposal, registered=True)
+    (study.directory / "0002" / "001.request.json").write_bytes(b"changed")
+    for mode in ("propose", "require"):
+        assert runner.main([*command, "--enrollment", mode]) == 1
+        assert json.loads(capsys.readouterr().out) == {"ok": False}
+
+
+@pytest.mark.parametrize(
+    ("family", "scorer", "error"),
+    [
+        ("bbh", runner.grader, "different grader"),
+        ("ifeval", runner.writing, "different grader"),
+        ("humaneval", runner.python_grader, "different grader"),
+        ("bigcodebench", runner.libraries, "Missing controls"),
+    ],
+)
+def test_enrollment_rechecks_graders_before_returning_pins(tmp_path, monkeypatch, family, scorer, error):
+    prompt = " ".join(f"term{i}" for i in range(24))
+    key = "multistep_arithmetic_two.json/0" if family == "bbh" else "0"
+    args = make_study(tmp_path, monkeypatch, [(family, key, prompt)], {family: 1})
+    monkeypatch.setattr(scorer, "grader_sha256", lambda: sha256(b"changed"))
+    args.study_sha256 = runner.execute(args)["study_sha256"]
+    args.action = "verify"
+    args.enrollment = "propose"
+    with pytest.raises(ValueError, match=error):
+        runner.execute(args)
+
+
+def test_different_valid_freeze_cannot_reuse_registration(registration_batch, monkeypatch):
+    study = registration_batch
+    study.study_sha256 = runner.execute(study)["study_sha256"]
+    study.action = "verify"
+    study.enrollment = "propose"
+    monkeypatch.setattr(confirmation, "ENROLLMENTS", runner.execute(study)["enrollments"])
+    study.directory = study.directory.with_name("later")
+    study.after = "2026-01-01T01:00:00+00:00"
+    study.action, study.enrollment, study.study_sha256 = "freeze", None, None
+    study.study_sha256 = runner.execute(study)["study_sha256"]
+    study.action = "verify"
+    for mode in (None, "propose", "require"):
+        study.enrollment = mode
+        with pytest.raises(ValueError, match="preregistration"):
+            runner.execute(study)
+
+
+def test_registered_score_rejects_replaced_request_schedule(reasoning_batch, monkeypatch):
+    args = reasoning_batch
+    plan = json.loads(args.manifest[0].read_bytes())["plan_sha256"]
+    monkeypatch.setattr(confirmation, "ENROLLMENTS", {plan: "0" * 64})
+    with pytest.raises(ValueError, match="preregistration"):
+        runner.execute(args)
+    assert not args.outcomes.exists()
+
+
+def test_enrollment_mode_never_applies_to_freeze(study):
+    study.enrollment = "propose"
+    with pytest.raises(ValueError, match="Invalid mode"):
+        runner.execute(study)
+    assert not study.directory.exists()
+
+
 def test_publisher_messages_replay_without_scores_or_location(study, capsys):
     collect(study)
     if os.name != "nt":
@@ -207,7 +305,8 @@ def arguments(study):
         "responses",
         "study_sha256",
     ):
-        args.extend(["--" + field.replace("_", "-"), str(getattr(study, field))])
+        if getattr(study, field) is not None:
+            args.extend(["--" + field.replace("_", "-"), str(getattr(study, field))])
     for manifest in reversed(study.manifest):
         args.extend(["--manifest", str(manifest)])
     if study.records_sha256 is not None:
@@ -412,7 +511,9 @@ def test_one_batch_produces_disjoint_study_receipts(reasoning_batch, monkeypatch
     monkeypatch.setattr(confirmation, "ENROLLMENTS", {})
     for path in args.manifest:
         draft = json.loads(path.read_bytes())
-        confirmation.ENROLLMENTS[draft["plan_sha256"]] = confirmation.enrollment_digest(draft)
+        confirmation.ENROLLMENTS[draft["plan_sha256"]] = confirmation.enrollment_digest(
+            dict(draft, study_sha256=args.study_sha256)
+        )
 
     report = runner.execute(args)
     studies = json.loads(args.outcomes.read_bytes())["studies"]

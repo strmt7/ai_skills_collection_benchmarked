@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "12685fc3f861a012029c993cccb956aea7e63376",
+  "source_records": [
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "ff163f7391085d37db6e059f7fe3596bca6998f2633bcd853b4d25dc044987da"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "fae393a09da6f9e060895b1bb3e3ae10996377d688c8cc76de2cd2a5c2ea20ff"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "08e73cc9591de4408aad8fd7ec6229483176c261feae4215f339d8e7a36a95f8"
+    },
+    {
+      "path": "tests/test_muse_publisher_windows.py",
+      "sha256": "b53eea32518ee398b7a802753d0434677d497187d321b6f19d550d8e6818ab27"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "73064d651fd06bb66fa62fd97cefb98d0697dfaceded051ab99e4df8f73e2a61"
+    },
+    {
+      "path": "tools/muse_publisher_windows.py",
+      "sha256": "4bd5d9864352d7627d6c2989459322765e836d63c553a96ae1c08d193b382d5e"
+    },
+    {
+      "path": "tools/report_muse_population.py",
+      "sha256": "0313a2125b7d06d5760e46d9f032bb30cd7f6f5f6a2334063cda717118ab7e54"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Offline publisher registration rehearsal on Windows x64, Python 3.14.11. Used a previously recorded deployment description and development guides. No registration, model access, evaluation of answers or release credit.",
+  "checks": [
+    "Before this change replacing the study digest on a four-pair synthetic receipt and recording a fresh review digest still counted four tasks against the original registration. The same replacement now fails the preregistration check. Sorting rows for reporting remains independent of the frozen request order.",
+    "Screened the six publisher sources with the existing default holds. Used all remaining tasks from HumanEval+, MBPP+, IFEval, GSM8K and the three BBH groups in the current inventory. Excluded BigCodeBench from this rehearsal. Its separate controls must precede registration. Counts and first-condition assignments are diagnostics, not a sample recommendation.",
+    "Froze one draw under an offline protocol. Verified the pinned reasoning grader, EvalPlus inputs and strict IFEval worker. Checked each window plan and request digest. Every task had exactly two single-message requests with matching settings. The only difference was its assigned guide and separator. Checked for every full guide in each baseline. No server state or training exposure can be inferred.",
+    "Independently reconstructed all five proposed enrollment digests from the verified study, task identities and draft fields. Required registration failed against the empty registry. Appending a space to the first request in the last window prevented a proposal. Removed the temporary inputs after the checks.",
+    "Synthetic controls cover complete, partial, missing and conflicting registrations. An independently valid second freeze with a different collection boundary cannot reuse the original registration. A registered plan mismatch stops grading before writing outcomes. Publication time and prior human review remain outside this check."
+  ],
+  "test_targets": [
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_bigcodebench.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_transfer.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_check_swe_gate.py",
+    "tests/test_swe_task_overlap.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_documentation_contracts.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.cos.io/initiatives/prereg",
+      "native_result_sha256": "e2837d0932c91cb4a76b1fb7fb9f6f04a28a2d7ea7e63ed2b48ed3d1dd7c8ca0"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.cos.io/blog/preregistration-plan-not-prison",
+      "native_result_sha256": "bf737d97a94b36258666ead43e419c44a496020d5bace1744698d92382718615"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.cos.io/initiatives/registered-reports",
+      "native_result_sha256": "1b63fd97a3e9960ad2a3ba1d1dd4c97ad239079fcb3148beef6222527faeeab7"
+    }
+  ],
+  "rehearsal": {
+    "selected": {
+      "bbh": 549,
+      "gsm8k": 1315,
+      "humaneval": 127,
+      "mbpp": 341,
+      "ifeval": 499
+    },
+    "blocks": 710,
+    "requests": 5662,
+    "pairs": 2831,
+    "proposals": 5,
+    "registered": 0,
+    "model_invocations": 0,
+    "pyarrow": "27.0.0",
+    "lead": {
+      "bbh": {
+        "collection": 275,
+        "default": 274
+      },
+      "gsm8k": {
+        "collection": 658,
+        "default": 657
+      },
+      "humaneval": {
+        "collection": 64,
+        "default": 63
+      },
+      "ifeval": {
+        "collection": 250,
+        "default": 249
+      },
+      "mbpp": {
+        "default": 171,
+        "collection": 170
+      }
+    }
+  }
+}

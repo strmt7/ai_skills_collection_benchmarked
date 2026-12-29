@@ -19,7 +19,7 @@ import draw_muse_sample as sampling
 import muse_evalplus as coding
 import muse_reasoning as reasoning
 import report_muse_population as audit
-from _confirmation import PAIRS_PER_WINDOW, publisher_digest, window_digest
+from _confirmation import PAIRS_PER_WINDOW, check_enrollments, publisher_digest, window_digest
 from _muse_pair import ARMS, encode, options, pinned, sha256
 from _muse_windows import Block, History, audit_windows, freeze, verify
 from _trial_report_cli import REPORT_ERRORS, ReportParser
@@ -137,6 +137,33 @@ def _inventory(folder: Path, blocks: dict[str, Block]) -> None:
             raise ValueError("Unexpected request inventory")
 
 
+def _check_graders(
+    args: argparse.Namespace, drafts: dict[str, dict[str, Any]], *, library_check: bool, evalplus: bool
+) -> None:
+    """Registration requires the pinned grader checks for every family in this draw."""
+    enrolling = args.enrollment is not None
+    if (
+        not library_check
+        and libraries.FAMILY in drafts
+        and (enrolling or drafts[libraries.FAMILY]["grader_sha256"] == libraries.grader_sha256())
+    ):
+        raise ValueError("Missing controls for reviewed BigCodeBench grader")
+    if args.require_evalplus_grader or evalplus or (enrolling and drafts.keys() & python_grader.FAMILIES):
+        python_grader.check_grader(drafts, args.evalplus)
+    if (
+        args.require_reasoning_grader
+        or args.action == "score-reasoning"
+        or (enrolling and drafts.keys() & grader.FAMILIES)
+    ):
+        grader.check_grader(drafts)
+    if args.require_ifeval_grader or args.action == "score-ifeval" or (enrolling and "ifeval" in drafts):
+        writing.check_grader(drafts)
+        if args.ifeval_tokenizers is None:
+            raise ValueError("Missing IFEval tokenizer tables")
+        if args.action != "score-ifeval":
+            writing.replay(args.ifeval, args.ifeval_tokenizers, args.ifeval_python, [])
+
+
 def execute(args: argparse.Namespace) -> dict[str, Any]:
     """Verify the complete batch before replaying a separately pinned grading decision."""
     scoring = args.action.startswith("score-")
@@ -149,6 +176,7 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     directory = checked_path(args.directory)
     if (
         directory.is_relative_to(ROOT)
+        or (args.enrollment is not None and args.action != "verify")
         or (control or args.action == "freeze") != (args.study_sha256 is None)
         or (args.action == "audit" or scoring or capture) != (args.responses is not None)
         or (scoring or capture) != (expected is not None)
@@ -164,22 +192,7 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     blocks, history, drafts = prepare(args)
     if control and directory.exists():
         raise ValueError("Qualify controls before freezing the requests")
-    if (
-        not library_check
-        and libraries.FAMILY in drafts
-        and drafts[libraries.FAMILY]["grader_sha256"] == libraries.grader_sha256()
-    ):
-        raise ValueError("Missing controls for reviewed BigCodeBench grader")
-    if args.require_evalplus_grader or evalplus:
-        python_grader.check_grader(drafts, args.evalplus)
-    if args.require_reasoning_grader or args.action == "score-reasoning":
-        grader.check_grader(drafts)
-    if args.require_ifeval_grader or args.action == "score-ifeval":
-        writing.check_grader(drafts)
-        if args.ifeval_tokenizers is None:
-            raise ValueError("Missing IFEval tokenizer tables")
-        if args.action != "score-ifeval":
-            writing.replay(args.ifeval, args.ifeval_tokenizers, args.ifeval_python, [])
+    _check_graders(args, drafts, library_check=library_check, evalplus=evalplus)
     count = sum(len(bodies) for _, bodies in blocks.values())
     report: dict[str, Any] = dict(
         blocks=len(blocks), requests=count, pairs=count // 2, confirmation_tasks=0, server_reset_verified=False
@@ -197,7 +210,10 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     _inventory(directory, blocks)
     verify(directory, blocks, args.study_sha256, check_bodies=args.action == "verify")
     report["study_sha256"] = args.study_sha256
+    registration = check_enrollments(drafts, args.study_sha256, required=args.enrollment == "require")
     if args.action == "verify":
+        if args.enrollment:
+            report.update(registration)
         return report
     result, audited = audit_windows(directory, args.responses, blocks, history)
     report["records_sha256"] = sha256(encode(result["blocks"]))
@@ -275,6 +291,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--guides", type=Path, required=True, help="Directory with one <benchmark>.md per suite")
     parser.add_argument("--after", required=True, help="Exclusive lower bound on collection time, with UTC offset")
     parser.add_argument("--directory", type=Path, required=True, help="Private requests outside this checkout")
+    parser.add_argument(
+        "--enrollment",
+        choices=("propose", "require"),
+        help="With verify, show proposed registration digests or require a complete match to the repository registry",
+    )
     parser.add_argument("--study-sha256", help="Previously recorded freeze digest for verify and audit")
     parser.add_argument("--responses", type=Path, help="Completed response windows for audit and scoring")
     parser.add_argument(
@@ -318,6 +339,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Verified {report['controlled_pairs']} BigCodeBench controls. Digest {report['controls_sha256']}")
         if "study_sha256" in report:
             print(f"Study {report['study_sha256']}")
+        if "enrollments" in report:
+            print("Registered batch." if report["registered"] else "Proposed batch. No registrations written.")
+            for plan, digest in sorted(report["enrollments"].items()):
+                print(f"{plan} {digest}")
         if "graded_windows" in report:
             print(f"Captured {report['graded_responses']} responses. Score only after all windows are complete.")
         if "scores" in report:

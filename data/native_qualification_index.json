@@ -6052,8 +6052,7 @@
       "sources": [
         "artifacts/research/2026-12-29/publisher-draw/README.md",
         "artifacts/research/2026-12-29/publisher-draw/controls.json",
-        "tools/_publisher_overlap.py",
-        "tools/report_muse_population.py"
+        "tools/_publisher_overlap.py"
       ]
     },
     {
@@ -6144,17 +6143,6 @@
       ]
     },
     {
-      "id": "publisher-review-evidence",
-      "review": {
-        "path": "artifacts/research/2026-12-29/publisher-review-evidence/review.json",
-        "sha256": "5992dbacf3b07642d897a98e24268ac37ec67a0c867ce1e7a4202f2b4fdb74b9"
-      },
-      "sources": [
-        "tests/test_muse_publisher_windows.py",
-        "tools/muse_publisher_windows.py"
-      ]
-    },
-    {
       "id": "react-refresh-ownership",
       "review": {
         "path": "artifacts/research/2026-12-29/react-refresh-ownership/review.json",
@@ -6211,9 +6199,6 @@
         "sha256": "a41c0654cfbe7d4193ad5a200f75a97800060e2ca8d2f1754476449df0f9f14d"
       },
       "sources": [
-        "docs/muse-benchmarks.md",
-        "tests/test_development_plan_report.py",
-        "tools/_confirmation.py",
         "tools/report_development_plan.py"
       ]
     },
@@ -6266,7 +6251,6 @@
         "artifacts/research/2026-12-29/scope-filter/README.md",
         "artifacts/research/2026-12-29/scope-filter/results.json",
         "artifacts/research/2026-12-29/scope-filter/verify.py",
-        "docs/improvement-plan.md",
         "docs/installation.md",
         "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
@@ -6274,7 +6258,23 @@
         "tools/_installed_search.py",
         "tools/_package_library.py"
       ]
+    },
+    {
+      "id": "publisher-registration",
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-registration/review.json",
+        "sha256": "3a34eb65d3d5223a8e96980272adb12d2facdb8e3ca8764c61806313448b8625"
+      },
+      "sources": [
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tests/test_muse_publisher_windows.py",
+        "tools/_confirmation.py",
+        "tools/muse_publisher_windows.py",
+        "tools/report_muse_population.py"
+      ]
     }
   ],
-  "history_sha256": "ff54fdd8e8c0fbace8e8bf04f362e22425f2b2bb11045eea24846343b8c9cc89"
+  "history_sha256": "27ef8c327ec57a6be3856affb8ed4d147b368500c5694e733d6e3ae1daa10c10"
 }
