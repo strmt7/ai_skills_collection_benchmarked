@@ -1,0 +1,16 @@
+{
+  "bigcodebench": {
+    "BigCodeBench/1006": "63919aab1c8a88de3f7188f46864c392cf2b11bcaf73b5a60cdc6dde5df02d0c",
+    "BigCodeBench/384": "ff5de3603b45f351277954066d4d3dfea67f1bfb1325e3e35a1dd5c0ec646c7d",
+    "BigCodeBench/392": "fa338c9912da97ab1c9962e361f08120fc1276dc9f1bc0dd98874a43f578aa44",
+    "BigCodeBench/804": "9d178b90f4f9557d049247ef85fda8cac7e92363f8d3d512cb2f6631eabe7121",
+    "BigCodeBench/90": "36f43d374f921333c01502cb0c9e81d510940f2b1300982e4a9f4edf89e254f9",
+    "BigCodeBench/956": "f4a0257a55af458bc4bfbd6fd5f00f9dd10f95421e4a24d9079c0f396c04bcfe"
+  },
+  "humaneval": {
+    "HumanEval/72": "e205ce97af61161bdf9ddb7edca74e7b009f29a138aced873937f6d8a5d23ea6"
+  },
+  "mbpp": {
+    "Mbpp/793": "a1222596fa1fbc5894852a187a43ea38080c68007fcae5d69c03c0130e01b0f4"
+  }
+}

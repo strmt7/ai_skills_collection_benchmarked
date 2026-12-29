@@ -121,8 +121,9 @@ preserves its original findings. Development uses one worker on `main`.
    covers GSM8K and three BBH groups. [Strict instruction replay](../artifacts/research/2026-12-29/publisher-ifeval/README.md)
    covers IFEval, including detector errors. [EvalPlus controls](../artifacts/research/2026-12-29/publisher-evalplus/README.md)
    cover both Python suites on two tasks. [BigCodeBench controls](../artifacts/research/2026-12-29/publisher-bigcodebench/README.md)
-   exercised two tasks with 20 declared methods. Reserve all eight
-   listed IDs before the next draw. Qualify every selected reference
+   exercised two tasks with 20 declared methods. The draw and enrollment
+   now exclude [all eight reservations](../data/muse_publisher_reservations.json)
+   by ID and prompt fingerprint. Qualify every selected reference
    and empty control. Independently validate a broader environment
    for the missing modules before changing the population. Report
    the restricted library results separately.

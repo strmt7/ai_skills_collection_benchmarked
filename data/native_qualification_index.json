@@ -6151,10 +6151,7 @@
         "artifacts/research/2026-12-29/publisher-bigcodebench/controls.json",
         "artifacts/research/2026-12-29/publisher-bigcodebench/withhold.json",
         "artifacts/research/2026-12-29/publisher-windows/README.md",
-        "docs/development-status.md",
-        "tests/test_draw_muse_sample.py",
-        "tools/_publisher_bigcodebench.py",
-        "tools/draw_muse_sample.py"
+        "tools/_publisher_bigcodebench.py"
       ]
     },
     {
@@ -6174,10 +6171,7 @@
         "sha256": "5992dbacf3b07642d897a98e24268ac37ec67a0c867ce1e7a4202f2b4fdb74b9"
       },
       "sources": [
-        "docs/muse-benchmarks.md",
-        "tests/test_development_plan_report.py",
         "tests/test_muse_publisher_windows.py",
-        "tools/_confirmation.py",
         "tools/muse_publisher_windows.py",
         "tools/report_development_plan.py"
       ]
@@ -6227,7 +6221,6 @@
       "sources": [
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md.json",
-        "docs/improvement-plan.md",
         "docs/installation.md",
         "included/improved/skills/backend-patterns-current/SKILL.md",
         "included/improved/skills/backend-patterns-current/references/actions.json",
@@ -6236,7 +6229,24 @@
         "tests/test_backend_reservations.py",
         "tests/test_installed_search.py"
       ]
+    },
+    {
+      "id": "publisher-reservations",
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-reservations/review.json",
+        "sha256": "1bf01085054ac7f91eb026d33ca8cfe97108b3093b2d60951a3efff80bb5d81c"
+      },
+      "sources": [
+        "data/muse_publisher_reservations.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tests/test_draw_muse_sample.py",
+        "tools/_confirmation.py",
+        "tools/draw_muse_sample.py"
+      ]
     }
   ],
-  "history_sha256": "af0e97a3961a3f07cdefa48747ab18beeb7ea4e10341ca1ff2a1bb5407242402"
+  "history_sha256": "e746732e369dd41fc459364b0ed2712b07baefc849d2e8e0877dcdda962e89c9"
 }

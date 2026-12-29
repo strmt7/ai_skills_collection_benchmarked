@@ -9706,9 +9706,12 @@
         "sha256": "268129f2f45b6a229ece8c7c25885bbf80ed173d0604b9d69c643a36c170720e"
       },
       "superseded_sources": [
+        "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
+        "tests/test_draw_muse_sample.py",
         "tests/test_muse_publisher_windows.py",
+        "tools/draw_muse_sample.py",
         "tools/muse_publisher_windows.py"
       ]
     },
@@ -9741,6 +9744,26 @@
         "docs/improvement-plan.md",
         "docs/installation.md",
         "tests/test_installed_search.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-review-evidence/review.json",
+        "sha256": "5992dbacf3b07642d897a98e24268ac37ec67a0c867ce1e7a4202f2b4fdb74b9"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/backend-delivery-recovery/review.json",
+        "sha256": "9a1d947ada6d9f680d68aa539aa8de006b688cfcd71048fce39b3f3a2fda336a"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
       ]
     }
   ]

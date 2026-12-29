@@ -21,6 +21,9 @@ CONTENT = ROOT / "data/muse_development_content.json"
 CONTENT_SHA256 = "6b94e037551ca009310b4d31e04672e9659a720f320a884fa2077d7c1a66836e"
 DEVELOPMENT_SHA256 = "387c4ebc056c70717bf0fb013c78ef1afcfee8e76e67a3933d3d91808e35e491"
 
+RESERVATIONS = ROOT / "data/muse_publisher_reservations.json"
+RESERVATIONS_SHA256 = "ea2f33aef8d93880cc5243373384df3b409dd836e3bac2f108f0e67d9648eb43"
+
 # Historical selections supply additional identities even when original task text is unavailable.
 ENGINEERING = ROOT / "artifacts/research/2026-10-02/skillsbench-engineering-partitions.json"
 SWE_SKILLS = ROOT / "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json"
@@ -94,8 +97,22 @@ def reserved_ids(groups: Mapping[str, Iterable[str]]) -> set[str]:
     return keys
 
 
+def publisher_reservations() -> dict[str, dict[str, str]]:
+    """Controls and ambiguous publisher tests reserved after the development split."""
+    groups = _allocation(RESERVATIONS, RESERVATIONS_SHA256)
+    if not groups or not isinstance(groups, dict):
+        raise ValueError("Missing publisher reservations")
+    for family, tasks in groups.items():
+        if not isinstance(tasks, dict) or not tasks:
+            raise ValueError("Invalid publisher reservations")
+        for key, content in tasks.items():
+            publisher_digest(family, key)
+            _digest(content)
+    return groups
+
+
 def development_content() -> dict[str, dict[str, str]]:
-    """Return the pinned publisher content digests after checking every family and ID."""
+    """Validate the original development split before adding later publisher reservations."""
     groups = development_tasks()
     raw = CONTENT.read_bytes()
     if hashlib.sha256(raw).hexdigest() != CONTENT_SHA256:
@@ -109,6 +126,11 @@ def development_content() -> dict[str, dict[str, str]]:
             raise ValueError("Development content IDs differ")
         for value in rows.values():
             _digest(value)
+    for family, tasks in publisher_reservations().items():
+        existing = records.setdefault(family, {})
+        if existing.keys() & tasks.keys():
+            raise ValueError("Publisher reservation overlaps development split")
+        existing.update(tasks)
     return records
 
 

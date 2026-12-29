@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "51bfc7036e83694e0d191bcee917e5f7c801a337",
+  "source_records": [
+    {
+      "path": "data/muse_publisher_reservations.json",
+      "sha256": "ea2f33aef8d93880cc5243373384df3b409dd836e3bac2f108f0e67d9648eb43"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "372dbe110a99a2be68b36936742d02073dea1290c4b86613fffbd1b505626138"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "77bb0bb90e2dc9256ec666cbc20ca88b464e56121d8e7748248625699e96e4fc"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "a90bad69a221c2e84ed5793a0aebda92e09344acbdd941a0957483823db17367"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "c7ec18834a946d625f22a146fd8ba8bd3177dd97a56e0cb85c1a96b7ac0dd4c1"
+    },
+    {
+      "path": "tests/test_draw_muse_sample.py",
+      "sha256": "36ef863278eac9ede1546037aec94502c044e36d2e9669dcb9a4fba27124b515"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "fd94bf8800c675d11c530ac0ecc3ada319193f991d8acd5e870796c1eee24ba2"
+    },
+    {
+      "path": "tools/draw_muse_sample.py",
+      "sha256": "66f5dd0784fd2602de23a676ef10ca3f11cb10c629bc301eec3ed11554936894"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Automatic exclusion of publisher controls and ambiguous tests. Offline planning with unregistered drafts. No task enrollment, grading or evidence of model performance.",
+  "checks": [
+    "Replayed 4292 rows across six pinned families. On the prior revision all four grader controls and four tasks with duplicate test method names could enter a draw and pass the enrollment digest check without a separate hold list.",
+    "Recomputed the eight prompt fingerprints from the decoded source fields. Matched their identities to the union of the EvalPlus and BigCodeBench controls and duplicate test records. Preserved the original 370 development fingerprints and the 29 additional identity exclusions.",
+    "Rejected 24 enrollment attempts covering each original pair, changed content under its original ID and original content under a different ID. Rejected the old unscreened frame. Reproduced the previously screened frame with the automatic exclusions, a partial list and all eight explicit holds in reverse source order.",
+    "Regenerated the restricted library holds with and without the eight explicit IDs. Both produced the same restricted frame. Verified the new draw against six unscored drafts and the earlier combined holds.",
+    "Rebuilt the paired request schedule in memory with separate control drafts and guide fixtures. Checked 6104 request bodies against the source task, treatment, settings and request digest. No baseline contained any whole guide. Each treated message added only its assigned guide and separator. First-arm counts differed by one per suite. This checks request construction only. It cannot establish runtime isolation or rule out semantic overlap.",
+    "All 512 affected tests passed on Windows with Python 3.14 and Linux with Python 3.11 and 3.14. Lint, formatting and project type checks passed across tools and tests. The four changed Python files passed compilation and type checks for Python 3.11 through 3.14 targeting Windows and Linux."
+  ],
+  "test_targets": [
+    "tests/test_development_plan_report.py",
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_bigcodebench.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py"
+  ],
+  "unscreened_frame_sha256": "cc457088da3338d236642371730df4bad89308add91258ad732ad0ba4235d55d",
+  "reserved_ids": 407,
+  "reserved_prompts": 378,
+  "publisher_inventory": {
+    "scope": "publisher_inventory_only",
+    "source_sha256": {
+      "bigcodebench": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
+      "gsm8k": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "bbh": "c9c97503dc0f49c7e984be294be41398f5ef17c9152dacbb591b0eca15a970f3",
+      "ifeval": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49",
+      "humaneval": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+      "mbpp": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63"
+    },
+    "families": {
+      "humaneval": {
+        "rows": 164,
+        "reserved_id": 37,
+        "reserved_content_only": 0,
+        "repeated_content": 0,
+        "unshared_rows": 127
+      },
+      "mbpp": {
+        "rows": 378,
+        "reserved_id": 37,
+        "reserved_content_only": 0,
+        "repeated_content": 0,
+        "unshared_rows": 341
+      },
+      "gsm8k": {
+        "rows": 1319,
+        "reserved_id": 4,
+        "reserved_content_only": 0,
+        "repeated_content": 0,
+        "unshared_rows": 1315
+      },
+      "bbh": {
+        "rows": 750,
+        "reserved_id": 12,
+        "reserved_content_only": 0,
+        "repeated_content": 0,
+        "unshared_rows": 738
+      },
+      "ifeval": {
+        "rows": 541,
+        "reserved_id": 40,
+        "reserved_content_only": 0,
+        "repeated_content": 0,
+        "unshared_rows": 501
+      },
+      "bigcodebench": {
+        "rows": 1140,
+        "reserved_id": 38,
+        "reserved_content_only": 0,
+        "repeated_content": 2,
+        "unshared_rows": 1100
+      }
+    },
+    "rows": 4292,
+    "available_distinct_upper_bound": 4123,
+    "unshared_rows": 4122,
+    "preflight": {
+      "manifests": 0,
+      "pairs": 0
+    }
+  },
+  "screened_frame": {
+    "scope": "publisher_draw_only",
+    "frame_sha256": "3cf36d172f8ee51ea39b1d8b42cfe5725151efbaef7a13c90858e5ed0bdf100d",
+    "unicode_version": "16.0.0",
+    "unshared_rows": 4122,
+    "held_for_review": 194,
+    "publisher_reservations": 8,
+    "additional_holds": 0,
+    "available": {
+      "humaneval": 127,
+      "mbpp": 341,
+      "gsm8k": 1315,
+      "bbh": 549,
+      "ifeval": 499,
+      "bigcodebench": 1097
+    }
+  },
+  "restricted_frame": {
+    "additional_holds": 876,
+    "available": {
+      "bbh": 549,
+      "bigcodebench": 221,
+      "gsm8k": 1315,
+      "humaneval": 127,
+      "ifeval": 499,
+      "mbpp": 341
+    },
+    "frame_sha256": "e5bf059df53e1ec1f1d401d08615f5dd83f3c233a31d2d7b8260c234691641c1",
+    "held_for_review": 194,
+    "ok": true,
+    "publisher_reservations": 8,
+    "scope": "publisher_draw_only",
+    "unicode_version": "16.0.0",
+    "unshared_rows": 4122
+  },
+  "request_control": {
+    "pairs": 3052,
+    "blocks": 766,
+    "first": {
+      "bbh": {
+        "default": 275,
+        "collection": 274
+      },
+      "bigcodebench": {
+        "default": 110,
+        "collection": 111
+      },
+      "gsm8k": {
+        "default": 658,
+        "collection": 657
+      },
+      "humaneval": {
+        "default": 64,
+        "collection": 63
+      },
+      "ifeval": {
+        "default": 250,
+        "collection": 249
+      },
+      "mbpp": {
+        "default": 170,
+        "collection": 171
+      }
+    },
+    "requests": 6104
+  }
+}

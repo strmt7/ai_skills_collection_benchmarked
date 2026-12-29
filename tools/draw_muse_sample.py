@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import report_muse_population as audit
+from _confirmation import publisher_digest, publisher_reservations
 from _muse_pair import ARMS, encode, pinned, sha256
 from _publisher_overlap import MIN_PERCENT, MIN_WINDOWS, WIDTH, OverlapIndex
 from _trial_report_cli import REPORT_ERRORS, ReportParser
@@ -28,21 +29,29 @@ def sampling_frame(rows: Iterable[audit.Row], withhold: object) -> tuple[dict[st
     frequencies = Counter(content for _, content in remaining.values())
     flagged = overlap.flagged()
     eligible = {key: pair for key, pair in remaining.items() if frequencies[pair[1]] == 1 and key not in flagged}
+    # Bind the same effective holds as older plans that supplied the reservations explicitly.
+    automatic = {
+        publisher_digest(family, key)
+        for family, tasks in publisher_reservations().items()
+        if family in inventory["families"]
+        for key in tasks
+    }
     if (
         not isinstance(withhold, list)
-        or any(not isinstance(key, str) or key not in eligible for key in withhold)
+        or any(not isinstance(key, str) or (key not in eligible and key not in automatic) for key in withhold)
         or len(set(withhold)) != len(withhold)
     ):
         raise ValueError("Expected distinct additional holds from the screened population")
     pools: Pool = {family: {} for family in inventory["families"]}
-    for key in eligible.keys() - set(withhold):
+    holds = automatic.union(withhold)
+    for key in eligible.keys() - holds:
         family, digest = eligible[key]
         pools[family][key] = digest
     binding = {
         "method": METHOD,
         "sources": inventory["source_sha256"],
         "screen": [unicodedata.unidata_version, WIDTH, MIN_WINDOWS, MIN_PERCENT],
-        "withhold": sorted(withhold),
+        "withhold": sorted(holds),
         "eligible": pools,
     }
     return {
@@ -51,7 +60,8 @@ def sampling_frame(rows: Iterable[audit.Row], withhold: object) -> tuple[dict[st
         "unicode_version": unicodedata.unidata_version,
         "unshared_rows": inventory["unshared_rows"],
         "held_for_review": inventory["unshared_rows"] - len(eligible),
-        "additional_holds": len(withhold),
+        "publisher_reservations": len(automatic),
+        "additional_holds": len(holds) - len(automatic),
         "available": {family: len(pool) for family, pool in pools.items()},
     }, pools
 

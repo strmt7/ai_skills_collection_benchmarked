@@ -557,10 +557,35 @@ def test_content_exclusion_checks_inventory_without_results(
         confirmation.coverage()
 
 
+def test_publisher_controls_and_ambiguous_tests_cannot_be_enrolled() -> None:
+    reports = confirmation.ROOT / "artifacts/research/2026-12-29"
+    library = reports / "publisher-bigcodebench"
+    controls = json.loads((library / "controls.json").read_bytes())
+    native = json.loads((reports / "publisher-evalplus/controls.json").read_bytes())
+    expected = (
+        native["native_controls"]["tasks"]
+        + controls["synthetic"]["tasks"]
+        + controls["environment"]["duplicate_test_names"]
+    )
+    records = confirmation.publisher_reservations()
+    assert sorted(key for tasks in records.values() for key in tasks) == sorted(expected)
+    keys = []
+    for family, tasks in records.items():
+        for key, digest in tasks.items():
+            identity = confirmation.publisher_digest(family, key)
+            keys.append(identity)
+            for publisher, content in [(identity, "0" * 64), ("1" * 64, digest)]:
+                pair = {"publisher_id_sha256": publisher, "task_sha256": content}
+                inputs = dict.fromkeys(confirmation.ENROLLMENT_INPUTS, "2" * 64)
+                with pytest.raises(ValueError, match="cannot confirm"):
+                    confirmation.enrollment_digest({"benchmark": family, "pairs": [pair], **inputs})
+    assert sorted(keys) == json.loads((library / "withhold.json").read_bytes())
+
+
 def test_metadata_reservations_do_not_claim_prompt_coverage() -> None:
     reserved, content = confirmation._exposure()
-    assert len(reserved) == 399
-    assert len(content) == 370
+    assert len(reserved) == 407
+    assert len(content) == 378
     sources = json.loads(confirmation.ENGINEERING.read_bytes())["tasks"]
     assert sum(row["partition"] == "development" for row in sources) == 12
     assert sum(row["partition"] == "holdout" for row in sources) == 11
@@ -572,7 +597,7 @@ def test_metadata_reservations_do_not_claim_prompt_coverage() -> None:
     assert all(confirmation.publisher_digest("swe-skills-bench", item["task_id"]) in reserved for item in selected)
 
 
-@pytest.mark.parametrize("name", ["ENGINEERING", "SWE_SKILLS", "CANDIDATES"])
+@pytest.mark.parametrize("name", ["ENGINEERING", "SWE_SKILLS", "CANDIDATES", "RESERVATIONS"])
 def test_changed_allocation_cannot_remove_exclusions(
     receipts: Path, monkeypatch: pytest.MonkeyPatch, name: str
 ) -> None:

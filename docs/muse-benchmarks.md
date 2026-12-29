@@ -378,13 +378,22 @@ Keep the same output budget in both conditions.
 
 #### How many distinct tasks remain?
 
-Replaying the [offline publisher inventory](../artifacts/research/2026-12-28/publisher-population/README.md)
-after the [third Python allocation](#test-the-revised-guide-on-new-python-tasks)
-leaves **at most 4,131 distinct inputs** across six pinned families.
-Two BigCodeBench IDs carried the same prompt. Setting both aside leaves
-4,130 rows for further review. This count gives zero
-confirmation credit. Public exposure, related problems, rights and native
-grading can narrow the pool substantially.
+The [offline publisher inventory](../artifacts/research/2026-12-28/publisher-population/README.md)
+has 4,292 rows across six families. After the [third Python allocation](#test-the-revised-guide-on-new-python-tasks)
+and eight [publisher reservations](../data/muse_publisher_reservations.json),
+at most 4,123 distinct inputs remain. Two BigCodeBench IDs share one
+prompt. Removing both leaves 4,122 rows. The overlap screen holds 194
+more for review, leaving 3,928 candidates. The [restricted BigCodeBench
+runtime](../artifacts/research/2026-12-29/publisher-bigcodebench/README.md)
+removes another 876, leaving **3,052 candidates**. None has confirmation
+credit. Check rights, related tasks and native grading before enrollment.
+
+The [draw tool](../tools/draw_muse_sample.py) automatically excludes
+the four controls and four tasks with duplicate test method names.
+Use `--withhold` for additional restrictions. Older lists containing
+these eight reservations still reproduce the same draw. Repeating an
+ID within one list is invalid. If an old plan omitted a reservation,
+freeze a new plan before inference.
 
 #### Register the comparison before inference
 
@@ -392,10 +401,11 @@ Keep development observations in the skill's review history. Use them
 to propose a general change, state what could go wrong and test that
 mechanism independently. Use a fresh population for the next comparison.
 Once a result informs an edit, its tasks cannot confirm that edit.
-The checker excludes **399 reserved IDs** at registration and again
+The checker excludes **407 reserved IDs** at registration and again
 during final review. The [development inventory](../data/muse_development_tasks.json)
 covers 370 tasks with [exact source fingerprints](../data/muse_development_content.json).
-Three earlier allocations add 29 ID exclusions, including aliases. These
+The eight later reservations also have fingerprints. Three earlier
+allocations add 29 ID exclusions, including aliases. These
 counts measure different things. See the [source records and ID conventions](../artifacts/research/2026-12-27/muse-exposure/README.md).
 
 A renamed copy of a fingerprinted input remains ineligible. Hash the
@@ -408,7 +418,7 @@ original `task.md` file. BigCodeBench uses `complete_prompt`. Keep the
 original ID across variants. Review
 aliases, paraphrases, translations and shared code separately.
 
-To reproduce the inventory offline, use Python with PyArrow. Supply
+To verify the original 370 development fingerprints offline, use Python with PyArrow. Supply
 directories for the first five inputs. The last four arguments are the
 pinned SWE-bench Multilingual Parquet file, [TestEval dataset](https://github.com/LLM4SoftwareTesting/TestEval/blob/6f67dee71de6ccda1767b8c219a93f4ae0a7ce90/data/leetcode-py.jsonl)
 [SkillsBench task file](https://github.com/benchflow-ai/skillsbench/blob/f860ecf02ef53412a030f8661c83d644b739ff01/tasks/dialogue-parser/task.md)
@@ -421,6 +431,11 @@ python tools/check_muse_exposure.py --check --json --evalplus $evalplus `
   --parquet $parquet --testeval $testeval --skillsbench $skillsbench `
   --bigcodebench $bigcodebench
 ```
+
+To verify the eight later fingerprints against the same publisher files,
+run the [population check](../tools/report_muse_population.py) with
+`--evalplus`, `--reasoning`, `--ifeval`, `--bigcodebench` and `--json`.
+It rejects missing IDs and changed prompts.
 
 For a new development allocation, update its ID inventory and recheck
 the upstream selection. Use `--output` with a new private file in place

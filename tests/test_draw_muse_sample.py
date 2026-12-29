@@ -213,6 +213,30 @@ def test_no_implicit_draw_or_unverified_batch(rows, capsys, options):
     invoke(capsys, *options, ok=False)
 
 
+def test_automatic_hold_matches_the_original_explicit_draw(monkeypatch):
+    control = "HumanEval/72"
+    task = prompt("control")
+    identity = audit.publisher_digest("humaneval", control)
+    rows = [("humaneval", control, task), ("humaneval", "new", prompt("new")), ("bbh", "extra", prompt("extra"))]
+    manual = audit.publisher_digest("bbh", "extra")
+    monkeypatch.setattr(audit, "development_content", lambda: {"humaneval": {control: sha256(task.encode())}})
+    frame, pools = sampling.sampling_frame(rows, [manual])
+    assert frame["publisher_reservations"] == frame["additional_holds"] == 1
+    assert pools == {
+        "bbh": {},
+        "humaneval": {audit.publisher_digest("humaneval", "new"): sha256(prompt("new").encode())},
+    }
+    assert sampling.sampling_frame(reversed(rows), [identity, manual]) == (frame, pools)
+    with pytest.raises(ValueError, match="distinct additional holds"):
+        sampling.sampling_frame(rows, [identity, identity])
+    with pytest.raises(ValueError, match="Missing development IDs"):
+        sampling.sampling_frame(rows[1:], [])
+    with pytest.raises(ValueError, match="differs from publisher"):
+        sampling.sampling_frame([("humaneval", control, task + " ")], [])
+    # A renamed copy remains excluded even if the original suite is absent.
+    assert sampling.sampling_frame([("bbh", "copy", task)], [])[1] == {"bbh": {}}
+
+
 def test_library_holds_are_frozen_before_sampling(rows, tmp_path, monkeypatch, capsys):
     import _publisher_bigcodebench as library
 
