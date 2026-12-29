@@ -522,9 +522,34 @@ Run `python tools/report_development_plan.py --task P6 --json`.
 Each entry in `confirmation.results` reports the paired denominator,
 percent correct without and with guidance, the difference in percentage
 points, wins, losses and ties for one reviewed plan. A win means only
-the guided response passed. Separate plans stay separate even for the
-same benchmark. A missing study blocks completion even after 2,000 other
-pairs. These descriptive results alone cannot establish a reliable gain.
+the guided response passed. Ties are split into both correct and both
+incorrect. Separate plans stay separate even for the same benchmark.
+
+Use the same frozen Muse deployment and model settings throughout the
+final comparison. Each result includes a `profile_sha256` computed from
+the subject and settings digests in that order. Changing either across
+batches leaves all individual scores visible and blocks completion. A
+missing study also blocks completion even after 2,000 other pairs.
+
+#### How reliable is the difference?
+
+Once every enrolled plan is reviewed and one profile covers the required
+tasks and benchmarks, the report adds a two-sided exact McNemar test and
+a simultaneous 95% interval for each plan. The JSON gives raw and adjusted
+p-values as exact fractions. The [Bonferroni adjustment](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm)
+counts every plan, including separate comparisons on the same benchmark.
+For the interval, the [paired analysis](../tools/analyze_paired_task_outcomes.py)
+bounds the proportions of wins and losses separately. It divides 5% among
+four one-sided bounds per plan and rounds interval endpoints outward
+to 0.01 percentage points. If any plan exceeds 5,000 pairs or there are
+more than 1,000 plans, all scores remain visible without partial intervals.
+
+Treat this as a diagnostic. It assumes independent tasks with common
+outcome probabilities within each plan. Related prompts, repeated attempts
+or selective stopping can invalidate that interpretation. Prespecify
+the comparison family, stopping rule, treatment of related tasks and
+minimum useful effect before inference. The report never awards a win
+on the strength of a p-value.
 
 The checker verifies agreement with the committed selection. Reviewers
 still need to verify chronology, isolation, overlap and scoring against

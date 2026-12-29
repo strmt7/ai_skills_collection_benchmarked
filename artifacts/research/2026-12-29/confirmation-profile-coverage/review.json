@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "aa141967b95e731f0a03f87823f39b06f7511da4",
+  "source_records": [
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "568dc3491e99e4e3a2941691835c3e8361418e78d4a5cbcce62b060d28157656"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "47fcf16b59f0a1c4fdd4db93ac71ee72bb52ae02aead4f65404e08e8564824a3"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "df0f3d21e420b12bae6ff86b9fcb9ee6076cbc99ca2077658fc6b8c07fd5c3c9"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "19b22f78b04605415d21552eb051fa0b46f563d3f1d4e94893bf9da24a67d013"
+    },
+    {
+      "path": "tools/report_development_plan.py",
+      "sha256": "696784f48aa24ef6d28b5217e73220237403d1337b608de9bde36de174dfaa61"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Review coverage for a single frozen model and settings across batches. Paired diagnostics for complete families of comparisons. All outcomes here are synthetic. No enrollment, model access or evidence of improved performance.",
+  "checks": [
+    "The previous checker accepted four batches of 500 distinct synthetic tasks across four suites even when each batch used a different combination of subject and settings. The revised work order refused completion and retained each result. Repeating the test with matching digests cleared the coverage floor. Also tested subject and settings changes separately.",
+    "Rebuilt the restricted 3052-task draw from the six pinned publisher sources. Checked the full set of unscored manifest identities together. Assigned all four possible outcomes cyclically within each plan and used synthetic window and batch digests. Verified the four cell counts and uncertainty report. Reversing review order left the report unchanged. Omitting HumanEval left 2925 tasks across five suites. The outstanding plan blocked completion and withheld diagnostics.",
+    "Checked 1939 combinations independently. For sizes 1 through 16 enumerated all win and loss counts with the remaining tasks tied, using families of four and six plans. At 5000 tasks checked all wins, all losses and all ties with six plans. Compared two-sided and adjusted probabilities to direct binomial sums and both displayed interval limits to direct integer polynomial evaluation with bisection on the 32-bit fractional grid. All matched. Checked family sizes 1000 and 1001 and the 5001-task limit separately.",
+    "Bonferroni adjustments count every plan, including separate plans for one benchmark. These diagnostics assume independent pairs and common outcome probabilities within each plan. Related tasks, adaptive sampling, additional claims and prior exposure require separate review. Matching digests do not establish deployment provenance or runtime isolation.",
+    "All 708 affected tests passed on Windows with Python 3.14 and Linux with Python 3.11 and 3.14. Lint, formatting and project type checks passed across tools and tests. The three changed Python files passed compilation and type checks for Python 3.11 through 3.14 targeting Windows and Linux."
+  ],
+  "test_targets": [
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_draw_muse_sample.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_trial_report_privacy.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.statsmodels.org/stable/generated/statsmodels.stats.contingency_tables.mcnemar.html",
+      "native_result_sha256": "79e5502bf58cec83fffc3e2d541c29e49608086c652f35c7aee2e61ce6fe1f08"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm",
+      "native_result_sha256": "005b907acdcc9ca9f070b53626fc3ca23d83a4a40f9b6d0ae9179548d1c465e3"
+    }
+  ],
+  "restricted_frame_sha256": "e5bf059df53e1ec1f1d401d08615f5dd83f3c233a31d2d7b8260c234691641c1",
+  "synthetic_control_pairs": {
+    "humaneval": 127,
+    "mbpp": 341,
+    "gsm8k": 1315,
+    "bbh": 549,
+    "ifeval": 499,
+    "bigcodebench": 221
+  },
+  "numerical_checks": 1939
+}

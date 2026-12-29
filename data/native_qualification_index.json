@@ -6172,8 +6172,7 @@
       },
       "sources": [
         "tests/test_muse_publisher_windows.py",
-        "tools/muse_publisher_windows.py",
-        "tools/report_development_plan.py"
+        "tools/muse_publisher_windows.py"
       ]
     },
     {
@@ -6239,14 +6238,24 @@
       "sources": [
         "data/muse_publisher_reservations.json",
         "docs/development-status.md",
+        "tests/test_draw_muse_sample.py",
+        "tools/draw_muse_sample.py"
+      ]
+    },
+    {
+      "id": "confirmation-profile-coverage",
+      "review": {
+        "path": "artifacts/research/2026-12-29/confirmation-profile-coverage/review.json",
+        "sha256": "a41c0654cfbe7d4193ad5a200f75a97800060e2ca8d2f1754476449df0f9f14d"
+      },
+      "sources": [
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_development_plan_report.py",
-        "tests/test_draw_muse_sample.py",
         "tools/_confirmation.py",
-        "tools/draw_muse_sample.py"
+        "tools/report_development_plan.py"
       ]
     }
   ],
-  "history_sha256": "e746732e369dd41fc459364b0ed2712b07baefc849d2e8e0877dcdda962e89c9"
+  "history_sha256": "6ad4bb51d57a581ba2bb6314181a8c084289cecb71c0a34958cebc60d3c24eba"
 }

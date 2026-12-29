@@ -9754,7 +9754,8 @@
       "superseded_sources": [
         "docs/muse-benchmarks.md",
         "tests/test_development_plan_report.py",
-        "tools/_confirmation.py"
+        "tools/_confirmation.py",
+        "tools/report_development_plan.py"
       ]
     },
     {
@@ -9764,6 +9765,18 @@
       },
       "superseded_sources": [
         "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-reservations/review.json",
+        "sha256": "1bf01085054ac7f91eb026d33ca8cfe97108b3093b2d60951a3efff80bb5d81c"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py"
       ]
     }
   ]

@@ -283,7 +283,20 @@ def coverage() -> dict[str, Any]:
             identifiers.add(identity)
             contents.add(content)
         outcomes = [{arm: {"passed": pair[arm]} for arm in ARMS} for pair in study["pairs"]]
-        results.append({"benchmark": suite, "plan_sha256": plan, **compare(outcomes, "passed")})
+        profile = sha256(encode([study["subject_sha256"], study["settings_sha256"]]))
+        scores = compare(outcomes, "passed")
+        both = scores["default"] - scores["losses"]
+        results.append(
+            {
+                "benchmark": suite,
+                "plan_sha256": plan,
+                "profile_sha256": profile,
+                "both_passed": both,
+                "neither_passed": scores["ties"] - both,
+                **scores,
+            }
+        )
+    profiles = {row["profile_sha256"] for row in results}
     return {
         "distinct_tasks": len(contents),
         "minimum_tasks": MIN_TASKS,
@@ -291,5 +304,8 @@ def coverage() -> dict[str, Any]:
         "results": sorted(results, key=lambda row: (row["benchmark"], row["plan_sha256"])),
         "minimum_benchmarks": MIN_BENCHMARKS,
         "pending_studies": len(pending),
-        "breadth_met": not pending and len(contents) >= MIN_TASKS and len(suites) >= MIN_BENCHMARKS,
+        "distinct_profiles": len(profiles),
+        "breadth_met": (
+            not pending and len(profiles) == 1 and len(contents) >= MIN_TASKS and len(suites) >= MIN_BENCHMARKS
+        ),
     }

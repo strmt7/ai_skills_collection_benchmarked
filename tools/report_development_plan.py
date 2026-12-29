@@ -4,17 +4,50 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from collections import deque
+from fractions import Fraction
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
 from typing import Any
 
 from _confirmation import coverage
+from _paired_interval import MAX_PAIRED_TASKS
+from _trial_summary import fraction
 from _trial_transcript import strict_json
+from analyze_paired_task_outcomes import exact_p_value, paired_difference_interval
 
 ROOT = Path(__file__).resolve().parents[1]
 PLAN = ROOT / "data/development_plan.json"
 STATES = {"complete", "active", "pending", "held"}
+
+
+def _add_uncertainty(breadth: dict[str, Any]) -> None:
+    """Describe the entire reviewed family only after one deployment meets both coverage floors."""
+    if not breadth["breadth_met"]:
+        return
+    results = breadth["results"]
+    size = len(results)
+    if size > 1000 or any(row["measured_pairs"] > MAX_PAIRED_TASKS for row in results):
+        breadth["uncertainty"] = {"status": "outside_method_limits"}
+        return
+    alpha = Fraction(1, 20)
+    breadth["uncertainty"] = {
+        "status": "diagnostic_only",
+        "assumption": "Independent task pairs with common outcome probabilities within each plan",
+        "comparisons": size,
+        "family_alpha": fraction(alpha),
+        "test": "Two-sided exact McNemar with Bonferroni adjustment across reviewed plans",
+        "interval": "Bonferroni combination of four one-sided exact binomial bounds per plan",
+    }
+    for row in results:
+        wins, losses = row["wins"], row["losses"]
+        raw = exact_p_value(wins, losses, "two-sided")
+        low, high = paired_difference_interval(wins, losses, row["measured_pairs"], alpha, size)
+        row["exact_p_value"] = fraction(raw)
+        row["adjusted_p_value"] = fraction(min(Fraction(1), raw * size))
+        # Display percentage points to two decimals. Never round a bound inward.
+        row["simultaneous_interval_pp"] = [math.floor(low * 10000) / 100, math.ceil(high * 10000) / 100]
 
 
 def summarize(plan: object, task_id: str | None = None, *, blocking: bool = False) -> dict[str, Any]:
@@ -129,6 +162,7 @@ def summarize(plan: object, task_id: str | None = None, *, blocking: bool = Fals
         if not breadth["breadth_met"] and any(by_id.get(k, {}).get("status") == "complete" for k in ("P6", "P11")):
             raise ValueError("Final publisher benchmark coverage is insufficient")
         if task_id in (None, "P6", "P11"):
+            _add_uncertainty(breadth)
             result["confirmation"] = breadth
     if blocking:
         if task_id is None:
@@ -228,14 +262,29 @@ def main(argv: list[str] | None = None) -> int:
                 f"publisher benchmarks {len(breadth['benchmarks'])}/{breadth['minimum_benchmarks']} · "
                 f"pending studies {breadth['pending_studies']}"
             )
+            if breadth["distinct_profiles"] > 1:
+                print(
+                    f"  Mixed deployments. Coverage cannot combine {breadth['distinct_profiles']} model/settings profiles."
+                )
+            if summary := breadth.get("uncertainty"):
+                if summary["status"] == "diagnostic_only":
+                    print(
+                        f"  Diagnostic 95% simultaneous intervals across {summary['comparisons']} plans. {summary['assumption']}."
+                    )
+                else:
+                    print("  Uncertainty unavailable. The comparison family exceeds the supported limits.")
             for result in breadth["results"]:
                 rates = result["percent"]
                 print(
                     f"  {result['benchmark']} ({result['plan_sha256'][:12]}) · pairs {result['measured_pairs']:,} · "
                     f"default {rates['default']:.2f}% · collection {rates['collection']:.2f}% · "
                     f"{result['delta_pp']:+.2f} pp · wins {result['wins']} · losses {result['losses']} · "
-                    f"ties {result['ties']}"
+                    f"ties {result['ties']} · both passed {result['both_passed']} · neither {result['neither_passed']}"
                 )
+                if breadth["distinct_profiles"] > 1:
+                    print(f"    Model/settings profile {result['profile_sha256'][:12]}")
+                if bounds := result.get("simultaneous_interval_pp"):
+                    print(f"    Guided minus default interval [{bounds[0]:+.2f}, {bounds[1]:+.2f}] pp")
         for task in report["tasks"]:
             print(f"{task['id']}  {task['status']}  {task['title']}")
             if pending := [ref for ref in task["depends_on"] if ref["status"] != "complete"]:

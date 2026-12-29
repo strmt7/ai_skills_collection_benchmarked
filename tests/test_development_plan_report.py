@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -88,6 +89,7 @@ def test_current_pilots_never_count_toward_final_breadth(capsys: pytest.CaptureF
     expected = json.loads(capsys.readouterr().out)["confirmation"]
     assert expected == dict(
         distinct_tasks=0,
+        distinct_profiles=0,
         minimum_tasks=2000,
         benchmarks=[],
         minimum_benchmarks=4,
@@ -223,6 +225,30 @@ def test_breadth_requires_tasks_and_separate_benchmarks(receipts: Path, suite: s
         assert study["wins"] == study["ties"] == 0
 
 
+@pytest.mark.parametrize("field", ["subject_sha256", "settings_sha256"])
+def test_distinct_profiles_cannot_combine_to_reach_the_floor(receipts: Path, field: str, capsys) -> None:
+    for i in range(4):
+        _register(receipts, f"suite{i}", i * 500, 500)
+    path = receipts / "suite3-1500.json"
+    changed = json.loads(path.read_bytes())
+    changed[field] = "d" * 64
+    confirmation.ENROLLMENTS[changed["plan_sha256"]] = confirmation.enrollment_digest(changed)
+    raw = json.dumps(changed).encode()
+    path.write_bytes(raw)
+    confirmation.REVIEWS[path.name] = ("suite3", hashlib.sha256(raw).hexdigest())
+    result = confirmation.coverage()
+    assert result["distinct_tasks"] == 2000 and len(result["benchmarks"]) == 4
+    assert result["distinct_profiles"] == 2 and not result["breadth_met"]
+    assert len({row["profile_sha256"] for row in result["results"]}) == 2
+    assert main(["--task", "P6"]) == 0
+    assert "cannot combine" in capsys.readouterr().out
+    order = json.loads(PLAN.read_bytes())
+    for task in order["tasks"]:
+        task["status"] = "complete"
+    with pytest.raises(ValueError, match="coverage is insufficient"):
+        summarize(order)
+
+
 def test_omitting_an_entire_study_blocks_completion_above_the_floor(receipts: Path) -> None:
     for i in range(5):
         _register(receipts, f"suite{i}", i * 500, 500)
@@ -337,6 +363,53 @@ def test_plan_reports_paired_rates_without_averaging_protocols(receipts: Path, c
     assert "default 100.00% · collection 0.00% · -100.00 pp · wins 0 · losses 1 · ties 0" in output
     assert "default 0.00% · collection 100.00% · +100.00 pp · wins 3 · losses 0 · ties 0" in output
     assert "75.00%" not in output
+
+
+def test_complete_comparison_reports_all_plans_and_both_types_of_ties(receipts: Path, capsys) -> None:
+    _register(receipts, "a", 0, 500, default=False, collection=True)
+    _register(receipts, "b", 500, 500)
+    _register(receipts, "c", 1000, 500, collection=True)
+    _register(receipts, "d", 1500, 500, default=False)
+    _register(receipts, "d", 2000, 8)
+    assert main(["--task", "P6", "--json"]) == 0
+    report = json.loads(capsys.readouterr().out)["confirmation"]
+    assert report["breadth_met"] and report["distinct_profiles"] == 1
+    family = report["uncertainty"]
+    assert family["status"] == "diagnostic_only" and family["comparisons"] == 5
+    assert Fraction(**family["family_alpha"]) == Fraction(1, 20)
+    a, b, both, neither, short = sorted(report["results"], key=lambda row: (row["benchmark"], -row["measured_pairs"]))
+    assert Fraction(**a["exact_p_value"]) == Fraction(1, 2**499)
+    assert Fraction(**a["adjusted_p_value"]) == Fraction(5, 2**499)
+    assert b["adjusted_p_value"] == a["adjusted_p_value"]
+    assert Fraction(**short["adjusted_p_value"]) == Fraction(5, 128)
+    low, high = a["simultaneous_interval_pp"]
+    assert high == 100 and low > 0 and b["simultaneous_interval_pp"] == [-high, -low]
+    assert both["both_passed"] == neither["neither_passed"] == 500
+    assert both["neither_passed"] == neither["both_passed"] == 0
+    for tied in (both, neither):
+        assert Fraction(**tied["adjusted_p_value"]) == Fraction(**tied["exact_p_value"]) == 1
+        left, right = tied["simultaneous_interval_pp"]
+        assert left < 0 < right
+    assert main(["--task", "P11"]) == 0
+    text = capsys.readouterr().out
+    assert "Diagnostic 95% simultaneous intervals across 5 plans" in text
+    assert text.count("Guided minus default interval") == 5
+
+    del confirmation.REVIEWS["d-2000.json"]
+    assert main(["--task", "P6", "--json"]) == 0
+    pending = json.loads(capsys.readouterr().out)["confirmation"]
+    assert pending["pending_studies"] == 1 and "uncertainty" not in pending
+    assert all("adjusted_p_value" not in row for row in pending["results"])
+
+
+def test_large_study_preserves_all_scores_without_partial_intervals(receipts: Path) -> None:
+    for i in range(3):
+        _register(receipts, f"suite{i}", i, 1)
+    _register(receipts, "large", 3, 5001)
+    report = summarize(json.loads(PLAN.read_bytes()), "P6")["confirmation"]
+    assert report["breadth_met"] and report["distinct_tasks"] == 5004
+    assert report["uncertainty"] == {"status": "outside_method_limits"}
+    assert all("simultaneous_interval_pp" not in row for row in report["results"])
 
 
 def test_enrollment_precedes_outcomes_and_ignores_reporting_order(receipts: Path) -> None:

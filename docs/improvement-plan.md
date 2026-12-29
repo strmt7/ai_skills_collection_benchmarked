@@ -128,6 +128,10 @@ preserves its original findings. Development uses one worker on `main`.
    for the missing modules before changing the population. Report
    the restricted library results separately.
    Synthetic controls add no measured model results.
+   Freeze a single deployment and model settings across all final plans.
+   Review the [paired intervals](muse-benchmarks.md#how-reliable-is-the-difference)
+   alongside the prespecified analysis of related tasks and minimum
+   useful gains. Retain unfavorable plans and every incomplete attempt.
    Keep the final coverage requirement separate from pilot results, control
    counts and packaging checks. Reassess release readiness only after the
    remaining plan gates have evidence.
