@@ -11,6 +11,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+import _publisher_bigcodebench as libraries
 import _publisher_evalplus as python_grader
 import _publisher_ifeval as writing
 import _publisher_reasoning as grader
@@ -139,23 +140,37 @@ def _inventory(folder: Path, blocks: dict[str, Block]) -> None:
 
 def execute(args: argparse.Namespace) -> dict[str, Any]:
     """Verify the complete batch before replaying a separately pinned grading decision."""
-    scoring = args.action in {"score-reasoning", "score-ifeval", "score-evalplus"}
-    capture = args.action == "grade-evalplus"
-    evalplus = capture or args.action == "score-evalplus"
+    scoring = args.action.startswith("score-")
+    capture = args.action.startswith("grade-")
+    evalplus = args.action in {"grade-evalplus", "score-evalplus"}
+    control = args.action == "control-bigcodebench"
+    library_grade = args.action in {"grade-bigcodebench", "score-bigcodebench"}
+    library_check = control or library_grade or args.bigcodebench_evidence is not None
     expected, output = args.records_sha256, args.outcomes
     directory = checked_path(args.directory)
     if (
         directory.is_relative_to(ROOT)
-        or (args.action == "freeze") != (args.study_sha256 is None)
+        or (control or args.action == "freeze") != (args.study_sha256 is None)
         or (args.action == "audit" or scoring or capture) != (args.responses is not None)
         or (scoring or capture) != (expected is not None)
-        or capture != (args.evalplus_runtime is not None)
-        or capture != (args.grade_windows is not None)
+        or (args.action == "grade-evalplus") != (args.evalplus_runtime is not None)
+        or (control or capture) != (args.grade_windows is not None)
+        or (control or args.action == "grade-bigcodebench") != (args.bigcodebench_runtime is not None)
+        or library_check != (args.bigcodebench_evidence is not None)
+        or library_check != (args.bigcodebench_assets is not None)
         or evalplus != (args.evalplus_grades is not None)
         or (output is not None and not scoring)
     ):
         raise ValueError("Invalid mode or private directory")
     blocks, history, drafts = prepare(args)
+    if control and directory.exists():
+        raise ValueError("Qualify controls before freezing the requests")
+    if (
+        not library_check
+        and libraries.FAMILY in drafts
+        and drafts[libraries.FAMILY]["grader_sha256"] == libraries.grader_sha256()
+    ):
+        raise ValueError("Missing controls for reviewed BigCodeBench grader")
     if args.require_evalplus_grader or evalplus:
         python_grader.check_grader(drafts, args.evalplus)
     if args.require_reasoning_grader or args.action == "score-reasoning":
@@ -170,6 +185,13 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     report: dict[str, Any] = dict(
         blocks=len(blocks), requests=count, pairs=count // 2, confirmation_tasks=0, server_reset_verified=False
     )
+    if library_check:
+        report["bigcodebench_scope"] = "complete_restricted_libraries"
+        session = libraries.prepare(args, blocks, drafts)
+        if control:
+            report.update(session.controls(args.grade_windows, args.bigcodebench_runtime))
+            return report
+        report.update(session.controls())
     if args.action == "freeze":
         report.update(freeze(directory, blocks))
         return report
@@ -184,12 +206,12 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
         return report
     if report["records_sha256"] != expected:
         raise ValueError("Records changed since the audit")
-    if evalplus:
+    if library_grade:
+        scope = "bigcodebench_replay"
+        scores, outcomes = libraries.run(session, args, audited, drafts[libraries.FAMILY])
+    elif evalplus:
         scope = "evalplus_replay"
         scores, outcomes = python_grader.run(args, blocks, audited, drafts)
-        if capture:
-            report.update(scores)
-            return report
     elif args.action == "score-ifeval":
         scope = "ifeval_replay"
         scores, outcomes = writing.score(
@@ -198,6 +220,9 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     else:
         scope = "reasoning_replay"
         scores, outcomes = grader.score(args.reasoning, args.responses, blocks, audited, drafts)
+    if capture:
+        report.update(scores)
+        return report
     payload = encode(dict(scope=scope, study_sha256=args.study_sha256, records_sha256=expected, studies=outcomes))
     if output is not None:
         path = checked_path(output)
@@ -217,7 +242,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__, allow_abbrev=False)
     parser.add_argument(
         "action",
-        choices=("freeze", "verify", "audit", "score-reasoning", "score-ifeval", "grade-evalplus", "score-evalplus"),
+        choices=(
+            "freeze",
+            "verify",
+            "audit",
+            "score-reasoning",
+            "score-ifeval",
+            "grade-evalplus",
+            "score-evalplus",
+            "control-bigcodebench",
+            "grade-bigcodebench",
+            "score-bigcodebench",
+        ),
     )
     audit.add_publisher_inputs(parser)
     parser.add_argument("--withhold", type=Path)
@@ -246,7 +282,10 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--evalplus-grades", type=Path, help="Private evidence directory under .venv")
     parser.add_argument("--evalplus-runtime", type=Path, help="Pinned Docker runtime, only for grade-evalplus")
-    parser.add_argument("--grade-windows", nargs="+", help="One to eight new EvalPlus window IDs to execute")
+    parser.add_argument("--bigcodebench-assets", type=Path, help="Local directory with pinned BigCodeBench wheels")
+    parser.add_argument("--bigcodebench-evidence", type=Path, help="Verify controls in private storage under .venv")
+    parser.add_argument("--bigcodebench-runtime", type=Path, help="Pinned Docker runtime for BigCodeBench capture only")
+    parser.add_argument("--grade-windows", nargs="+", help="One to eight new coding window IDs to execute")
     parser.add_argument("--records-sha256", help="Digest from a previous complete audit, required to score")
     parser.add_argument("--outcomes", type=Path, help="Optional new private file for paired grades")
     parser.add_argument("--json", action="store_true")
@@ -264,11 +303,13 @@ def main(argv: list[str] | None = None) -> int:
         print(encode(dict(ok=True, **report)).decode())
     else:
         print(f"{report['pairs']} pairs in {report['blocks']} windows. No confirmation credit.")
-        print(f"Study {report['study_sha256']}")
+        if "controlled_pairs" in report:
+            print("BigCodeBench Complete, restricted library subset.")
+            print(f"Verified {report['controlled_pairs']} BigCodeBench controls. Digest {report['controls_sha256']}")
+        if "study_sha256" in report:
+            print(f"Study {report['study_sha256']}")
         if "graded_windows" in report:
-            print(
-                f"Captured {report['graded_responses']} responses. Run score-evalplus after all windows are complete."
-            )
+            print(f"Captured {report['graded_responses']} responses. Score only after all windows are complete.")
         if "scores" in report:
             for name, result in report["scores"].items():
                 rates = result["overall"]["percent"]

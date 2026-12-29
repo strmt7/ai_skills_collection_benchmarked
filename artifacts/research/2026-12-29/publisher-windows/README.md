@@ -5,9 +5,11 @@ to turn a [reviewed draw](../publisher-draw/README.md) into exact, private
 requests. Freeze, verify and audit work offline. They cannot start a
 server, send requests, enroll studies or grade answers. After audit,
 use the separate actions for [reasoning](../publisher-reasoning/README.md),
-[instruction following](../publisher-ifeval/README.md) or
-[Python](../publisher-evalplus/README.md). Only the Python capture
-action executes submitted code in isolated containers.
+[instruction following](../publisher-ifeval/README.md),
+[EvalPlus](../publisher-evalplus/README.md) or
+[BigCodeBench](../publisher-bigcodebench/README.md). The coding
+benchmarks execute submissions only in isolated containers. Qualify
+the BigCodeBench controls before freezing a draw that uses its grader.
 
 ## Prepare the private inputs
 

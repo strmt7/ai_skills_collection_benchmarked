@@ -6121,7 +6121,6 @@
       "sources": [
         "artifacts/research/2026-12-29/publisher-draw/README.md",
         "artifacts/research/2026-12-29/publisher-draw/controls.json",
-        "tests/test_draw_muse_sample.py",
         "tools/_publisher_overlap.py",
         "tools/report_muse_population.py"
       ]
@@ -6144,8 +6143,7 @@
       },
       "sources": [
         "artifacts/research/2026-12-29/publisher-windows/controls.json",
-        "tools/_muse_windows.py",
-        "tools/draw_muse_sample.py"
+        "tools/_muse_windows.py"
       ]
     },
     {
@@ -6192,20 +6190,35 @@
         "artifacts/research/2026-12-29/publisher-evalplus/README.md",
         "artifacts/research/2026-12-29/publisher-evalplus/controls.json",
         "artifacts/research/2026-12-29/publisher-evalplus/withhold.json",
-        "artifacts/research/2026-12-29/publisher-windows/README.md",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
         "tests/test_evalplus_pilot.py",
-        "tests/test_muse_publisher_windows.py",
         "tools/_evalplus_extraction.py",
         "tools/_evalplus_pilot.py",
         "tools/_native_benchmark_runtime.py",
         "tools/_publisher_evalplus.py",
-        "tools/muse_publisher_windows.py",
         "tools/replay_muse_cases.py"
+      ]
+    },
+    {
+      "id": "publisher-bigcodebench",
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-bigcodebench/review.json",
+        "sha256": "268129f2f45b6a229ece8c7c25885bbf80ed173d0604b9d69c643a36c170720e"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/publisher-bigcodebench/README.md",
+        "artifacts/research/2026-12-29/publisher-bigcodebench/controls.json",
+        "artifacts/research/2026-12-29/publisher-bigcodebench/withhold.json",
+        "artifacts/research/2026-12-29/publisher-windows/README.md",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_draw_muse_sample.py",
+        "tests/test_muse_publisher_windows.py",
+        "tools/_publisher_bigcodebench.py",
+        "tools/draw_muse_sample.py",
+        "tools/muse_publisher_windows.py"
       ]
     }
   ],
-  "history_sha256": "d8d7f404a6294a228cc150be7dc6fc97771421dc13c28905a0ecca3e705bba8b"
+  "history_sha256": "477707726cff6020483a61598bbd794c94b84e6d17d6d47606310201e20cc391"
 }

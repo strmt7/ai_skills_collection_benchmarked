@@ -75,6 +75,10 @@ def make_study(tmp_path, monkeypatch, rows, counts):
         responses=None,
         outcomes=None,
         records_sha256=None,
+        bigcodebench=tmp_path / "dataset",
+        bigcodebench_runtime=None,
+        bigcodebench_assets=None,
+        bigcodebench_evidence=None,
         evalplus=tmp_path,
         evalplus_grades=None,
         evalplus_runtime=None,
@@ -106,6 +110,8 @@ def make_study(tmp_path, monkeypatch, rows, counts):
         scorer = {"ifeval": runner.writing, "humaneval": runner.python_grader, "mbpp": runner.python_grader}.get(
             family, runner.grader
         )
+        if family == "bigcodebench":
+            scorer = runner.libraries
         record.update(
             grader_sha256=scorer.grader_sha256(),
             subject_sha256=subject,
@@ -775,3 +781,186 @@ def test_evalplus_rechecks_native_evidence_before_output(python_batch, change):
     with pytest.raises(ValueError):
         runner.execute(args)
     assert not args.outcomes.exists()
+
+
+@pytest.fixture
+def library_controls(tmp_path, monkeypatch):
+    """Keep replay real. Stand in only for Parquet projection, wheels and the container launch."""
+    library = runner.libraries
+    backend = library.native
+    rows = [
+        (f, str(n), " ".join(f"{f}{n}word{i}" for i in range(24))) for f in ("bigcodebench", "ifeval") for n in range(7)
+    ]
+    args = make_study(tmp_path, monkeypatch, rows, {"bigcodebench": 5, "ifeval": 3})
+    monkeypatch.setattr(backend, "ROOT", tmp_path)
+    monkeypatch.setattr(library, "_wheels", lambda assets: {})
+    monkeypatch.setattr(
+        library, "candidates", lambda path: {audit.publisher_digest("bigcodebench", str(i)): str(i) for i in range(7)}
+    )
+
+    def read(path, columns, ids):
+        return [
+            dict(
+                task_id=i,
+                complete_prompt="original",
+                canonical_solution="reference",
+                entry_point="f",
+                test="class TestCases:\n    def test_one(self): pass",
+            )
+            for i in ids
+        ]
+
+    monkeypatch.setattr(library, "_read", read)
+    args.bigcodebench_evidence = tmp_path / ".venv/native"
+    args.bigcodebench_assets = tmp_path
+    args.bigcodebench_runtime = tmp_path / "runtime"
+    args.grade_windows = ["0001", "0002"]
+    args.action = "control-bigcodebench"
+
+    def grade(assets, runtime, path, task, solution):
+        worker = backend.WORKER.read_bytes()
+        files = {
+            "worker.py": worker,
+            "module.py": solution,
+            "test.json": encode({key: task[key] for key in ("task_id", "entry_point", "test")}),
+        }
+        identity = sha256(str(path).encode())
+        status = {b"original\nreference": "pass", b"success": "pass", b"timeout": "timeout"}.get(solution, "fail")
+        verdict = dict(task_id=task["task_id"], status=status, declared_tests=1, reported_issues=int(status == "fail"))
+        process = dict(job_active_processes_after_cleanup=0, termination_reason=None, exit_code=0)
+        client = path / "client"
+        packet = path / "packet"
+        client.mkdir(parents=True)
+        packet.mkdir()
+        write(
+            path / "lease.json",
+            dict(container_id=identity, stage="closed", image_id=backend.IMAGE_ID, resources=asdict(backend.LIMITS)),
+        )
+        write(client / "processes.json", [dict(argv=[identity, "/tmp/benchmark-inputs/worker.py"], process=process)])
+        write(packet / "process.json", dict(argv=[identity], process=process))
+        ack = library.packet_identity(files)
+        write(packet / "stdout.native", ack)
+        digest = write(client / "001-evaluate.stdout.native", verdict)
+        write(
+            path / "grade.json",
+            dict(
+                packet_sha256=ack["sha256"],
+                native_sha256=digest,
+                solution_sha256=sha256(solution),
+                worker_sha256=sha256(worker),
+                result=verdict,
+            ),
+        )
+
+    monkeypatch.setattr(backend, "grade", grade)
+    return args
+
+
+def test_library_controls_are_required_before_freeze(library_controls):
+    args = library_controls
+    args.grade_windows = ["0001"]
+    result = runner.execute(args)
+    assert result["controlled_pairs"] == 4 and "scores" not in result
+    with pytest.raises(ValueError, match="new BigCodeBench"):
+        runner.execute(args)
+    args.bigcodebench_runtime = args.grade_windows = None
+    args.action = "freeze"
+    with pytest.raises(ValueError, match="Incomplete BigCodeBench"):
+        runner.execute(args)
+    args.bigcodebench_evidence = args.bigcodebench_assets = None
+    with pytest.raises(ValueError, match="Missing controls"):
+        runner.execute(args)
+    assert not args.directory.exists()
+
+
+@pytest.mark.parametrize("kind", ["reference", "empty"])
+def test_failed_library_control_blocks_freeze(library_controls, kind, monkeypatch):
+    backend = runner.libraries.native
+    replay = backend.replay
+
+    def changed(path, task, solution):
+        result = replay(path, task, solution)
+        if path.name == kind:
+            result["result"]["status"] = "timeout"
+        return result
+
+    monkeypatch.setattr(backend, "replay", changed)
+    with pytest.raises(ValueError, match="control failed"):
+        runner.execute(library_controls)
+    assert not library_controls.directory.exists()
+
+
+@pytest.fixture
+def library_batch(library_controls):
+    args = library_controls
+    controls = runner.execute(args)
+    assert controls["controlled_pairs"] == 5
+    args.bigcodebench_runtime = args.grade_windows = None
+    args.action = "freeze"
+    collect(args)
+    for window in ("0001", "0002"):
+        plan = json.loads((args.directory / window / "plan.json").read_bytes())
+        for slot in plan["schedule"]:
+            guide = slot["condition"] == "collection"
+            text = "success" if guide else "timeout"
+            replace_answer(args.responses / window, slot["position"], text, "stop" if guide else "length")
+    report = runner.execute(args)
+    assert report["controls_sha256"] == controls["controls_sha256"]
+    args.action = "grade-bigcodebench"
+    args.records_sha256 = report["records_sha256"]
+    args.bigcodebench_runtime = args.guides / "runtime"
+    args.grade_windows = ["0002", "0001"]
+    return args
+
+
+def test_library_batches_bind_original_modules_and_all_windows(library_batch, monkeypatch):
+    args = library_batch
+    captured = runner.execute(args)
+    assert "scores" not in captured and captured["graded_responses"] == 10
+    args.bigcodebench_runtime = args.grade_windows = None
+    args.action = "score-bigcodebench"
+    args.outcomes = args.guides / "outcomes"
+    monkeypatch.setattr(runner.libraries.native, "grade", lambda *a: pytest.fail("offline replay executed a program"))
+    result = runner.execute(args)
+    assert result["bigcodebench_scope"] == "complete_restricted_libraries"
+    report = result["scores"]["bigcodebench"]
+    assert report["overall"]["wins"] == 5 and report["overall"]["unresolved"] == 0
+    assert report["declared_tests_per_condition"] == 5
+    assert report["usage"]["default"]["truncated"] == report["usage"]["default"]["timeout"] == 5
+    assert report["statuses"][0]["default"] == "timeout" and report["statuses"][0]["pairs"] == 5
+    assert sorted(group["measured_pairs"] for group in report["by_first"].values()) == [2, 3]
+    assert result["unscored_pairs"] == {"ifeval": 3} and result["confirmation_tasks"] == 0
+    raw = args.outcomes.read_bytes()
+    assert sha256(raw) == result["outcomes_sha256"] and b"private-" not in raw + encode(result)
+    assert all(row["collection"] and not row["default"] for row in json.loads(raw)["studies"]["bigcodebench"]["pairs"])
+
+
+@pytest.mark.parametrize("change", ["other_family", "control", "records", "unexpected", "module", "ack", "seal"])
+def test_library_evidence_drift_cannot_produce_a_score(library_batch, change):
+    args = library_batch
+    root = args.bigcodebench_evidence
+    if change in {"module", "ack", "seal"}:
+        runner.execute(args)
+        args.action = "score-bigcodebench"
+        args.bigcodebench_runtime = args.grade_windows = None
+        folder = root / "grades/0002"
+        if change == "module":
+            replace_answer(args.responses / "0002", 1, "swapped")
+        elif change == "ack":
+            ack = folder / "001/packet/stdout.native"
+            data = json.loads(ack.read_bytes())
+            write(ack, dict(data, bytes=data["bytes"] + 1))
+        else:
+            (folder / "window.json").write_bytes(b"{}")
+    elif change == "other_family":
+        (args.responses / "0003/001.attempt.json").unlink()
+    elif change == "control":
+        (root / "controls/0001/window.json").write_bytes(b"{}")
+    elif change == "records":
+        args.records_sha256 = sha256(b"foreign")
+    else:
+        args.grade_windows = ["0001", "0003"]
+    with pytest.raises((ValueError, OSError)):
+        runner.execute(args)
+    if args.action == "grade-bigcodebench":
+        assert not (root / "grades").exists()

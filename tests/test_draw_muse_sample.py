@@ -211,3 +211,40 @@ def test_draft_check_matches_all_families_exactly_once_and_binds_ordinary_metada
 )
 def test_no_implicit_draw_or_unverified_batch(rows, capsys, options):
     invoke(capsys, *options, ok=False)
+
+
+def test_library_holds_are_frozen_before_sampling(rows, tmp_path, monkeypatch, capsys):
+    import _publisher_bigcodebench as library
+
+    rows.extend(("bigcodebench", str(i), prompt(f"library{i}")) for i in range(3))
+    keep = audit.publisher_digest("bigcodebench", "0")
+    previous = audit.publisher_digest("bbh", "2")
+    other = audit.publisher_digest("bigcodebench", "2")
+    existing = tmp_path / "earlier"
+    existing.write_bytes(encode([previous, other]))
+    new = tmp_path / "combined"
+    monkeypatch.setattr(library, "candidates", lambda path: {keep: "0"})
+    args = ["--bigcodebench-holds", new, "--withhold", existing]
+    report = invoke(capsys, *args)
+    assert report["bigcodebench_additional_holds"] == 1 and "frame_sha256" not in report
+    assert report["holds_sha256"] == sha256(new.read_bytes())
+    assert json.loads(new.read_bytes()) == sorted([previous, other, audit.publisher_digest("bigcodebench", "1")])
+    assert invoke(capsys, "--withhold", new)["available"]["bigcodebench"] == 1
+    invoke(capsys, *args, ok=False)
+    assert report["holds_sha256"] == sha256(new.read_bytes())
+
+
+def test_library_screen_never_reads_tests_or_references(monkeypatch, tmp_path):
+    import _publisher_bigcodebench as library
+
+    def read(path, columns):
+        assert columns == ["libs"]
+        rows = [dict(task_id=str(i), complete_prompt="Write a function", libs="['unsupported']") for i in range(1140)]
+        rows[0].update(libs="['collections.abc', 'numpy']")
+        rows[1].update(libs="['collections', 'unsupported']")
+        rows[2].update(libs="['math']", complete_prompt="Use a network server")
+        rows[3].update(libs="[]")
+        return rows
+
+    monkeypatch.setattr(library, "_read", read)
+    assert library.candidates(tmp_path) == {audit.publisher_digest("bigcodebench", "0"): "0"}

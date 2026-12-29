@@ -109,9 +109,12 @@ preserves its original findings. Development uses one worker on `main`.
    [Reasoning replay](../artifacts/research/2026-12-29/publisher-reasoning/README.md)
    covers GSM8K and three BBH groups. [Strict instruction replay](../artifacts/research/2026-12-29/publisher-ifeval/README.md)
    covers IFEval, including detector errors. [EvalPlus controls](../artifacts/research/2026-12-29/publisher-evalplus/README.md)
-   cover both Python suites on two tasks. Reserve those two IDs before
-   the next draw. Qualify the remaining reference programs and check the
-   exact test dependencies before extending replay to BigCodeBench.
+   cover both Python suites on two tasks. [BigCodeBench controls](../artifacts/research/2026-12-29/publisher-bigcodebench/README.md)
+   exercised two tasks with 20 declared methods. Reserve all eight
+   listed IDs before the next draw. Qualify every selected reference
+   and empty control. Independently validate a broader environment
+   for the missing modules before changing the population. Report
+   the restricted library results separately.
    Synthetic controls add no measured model results.
    Keep the final coverage requirement separate from pilot results, control
    counts and packaging checks. Reassess release readiness only after the

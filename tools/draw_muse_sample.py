@@ -137,6 +137,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--plan", type=Path, help="Frozen draw plan. Omit for frame counts and digest only.")
     action = parser.add_mutually_exclusive_group()
+    action.add_argument(
+        "--bigcodebench-holds",
+        type=Path,
+        help="Before sampling, write combined holds for the bounded BigCodeBench runtime",
+    )
     action.add_argument("--output", type=Path, help="Write a new private draw outside the checkout.")
     action.add_argument("--check", type=Path, help="Recompute and verify an existing private draw byte for byte.")
     parser.add_argument("--manifest", type=Path, action="append", default=[], help="Check all drafts with --check.")
@@ -151,7 +156,18 @@ def _run(args: argparse.Namespace) -> dict[str, Any]:
     if args.expect_batch is not None and not args.manifest:
         raise ValueError("A batch digest requires every draft")
     withheld = audit.read_draft(args.withhold) if args.withhold else []
+    if not isinstance(withheld, list):
+        raise ValueError("Expected a list of additional holds")
     report, pools = sampling_frame(audit.population(args), withheld)
+    if args.bigcodebench_holds:
+        from _publisher_bigcodebench import candidates
+
+        allowed = candidates(args.bigcodebench)
+        extra = pools["bigcodebench"].keys() - allowed.keys()
+        combined = sorted([*withheld, *extra])
+        raw = encode(combined)
+        _save_private(args.bigcodebench_holds, raw)
+        return dict(scope="bigcodebench_holds", bigcodebench_additional_holds=len(extra), holds_sha256=sha256(raw))
     if not args.plan:
         return report
     sample = draw(audit.read_draft(args.plan), report, pools)
@@ -167,12 +183,16 @@ def _run(args: argparse.Namespace) -> dict[str, Any]:
                 raise ValueError("Different draft batch")
             report["draft_batch_sha256"] = batch
     else:
-        path = checked_path(args.output)
-        if path.is_relative_to(Path(__file__).resolve().parents[1]):
-            raise ValueError("Private draw belongs outside the checkout")
-        with open(path, "xb", opener=lambda name, flags: os.open(name, flags, 0o600)) as stream:
-            stream.write(raw)
+        _save_private(args.output, raw)
     return report
+
+
+def _save_private(path: Path, raw: bytes) -> None:
+    path = checked_path(path)
+    if path.is_relative_to(Path(__file__).resolve().parents[1]):
+        raise ValueError("Private draw belongs outside the checkout")
+    with open(path, "xb", opener=lambda name, flags: os.open(name, flags, 0o600)) as stream:
+        stream.write(raw)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -185,6 +205,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(encode({"ok": True, **report}).decode())
     else:
+        if "holds_sha256" in report:
+            print(f"Holds {report['holds_sha256']}. Recompute the frame with --withhold before drawing.")
+            return 0
         print(f"Sampling frame {report['frame_sha256']}")
         for family, count in sorted(report["available"].items()):
             print(f"{family} {count} available")

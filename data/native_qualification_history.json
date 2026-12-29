@@ -9605,6 +9605,7 @@
       "superseded_sources": [
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
+        "tests/test_draw_muse_sample.py",
         "tools/draw_muse_sample.py"
       ]
     },
@@ -9627,6 +9628,7 @@
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_muse_publisher_windows.py",
+        "tools/draw_muse_sample.py",
         "tools/muse_publisher_windows.py"
       ]
     },
@@ -9649,6 +9651,20 @@
         "sha256": "57e2aa39d9c71b761cc12efc029d1f4322843d9a59112b383126d1f94c20fcc0"
       },
       "superseded_sources": [
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_publisher_windows.py",
+        "tools/muse_publisher_windows.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-evalplus/review.json",
+        "sha256": "a5c7696121ba2ac1627fb02d2ed2426532bd941876cf7ee6093b4dbd6dc8ba03"
+      },
+      "superseded_sources": [
+        "artifacts/research/2026-12-29/publisher-windows/README.md",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",

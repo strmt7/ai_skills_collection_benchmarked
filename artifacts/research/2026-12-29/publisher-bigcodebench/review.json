@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "d24353df65be7ac7bff3795d8513f972dcbf72d7",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/publisher-bigcodebench/README.md",
+      "sha256": "e2915e36c1d012736b2a3e1670d9f03e6beabd3aabccb5de3a840a070a278a14"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/publisher-bigcodebench/controls.json",
+      "sha256": "2b5aa0b8da05c24c5e836b4b21a6da08fa44bdf2c4d0f95905ed8f5588cb266e"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/publisher-bigcodebench/withhold.json",
+      "sha256": "ecb12c9df5ca13d2e9eb313d76e4f51d8afe9ddf1f5906246ce3599c06987135"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/publisher-windows/README.md",
+      "sha256": "5c87e337fe21ea6afd60439bdf0f769240b75bbfebdfb8e49f1412bf07704842"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "bc17aa9afdefefcbcafcb91192287c679ffc1d8c9e4485a25c93639657fa82fa"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "b4c02e57188567ec6665bb29ff3bca27ab4a449cf31059032314f61da3d69e5e"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "8670c2255a1b56b9272b776ea7fc5ce3785e143e8ca4d17c66990d4ef3ca312d"
+    },
+    {
+      "path": "tests/test_draw_muse_sample.py",
+      "sha256": "7cbfb52296c613ab3ff5271aa7604b67f8cb64c6c032c43e6e96a12b5badf04c"
+    },
+    {
+      "path": "tests/test_muse_publisher_windows.py",
+      "sha256": "13a89a8fa6b0d0f67614d390d88b4e3bbd2ce4493e2123b53331f7d7a9d4a58b"
+    },
+    {
+      "path": "tools/_publisher_bigcodebench.py",
+      "sha256": "0711cdd7d335ee3c8227b23cd185b076b756b1f860644aa0a311f121e321f535"
+    },
+    {
+      "path": "tools/draw_muse_sample.py",
+      "sha256": "3f7e28b02f2a1247b69bb0b020068dbe58ee3f58ca7d898362fbbc243a9aa130"
+    },
+    {
+      "path": "tools/muse_publisher_windows.py",
+      "sha256": "2b5d351195fffe0da76010a8612be893a652d9829ef7cd4daddd4363923d18d8"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {
+    "controls.json": "2b5aa0b8da05c24c5e836b4b21a6da08fa44bdf2c4d0f95905ed8f5588cb266e",
+    "withhold.json": "ecb12c9df5ca13d2e9eb313d76e4f51d8afe9ddf1f5906246ce3599c06987135"
+  },
+  "scope": "Restricted BigCodeBench Complete draw, native controls, bounded capture and offline replay.",
+  "checks": [
+    "Verified the publisher dataset and 15 wheel hashes. Parsed top-level import names from the original Complete prompt plus reference and the test source of each of the 1103 candidates. Recorded 41 syntax warnings. Checked module discovery with importlib.util.find_spec under the pinned isolated Linux image after unpacking the locked wheels. The probe ran no benchmark program. Absent modules affected 427 references or test suites. A separate metadata-only screen retained 224 tasks with no missing top-level modules.",
+    "Found four tasks with duplicate method names, one within the restricted population. Before drawing, held those four and the two earlier EvalPlus controls. Exercised two drawn library problems together with an unscored IFEval pair on Windows Python 3.14.11 and PyArrow 27.0.0. Reference and empty controls passed their positive and negative checks. Synthetic reference and truncated empty replies gave the same decisions. Replayed all eight closed containers, then rejected six altered copies of their evidence. Rechecked machine and human reports without execution.",
+    "Withheld both new controls as well. Verified 221 restricted BigCodeBench candidates and 3052 across all suites. Independently repeated a full restricted draw from the combined holds and checked all 221 assignments against their source, yielding 221 distinct prompts and 1256 declared test methods without executing their programs. Confirmed no model calls or confirmation credit. Distinct test method names do not prove executed test counts.",
+    "714 affected tests passed on Windows Python 3.14.11 and Linux Python 3.11.18 and 3.14.11. Ruff lint, format and Windows Python 3.14 type checks passed across 652 files. Verified the five changed Python files against Python 3.11 through 3.14 on Linux and Windows type targets."
+  ],
+  "test_targets": [
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[report_muse_population.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[report_muse_population.py]",
+    "tests/test_audit_muse_isolation.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[muse_publisher_windows.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[muse_publisher_windows.py]",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_check_ifeval_coverage.py",
+    "tests/test_muse_bigcodebench.py",
+    "tests/test_bigcodebench_order.py",
+    "tests/test_native_benchmark_runtime.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_evalplus_pilot.py",
+    "tests/test_replay_muse_cases.py"
+  ]
+}

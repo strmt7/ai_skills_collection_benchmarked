@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "scope": "bigcodebench_runtime_controls",
+  "grader_sha256": "0e7c54a47dac5ebadd0607fd12cd33cb9f801731a34733e6e8600019a125552d",
+  "model_invocations": 0,
+  "confirmation_tasks": 0,
+  "environment": {
+    "dataset_sha256": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
+    "lock_sha256": "73c256d79b591e557d724e9c325fd66a4da5cc7d2185c963379d006c859ddcf2",
+    "modules_checked": 146,
+    "unavailable_modules": 57,
+    "tasks": {
+      "total": 1103,
+      "missing": 427,
+      "reference_missing": 426,
+      "test_missing": 89,
+      "duplicate_methods": 4,
+      "compatible_metadata": 224,
+      "compatible_with_missing": 0,
+      "compatible_duplicates": 1,
+      "compatible_unambiguous_methods": 1276
+    },
+    "most_frequent_missing_modules": {
+      "sklearn": 152,
+      "scipy": 85,
+      "seaborn": 72,
+      "requests": 39,
+      "nltk": 26,
+      "bs4": 14,
+      "cv2": 10
+    },
+    "duplicate_test_names": [
+      "BigCodeBench/90",
+      "BigCodeBench/392",
+      "BigCodeBench/804",
+      "BigCodeBench/1006"
+    ],
+    "syntax_warnings": 41
+  },
+  "synthetic": {
+    "tasks": [
+      "BigCodeBench/384",
+      "BigCodeBench/956"
+    ],
+    "reference_controls_passed": 2,
+    "empty_controls_rejected": 2,
+    "declared_methods": 20,
+    "reference_replies_passed": 2,
+    "truncated_empty_replies_rejected": 2,
+    "closed_containers": 8,
+    "altered_captures_rejected": 6
+  },
+  "remaining": {
+    "holds_sha256": "805b5bc16aef5eef89ac8621a869cecebcf933ebbe8f378682d82afbdc18b270",
+    "total": 3052,
+    "frame": {
+      "additional_holds": 884,
+      "available": {
+        "bbh": 549,
+        "bigcodebench": 221,
+        "gsm8k": 1315,
+        "humaneval": 127,
+        "ifeval": 499,
+        "mbpp": 341
+      },
+      "frame_sha256": "e5bf059df53e1ec1f1d401d08615f5dd83f3c233a31d2d7b8260c234691641c1",
+      "held_for_review": 194,
+      "ok": true,
+      "scope": "publisher_draw_only",
+      "unicode_version": "16.0.0",
+      "unshared_rows": 4130
+    }
+  }
+}

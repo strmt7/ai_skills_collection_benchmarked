@@ -469,8 +469,12 @@ request** using [the coverage checker](../tools/_confirmation.py).
    grader](../artifacts/research/2026-12-29/publisher-ifeval/README.md) and report language
    detector exceptions alongside the paired prompt results. For Python,
    [reserve the control tasks and pin EvalPlus](../artifacts/research/2026-12-29/publisher-evalplus/README.md).
-   Capture raw and extracted results in isolated containers. Each scorer
-   rechecks all windows, including those assigned to other graders.
+   Capture raw and extracted results in isolated containers. For
+   [BigCodeBench Complete](../artifacts/research/2026-12-29/publisher-bigcodebench/README.md),
+   apply the documented library screen before drawing, qualify every
+   selected reference and empty control before freeze, and report
+   the original module results as a subset. Each scorer rechecks all
+   windows, including those assigned to other graders.
 4. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
    checker. Verify the registration in published history before inference.
    The digest is independent of scores and reporting order.
