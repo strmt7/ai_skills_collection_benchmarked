@@ -139,6 +139,23 @@ def outcomes(report: object, required: set[str]) -> dict[str, bool] | None:
     return observed
 
 
+LIFECYCLE_CHECKS = [
+    "StrictMode cleanup and stale result guard",
+    "key clears previous data",
+    "non-Error rejection preserved",
+    "disable aborts and clears state",
+    "disabled refetch is a no-op",
+    "abort listener refresh takes precedence",
+    "stale rejection leaves successor loading",
+    "unmount aborts active work",
+]
+
+
+def valid_lifecycle(report: object) -> bool:
+    """Require the complete maintained-only qualification, separate from comparative controls."""
+    return isinstance(report, dict) and report.get("passed") is True and report.get("assertions") == LIFECYCLE_CHECKS
+
+
 def valid_process(receipt: object, code: int) -> bool:
     """Check execution and cleanup independently of the recorded digest."""
     return (
@@ -200,7 +217,7 @@ def validate_result(result: dict, bindings: dict[str, str], artifact_root: Path 
             compiler_exit = record.get("typecheck_exit_code")
             expected = {"compile": compiler_exit, "controls": 0}
             if arm == "maintained":
-                expected["strict-options"] = 0
+                expected.update({"strict-options": 0, "lifecycle": 0})
             if (
                 type(compiler_exit) is not int
                 or not isinstance(receipts, dict)
@@ -211,7 +228,7 @@ def validate_result(result: dict, bindings: dict[str, str], artifact_root: Path 
     lifecycle = artifact_root / "native/lifecycle.json"
     if not lifecycle.is_file() or digest(lifecycle) != result.get("lifecycle_sha256"):
         errors.append("Lifecycle qualification missing or changed")
-    elif json.loads(lifecycle.read_text(encoding="utf-8")).get("passed") is not True:
+    elif not valid_lifecycle(json.loads(lifecycle.read_text(encoding="utf-8"))):
         errors.append("Lifecycle qualification failed")
     return errors
 

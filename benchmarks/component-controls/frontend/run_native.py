@@ -143,7 +143,7 @@ def main(argv: list[str] | None = None) -> int:
         "lifecycle",
         [str(node), str(prepare.HERE / "lifecycle.mjs"), str(dependency), str(workspace / "compiled/maintained.mjs")],
     )
-    if code or json.loads((output / "lifecycle.stdout.log").read_text(encoding="utf-8")).get("passed") is not True:
+    if code or not prepare.valid_lifecycle(json.loads((output / "lifecycle.stdout.log").read_text(encoding="utf-8"))):
         errors.append("Maintained lifecycle qualification failed")
     report = {
         "measurement_kind": "component_contract_controls",

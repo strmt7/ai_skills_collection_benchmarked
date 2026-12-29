@@ -56,6 +56,29 @@ try {
   await act(async () => active.resolve('late disabled'));
   assert.equal(value.data, null);
   await render('c');
+  // Abort listeners run synchronously. A refresh from a listener is newer
+  // than the refresh that triggered the abort, even if neither has settled.
+  const interrupted = requests.at(-1);
+  const started = requests.length;
+  let nested;
+  interrupted.signal.addEventListener('abort', () => { nested = value.refetch(); }, { once: true });
+  let outer;
+  await act(async () => { outer = value.refetch(); });
+  assert.ok(nested, 'cancellation did not trigger the nested refresh');
+  assert.equal(requests.length, started + 1, 'superseded refresh started after its successor');
+  const winner = requests.at(-1);
+  assert.equal(winner.signal.aborted, false);
+  await act(async () => interrupted.reject(new Error('late rejection')));
+  assert.equal(value.loading, true);
+  assert.equal(value.error, null);
+  await act(async () => {
+    winner.resolve('newest');
+    await Promise.all([nested, outer]);
+  });
+  assert.equal(value.data, 'newest');
+  assert.equal(value.loading, false);
+
+  await render('d');
   const last = requests.at(-1);
   await act(async () => root.unmount());
   assert.equal(last.signal.aborted, true);
@@ -63,7 +86,8 @@ try {
   console.log(JSON.stringify({ passed: true, assertions: [
     'StrictMode cleanup and stale result guard', 'key clears previous data',
     'non-Error rejection preserved', 'disable aborts and clears state',
-    'disabled refetch is a no-op', 'unmount aborts active work',
+    'disabled refetch is a no-op', 'abort listener refresh takes precedence',
+    'stale rejection leaves successor loading', 'unmount aborts active work',
   ] }));
 } finally {
   // Repeated unmount is harmless; preserve cleanup even after an assertion fails.

@@ -20,6 +20,14 @@ already passes in all three arms. The maintained hook also passed the separate
 [`lifecycle.mjs`](lifecycle.mjs) qualification, including real development
 StrictMode, cancellation, non-Error rejection, disabled refresh and unmount.
 
+The separate lifecycle check also starts a refresh **inside an abort
+listener**. The [DOM abort steps](https://dom.spec.whatwg.org/#abortsignal-signal-abort)
+can run that listener before the interrupted caller returns. Only the
+newest request may start work or publish a result. A late rejection
+must leave the successor loading. The validator checks the complete
+assertion list and the lifecycle process exit and cleanup receipt.
+These checks do not change the eight comparative contracts.
+
 [`result.json`](result.json) binds exact inputs, native output, compiler logs and
 process exit receipts. `native/` preserves failed checks, not just passes.
 The maintained module must also compile with `exactOptionalPropertyTypes`

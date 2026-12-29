@@ -353,16 +353,6 @@
       ]
     },
     {
-      "id": "detached-frontend-guide-revisions",
-      "review": {
-        "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
-        "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
-      },
-      "sources": [
-        "included/improved/skills/frontend-patterns-current/SKILL.md"
-      ]
-    },
-    {
       "id": "setup-node-action-pins",
       "review": {
         "path": "artifacts/research/2026-12-02/setup-node-action/review.json",
@@ -5742,21 +5732,14 @@
       "sources": [
         "artifacts/research/2026-12-28/boundary-procedures/README.md",
         "artifacts/research/2026-12-28/boundary-procedures/requests.mjs",
-        "benchmarks/component-controls/frontend/README.md",
-        "benchmarks/component-controls/frontend/native/maintained-process.json",
-        "benchmarks/component-controls/frontend/prepare.py",
-        "benchmarks/component-controls/frontend/result.json",
-        "benchmarks/component-controls/frontend/run_native.py",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-coding-standards-skill-md.json",
-        "data/improvement_ledger_reviews/trailofbits-skills-plugins-claude-in-chrome-troubleshooting-skills-claude-in-chrome-troubleshooting-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-ai-regression-testing-skill-md.json",
         "included/improved/skills/coding-standards-current/SKILL.md",
         "included/improved/skills/coding-standards-current/references/actions.json",
         "included/improved/skills/coding-standards-current/references/contracts.ts",
         "included/improved/skills/paired-api-regression/SKILL.md",
         "included/improved/skills/paired-api-regression/examples/paired.test.mjs",
-        "included/improved/skills/paired-api-regression/references/actions.json",
-        "tests/test_frontend_control_evidence.py"
+        "included/improved/skills/paired-api-regression/references/actions.json"
       ]
     },
     {
@@ -6063,14 +6046,11 @@
       },
       "sources": [
         "artifacts/research/2026-12-29/turbopack-cache/observations.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md.json",
-        "docs/installation.md",
         "included/improved/skills/nextjs-turbopack-cache/NOTICE.md",
         "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
         "included/improved/skills/nextjs-turbopack-cache/references/actions.json",
-        "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md",
-        "tests/test_installed_search.py"
+        "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md"
       ]
     },
     {
@@ -6218,7 +6198,32 @@
         "tools/muse_publisher_windows.py",
         "tools/report_development_plan.py"
       ]
+    },
+    {
+      "id": "react-refresh-ownership",
+      "review": {
+        "path": "artifacts/research/2026-12-29/react-refresh-ownership/review.json",
+        "sha256": "be3171ea227e6282a3314b3e718e381d9b53aa5e11ce56fed0102861e52f109c"
+      },
+      "sources": [
+        "benchmarks/component-controls/frontend/README.md",
+        "benchmarks/component-controls/frontend/lifecycle.mjs",
+        "benchmarks/component-controls/frontend/native/lifecycle.json",
+        "benchmarks/component-controls/frontend/native/maintained-process.json",
+        "benchmarks/component-controls/frontend/prepare.py",
+        "benchmarks/component-controls/frontend/result.json",
+        "benchmarks/component-controls/frontend/run_native.py",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-claude-in-chrome-troubleshooting-skills-claude-in-chrome-troubleshooting-skill-md.json",
+        "docs/installation.md",
+        "included/improved/skills/frontend-patterns-current/SKILL.md",
+        "included/improved/skills/frontend-patterns-current/references/actions.json",
+        "included/improved/skills/frontend-patterns-current/references/request.ts",
+        "tests/test_frontend_control_evidence.py",
+        "tests/test_installed_search.py"
+      ]
     }
   ],
-  "history_sha256": "f699b328b1466a75c34e9bc207d983dde3ea33c50e5957888f834686b471e2f1"
+  "history_sha256": "2e952b8adb5124c6858e06ca181d25648e81e2bfdab3f8efbc2d2c9bd906bec8"
 }

@@ -2498,6 +2498,7 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "included/improved/skills/coding-standards-current/SKILL.md",
+        "included/improved/skills/frontend-patterns-current/SKILL.md",
         "included/improved/skills/nextjs-turbopack-cache/SKILL.md"
       ]
     },
@@ -9340,8 +9341,15 @@
         "sha256": "d3d4743a43723fcf8ade76516c81073282f70308a58aa0a7b0203d3594ab0b72"
       },
       "superseded_sources": [
+        "benchmarks/component-controls/frontend/README.md",
+        "benchmarks/component-controls/frontend/native/maintained-process.json",
+        "benchmarks/component-controls/frontend/prepare.py",
+        "benchmarks/component-controls/frontend/result.json",
+        "benchmarks/component-controls/frontend/run_native.py",
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/trailofbits-skills-plugins-claude-in-chrome-troubleshooting-skills-claude-in-chrome-troubleshooting-skill-md.json",
         "docs/installation.md",
+        "tests/test_frontend_control_evidence.py",
         "tests/test_installed_search.py"
       ]
     },
@@ -9626,7 +9634,10 @@
         "sha256": "0dbc779c30b0664155b6ea2ec74c0f357ec7a876fdb0bb50dc1431409adf6517"
       },
       "superseded_sources": [
-        "docs/development-status.md"
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "tests/test_installed_search.py"
       ]
     },
     {

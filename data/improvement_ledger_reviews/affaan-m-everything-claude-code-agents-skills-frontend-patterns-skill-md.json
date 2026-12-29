@@ -33,11 +33,15 @@
       "evidence": [
         {
           "path": "included/improved/skills/frontend-patterns-current/SKILL.md",
-          "sha256": "9b3e16c2c2ebdba28103f870468161602946979e13fe87494a69bb6a2b877d34"
+          "sha256": "fc34b163b8e919bc457f5a1f3c39e5e9ef6cc48856196956aeb8e564751244bb"
         },
         {
           "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
           "sha256": "8e20076f01ed8c524d15ed0255012835e6a23a1a6f635fd9bcd14ab38fefe844"
+        },
+        {
+          "path": "benchmarks/component-controls/frontend/result.json",
+          "sha256": "147f695ef18f36476885a5c125b6ac3ff9c1875bfe58d65e9de81eb15a96d9ed"
         }
       ],
       "status": "in_progress"

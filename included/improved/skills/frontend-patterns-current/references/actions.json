@@ -1,0 +1,74 @@
+{
+  "$topics": [
+    "useeffect",
+    "reactjs",
+    "reactdom",
+    "strictmode",
+    [
+      "react",
+      "state"
+    ],
+    [
+      "react",
+      "component"
+    ],
+    [
+      "react",
+      "request"
+    ],
+    [
+      "react",
+      "fetch"
+    ],
+    [
+      "react",
+      "hook"
+    ],
+    [
+      "react",
+      "hooks"
+    ],
+    [
+      "react",
+      "render"
+    ],
+    [
+      "react",
+      "focus"
+    ],
+    [
+      "react",
+      "keyboard"
+    ],
+    [
+      "react",
+      "accessibility"
+    ],
+    [
+      "react",
+      "refresh"
+    ],
+    [
+      "react",
+      "effects"
+    ]
+  ],
+  "trace-ui": [
+    "read-code"
+  ],
+  "change-ui": [
+    "read-code",
+    "read-tests",
+    "edit-code"
+  ],
+  "test-ui": [
+    "read-code",
+    "read-tests",
+    "write-tests"
+  ],
+  "verify-ui": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

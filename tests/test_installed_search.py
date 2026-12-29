@@ -1047,3 +1047,27 @@ def test_versioned_lookup_requires_topic_and_explicit_test_execution(tmp_path, l
     assert result["decision"] == ("candidate" if expected else "no_topic")
     assert [label for match in result["matches"] for label in match["procedures"]] == expected
     assert first_result(tmp_path, text, recommend=True)["decision"] == "unavailable"
+
+
+@pytest.mark.parametrize(
+    ("text", "actions", "decision", "procedures"),
+    [
+        ("alpha useEffect cleanup", ["read-prompt"], "unavailable", []),
+        ("alpha component requests", ["read-code"], "no_topic", []),
+        ("alpha React keyboard focus", ["read-code"], "candidate", ["trace-ui"]),
+        ("alpha React refresh", ["read-code", "run-tests"], "candidate", ["trace-ui"]),
+        ("alpha React hooks", ["read-code", "read-tests", "edit-code"], "candidate", ["change-ui", "trace-ui"]),
+        ("alpha StrictMode", ["read-code", "read-tests", "write-tests"], "candidate", ["test-ui", "trace-ui"]),
+        ("alpha React fetch", ["read-code", "read-tests", "run-tests"], "candidate", ["trace-ui", "verify-ui"]),
+    ],
+)
+def test_react_procedures_respect_scope_and_available_actions(tmp_path, library, text, actions, decision, procedures):
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills/frontend-patterns-current"
+    rules = json.loads((root / "references/actions.json").read_bytes())
+    declare_actions(tmp_path, library, "alpha", rules)
+    save(tmp_path, library)
+    result = lookup.search(tmp_path, text, exact=False, limit=1, can=actions, recommend=True)
+    assert result["decision"] == decision
+    assert [label for match in result["matches"] for label in match["procedures"]] == procedures
+    guide = (root / "SKILL.md").read_text(encoding="utf-8")
+    assert all(f"`{label}`" in guide for label in procedures)

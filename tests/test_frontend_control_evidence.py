@@ -178,6 +178,36 @@ def test_audit_cannot_silently_change(evidence):
     assert validate(result, bindings, root)
 
 
+@pytest.mark.parametrize("fault", ["absent", "missing", "extra", "duplicated", "renamed", "untyped", "cleanup"])
+def test_lifecycle_needs_every_check_and_a_completed_process(evidence, fault):
+    validate, result, bindings, root = evidence
+    if fault == "cleanup":
+        path = root / "native/maintained-process.json"
+        receipts = json.loads(path.read_bytes())
+        receipts["lifecycle"]["active_processes_after_cleanup"] = 1
+        path.write_bytes(json.dumps(receipts).encode())
+        result["arms"]["maintained"]["process_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    else:
+        path = root / "native/lifecycle.json"
+        observed = json.loads(path.read_bytes())
+        labels = observed["assertions"]
+        if fault == "absent":
+            del observed["assertions"]
+        elif fault == "missing":
+            labels.pop()
+        elif fault == "extra":
+            labels.append("unknown")
+        elif fault == "duplicated":
+            labels[-1] = labels[0]
+        elif fault == "renamed":
+            labels[0] = "unknown"
+        else:
+            observed["passed"] = 1
+        path.write_bytes(json.dumps(observed).encode())
+        result["lifecycle_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    assert validate(result, bindings, root)
+
+
 def test_workspace_requires_both_dependency_inputs(tmp_path):
     main = runpy.run_path(str(METHOD / "prepare.py"))["main"]
     shutil.copyfile(METHOD / "package-lock.json", tmp_path / "package-lock.json")

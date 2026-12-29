@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "c66810aee213894deaf7c290264630fb3279e179",
+  "source_records": [
+    {
+      "path": "benchmarks/component-controls/frontend/README.md",
+      "sha256": "604fcae1d37ca7c596caa6814a70213faf122b76b059c760fb8239f1e963eaae"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/lifecycle.mjs",
+      "sha256": "8bf01a7c00d49835366c2b2ec9163a1bb1008a703fad1b02a8abdbc7f4a1b40a"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/native/lifecycle.json",
+      "sha256": "f2c936b99a409e716e0d0523900c65352d395e826fde5a4643d182a0a4b68e92"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/native/maintained-process.json",
+      "sha256": "a92452ec1e3897e25a911c1219a835d9182b2c4d16579361a1f8f43ba5b02193"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/prepare.py",
+      "sha256": "fd6f2348e11d41ab6c09df87c5c3fc276c313039e03ab9bbe8e7b0c06a71e8ce"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/result.json",
+      "sha256": "147f695ef18f36476885a5c125b6ac3ff9c1875bfe58d65e9de81eb15a96d9ed"
+    },
+    {
+      "path": "benchmarks/component-controls/frontend/run_native.py",
+      "sha256": "7f894840ce9cab20088513491f16ce0853b66ba13f9a8e7ffbdc5cf2d5dfdc35"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "ef4330f201fc3e5f1d052037d4d27b454bad62264336adbb3ed602e275598ed7"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md.json",
+      "sha256": "8ce2e504e0116dd47dd202768d5353c32cb803a151229c00e7262fb39caeeace"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/trailofbits-skills-plugins-claude-in-chrome-troubleshooting-skills-claude-in-chrome-troubleshooting-skill-md.json",
+      "sha256": "de06f327f9ef75612aaff5b8fa998fa8f55d1e49399f16d5ca2a5f5cbc3582b8"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "aed1d608536492b099b5087593e151ef162ee446ade6397d44a52c48d5aef6bb"
+    },
+    {
+      "path": "included/improved/skills/frontend-patterns-current/SKILL.md",
+      "sha256": "fc34b163b8e919bc457f5a1f3c39e5e9ef6cc48856196956aeb8e564751244bb"
+    },
+    {
+      "path": "included/improved/skills/frontend-patterns-current/references/actions.json",
+      "sha256": "6dd6fcb377d50a8cea211105b92c919c9fe63cb93cab65f33247e41dfe9fab9d"
+    },
+    {
+      "path": "included/improved/skills/frontend-patterns-current/references/request.ts",
+      "sha256": "185c60113001f61b30862d0a8bd70f1066d023f28106dcfb3fe45d55a54f407a"
+    },
+    {
+      "path": "tests/test_frontend_control_evidence.py",
+      "sha256": "c18ca88526eee56b46551a4143a2a0925fdebf566a2335e7e9a1e1b3ac36f5e7"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "82da966b3005ac91d81e9df49f67379c3fd0029aa9906b3c391f9313c883e062"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Maintained React component lifecycle and permission-aware library lookup. No model or real browser qualification.",
+  "checks": [
+    "Reproduced two fetch starts instead of one during reentrant refresh in the parent example. The abort listener started newer work before its caller reclaimed ownership. In the revised hook, each controller claims ownership before cancelling the previous request and verifies it again before invoking the fetcher.",
+    "Installed the recorded lock on Windows x64 with scripts disabled. Verified the Node executable against its official SHA-256, checked the dependency tree and matched the retained audit. Replayed all three arms. The eight comparative outcomes per arm and compiler logs remained byte-identical. The maintained example passed the additional strict compiler options and all eight separate lifecycle checks. All nine owned process trees closed with zero active children.",
+    "Tested isolated copies of the compiled module. The lifecycle assertions caught six independent defects in cancellation order, the post-cancellation ownership check, successful completion, rejection, final cleanup and unmount. Checked rejection of altered assertion lists and bad process cleanup even after rehashing the captures.",
+    "Verified every output digest for direct, inline and library layouts of 130 portable maintained guides. Rechecked the library after documentation edits. Only ten revision-linked files changed within its payload and the search documents matched. The documented read-only command returned trace-ui. Compared all 512 action subsets with the previous library. The other guides retained identical eligibility.",
+    "Replayed the exploration and confirmation panels from the 2026-12-26 retrieval-tradeoffs study against both installed libraries using read-code and read-tests. Used the original 4096 training requests per panel with the task ranker and recommendation rules. Candidate counts went from 91 to 143 and 96 to 151. Across both panels, 104 requests newly returned the React guide, seven newly returned other guides, four stopped returning a guide and one switched between other guides. The external labels describe a different catalog. No relevance, task success or benefit is inferred.",
+    "Windows Python 3.14 passed 1033 tests. Each Linux run on Python 3.11 and 3.14 passed 1029. Five POSIX checks skipped on Windows and nine Windows checks skipped on Linux. All ran on the applicable platform. Ruff and Windows Python 3.14 type checks passed across the 652-file project scope. Verified compilation, formatting, lint and Linux and Windows type targets for Python 3.11 through 3.14 on the four edited Python files."
+  ],
+  "test_targets": [
+    "tests/test_frontend_control_evidence.py",
+    "tests/test_frontend_ownership.py",
+    "tests/test_installed_search.py",
+    "tests/test_improved_skills.py",
+    "tests/test_improvement_ledger.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_package_search.py",
+    "tests/test_package_library.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_skills.py",
+    "tests/test_package_activation.py",
+    "tests/test_development_plan_report.py"
+  ]
+}

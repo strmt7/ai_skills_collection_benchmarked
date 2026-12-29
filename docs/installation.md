@@ -435,6 +435,18 @@ before relying on the recommendation. A test author may be able to supply a
 regression test without running it. Only report execution when observed.
 These flags neither inspect your host nor grant access.
 
+For a React request race, start with code access alone.
+
+```sh
+python -I -B library/find --task "Trace a stale React fetch response after a newer refresh" --can read-code --recommend
+```
+
+The [React guide](../included/improved/skills/frontend-patterns-current/SKILL.md)
+offers `trace-ui` to follow the request through the next render. With
+`read-tests`, add `edit-code` to change the component, `write-tests` to
+add a regression case or `run-tests` to run existing checks. Choose only
+the actions available for your task.
+
 If the request supplies a Python function description without a checkout, try
 
 ```sh
