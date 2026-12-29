@@ -1,0 +1,69 @@
+{
+  "$topics": [
+    [
+      "c++",
+      "make"
+    ],
+    [
+      "c++",
+      "makefile"
+    ],
+    [
+      "c++",
+      "makefiles"
+    ],
+    [
+      "cpp",
+      "make"
+    ],
+    [
+      "cpp",
+      "makefile"
+    ],
+    [
+      "cpp",
+      "makefiles"
+    ],
+    [
+      "g++",
+      "make"
+    ],
+    [
+      "g++",
+      "makefile"
+    ],
+    [
+      "g++",
+      "makefiles"
+    ],
+    [
+      "cxxflags",
+      "make"
+    ],
+    [
+      "cxxflags",
+      "makefile"
+    ],
+    [
+      "cxxflags",
+      "makefiles"
+    ]
+  ],
+  "draft-rules": [
+    "read-prompt"
+  ],
+  "trace-build": [
+    "read-code",
+    "read-tests"
+  ],
+  "edit-build": [
+    "read-code",
+    "read-tests",
+    "edit-code"
+  ],
+  "verify-build": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

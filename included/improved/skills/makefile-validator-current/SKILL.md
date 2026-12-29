@@ -11,6 +11,21 @@ goal and expected output. Preserve the project's variable overrides, included
 files and shell. A successful default goal says little about a named target.
 Distinguish a missing tool from a broken recipe.
 
+## Choose a procedure
+
+- **Review a snippet** (`review-rules`). From the supplied text, list
+  what should rebuild after one input changes. Name any missing rule
+  or caller details needed to confirm that prediction. Do not run Make.
+- **Trace a target** (`inspect-graph`). Read the actual invocation,
+  includes, recipes and tests. Identify each producer, consumer and
+  output path. Check which assumptions the tests exercise.
+- **Write a regression** (`test-rebuild`). Read code and tests. Add a
+  case that fails on stale output even when Make returns success.
+  Keep the original build rules unchanged and report the case as unrun.
+- **Verify the graph** (`verify-rebuild`). Inspect the code and tests
+  first. Run authorized isolated checks only, observe the outputs and
+  record what failed before making any claim about a repair.
+
 ## Read the graph before executing it
 
 - Trace one wrong artifact back to every file its recipe reads, including
@@ -39,11 +54,20 @@ without cleaning, using the same options. For a real file goal, GNU Make
 A phony goal with a recipe may always require work.
 
 Change one input and verify both the new result and an unrelated output
-that should remain untouched. Establish strict timestamp ordering on
-coarse filesystems. Repeat with a shared input and a deleted output.
+that should remain untouched. For clock skew warnings, compare the exact
+modification times of the target and each prerequisite before blaming
+the rule. Establish strict timestamp ordering on coarse filesystems.
+Repeat with a shared input and a deleted output.
 Force a failure after writing starts and retry without cleaning. Check
 whether consumers see a partial result. `.DELETE_ON_ERROR` can remove a
 changed failed target but cannot restore its previous bytes.
+
+For compiler-generated dependencies, compare the rule's target to the
+object the linker actually consumes. A dependency on the staging path
+does nothing for the published object. Remove or empty one dependency
+file, edit a header and check for a recompile. Try a compiler that
+reports success without writing an object. A stale object can keep the
+link successful while the binary still behaves as before.
 
 Check the type of the output as well as its timestamp. Replace a target
 file with a directory containing a marker. Try a newer directory and an

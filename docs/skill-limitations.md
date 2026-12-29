@@ -178,6 +178,9 @@ Some reviewed instructions have known limitations:
   preserves the link contract and uses actual project tests. Its optional
   scaffold supports flat `.cpp`/`.cc`/`.cxx` sources; Windows qualification covers
   file generation, while Linux controls exercise compilation and rebuilding.
+  The scaffold requires `mv -T` for exact output paths. It checks for a
+  fresh object and a dependency rule naming the final object. It cannot
+  detect every omitted header or validate arbitrary compiler output.
   [Source removal and restoration](../artifacts/research/2026-12-18/makefile-membership/README.md)
   trigger a relink even when no remaining input is newer. The scaffold
   [tracks compiler and linker options](../artifacts/research/2026-12-18/makefile-flags/README.md)

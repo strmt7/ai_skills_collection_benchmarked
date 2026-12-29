@@ -54,8 +54,11 @@ preserves its original findings. Development uses one worker on `main`.
    added a fifth prompt-only option. The [Bash generator](../included/improved/skills/bash-script-generator-current/SKILL.md)
    and [shell validator](../included/improved/skills/bash-script-validator-current/SKILL.md)
    separate drafting and snippet review from code inspection, edits and
-   execution. Of 130 installed guides, 23 declare procedures and 107
-   still need review. Check availability separately from relevance before
+   execution. The [C++ build guide](../included/improved/skills/makefile-generator-cpp/SKILL.md)
+   and [Makefile validator](../included/improved/skills/makefile-validator-current/SKILL.md)
+   now distinguish a rule review from a verified rebuild. Of 130
+   installed guides, 25 declare procedures and 105 still need review.
+   Check availability separately from relevance before
    enabling more procedures. Keep text reviews separate from runtime results.
    The [SkillRet overlap](../artifacts/research/2026-12-28/skillret-transfer/README.md)
    covers only five original guide texts. It supplies no direct labels

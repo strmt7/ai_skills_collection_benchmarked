@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "40067cb10175be00a3cdecf48407ab5ec17dab68",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "92dacbe622ad50cc532b2eba49954679589a320600da1dab07d90a7525e677b5"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md.json",
+      "sha256": "58f010779b65f0c2b8b67d3934ffe920289673b988926782584fe9e2a384f8f2"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
+      "sha256": "fb210e46478bf32dc8fd959f43a47dae6345e6b46ab613d5c5466cba53af5659"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "eeed663c69e67e76a8e8fd472d0afbcb34405725c7f6675f9a880d4f391d2805"
+    },
+    {
+      "path": "docs/skill-limitations.md",
+      "sha256": "079ec0ac047d67c9c8922e2527ba6a69a7bbd050046aa0ba553f8e8895f1b2f7"
+    },
+    {
+      "path": "included/improved/skills/makefile-generator-cpp/SKILL.md",
+      "sha256": "d87d7ed6710c5755c239414f74199b60a7a58ef4f616a448c42e28db67eb9216"
+    },
+    {
+      "path": "included/improved/skills/makefile-generator-cpp/references/actions.json",
+      "sha256": "968e6c4a1a1b5bf833bd0d189f673fb276f44c9d454e39c3573ebb32e2d513df"
+    },
+    {
+      "path": "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
+      "sha256": "112ecfe31ea1a78d04b67c1358ab25748a4b12f39d8ec79fc9d40202c936c9a5"
+    },
+    {
+      "path": "included/improved/skills/makefile-generator-cpp/test_generator.py",
+      "sha256": "596b1b1908592e3dc8d95b3fb3188bc9fcf0a04134c1a13a573186950daf2106"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/SKILL.md",
+      "sha256": "f5dbbc5ff614dd18974eb63e5e6a0147e0f5b97efd2b6a20476be163f1c5d80b"
+    },
+    {
+      "path": "included/improved/skills/makefile-validator-current/references/actions.json",
+      "sha256": "dcd9c830483fa3df00c1108f6a9e6bfbcd475b276a9214b79124a75677a01a82"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "8df7ad02a2ed32155b3da1f02a7a1865a74c864403157c75b2aef1e0fe31db00"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Maintained GNU Make C++ executable scaffold and Makefile review guide. Build controls used a private Linux workspace and a single Make invocation at a time. No model outcomes or upstream package qualification.",
+  "checks": [
+    "Verified the earlier maintained archive. In the previous scaffold a syntax-only compile left the old object in use. The build succeeded and the program still returned 7 instead of 19. An empty dependency file hid a changed header and a directory passed as an executable. Five regression assertions failed on the earlier template.",
+    "Ran 20 generator checks and three validator examples. Missing or empty outputs, a wrong dependency target, partial compiler failure and output directories prevented successful publication. After a syntax-only attempt, old output bytes survived and make -q still requested a build. A real retry produced 19. Empty or misdirected dependency files triggered recompilation. This checks the target name, not completeness of every dependency.",
+    "Built 25 translation units under GNU Make 4.3 with two jobs and GCC 13.3. Changing a transitive header recompiled eight units and changed the program result from 40 to 56. Damaging two dependency files rebuilt two units. Removing one object rebuilt one. After a failed syntax-only build, a retry recompiled just the two affected units. Checked the executable, compiler trace, freshness query and repeat build at each step.",
+    "Clock skew left a source newer than its freshly built object in a repeated test. GNU Make correctly requested work. Configuration checks now order timestamps after exercising the executable. A separate 160-cycle trial passed with controlled ordering. The multi-file trial retained actual timestamps of newly built outputs.",
+    "Verified direct, inline and library installations with all 130 portable guides. Checked both new procedure sets and unchanged eligibility of the 128 other guides for each of 512 action combinations. Of 25 declared guides, 24 allow automatic selection with every action enabled.",
+    "Of eight local Make requests previously unavailable, three produced a draft procedure and five a review. One C++ build request received a review where a draft would be more appropriate. Eight other requests retained their recommendations or abstentions. These checks do not measure relevance.",
+    "Replayed both SkillRet training panels from the 26 December retrieval study on each installation. The same 8192 requests under each access setting yielded seven validator offers and no generator offers. With code and test access one coding standards offer disappeared. The panel labels cannot establish accuracy for these maintained guides.",
+    "Windows Python 3.14 passed 1024 affected tests. The five skipped POSIX checks ran on Linux, where Python 3.11 and 3.14 each passed 1029. Lint, formatting and project type checks passed across tools and tests. The two changed Python files passed compilation and type checks for Python 3.11 through 3.14 targeting Windows and Linux."
+  ],
+  "test_targets": [
+    "tests/test_installed_search.py",
+    "tests/test_improved_skills.py",
+    "tests/test_improvement_ledger.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_package_search.py",
+    "tests/test_package_library.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_skills.py",
+    "tests/test_package_activation.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_makefile_cpp_overlay.py",
+    "tests/test_makefile_generator_repair.py",
+    "tests/test_makefile_go_repair.py",
+    "tests/test_makefile_parallelism.py",
+    "tests/test_makefile_project_wrapper_repair.py",
+    "tests/test_muse_lookup.py"
+  ],
+  "native_targets": [
+    "MakeExample",
+    "makefile-generator-cpp/test_generator.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html",
+      "native_result_sha256": "102caab3bbc23f1ca389466cde4819fee402d2644e9084cfab40832bc05ce8c1"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://man7.org/linux/man-pages/man1/make.1.html",
+      "native_result_sha256": "d8f192cbf399743766475e6122f57c508c4b64311f2f37a5bc63097d766236a0"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://man7.org/linux/man-pages/man1/mv.1.html",
+      "native_result_sha256": "dd7d1f5356ecb4f053015e8d1dc7907e84706f18b5b3d55fa5138b13bec9e65e"
+    }
+  ],
+  "prior_archive_sha256": "f9dc11a8aa444dfab70514382f7d67d375fd00b789f46043735f009f56051583",
+  "external_replay": [
+    {
+      "panel": 0,
+      "actions": [
+        "read-prompt"
+      ],
+      "queries": 4096,
+      "previous": 65,
+      "current": 70,
+      "generator": 0,
+      "validator": 2,
+      "dropped": 0,
+      "new_other": 3,
+      "switches": 0,
+      "decisions_sha256": "54a45bb08a15e7a0de7178f1ca650944cc2c6002f120e2a06b522a2e0dbd41fc"
+    },
+    {
+      "panel": 0,
+      "actions": [
+        "read-code",
+        "read-tests"
+      ],
+      "queries": 4096,
+      "previous": 178,
+      "current": 184,
+      "generator": 0,
+      "validator": 2,
+      "dropped": 1,
+      "new_other": 5,
+      "switches": 0,
+      "decisions_sha256": "d7217aad5c9df660deeff8cf7372726751f42be89645c893774b777cd4d13871"
+    },
+    {
+      "panel": 1,
+      "actions": [
+        "read-prompt"
+      ],
+      "queries": 4096,
+      "previous": 56,
+      "current": 62,
+      "generator": 0,
+      "validator": 5,
+      "dropped": 0,
+      "new_other": 1,
+      "switches": 0,
+      "decisions_sha256": "3426b15dbc72f5d4d447dd02898fa4199775f6ee963437cbaa1715b5bfc57731"
+    },
+    {
+      "panel": 1,
+      "actions": [
+        "read-code",
+        "read-tests"
+      ],
+      "queries": 4096,
+      "previous": 179,
+      "current": 186,
+      "generator": 0,
+      "validator": 5,
+      "dropped": 0,
+      "new_other": 2,
+      "switches": 0,
+      "decisions_sha256": "4c383acf6420306ec9a7e071f47a680d929abe6ffd801b6887e0c5ec2cdbdcbd"
+    }
+  ]
+}

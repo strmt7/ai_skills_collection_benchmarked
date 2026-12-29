@@ -153,6 +153,64 @@
         }
       },
       "status": "in_progress"
+    },
+    "revision": {
+      "evidence": [
+        {
+          "path": "included/repaired/skills/by-category/coding-refactoring-repository-automation/latest-release-devops/makefile-generator-c/repair.json",
+          "sha256": "69a5ff2b1837ccec30c25a3185526aeb3297d48a4778aba1e618f081cfc85bd0"
+        },
+        {
+          "path": "included/repaired/skills/by-category/coding-refactoring-repository-automation/latest-release-devops/makefile-parallelism/repair.json",
+          "scope": "Synthetic GNU Make target-ordering controls only; no agent efficacy result.",
+          "sha256": "213c32250682280417b4130f1329ddad563bd58326321f39dd2bd67b060bc514"
+        },
+        {
+          "path": "artifacts/research/2026-11-13/makefile-cpp/review.json",
+          "scope": "Independent C++ component controls and maintained overlay only; no whole-skill completion or model-efficacy result.",
+          "sha256": "df1db4d4b9e86347a8e20d615146036956b17cbf4cb3dd81e2eed63423100cf3"
+        },
+        {
+          "path": "artifacts/research/2026-11-13/makefile-optimization/review.json",
+          "scope": "Complete optimization guide read and eight source-grounded mechanism controls; no complete package qualification or model efficacy.",
+          "sha256": "8652d340315d1e10c6e09b27ad7d92c208c3fa1193648e070baba3b79fdee8ae"
+        },
+        {
+          "path": "artifacts/research/2026-11-13/makefile-guide-contracts/review.json",
+          "scope": "Five nonsecurity resource dispositions and 18 native correctness controls; no whole-package qualification or model efficacy.",
+          "sha256": "e44519ecd41581480871aa836c8fcdb4400a0b8753237fc60447027b41c5f869"
+        },
+        {
+          "path": "included/repaired/skills/by-category/coding-refactoring-repository-automation/latest-release-devops/makefile-generator-go/repair.json",
+          "scope": "Maintained Go instruction repair preserving exact canonical source provenance; native component evidence only.",
+          "sha256": "236e3f7846780f7e9ed5f2aa0fa179d56b6cc71a5065aeaeebfde341d97c609c"
+        },
+        {
+          "path": "included/repaired/skills/by-category/coding-refactoring-repository-automation/latest-release-devops/makefile-generator-project-wrappers/repair.json",
+          "scope": "Maintained Python/Java/generic instruction repair preserving original source text; component evidence only.",
+          "sha256": "01c8a3002f39a2f3b7813d78f75ee01c22800183aa78735308ae183c51a2a4f0"
+        },
+        {
+          "path": "included/improved/skills/makefile-generator-cpp/SKILL.md",
+          "sha256": "d87d7ed6710c5755c239414f74199b60a7a58ef4f616a448c42e28db67eb9216"
+        },
+        {
+          "path": "included/improved/skills/makefile-generator-cpp/references/actions.json",
+          "sha256": "968e6c4a1a1b5bf833bd0d189f673fb276f44c9d454e39c3573ebb32e2d513df"
+        },
+        {
+          "path": "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
+          "sha256": "112ecfe31ea1a78d04b67c1358ab25748a4b12f39d8ec79fc9d40202c936c9a5"
+        },
+        {
+          "path": "included/improved/skills/makefile-generator-cpp/test_generator.py",
+          "sha256": "596b1b1908592e3dc8d95b3fb3188bc9fcf0a04134c1a13a573186950daf2106"
+        }
+      ],
+      "status": "in_progress",
+      "open_work": [
+        "Verify the C++ changes on independent projects and supported environments. Keep other generator branches under their separate reviews."
+      ]
     }
   },
   "schema_version": 1,

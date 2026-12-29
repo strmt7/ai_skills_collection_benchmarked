@@ -1,0 +1,43 @@
+{
+  "$topics": [
+    "makefile",
+    "makefiles",
+    [
+      "gnu",
+      "make"
+    ],
+    [
+      "make",
+      "prerequisite"
+    ],
+    [
+      "make",
+      "prerequisites"
+    ],
+    [
+      "make",
+      "recipe"
+    ],
+    [
+      "make",
+      "recipes"
+    ]
+  ],
+  "review-rules": [
+    "read-prompt"
+  ],
+  "inspect-graph": [
+    "read-code",
+    "read-tests"
+  ],
+  "test-rebuild": [
+    "read-code",
+    "read-tests",
+    "write-tests"
+  ],
+  "verify-rebuild": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

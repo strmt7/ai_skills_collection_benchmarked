@@ -5026,6 +5026,7 @@
         "docs/installation.md",
         "docs/native-benchmark-controller.md",
         "docs/native-source-topology.md",
+        "docs/skill-limitations.md",
         "included/improved/skills/azure-pipelines-generator/NOTICE.md",
         "included/improved/skills/azure-pipelines-generator/SKILL.md",
         "included/improved/skills/azure-pipelines-generator/docs/best-practices.md",
@@ -6880,6 +6881,8 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
+        "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
+        "included/improved/skills/makefile-generator-cpp/test_generator.py",
         "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_ranking.py",
@@ -7188,6 +7191,7 @@
         "included/improved/skills/clarify-when-needed/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
+        "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "included/improved/skills/paired-api-regression/SKILL.md",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
@@ -7985,7 +7989,9 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
         "docs/installation.md",
+        "included/improved/skills/makefile-validator-current/SKILL.md",
         "tests/skill_cli_replay.py",
         "tests/skill_sdk_replay.py"
       ]
@@ -9794,6 +9800,17 @@
       },
       "superseded_sources": [
         "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/bash-publication/review.json",
+        "sha256": "42f4cc0bd02df5e79e5c100feba9f73dc54597f5e91e6270fe412a0a0634c046"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/improvement-plan.md",
+        "tests/test_installed_search.py"
       ]
     }
   ]

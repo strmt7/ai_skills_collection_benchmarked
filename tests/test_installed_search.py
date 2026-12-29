@@ -1182,14 +1182,48 @@ def test_react_procedures_respect_scope_and_available_actions(tmp_path, library,
 @pytest.mark.parametrize(
     ("skill", "text", "prompt", "trace", "edit", "permission", "verify"),
     [
-        ("generator", "write Bash", "draft-script", "trace-caller", "edit-script", "edit-code", "verify-script"),
-        ("validator", "review shell", "review-shell", "inspect-shell", "test-shell", "write-tests", "verify-shell"),
+        (
+            "bash-script-generator-current",
+            "write Bash",
+            "draft-script",
+            "trace-caller",
+            "edit-script",
+            "edit-code",
+            "verify-script",
+        ),
+        (
+            "bash-script-validator-current",
+            "review shell",
+            "review-shell",
+            "inspect-shell",
+            "test-shell",
+            "write-tests",
+            "verify-shell",
+        ),
+        (
+            "makefile-generator-cpp",
+            "C++ Makefile",
+            "draft-rules",
+            "trace-build",
+            "edit-build",
+            "edit-code",
+            "verify-build",
+        ),
+        (
+            "makefile-validator-current",
+            "check Makefile",
+            "review-rules",
+            "inspect-graph",
+            "test-rebuild",
+            "write-tests",
+            "verify-rebuild",
+        ),
     ],
 )
-def test_bash_procedures_separate_text_edits_and_execution(
+def test_build_procedures_separate_text_edits_and_execution(
     tmp_path, library, skill, text, prompt, trace, edit, permission, verify
 ):
-    root = Path(__file__).resolve().parents[1] / f"included/improved/skills/bash-script-{skill}-current"
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills" / skill
     declare_actions(tmp_path, library, "alpha", json.loads((root / "references/actions.json").read_bytes()))
     save(tmp_path, library)
     guide = (root / "SKILL.md").read_text(encoding="utf-8")

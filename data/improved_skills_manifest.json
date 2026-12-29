@@ -610,18 +610,19 @@
       "original_path": "included/improved/skills/makefile-generator-cpp/provenance/original-SKILL.md",
       "original_raw_sha256": "c0090361f2f9999c81050beb7d65aaf4338094559bd227d944aafbf1500286fe",
       "overlay_path": "included/improved/skills/makefile-generator-cpp",
-      "overlay_sha256": "6b6c765bc236a857c70c779983499647e62df7460ff5535322b555c55eaad9eb",
+      "overlay_sha256": "d87d7ed6710c5755c239414f74199b60a7a58ef4f616a448c42e28db67eb9216",
       "package_file_sha256": {
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
         "NOTICE.md": "260489af1b03fd08b18586372ca81a59276c0d91f8797b1e1cc0138f6ea8f8a9",
-        "SKILL.md": "6b6c765bc236a857c70c779983499647e62df7460ff5535322b555c55eaad9eb",
+        "SKILL.md": "d87d7ed6710c5755c239414f74199b60a7a58ef4f616a448c42e28db67eb9216",
         "generate.py": "2438ae368cfda2d070b1f9177ca50bba5b51625afe6285b990c9c9f3918b21e5",
         "provenance/original-SKILL.md": "c0090361f2f9999c81050beb7d65aaf4338094559bd227d944aafbf1500286fe",
         "provenance/original-generate.sh": "f85287a85ab0b152b2d7f8681642d616031896e4e75d45b78970de514a324747",
+        "references/actions.json": "968e6c4a1a1b5bf833bd0d189f673fb276f44c9d454e39c3573ebb32e2d513df",
         "references/build-reliability.md": "cd5fc0ab8304bae4f937d8023b7ad4a8b4b3bab5e1b29062874ea2f68a5fb7eb",
         "references/configuration-and-variables.md": "143127ba439978bd4efc1973238c18ef0ee32c55f4f4fa33ba31459692a849dc",
-        "templates/cpp.mk": "23164db61682270981268413b1c8c4cf342d21c2b9436cf3677ec481b3b950ea",
-        "test_generator.py": "1e8868572b477d09e48e45d9d90ba6996b5af6208b0ffb5e7385e34b2e807296"
+        "templates/cpp.mk": "112ecfe31ea1a78d04b67c1358ab25748a4b12f39d8ec79fc9d40202c936c9a5",
+        "test_generator.py": "596b1b1908592e3dc8d95b3fb3188bc9fcf0a04134c1a13a573186950daf2106"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md",
@@ -2633,14 +2634,15 @@
       "original_path": "included/improved/skills/makefile-validator-current/provenance/original-SKILL.md",
       "original_raw_sha256": "758d3db075a39e71f878dc843cffe4e7c775c90def3de9938880146abb4ecde5",
       "overlay_path": "included/improved/skills/makefile-validator-current",
-      "overlay_sha256": "08ca06317a565390a41d5a21e10a12b083c0ed0b9081557cba9e102d4f5e0c38",
+      "overlay_sha256": "f5dbbc5ff614dd18974eb63e5e6a0147e0f5b97efd2b6a20476be163f1c5d80b",
       "package_file_sha256": {
-        "examples/Makefile": "c83681b0d889797c5a4e03014d7ba0c3c2ac67345555453079fcc74070839288",
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
         "NOTICE.md": "752a92cfdaffa28c36f8692e91f97abf6698f1de5088fd704ddb6276f9a5eb71",
+        "SKILL.md": "f5dbbc5ff614dd18974eb63e5e6a0147e0f5b97efd2b6a20476be163f1c5d80b",
+        "examples/Makefile": "c83681b0d889797c5a4e03014d7ba0c3c2ac67345555453079fcc74070839288",
         "provenance/original-SKILL.md": "758d3db075a39e71f878dc843cffe4e7c775c90def3de9938880146abb4ecde5",
-        "references/validation.md": "e0f407989af5bfd726f8d6430ef512f07276f669c7510245309d6dd466cd6419",
-        "SKILL.md": "08ca06317a565390a41d5a21e10a12b083c0ed0b9081557cba9e102d4f5e0c38"
+        "references/actions.json": "dcd9c830483fa3df00c1108f6a9e6bfbcd475b276a9214b79124a75677a01a82",
+        "references/validation.md": "e0f407989af5bfd726f8d6430ef512f07276f669c7510245309d6dd466cd6419"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md",

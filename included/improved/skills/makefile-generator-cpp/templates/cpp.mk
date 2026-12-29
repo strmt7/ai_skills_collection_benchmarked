@@ -35,7 +35,8 @@ LINK_COMMAND := $(CXX) $(CXXFLAGS) $(LDFLAGS) $(OBJECTS) $(LDLIBS) -o "$(LINK_TM
 LINK_FILES := $(filter %.a %.o,$(filter-out -%,$(LDLIBS)))
 quote = '$(subst ','"'"',$(1))'
 same = $(and $(findstring $(1),$(2)),$(findstring $(2),$(1)))
-current = $(and $(wildcard $(1:.o=.d)),$(call same,$(COMPILE_COMMAND),$(file <$(1).cmd)))
+# Only reuse a dependency rule that names this final object.
+current = $(and $(filter $(1):,$(firstword $(file <$(1:.o=.d)))),$(call same,$(COMPILE_COMMAND),$(file <$(1).cmd)))
 changed = $(if $(call current,$(1)),,$(1))
 RECOMPILE := $(sort $(ADDED) $(foreach obj,$(OBJECTS),$(call changed,$(obj))))
 
@@ -45,6 +46,11 @@ $(TARGET): no-sources
 no-sources:
 	$(error No C++ sources found in src)
 else
+# Catch a directory before timestamp comparison, including in query mode.
+check_output = $(if $(wildcard $@/.),$(error Expected a file at $@))
+.SECONDEXPANSION:
+$(TARGET) $(OBJECTS): | $$(check_output)
+
 .PHONY: command-changed
 ifneq ($(RECOMPILE),)
 $(RECOMPILE) $(TARGET): command-changed
@@ -61,16 +67,21 @@ $(TARGET): $(OBJECTS) $(LINK_FILES)
 	@test -f "$(LINK_TMP)" && test -s "$(LINK_TMP)" && test -x "$(LINK_TMP)" || \
 	    { echo "Linker did not produce an executable for $@" >&2; rm -f "$(LINK_TMP)"; exit 1; }
 	@printf '%s\n' '$(OBJECTS)' > "$(INVENTORY)"
-	@mv -f "$(LINK_TMP)" "$@"
+	@mv -fT "$(LINK_TMP)" "$@" || \
+	    { status=$$?; rm -f "$(LINK_TMP)"; exit $$status; }
 	@printf '%s\n' $(call quote,$(LINK_COMMAND)) > "$@.cmd"
 endif
 
 build/.obj/%.o: %
 	@mkdir -p "$(@D)"
-	@rm -f "$@.cmd"
-	$(COMPILE_COMMAND) -MF "$(@:.o=.d).tmp" "$<" -o "$@" || \
-	    { status=$$?; rm -f "$(@:.o=.d).tmp"; exit $$status; }
-	@mv -f "$(@:.o=.d).tmp" "$(@:.o=.d)"
+	@rm -f "$@.cmd" "$@.tmp" "$(@:.o=.d).tmp"
+	set -e; trap 'rm -f "$@.tmp" "$(@:.o=.d).tmp"' EXIT; \
+	    $(COMPILE_COMMAND) -MF "$(@:.o=.d).tmp" -MQ "$@" "$<" -o "$@.tmp"; \
+	    test -f "$@.tmp" && test -s "$@.tmp" && \
+	        read -r target rest < "$(@:.o=.d).tmp" && test "$$target" = "$@:" || \
+	        { echo "Compiler did not produce the object and dependencies for $@" >&2; exit 1; }; \
+	    mv -fT "$(@:.o=.d).tmp" "$(@:.o=.d)"; \
+	    mv -fT "$@.tmp" "$@"
 	@printf '%s\n' $(call quote,$(COMPILE_COMMAND)) > "$@.cmd"
 
 -include $(DEPENDS)

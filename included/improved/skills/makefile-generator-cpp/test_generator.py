@@ -302,6 +302,122 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(self.make(first).returncode, 0)
         self.assertEqual(self.executable().returncode, 4)
 
+    def assert_current_configuration(self, obj: Path, *args: str) -> None:
+        # Isolate command reuse from clock skew after verifying the actual executable.
+        # Order source, optional header, object and binary even if the VM clock steps back.
+        os.utime(self.root / "src/main.cpp", (915148800, 915148800))
+        os.utime(obj, (1009843200, 1009843200))
+        self.assertEqual(self.make("-q", *args).returncode, 0)
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_syntax_check_cannot_reuse_an_old_object(self) -> None:
+        main = self.root / "src/main.cpp"
+        main.write_text("int main(){return VALUE;}\n", encoding="utf-8")
+        self.assertEqual(self.generate().returncode, 0)
+        self.assertEqual(self.make("CPPFLAGS=-DVALUE=7").returncode, 0)
+        self.assertEqual(self.executable().returncode, 7)
+        obj = self.root / "build/.obj/src/main.cpp.o"
+        deps = obj.with_suffix(".d")
+        binary = self.root / "build/demo"
+        before = {path: path.read_bytes() for path in (obj, deps, binary)}
+        # Even a previously interrupted attempt cannot supply the missing output.
+        stage = obj.with_suffix(".o.tmp")
+        stage.write_bytes(obj.read_bytes())
+        flags = "CPPFLAGS=-DVALUE=19 -fsyntax-only"
+        rejected = self.make(flags)
+        self.assertNotEqual(rejected.returncode, 0, rejected.stdout)
+        self.assertFalse(stage.exists())
+        self.assertFalse(deps.with_suffix(".d.tmp").exists())
+        self.assertFalse(obj.with_suffix(".o.cmd").exists())
+        self.assertEqual({path: path.read_bytes() for path in before}, before)
+        self.assertEqual(self.make("-q", flags).returncode, 1)
+        self.assertEqual(self.make("CPPFLAGS=-DVALUE=19").returncode, 0)
+        self.assertEqual(self.executable().returncode, 19)
+        self.assert_current_configuration(obj, "CPPFLAGS=-DVALUE=19")
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_incomplete_compiler_outputs_do_not_replace_the_last_build(self) -> None:
+        (self.root / "src/main.cpp").write_text("int main(){return VALUE;}\n", encoding="utf-8")
+        self.assertEqual(self.generate().returncode, 0)
+        # Interpose after a real compilation. Leave the linker unchanged.
+        (self.root / "driver.sh").write_text(
+            "compiler=$1\nshift\nprevious=\ndep=\n"
+            "for arg do\n"
+            '    case "$previous" in -MF) dep=$arg ;; -o) output=$arg ;; esac\n'
+            "    previous=$arg\n"
+            "done\n"
+            '"$compiler" "$@" || exit $?\n'
+            '[ -n "$dep" ] || exit 0\n'
+            'case "$MODE" in\n'
+            '    partial) printf incomplete > "$output"; exit 42 ;;\n'
+            '    empty) : > "$output" ;;\n'
+            '    missing) rm -f "$dep" ;;\n'
+            '    wrong) printf "other.o: src/main.cpp\\n" > "$dep" ;;\n'
+            "esac\n",
+            encoding="utf-8",
+        )
+        driver = f'CXX=sh driver.sh "{CXX}"'
+        self.environment["MODE"] = "normal"
+        self.assertEqual(self.make(driver, "CPPFLAGS=-DVALUE=7").returncode, 0)
+        obj = self.root / "build/.obj/src/main.cpp.o"
+        before = {p: p.read_bytes() for p in (obj, obj.with_suffix(".d"), self.root / "build/demo")}
+        for mode in ("partial", "empty", "missing", "wrong"):
+            with self.subTest(mode=mode):
+                self.environment["MODE"] = mode
+                self.assertEqual(self.make(driver, "CPPFLAGS=-DVALUE=19").returncode, 2)
+                self.assertEqual({p: p.read_bytes() for p in before}, before)
+                self.assertEqual(list(obj.parent.glob("*.tmp")), [])
+                self.assertEqual(self.make("-q", driver, "CPPFLAGS=-DVALUE=7").returncode, 1)
+        self.environment["MODE"] = "normal"
+        self.assertEqual(self.make(driver, "CPPFLAGS=-DVALUE=19").returncode, 0)
+        self.assertEqual(self.executable().returncode, 19)
+        self.assert_current_configuration(obj, driver, "CPPFLAGS=-DVALUE=19")
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_empty_dependency_file_cannot_hide_a_header_edit(self) -> None:
+        main = self.root / "src/main.cpp"
+        header = main.with_name("value.hpp")
+        main.write_text('#include "value.hpp"\nint main(){return VALUE;}\n', encoding="utf-8")
+        header.write_text("#define VALUE 7\n", encoding="utf-8")
+        self.assertEqual(self.generate().returncode, 0)
+        self.assertEqual(self.make().returncode, 0)
+        self.assertEqual(self.executable().returncode, 7)
+        obj = self.root / "build/.obj/src/main.cpp.o"
+        deps = obj.with_suffix(".d")
+        for value, damaged in [(19, b""), (23, b"wrong.o: src/main.cpp\n")]:
+            with self.subTest(value=value):
+                deps.write_bytes(damaged)
+                os.utime(main, (915148800, 915148800))
+                os.utime(obj, (946684800, 946684800))
+                header.write_text(f"#define VALUE {value}\n", encoding="utf-8")
+                os.utime(header, (978307200, 978307200))
+                self.assertEqual(self.make("-q").returncode, 1)
+                self.assertEqual(self.make().returncode, 0)
+                self.assertEqual(self.executable().returncode, value)
+                self.assertTrue(deps.read_bytes().startswith(b"build/.obj/src/main.cpp.o:"))
+                self.assertIn(b"value.hpp", deps.read_bytes())
+                self.assert_current_configuration(obj)
+
+    @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
+    def test_output_directories_cannot_pass_a_freshness_query(self) -> None:
+        (self.root / "src/main.cpp").write_text("int main(){}\n", encoding="utf-8")
+        self.assertEqual(self.generate().returncode, 0)
+        self.assertEqual(self.make().returncode, 0)
+        for name in ("build/demo", "build/.obj/src/main.cpp.o"):
+            with self.subTest(target=name):
+                output = self.root / name
+                output.unlink()
+                output.mkdir()
+                marker = output / "keep"
+                marker.write_bytes(b"untouched")
+                for args in (["-q", name], [name]):
+                    self.assertEqual(self.make(*args).returncode, 2)
+                    self.assertEqual(list(output.iterdir()), [marker])
+                    self.assertEqual(marker.read_bytes(), b"untouched")
+                marker.unlink()
+                output.rmdir()
+                self.assertEqual(self.make().returncode, 0)
+
     @unittest.skipUnless(BUILD_AVAILABLE, "GNU Make and GCC C++ on Linux are required")
     def test_failed_link_never_publishes_partial_or_stale_output(self) -> None:
         main = self.root / "src/main.cpp"

@@ -2108,7 +2108,6 @@
         "sha256": "77016e41b44a4c986282e70a561f03b47ab86581bc92431cc2a5d65ab8420c0a"
       },
       "sources": [
-        "docs/skill-limitations.md",
         "tests/test_installed_guides.py"
       ]
     },
@@ -2854,9 +2853,7 @@
         "sha256": "8d258ddb84aa025c0ed9e6a514096c95b85bcbbd7b1fb574ce426fd99d7fcbf4"
       },
       "sources": [
-        "included/improved/skills/makefile-generator-cpp/NOTICE.md",
-        "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
-        "included/improved/skills/makefile-generator-cpp/test_generator.py"
+        "included/improved/skills/makefile-generator-cpp/NOTICE.md"
       ]
     },
     {
@@ -3669,7 +3666,6 @@
         "included/improved/skills/explain-pull-request/SKILL.md",
         "included/improved/skills/freshdesk-queue-review/SKILL.md",
         "included/improved/skills/intercom-conversation-review/SKILL.md",
-        "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "included/improved/skills/repository-conventions-current/SKILL.md",
         "included/improved/skills/show-hn-readiness/SKILL.md",
         "included/improved/skills/support-account-brief/SKILL.md",
@@ -4392,8 +4388,6 @@
         "sha256": "d6ea1190e1558e04a8e84208cf96370162d3329fe4bc955ed300657d4244ad63"
       },
       "sources": [
-        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
-        "included/improved/skills/makefile-validator-current/SKILL.md",
         "included/improved/skills/makefile-validator-current/examples/Makefile",
         "included/improved/skills/makefile-validator-current/references/validation.md"
       ]
@@ -6245,10 +6239,8 @@
         "sha256": "42f4cc0bd02df5e79e5c100feba9f73dc54597f5e91e6270fe412a0a0634c046"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-generator-skill-md.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-validator-skill-md.json",
-        "docs/improvement-plan.md",
         "included/improved/skills/bash-script-generator-current/SKILL.md",
         "included/improved/skills/bash-script-generator-current/references/actions.json",
         "included/improved/skills/bash-script-generator-current/references/publication.md",
@@ -6256,10 +6248,30 @@
         "included/improved/skills/bash-script-validator-current/SKILL.md",
         "included/improved/skills/bash-script-validator-current/references/actions.json",
         "included/improved/skills/bash-script-validator-current/references/validation.md",
-        "tests/skill_cli_replay.py",
+        "tests/skill_cli_replay.py"
+      ]
+    },
+    {
+      "id": "makefile-output-contracts",
+      "review": {
+        "path": "artifacts/research/2026-12-29/makefile-output-contracts/review.json",
+        "sha256": "e65c0b1dd8ad3cdc3ac441768fdc4bcbdf8b46226991d87d64c548b4073fba57"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
+        "docs/improvement-plan.md",
+        "docs/skill-limitations.md",
+        "included/improved/skills/makefile-generator-cpp/SKILL.md",
+        "included/improved/skills/makefile-generator-cpp/references/actions.json",
+        "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
+        "included/improved/skills/makefile-generator-cpp/test_generator.py",
+        "included/improved/skills/makefile-validator-current/SKILL.md",
+        "included/improved/skills/makefile-validator-current/references/actions.json",
         "tests/test_installed_search.py"
       ]
     }
   ],
-  "history_sha256": "fa4183de8e0a2a7820b9a126b1ece961dbd3916ecc7ac7e07615fc5a159b3a80"
+  "history_sha256": "92746cd4a3c5393b640d044b49656c9f2749945fc7ebdd327382aee0d2205c15"
 }

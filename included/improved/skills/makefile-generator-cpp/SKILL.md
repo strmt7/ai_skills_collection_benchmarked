@@ -1,20 +1,29 @@
 ---
 name: makefile-generator-cpp
-description: Author or repair GNU Make builds for C++ executables, preserving compiler/linker flags, header dependencies and real project test contracts. Use the optional scaffold for a flat src directory; retain an existing build system unless the task requires changing it.
+description: Write or repair a GNU Makefile for C++ executables. Track compiler and linker flags, header dependencies and incremental rebuilds. Use the optional scaffold for flat source layouts.
 license: Apache-2.0
 ---
 
 # C++ Makefile builds
 
-Original sources are retained
-in `provenance/`. This maintained overlay is unbenchmarked for agent efficacy.
+Keep the project's build system, C++ driver and language standard.
+Choose a procedure that fits the request and available access.
 
-Inspect the project's build commands, source graph and supported toolchain first.
-Use its actual C++ compiler and standard. Discover tools rather than assuming
-`make`, Bash or a compiler is installed. In this collection on Windows x64,
-`./dev.ps1 python` supplies an isolated Python runtime for generation. Compiler
-qualification uses a separately admitted environment; do not install global
-packages or replace an existing build system to make a template applicable.
+- **Draft rules** (`draft-rules`). From the prompt alone, map sources to
+  objects and final outputs. Show the compile and link commands. Label
+  assumptions about the directory layout, toolchain and tests as unverified.
+- **Trace the build** (`trace-build`). Read the invocation, rules, sources
+  and tests. Find where flags enter the graph, what each command reads
+  and writes, and what the caller runs after a successful build.
+- **Edit rules** (`edit-build`). Use the code and tests to change the
+  affected edges and recipes. Preserve project overrides and test targets.
+  Avoid unrelated migrations. Keep verification separate.
+- **Verify the binary** (`verify-build`). Review code and tests before
+  running authorized builds in an isolated workspace. Discover the actual
+  tools and versions. Exercise the binary and inspect the rebuild decisions
+  below. Stop if a required compiler or dependency is unavailable.
+
+## Preserve the build contract
 
 - Preserve compiler options through compilation and linking. `CXXFLAGS` can
   select language/runtime behavior that also requires link support. Keep
@@ -65,11 +74,23 @@ behavior after both changes and use `make -q` to verify the next build is
 current. An empty source set fails the build. Never run an old binary after
 a failed build.
 
-The linker writes to a staging file under `build/.obj`. A failed link leaves
-the previous executable in place and invalidates the link command record.
-Check the build status before using the executable. After an interruption,
-rerun Make to rebuild missing outputs and records. Use a single Make invocation
-per build directory. Parallel jobs within that invocation are supported.
+### Verify what the compiler produced
+
+A driver can exit successfully without creating an object. For example,
+GCC accepts `-fsyntax-only` during compilation. An old object left in place
+could then be linked as if it represented the new flags.
+
+The scaffold clears staging files and the old command record, compiles
+to temporary paths and checks both outputs. `-MQ` names the final object
+in the dependency rule even though `-o` names a temporary file. An empty
+dependency file or a rule for another object forces a rebuild. Inspect the
+actual prerequisites too. A matching target alone cannot prove completeness.
+
+Publish the command record last. A failed stage can leave files from
+different attempts, so a missing record forces recompilation. The linker
+also stages its output. Never use an existing binary to infer success.
+Use one Make invocation per build directory. Parallel jobs within that
+invocation are supported. After an interruption, rebuild before use.
 
 Pass local static archives and additional objects as plain file paths in
 `LDLIBS`, for example `make LDLIBS='lib/codec.a extra.o -lm'`. The scaffold
@@ -85,9 +106,11 @@ The scaffold saves expanded, single-line compiler and linker commands in
 in command lines. Rebuild from clean when changing a tool in place, the
 contents of a response file, environment settings outside the recorded
 commands or the rules themselves. GNU Make 4.3 or later, a GCC-compatible C++
-driver and POSIX recipe utilities are required for this scaffold. A project root
-containing spaces is supported; whitespace in source filenames, nested source
-layouts, MSVC and shared libraries require project-specific rules.
+driver, a POSIX shell and utilities including `mv` with `-T` are required.
+The latter prevents moving a staged file into a directory at the target
+path. A project root containing spaces is supported. Whitespace in source
+filenames, nested layouts, separate compiler outputs such as split debug
+files, MSVC and shared libraries require project-specific rules.
 
 Generation works independently of a compiler. Run package controls with
 `python -B -m unittest discover -s <installed-skill-directory> -p test_generator.py`.
