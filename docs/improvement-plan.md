@@ -29,21 +29,14 @@ separate engineering gates. Closing those gates cannot establish uplift.
 
 ### Implementation sequence by expected impact
 
-1. **Test transfer of the exact Python guide (P1–P5).** Rebuild the
-   single-guide archive with `tools/package_skills.py` at a pinned
-   commit. Compare the delivered wrapper and guide with the revised
-   controller digest. Record which supporting files actually reach Muse.
-   Freeze a new development sample by publisher metadata before reading
-   answers. Check boundary behavior with separate controls.
-   For Python sequence tasks, intersect the existing scope filter with
-   the screened publisher frame **before** drawing. The next 12 raw
-   HumanEval+ ranks include a [reserved grader control](../data/muse_publisher_reservations.json).
-   The 29 December screen left 53 HumanEval+ and 157 MBPP+ sequence
-   candidates. Recheck all exposures and rights before assigning any.
-   Withhold assigned IDs, equivalent prompts and related tasks from P6.
-   Require reference passes and empty-answer failures with the original
-   graders on every admitted task. Record unavailable dependencies and
-   unresolved controls before enrollment.
+1. **Complete the [screened Python comparison](../artifacts/research/2026-12-29/screened-python/README.md) (P1–P5).**
+   The installed guide matches the revised study. Intersecting the scope
+   filter with the eligible publisher pool removed a grader control among
+   the next 12 raw HumanEval+ ranks. All 24 selected tasks passed native
+   reference and empty-answer controls. Require six route controls and all
+   96 responses before any grading. Verify identities against the earlier
+   studies. Keep the assignments out of P6 even on interruption.
+   Recheck rights, prior exposures and related tasks before any further draw.
 2. **Measure explicit delivery and discovery separately (P2–P5).**
    Use the approved shared Muse route only when its private preflight
    passes. Counterbalance order, repeat both orders on the same development

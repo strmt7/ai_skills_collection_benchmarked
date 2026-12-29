@@ -1,0 +1,70 @@
+{
+  "source": "072f980dc55ee73f9add5d7af3014a2d50690658",
+  "frame": {
+    "scope": "publisher_draw_only",
+    "frame_sha256": "3cf36d172f8ee51ea39b1d8b42cfe5725151efbaef7a13c90858e5ed0bdf100d",
+    "unicode_version": "16.0.0",
+    "unshared_rows": 4122,
+    "held_for_review": 194,
+    "publisher_reservations": 8,
+    "additional_holds": 0,
+    "available": {
+      "humaneval": 127,
+      "mbpp": 341,
+      "gsm8k": 1315,
+      "bbh": 549,
+      "ifeval": 499,
+      "bigcodebench": 1097
+    }
+  },
+  "screen": {
+    "humaneval": {
+      "raw": 90,
+      "historical": 36,
+      "control": 1,
+      "control_in_next_twelve": 1,
+      "admitted": 53
+    },
+    "mbpp": {
+      "raw": 194,
+      "historical": 36,
+      "control": 1,
+      "control_in_next_twelve": 0,
+      "admitted": 157
+    }
+  },
+  "manifest_sha256": "895e16ecf28637603dd9385d1324a797a2f21e25629aadfeeb83aadc4537cf74",
+  "delivery_sha256": "775780ac767b0c84b0ad796c2a64acda851e6bd8b0cbb2719d3b3beff2e50b8e",
+  "grader_sha256": "2627d20d7b7974544fd96371232937c9fc5582dfcec95a4c09f6a10ac773fc36",
+  "assignments": {
+    "humaneval": {
+      "HumanEval/5": "388474ac71e5b893802f5971102df2e4ea82ddf2f916a4a55361c19370f54012",
+      "HumanEval/160": "edeaa3bb46a2a49ef15270a996f764af73cfe463c3480bc5bcae8f04332c3620",
+      "HumanEval/104": "bebe5af48f3614d96f23c19fa6134409f0b3bfe2f759662569f0987e15e0507c",
+      "HumanEval/85": "1b531c91af204375f7c6a3e26b64368b1cbbf1bde6d61e83f47f1451c2c7a222",
+      "HumanEval/81": "489ff1f658e105a21a1e28c105082983a77af3a6b0576d9cdfb43745de1b507c",
+      "HumanEval/28": "9481906207fb44fe66ec3a6b2bc82cf92b42739848b577fa9561de14375f807b",
+      "HumanEval/62": "2ed91ee79d7a7ff2cac9f9699c62f64df5f2e38d86c9bcac80d028bb32933331",
+      "HumanEval/112": "1a0e5435912522547470d17b91604c47dbff24e81d145a7f2b79c281eef6b033",
+      "HumanEval/58": "1ea0b2ba5f5fa366f20d0edd79ce1af5dc42629807502c5868700fcb9117b8b0",
+      "HumanEval/1": "ba4d0641a184fb3cdd632060a25d6408a7e91fe9d79b5c341407e74b80536327",
+      "HumanEval/101": "96a270267ea64b34c5d4364f00c969284296ae45017b988c20a1c1c306dfc486",
+      "HumanEval/126": "050a2b9defc209aa64d0777939ff3387ee7db918434d818789eab7b36578b7ca"
+    },
+    "mbpp": {
+      "Mbpp/610": "013ec4428a36400221b8f9e69ba45595c251a4bb25a255bf9696caa71bdd1fca",
+      "Mbpp/594": "9518b419749b241d24120290f03fefd181a4b967477b2d214d7011034d97b4ea",
+      "Mbpp/473": "5395028b2d9639c29029148080deb3719efb3a55114032bf5d0ac77e066b3680",
+      "Mbpp/8": "0c5685f2ac35808dfb05a8d10eb6876164e1d81a62cb1f78a9a7658c3131a8b6",
+      "Mbpp/471": "25c18b2ffc50c204cb10636a67046fb959b23f1a6dbf55fa863ad5b501aaa9c1",
+      "Mbpp/413": "8876f733f143b72fcce152321bd2639ed101d04091f7b72cae34361e4cd9e5e6",
+      "Mbpp/447": "c162c6e04cb19a31996bda31e1ea5bd957a8e53d9f2f839e3ea84e2051b9e83e",
+      "Mbpp/620": "32196e35d26f434b65249c3802cd0ae9779255ef8d0794c64c322802a60b5021",
+      "Mbpp/222": "756cc47ce04732c14f059c2dfd3bce2264e4c12c7cbf71992179eca9682c35b2",
+      "Mbpp/105": "906f6340554b6bf8d45db64285990064572802b3c215b6a91cf9be313e00fdc5",
+      "Mbpp/409": "a5cdbcf01c9d26614facb766c84363f872d45da454b486ce74b2dc895c32c82b",
+      "Mbpp/62": "80121d44b0abad1293d0bfaeac8d86194c0c70355c5540c6a988e7b72eeef915"
+    }
+  },
+  "requests_sha256": "21f9d7272e5691110fdad62d904b67a888b9d23dd8303daebce6ec104f692eb9"
+}

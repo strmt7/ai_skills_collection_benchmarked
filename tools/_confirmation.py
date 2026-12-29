@@ -24,6 +24,9 @@ DEVELOPMENT_SHA256 = "387c4ebc056c70717bf0fb013c78ef1afcfee8e76e67a3933d3d91808e
 RESERVATIONS = ROOT / "data/muse_publisher_reservations.json"
 RESERVATIONS_SHA256 = "ea2f33aef8d93880cc5243373384df3b409dd836e3bac2f108f0e67d9648eb43"
 
+SCREENED = ROOT / "benchmarks/agent-effectiveness/development/muse-python-screened/allocation.json"
+SCREENED_SHA256 = "926bf207033af25deed1142ee0e40a6f4f16854e4c232908d30fa60de719bbe7"
+
 # Historical selections supply additional identities even when original task text is unavailable.
 ENGINEERING = ROOT / "artifacts/research/2026-10-02/skillsbench-engineering-partitions.json"
 SWE_SKILLS = ROOT / "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json"
@@ -126,11 +129,13 @@ def development_content() -> dict[str, dict[str, str]]:
             raise ValueError("Development content IDs differ")
         for value in rows.values():
             _digest(value)
-    for family, tasks in publisher_reservations().items():
-        existing = records.setdefault(family, {})
-        if existing.keys() & tasks.keys():
-            raise ValueError("Publisher reservation overlaps development split")
-        existing.update(tasks)
+    screened = _allocation(SCREENED, SCREENED_SHA256)["assignments"]
+    for allocation in (publisher_reservations(), screened):
+        for family, tasks in allocation.items():
+            existing = records.setdefault(family, {})
+            if existing.keys() & tasks.keys():
+                raise ValueError("Publisher reservation overlaps development split")
+            existing.update(tasks)
     return records
 
 

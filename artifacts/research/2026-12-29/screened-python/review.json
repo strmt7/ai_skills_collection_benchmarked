@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "072f980dc55ee73f9add5d7af3014a2d50690658",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/screened-python/README.md",
+      "sha256": "97c4230353df6b97c1a3a6630a394a747d337f68162320ad2bd2b9187c36d7c1"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/screened-python/controls.json",
+      "sha256": "22fa7f66012ae70a1415a3d99ec004d3470b399c0814c3bb2db0bcf30ec156d8"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/screened-python/verify.py",
+      "sha256": "742eca095814ef32771b06ede56655e908766ed84a467f87f480e843f432e739"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-python-screened/README.md",
+      "sha256": "6094322a07dde29549367a3fab8650232bb4dbe0c398782361fa5c2b627d1d83"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-python-screened/allocation.json",
+      "sha256": "926bf207033af25deed1142ee0e40a6f4f16854e4c232908d30fa60de719bbe7"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "927f507b24f5c35bab9546f4358065aaa8cbeb2ce87a126fcd2fe5a284a63b0b"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "50f425caa49ebe4a787da286448278a3df72766843fad19e1db8917edc2cf535"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "b38b7bb60edaa2fc915f1d005e6fa4a1cb1291574962aaffbe994f98570c289c"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "443a66966b5104efd125bb1f66c58249aeb770ba34c5a5718d438391bb0059f0"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "aacc5702d9e6026532e07eb3ca7575dead222a086c9acada051d3cf9270f76a5"
+    }
+  ],
+  "model_invocations": 17,
+  "artifacts": {},
+  "scope": "Preparation and first-block integrity checkpoint only. One readiness control and 16 task completions in this checkpoint. No grades, confirmation credit or effect estimate.",
+  "checks": [
+    "Reconstructed the publisher frame at the parent before viewing outcomes. Rebuilt the installed guide and verified agreement with the previous revised intervention. Checked all schedule positions against independent single-message construction.",
+    "Ran 24 references and 24 empty modules in 48 separate workers. Verified native results, packet identities and closed leases. Replayed the selection and study digest in a clean parent checkout. Rejected altered publisher bytes.",
+    "Compared the first block against 253 prior response identities across 13 runs. Checked serial order, readiness, queue admission, memory and the deployment revision. A fresh message does not establish a server reset.",
+    "Verified ID and content exclusions, including renamed copies and modified reservation data. Rebuilt candidate counts across all six families and rechecked the restricted library environment filter.",
+    "1,212 targeted tests passed separately on Windows Python 3.14.11 and Linux Python 3.11 and 3.14.11. Ruff and full mypy passed. Checked changed Python files on both platforms for Python 3.11 through 3.14."
+  ],
+  "test_targets": [
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_bigcodebench.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_transfer.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_check_swe_gate.py",
+    "tests/test_swe_task_overlap.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_report_muse_python_order.py",
+    "tests/test_installed_search.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_search.py",
+    "tests/test_retrieval_cohorts.py",
+    "tests/test_audit_muse_isolation.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://huggingface.co/datasets/evalplus/humanevalplus",
+      "native_result_sha256": "1d432d89cee598ca415c9581b6bd1c7987a71181e15750a89e923c4a6746d4ea"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://huggingface.co/datasets/evalplus/mbppplus",
+      "native_result_sha256": "ca50c63a23547ea7ff8325fa49b6f033491f55189e2dc41db2bd9ec0d8228b2f"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://github.com/evalplus/evalplus",
+      "native_result_sha256": "d88f16f71493fb32a591019102e3274c6901890ba198696468f86cf99bc4c86c"
+    }
+  ],
+  "study_sha256": "6494f90376fd96d1681758e16a676712b04ebcb5a563c07e2ee3bf06923608f1",
+  "screened": {
+    "scope": "publisher_draw_only",
+    "frame_sha256": "4aa69b4df3af66f517f00d4139eba675d17256a318703c6a33b5797c2b0c7146",
+    "unicode_version": "16.0.0",
+    "unshared_rows": 4098,
+    "held_for_review": 194,
+    "publisher_reservations": 8,
+    "additional_holds": 0,
+    "available": {
+      "humaneval": 115,
+      "mbpp": 329,
+      "gsm8k": 1315,
+      "bbh": 549,
+      "ifeval": 499,
+      "bigcodebench": 1097
+    }
+  },
+  "restricted": {
+    "scope": "publisher_draw_only",
+    "frame_sha256": "c2d067ef7e0f99257bab6c4837b0ad8832ef9724ecdb4277af33bda6483be1ae",
+    "unicode_version": "16.0.0",
+    "unshared_rows": 4098,
+    "held_for_review": 194,
+    "publisher_reservations": 8,
+    "additional_holds": 876,
+    "available": {
+      "humaneval": 115,
+      "mbpp": 329,
+      "gsm8k": 1315,
+      "bbh": 549,
+      "ifeval": 499,
+      "bigcodebench": 221
+    }
+  }
+}

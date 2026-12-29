@@ -6268,9 +6268,7 @@
         "sha256": "0c13fee18f999c611e737ed7b9e58d7480ee5c1f6f1635821a590af7f5755994"
       },
       "sources": [
-        "tests/test_development_plan_report.py",
         "tests/test_muse_publisher_windows.py",
-        "tools/_confirmation.py",
         "tools/_muse_windows.py",
         "tools/muse_publisher_windows.py"
       ]
@@ -6283,7 +6281,6 @@
       },
       "sources": [
         "data/development_plan.json",
-        "docs/development-status.md",
         "tests/test_report_muse_python_order.py",
         "tools/report_muse_python_order.py"
       ]
@@ -6301,11 +6298,28 @@
         "artifacts/research/2026-12-29/retrieval-fusion/study.md",
         "artifacts/research/2026-12-29/retrieval-fusion/verify.py",
         "docs/benchmark-subject-policy.md",
+        "docs/installation.md"
+      ]
+    },
+    {
+      "id": "screened-python",
+      "review": {
+        "path": "artifacts/research/2026-12-29/screened-python/review.json",
+        "sha256": "5a8f256de1d67b23ae9d48a4e10d7f2b2bd39a7d783567466c9c75717c3a71c6"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/screened-python/README.md",
+        "artifacts/research/2026-12-29/screened-python/controls.json",
+        "artifacts/research/2026-12-29/screened-python/verify.py",
+        "benchmarks/agent-effectiveness/development/muse-python-screened/README.md",
+        "benchmarks/agent-effectiveness/development/muse-python-screened/allocation.json",
+        "docs/development-status.md",
         "docs/improvement-plan.md",
-        "docs/installation.md",
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py"
       ]
     }
   ],
-  "history_sha256": "ff6a78116f658c642e18e4daa54d86a69dfc5a56eb74d9b962f48181e02f9409"
+  "history_sha256": "51fe92a1a84314ecd97f4824a72504378900558971dbbe84ec25700d09808cd0"
 }

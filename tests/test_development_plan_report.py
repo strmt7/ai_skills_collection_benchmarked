@@ -697,6 +697,14 @@ def test_content_exclusion_checks_inventory_without_results(
         confirmation.coverage()
 
 
+def _assert_excluded(family: str, identity: str, digest: str) -> None:
+    for publisher, content in [(identity, "0" * 64), ("1" * 64, digest)]:
+        pair = {"publisher_id_sha256": publisher, "task_sha256": content}
+        inputs = dict.fromkeys(confirmation.ENROLLMENT_INPUTS, "2" * 64)
+        with pytest.raises(ValueError, match="cannot confirm"):
+            confirmation.enrollment_digest({"benchmark": family, "pairs": [pair], **inputs})
+
+
 def test_publisher_controls_and_ambiguous_tests_cannot_be_enrolled() -> None:
     reports = confirmation.ROOT / "artifacts/research/2026-12-29"
     library = reports / "publisher-bigcodebench"
@@ -714,18 +722,30 @@ def test_publisher_controls_and_ambiguous_tests_cannot_be_enrolled() -> None:
         for key, digest in tasks.items():
             identity = confirmation.publisher_digest(family, key)
             keys.append(identity)
-            for publisher, content in [(identity, "0" * 64), ("1" * 64, digest)]:
-                pair = {"publisher_id_sha256": publisher, "task_sha256": content}
-                inputs = dict.fromkeys(confirmation.ENROLLMENT_INPUTS, "2" * 64)
-                with pytest.raises(ValueError, match="cannot confirm"):
-                    confirmation.enrollment_digest({"benchmark": family, "pairs": [pair], **inputs})
+            _assert_excluded(family, identity, digest)
     assert sorted(keys) == json.loads((library / "withhold.json").read_bytes())
+
+
+def test_screened_python_study_is_disjoint_and_cannot_confirm() -> None:
+    study = json.loads(confirmation.SCREENED.read_bytes())
+    original = confirmation.development_tasks()
+    controls = confirmation.publisher_reservations()
+    assigned = study["assignments"]
+    assert set(assigned) == {"humaneval", "mbpp"}
+    assert len({digest for group in assigned.values() for digest in group.values()}) == 24
+    for family, tasks in assigned.items():
+        assert len(tasks) == 12
+        assert tasks.keys().isdisjoint(original[family])
+        assert tasks.keys().isdisjoint(controls[family])
+        for key, digest in tasks.items():
+            identity = confirmation.publisher_digest(family, key)
+            _assert_excluded(family, identity, digest)
 
 
 def test_metadata_reservations_do_not_claim_prompt_coverage() -> None:
     reserved, content = confirmation._exposure()
-    assert len(reserved) == 407
-    assert len(content) == 378
+    assert len(reserved) == 431
+    assert len(content) == 402
     sources = json.loads(confirmation.ENGINEERING.read_bytes())["tasks"]
     assert sum(row["partition"] == "development" for row in sources) == 12
     assert sum(row["partition"] == "holdout" for row in sources) == 11
@@ -737,7 +757,7 @@ def test_metadata_reservations_do_not_claim_prompt_coverage() -> None:
     assert all(confirmation.publisher_digest("swe-skills-bench", item["task_id"]) in reserved for item in selected)
 
 
-@pytest.mark.parametrize("name", ["ENGINEERING", "SWE_SKILLS", "CANDIDATES", "RESERVATIONS"])
+@pytest.mark.parametrize("name", ["ENGINEERING", "SWE_SKILLS", "CANDIDATES", "RESERVATIONS", "SCREENED"])
 def test_changed_allocation_cannot_remove_exclusions(
     receipts: Path, monkeypatch: pytest.MonkeyPatch, name: str
 ) -> None:

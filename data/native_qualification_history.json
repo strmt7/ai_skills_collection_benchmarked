@@ -9873,13 +9873,26 @@
       },
       "superseded_sources": [
         "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py"
       ]
     },
     {
       "review": {
         "path": "artifacts/research/2026-12-29/muse-transfer-plan/review.json",
         "sha256": "57be0fd8fca328aa5c33227e3bb1e35b3d943ef114a03431d87bb8b542a2c361"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/retrieval-fusion/review.json",
+        "sha256": "104f72e7e06d1be8ae8846975a09e7507971649ce2bff5b2c9c1700951ab1e38"
       },
       "superseded_sources": [
         "docs/improvement-plan.md",

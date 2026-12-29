@@ -413,21 +413,21 @@ Keep the same output budget in both conditions.
 #### How many distinct tasks remain?
 
 The [offline publisher inventory](../artifacts/research/2026-12-28/publisher-population/README.md)
-has 4,292 rows across six families. After the [third Python allocation](#test-the-revised-guide-on-new-python-tasks)
-and eight [publisher reservations](../data/muse_publisher_reservations.json),
-at most 4,123 distinct inputs remain. Two BigCodeBench IDs share one
-prompt. Removing both leaves 4,122 rows. The overlap screen holds 194
-more for review, leaving 3,928 candidates. The [restricted BigCodeBench
+has 4,292 rows across six families. After the [screened Python study](../benchmarks/agent-effectiveness/development/muse-python-screened/README.md)
+and all previous exclusions, at most 4,099 distinct inputs remain.
+Two BigCodeBench IDs share one prompt. Removing both leaves 4,098
+rows. The overlap screen holds 194 more for review, leaving 3,904 candidates. The [restricted BigCodeBench
 runtime](../artifacts/research/2026-12-29/publisher-bigcodebench/README.md)
-removes another 876, leaving **3,052 candidates**. None has confirmation
+removes another 876, leaving **3,028 candidates**. None has confirmation
 credit. Check rights, related tasks and native grading before enrollment.
 
 The [draw tool](../tools/draw_muse_sample.py) automatically excludes
-the four controls and four tasks with duplicate test method names.
-Use `--withhold` for additional restrictions. Older lists containing
-these eight reservations still reproduce the same draw. Repeating an
-ID within one list is invalid. If an old plan omitted a reservation,
-freeze a new plan before inference.
+development tasks, four controls and four tasks with duplicate test
+method names. Use `--withhold` for additional restrictions. The eight
+[publisher reservations](../data/muse_publisher_reservations.json) may
+also appear once each in that list. Reproduce earlier draws at their
+original revisions. Freeze new plans against the current exclusions
+before inference.
 
 #### Register the comparison before inference
 
@@ -435,11 +435,12 @@ Keep development observations in the skill's review history. Use them
 to propose a general change, state what could go wrong and test that
 mechanism independently. Use a fresh population for the next comparison.
 Once a result informs an edit, its tasks cannot confirm that edit.
-The checker excludes **407 reserved IDs** at registration and again
+The checker excludes **431 reserved IDs** at registration and again
 during final review. The [development inventory](../data/muse_development_tasks.json)
 covers 370 tasks with [exact source fingerprints](../data/muse_development_content.json).
-The eight later reservations also have fingerprints. Three earlier
-allocations add 29 ID exclusions, including aliases. These
+The eight later reservations and 24 further [Python assignments](../benchmarks/agent-effectiveness/development/muse-python-screened/allocation.json)
+bring the fingerprint count to 402. Three earlier allocations add
+29 ID exclusions, including aliases. These
 counts measure different things. See the [source records and ID conventions](../artifacts/research/2026-12-27/muse-exposure/README.md).
 
 A renamed copy of a fingerprinted input remains ineligible. Hash the
@@ -760,6 +761,15 @@ grade and score, append `@('--previous-order', $earlierResponses)` to
 `$runs` before constructing `$grading`. Supply the six original order
 blocks there. Keep the original transfer directory in `$previous`.
 The historical and revised studies cannot exchange responses or grades.
+
+### Check transfer after removing grader controls
+
+The [screened study](../artifacts/research/2026-12-29/screened-python/README.md)
+uses the same installed text on 12 different tasks per dataset. All
+24 references passed and all 24 empty modules failed on both splits.
+These are grader controls. Withhold performance claims until the entire
+response and grading audit succeeds. Keep the 24 tasks out of confirmation
+even if the study is interrupted.
 
 ### Compare the same BigCodeBench tasks in shorter windows
 
