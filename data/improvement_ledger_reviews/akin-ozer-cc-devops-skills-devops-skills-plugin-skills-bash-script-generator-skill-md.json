@@ -102,7 +102,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/bash-script-generator-current/SKILL.md",
-          "sha256": "30df33f83bbbe0af94ed4351a5d5bc92d9b84e668b91ddb19d7189d90da87411"
+          "sha256": "438d37e1eb136d1f50a5bef9ee7d741cebf03ea98421945e52aa459585109781"
         },
         {
           "path": "included/improved/skills/bash-script-generator-current/references/exit-status.md",
@@ -111,6 +111,22 @@
         {
           "path": "included/improved/skills/bash-script-generator-current/scripts/count-lines.sh",
           "sha256": "9c6c772e1dd8a2cef20009269dd34ce5faba166712529f62446ae13d9009a244"
+        },
+        {
+          "path": "included/improved/skills/bash-script-generator-current/references/actions.json",
+          "sha256": "554ad0cbc543566906fb37356a764a6a703347c43003ab4af716e7efec33dc76"
+        },
+        {
+          "path": "included/improved/skills/bash-script-generator-current/references/publication.md",
+          "sha256": "28cb33c49fb9d45a8c464cdf4f3af78443768804310ea77a6d4d7ff05fe70d8c"
+        },
+        {
+          "path": "included/improved/skills/bash-script-generator-current/scripts/publish-records.sh",
+          "sha256": "239f6a5397b73edb3362f38da7aa643b1d820a223a948b92a9a46cd7262b1762"
+        },
+        {
+          "path": "tests/skill_cli_replay.py",
+          "sha256": "d96c341d06e8fc73d6aa03f54410390fd899e939b27aa3d061575729dde39c82"
         }
       ],
       "open_work": [

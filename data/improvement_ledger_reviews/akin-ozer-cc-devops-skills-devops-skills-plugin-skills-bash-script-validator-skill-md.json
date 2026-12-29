@@ -110,15 +110,23 @@
       "evidence": [
         {
           "path": "included/improved/skills/bash-script-validator-current/SKILL.md",
-          "sha256": "eb8d9e047b835491155a73ffe991cc12d0d2cc09952e9d2a6d4159cdfbed876e"
+          "sha256": "f843c44a843604688e4a991200e9480a750e9a903d816c87b8922a8842cd21ac"
         },
         {
           "path": "included/improved/skills/bash-script-validator-current/references/validation.md",
-          "sha256": "c418573cd5b7421d9942d25597daf932bf3813a176dd98a1fc7a2094b107163e"
+          "sha256": "973c2cd604123aa9f5478573bc87828ac893586da7a51a88e96c3ebf307e3ab4"
         },
         {
           "path": "included/improved/skills/bash-script-validator-current/scripts/has-record.sh",
           "sha256": "928e7e6efe56473705cacc58137d3521e4a361aea32e886bbff9604652a3fa4b"
+        },
+        {
+          "path": "included/improved/skills/bash-script-validator-current/references/actions.json",
+          "sha256": "c29e28610726e186259a9b6ed89801205e729659bf2c5d69055dbad098ced21e"
+        },
+        {
+          "path": "tests/skill_cli_replay.py",
+          "sha256": "d96c341d06e8fc73d6aa03f54410390fd899e939b27aa3d061575729dde39c82"
         }
       ],
       "open_work": [

@@ -51,9 +51,12 @@ preserves its original findings. Development uses one worker on `main`.
    and [reviewing React refresh ownership](../artifacts/research/2026-12-29/react-refresh-ownership/review.json),
    110 of 130 installed guides still lacked declarations. The
    [backend delivery review](../included/improved/skills/backend-patterns-current/references/durable-jobs.md)
-   adds a fifth prompt-only option and leaves 109 undeclared. Check
-   availability separately from relevance before enabling more procedures. Keep text reviews
-   separate from checks against running software.
+   added a fifth prompt-only option. The [Bash generator](../included/improved/skills/bash-script-generator-current/SKILL.md)
+   and [shell validator](../included/improved/skills/bash-script-validator-current/SKILL.md)
+   separate drafting and snippet review from code inspection, edits and
+   execution. Of 130 installed guides, 23 declare procedures and 107
+   still need review. Check availability separately from relevance before
+   enabling more procedures. Keep text reviews separate from runtime results.
    The [SkillRet overlap](../artifacts/research/2026-12-28/skillret-transfer/README.md)
    covers only five original guide texts. It supplies no direct labels
    for the three revised guides. Keep that small sample in development.

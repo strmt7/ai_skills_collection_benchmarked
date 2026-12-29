@@ -7627,7 +7627,9 @@
         "sha256": "f6f07f6d4ff87563ab2a6bd3f6ed6bfab0dd1995bee416860fdb3e6a7b9b417c"
       },
       "superseded_sources": [
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-generator-skill-md.json",
+        "included/improved/skills/bash-script-generator-current/SKILL.md"
       ]
     },
     {
@@ -7791,7 +7793,10 @@
       "superseded_sources": [
         ".github/workflows/offline-validation.yml",
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-validator-skill-md.json",
         "docs/development.md",
+        "included/improved/skills/bash-script-validator-current/SKILL.md",
+        "included/improved/skills/bash-script-validator-current/references/validation.md",
         "tests/skill_cli_replay.py"
       ]
     },
@@ -7991,7 +7996,8 @@
         "sha256": "9b479f5f32a2363069bb03ecd714a73bfa474b625823757cfbe6df835204fb48"
       },
       "superseded_sources": [
-        "docs/installation.md"
+        "docs/installation.md",
+        "tests/skill_cli_replay.py"
       ]
     },
     {
@@ -9764,7 +9770,9 @@
         "sha256": "9a1d947ada6d9f680d68aa539aa8de006b688cfcd71048fce39b3f3a2fda336a"
       },
       "superseded_sources": [
-        "docs/improvement-plan.md"
+        "data/improved_skills_manifest.json",
+        "docs/improvement-plan.md",
+        "tests/test_installed_search.py"
       ]
     },
     {
@@ -9777,6 +9785,15 @@
         "docs/muse-benchmarks.md",
         "tests/test_development_plan_report.py",
         "tools/_confirmation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/confirmation-profile-coverage/review.json",
+        "sha256": "a41c0654cfbe7d4193ad5a200f75a97800060e2ca8d2f1754476449df0f9f14d"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md"
       ]
     }
   ]

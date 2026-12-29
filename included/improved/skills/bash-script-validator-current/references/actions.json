@@ -1,0 +1,79 @@
+{
+  "$topics": [
+    "shellcheck",
+    "pipestatus",
+    [
+      "bash",
+      "review"
+    ],
+    [
+      "bash",
+      "debug"
+    ],
+    [
+      "bash",
+      "validate"
+    ],
+    [
+      "bash",
+      "check"
+    ],
+    [
+      "bash",
+      "audit"
+    ],
+    [
+      "bash",
+      "pipeline"
+    ],
+    [
+      "bash",
+      "exit"
+    ],
+    [
+      "shell",
+      "review"
+    ],
+    [
+      "shell",
+      "debug"
+    ],
+    [
+      "shell",
+      "validate"
+    ],
+    [
+      "shell",
+      "check"
+    ],
+    [
+      "shell",
+      "audit"
+    ],
+    [
+      "shell",
+      "pipeline"
+    ],
+    [
+      "shell",
+      "exit"
+    ]
+  ],
+  "review-shell": [
+    "read-prompt"
+  ],
+  "inspect-shell": [
+    "read-code",
+    "read-tests"
+  ],
+  "test-shell": [
+    "read-code",
+    "read-tests",
+    "write-tests"
+  ],
+  "verify-shell": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

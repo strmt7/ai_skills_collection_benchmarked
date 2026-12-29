@@ -230,6 +230,66 @@ class BashExample(Replay):
         self.env["PATH"] = str(self.root) + os.pathsep + self.env["PATH"]
         self.assertEqual(self.invoke("bash", script, "ready", path.name, status=2, diagnostic=b"grep=17"), b"")
 
+    def test_published_records(self) -> None:
+        script = SKILLS / "bash-script-generator-current/scripts/publish-records.sh"
+        self.invoke("bash", "-n", script)
+        source = self.root / "-input records.gz"
+        folder = self.root / "-reports *\n"
+        folder.mkdir()
+        target = folder / "result"
+        command = ("bash", "-eu", script, source.name, target.relative_to(self.root))
+        stream = gzip.compress(b"z\nA\nz\n-a\nlast", mtime=0)
+        source.write_bytes(stream)
+        for _ in range(2):
+            self.assertEqual(self.invoke(*command), b"")
+            self.assertEqual(target.read_bytes(), b"-a\nA\nlast\nz\n")
+            self.assertEqual(target.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(list(folder.iterdir()), [target])
+
+        # An empty successful input must replace the old report, unlike an invalid archive.
+        source.write_bytes(gzip.compress(b"", mtime=0))
+        self.invoke(*command)
+        self.assertEqual(target.read_bytes(), b"")
+        target.write_bytes(b"previous\n")
+        prior = target.stat().st_ino
+
+        def unchanged() -> None:
+            self.assertEqual(list(folder.iterdir()), [target])
+            self.assertEqual(target.read_bytes(), b"previous\n")
+            self.assertEqual(target.stat().st_ino, prior)
+
+        damaged = bytearray(stream)
+        damaged[-8] ^= 1
+        source.write_bytes(damaged)
+        for flags in [(), ("-eu",)]:
+            self.assertEqual(self.invoke("bash", *flags, *command[2:], status=2, diagnostic=b"gzip=1, sort=0"), b"")
+            unchanged()
+
+        source.write_bytes(stream)
+        alias = self.root / "alias"
+        alias.hardlink_to(source)
+        link = self.root / "link"
+        link.symlink_to(target)
+        for invalid in [source, alias, link, folder]:
+            self.invoke(*command[:-1], invalid, status=2, diagnostic=b"usage")
+            unchanged()
+            self.assertEqual(source.read_bytes(), stream)
+            self.assertTrue(link.is_symlink())
+
+        self.env["PATH"] = str(self.root) + os.pathsep + self.env["PATH"]
+        for name, body, code, message in [
+            ("sort", "cat\nexit 17", 2, b"sort=17"),
+            ("mv", "exit 31", 2, None),
+            ("mv", 'kill -TERM "$PPID"\nexit 1', 143, None),
+        ]:
+            with self.subTest(stage=name, expected=code):
+                stub = self.root / name
+                stub.write_text(f"#!/bin/sh\n{body}\n", encoding="utf-8")
+                stub.chmod(0o700)
+                self.assertEqual(self.invoke(*command, status=code, diagnostic=message), b"")
+                unchanged()
+                stub.unlink()
+
     def test_literal_lines(self) -> None:
         script = SKILLS / "bash-script-generator-current/scripts/count-lines.sh"
         self.invoke("bash", "-n", script)
@@ -406,6 +466,7 @@ class NativeExamples(Replay):
         )
         for path in (
             "bash-script-generator-current/scripts/count-lines.sh",
+            "bash-script-generator-current/scripts/publish-records.sh",
             "bash-script-validator-current/scripts/has-record.sh",
         ):
             self.invoke(tool, "--norc", "-s", "bash", SKILLS / path)

@@ -6,11 +6,23 @@ license: Apache-2.0
 
 # Generate a Bash script
 
-Identify the caller and target interpreter first. Check how the repository
-invokes the script, which Bash version and external tools are available,
-and what the caller considers success. If the caller requires POSIX sh,
-use that dialect and its own checks. Running Bash syntax through sh can
-fail even with a Bash shebang.
+Start with the command the caller will run. An explicit `sh file` ignores
+a Bash shebang. If POSIX sh is required, use its syntax and checks.
+
+## Choose a procedure
+
+- **Draft from supplied requirements** (`draft-script`). Use the prompt
+  alone. State the assumed shell, tools, inputs and success conditions.
+  Return a draft and example calls. Label them untested.
+- **Trace the caller** (`trace-caller`). Read the invocation, code and tests.
+  Determine the working directory, options, streams, status handling and
+  files the next step consumes. Record any missing evidence.
+- **Implement the change** (`edit-script`). Use that trace to edit only
+  the script and its necessary call sites. Preserve existing behavior
+  outside the requested change. Leave test edits and execution separate.
+- **Verify the result** (`verify-script`). Inspect the code and tests,
+  then run the authorized checks below on disposable inputs. Stop before
+  any external write that has no isolated substitute.
 
 ## Define the observable contract
 
@@ -51,5 +63,7 @@ filename, an unavailable dependency and a forced failure after partial
 output. Confirm reruns do not duplicate or damage data. Report which
 interpreters and commands were tested and any unverified assumptions.
 
-See [a literal line counter](references/exit-status.md) for a runnable
-example that separates a valid zero count from a failed search.
+Try the [literal line counter](references/exit-status.md) for a valid
+zero count versus a failed search. For output files, follow the
+[report publication example](references/publication.md). A failed
+pipeline can still truncate or replace a file before the caller notices.

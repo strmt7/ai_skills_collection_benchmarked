@@ -2417,14 +2417,17 @@
       "original_path": "included/improved/skills/bash-script-generator-current/provenance/original-SKILL.md",
       "original_raw_sha256": "b47b1523883f16e171bfef13efa34ee0786b6e2225ef6f5e91b5bd726d43d4ab",
       "overlay_path": "included/improved/skills/bash-script-generator-current",
-      "overlay_sha256": "30df33f83bbbe0af94ed4351a5d5bc92d9b84e668b91ddb19d7189d90da87411",
+      "overlay_sha256": "438d37e1eb136d1f50a5bef9ee7d741cebf03ea98421945e52aa459585109781",
       "package_file_sha256": {
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
         "NOTICE.md": "f44f758411c86ab883bd395efbf33655f64c4031b283ec93809c6834e0fc5b55",
+        "SKILL.md": "438d37e1eb136d1f50a5bef9ee7d741cebf03ea98421945e52aa459585109781",
         "provenance/original-SKILL.md": "b47b1523883f16e171bfef13efa34ee0786b6e2225ef6f5e91b5bd726d43d4ab",
+        "references/actions.json": "554ad0cbc543566906fb37356a764a6a703347c43003ab4af716e7efec33dc76",
         "references/exit-status.md": "59d2e1c4c26f316631c04de79192b32116319788a178e4d9037e28f932445cc3",
+        "references/publication.md": "28cb33c49fb9d45a8c464cdf4f3af78443768804310ea77a6d4d7ff05fe70d8c",
         "scripts/count-lines.sh": "9c6c772e1dd8a2cef20009269dd34ce5faba166712529f62446ae13d9009a244",
-        "SKILL.md": "30df33f83bbbe0af94ed4351a5d5bc92d9b84e668b91ddb19d7189d90da87411"
+        "scripts/publish-records.sh": "239f6a5397b73edb3362f38da7aa643b1d820a223a948b92a9a46cd7262b1762"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-generator-skill-md",
@@ -2607,14 +2610,15 @@
       "original_path": "included/improved/skills/bash-script-validator-current/provenance/original-SKILL.md",
       "original_raw_sha256": "13059ee80d914a1f24577af583a571bccc0aa520b4115b2c4baba4809ac7d33e",
       "overlay_path": "included/improved/skills/bash-script-validator-current",
-      "overlay_sha256": "eb8d9e047b835491155a73ffe991cc12d0d2cc09952e9d2a6d4159cdfbed876e",
+      "overlay_sha256": "f843c44a843604688e4a991200e9480a750e9a903d816c87b8922a8842cd21ac",
       "package_file_sha256": {
         "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
         "NOTICE.md": "f257351f8ce2beeeebe4f1fa149d8ab6080558dd3dbf8896b25d55894cf7c5bb",
+        "SKILL.md": "f843c44a843604688e4a991200e9480a750e9a903d816c87b8922a8842cd21ac",
         "provenance/original-SKILL.md": "13059ee80d914a1f24577af583a571bccc0aa520b4115b2c4baba4809ac7d33e",
-        "references/validation.md": "c418573cd5b7421d9942d25597daf932bf3813a176dd98a1fc7a2094b107163e",
-        "scripts/has-record.sh": "928e7e6efe56473705cacc58137d3521e4a361aea32e886bbff9604652a3fa4b",
-        "SKILL.md": "eb8d9e047b835491155a73ffe991cc12d0d2cc09952e9d2a6d4159cdfbed876e"
+        "references/actions.json": "c29e28610726e186259a9b6ed89801205e729659bf2c5d69055dbad098ced21e",
+        "references/validation.md": "973c2cd604123aa9f5478573bc87828ac893586da7a51a88e96c3ebf307e3ab4",
+        "scripts/has-record.sh": "928e7e6efe56473705cacc58137d3521e4a361aea32e886bbff9604652a3fa4b"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-validator-skill-md",

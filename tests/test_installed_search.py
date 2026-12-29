@@ -1177,3 +1177,39 @@ def test_react_procedures_respect_scope_and_available_actions(tmp_path, library,
     assert [label for match in result["matches"] for label in match["procedures"]] == procedures
     guide = (root / "SKILL.md").read_text(encoding="utf-8")
     assert all(f"`{label}`" in guide for label in procedures)
+
+
+@pytest.mark.parametrize(
+    ("skill", "text", "prompt", "trace", "edit", "permission", "verify"),
+    [
+        ("generator", "write Bash", "draft-script", "trace-caller", "edit-script", "edit-code", "verify-script"),
+        ("validator", "review shell", "review-shell", "inspect-shell", "test-shell", "write-tests", "verify-shell"),
+    ],
+)
+def test_bash_procedures_separate_text_edits_and_execution(
+    tmp_path, library, skill, text, prompt, trace, edit, permission, verify
+):
+    root = Path(__file__).resolve().parents[1] / f"included/improved/skills/bash-script-{skill}-current"
+    declare_actions(tmp_path, library, "alpha", json.loads((root / "references/actions.json").read_bytes()))
+    save(tmp_path, library)
+    guide = (root / "SKILL.md").read_text(encoding="utf-8")
+    assert all(f"`{label}`" in guide for label in (prompt, trace, edit, verify))
+    rows = lookup.entries(library)
+    flags = ["read-prompt", "read-code", "read-tests", "edit-code", "write-tests", "run-tests"]
+    for enabled in itertools.product((False, True), repeat=len(flags)):
+        actions = {name for name, active in zip(flags, enabled, strict=True) if active}
+        expected = [prompt] if "read-prompt" in actions else []
+        if actions >= {"read-code", "read-tests"}:
+            expected.append(trace)
+            if permission in actions:
+                expected.append(edit)
+            if "run-tests" in actions:
+                expected.append(verify)
+        allowed, _ = lookup.eligible(tmp_path, library, rows, actions)
+        assert allowed.get("example-alpha", []) == sorted(expected)
+
+    def suggest(query: str) -> dict[str, Any]:
+        return lookup.search(tmp_path, query, exact=False, limit=1, can=["read-prompt"], recommend=True)
+
+    assert suggest(f"alpha {text}")["matches"][0]["procedures"] == [prompt]
+    assert suggest("alpha Python files")["decision"] == "no_topic"

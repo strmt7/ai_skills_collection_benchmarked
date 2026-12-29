@@ -4125,10 +4125,8 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/bash-generation/source.json",
-        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-generator-skill-md.json",
         "included/improved/skills/bash-script-generator-current/LICENSE",
         "included/improved/skills/bash-script-generator-current/NOTICE.md",
-        "included/improved/skills/bash-script-generator-current/SKILL.md",
         "included/improved/skills/bash-script-generator-current/provenance/original-SKILL.md",
         "included/improved/skills/bash-script-generator-current/references/exit-status.md",
         "included/improved/skills/bash-script-generator-current/scripts/count-lines.sh"
@@ -4298,12 +4296,9 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/bash-pipeline/source.json",
-        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-validator-skill-md.json",
         "included/improved/skills/bash-script-validator-current/LICENSE",
         "included/improved/skills/bash-script-validator-current/NOTICE.md",
-        "included/improved/skills/bash-script-validator-current/SKILL.md",
         "included/improved/skills/bash-script-validator-current/provenance/original-SKILL.md",
-        "included/improved/skills/bash-script-validator-current/references/validation.md",
         "included/improved/skills/bash-script-validator-current/scripts/has-record.sh"
       ]
     },
@@ -4401,16 +4396,6 @@
         "included/improved/skills/makefile-validator-current/SKILL.md",
         "included/improved/skills/makefile-validator-current/examples/Makefile",
         "included/improved/skills/makefile-validator-current/references/validation.md"
-      ]
-    },
-    {
-      "id": "loki-metric-replay",
-      "review": {
-        "path": "artifacts/research/2026-12-21/loki-metric-replay/review.json",
-        "sha256": "9b479f5f32a2363069bb03ecd714a73bfa474b625823757cfbe6df835204fb48"
-      },
-      "sources": [
-        "tests/skill_cli_replay.py"
       ]
     },
     {
@@ -6218,15 +6203,13 @@
         "sha256": "9a1d947ada6d9f680d68aa539aa8de006b688cfcd71048fce39b3f3a2fda336a"
       },
       "sources": [
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md.json",
         "docs/installation.md",
         "included/improved/skills/backend-patterns-current/SKILL.md",
         "included/improved/skills/backend-patterns-current/references/actions.json",
         "included/improved/skills/backend-patterns-current/references/durable-jobs.md",
         "included/improved/skills/backend-patterns-current/references/reservations.py",
-        "tests/test_backend_reservations.py",
-        "tests/test_installed_search.py"
+        "tests/test_backend_reservations.py"
       ]
     },
     {
@@ -6249,13 +6232,34 @@
         "sha256": "a41c0654cfbe7d4193ad5a200f75a97800060e2ca8d2f1754476449df0f9f14d"
       },
       "sources": [
-        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_development_plan_report.py",
         "tools/_confirmation.py",
         "tools/report_development_plan.py"
       ]
+    },
+    {
+      "id": "bash-publication",
+      "review": {
+        "path": "artifacts/research/2026-12-29/bash-publication/review.json",
+        "sha256": "42f4cc0bd02df5e79e5c100feba9f73dc54597f5e91e6270fe412a0a0634c046"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-generator-skill-md.json",
+        "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-validator-skill-md.json",
+        "docs/improvement-plan.md",
+        "included/improved/skills/bash-script-generator-current/SKILL.md",
+        "included/improved/skills/bash-script-generator-current/references/actions.json",
+        "included/improved/skills/bash-script-generator-current/references/publication.md",
+        "included/improved/skills/bash-script-generator-current/scripts/publish-records.sh",
+        "included/improved/skills/bash-script-validator-current/SKILL.md",
+        "included/improved/skills/bash-script-validator-current/references/actions.json",
+        "included/improved/skills/bash-script-validator-current/references/validation.md",
+        "tests/skill_cli_replay.py",
+        "tests/test_installed_search.py"
+      ]
     }
   ],
-  "history_sha256": "6ad4bb51d57a581ba2bb6314181a8c084289cecb71c0a34958cebc60d3c24eba"
+  "history_sha256": "fa4183de8e0a2a7820b9a126b1ece961dbd3916ecc7ac7e07615fc5a159b3a80"
 }

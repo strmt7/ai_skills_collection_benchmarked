@@ -1,0 +1,57 @@
+{
+  "$topics": [
+    [
+      "bash",
+      "write"
+    ],
+    [
+      "bash",
+      "create"
+    ],
+    [
+      "bash",
+      "generate"
+    ],
+    [
+      "bash",
+      "implement"
+    ],
+    [
+      "bash",
+      "build"
+    ],
+    [
+      "bash",
+      "draft"
+    ],
+    [
+      "bash",
+      "repair"
+    ],
+    [
+      "bash",
+      "utility"
+    ],
+    [
+      "bash",
+      "cli"
+    ]
+  ],
+  "draft-script": [
+    "read-prompt"
+  ],
+  "trace-caller": [
+    "read-code",
+    "read-tests"
+  ],
+  "edit-script": [
+    "read-code",
+    "read-tests",
+    "edit-code"
+  ],
+  "verify-script": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

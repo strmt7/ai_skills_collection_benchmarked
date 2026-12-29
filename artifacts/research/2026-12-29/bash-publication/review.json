@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "93172e1dd966ccef4e3dd65da3dba92903a00be5",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "a767e87dd8036717f91a19f88aeec1be3d4fc4e48474e9c8d17e46c7e80cdff3"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-generator-skill-md.json",
+      "sha256": "df2cbc11de5db37b356ec70101811ecbaed3dae37cfbb8021c52f6e7355f58b7"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-bash-script-validator-skill-md.json",
+      "sha256": "5509a2b70ae149d7518c22e9d934df4bc604f99ffc7654754ca770897ffeed75"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "838d17ebe21f886f46a7cd7780ccc6752d80be20d9952009e00429b971d79b49"
+    },
+    {
+      "path": "included/improved/skills/bash-script-generator-current/SKILL.md",
+      "sha256": "438d37e1eb136d1f50a5bef9ee7d741cebf03ea98421945e52aa459585109781"
+    },
+    {
+      "path": "included/improved/skills/bash-script-generator-current/references/actions.json",
+      "sha256": "554ad0cbc543566906fb37356a764a6a703347c43003ab4af716e7efec33dc76"
+    },
+    {
+      "path": "included/improved/skills/bash-script-generator-current/references/publication.md",
+      "sha256": "28cb33c49fb9d45a8c464cdf4f3af78443768804310ea77a6d4d7ff05fe70d8c"
+    },
+    {
+      "path": "included/improved/skills/bash-script-generator-current/scripts/publish-records.sh",
+      "sha256": "239f6a5397b73edb3362f38da7aa643b1d820a223a948b92a9a46cd7262b1762"
+    },
+    {
+      "path": "included/improved/skills/bash-script-validator-current/SKILL.md",
+      "sha256": "f843c44a843604688e4a991200e9480a750e9a903d816c87b8922a8842cd21ac"
+    },
+    {
+      "path": "included/improved/skills/bash-script-validator-current/references/actions.json",
+      "sha256": "c29e28610726e186259a9b6ed89801205e729659bf2c5d69055dbad098ced21e"
+    },
+    {
+      "path": "included/improved/skills/bash-script-validator-current/references/validation.md",
+      "sha256": "973c2cd604123aa9f5478573bc87828ac893586da7a51a88e96c3ebf307e3ab4"
+    },
+    {
+      "path": "tests/skill_cli_replay.py",
+      "sha256": "d96c341d06e8fc73d6aa03f54410390fd899e939b27aa3d061575729dde39c82"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "2df35a1b33bac0d4e05fb7e80376828a3992a3c63ab0fd0681471e6f11fdd859"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Maintained Bash generation and validation procedures. Linux publication controls use a private single-writer directory. No model outcomes, release qualification or assumptions about other filesystems.",
+  "checks": [
+    "Verified the earlier maintained archive. Neither Bash guide declared actions. On a gzip stream with corrupted checksum, direct redirection through sort overwrote a good report twice. The status was zero by default and one with pipefail. Both changes to the report were undesirable.",
+    "Ran Bash 5.2.21 with GNU coreutils 9.4 on Linux and checked all three shell examples with ShellCheck 0.12.0. Tested normal publication and a repeat, empty output, option-like paths with whitespace and a newline, checksum failure, identical input and destination, hard and symbolic links, directory targets, partial output before consumer failure, failed rename and termination before rename. Checked output bytes, private permissions and preservation of the old inode and directory contents on failures.",
+    "Nine independent changes to disposable copies failed the publication test. These removed pipeline failure detection, masked a consumer failure, omitted cleanup, masked a rename failure, allowed an input alias or a symbolic destination, kept duplicates, ignored termination or redirected into the destination. The unmodified example passed before and after the changes.",
+    "Verified the direct, inline and library layouts with all 130 portable guides. For each of 512 action combinations, checked both new procedure sets and compared eligibility of the 128 other guides to the earlier installation. Of 23 guides with declarations, 22 are eligible with every action enabled. One requires explicit selection.",
+    "Sixteen local discovery checks gave three script drafts, four shell reviews and one abstention on eight Bash requests. A request to build a script handling whitespace did not meet the topic check. The eight other requests retained their recommendations or abstentions. These checks do not establish relevance.",
+    "Replayed both SkillRet training panels from the 26 December retrieval study on each installation. The same 8192 requests were used under each permission set. Each set yielded 33 generator and 21 validator offers. With read-prompt one previous Python suggestion disappeared. With code and test access, three prior offers disappeared, one documentation guide appeared and one Pydantic suggestion switched to FastAPI. The training labels do not establish accuracy on these maintained guides.",
+    "Windows Python 3.14 passed 1014 affected tests. The five skipped POSIX checks ran on Linux, where Python 3.11 and 3.14 each passed 1019. Lint, formatting and project type checks passed across tools and tests. The two changed Python files passed compilation and type checks for Python 3.11 through 3.14 targeting Windows and Linux."
+  ],
+  "test_targets": [
+    "tests/test_installed_search.py",
+    "tests/test_improved_skills.py",
+    "tests/test_improvement_ledger.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_package_search.py",
+    "tests/test_package_library.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_skills.py",
+    "tests/test_package_activation.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_bash_generator_repair.py",
+    "tests/test_muse_lookup.py"
+  ],
+  "native_targets": [
+    "BashExample",
+    "NativeExamples.test_shellcheck"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://man7.org/linux/man-pages/man1/bash.1.html",
+      "native_result_sha256": "a5db94ea6e2cbbf6c31911c16b45dd65b8a11b0efb8f1176487811131372beb8"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://man7.org/linux/man-pages/man1/mv.1.html",
+      "native_result_sha256": "262b68c04fbb57c9d0a23386951b195d5ab0678fcacefd2223a2386c5c5b7b0f"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://man7.org/linux/man-pages/man1/mktemp.1.html",
+      "native_result_sha256": "eba3bebe46a5fea88a6dacd12bc29a66f8a3ad4fe67b72b97227bed563e084f9"
+    }
+  ],
+  "prior_archive_sha256": "114e7278e4c61d52ea925dda115131f6546e069b4343a48cd85e08958204332b",
+  "external_replay": [
+    {
+      "panel": 0,
+      "actions": [
+        "read-prompt"
+      ],
+      "queries": 4096,
+      "previous": 38,
+      "current": 65,
+      "generator": 18,
+      "validator": 10,
+      "dropped": 1,
+      "new_other": 0,
+      "switches": 0,
+      "decisions_sha256": "16ee1a6c88737ecbd4c238ec905f98c70faac6cd5b5e754549a6070202fafdea"
+    },
+    {
+      "panel": 0,
+      "actions": [
+        "read-code",
+        "read-tests"
+      ],
+      "queries": 4096,
+      "previous": 151,
+      "current": 178,
+      "generator": 18,
+      "validator": 10,
+      "dropped": 2,
+      "new_other": 1,
+      "switches": 1,
+      "decisions_sha256": "bdc74ddc4e2e1ec816e6ad6e5a13cdcad6502e8467ecc10c13ec0a22a0d164bd"
+    },
+    {
+      "panel": 1,
+      "actions": [
+        "read-prompt"
+      ],
+      "queries": 4096,
+      "previous": 30,
+      "current": 56,
+      "generator": 15,
+      "validator": 11,
+      "dropped": 0,
+      "new_other": 0,
+      "switches": 0,
+      "decisions_sha256": "8e497bfc45cfe39b27f3ec32d4d78c5200d63693514212aa977c7345b7a35f55"
+    },
+    {
+      "panel": 1,
+      "actions": [
+        "read-code",
+        "read-tests"
+      ],
+      "queries": 4096,
+      "previous": 154,
+      "current": 179,
+      "generator": 15,
+      "validator": 11,
+      "dropped": 1,
+      "new_other": 0,
+      "switches": 0,
+      "decisions_sha256": "e5c4afc13095ce0f2a744ff6e286425ac38230b51942e21c3a3ad6ecdf57126b"
+    }
+  ]
+}

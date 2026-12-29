@@ -6,6 +6,23 @@ license: Apache-2.0
 
 # Validate a shell script
 
+## Choose a procedure
+
+- **Review a supplied snippet** (`review-shell`). Work only from the
+  prompt. Trace a success and a failure through each stage, redirection
+  and status check. State the assumed interpreter and what needs a run.
+- **Inspect the implementation** (`inspect-shell`). Read the caller,
+  script and tests. Locate the first point where data or an exit status
+  can change unnoticed. Separate observed facts from hypotheses.
+- **Write a regression** (`test-shell`). Read the code and existing tests.
+  Add an isolated case that checks both the caller's result and the
+  state left behind. Do not edit the implementation or claim a pass.
+- **Reproduce and verify** (`verify-shell`). Review the code and tests.
+  Run authorized isolated checks only. Report the first failing stage
+  and the evidence for any recovery. Leave edits to a separate step.
+
+## Establish the contract
+
 Start with the exact caller. A shebang selects the interpreter for direct
 execution. An explicit `sh file`, `bash -e file` or sourced file uses the
 caller's chosen shell and options. Record the version, working directory,
@@ -25,9 +42,9 @@ contract before changing any error handling.
 3. Reproduce the failing invocation. Capture stdout, stderr and exit status
    separately. Compare the output bytes and filesystem effects as well as
    status. Keep traces private because expanded arguments can contain data.
-4. Change one cause at a time. Repeat the failure, the normal case and a
+4. After a proposed fix, repeat the failure, the normal case and a
    neighboring boundary under the original caller. State any untested shell
-   or platform. Document the minimal fix and a regression test.
+   or platform. Report which check distinguishes the two versions.
 
 ## Review the data path
 
@@ -42,6 +59,10 @@ contract before changing any error handling.
   `statuses=("${PIPESTATUS[@]}")` immediately after the pipeline on the
   branch that needs the values. A later command overwrites them.
   A consumer that exits early may prevent upstream validation.
+- Inspect the destination even on failure. With `producer | sort > report`,
+  the output redirection can destroy a good report before either command
+  finishes. Turning on `pipefail` changes the status, with no rollback.
+  Try the [published file checks](references/validation.md#check-the-published-file).
 - Check command substitutions and functions used in conditions under
   the caller's actual error mode. A declaration can mask a substitution's
   exit status. Split declaration and assignment when the status matters.
