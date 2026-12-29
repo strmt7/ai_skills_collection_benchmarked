@@ -1,0 +1,1058 @@
+[
+  {
+    "position": 1,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 8,
+      "plus": 249
+    },
+    "receipt": "51d660a15c532651dadee7a9bbc1d76b7e2b581c6a24553e4ab51dc441de38c5"
+  },
+  {
+    "position": 1,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 8,
+      "plus": 249
+    },
+    "receipt": "f85db660b9e713ac1b96fa58938d1604d20cdb9858f8d138ee944d501eeb2ffc"
+  },
+  {
+    "position": 2,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 1,
+      "plus": 903
+    },
+    "receipt": "21c7361a436066b58e939def2970ad538b4a5d32fd43367357727e998ccff94a"
+  },
+  {
+    "position": 2,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 1,
+      "plus": 903
+    },
+    "receipt": "e0e3110b60c9b04277c1274174b88442bb6fbb707e522c75a697249f017ab537"
+  },
+  {
+    "position": 3,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 405
+    },
+    "receipt": "1b2070ddc37df964c789789bd3f10cfac9e213aa915cd59d9d6e458ff5879065"
+  },
+  {
+    "position": 3,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 405
+    },
+    "receipt": "5cf5642f33e95e5953c9c308bec6347604712e413ad03628c396e69ee388f712"
+  },
+  {
+    "position": 4,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 12,
+      "plus": 1000
+    },
+    "receipt": "86a84698bac53257e600229d7a3ab2b5270fe28e56de29a3f3f889949d4c2864"
+  },
+  {
+    "position": 4,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 12,
+      "plus": 1000
+    },
+    "receipt": "455ea71db730a7b5e75fcf17cb6594b8d6563b691c6f3f43e69a16f2595f725a"
+  },
+  {
+    "position": 5,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 4,
+      "plus": 178
+    },
+    "receipt": "75098e412e40ee07db16504047311b9f4230bc89beb96ac8324784d440a65c60"
+  },
+  {
+    "position": 5,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 4,
+      "plus": 178
+    },
+    "receipt": "c2bb5bc5ebcf63ffa8d78c8842ed4531ce259884e9b6b748b64f8df8e02bcd6e"
+  },
+  {
+    "position": 6,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 862
+    },
+    "receipt": "96bebe7827b740f2b0994e69cd91e035baf131a7f92be77ea82dfa00b62c2525"
+  },
+  {
+    "position": 6,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 862
+    },
+    "receipt": "6bd1c48b2b46f39a5c442ff157f37f3d368245ba09974ff15e3670dfdf099f9f"
+  },
+  {
+    "position": 7,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 7,
+      "plus": 999
+    },
+    "receipt": "bac465b432daa4e12c40f1158acf493166a46eea07c344b23444d23096288a3c"
+  },
+  {
+    "position": 7,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 7,
+      "plus": 999
+    },
+    "receipt": "38a64f13685a07d02daf81f220a585e1bb6e6b92a92814ee925cc73381f9f63b"
+  },
+  {
+    "position": 8,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 5,
+      "plus": 970
+    },
+    "receipt": "35eec0f4295b1769e3234fe2faa59d4772dc260297c14ce4cdc5a0afe4040447"
+  },
+  {
+    "position": 8,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 5,
+      "plus": 970
+    },
+    "receipt": "a37d28a158dc77fd2641971534838d9365b4e6d5793b2c3a4bc82946bef57171"
+  },
+  {
+    "position": 9,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 8,
+      "plus": 1000
+    },
+    "receipt": "9a742cc6822375340369c5bd707f262a4b61d0031ada6f68b61de12faf439300"
+  },
+  {
+    "position": 9,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 8,
+      "plus": 1000
+    },
+    "receipt": "df9cbbdf24b8488f984344d635f14565f352c29080973ab41c06e612c393f5d9"
+  },
+  {
+    "position": 10,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 933
+    },
+    "receipt": "73d529d7f53f58f935c6f5c987933ccfa5ae468c2711a4f3d48e8473e82edb5e"
+  },
+  {
+    "position": 10,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 933
+    },
+    "receipt": "8d10d0659a93d6d3e4d0586a630d3abc37f3045bfb27fe6802dba4ecacf8abab"
+  },
+  {
+    "position": 11,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 10,
+      "plus": 180
+    },
+    "receipt": "23bb6501599e8276a4fa19a0652c2d8ea6081003fcb2d5165450077ce5c71c3d"
+  },
+  {
+    "position": 11,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 10,
+      "plus": 180
+    },
+    "receipt": "089aaf4dc711d0b3e65f69a1f9d93f4db16d1c40f37d83ecd7ec40cb2c3618bc"
+  },
+  {
+    "position": 12,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 6,
+      "plus": 1000
+    },
+    "receipt": "fbb63ccdfca0184b7f807c7195b77be0633b97919cf803196503e0cd78be860a"
+  },
+  {
+    "position": 12,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 6,
+      "plus": 1000
+    },
+    "receipt": "254f9f566c88cf62b3f97c28730578ed5de871f9c1f6acca0c3d717adcd04ae9"
+  },
+  {
+    "position": 13,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 5,
+      "plus": 112
+    },
+    "receipt": "46e219354dc23530bc40c0dcb394297a67725321da822df61bd4cf241a1c5fa2"
+  },
+  {
+    "position": 13,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 5,
+      "plus": 112
+    },
+    "receipt": "27255cff3a2a6c7b46dacff24eac4b4894a3004b96a609289fb2ea036d1f046b"
+  },
+  {
+    "position": 14,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 6,
+      "plus": 898
+    },
+    "receipt": "4375c4a31e99d480416d90f6988245320e3c025fb46772be05effc75154e5786"
+  },
+  {
+    "position": 14,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 6,
+      "plus": 898
+    },
+    "receipt": "eae5b6d3e72fb565bb78a79eeaa47bcde5ff9826f90e81c9eb28acca77d87cf2"
+  },
+  {
+    "position": 15,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 5,
+      "plus": 215
+    },
+    "receipt": "389e486c7925fd4f65ece0c17d72a4709406292f60e11619b7aabebf6be67955"
+  },
+  {
+    "position": 15,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 5,
+      "plus": 215
+    },
+    "receipt": "82ab7740e9e6e10975292fd9d9b310387c814d5d547a601b96dcb175aa464751"
+  },
+  {
+    "position": 16,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 7,
+      "plus": 1000
+    },
+    "receipt": "260f6d020bbd2599701c8478a0de8a66215162be39ddea1af0dbd0c4a54e2795"
+  },
+  {
+    "position": 16,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 7,
+      "plus": 1000
+    },
+    "receipt": "30a5769bfb301f75d70def1c71b42e0a2b1beb471c1f3674b100bb3077be7cb6"
+  },
+  {
+    "position": 17,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 14,
+      "plus": 1000
+    },
+    "receipt": "3bf001b588b70e63367b2f34cc65c4d195f00f203dba79ce0c88eea8eae41848"
+  },
+  {
+    "position": 17,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 14,
+      "plus": 1000
+    },
+    "receipt": "8558937c8ab2a658ac0a70d41b4208e23a04d59deb797f30331f45e5075be2d3"
+  },
+  {
+    "position": 18,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 983
+    },
+    "receipt": "365a9130ae5b3ceac02335fe460e8831093e0cf30844b16e6a8e83add0926ac5"
+  },
+  {
+    "position": 18,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 983
+    },
+    "receipt": "d8ff02e0efa55f99f0a3e158f4ce4a5ec9d97f80dcc81a134c187ae27058bcd3"
+  },
+  {
+    "position": 19,
+    "case": "reference",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 100,
+      "plus": 788
+    },
+    "receipt": "ccfff587ce2051938e31d26ca1fe9eb51c2bf537077fa76b633b50322a0e1ad6"
+  },
+  {
+    "position": 19,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 100,
+      "plus": 788
+    },
+    "receipt": "ead991108c8a5edbafda50ba0a9aec2c738986145904d54505e7d5b65236109e"
+  },
+  {
+    "position": 20,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 7,
+      "plus": 979
+    },
+    "receipt": "65e94a7ff3b81a96d3e9106fe180928d1bfe67186c86a17bc287e18da840b388"
+  },
+  {
+    "position": 20,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 7,
+      "plus": 979
+    },
+    "receipt": "fbe555e8243baae9162457270911a7c06286fb79289ecad4cbadb3f0331e2ff3"
+  },
+  {
+    "position": 21,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 4,
+      "plus": 139
+    },
+    "receipt": "eed411f4ca028a9ccef9c9ad0609c4c22364de8af3aef1e2a0afa43420c88b8d"
+  },
+  {
+    "position": 21,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 4,
+      "plus": 139
+    },
+    "receipt": "e64291a1f18b24122785b0288ab96a9cedd83448f54cb8f3a74de083670e2f62"
+  },
+  {
+    "position": 22,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 5,
+      "plus": 999
+    },
+    "receipt": "07286ff9a3a401afbff9d006022cdc04a5252a63eda0f5ce47dee229dca2c37a"
+  },
+  {
+    "position": 22,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 5,
+      "plus": 999
+    },
+    "receipt": "3ed08f3de16a999d4bb96c3d0f3c242efb0f1b5f3f27169f46dd5af86a3f8020"
+  },
+  {
+    "position": 23,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 5,
+      "plus": 953
+    },
+    "receipt": "5e2c5c01620324edd5a8f1e1afd4e11707105ebc65aade30563ee3788e3f60a6"
+  },
+  {
+    "position": 23,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 5,
+      "plus": 953
+    },
+    "receipt": "37b86f3c9a40ddeab86b4c68e34b63d2161cf2576801985c671e78433328fc06"
+  },
+  {
+    "position": 24,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 6,
+      "plus": 976
+    },
+    "receipt": "470d929e46e5ae9da63180a52c81b2c69435845d3128cdef713e7248b1efc004"
+  },
+  {
+    "position": 24,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 6,
+      "plus": 976
+    },
+    "receipt": "6d7a4f16b13c9fab3f83f04727030c45faa72b13a3d8adeb3730ae92fde36b40"
+  },
+  {
+    "position": 25,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 111
+    },
+    "receipt": "a73a8327cc4a72a71cfd1650878bf291f5f73edd205f0b6dd6a4c28c651233b8"
+  },
+  {
+    "position": 25,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 111
+    },
+    "receipt": "6761f406f2e0c5b83ad15c9f61a81abffc82719acfaea80515146145a5128d33"
+  },
+  {
+    "position": 26,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 109
+    },
+    "receipt": "def80f27f14fb860bedb2a82ba510eb687dee31255df4a7f8d0b8e6bea6a3b23"
+  },
+  {
+    "position": 26,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 109
+    },
+    "receipt": "3ef8401eaf58c4894657ec357261e96e46707d0a00a6108b92dcfacf92fbad54"
+  },
+  {
+    "position": 27,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 108
+    },
+    "receipt": "8c5262fb165aea4808dd616bd4846994ee556edf62536a08d0dc1dd80c4e8459"
+  },
+  {
+    "position": 27,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 108
+    },
+    "receipt": "a5ac172c0c94008173fab1407a1923128e5c7ea0e8cdbf2c446aa77306196a15"
+  },
+  {
+    "position": 28,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 128
+    },
+    "receipt": "8ea38625b103e77c3f6ecee5cd75df86700716d3c9ad1170f4c4404cdd9dbafa"
+  },
+  {
+    "position": 28,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 128
+    },
+    "receipt": "b9b2a653a5f9d85fc28b18bf125025b14f1339ff21d6ec906e60994a892bff02"
+  },
+  {
+    "position": 29,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 109
+    },
+    "receipt": "840e5ef0dae905dfa0eaeff863ec6006010f2f5b4e59bc30c86689a9f5eb1a4f"
+  },
+  {
+    "position": 29,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 109
+    },
+    "receipt": "28e65ab8e848a554732c0ab697038ebf7415b2e761166c738b720b66f2798076"
+  },
+  {
+    "position": 30,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 104
+    },
+    "receipt": "1ccd4061eb84777f9fbd0d329f21b2b15eef337504173998b8010c1418a9962f"
+  },
+  {
+    "position": 30,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 104
+    },
+    "receipt": "7f718ec82f51d285d1d3ef56158bc7f549bd6f527c8fb28e2787dfbbcdda9dc4"
+  },
+  {
+    "position": 31,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 104
+    },
+    "receipt": "ee963c2fb6b705b1220e35360450c43745be6de687c15d6e9e376133bfc2263a"
+  },
+  {
+    "position": 31,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 104
+    },
+    "receipt": "25264c0740651f362bfc17c4a6ece9e7ffbb12ab870bd99fbf78f8afd28c6fcc"
+  },
+  {
+    "position": 32,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 118
+    },
+    "receipt": "485123179c742e00af06830712cf77bf4e2e256747dec513948742855590f004"
+  },
+  {
+    "position": 32,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 118
+    },
+    "receipt": "730b892ee5575f19e84bc2ce703fef09d6323587fd2a2994039b992372b8793d"
+  },
+  {
+    "position": 33,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 102
+    },
+    "receipt": "60a0ef1e60139d09a4cb92670818e5e5d2d12c76daa5dbe4c53d61fd3ec8e337"
+  },
+  {
+    "position": 33,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 102
+    },
+    "receipt": "79740637cd6428ef7dace89114a81164d448845d5e7846b5e2ae2e5fe1b510b5"
+  },
+  {
+    "position": 34,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 102
+    },
+    "receipt": "c8bc3fd5b09381b41887fcec8723e2df97e9cc7a464b5d07674208270b5b48b2"
+  },
+  {
+    "position": 34,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 102
+    },
+    "receipt": "d594d5b4a32ca03c958d8fcc27c501922be23d9290f69bf2b54d0c3db3e08d08"
+  },
+  {
+    "position": 35,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 109
+    },
+    "receipt": "d4f7158a375024f37256c05982da8e18053258be0dc4c37432cd40504a9e598e"
+  },
+  {
+    "position": 35,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 109
+    },
+    "receipt": "1bf6353b32ff0428ba8aa23fe0096757877a060c67844b65fbec0c656bbea135"
+  },
+  {
+    "position": 36,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 121
+    },
+    "receipt": "228d911298af6b0c5074c3268888bd0c2d90fb1a398826539d2fd29b1ccbd866"
+  },
+  {
+    "position": 36,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 121
+    },
+    "receipt": "f96d1754d6e4ca2b03ff56f5c8ad18f9760e5a506026c6a5ee5a401f9103acac"
+  },
+  {
+    "position": 37,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 106
+    },
+    "receipt": "1585b8d94e8e185b98549ddb055ff58378d200f3d1e2da891d8f9334eaf3e079"
+  },
+  {
+    "position": 37,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 106
+    },
+    "receipt": "64f796cbf402c4440d1d02a1e58a38f6c0a091a462a2c630dbde28562b00d75d"
+  },
+  {
+    "position": 38,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 106
+    },
+    "receipt": "e9deb7088893250a4814e588d93f47db823586d374bc68d756e61e252f5bf66f"
+  },
+  {
+    "position": 38,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 106
+    },
+    "receipt": "2f6ebce45c73d42b39cc6a4d9518ebc63206f026a90915408d3460809a64b70b"
+  },
+  {
+    "position": 39,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 104
+    },
+    "receipt": "ae3354780db6e399fab91a049e477b7a3bc0fca7e2c877cbe69c16917c1ac9b3"
+  },
+  {
+    "position": 39,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 104
+    },
+    "receipt": "55458eab6ae4dee6f885bb1fe7ef11433f8a6a1591e9291f860cf0f5f71b9e26"
+  },
+  {
+    "position": 40,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 120
+    },
+    "receipt": "dab175019edf34c98cc611a9edcb4cd178e4be4447d147557baeff0ecabdee70"
+  },
+  {
+    "position": 40,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 120
+    },
+    "receipt": "127288b237014ae02c2185095cae6810124387b4eeb42f350402e150f9fee4c3"
+  },
+  {
+    "position": 41,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 106
+    },
+    "receipt": "7ffe55637783479551c6de74cfa3dde8c4f2c91edf37c1fc97af3a0e6c723f50"
+  },
+  {
+    "position": 41,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 106
+    },
+    "receipt": "9340e7236c1dc42306a87935fa10e9fe0cb2ec08801afb863b7a614828ad5b06"
+  },
+  {
+    "position": 42,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 106
+    },
+    "receipt": "8d402cc5d2c2fa16b69aea22d3bc77db9a3a1fb67cb067ccdf2b0ea0b1cd418f"
+  },
+  {
+    "position": 42,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 106
+    },
+    "receipt": "0dd1eace83112c1ce9c2008d47ae1b4124e2f1c85acdc7212ab0fcab7a7fa797"
+  },
+  {
+    "position": 43,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 105
+    },
+    "receipt": "8c7be43e6a99674ac7a4012aae77ef452be6a694f4514364a465f6d836dbd3c6"
+  },
+  {
+    "position": 43,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 105
+    },
+    "receipt": "48dea89501a7bf5bfecf738130f027d245b423edbfddfec790061e7226b55ce5"
+  },
+  {
+    "position": 44,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 111
+    },
+    "receipt": "30a3ae707675ad40d7140e0cf932e0dbdad994d2c1fc74c578401dee4f6e8a00"
+  },
+  {
+    "position": 44,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 111
+    },
+    "receipt": "dcfc3977b406c4dfc3d550d9db1d28a53b6f88a70c4df17cc2d58b412248858a"
+  },
+  {
+    "position": 45,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 4,
+      "plus": 106
+    },
+    "receipt": "575d58a0b268e129c6df4b242beaa9c5a06f2c96469d2e6e54a3fb39189f473f"
+  },
+  {
+    "position": 45,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 4,
+      "plus": 106
+    },
+    "receipt": "2cae04ed3374d6324de895866369d08dcfb2eabffab47acd25cf866551712a44"
+  },
+  {
+    "position": 46,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 121
+    },
+    "receipt": "a5820731ba23d8ade8a0208dff56cc223551a4bbdb59c3a0fbfdc94e480f9735"
+  },
+  {
+    "position": 46,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 121
+    },
+    "receipt": "5f01e3f6b63e348f1938f43aa9b2d54eed1d9ad59c0ed270dd46746e871892b5"
+  },
+  {
+    "position": 47,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 3,
+      "plus": 108
+    },
+    "receipt": "a6a6c4714acbe911dd00889573442825573bc3b8dfa01ce42fdfca9c22238155"
+  },
+  {
+    "position": 47,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 3,
+      "plus": 108
+    },
+    "receipt": "e9d000a58f3ca07f7b5d7f699e8435c295dbe2884e310b006e4b3700f5e8f8da"
+  },
+  {
+    "position": 48,
+    "case": "reference",
+    "base": "pass",
+    "plus": "pass",
+    "cases": {
+      "base": 4,
+      "plus": 112
+    },
+    "receipt": "e0cbbe4324caa021a754f1cdee09cba4583412f520fbe0f4cba518d94c5c758c"
+  },
+  {
+    "position": 48,
+    "case": "empty",
+    "base": "fail",
+    "plus": "fail",
+    "cases": {
+      "base": 4,
+      "plus": 112
+    },
+    "receipt": "23bf05040b8c3eb82744c3b5a9b1ec1ff3c4df94adea7ffc863b592c767f7451"
+  }
+]

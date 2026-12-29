@@ -742,10 +742,28 @@ def test_screened_python_study_is_disjoint_and_cannot_confirm() -> None:
             _assert_excluded(family, identity, digest)
 
 
+def test_procedure_study_reserves_both_suites_even_when_a_control_fails() -> None:
+    allocation = json.loads(confirmation.PROCEDURE.read_bytes())
+    original = confirmation.development_tasks()
+    screened = json.loads(confirmation.SCREENED.read_bytes())["assignments"]
+    controls = confirmation.publisher_reservations()
+    assigned = allocation["assignments"]
+    assert set(assigned) == {"humaneval", "mbpp"}
+    assert len({digest for group in assigned.values() for digest in group.values()}) == 48
+    assert "HumanEval/32" in assigned["humaneval"]
+    for family, tasks in assigned.items():
+        assert len(tasks) == 24
+        assert set(tasks).isdisjoint(original[family])
+        assert tasks.keys().isdisjoint(controls[family])
+        assert tasks.keys().isdisjoint(screened[family])
+        for key, digest in tasks.items():
+            _assert_excluded(family, confirmation.publisher_digest(family, key), digest)
+
+
 def test_metadata_reservations_do_not_claim_prompt_coverage() -> None:
     reserved, content = confirmation._exposure()
-    assert len(reserved) == 431
-    assert len(content) == 402
+    assert len(reserved) == 479
+    assert len(content) == 450
     sources = json.loads(confirmation.ENGINEERING.read_bytes())["tasks"]
     assert sum(row["partition"] == "development" for row in sources) == 12
     assert sum(row["partition"] == "holdout" for row in sources) == 11
@@ -757,7 +775,7 @@ def test_metadata_reservations_do_not_claim_prompt_coverage() -> None:
     assert all(confirmation.publisher_digest("swe-skills-bench", item["task_id"]) in reserved for item in selected)
 
 
-@pytest.mark.parametrize("name", ["ENGINEERING", "SWE_SKILLS", "CANDIDATES", "RESERVATIONS", "SCREENED"])
+@pytest.mark.parametrize("name", ["ENGINEERING", "SWE_SKILLS", "CANDIDATES", "RESERVATIONS", "SCREENED", "PROCEDURE"])
 def test_changed_allocation_cannot_remove_exclusions(
     receipts: Path, monkeypatch: pytest.MonkeyPatch, name: str
 ) -> None:

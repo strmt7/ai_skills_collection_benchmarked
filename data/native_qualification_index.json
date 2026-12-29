@@ -731,16 +731,6 @@
       ]
     },
     {
-      "id": "authored-guide-section-links",
-      "review": {
-        "path": "artifacts/research/2026-12-03/authored-guide-links/review.json",
-        "sha256": "6e91bc47343eca274db1a0e4612c8b8ee39f93149354bf754f4115bfdacd0ff6"
-      },
-      "sources": [
-        "tests/test_documentation_contracts.py"
-      ]
-    },
-    {
       "id": "ledger-review-byte-transport",
       "review": {
         "path": "artifacts/research/2026-12-03/ledger-review-byte-transport/review.json",
@@ -6309,9 +6299,7 @@
         "artifacts/research/2026-12-29/screened-python/controls.json",
         "artifacts/research/2026-12-29/screened-python/verify.py",
         "benchmarks/agent-effectiveness/development/muse-python-screened/README.md",
-        "benchmarks/agent-effectiveness/development/muse-python-screened/allocation.json",
-        "tests/test_development_plan_report.py",
-        "tools/_confirmation.py"
+        "benchmarks/agent-effectiveness/development/muse-python-screened/allocation.json"
       ]
     },
     {
@@ -6327,13 +6315,34 @@
         "artifacts/research/2026-12-29/screened-python-results/evidence.json",
         "artifacts/research/2026-12-29/screened-python-results/measurements.csv",
         "artifacts/research/2026-12-29/screened-python-results/overlap.md",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
         "tests/test_report_muse_python_order.py",
         "tools/report_muse_python_order.py"
       ]
+    },
+    {
+      "id": "procedure-qualification",
+      "review": {
+        "path": "artifacts/research/2026-12-29/procedure-qualification/review.json",
+        "sha256": "9d4655c0b0dd377c4624bcba4fd77b1659dc648e5acd3324ed7527d9aea5ae71"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/procedure-qualification/README.md",
+        "artifacts/research/2026-12-29/procedure-qualification/controls.json",
+        "artifacts/research/2026-12-29/procedure-qualification/observed.json",
+        "artifacts/research/2026-12-29/procedure-qualification/oracle.py",
+        "artifacts/research/2026-12-29/procedure-qualification/verify.py",
+        "benchmarks/agent-effectiveness/development/muse-python-procedure/README.md",
+        "benchmarks/agent-effectiveness/development/muse-python-procedure/allocation.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tests/test_documentation_contracts.py",
+        "tests/test_muse_procedure.py",
+        "tools/_confirmation.py",
+        "tools/muse_procedure.py"
+      ]
     }
   ],
-  "history_sha256": "303ea0d506ad11f820e6147b7c2b1899510d431ec46565f4e4faff0f5cbf74ec"
+  "history_sha256": "e153d2b0034b91b3d8ff13db1fe54f4fde5442cba78b9d573b1e6a641bcd970d"
 }

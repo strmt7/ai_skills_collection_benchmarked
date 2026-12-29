@@ -2044,7 +2044,8 @@
       },
       "superseded_sources": [
         "docs/development-handoff.md",
-        "docs/installation.md"
+        "docs/installation.md",
+        "tests/test_documentation_contracts.py"
       ]
     },
     {
@@ -7199,6 +7200,7 @@
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "tests/test_azure_pipeline_sequence_preflight.py",
         "tests/test_docs_python_inventory_evidence.py",
+        "tests/test_documentation_contracts.py",
         "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py",
         "tests/test_package_skills.py",
@@ -7292,6 +7294,7 @@
         "docs/security-publication-checkpoint.md",
         "tests/fixtures/check_files_resume.py",
         "tests/skill_sdk_replay.py",
+        "tests/test_documentation_contracts.py",
         "tests/test_improved_skills.py",
         "tests/test_improvement_ledger.py"
       ]
@@ -9906,6 +9909,19 @@
       "review": {
         "path": "artifacts/research/2026-12-29/screened-python/review.json",
         "sha256": "5a8f256de1d67b23ae9d48a4e10d7f2b2bd39a7d783567466c9c75717c3a71c6"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tools/_confirmation.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/screened-python-results/review.json",
+        "sha256": "434ace7d046c0cb29e155dd4732f9f71a2e91a0274e65b82bcb78e558ee6f507"
       },
       "superseded_sources": [
         "docs/development-status.md",

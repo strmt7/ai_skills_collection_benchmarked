@@ -1,0 +1,23 @@
+{
+  "packet_sha256": "7bfa8c5038282de8be751745b274f6172dd28b5ccee1f06bd523abbb8c802471",
+  "native_sha256": "9b9b8a4b1c270e52d4b884733b4dac660321e610bdeb7e9a1a4d43f36bb3fdc6",
+  "worker_sha256": "aa6f11680478608ff5e9c61f73689c30448256aba7a131c3b13bfc99d13d879f",
+  "observed": {
+    "base": {
+      "cases": 100,
+      "outside_tolerance": []
+    },
+    "plus": {
+      "cases": 788,
+      "outside_tolerance": [
+        119,
+        177,
+        185,
+        399,
+        616,
+        650,
+        694
+      ]
+    }
+  }
+}

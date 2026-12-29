@@ -34,6 +34,12 @@ separate engineering gates. Closing those gates cannot establish uplift.
    not explain it. Stop tuning on these tasks. Test a general hypothesis
    on unrelated development material. Does delivering one complete
    procedure help more than supplying every section of a guide?
+   - The [first matched draw](../artifacts/research/2026-12-29/procedure-qualification/README.md)
+     stopped at the HumanEval/32 reference control. Retain all 48
+     assignments. Use the [separate MBPP+ protocol](../benchmarks/agent-effectiveness/development/muse-python-procedure/README.md)
+     to test the 24 qualified tasks with their original assignments.
+     Resolve the reference failure against a reviewed publisher revision
+     before using that HumanEval+ group. No replacement is permitted.
    - Define the task and available actions before selection. Require an
      explicitly authored, self-contained procedure with its prerequisites,
      limits and checks. Do not truncate arbitrary sections or drop shared

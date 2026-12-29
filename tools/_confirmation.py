@@ -27,6 +27,9 @@ RESERVATIONS_SHA256 = "ea2f33aef8d93880cc5243373384df3b409dd836e3bac2f108f0e67d9
 SCREENED = ROOT / "benchmarks/agent-effectiveness/development/muse-python-screened/allocation.json"
 SCREENED_SHA256 = "926bf207033af25deed1142ee0e40a6f4f16854e4c232908d30fa60de719bbe7"
 
+PROCEDURE = ROOT / "benchmarks/agent-effectiveness/development/muse-python-procedure/allocation.json"
+PROCEDURE_SHA256 = "dc679f917fb8beaa5aa22521885a793571f5d35f234c7410571854ef9c61d332"
+
 # Historical selections supply additional identities even when original task text is unavailable.
 ENGINEERING = ROOT / "artifacts/research/2026-10-02/skillsbench-engineering-partitions.json"
 SWE_SKILLS = ROOT / "benchmarks/agent-effectiveness/development/swe-skills-pilot-v1/selection.json"
@@ -130,7 +133,9 @@ def development_content() -> dict[str, dict[str, str]]:
         for value in rows.values():
             _digest(value)
     screened = _allocation(SCREENED, SCREENED_SHA256)["assignments"]
-    for allocation in (publisher_reservations(), screened):
+    # A failed control prevents scoring but cannot undo exposure to its assignment.
+    procedure = _allocation(PROCEDURE, PROCEDURE_SHA256)["assignments"]
+    for allocation in (publisher_reservations(), screened, procedure):
         for family, tasks in allocation.items():
             existing = records.setdefault(family, {})
             if existing.keys() & tasks.keys():

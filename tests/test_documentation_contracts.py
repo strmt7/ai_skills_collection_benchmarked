@@ -111,6 +111,9 @@ def test_documentation_local_links_resolve():
         text = path.read_text(encoding="utf-8")
         for raw_target in LOCAL_LINK.findall(text):
             target = raw_target.strip().split("#", 1)[0].split("?", 1)[0]
+            commit = "https://github.com/strmt7/ai_skills_collection_benchmarked/commit/"
+            if target.startswith(commit) and not re.fullmatch(r"[a-f0-9]{40}", target.removeprefix(commit)):
+                broken.append((path.relative_to(ROOT).as_posix(), raw_target))
             if not target or target.startswith(("http://", "https://", "mailto:")):
                 continue
             if not (path.parent / target).exists():

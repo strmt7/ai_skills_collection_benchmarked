@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "2b627e8c5dd5bf5fdfe7f7fdffc59c424e45d829",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/procedure-qualification/README.md",
+      "sha256": "d1e02692a0151ff0d21fe0a14f7c946d1e0988c13a568b32df210b6706ee8c36"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/procedure-qualification/controls.json",
+      "sha256": "4bc6125f62cfdc29634589df35f13c42a3f616a7f98ca0a8cfa6b612416bad4f"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/procedure-qualification/observed.json",
+      "sha256": "c1cf44cf875583167715edf9e7db4989280a028523b785b92db7fa59c1afd3e0"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/procedure-qualification/oracle.py",
+      "sha256": "aa6f11680478608ff5e9c61f73689c30448256aba7a131c3b13bfc99d13d879f"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/procedure-qualification/verify.py",
+      "sha256": "1402408ff888e834a0bd82fe87b1bbadd305a54d939b5844078df87147c23f87"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-python-procedure/README.md",
+      "sha256": "46dddf89ddb8016354c9680ee5d33a51542375e8b39395c425302ee4e9b228f7"
+    },
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-python-procedure/allocation.json",
+      "sha256": "dc679f917fb8beaa5aa22521885a793571f5d35f234c7410571854ef9c61d332"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "d693593326f359b3b0f54e99776ba831fdc876cb34a6ec5cc7be2d922d3c4c7e"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "5131d0efbc440d054364d08242901fa892a3a425c5b57ac43bf07bce1c7b545f"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "a31aae29d3f5c3e416f54004dc09f5528b1b378856d22d0e8064c3ba908da337"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "7421b339b82f6baef68c95099946d4bf52f1d34e3c996bd5aa9308e5d0903eea"
+    },
+    {
+      "path": "tests/test_documentation_contracts.py",
+      "sha256": "6313d491b37b26734157d2a8390afe5cc29cd37700468573894eb2ffa096092a"
+    },
+    {
+      "path": "tests/test_muse_procedure.py",
+      "sha256": "b8cc033dc8a195aea8ae01d8e5670eb48be2a7edc26f053efd77c3b735e56d77"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "b9e18b4c967b3216fedaef4d70aff7c8ef45441b6b670bac5a465506a34635d0"
+    },
+    {
+      "path": "tools/muse_procedure.py",
+      "sha256": "f29fb34487a7b198b735676fc59e2717c3785174fc1d0b4c0dad34b2fc3935fc"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Offline qualification only. The two-suite design failed its reference control. A separate MBPP+ plan keeps every MBPP+ assignment. No model results or confirmation credit.",
+  "checks": [
+    "Reconstructed the 48 original matched assignments in a clean checkout and rejected a different publisher input. Recomputed the full six-family screening and restricted runtime counts. Reserved 48 new IDs and 48 additional content hashes regardless of qualification.",
+    "Verified 96 independent native controls, including the failed HumanEval/32 reference, and one isolated diagnostic. All 97 leases closed. The released evaluator skipped case accounting. The publisher reference also failed the unmodified residual condition on seven extra inputs here. The original issue reports six.",
+    "Rebuilt the installed guide and verified both delivery hashes. Independently reconstructed the 96 planned requests for MBPP+, their order in all six blocks and the absence of guidance from all 48 baselines. No model call is made by the preparation tool.",
+    "1,347 affected tests passed separately on Windows Python 3.14.11 and Linux Python 3.11.18 and 3.14.11. Ruff and full mypy passed. Checked changed tool and test modules for Python 3.11 through 3.14 on both target platforms."
+  ],
+  "test_targets": [
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_procedure.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_bigcodebench.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_transfer.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_check_swe_gate.py",
+    "tests/test_swe_task_overlap.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_report_muse_python_order.py",
+    "tests/test_installed_search.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_search.py",
+    "tests/test_retrieval_cohorts.py",
+    "tests/test_audit_muse_isolation.py",
+    "tests/test_readme_badges.py",
+    "tests/test_replay_muse_cases.py",
+    "tests/test_replay_muse_drafts.py",
+    "tests/test_replay_muse_examples.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2609.33153",
+      "native_result_sha256": "17680c248831915fd059a5386ab9c32ac900c4a9c71b4cb079298aafa9beefb9"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2609.26863",
+      "native_result_sha256": "081a8f21dc630d7aff6408eec03273f2781c00fbdfb9179491163b333c64990d"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "native_result_sha256": "84753d567c7e05b4e499af811c8c8aa0580939f2e780f42fd3996195e3a2dc01"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://github.com/evalplus/evalplus/issues/334",
+      "native_result_sha256": "b63b774c1a5ea951c4869a4ff1860a8db62cecb55c03f91bb5e3977ace84b590"
+    }
+  ],
+  "study_sha256": "1aac27f1a456481a6de306182d59d4d501f0acce707159ae9a380a085a46da64",
+  "screened": {
+    "scope": "publisher_draw_only",
+    "frame_sha256": "8b996aee831b821ad69d8a1b36cd3bad1394827ff11cb233c5891ee587c6d011",
+    "unicode_version": "16.0.0",
+    "unshared_rows": 4050,
+    "held_for_review": 194,
+    "publisher_reservations": 8,
+    "additional_holds": 0,
+    "available": {
+      "humaneval": 91,
+      "mbpp": 305,
+      "gsm8k": 1315,
+      "bbh": 549,
+      "ifeval": 499,
+      "bigcodebench": 1097
+    }
+  },
+  "restricted": {
+    "scope": "publisher_draw_only",
+    "frame_sha256": "10ab1dead43a111c083839c8dfffd6298fe9945c6d72b3ff0c903ce1b89e0ae2",
+    "unicode_version": "16.0.0",
+    "unshared_rows": 4050,
+    "held_for_review": 194,
+    "publisher_reservations": 8,
+    "additional_holds": 876,
+    "available": {
+      "humaneval": 91,
+      "mbpp": 305,
+      "gsm8k": 1315,
+      "bbh": 549,
+      "ifeval": 499,
+      "bigcodebench": 221
+    }
+  }
+}

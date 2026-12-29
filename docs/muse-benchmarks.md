@@ -418,12 +418,12 @@ Keep the same output budget in both conditions.
 #### How many distinct tasks remain?
 
 The [offline publisher inventory](../artifacts/research/2026-12-28/publisher-population/README.md)
-has 4,292 rows across six families. After the [screened Python study](../benchmarks/agent-effectiveness/development/muse-python-screened/README.md)
-and all previous exclusions, at most 4,099 distinct inputs remain.
-Two BigCodeBench IDs share one prompt. Removing both leaves 4,098
-rows. The overlap screen holds 194 more for review, leaving 3,904 candidates. The [restricted BigCodeBench
+has 4,292 rows across six families. After the [matched Python allocation](../benchmarks/agent-effectiveness/development/muse-python-procedure/README.md)
+and all previous exclusions, at most 4,051 distinct inputs remain.
+Two BigCodeBench IDs share one prompt. Removing both leaves 4,050
+rows. The overlap screen holds 194 more for review, leaving 3,856 candidates. The [restricted BigCodeBench
 runtime](../artifacts/research/2026-12-29/publisher-bigcodebench/README.md)
-removes another 876, leaving **3,028 candidates**. None has confirmation
+removes another 876, leaving **2,980 candidates**. None has confirmation
 credit. Check rights, related tasks and native grading before enrollment.
 
 The [draw tool](../tools/draw_muse_sample.py) automatically excludes
@@ -440,11 +440,14 @@ Keep development observations in the skill's review history. Use them
 to propose a general change, state what could go wrong and test that
 mechanism independently. Use a fresh population for the next comparison.
 Once a result informs an edit, its tasks cannot confirm that edit.
-The checker excludes **431 reserved IDs** at registration and again
+The checker excludes **479 reserved IDs** at registration and again
 during final review. The [development inventory](../data/muse_development_tasks.json)
 covers 370 tasks with [exact source fingerprints](../data/muse_development_content.json).
-The eight later reservations and 24 further [Python assignments](../benchmarks/agent-effectiveness/development/muse-python-screened/allocation.json)
-bring the fingerprint count to 402. Three earlier allocations add
+The eight later reservations, 24 [screened tasks](../benchmarks/agent-effectiveness/development/muse-python-screened/allocation.json)
+and 48 [matched tasks](../benchmarks/agent-effectiveness/development/muse-python-procedure/allocation.json)
+bring the fingerprint count to 450. This includes the full HumanEval+
+group that [failed qualification](../artifacts/research/2026-12-29/procedure-qualification/README.md).
+Three earlier allocations add
 29 ID exclusions, including aliases. These
 counts measure different things. See the [source records and ID conventions](../artifacts/research/2026-12-27/muse-exposure/README.md).
 
