@@ -2360,16 +2360,6 @@
       ]
     },
     {
-      "id": "archive-replay",
-      "review": {
-        "path": "artifacts/research/2026-12-20/archive-replay/review.json",
-        "sha256": "62771023b5f422639743356970ca122f62fa5def42784a0730a7cd78edc89f53"
-      },
-      "sources": [
-        "tests/test_native_trial_boundary.py"
-      ]
-    },
-    {
       "id": "inline-delivery",
       "review": {
         "path": "artifacts/research/2026-12-20/inline-delivery/review.json",
@@ -6218,7 +6208,17 @@
         "tools/draw_muse_sample.py",
         "tools/muse_publisher_windows.py"
       ]
+    },
+    {
+      "id": "native-boundary-fixtures",
+      "review": {
+        "path": "artifacts/research/2026-12-29/native-boundary-fixtures/review.json",
+        "sha256": "5bb4ea9019d0c92e508454e12d60c9bb88ed2eb7d15028a133b69792bdc9e428"
+      },
+      "sources": [
+        "tests/test_native_trial_boundary.py"
+      ]
     }
   ],
-  "history_sha256": "477707726cff6020483a61598bbd794c94b84e6d17d6d47606310201e20cc391"
+  "history_sha256": "b8464cc4e32d22dd6590a3af327167708b21fc68f15eeb0523bc5ab4920ce51d"
 }

@@ -10,9 +10,24 @@ from typing import Any
 
 import pytest
 import qualify_native_trial_boundary as boundary
-from _native_benchmark_runtime import sha256, write_json
+from _native_benchmark_runtime import sha256
+from _native_benchmark_runtime import write_json as write_receipt
 from _trial_collection_policy import default_collection_policy
 from transfer_benchmark_submission import plan_handoff, seal
+
+
+def write_json(path: Path, value: object) -> None:
+    """Write disposable inputs directly. The boundary still publishes its own receipts durably."""
+    path.write_bytes((json.dumps(value, indent=2) + "\n").encode("utf-8"))
+
+
+def test_fixture_bytes_match_durable_receipts(tmp_path: Path) -> None:
+    value = {"status": "collected", "files": ["café.py", "line\nbreak"], "nested": {"empty": None, "ok": True}}
+    fixture = tmp_path / "input.json"
+    receipt = tmp_path / "receipt.json"
+    write_json(fixture, value)
+    write_receipt(receipt, value)
+    assert fixture.read_bytes() == receipt.read_bytes()
 
 
 def frozen_task(state: Path) -> dict[str, Any]:

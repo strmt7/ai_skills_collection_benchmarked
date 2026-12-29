@@ -5680,6 +5680,7 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
         "tests/test_skill_inventory.py",
         "toolchains/bootstrap/codex.json",
@@ -5826,6 +5827,7 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
         "tests/test_trial_account_readiness.py",
         "tests/test_trial_context.py",
@@ -5843,6 +5845,7 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_account_readiness.py",
@@ -5968,6 +5971,7 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_context.py",
@@ -6028,6 +6032,7 @@
       },
       "superseded_sources": [
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
         "tests/test_qualify_trial_context.py",
         "tests/test_trial_context.py",
@@ -7140,6 +7145,7 @@
         "sha256": "784532caae2064680e2a14506b482828d58dcc63f92ff01290d1177a4d12db1f"
       },
       "superseded_sources": [
+        "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
         "tests/test_skill_inventory.py",
         "tests/test_trial_context.py",
@@ -7236,6 +7242,7 @@
       "superseded_sources": [
         ".github/workflows/windows-baseline.yml",
         "docs/native-benchmark-controller.md",
+        "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
         "tests/test_skill_inventory.py",
         "tests/test_trial_context.py",
@@ -7378,6 +7385,7 @@
         "sha256": "62771023b5f422639743356970ca122f62fa5def42784a0730a7cd78edc89f53"
       },
       "superseded_sources": [
+        "tests/test_native_trial_boundary.py",
         "tests/test_native_trial_runner.py",
         "tests/test_verify_swe_skills_bench_pytest_result.py",
         "tools/qualify_native_trial_boundary.py",

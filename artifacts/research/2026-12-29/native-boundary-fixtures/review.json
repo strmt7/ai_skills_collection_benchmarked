@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "2109dab18b734c786adb01a988f89e3b3633254b",
+  "source_records": [
+    {
+      "path": "tests/test_native_trial_boundary.py",
+      "sha256": "0b6bcede75b5e5c005553e7a6a78b0da7bb734c8e6619a7b4157908412da2b66"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Disposable native trial test inputs. Production writes, receipt admission and grading are unchanged.",
+  "checks": [
+    "Compared the original 83 tests in fresh Linux Python processes with PYTHONHASHSEED=91 and the same temporary root. Compared paths, directory membership and SHA-256 for every tmp_path file after setup and call per test. All matched. Counts include files observed in both phases. The added byte parity test ran separately with the regression suite.",
+    "Ran one roundtrip test in eight fresh Windows Python 3.14.11 processes with pytest 9.2.0 on the same mechanical drive. Each pair used the same temporary paths and hash seed to control set iteration order. Compared every project file after setup and call in each pair. The initial uncontrolled comparison differed in attempt receipts and was excluded from the fixed-seed measurements. Timings are pytest phase durations in seconds. They do not measure suite speed or model quality.",
+    "Separate Windows cProfile runs for the roundtrip recorded 119 fsync calls before and one after. The production qualification receipt still used the durable writer. Checked staging collisions, failed sync, failed replacement and retry with the real writer.",
+    "452 tests passed on Windows Python 3.14 and Linux Python 3.11 and 3.14 per environment. The boundary and runtime modules also passed all 134 tests with two Windows pytest workers. Ruff lint and format and Windows Python 3.14 type checks passed across 652 files. Compiled the changed module and checked it on Windows and Linux type targets for Python 3.11 through 3.14."
+  ],
+  "test_targets": [
+    "tests/test_native_trial_boundary.py",
+    "tests/test_native_benchmark_runtime.py",
+    "tests/test_native_trial_plan.py",
+    "tests/test_native_trial_runner.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_development_plan_report.py"
+  ],
+  "linux_matching_snapshots": {
+    "setup": {
+      "tests": 83,
+      "files": 13560,
+      "dirs": 2700
+    },
+    "call": {
+      "tests": 83,
+      "files": 13653,
+      "dirs": 2720
+    }
+  },
+  "windows_roundtrip": {
+    "test": "tests/test_native_trial_boundary.py::test_complete_matrix_roundtrip_and_scoped_admission",
+    "changed_sha256": "0b6bcede75b5e5c005553e7a6a78b0da7bb734c8e6619a7b4157908412da2b66",
+    "parent": "2109dab18b734c786adb01a988f89e3b3633254b",
+    "matching_file_counts": {
+      "setup": 226,
+      "call": 229
+    },
+    "samples": [
+      {
+        "hash_seed": 37,
+        "source": "parent",
+        "setup": 9.607296,
+        "call": 0.414788
+      },
+      {
+        "hash_seed": 37,
+        "source": "candidate",
+        "setup": 0.871245,
+        "call": 0.389543
+      },
+      {
+        "hash_seed": 38,
+        "source": "candidate",
+        "setup": 0.425538,
+        "call": 0.382889
+      },
+      {
+        "hash_seed": 38,
+        "source": "parent",
+        "setup": 7.940287,
+        "call": 0.436766
+      },
+      {
+        "hash_seed": 39,
+        "source": "candidate",
+        "setup": 0.757943,
+        "call": 0.361918
+      },
+      {
+        "hash_seed": 39,
+        "source": "parent",
+        "setup": 4.377395,
+        "call": 0.432467
+      },
+      {
+        "hash_seed": 40,
+        "source": "parent",
+        "setup": 8.259682,
+        "call": 0.405844
+      },
+      {
+        "hash_seed": 40,
+        "source": "candidate",
+        "setup": 0.837149,
+        "call": 0.361654
+      }
+    ],
+    "median_setup_seconds": {
+      "parent": 8.099984,
+      "candidate": 0.797546
+    }
+  }
+}
