@@ -9441,7 +9441,9 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_evalplus_order.py",
+        "tools/muse_evalplus_order.py"
       ]
     },
     {
@@ -9524,6 +9526,15 @@
         "docs/muse-benchmarks.md",
         "tests/test_report_muse_population.py",
         "tools/report_muse_population.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/publisher-overlap/review.json",
+        "sha256": "8a95f0de179799f08761358e684c96c805dde756016928d99a5dc82eac971cbf"
+      },
+      "superseded_sources": [
+        "docs/muse-benchmarks.md"
       ]
     }
   ]

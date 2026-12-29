@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "24e5d01961c1f0f57fcd5701ec0fb3c67bd782af",
+  "source_records": [
+    {
+      "path": "benchmarks/agent-effectiveness/development/muse-library-functions/windows.md",
+      "sha256": "32d08699c0e692a2b94ad31989746f447de3eb7f85855eddbfec78f8c4aa724f"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "69cba1587a199e7d3b3214f2f3faa93f27c27a817f83e6e48057dbbb0ac03415"
+    },
+    {
+      "path": "tests/muse_window_records.py",
+      "sha256": "938c2e9067e5302574d700ec6c33b73167603ac8a3248ef9c914b4c999ae22bd"
+    },
+    {
+      "path": "tests/test_muse_bigcodebench_windows.py",
+      "sha256": "d33280cc1b2558fae063ce61ebd7aa6ef9a80ce4fbca02ca0c67aa5dba427303"
+    },
+    {
+      "path": "tests/test_muse_evalplus_order.py",
+      "sha256": "2188c0e844661898827648db77436fbc88b5dcf53067b1e1fdb00eb555437aa7"
+    },
+    {
+      "path": "tools/_muse_windows.py",
+      "sha256": "3f8a7ddd31d5cf104b55cdf10c4b91013f07a1e109a27a7e7794c4a6125a5af6"
+    },
+    {
+      "path": "tools/muse_bigcodebench_windows.py",
+      "sha256": "a0bc5071d7df283a8785ceead7749eaceb15037f87c3693875d7eb43043b88f6"
+    },
+    {
+      "path": "tools/muse_evalplus_order.py",
+      "sha256": "3aeca7430d41b8b943df14f5f576f29623095e527e0bb60a8508953b86c15664"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "BigCodeBench order diagnostic controller and shared window audit. No live collection or confirmation credit.",
+  "artifacts": {},
+  "study_sha256": "e2eda971413fa11fe02dfdddec23645c7140b2c5345f23f86c45d0f86c204b9e",
+  "prior_receipts_sha256": "3093ae04b466ffb2a43891e1933de710fd58c523a7f58593bda30cd0c880b8e6",
+  "controls": {
+    "qualified": true,
+    "references": 32,
+    "invalid_rejected": 32,
+    "tasks": 32,
+    "declared_tests": 205,
+    "controls_sha256": "3c62a124146ebbc3dbc882e4d236b0bed4e158dbb8d9cf14b7dbc1b31d98c930"
+  },
+  "checks": [
+    "Rebuilt 128 scheduled requests from 64 original messages. Compared all 16 windows byte for byte with the original requests and independent reconstruction. Verified the rehearsal order digest and retained 101 historical response identities.",
+    "Replayed 32 reference and 32 invalid controls covering 205 declared tests. Rejected controls from a different worker build. Replayed all 64 original native grades and matched the original measurements and isolation summary.",
+    "Tested an artificial first-response advantage. Both groups showed zero mean gain despite a 200 percentage point order contrast. Exercised partial collection, prior response reuse, late evidence on the sealed run, grading container reuse and changed receipts.",
+    "Ran 190 affected tests on each of Windows and Linux. Checked all changed Python sources for Python 3.11 through 3.14 type targets on both platforms. Full lint, format and Windows Python 3.14 type checks passed."
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://online.stat.psu.edu/stat509/Lesson12",
+      "native_result_sha256": "7152f910f13fab3d73366a8c6fe1dda9ceeeb3010193d4041f73365f1a691c62"
+    }
+  ]
+}

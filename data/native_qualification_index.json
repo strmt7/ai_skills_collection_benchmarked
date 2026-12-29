@@ -5929,13 +5929,11 @@
         "tests/test_development_plan_report.py",
         "tests/test_evalplus_pilot.py",
         "tests/test_muse_evalplus.py",
-        "tests/test_muse_evalplus_order.py",
         "tools/_confirmation.py",
         "tools/_evalplus_extraction.py",
         "tools/_evalplus_pilot.py",
         "tools/check_muse_exposure.py",
         "tools/muse_evalplus.py",
-        "tools/muse_evalplus_order.py",
         "tools/replay_muse_cases.py",
         "tools/verify_muse_inputs.py"
       ]
@@ -6107,7 +6105,6 @@
         "artifacts/research/2026-12-28/publisher-overlap/README.md",
         "artifacts/research/2026-12-28/publisher-overlap/inventory.json",
         "artifacts/research/2026-12-28/publisher-overlap/sensitivity.json",
-        "docs/muse-benchmarks.md",
         "tests/test_report_muse_population.py",
         "tools/_publisher_overlap.py",
         "tools/report_muse_population.py"
@@ -6124,7 +6121,24 @@
         "artifacts/research/2026-12-28/library-block-design/schedule.json",
         "artifacts/research/2026-12-28/library-block-design/verify.py"
       ]
+    },
+    {
+      "id": "library-window-controller",
+      "review": {
+        "path": "artifacts/research/2026-12-29/library-window-controller/review.json",
+        "sha256": "aeefd467656ecb1e0c8cd3113de5a7b296a1b8099447b9eb4b0eeb387e79825e"
+      },
+      "sources": [
+        "benchmarks/agent-effectiveness/development/muse-library-functions/windows.md",
+        "docs/muse-benchmarks.md",
+        "tests/muse_window_records.py",
+        "tests/test_muse_bigcodebench_windows.py",
+        "tests/test_muse_evalplus_order.py",
+        "tools/_muse_windows.py",
+        "tools/muse_bigcodebench_windows.py",
+        "tools/muse_evalplus_order.py"
+      ]
     }
   ],
-  "history_sha256": "dc79dca12e20b498de93f3095b9daa3ba10ae8c8ea8b13e98870b9edf763fd56"
+  "history_sha256": "5fe0d3ceb704a01120ee6483ffde4d0b237bb4a72aed1d8c08cd053f38d75c0c"
 }

@@ -599,6 +599,53 @@ grade and score, append `@('--previous-order', $earlierResponses)` to
 blocks there. Keep the original transfer directory in `$previous`.
 The historical and revised studies cannot exchange responses or grades.
 
+### Compare the same BigCodeBench tasks in shorter windows
+
+Use the [window protocol](../benchmarks/agent-effectiveness/development/muse-library-functions/windows.md)
+and [balanced schedule](../artifacts/research/2026-12-28/library-block-design/README.md).
+The 32 existing tasks each receive both conditions in both orders. The
+[original controls](../artifacts/research/2026-12-28/muse-library-functions/README.md)
+must pass before collection. Supply both earlier response folders for
+identity checks only. Keep the sealed attempt unchanged. New plan,
+response and result folders must be separate and private.
+
+```powershell
+$study = @('tools/muse_bigcodebench_windows.py', '--assets', $assets,
+    '--model-file', $modelFile, '--controls', $controls, '--directory', $directory,
+    '--previous', $previous, '--interrupted', $interrupted)
+$freeze = python @study freeze | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or !$freeze.ok) { throw 'Freeze failed' }
+$pin = 'e2eda971413fa11fe02dfdddec23645c7140b2c5345f23f86c45d0f86c204b9e'
+if ($freeze.study_sha256 -cne $pin) { throw 'Unexpected assignment' }
+python @study check --study-sha256 $pin
+```
+
+These commands run offline. Require a successful check and separately
+qualified collection before sending anything. Use folders `01` to `16`
+under the new response root. Each holds its own readiness control and
+eight serial replies. After a window ends, audit the full prefix before
+starting the next one. For example, with only windows 01 and 02 complete,
+run `python @study audit --through 2 --study-sha256 $pin --responses $responses`.
+Require `ok` and both windows in `isolation.blocks`. An interrupted window
+ends the comparison without a score.
+
+After all 16 windows, use a fresh private grade directory under the
+checkout’s `.venv` and the qualified isolated grading runtime.
+
+```powershell
+$records = @('--study-sha256', $pin, '--responses', $responses)
+python @study audit @records
+if ($LASTEXITCODE -ne 0) { throw 'Incomplete evidence' }
+$grades = python @study grade @records --runtime $runtime --results $results | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or !$grades.ok) { throw 'Grading failed' }
+python @study score @records --results $results --grades-sha256 $grades.grades_sha256
+```
+
+Retain the two digests separately from the folders. The score command
+replays native grades without executing submissions. Compare each library
+group by leading condition and by period. Both views use the same tasks.
+A complete run earns no independent confirmation credit.
+
 ### Repeat BigCodeBench in the opposite order
 
 The recorded comparison [ended without a score](../artifacts/research/2026-12-28/library-order-interruption/README.md).

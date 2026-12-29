@@ -16,16 +16,14 @@ import muse_evalplus as coding
 from _muse_pair import (
     ARMS,
     Pair,
-    bound_records,
     compare,
-    completion,
     encode,
     pinned,
     read_metadata,
     read_model,
-    save,
     sha256,
 )
+from _muse_windows import Block, History, audit_windows, freeze, identities, verify
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
@@ -44,7 +42,6 @@ REVISED_ORDER = "65590521763875f00f80b50747421f3b8a154133253e8d4b465e0ff81bcad54
 EARLIER_BLOCKS = "dbad9c533c7ae848c14e297edf939afb56f83a6f08da8748a405c876b86c709a"
 BLOCKS = tuple(f"{i:02}" for i in range(1, 7))
 METRICS = ("extracted", "extracted_base", "raw", "raw_base")
-Block = tuple[dict[str, Any], list[bytes]]
 
 
 def prepare(assets: Path, model: str, *, revised: bool = False) -> tuple[dict[str, Block], dict[str, Any]]:
@@ -93,42 +90,6 @@ def prepare(assets: Path, model: str, *, revised: bool = False) -> tuple[dict[st
     return blocks, tasks
 
 
-def manifest(blocks: dict[str, Block]) -> dict[str, str]:
-    return {key: sha256(encode(plan)) for key, (plan, _) in blocks.items()}
-
-
-def freeze(directory: Path, blocks: dict[str, Block]) -> dict[str, Any]:
-    folder = checked_path(directory)
-    folder.mkdir(parents=True)
-    for key, (plan, bodies) in blocks.items():
-        save(plan, bodies, folder / key)
-    data = encode(manifest(blocks))
-    (folder / "study.json").write_bytes(data)
-    return {"study_sha256": sha256(data), "blocks": len(blocks), "requests": sum(len(b) for _, b in blocks.values())}
-
-
-def verify(directory: Path, blocks: dict[str, Block], digest: str, *, check_bodies: bool) -> None:
-    if pinned(directory / "study.json", digest) != encode(manifest(blocks)):
-        raise ValueError("Unexpected study")
-    for key, (plan, bodies) in blocks.items():
-        pinned(directory / key / "plan.json", sha256(encode(plan)))
-        # For response audits bound_records checks each body alongside its response.
-        if check_bodies:
-            for n, body in enumerate(bodies, 1):
-                pinned(directory / key / f"{n:03}.request.json", sha256(body))
-
-
-def identities(folder: Path, records: list[dict[str, Any]]) -> set[str]:
-    """Bind response IDs to the exact metadata snapshot, including the control."""
-    ids = {
-        isolation.identifier(strict_json(pinned(folder / f"{n:03}.response.json", row["response_sha256"]))["id"])
-        for n, row in enumerate(records)
-    }
-    if len(ids) != len(records):
-        raise ValueError("Repeated response ID")
-    return ids
-
-
 def audit(args: argparse.Namespace, blocks: dict[str, Block]) -> tuple[dict[str, Any], dict[str, dict[int, str]]]:
     """Require one complete chronology, with a new run and readiness control per block."""
     previous = [read_metadata(args.previous / f"{n:03}.meta.json") for n in range(49)]
@@ -155,47 +116,8 @@ def audit(args: argparse.Namespace, blocks: dict[str, Block]) -> tuple[dict[str,
             end = datetime.fromisoformat(prior[-1]["end"])
         if sha256(encode(fingerprints)) != EARLIER_BLOCKS:
             raise ValueError("Prior order metadata drift")
-    root = checked_path(args.responses)
-    if {entry.name for entry in root.iterdir()} != set(BLOCKS):
-        raise ValueError("Unexpected block inventory")
-    summaries = {}
-    audited = {}
-    for key, (plan, bodies) in blocks.items():
-        folder = root / key
-        control, start = isolation.readiness(plan["options"], sha256(encode(plan)), folder)
-        if start["run_id"] in runs or datetime.fromisoformat(start["start"]) <= end:
-            raise ValueError("Repeated run or overlapping block")
-        runs.add(start["run_id"])
-        records = [start]
-        current = {isolation.identifier(control["id"])}
-        caches: dict[str, Counter[int]] = {arm: Counter() for arm in ARMS}
-        for n, raw, meta in bound_records(args.directory / key, folder, plan, bodies):
-            completion(raw)
-            response = strict_json(raw)
-            current.add(isolation.identifier(response["id"]))
-            caches[plan["schedule"][n - 1]["condition"]][isolation.cached(response)] += 1
-            records.append(meta)
-        digest = isolation.verify_run(folder, records)
-        if len(current) != len(records) or current & ids:
-            raise ValueError("Reused response from another run")
-        ids.update(current)
-        last = end
-        for row in records:
-            peak = row["peak_ram"]
-            if (
-                row["profile_revision"] != revision
-                or type(peak) not in (int, float)
-                or not 0 < peak < 90
-                or datetime.fromisoformat(row["start"]) <= last
-            ):
-                raise ValueError("Deployment, memory or chronology mismatch")
-            last = datetime.fromisoformat(row["start"])
-        end = datetime.fromisoformat(records[-1]["end"])
-        summaries[key] = dict(
-            records_sha256=digest, readiness_cached_tokens=isolation.cached(control), cached_tokens_histogram=caches
-        )
-        audited[key] = {n: row["response_sha256"] for n, row in enumerate(records) if n}
-    return dict(blocks=summaries, server_reset_verified=False), audited
+    history = History(ids, runs, revision, end)
+    return audit_windows(args.directory, args.responses, blocks, history)
 
 
 def analyze(tasks: list[tuple[Pair, Pair]], metric: str) -> dict[str, Any]:
