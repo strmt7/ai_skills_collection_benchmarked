@@ -6163,12 +6163,7 @@
       "sources": [
         "artifacts/research/2026-12-29/publisher-reasoning/README.md",
         "artifacts/research/2026-12-29/publisher-reasoning/controls.json",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
-        "tests/test_muse_publisher_windows.py",
-        "tools/_publisher_reasoning.py",
-        "tools/muse_publisher_windows.py"
+        "tools/_publisher_reasoning.py"
       ]
     },
     {
@@ -6180,7 +6175,24 @@
       "sources": [
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json"
       ]
+    },
+    {
+      "id": "publisher-ifeval",
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-ifeval/review.json",
+        "sha256": "57e2aa39d9c71b761cc12efc029d1f4322843d9a59112b383126d1f94c20fcc0"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/publisher-ifeval/README.md",
+        "artifacts/research/2026-12-29/publisher-ifeval/controls.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_publisher_windows.py",
+        "tools/_publisher_ifeval.py",
+        "tools/muse_publisher_windows.py"
+      ]
     }
   ],
-  "history_sha256": "1d0f70161d184a0513cc0fc0b06a2f57c72025b7e6fb9e7032142f9626edf0a6"
+  "history_sha256": "3412932856acbca2d0ab5da8a5e47b67e46afab7c15289fdc892fbb933474216"
 }

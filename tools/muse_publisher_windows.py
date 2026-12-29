@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import argparse
 import os
+import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+import _publisher_ifeval as writing
 import _publisher_reasoning as grader
 import draw_muse_sample as sampling
 import muse_evalplus as coding
@@ -134,20 +136,26 @@ def _inventory(folder: Path, blocks: dict[str, Block]) -> None:
 
 def execute(args: argparse.Namespace) -> dict[str, Any]:
     """Verify the complete batch before replaying a separately pinned grading decision."""
-    scoring = args.action == "score-reasoning"
+    scoring = args.action in {"score-reasoning", "score-ifeval"}
     expected, output = args.records_sha256, args.outcomes
     directory = checked_path(args.directory)
     if (
         directory.is_relative_to(ROOT)
         or (args.action == "freeze") != (args.study_sha256 is None)
-        or (args.action in {"audit", "score-reasoning"}) != (args.responses is not None)
+        or (args.action == "audit" or scoring) != (args.responses is not None)
         or scoring != (expected is not None)
         or (output is not None and not scoring)
     ):
         raise ValueError("Invalid mode or private directory")
     blocks, history, drafts = prepare(args)
-    if args.require_reasoning_grader or scoring:
+    if args.require_reasoning_grader or args.action == "score-reasoning":
         grader.check_grader(drafts)
+    if args.require_ifeval_grader or args.action == "score-ifeval":
+        writing.check_grader(drafts)
+        if args.ifeval_tokenizers is None:
+            raise ValueError("Missing IFEval tokenizer tables")
+        if args.action != "score-ifeval":
+            writing.replay(args.ifeval, args.ifeval_tokenizers, args.ifeval_python, [])
     count = sum(len(bodies) for _, bodies in blocks.values())
     report: dict[str, Any] = dict(
         blocks=len(blocks), requests=count, pairs=count // 2, confirmation_tasks=0, server_reset_verified=False
@@ -166,10 +174,15 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
         return report
     if report["records_sha256"] != expected:
         raise ValueError("Records changed since the audit")
-    scores, outcomes = grader.score(args.reasoning, args.responses, blocks, audited, drafts)
-    payload = encode(
-        dict(scope="reasoning_replay", study_sha256=args.study_sha256, records_sha256=expected, studies=outcomes)
-    )
+    if args.action == "score-ifeval":
+        scope = "ifeval_replay"
+        scores, outcomes = writing.score(
+            args.ifeval, args.ifeval_tokenizers, args.ifeval_python, args.responses, blocks, audited, drafts
+        )
+    else:
+        scope = "reasoning_replay"
+        scores, outcomes = grader.score(args.reasoning, args.responses, blocks, audited, drafts)
+    payload = encode(dict(scope=scope, study_sha256=args.study_sha256, records_sha256=expected, studies=outcomes))
     if output is not None:
         path = checked_path(output)
         if any(path.is_relative_to(base) for base in (ROOT, directory, checked_path(args.responses))):
@@ -186,7 +199,7 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("action", choices=("freeze", "verify", "audit", "score-reasoning"))
+    parser.add_argument("action", choices=("freeze", "verify", "audit", "score-reasoning", "score-ifeval"))
     audit.add_publisher_inputs(parser)
     parser.add_argument("--withhold", type=Path)
     parser.add_argument("--plan", type=Path, required=True, help="Draw plan")
@@ -204,8 +217,13 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Require this reasoning grader in the reviewed drafts before collection",
     )
+    parser.add_argument(
+        "--require-ifeval-grader", action="store_true", help="Qualify native strict grading before collection"
+    )
+    parser.add_argument("--ifeval-python", type=Path, default=Path(sys.executable), help="Isolated scorer interpreter")
+    parser.add_argument("--ifeval-tokenizers", type=Path, help="Root containing tokenizers/punkt_tab/english")
     parser.add_argument("--records-sha256", help="Digest from a previous complete audit, required to score")
-    parser.add_argument("--outcomes", type=Path, help="Optional new private file for paired reasoning grades")
+    parser.add_argument("--outcomes", type=Path, help="Optional new private file for paired grades")
     parser.add_argument("--json", action="store_true")
     return parser
 

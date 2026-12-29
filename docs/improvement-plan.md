@@ -107,9 +107,11 @@ preserves its original findings. Development uses one worker on `main`.
    against the draw before grading. Replay the native graders on those
    exact audited responses and reconcile response IDs across studies.
    [Reasoning replay](../artifacts/research/2026-12-29/publisher-reasoning/README.md)
-   now covers GSM8K and three BBH groups. Apply the same binding to
-   IFEval and the coding suites. The synthetic controls add no measured
-   model results.
+   covers GSM8K and three BBH groups. [Strict instruction replay](../artifacts/research/2026-12-29/publisher-ifeval/README.md)
+   covers IFEval, including detector errors. Apply the same response
+   binding to the coding suites next. Verify extraction and grading in
+   isolation, then test mixed-suite replay against the original records.
+   Synthetic controls add no measured model results.
    Keep the final coverage requirement separate from pilot results, control
    counts and packaging checks. Reassess release readiness only after the
    remaining plan gates have evidence.

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "190304908c67dabc36dffcd21d6a5fad4dc778b3",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/publisher-ifeval/README.md",
+      "sha256": "232674efe8795b2b30265b452a41daf70f6396d858ef35e93ce73672fd55a99f"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/publisher-ifeval/controls.json",
+      "sha256": "44613f62ef965fcc244e8faabfe43467f50807b9cc1e230d954e05423281c45d"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "bdf5796dea1173d272945af962e5cb44f0dd06761c7e81fc62d0e7b4a1f7c590"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "a269aa0a7fe581035f094ea6fc0a90d3d4310f6fe5cc973953fde8aadd914ae4"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "2ef2d628e20679d173ce6964ebbac20dd4b2729387f0404074ac76f5d503c121"
+    },
+    {
+      "path": "tests/test_muse_publisher_windows.py",
+      "sha256": "beb3a54b2a588927d019b2be671fd4095b970a8f4c99a2d0f65bd31abaacd545"
+    },
+    {
+      "path": "tools/_publisher_ifeval.py",
+      "sha256": "0aee8be42526d85c965b926d735a454febc64c21ec0d558c5877d15b5571a839"
+    },
+    {
+      "path": "tools/muse_publisher_windows.py",
+      "sha256": "7e5b713bd8eaca68a5cdbbf4a1b9c60b8e40691b33a6aac724e5b610dcf466b5"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {
+    "controls.json": "44613f62ef965fcc244e8faabfe43467f50807b9cc1e230d954e05423281c45d"
+  },
+  "scope": "Strict instruction replay for paired IFEval windows. Synthetic controls and archived development answers only.",
+  "checks": [
+    "Verified the pinned Google modules, input, packages and tokenizer tables on Windows Python 3.14.11. All 48 publisher tests passed. Replayed blank and numeric controls across 541 prompts. All 834 numeric instruction grades matched the retained strict publisher CLI results.",
+    "Reproduced the 499 selected IFEval prompts and both delivery orders from the six-suite draw in an IFEval-only rehearsal with Python 3.14.11 and PyArrow 27.0.0. Qualified the grader before freezing 125 windows, verified the schedule, audited 998 synthetic replies and scored with the prior records digest. An independent direct publisher pass in reverse order agreed on all numeric prompt decisions, 202 of 712 accepted instructions and 31 detector errors affecting 19 passes. All 499 empty truncated replies remained failures.",
+    "Replayed 24 archived replies in reverse order after checking the original schedule and request and response hashes. All 72 instruction grades matched. Tested unrelated missing attempts, changed audited bytes, incorrect result bindings, malformed grades, timeout and disclosure boundaries.",
+    "460 affected tests passed on Windows Python 3.14.11 and Linux Python 3.11.18 and 3.14.11. Ruff lint and format and Windows Python 3.14 type checks passed across 650 files. Verified the three changed Python files against Python 3.11 through 3.14 on Linux and Windows type targets."
+  ],
+  "test_targets": [
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[report_muse_population.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[report_muse_population.py]",
+    "tests/test_audit_muse_isolation.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[muse_publisher_windows.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[muse_publisher_windows.py]",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_check_ifeval_coverage.py"
+  ]
+}

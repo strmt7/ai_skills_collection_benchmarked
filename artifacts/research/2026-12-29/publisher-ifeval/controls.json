@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scope": "native_ifeval_controls",
+  "model_invocations": 0,
+  "confirmation_tasks": 0,
+  "source": "b58316bfe718ba898b4a6f332624186b17140061",
+  "grader_sha256": "202b6329a3d10b68fa4d4edcaf879c6c52f158f0bc577cf51907e0b7f1b563e8",
+  "full_frame": {
+    "prompts": 541,
+    "instructions": 834,
+    "numeric_passes": 96,
+    "numeric_instruction_grades_sha256": "3670bf3e0ffb33742700b5603a3fafdae5d55f190a0985ad2518afc6cb0edf5f",
+    "blank_instructions_passed": 0,
+    "numeric_detector_errors": 31
+  },
+  "synthetic": {
+    "pairs": 499,
+    "windows": 125,
+    "instructions_per_arm": 712,
+    "numeric_prompts_passed": 95,
+    "numeric_prompt_grades_sha256": "9acc9ae7f656596161bc5575cbb70e7bbc6c5dc122fc6cd6216d31ac025ea2b4",
+    "numeric_instructions_passed": 202,
+    "numeric_detector_errors": 31,
+    "numeric_passes_with_detector_errors": 19,
+    "empty_truncated_replies": 499,
+    "empty_instructions_passed": 0,
+    "disagreements_with_direct_strict_grader": 0
+  },
+  "historical": {
+    "replies_replayed": 24,
+    "instruction_decisions": 72,
+    "disagreements": 0
+  }
+}

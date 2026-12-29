@@ -9623,6 +9623,19 @@
         "tests/test_muse_publisher_windows.py",
         "tools/muse_publisher_windows.py"
       ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-reasoning/review.json",
+        "sha256": "ad2bce8a86c0c4a562fe6ee7c6c11fa8c22072f3b0b150fd86befbe032f8b10e"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_publisher_windows.py",
+        "tools/muse_publisher_windows.py"
+      ]
     }
   ]
 }

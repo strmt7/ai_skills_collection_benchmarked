@@ -6,6 +6,7 @@ import json
 import os
 from argparse import Namespace
 from pathlib import Path
+from typing import Any
 
 import _muse_pair as paired
 import draw_muse_sample as sampling
@@ -74,6 +75,10 @@ def make_study(tmp_path, monkeypatch, rows, counts):
         outcomes=None,
         records_sha256=None,
         require_reasoning_grader=False,
+        require_ifeval_grader=False,
+        ifeval=tmp_path,
+        ifeval_python=Path("python"),
+        ifeval_tokenizers=tmp_path,
         reasoning=tmp_path,
     )
     frame, pools = sampling.sampling_frame(rows, [])
@@ -93,7 +98,7 @@ def make_study(tmp_path, monkeypatch, rows, counts):
         (tmp_path / (family + ".md")).write_bytes(guide)
         record = {k: sha256(encode([k, family])) for k in ENROLLMENT_INPUTS}
         record.update(
-            grader_sha256=runner.grader.grader_sha256(),
+            grader_sha256=(runner.writing if family == "ifeval" else runner.grader).grader_sha256(),
             subject_sha256=subject,
             guidance_sha256=sha256(guide),
             settings_sha256=sha256(encode(paired.options(MODEL))),
@@ -168,7 +173,9 @@ def arguments(study):
         "--reasoning",
         str(study.reasoning),
         "--ifeval",
-        "c",
+        str(study.ifeval),
+        "--ifeval-tokenizers",
+        str(study.ifeval_tokenizers),
         "--bigcodebench",
         "d",
         "--json",
@@ -460,3 +467,111 @@ def test_scoring_rejects_drift_before_writing(reasoning_batch, change, monkeypat
     assert runner.main(arguments(args)) == 1
     assert json.loads(capsys.readouterr().out) == {"ok": False}
     assert not args.outcomes.exists()
+
+
+@pytest.fixture
+def writing_batch(study, monkeypatch):
+    collect(study)
+    plan = json.loads((study.directory / "0003/plan.json").read_bytes())
+    assert plan["benchmark"] == "ifeval"
+    lengths = {}
+    for slot in plan["schedule"]:
+        length = slot["pair"]
+        lengths[slot["task_id"]] = {"instruction_id_list": ["check"] * length}
+        blank = length == 3 and slot["condition"] == "collection"
+        answer = None if blank else "private-" + slot["condition"]
+        replace_answer(study.responses / "0003", slot["position"], answer, "length" if blank else "stop")
+    monkeypatch.setattr(runner.writing, "_frame", lambda assets: lengths)
+    study.records_sha256 = runner.execute(study)["records_sha256"]
+    study.outcomes = study.directory.parent / "private-results"
+    study.action = "score-ifeval"
+    return study, lengths
+
+
+def test_native_replay_preserves_prompt_and_instruction_denominators(writing_batch, monkeypatch, capsys):
+    args, lengths = writing_batch
+
+    def native(cmd, *, input, **options):
+        assert "-I" in cmd and "private-" not in str(cmd) and options["check"]
+        grades = []
+        calls = json.loads(input)["calls"]
+        assert len(calls) == 6
+        for key, text in calls:
+            size = len(lengths[key]["instruction_id_list"])
+            passed = size if text == "private-default" else size * int(bool(text))
+            bits = [i < passed for i in range(size)]
+            errors = int(size == 2 and text == "private-default")
+            grades.append(dict(binding=sha256(encode([key, text])), bits=bits, detector_errors=errors))
+        return Namespace(stdout=encode(grades))
+
+    monkeypatch.setattr(runner.writing.subprocess, "run", native)
+    assert runner.main(arguments(args)) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["unscored_pairs"] == {"humaneval": 5} and report["confirmation_tasks"] == 0
+    result = report["scores"]["ifeval"]
+    assert result["overall"]["percent"] == {"default": 100, "collection": 66.67}
+    assert sorted(group["measured_pairs"] for group in result["by_first"].values()) == [1, 2]
+    assert result["usage"]["collection"]["truncated"] == 1
+    assert result["strict_instruction"] == dict(
+        counts=dict(default=6, collection=3),
+        assigned_per_condition=6,
+        percent=dict(default=100, collection=50),
+        delta_pp=-50,
+    )
+    assert result["language_detection"]["default"] == dict(exceptions=1, affected_prompts=1, affected_passes=1)
+    raw = args.outcomes.read_bytes()
+    assert sha256(raw) == report["outcomes_sha256"] and b"private-" not in raw + encode(report)
+    outcomes = json.loads(raw)
+    assert outcomes["scope"] == "ifeval_replay"
+    assert [row["collection"] for row in outcomes["studies"]["ifeval"]["pairs"]] == [True, True, False]
+
+
+@pytest.mark.parametrize("change", ["other_suite", "bytes", "binding", "count", "type", "errors", "timeout"])
+def test_writing_replay_rejects_incomplete_or_invalid_grades(writing_batch, change, monkeypatch, capsys):
+    args, lengths = writing_batch
+    if change == "other_suite":
+        (args.responses / "0001/001.attempt.json").unlink()
+    if change == "bytes":
+        audit_all = runner.audit_windows
+
+        def changed(*inputs):
+            result = audit_all(*inputs)
+            replace_answer(args.responses / "0003", 1, "changed")
+            return result
+
+        monkeypatch.setattr(runner, "audit_windows", changed)
+
+    def invalid(cmd, *, input, **options):
+        assert change not in {"other_suite", "bytes"}
+        if change == "timeout":
+            raise runner.writing.subprocess.TimeoutExpired(cmd, 300)
+        grades: list[dict[str, Any]] = [
+            dict(
+                binding=sha256(encode(call)),
+                bits=[False] * len(lengths[call[0]]["instruction_id_list"]),
+                detector_errors=0,
+            )
+            for call in json.loads(input)["calls"]
+        ]
+        if change == "binding":
+            grades.reverse()
+        elif change == "count":
+            grades[-1]["bits"].pop()
+        elif change == "type":
+            grades[0]["bits"][0] = 0
+        else:
+            grades[0]["detector_errors"] = 1
+        return Namespace(stdout=encode(grades))
+
+    monkeypatch.setattr(runner.writing.subprocess, "run", invalid)
+    assert runner.main(arguments(args)) == 1
+    assert capsys.readouterr().out.strip() == '{"ok":false}'
+    assert not args.outcomes.exists()
+
+
+def test_writing_requires_reviewed_grader_before_freeze(study, monkeypatch):
+    study.require_ifeval_grader = True
+    monkeypatch.setattr(runner.writing, "grader_sha256", lambda: sha256(b"changed"))
+    with pytest.raises(ValueError, match="different grader"):
+        runner.execute(study)
+    assert not study.directory.exists()
