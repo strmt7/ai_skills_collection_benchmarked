@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "previous_revision": "8b447c00ccb55bfc5aff8a654ca302dae4a610d8",
+  "scope": "Controlled command behavior and local routing examples. No model evaluation.",
+  "model_invocations": 0,
+  "commands": {
+    "platforms": [
+      "Windows x64",
+      "Linux x86_64"
+    ],
+    "node": "26.15.1",
+    "npm": "12.2.3",
+    "settings": {
+      "ruff": "ruff 0.17.7",
+      "pytest": "pytest 9.2.0",
+      "width": 112,
+      "parent": {
+        "exit": 1,
+        "width": 120,
+        "codes": [
+          "F401"
+        ]
+      },
+      "project": {
+        "exit": 0,
+        "config": "pyproject.toml",
+        "selected": true
+      },
+      "local": {
+        "exit": 1,
+        "width": 88,
+        "codes": [
+          "E501"
+        ]
+      },
+      "explicit": {
+        "exit": 1,
+        "width": 120,
+        "codes": [
+          "F401"
+        ]
+      },
+      "extend": {
+        "exit": 0,
+        "width": 120,
+        "codes": []
+      },
+      "limit": {
+        "exit": 1,
+        "width": 90,
+        "codes": [
+          "E501"
+        ]
+      },
+      "empty": {
+        "exit": 5,
+        "config": "pytest.toml",
+        "selected": false
+      },
+      "root": {
+        "exit": 5,
+        "config": "pytest.toml",
+        "selected": false
+      },
+      "standalone": {
+        "exit": 0,
+        "config": "pytest.toml",
+        "selected": true
+      },
+      "config": {
+        "exit": 0,
+        "config": "pyproject.toml",
+        "selected": true
+      },
+      "entire": {
+        "exit": 0,
+        "config": "pyproject.toml",
+        "selected": true
+      }
+    },
+    "workspace": {
+      "default": {
+        "exit": 0,
+        "events": {
+          ".": [
+            "check"
+          ]
+        }
+      },
+      "all": {
+        "exit": 1,
+        "events": {
+          "packages/app": [
+            "precheck",
+            "check",
+            "postcheck"
+          ]
+        }
+      },
+      "some": {
+        "exit": 0,
+        "events": {
+          "packages/app": [
+            "precheck",
+            "check",
+            "postcheck"
+          ]
+        }
+      },
+      "specific": {
+        "exit": 0,
+        "events": {
+          "packages/app": [
+            "precheck",
+            "check",
+            "postcheck"
+          ]
+        }
+      },
+      "inner": {
+        "exit": 0,
+        "events": {
+          "packages/app": [
+            "precheck",
+            "check",
+            "postcheck"
+          ]
+        }
+      },
+      "hooks": {
+        "exit": 0,
+        "events": {
+          "packages/app": [
+            "check"
+          ]
+        }
+      },
+      "broken": {
+        "exit": 3,
+        "events": {
+          "packages/app": [
+            "precheck",
+            "check"
+          ]
+        }
+      }
+    }
+  },
+  "backend": {
+    "initial_mismatch": [
+      "Source-bound inputs differ from published evidence"
+    ],
+    "generated_sources_unchanged": 13,
+    "result_sha256": "0b0de213730ca0a2df8259b92edc84a99d36634d9077fc1b001a0f53805f0032",
+    "processes": 22,
+    "active_after_cleanup": 0,
+    "second_run_errors": []
+  },
+  "library": {
+    "before": {
+      "portable": 130,
+      "procedures": 86,
+      "guides_with_procedures": 29,
+      "manual_no_declaration": 40,
+      "automatic_no_declaration": 61
+    },
+    "after": {
+      "portable": 130,
+      "procedures": 99,
+      "guides_with_procedures": 33,
+      "manual_no_declaration": 40,
+      "automatic_no_declaration": 57
+    },
+    "action_combinations_per_guide": 512,
+    "guides": [
+      "affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md",
+      "affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md",
+      "zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md",
+      "varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md"
+    ],
+    "probes": {
+      "previous": "8b447c00ccb55bfc5aff8a654ca302dae4a610d8",
+      "scope": "Local behavior examples only. Examine discovery and action gaps without scoring task outcomes or tuning ranking.",
+      "probes": [
+        [
+          "repository-conventions-current",
+          "Check whether project rules from another repository apply to a nested service.",
+          "Review imported style advice for this checkout.",
+          "Apply a credit to every account on the invoice."
+        ],
+        [
+          "claude-md-generator-current",
+          "Audit the AGENTS.md instructions in a workspace for missing package checks.",
+          "Review our contributor guide's build instructions.",
+          "Write release notes for the new package API."
+        ],
+        [
+          "context-budget-current",
+          "Reduce repeated context in a coding agent session without losing evidence.",
+          "Avoid opening the same source file over and over.",
+          "Reduce the recording size for a video."
+        ],
+        [
+          "strategic-compact-resume",
+          "Resume a coding session from a checkpoint with an unfinished export job.",
+          "Hand off a partially completed task after a timeout.",
+          "Inspect a database checkpoint taken before backup."
+        ]
+      ]
+    },
+    "probe_sha256": "6330e075b7ade5cf820b31442640459a0bb61fa6ff9e011388e63877a55f928e",
+    "examples": [
+      {
+        "kind": "explicit",
+        "guide": "repository-conventions-current",
+        "version": "before",
+        "ranked_first": "claude-md-generator-current",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "explicit",
+        "guide": "claude-md-generator-current",
+        "version": "before",
+        "ranked_first": "claude-md-generator-current",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "explicit",
+        "guide": "context-budget-current",
+        "version": "before",
+        "ranked_first": "context-budget-current",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "explicit",
+        "guide": "strategic-compact-resume",
+        "version": "before",
+        "ranked_first": "strategic-compact-resume",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "implicit",
+        "guide": "repository-conventions-current",
+        "version": "before",
+        "ranked_first": "repository-conventions-current",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "implicit",
+        "guide": "claude-md-generator-current",
+        "version": "before",
+        "ranked_first": "claude-md-generator-current",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "implicit",
+        "guide": "context-budget-current",
+        "version": "before",
+        "ranked_first": "wiki-llms-index",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "implicit",
+        "guide": "strategic-compact-resume",
+        "version": "before",
+        "ranked_first": "clarify-when-needed",
+        "decision": "no_topic",
+        "reason": null
+      },
+      {
+        "kind": "nearby",
+        "guide": "repository-conventions-current",
+        "version": "before",
+        "ranked_first": "support-refund-review",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "nearby",
+        "guide": "claude-md-generator-current",
+        "version": "before",
+        "ranked_first": "docs-from-code-current",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "nearby",
+        "guide": "context-budget-current",
+        "version": "before",
+        "ranked_first": "video-editing-current",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "nearby",
+        "guide": "strategic-compact-resume",
+        "version": "before",
+        "ranked_first": "azure-cosmos-container",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "explicit",
+        "guide": "repository-conventions-current",
+        "version": "after",
+        "ranked_first": "claude-md-generator-current",
+        "decision": "no_topic",
+        "reason": null
+      },
+      {
+        "kind": "explicit",
+        "guide": "claude-md-generator-current",
+        "version": "after",
+        "ranked_first": "claude-md-generator-current",
+        "decision": "candidate",
+        "reason": null
+      },
+      {
+        "kind": "explicit",
+        "guide": "context-budget-current",
+        "version": "after",
+        "ranked_first": "context-budget-current",
+        "decision": "candidate",
+        "reason": null
+      },
+      {
+        "kind": "explicit",
+        "guide": "strategic-compact-resume",
+        "version": "after",
+        "ranked_first": "strategic-compact-resume",
+        "decision": "candidate",
+        "reason": null
+      },
+      {
+        "kind": "implicit",
+        "guide": "repository-conventions-current",
+        "version": "after",
+        "ranked_first": "repository-conventions-current",
+        "decision": "no_topic",
+        "reason": null
+      },
+      {
+        "kind": "implicit",
+        "guide": "claude-md-generator-current",
+        "version": "after",
+        "ranked_first": "claude-md-generator-current",
+        "decision": "no_topic",
+        "reason": null
+      },
+      {
+        "kind": "implicit",
+        "guide": "context-budget-current",
+        "version": "after",
+        "ranked_first": "wiki-llms-index",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "implicit",
+        "guide": "strategic-compact-resume",
+        "version": "after",
+        "ranked_first": "clarify-when-needed",
+        "decision": "no_topic",
+        "reason": null
+      },
+      {
+        "kind": "nearby",
+        "guide": "repository-conventions-current",
+        "version": "after",
+        "ranked_first": "support-refund-review",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "nearby",
+        "guide": "claude-md-generator-current",
+        "version": "after",
+        "ranked_first": "docs-from-code-current",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "nearby",
+        "guide": "context-budget-current",
+        "version": "after",
+        "ranked_first": "video-editing-current",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      },
+      {
+        "kind": "nearby",
+        "guide": "strategic-compact-resume",
+        "version": "after",
+        "ranked_first": "azure-cosmos-container",
+        "decision": "unavailable",
+        "reason": "undeclared"
+      }
+    ]
+  }
+}

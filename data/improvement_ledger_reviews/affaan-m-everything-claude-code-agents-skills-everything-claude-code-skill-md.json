@@ -19,7 +19,7 @@
         },
         {
           "path": "benchmarks/component-controls/backend/result.json",
-          "sha256": "3a46f3098705b47f15dc5397132b632ce2b3a3ce7f361a319b27570641442bb8"
+          "sha256": "0b0de213730ca0a2df8259b92edc84a99d36634d9077fc1b001a0f53805f0032"
         },
         {
           "path": "artifacts/research/2026-10-28/ecc-upstream-tree-delta.json",
@@ -66,11 +66,24 @@
         },
         {
           "path": "benchmarks/component-controls/backend/result.json",
-          "sha256": "3a46f3098705b47f15dc5397132b632ce2b3a3ce7f361a319b27570641442bb8"
+          "sha256": "0b0de213730ca0a2df8259b92edc84a99d36634d9077fc1b001a0f53805f0032"
+        },
+        {
+          "path": "included/improved/skills/repository-conventions-current/SKILL.md",
+          "sha256": "898e8026c079e6d5d7e8b1c37f1c0c4eaf7bbd2074cdaa7fb0338c5a02a01631"
+        },
+        {
+          "path": "included/improved/skills/repository-conventions-current/references/actions.json",
+          "sha256": "8c61a85c99dae1e43dd040fec435a3e0f9271ffbfe20bf73450e39a917023ba0"
+        },
+        {
+          "path": "artifacts/research/2026-12-29/project-scope/observations.json",
+          "sha256": "657a68925e1dc672028913ef15a4572900e19f9392ccabe53cf3d4ec383a8bad"
         }
       ],
       "scope": "Licensed experimental overlay with complete original provenance; immutable mirror unchanged",
-      "status": "complete"
+      "status": "complete",
+      "disposition": "Trace effective rules and selected files through the actual invocation. Verify pytest discovery separately. Both backend replays preserved every original and maintained outcome."
     },
     "evaluation": {
       "evidence": [
@@ -84,7 +97,7 @@
         },
         {
           "path": "benchmarks/component-controls/backend/result.json",
-          "sha256": "3a46f3098705b47f15dc5397132b632ce2b3a3ce7f361a319b27570641442bb8"
+          "sha256": "0b0de213730ca0a2df8259b92edc84a99d36634d9077fc1b001a0f53805f0032"
         }
       ],
       "scope": "Selected source-bound component controls only; no whole-skill or model-efficacy claim",

@@ -10,59 +10,51 @@ metadata:
 
 # Maintain repository instructions
 
-Use the current agent. Keep repository analysis in the authorized workspace.
-A review produces findings. For an edit, change only the requested files.
-Preserve existing policy, developer notes and unrelated local work.
+## Review a supplied guide (`review-instructions`)
 
-## Decide where each rule belongs
+Identify the working directory, target files and intended clients.
+For every instruction that could change the work, ask when it applies and
+what would show it is wrong. Keep required policy separate from claims about
+current behavior. From text alone, flag uncertain claims and missing scope.
+A review does not authorize edits or command execution.
 
-Identify the working directory, files being changed and intended clients.
-Read the applicable repository instructions from the root to each target.
-Check nested guides, path-scoped rules and explicit imports. Distinguish
-a rule that applies everywhere from a package-specific exception.
+## Trace the instructions and commands (`trace-commands`)
 
-For Claude Code, check the installed version, project settings and
-[documented loading rules](https://code.claude.com/docs/en/memory).
-Look for `CLAUDE.md`, `.claude/CLAUDE.md`, relevant `.claude/rules/` and
-shared `AGENTS.md` files. Verify what the client loads before adding a
-new guide that could displace a shared fallback. Keep personal overrides
-private. Do not copy home-directory instructions into a repository.
+Use the active agent within the authorized workspace. Check the rules on
+each target path and any explicit imports. A client can load different
+instructions when started at the root and in a package. Verify the actual
+client version and project settings before adding another file.
 
-If the shared guide already works, reuse it. Where Claude needs an import,
-resolve it relative to the importing file. For a root `AGENTS.md`, the
-import is `@AGENTS.md` from root `CLAUDE.md` or `@../AGENTS.md` from
-`.claude/CLAUDE.md`. Place it outside code formatting. Check for cycles,
-duplicate content and missing targets. Imported text also uses context.
-Use ordinary links for optional detail.
+For [Claude Code](https://code.claude.com/docs/en/memory), check whether
+the session supports direct `AGENTS.md` loading. Under its default fallback,
+a project `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the
+working directory or above it can displace shared instructions. Check the
+loaded paths with `/memory` when supported. Keep personal overrides private.
+Where an explicit import is needed, use `@AGENTS.md` from root `CLAUDE.md`
+or `@../AGENTS.md` from `.claude/CLAUDE.md`, outside code formatting.
+Check missing targets, cycles and duplicate content.
 
-## Verify the work a contributor needs to do
+Follow each important command from the guide through the launcher,
+manifest and CI job. Record its directory, runtime, services and selected
+packages. A root and a child can define the same script with different
+effects. Check generated files against the generator and freshness check.
+For a [workspace example](references/workspace.md), compare declarations
+without running any package scripts.
 
-1. Trace setup and validation from the project's entrypoints, lockfiles
-   and CI jobs. Record the working directory, required runtime and any
-   service prerequisites. Prefer the project's supported launcher.
-2. Check the smallest useful test, the broader test suite and relevant
-   build, format or type checks. Distinguish a declared command from a
-   successful run. Inspect side effects before running anything. Record
-   an unavailable prerequisite explicitly.
-3. Identify generated files, their editable sources and regeneration
-   commands. Verify the relationship against a generator or freshness
-   check. Explain non-obvious boundaries using stable paths and symbols.
-4. Resolve disagreements between docs and observed behavior. Keep the
-   evidence and uncertainty in the review. Do not invent a policy to
-   fill an empty section.
+## Verify command scope (`verify-commands`)
 
-For a worked example and an optional package script check, see
-[reviewing a workspace guide](references/workspace.md).
+Review side effects first. Use the approved project entrypoints. Compare
+the intended packages and case IDs with the actual results. An optional
+script can skip a required package with a successful exit. Check lifecycle
+steps and unavailable prerequisites. Verify the smallest useful test,
+the broader suite and relevant build, format or type checks within scope.
+Keep an unrun command labeled as such.
 
-## Keep the result useful
+## Write only when asked
 
-Retain information that changes a decision or prevents a recurring mistake.
-Put shared rules in one place. Link to longer procedures. Remove duplicate
-setup steps and generic framework advice. Use repository-relative paths.
-Keep credentials, personal identifiers, machine paths and transient test
-logs out of the draft.
-
-Check the final diff from each affected directory. Verify links, imports
-and command scope. Report what changed, what was tested and what remains
-unverified. For an audit, rank findings by their effect on actual work and
-cite the location, evidence and suggested correction.
+Keep shared rules in one place. Put exceptions where they apply and link
+longer procedures. Preserve policy, developer notes and unrelated changes.
+Use repository-relative paths. Exclude credentials, personal identifiers,
+machine paths and transient logs. Recheck the diff, imports and examples
+from each affected directory. Report the most consequential gap first,
+with its location, evidence and suggested correction.

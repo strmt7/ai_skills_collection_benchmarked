@@ -95,8 +95,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/claude-md-generator-current/SKILL.md",
-          "scope": "Experimental maintained alternative; not a runtime-readiness repair or an agent efficacy result.",
-          "sha256": "b443ea4353471998e59a01efb31495c2c41d7ce8e93cf50beb8bf8ba7453819e"
+          "sha256": "61007536e36018cb87609f507a5677a5ed35c113fc5d12b588a08e524f00e89a"
         },
         {
           "path": "included/improved/skills/claude-md-generator-current/NOTICE.md",
@@ -109,14 +108,27 @@
         },
         {
           "path": "included/improved/skills/claude-md-generator-current/references/workspace.md",
-          "sha256": "5cedaca253ccbf96a498d73f40bb953836e3bd2e1d5ce0aa852c94f510b96d76"
+          "sha256": "7be8ea396bfa68b68b02f1e562bd82124964063e23008636739502911cdce0e2"
         },
         {
           "path": "included/improved/skills/claude-md-generator-current/scripts/check_scripts.py",
-          "sha256": "90439c46d0dd37d4fee29ab73f10691a2f6702ef777c3d9311c57ae47821851d"
+          "sha256": "5688a85e625207b27224d82bb4f063a1645a88e0b16585992505040843e4c129"
+        },
+        {
+          "path": "included/improved/skills/claude-md-generator-current/references/actions.json",
+          "sha256": "16e0d1fd3b6605de8809862f82deebb1becd258a53cf38795d442394bffc86c9"
+        },
+        {
+          "path": "tests/test_documentation_helpers.py",
+          "sha256": "d654937cab5371c1e4b750c8011495c9a6fe852552b6d3f7f253971d24b7b74a"
+        },
+        {
+          "path": "artifacts/research/2026-12-29/project-scope/observations.json",
+          "sha256": "657a68925e1dc672028913ef15a4572900e19f9392ccabe53cf3d4ec383a8bad"
         }
       ],
-      "status": "in_progress"
+      "status": "complete",
+      "disposition": "Separate guide review, command tracing and observed execution. Compare script declarations across explicit manifests and identify optional or skipped workspaces."
     }
   }
 }

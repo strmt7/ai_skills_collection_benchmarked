@@ -1,0 +1,6 @@
+{
+  "$topics": [["context", "budget"], ["context", "agent"], ["context", "window"], ["token", "usage"], ["token", "budget"]],
+  "review-load": ["read-prompt"],
+  "trace-context": ["read-code", "read-tests"],
+  "repeat-check": ["read-code", "read-tests", "run-tests"]
+}

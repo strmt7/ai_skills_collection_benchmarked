@@ -986,8 +986,6 @@
         "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec"
       },
       "sources": [
-        "included/improved/skills/strategic-compact-resume/SKILL.md",
-        "included/improved/skills/strategic-compact-resume/references/checkpoint.md",
         "included/improved/skills/strategic-compact-resume/references/token-accounting.md"
       ]
     },
@@ -2954,7 +2952,6 @@
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-testing-handbook-skills-skills-fuzzing-dictionary-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-explain-this-pr-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-show-hn-writer-skill-md.json",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md.json",
         "docs/README.md",
         "docs/agent-tool-reference.md",
         "docs/agent-tools.md",
@@ -3634,12 +3631,10 @@
         "included/agent-ready/by-category/testing-qa-benchmarking/selected-structure-reference/verification-loop-everything-claude-code/SKILL.md",
         "included/agent-ready/by-category/testing-qa-benchmarking/support-reference/qa-response/SKILL.md",
         "included/improved/skills/azure-cosmos-container/SKILL.md",
-        "included/improved/skills/context-budget-current/SKILL.md",
         "included/improved/skills/cover-image-workflow-current/SKILL.md",
         "included/improved/skills/explain-pull-request/SKILL.md",
         "included/improved/skills/freshdesk-queue-review/SKILL.md",
         "included/improved/skills/intercom-conversation-review/SKILL.md",
-        "included/improved/skills/repository-conventions-current/SKILL.md",
         "included/improved/skills/show-hn-readiness/SKILL.md",
         "included/improved/skills/support-account-brief/SKILL.md",
         "included/improved/skills/support-account-priority/SKILL.md",
@@ -4028,13 +4023,9 @@
       },
       "sources": [
         "artifacts/research/2026-12-21/project-instructions/source.json",
-        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
         "included/improved/skills/claude-md-generator-current/LICENSE",
         "included/improved/skills/claude-md-generator-current/NOTICE.md",
-        "included/improved/skills/claude-md-generator-current/SKILL.md",
-        "included/improved/skills/claude-md-generator-current/provenance/original-SKILL.md",
-        "included/improved/skills/claude-md-generator-current/references/workspace.md",
-        "included/improved/skills/claude-md-generator-current/scripts/check_scripts.py"
+        "included/improved/skills/claude-md-generator-current/provenance/original-SKILL.md"
       ]
     },
     {
@@ -4058,8 +4049,7 @@
       },
       "sources": [
         "included/improved/skills/docs-from-code-current/references/example.md",
-        "included/improved/skills/docs-from-code-current/scripts/declarations.py",
-        "tests/test_documentation_helpers.py"
+        "included/improved/skills/docs-from-code-current/scripts/declarations.py"
       ]
     },
     {
@@ -5401,12 +5391,8 @@
       },
       "sources": [
         "artifacts/research/2026-12-27/windows-capture/README.md",
-        "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
-        "benchmarks/component-controls/backend/native/source-go.stdout.log",
-        "benchmarks/component-controls/backend/result.json",
         "benchmarks/component-controls/native-testing/result.json",
         "benchmarks/component-controls/native-testing/run_native.py",
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
         "tests/test_native_component_paths.py",
         "tests/test_windows_owned_python.py",
         "tools/_windows_owned_python.py"
@@ -6331,14 +6317,10 @@
         "benchmarks/dependency-regressions/fixtures/playwright-current/search-fixture.ts",
         "benchmarks/dependency-regressions/playwright_type_controls.mjs",
         "benchmarks/dependency-regressions/playwright_wait_controls.mjs",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-e2e-testing-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-eval-harness-skill-md.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-verification-loop-skill-md.json",
         "data/improvement_ledger_reviews/anthropics-skills-skills-webapp-testing-skill-md.json",
-        "docs/development-status.md",
-        "docs/improvement-plan.md",
-        "docs/installation.md",
         "docs/research-browser-testing-packages.md",
         "included/improved/skills/e2e-testing-current/NOTICE.md",
         "included/improved/skills/e2e-testing-current/SKILL.md",
@@ -6354,11 +6336,45 @@
         "included/improved/skills/webapp-testing-current/NOTICE.md",
         "included/improved/skills/webapp-testing-current/SKILL.md",
         "included/improved/skills/webapp-testing-current/references/actions.json",
-        "tests/test_installed_search.py",
         "tests/test_paired_usage_example.py",
         "tests/test_pytest_inventory_skill.py"
       ]
+    },
+    {
+      "id": "project-scope",
+      "review": {
+        "path": "artifacts/research/2026-12-29/project-scope/review.json",
+        "sha256": "ea2fe2c1c77e3bd590a2ee71377c13e6801df6cdd25a787978a1271bd7f4c2df"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/project-scope/README.md",
+        "artifacts/research/2026-12-29/project-scope/observations.json",
+        "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+        "benchmarks/component-controls/backend/native/source-go.stdout.log",
+        "benchmarks/component-controls/backend/result.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md.json",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "included/improved/skills/claude-md-generator-current/SKILL.md",
+        "included/improved/skills/claude-md-generator-current/references/actions.json",
+        "included/improved/skills/claude-md-generator-current/references/workspace.md",
+        "included/improved/skills/claude-md-generator-current/scripts/check_scripts.py",
+        "included/improved/skills/context-budget-current/SKILL.md",
+        "included/improved/skills/context-budget-current/references/actions.json",
+        "included/improved/skills/repository-conventions-current/SKILL.md",
+        "included/improved/skills/repository-conventions-current/references/actions.json",
+        "included/improved/skills/strategic-compact-resume/SKILL.md",
+        "included/improved/skills/strategic-compact-resume/references/actions.json",
+        "included/improved/skills/strategic-compact-resume/references/checkpoint.md",
+        "tests/test_documentation_helpers.py",
+        "tests/test_installed_search.py"
+      ]
     }
   ],
-  "history_sha256": "debd39a814f7ddbb70607426b713838e552d597a18cae62426d98298e7284308"
+  "history_sha256": "ca73a6f21d2ac959d84a131393a385fe638a346871849cbe299f7255aa5b147f"
 }

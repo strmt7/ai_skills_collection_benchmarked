@@ -6,41 +6,61 @@ license: MIT
 
 # Verify repository conventions
 
-This experimental adaptation
-preserves its original project-specific profile in `provenance/`. It does not
-turn that historical profile into a policy for every repository. Agent efficacy
-is unbenchmarked.
+## Check a proposed rule (`review-profile`)
 
-Bind a profile to its actual source project, revision and relevant evidence.
-An imported document saying “this repository” still refers to its original
-project until the current repository establishes otherwise. Distinguish an
-upstream rename from deletion; follow recorded path history and preserve the
-original identity and evidence.
+Name the target file, the decision and the source of the proposed rule.
+A profile imported from another project still describes that project.
+A historical example does not establish policy. If the task gives only
+a profile, list the local evidence needed to accept or reject the rule.
 
-Read the controlling instructions, applicable manifests, formatter/type settings,
-test entrypoints and CI for the part being changed. Confirm a few relevant live
-examples. Resolve contradictions by authority and current evidence, not by a
-commit-message pattern or a generic coding preference.
+For instance, “the formatter uses 120 columns” leaves open which
+formatter, version, directory and flags apply. A style preference
+cannot override a requirement. Report unresolved conflicts explicitly.
 
-- Do not infer migration frequency, architecture or test coverage from example
-  commit titles. A historical claim needs its dataset and method before it can
-  justify a policy or measured statistic.
-- Honor the required author/committer identity, branch and publication rules.
-  Never copy a previous identity or change global configuration to match an
-  imported profile. A commit style is distinct from a commit identity.
-- Use the project's actual language, test discovery and quality gates. A foreign
-  `*.test.js` convention or 80% coverage target does not replace local contracts.
-  Add tests that exercise the changed risk, rather than padding a percentage.
-- Preserve the supported OS, execution environment and harness. Discover paths
-  and installation inputs explicitly; host independence does not authorize an OS
-  port, global hook installation or a new framework.
-- Keep useful original failures. Without recovery or useful added context,
-  allow the operation's failure to propagate. Inside the existing async caller:
+## Resolve the rule for one file (`resolve-setting`)
+
+Start with the instructions that govern the change. Follow the actual
+launcher from its working directory to the configuration for that path.
+Check inherited options, command-line overrides and one nearby example.
+Record any difference between required policy and tool behavior.
+
+Different tools combine settings differently. [Ruff](https://docs.astral.sh/ruff/configuration/)
+normally selects the closest applicable configuration. Check `extend`
+for explicit inheritance. [EditorConfig](https://editorconfig.org/) can
+combine matching properties from several files. Compare effective values
+for the same file before attributing a difference to the editor.
+
+- Follow recorded path history through renames. Preserve the source
+  project, revision and evidence. A commit title cannot establish
+  migration frequency, architecture or test coverage.
+- Use the project's branch, attribution and publication rules. Never
+  copy another contributor's identity or change global configuration.
+- Preserve the supported OS and harness. Resolve paths from the project
+  or explicit settings. Avoid global hooks and unrequested migrations.
+- Look at error handling in the caller. Inside an existing async function,
+  let an operation fail directly when there is no recovery or added context.
 
 ```typescript
 return await operation();
 ```
 
-When adding context is justified, preserve the cause and cancellation semantics.
-Record what was actually checked and which imported claims remain unsupported.
-Keep onboarding evidence short enough to stay useful on subsequent changes.
+When adding context, preserve the cause and cancellation behavior.
+
+## Check actual selection (`verify-selection`)
+
+Use the authorized project runner. Compare the intended target with the
+files, rules or cases the normal command actually selected. When Ruff is
+in use, check `ruff check --show-settings FILE` with the project's
+launcher and options. A formatter width alone does not enable a lint rule.
+Keep the settings output private. Report only relevant differences.
+
+## Check pytest discovery (`check-discovery`)
+
+In a trusted checkout, compare the ordinary suite and the nested target
+using the same environment and `pytest --collect-only`. Collection
+can execute project code. Record the configuration file and case IDs.
+An empty nested `pytest.toml` can change discovery in pytest 9.
+Naming a file directly may collect a test the directory run misses.
+[`--rootdir`](https://docs.pytest.org/en/stable/reference/customize.html)
+does not force a configuration file. Use `-c` only for an intentional
+comparison. Report which cases were collected and which actually ran.

@@ -10,51 +10,48 @@ metadata:
 
 # Keep evidence in reach
 
-Use this when the task is losing focus or input use is unexpectedly high.
-For a routine edit, go straight to the affected path and its tests. Follow
-the active repository instructions, including any task-specific requirements.
+## Review the context you have (`review-load`)
 
-## Decide what to read next
+Use this when the task loses focus or input use grows unexpectedly.
+Identify the next decision and the smallest piece of evidence that could
+change it. Separate repeated input, large tool results and automatic
+instructions. With a transcript alone, report visible duplication and
+what remains unknown about the actual request.
 
-Start with the decision and what could change it. Trace the failing operation
-or caller to the code that ran and a test of its observable result. Follow
-boundaries such as a generated client calling a service. Stop widening once
-you can explain the failure and name a check that could disprove it.
+Keep applicable instructions, corrections, holds, uncertainty and
+contrary evidence. Preserve exact paths or symbols needed to verify a
+claim, with private details confined to approved storage. Give the next
+decision and its shortest verification step at handoff.
 
-Keep long results in approved temporary storage as needed. Return counts,
-the first meaningful failure, a contrasting success and exact locations.
-Check exit status and truncation. Recheck changed files before editing.
+## Follow one decision (`trace-context`)
 
-## Reuse a result only within its scope
+For a routine edit, read the affected path and its tests. For a failure,
+trace the operation or caller to the code that ran and a test of its
+observable result. Check boundaries such as a generated client calling a
+service. Stop widening once you can explain the failure and name a check
+that could disprove it.
 
-Match the source, artifact, inputs, runtime, effective options and actual
-cases. Two identical pytest commands can each report one pass while
-`PYTEST_ADDOPTS` selects different tests. Compare case IDs and outcomes
-in the reports, including skips. Both runs could miss the same failing case.
-If scope changed or is unknown, rerun the affected check. Always run required
-gates. Keep the full reports available without pasting them into the session.
+For repeated reads, retain the source location, revision and conclusion.
+Recheck changed files before editing. For large results, keep the full
+report available and return counts, the first meaningful failure, a
+contrasting success and locations. Check exit status and truncation.
+A summary of passing tests that loses the skipped cases can reverse a
+decision.
 
-## Measure before cutting
+## Check that a shorter workflow still works (`repeat-check`)
 
-Separate what is installed, what the client lists and what the model
-actually receives. Use an authorized usage report or a disposable example
-with the same client and settings. Compare the same task before and after
-one reversible change. Keep model, effort, history and available operations
-fixed unless one of them is the explicit subject of the comparison.
+Compare the same task before and after one reversible change. Match
+source, artifact, runtime, inputs, effective options and selected cases.
+Two pytest commands can report one pass each while `PYTEST_ADDOPTS`
+selects different cases. Even equal case lists can omit a required
+boundary. Compare IDs and outcomes with the intended scope. Run required
+gates and repeat the original failure and boundary check. Restore omitted
+evidence if an important fact is lost or a result regresses.
 
-- For repeated reads, find the largest unchanged block delivered more than
-  once. Retain its source location, revision and the conclusion it supports.
-- For automatic context, distinguish names, descriptions, tool definitions
-  and expanded instructions. A short entry may load a large reference later.
-- Report input, cached input and output in the units the provider supplies.
-  Check whether cached input is already included before adding counts.
-  Without usage data, label the measured text size in bytes or characters.
-  Leave token savings unknown.
-
-Narrow output or load references on demand. Preserve required instructions,
-tools, uncertainty, failures and recovery steps. Leave shared settings alone
-unless asked. Repeat the original check and boundary case. Restore omitted
-evidence if any result regresses or a relevant fact is lost.
-
-When handing off, give the next decision, the evidence that supports it,
-what remains uncertain and the shortest verification command.
+Measure input only when relevant. Separate installed files, listed
+descriptions and instructions actually delivered. Keep model, effort,
+history and tools fixed unless those are the subject of the comparison.
+Use authorized usage reports and check whether input already includes
+cached tokens. Without these records, report text size in bytes or
+characters and leave token savings unknown. Leave shared settings alone
+unless asked.

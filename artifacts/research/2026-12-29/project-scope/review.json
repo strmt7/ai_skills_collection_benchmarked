@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "8b447c00ccb55bfc5aff8a654ca302dae4a610d8",
+  "scope": "Verify which project settings, checks and packages apply before keeping or reusing an outcome.",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/project-scope/README.md",
+      "sha256": "d3ab1b726c26e78c9875391d73afad69675d9e34ab5ed54675d1c4a2042a243b"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/project-scope/observations.json",
+      "sha256": "657a68925e1dc672028913ef15a4572900e19f9392ccabe53cf3d4ec383a8bad"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+      "sha256": "4f92a153481318855273a6cf27cf9660d60aa167e150df11899d991847c79ddb"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/native/source-go.stdout.log",
+      "sha256": "c0fc3652c5d785c1329769db1c41c93ef6384138b3524c59b206f601ef264976"
+    },
+    {
+      "path": "benchmarks/component-controls/backend/result.json",
+      "sha256": "0b0de213730ca0a2df8259b92edc84a99d36634d9077fc1b001a0f53805f0032"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "a0eb5a44016d863ec5d7209ccaa7b6295c05035fb54d024f3550f1a8c927285e"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json",
+      "sha256": "b28004f15fff3e62d3f44ea47137af8714933a39339fc0ea94bad0493490472e"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md.json",
+      "sha256": "977ebdb19333f4d19d5bd495ec6a74d80b5b05ed772721c55dc57395f1419e4a"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
+      "sha256": "05b819ea81ed793674f6bb9dad1eb2cf5bff5e8df2121b7b6dadc3bbf3afdaec"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md.json",
+      "sha256": "51b3017855869e423fe2e7965e2b068f79a4c1447d42144040a43196c2d815cb"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "205efeaec8027a0bedd6d63f10b2d9aba081340570b25bfec103c93ad4406705"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "4298e19030bed5a161703e764cb336a0028583efee2a42896fa8d3390fe3f82f"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "80a975b3e4c7566e7ebfa75a733399eb11fcd0f69b49f2004902f180a084ddee"
+    },
+    {
+      "path": "included/improved/skills/claude-md-generator-current/SKILL.md",
+      "sha256": "61007536e36018cb87609f507a5677a5ed35c113fc5d12b588a08e524f00e89a"
+    },
+    {
+      "path": "included/improved/skills/claude-md-generator-current/references/actions.json",
+      "sha256": "16e0d1fd3b6605de8809862f82deebb1becd258a53cf38795d442394bffc86c9"
+    },
+    {
+      "path": "included/improved/skills/claude-md-generator-current/references/workspace.md",
+      "sha256": "7be8ea396bfa68b68b02f1e562bd82124964063e23008636739502911cdce0e2"
+    },
+    {
+      "path": "included/improved/skills/claude-md-generator-current/scripts/check_scripts.py",
+      "sha256": "5688a85e625207b27224d82bb4f063a1645a88e0b16585992505040843e4c129"
+    },
+    {
+      "path": "included/improved/skills/context-budget-current/SKILL.md",
+      "sha256": "04b3e3b0ee9c16ac74d520735d8f4e47fe48765ef9b99b8fde015a4b5723b98d"
+    },
+    {
+      "path": "included/improved/skills/context-budget-current/references/actions.json",
+      "sha256": "b3c59419b252007a909e2a6477e037c11e65d5d8a1c3609d5fdc04abd6bead94"
+    },
+    {
+      "path": "included/improved/skills/repository-conventions-current/SKILL.md",
+      "sha256": "898e8026c079e6d5d7e8b1c37f1c0c4eaf7bbd2074cdaa7fb0338c5a02a01631"
+    },
+    {
+      "path": "included/improved/skills/repository-conventions-current/references/actions.json",
+      "sha256": "8c61a85c99dae1e43dd040fec435a3e0f9271ffbfe20bf73450e39a917023ba0"
+    },
+    {
+      "path": "included/improved/skills/strategic-compact-resume/SKILL.md",
+      "sha256": "3cb7c782b53298776bd003e64a2fe9af1344db3fb9e7c695ba6d3d0e860fff6f"
+    },
+    {
+      "path": "included/improved/skills/strategic-compact-resume/references/actions.json",
+      "sha256": "88faa240e1fac55bb0539ce9f041b3a0a2cb86491f394f7c367e35a4d44946ad"
+    },
+    {
+      "path": "included/improved/skills/strategic-compact-resume/references/checkpoint.md",
+      "sha256": "03060836a4b73f1310e36e8924de5077adda1284741b5497697540a583822234"
+    },
+    {
+      "path": "tests/test_documentation_helpers.py",
+      "sha256": "d654937cab5371c1e4b750c8011495c9a6fe852552b6d3f7f253971d24b7b74a"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "d5949cfee0be98fb5e9bd36fd408bb59c226abff339aaba95235b2e2414597b2"
+    }
+  ],
+  "artifacts": {},
+  "model_invocations": 0,
+  "checks": [
+    "Five initial multi-manifest checks failed. All 23 helper tests then passed, including errors in both orders. Compared explicit package manifests in each of three relocated installations.",
+    "Reproduced five lint settings, six pytest collection targets and seven npm workspace and lifecycle invocations on both Windows and Linux. The exit codes and selected rules, cases and scripts matched.",
+    "The revised conventions guide preserved all 13 generated backend sources. Replayed both Node and Go arms twice. The initial result differed only in input identity. Rebound native evidence and verified a second clean replay. All 22 Windows jobs closed.",
+    "Compared twelve local requests before and after the edits. Three explicit requests produced new suggestions. The others received none. Checked 512 action combinations on each of four installed guides. No task outcomes were measured.",
+    "On Windows Python 3.14.11, 1,206 affected tests passed and five POSIX cases were skipped. All 1,211 passed on Linux with Python 3.11.18 and 3.14.11. Ruff and full mypy passed. Compiled all three changed Python files and checked their types for Python 3.11 through 3.14 with Linux and Windows targets."
+  ],
+  "test_targets": [
+    "tests/test_installed_search.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_improved_skills.py",
+    "tests/test_improvement_ledger.py",
+    "tests/test_installed_guides.py",
+    "tests/test_overlay_metadata_contracts.py",
+    "tests/test_package_activation.py",
+    "tests/test_package_library.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_search.py",
+    "tests/test_package_skills.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_readme_badges.py",
+    "tests/test_retrieval_cohorts.py",
+    "tests/test_muse_procedure.py",
+    "tests/test_muse_installed.py",
+    "tests/test_report_muse_installed.py",
+    "tests/test_locked_install_names.py",
+    "tests/test_documentation_helpers.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2602.11988",
+      "native_result_sha256": "3af27d1790bf38909fb85746644df5113f39706aa183f37d7516905171d042bc"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2607.27250",
+      "native_result_sha256": "1dc4c276b680c6936fbdeee3b7f8297496361fa162bcb55684b346bcbe9b79a4"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2601.20404",
+      "native_result_sha256": "0bff86285041b235e83f72020a2eae92f9475781271a6057bcba21a7d0c6a6d2"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2605.10039",
+      "native_result_sha256": "820f0b9172915b248b8c70ac5a74b46f38f5c5f98f655097ac1eef3123ae5240"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.astral.sh/ruff/configuration/",
+      "native_result_sha256": "15e2e4a707caf49f3c20b7a5a019615568b2e3e9d936825058d1de1c14440de8"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.pytest.org/en/stable/reference/customize.html",
+      "native_result_sha256": "c80b502a61e14235bfdf5d0eb4a9fa7f159d0e31c6045cf7f962d1da438522e2"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://editorconfig.org/",
+      "native_result_sha256": "68f3e89a2a184914387ce33b2d2ce4f3f2b45d29dfbb02f89455951be7bd9544"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://raw.githubusercontent.com/npm/cli/v12.2.3/docs/lib/content/commands/npm-run.md",
+      "native_result_sha256": "67b0b5a15679a465d90d2e02564f9a1fd8702b0ce064511d8a887be3a3645e65"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://raw.githubusercontent.com/npm/cli/v12.2.3/docs/lib/content/using-npm/scripts.md",
+      "native_result_sha256": "09bf9d4a1a14f2a9f5247a657adfd95cd5823516d0c5d7e73be9c0cdb7af2749"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://code.claude.com/docs/en/memory",
+      "native_result_sha256": "c6ffee6dbbeac010fa0b9947d5e8f4f97a75dc1cab812932ed1e24db52c39e54"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://pypi.org/project/ruff/",
+      "native_result_sha256": "cfacf78715d8112a96fcb93d482d129fc9610f3fc31e6abc42ae0fc4be4940ce"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://pypi.org/project/pytest/",
+      "native_result_sha256": "d9fbe37e6cf5e9551a49be714b51081a73d6af2ac135c35e9fdf99f19f94e86e"
+    }
+  ],
+  "observations_sha256": "657a68925e1dc672028913ef15a4572900e19f9392ccabe53cf3d4ec383a8bad"
+}

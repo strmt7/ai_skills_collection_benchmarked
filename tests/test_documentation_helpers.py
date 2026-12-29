@@ -30,7 +30,7 @@ def invoke(directory: Path, tool: Path, data: bytes | None, expected: int, *args
     assert b"private" not in result.stdout
     assert not (directory / "marker").exists()
     report: dict[str, object] = json.loads(result.stdout)
-    if expected == 2:
+    if expected == 2 and "--also" not in args:
         assert set(report) == {"error"}
     return report
 
@@ -82,6 +82,45 @@ def test_manifest_positions_and_exact_names(tmp_path: Path) -> None:
         "missing": [2],
         "invalid": [3, 4],
     }
+
+
+@pytest.mark.parametrize(
+    ("cases", "exit_code"),
+    [
+        (("valid", "valid"), 0),
+        (("valid", "partial", "valid"), 1),
+        (("valid", "bad", "valid"), 2),
+        (("valid", "absent", "valid"), 2),
+        (("partial", "absent"), 2),
+        (("absent", "partial"), 2),
+    ],
+    ids=["all-declared", "missing-and-invalid", "bad-object", "missing-file", "unreadable-last", "unreadable-first"],
+)
+def test_compare_explicit_package_manifests(tmp_path: Path, cases: tuple[str, ...], exit_code: int) -> None:
+    manifests = {
+        "valid": b'{"scripts":{"check":"echo private > marker","build":"ok"}}',
+        "partial": b'{"scripts":{"build":null}}',
+        "bad": b"[]",
+        "absent": None,
+    }
+    args = ["check", "build"]
+    for position, case in enumerate(cases[1:], 2):
+        name = f"private package {position}"
+        data = manifests[case]
+        if data is not None:
+            (tmp_path / name).write_bytes(data)
+        args.extend(("--also", name))
+    report = invoke(tmp_path, SCRIPTS, manifests[cases[0]], exit_code, *args)
+    assert set(report) == {"manifests"}
+    results = report["manifests"]
+    assert isinstance(results, list)
+    for case, result in zip(cases, results, strict=True):
+        if case == "valid":
+            assert result == {"declared": [1, 2], "missing": [], "invalid": []}
+        elif case == "partial":
+            assert result == {"declared": [], "missing": [1], "invalid": [2]}
+        else:
+            assert set(result) == {"error"}
 
 
 @pytest.mark.parametrize(

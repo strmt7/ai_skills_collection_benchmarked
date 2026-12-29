@@ -157,9 +157,11 @@ The advancement decisions above are project criteria for future studies.
    and [Makefile validator](../included/improved/skills/makefile-validator-current/SKILL.md)
    now distinguish a rule review from a verified rebuild. Four
    [testing guides](../artifacts/research/2026-12-29/test-evidence/README.md)
-   now separate review of supplied evidence from running checks. Of 130
-   installed guides, 29 declare 86 procedures. Review access requirements
-   for the remaining 61 guides eligible for search suggestions and 40
+   now separate review of supplied evidence from running checks. The
+   [project scope checks](../artifacts/research/2026-12-29/project-scope/README.md)
+   also distinguish declarations, selection and observed results. Of 130
+   installed guides, 33 declare 99 procedures. Review access requirements
+   for the remaining 57 guides eligible for search suggestions and 40
    manual guides. Preserve explicit selection where required. Check
    availability separately from relevance and reported results.
    The [SkillRet overlap](../artifacts/research/2026-12-28/skillret-transfer/README.md)
@@ -223,7 +225,7 @@ The advancement decisions above are project criteria for future studies.
    outcomes with an unguided baseline free of catalog text.
 4. **Review the remaining catalog by category.** The 29 December ledger
    covers 673 entries across 15 categories. Research is complete for 140,
-   revision for 74 and evaluation for none. Start with the nine ongoing
+   revision for 76 and evaluation for none. Start with the nine ongoing
    evaluations. The [App Configuration checks](../artifacts/research/2026-12-28/app-configuration/README.md)
    cover SDK requests only. Require an independent source, reproducible grader and
    evidence linked to the exact delivered version before closing each.

@@ -1,0 +1,7 @@
+{
+  "$topics": [["repository", "conventions"], ["repository", "profile"], ["project", "conventions"], ["coding", "conventions"], ["imported", "rules"]],
+  "review-profile": ["read-prompt"],
+  "resolve-setting": ["read-code", "read-tests"],
+  "verify-selection": ["read-code", "read-tests", "run-tests"],
+  "check-discovery": ["read-code", "read-tests", "run-pytest"]
+}

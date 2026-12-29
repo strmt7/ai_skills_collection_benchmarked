@@ -522,6 +522,13 @@ To inspect the grader you also need `read-code` and `read-tests`. To run
 its controls you need `run-tests` as well. See the [worked comparison and
 testing examples](../artifacts/research/2026-12-29/test-evidence/README.md).
 
+When auditing repository instructions, check whether a command reaches
+all the packages it names. Use the [workspace example](../included/improved/skills/claude-md-generator-current/references/workspace.md)
+to compare script declarations without running them. For a rule copied
+from a different project, choose the [conventions guide](../included/improved/skills/repository-conventions-current/SKILL.md)
+and verify it at the affected file. A successful command can
+[miss a required package or test](../artifacts/research/2026-12-29/project-scope/README.md).
+
 For a backend job with an uncertain result, supply the delivery contract.
 
 ```sh

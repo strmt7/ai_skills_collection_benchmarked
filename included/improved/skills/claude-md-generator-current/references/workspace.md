@@ -30,6 +30,40 @@ safety, lifecycle hooks or test results.
 | 1 | At least one name is missing or has an invalid value. |
 | 2 | Check the arguments, manifest format, duplicate keys and size. |
 
+## Check the same requirement across packages
+
+Suppose both `client` and `worker` must run `test:unit`. Confirm the
+intended packages against the workspace definition and CI selection.
+Then check each explicit manifest, including packages the last run missed.
+
+```text
+python CHECKER packages/client/package.json test:unit --also packages/worker/package.json
+```
+
+With `--also`, results appear in `manifests` in argument order. If only
+the first package declares the script, the result is
+
+```json
+{
+  "manifests": [
+    {"declared": [1], "missing": [], "invalid": []},
+    {"declared": [], "missing": [1], "invalid": []}
+  ]
+}
+```
+
+This exits 1. Repeat `--also` for more files. An unreadable or malformed
+file gets its own error and sets exit 2. Other results remain available.
+The helper checks the files you name. It cannot infer workspace membership.
+
+For [npm run](https://docs.npmjs.com/cli/v12/commands/npm-run/), compare
+the actual working directory and workspace flags. With `--if-present`,
+an absent script can leave the overall exit at zero. A script that runs
+and fails can still fail the command. Verify a result from each required
+package. Check [lifecycle scripts](https://docs.npmjs.com/cli/v12/using-npm/scripts/)
+when validation depends on a pre- or post-step. With `--ignore-scripts`,
+an explicitly requested script can run without those steps.
+
 ## Revise only what the evidence supports
 
 Keep the root build instruction in the shared guide. Give the client test

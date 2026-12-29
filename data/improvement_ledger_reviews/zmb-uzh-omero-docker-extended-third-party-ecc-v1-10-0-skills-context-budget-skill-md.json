@@ -57,7 +57,7 @@
         },
         {
           "path": "included/improved/skills/context-budget-current/SKILL.md",
-          "sha256": "8a21b1aaf0011021f5f90e7184343a09b582674a7bf35ecfe572b2f297e81b2c"
+          "sha256": "04b3e3b0ee9c16ac74d520735d8f4e47fe48765ef9b99b8fde015a4b5723b98d"
         },
         {
           "path": "included/improved/skills/context-budget-current/provenance/original-SKILL.md",
@@ -66,8 +66,17 @@
         {
           "path": "artifacts/research/2026-12-16/portable-guidance/review.json",
           "sha256": "4b8973bab2547a49aea3c68ae1f99a1a98e5b88882e32af207e9d558c09a21d7"
+        },
+        {
+          "path": "included/improved/skills/context-budget-current/references/actions.json",
+          "sha256": "b3c59419b252007a909e2a6477e037c11e65d5d8a1c3609d5fdc04abd6bead94"
+        },
+        {
+          "path": "artifacts/research/2026-12-29/project-scope/observations.json",
+          "sha256": "657a68925e1dc672028913ef15a4572900e19f9392ccabe53cf3d4ec383a8bad"
         }
-      ]
+      ],
+      "disposition": "Keep conflicting observations, scope and required checks when reducing repeated context. Compare selected cases and actual outcomes before reusing a result."
     }
   }
 }

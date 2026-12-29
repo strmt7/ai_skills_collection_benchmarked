@@ -104,7 +104,7 @@
     "included/improved/skills/api-design-current/references/request-json.ts": "5b4b5289755e86c8d6d60ed19ca3bdb442260dbd6262c3bb5ce075e76774d5a5",
     "included/improved/skills/backend-patterns-current/provenance/original-SKILL.md": "952e95fd7e8d0b17f13835dde8067d7dd2abd019e6e17821d5ebf913113c589e",
     "included/improved/skills/backend-patterns-current/references/boundaries.ts": "5b35c0dbfcb17c26b55954ef7753da946bb09b56bc2f1b36cbaedb50c3431bb9",
-    "included/improved/skills/repository-conventions-current/SKILL.md": "d73bb686455ab25fe451a9a46dd32dc9669a9a926bba328bc33b1e224739d253",
+    "included/improved/skills/repository-conventions-current/SKILL.md": "898e8026c079e6d5d7e8b1c37f1c0c4eaf7bbd2074cdaa7fb0338c5a02a01631",
     "included/improved/skills/repository-conventions-current/provenance/original-SKILL.md": "f3d3984ea3d05a632379408dfe91974ab0c7d890e0a86115650b48b47274cbfc",
     "tools/_windows_owned_python.py": "ec9c62de4d985f478ada9390066dc9d3911824e04281e380010d6e488c8c2757"
   },
@@ -119,7 +119,7 @@
     "maintained-go-vet.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "maintained-go-vet.stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "maintained-go.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "maintained-go.stdout.log": "ef99169f8e65bb8dee6c93f5321069866d75f600fd917e32faf4a1c286fdb867",
+    "maintained-go.stdout.log": "4f92a153481318855273a6cf27cf9660d60aa167e150df11899d991847c79ddb",
     "maintained-node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "maintained-node.stdout.log": "5ad140b413919903fed7fb63b18a737ecca1ff6a560d5f0a95218d193ff02749",
     "node-version.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -130,7 +130,7 @@
     "source-compile.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "source-compile.stdout.log": "4733550ede1adebf5b37f7db3153b370a4945c2afccec0b6297bad815416d8f0",
     "source-go.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "source-go.stdout.log": "764d3cbd3e22b8ddea1ae09e1ba4896f0882c7030ca25109d5c894c63225d9ae",
+    "source-go.stdout.log": "c0fc3652c5d785c1329769db1c41c93ef6384138b3524c59b206f601ef264976",
     "source-node.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "source-node.stdout.log": "e08e0b9231318bbd7b74deb6f0a011564539f3a3ed785c8cf2f173456a994c1f"
   }

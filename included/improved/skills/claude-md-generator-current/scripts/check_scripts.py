@@ -1,4 +1,4 @@
-"""Check requested npm script names in one explicit package manifest."""
+"""Check npm script declarations in explicitly selected package manifests."""
 
 from __future__ import annotations
 
@@ -44,23 +44,38 @@ def check(path: Path, names: list[str]) -> dict[str, list[int]]:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    """Accept an explicit package file and one or more exact script names."""
+    """Apply the same list of exact script names to each selected file."""
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("scripts", nargs="+")
+    parser.add_argument(
+        "--also",
+        type=Path,
+        action="append",
+        default=[],
+        metavar="MANIFEST",
+        help="Check another manifest. Repeat for more. Results follow argument order.",
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     """Report declarations only. Never invoke the package manager."""
     args = build_parser().parse_args(argv)
-    try:
-        report = check(args.manifest, args.scripts)
-    except (OSError, ValueError, RecursionError):
-        print(json.dumps({"error": "Expected a readable UTF-8 package object up to 1 MiB with unique keys"}))
-        return 2
-    print(json.dumps(report))
-    return int(bool(report["missing"] or report["invalid"]))
+    reports: list[dict[str, list[int]] | dict[str, str]] = []
+    status = 0
+    for path in [args.manifest, *args.also]:
+        try:
+            report = check(path, args.scripts)
+        except (OSError, ValueError, RecursionError):
+            reports.append({"error": "Expected a readable UTF-8 package object up to 1 MiB with unique keys"})
+            status = 2
+        else:
+            reports.append(report)
+            if report["missing"] or report["invalid"]:
+                status = max(status, 1)
+    print(json.dumps({"manifests": reports} if args.also else reports[0]))
+    return status
 
 
 if __name__ == "__main__":

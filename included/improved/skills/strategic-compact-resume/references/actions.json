@@ -1,0 +1,6 @@
+{
+  "$topics": [["session", "handoff"], ["coding", "handoff"], ["context", "compaction"], ["agent", "checkpoint"], ["session", "checkpoint"]],
+  "prepare-handoff": ["read-prompt"],
+  "verify-inputs": ["read-code", "read-tests"],
+  "recheck-result": ["read-code", "read-tests", "run-tests"]
+}

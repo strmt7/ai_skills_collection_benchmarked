@@ -1026,6 +1026,7 @@
         "sha256": "2dec90fe25be6afcbd825d17c63031cee3faa3cfc4ce04838f32162150571c7f"
       },
       "superseded_sources": [
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-strategic-compact-skill-md.json",
         "docs/agent-tools.md",
         "docs/skill-improvement-method.md",
         "tests/test_improvement_ledger.py",
@@ -2629,7 +2630,9 @@
         "data/improved_skills_manifest.json",
         "docs/development-history.md",
         "docs/development-status.md",
-        "docs/repository-architecture-review.md"
+        "docs/repository-architecture-review.md",
+        "included/improved/skills/strategic-compact-resume/SKILL.md",
+        "included/improved/skills/strategic-compact-resume/references/checkpoint.md"
       ]
     },
     {
@@ -7191,6 +7194,7 @@
         "data/improvement_ledger_reviews/microsoft-skills-github-plugins-azure-sdk-python-skills-azure-eventgrid-py-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md.json",
         "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-context-budget-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-testing-skill-md.json",
         "docs/agent-trial-protocol.md",
@@ -7204,12 +7208,14 @@
         "included/improved/skills/backend-patterns-current/SKILL.md",
         "included/improved/skills/clarify-when-needed/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
+        "included/improved/skills/context-budget-current/SKILL.md",
         "included/improved/skills/e2e-testing-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "included/improved/skills/paired-api-regression/SKILL.md",
         "included/improved/skills/pytest-required-cases/SKILL.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
+        "included/improved/skills/repository-conventions-current/SKILL.md",
         "included/improved/skills/support-reply-review/SKILL.md",
         "included/improved/skills/tdd-workflow-current/SKILL.md",
         "included/improved/skills/webapp-testing-current/SKILL.md",
@@ -7583,7 +7589,11 @@
         "sha256": "153a7be64b9b4ec0a26fad0e10892180f0794fbcf65ad1df6dc187ba9408ca42"
       },
       "superseded_sources": [
-        "data/improved_skills_manifest.json"
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-claude-md-generator-skill-md.json",
+        "included/improved/skills/claude-md-generator-current/SKILL.md",
+        "included/improved/skills/claude-md-generator-current/references/workspace.md",
+        "included/improved/skills/claude-md-generator-current/scripts/check_scripts.py"
       ]
     },
     {
@@ -7640,7 +7650,8 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
-        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json"
+        "data/improvement_ledger_reviews/varnan-tech-opendirectory-packages-cli-skills-docs-from-code-skill-md.json",
+        "tests/test_documentation_helpers.py"
       ]
     },
     {
@@ -9960,6 +9971,31 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-27/windows-capture/review.json",
+        "sha256": "6937da74283bed511ec7f485e46ef1ee03adfcdd09369ea67b6b3c92e99e3b56"
+      },
+      "superseded_sources": [
+        "benchmarks/component-controls/backend/native/maintained-go.stdout.log",
+        "benchmarks/component-controls/backend/native/source-go.stdout.log",
+        "benchmarks/component-controls/backend/result.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-everything-claude-code-skill-md.json"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/test-evidence/review.json",
+        "sha256": "c53d87a6692ccc5f41c8b9037b821931dfca00bdc47bf7f5868a627bae9605fd"
+      },
+      "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/development-status.md",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "tests/test_installed_search.py"
       ]
     }
   ]

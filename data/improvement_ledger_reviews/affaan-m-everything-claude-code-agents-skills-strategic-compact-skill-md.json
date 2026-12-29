@@ -32,9 +32,30 @@
         {
           "path": "artifacts/research/2026-12-04/strategic-compact-handoff-and-tokens/review.json",
           "sha256": "1e771518003d0c8d7e079a4b44ef02fd95828cc46368a9df8e88cac4bc63bcec"
+        },
+        {
+          "path": "included/improved/skills/strategic-compact-resume/SKILL.md",
+          "sha256": "3cb7c782b53298776bd003e64a2fe9af1344db3fb9e7c695ba6d3d0e860fff6f"
+        },
+        {
+          "path": "included/improved/skills/strategic-compact-resume/references/actions.json",
+          "sha256": "88faa240e1fac55bb0539ce9f041b3a0a2cb86491f394f7c367e35a4d44946ad"
+        },
+        {
+          "path": "included/improved/skills/strategic-compact-resume/references/checkpoint.md",
+          "sha256": "03060836a4b73f1310e36e8924de5077adda1284741b5497697540a583822234"
+        },
+        {
+          "path": "included/improved/skills/strategic-compact-resume/references/token-accounting.md",
+          "sha256": "260f6998f6226267fe3f66219e4ad5db7b4399f2533d1997f537bba6e90d4182"
+        },
+        {
+          "path": "artifacts/research/2026-12-29/project-scope/observations.json",
+          "sha256": "657a68925e1dc672028913ef15a4572900e19f9392ccabe53cf3d4ec383a8bad"
         }
       ],
-      "status": "in_progress"
+      "status": "complete",
+      "disposition": "Distinguish observations from acceptance conditions. Recheck the relevant inputs and ownership of work before retrying or reusing a result."
     }
   },
   "schema_version": 1,

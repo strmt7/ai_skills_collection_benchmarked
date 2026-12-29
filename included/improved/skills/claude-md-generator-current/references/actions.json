@@ -1,0 +1,6 @@
+{
+  "$topics": [["claude", "md"], ["agents", "md"], ["repository", "instructions"], ["project", "instructions"]],
+  "review-instructions": ["read-prompt"],
+  "trace-commands": ["read-code", "read-tests"],
+  "verify-commands": ["read-code", "read-tests", "run-tests"]
+}
