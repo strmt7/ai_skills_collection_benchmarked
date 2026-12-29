@@ -975,19 +975,6 @@
       ]
     },
     {
-      "id": "nextjs-turbopack-release-contract",
-      "review": {
-        "path": "artifacts/research/2026-12-04/nextjs-turbopack-release-contract/review.json",
-        "sha256": "638a0a85fa3b1633c26f6d15c9fb371c79bd072bd1b074dffe2863432d3b66d7"
-      },
-      "sources": [
-        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md.json",
-        "included/improved/skills/nextjs-turbopack-cache/NOTICE.md",
-        "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
-        "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md"
-      ]
-    },
-    {
       "id": "native-task-selection-commands",
       "review": {
         "path": "artifacts/research/2026-12-04/native-task-selection-commands/review.json",
@@ -6002,7 +5989,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-28/prompt-review/observations.json",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-api-design-skill-md.json",
         "data/improvement_ledger_reviews/composio-community-support-skills-qa-response-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-ask-questions-if-underspecified-skills-ask-questions-if-underspecified-skill-md.json",
@@ -6013,8 +5999,7 @@
         "included/improved/skills/clarify-when-needed/SKILL.md",
         "included/improved/skills/clarify-when-needed/references/actions.json",
         "included/improved/skills/support-reply-review/SKILL.md",
-        "included/improved/skills/support-reply-review/references/actions.json",
-        "tests/test_installed_search.py"
+        "included/improved/skills/support-reply-review/references/actions.json"
       ]
     },
     {
@@ -6079,7 +6064,6 @@
         "artifacts/research/2026-12-28/split-requests/study.md",
         "artifacts/research/2026-12-28/split-requests/verify.py",
         "docs/improvement-plan.md",
-        "docs/installation.md",
         "tests/test_split_requests.py"
       ]
     },
@@ -6090,7 +6074,6 @@
         "sha256": "e9451fa861392de1c45f82217542f8507fe12c4e8c5c3ff52adb30d4a213d8a6"
       },
       "sources": [
-        "docs/development-status.md",
         "tests/test_plan_pillow_update.py",
         "tools/plan_pillow_update.py"
       ]
@@ -6138,7 +6121,26 @@
         "tools/muse_bigcodebench_windows.py",
         "tools/muse_evalplus_order.py"
       ]
+    },
+    {
+      "id": "turbopack-cache",
+      "review": {
+        "path": "artifacts/research/2026-12-29/turbopack-cache/review.json",
+        "sha256": "0dbc779c30b0664155b6ea2ec74c0f357ec7a876fdb0bb50dc1431409adf6517"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/turbopack-cache/observations.json",
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md.json",
+        "docs/development-status.md",
+        "docs/installation.md",
+        "included/improved/skills/nextjs-turbopack-cache/NOTICE.md",
+        "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
+        "included/improved/skills/nextjs-turbopack-cache/references/actions.json",
+        "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md",
+        "tests/test_installed_search.py"
+      ]
     }
   ],
-  "history_sha256": "5fe0d3ceb704a01120ee6483ffde4d0b237bb4a72aed1d8c08cd053f38d75c0c"
+  "history_sha256": "c5d31528bcfc413678b990f4fa0ef6c9950f85a71909792e33b3a0419ba83113"
 }

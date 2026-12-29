@@ -17,6 +17,28 @@ build guidance recommends `turbopackFileSystemCacheForBuild: false` to avoid
 writing unused artifacts.
 [Cache settings and version history](https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache)
 
+## Check a CI restore
+
+Keep the toolchain, workspace path and configuration fixed. Use isolated
+outputs so an old page cannot satisfy a new check. Preserve the user's
+existing caches and files.
+
+1. Build from a clean output directory. Check a known route for a
+   distinctive value. Save just `<distDir>/cache` outside the outputs.
+2. Start with empty outputs again. Restore only that cache at the same
+   path. Check its contents before launching the same command. Verify
+   the route again.
+3. Repeat from the **original** cache after changing one visible value.
+   Require the new value and absence of the old one. Compare with a
+   clean build of the same edit with build caching disabled, if supported.
+4. Stop on a failed build or stale result. Record the command, version,
+   configuration and first discrepancy. Inspect CI keys and restoration
+   logs before attributing the behavior to Turbopack.
+
+Compare the rendered contract. Generated build IDs can change the raw
+HTML. Cache files show that data was written. Use compiler evidence for
+reuse and repeated, alternating runs for speed claims.
+
 ## Development working files
 
 Next.js 16.5.0 can generate managed content in `AGENTS.md` during `next dev`.

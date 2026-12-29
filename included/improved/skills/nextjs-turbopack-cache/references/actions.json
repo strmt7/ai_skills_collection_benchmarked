@@ -1,0 +1,51 @@
+{
+  "$topics": [
+    "turbopack",
+    [
+      "nextjs",
+      "bundler"
+    ],
+    [
+      "nextjs",
+      "webpack"
+    ],
+    [
+      "nextjs",
+      "build",
+      "cache"
+    ],
+    [
+      "next",
+      "js",
+      "bundler"
+    ],
+    [
+      "next",
+      "js",
+      "webpack"
+    ],
+    [
+      "next",
+      "js",
+      "build",
+      "cache"
+    ],
+    [
+      "next",
+      "js",
+      "bundle",
+      "analysis"
+    ],
+    [
+      "nextjs",
+      "bundle",
+      "analysis"
+    ]
+  ],
+  "review-build": [
+    "read-prompt"
+  ],
+  "trace-build": [
+    "read-code"
+  ]
+}

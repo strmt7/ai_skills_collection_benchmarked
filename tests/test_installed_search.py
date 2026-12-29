@@ -360,6 +360,8 @@ def test_boundary_recommendations_require_a_relevant_context(tmp_path, library, 
     [
         ("clarify-when-needed", "identify-decision", "underspecified change", "ambiguous import"),
         ("api-design-current", "compare-contracts", "HTTP API", "HTTP client installation"),
+        ("nextjs-turbopack-cache", "review-build", "Turbopack", "Webpack"),
+        ("nextjs-turbopack-cache", "review-build", "Next.js build cache", "Next.js route cache"),
     ],
 )
 def test_text_review_has_independent_access_and_topic_checks(tmp_path, library, name, procedure, subject, unrelated):

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "f745091e56572170f41aaa95ff3fb99d41f6cbf9",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/turbopack-cache/observations.json",
+      "sha256": "5bf4def4bfeabe51f4f41e6ce12bb2c6838d0685a0adf24ecb2cbce3d920c93c"
+    },
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "32d2687a4a8fe553984e6e519b2ef53b4d4dedbefd0e224baf56181c4fdcce41"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md.json",
+      "sha256": "c2f0a81528a84dc6e87e684ae8794716719c5c9fd8d8569616670501bf83cf19"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "2bf36951c8564d1cfadc4ea8097f343373d268669e5f4eacf6956ac49437d47e"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "36ec3ed4ef7b7857ee45cc8476b5246d0ed06f7ceac0593480f6ce1831c226a5"
+    },
+    {
+      "path": "included/improved/skills/nextjs-turbopack-cache/NOTICE.md",
+      "sha256": "8eb551e79c83aa55792b402b32ea862db51956923c9d0256168721073330efbd"
+    },
+    {
+      "path": "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
+      "sha256": "e8ea86c599a0d337f5c1cabdf12261e8ceaacf22451b382815f83184c5feddf1"
+    },
+    {
+      "path": "included/improved/skills/nextjs-turbopack-cache/references/actions.json",
+      "sha256": "5c8b8853f48a5ac04dc920d5c5b13f3a84f7bf53412550839d939d7b6a660894"
+    },
+    {
+      "path": "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md",
+      "sha256": "9fc82d112d033e6645cf647ff515ed0e85326f68df87e92da7fff68a25f5963a"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "cf3905dce5f79f0881d3859766956e409b0cfbf61ebd560bc6d69dfc78b55aa0"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Next.js maintained guide and installed access. The original source, historical repair and frozen model inputs are unchanged.",
+  "checks": [
+    "Verified the two locked resource blob IDs at the stable release and upstream head. Checked upstream cache defaults against the documented release history.",
+    "On Windows x64, Next.js 16.5.3 generated the required page on four builds. Restoring only the cold cache after a source edit emitted the new marker without the old marker. With invalid JSX the build exited 1, diagnosed the page and emitted no route HTML.",
+    "Replayed the same source and resulting npm lock on Linux x64 with Node 24.15.0 and npm 11.12.1. Installed via npm ci with lifecycle scripts disabled. Ran the builds in isolated network namespaces. The four page assertions, cache presence checks and invalid edit outcome matched Windows.",
+    "Both new topic tests failed before the revision and passed after it. Verified 130 portable guides in direct, inline and library layouts. All 512 action combinations matched declared access in the library. Prompt-only access permits review, never a build.",
+    "636 affected tests passed on Windows and 636 on Linux. Ruff lint, format and Windows Python 3.14 type checks passed across 644 files. The changed test type-checked for Python 3.11 through 3.14 on both target platforms.",
+    "All maintained packages and the effective 673-entry ledger validated. Earlier model results and scores do not transfer to this revision."
+  ],
+  "test_files": [
+    "tests/test_installed_search.py",
+    "tests/test_improved_skills.py",
+    "tests/test_installed_guides.py",
+    "tests/test_package_library.py",
+    "tests/test_package_search.py",
+    "tests/test_package_ranking.py",
+    "tests/test_improvement_ledger.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_backend_control_evidence.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_overlay_metadata_contracts.py",
+    "tests/test_next_turbopack_repair.py"
+  ],
+  "artifacts": {
+    "observations.json": "5bf4def4bfeabe51f4f41e6ce12bb2c6838d0685a0adf24ecb2cbce3d920c93c"
+  },
+  "linux_replay": {
+    "successful_builds": [
+      {
+        "build": "cold",
+        "restored_from_cold": false,
+        "page_sha256": "8ec72dee1a80d949d2937eb494092cf1df0f45727694e313551a3e43c0840030",
+        "index_html_sha256": "5b158eccb320aab60dafff4d7e51f23368294da09d83f5ff383514042b6ee54f",
+        "turbopack_files": 20,
+        "initial_text": true,
+        "updated_text": false
+      },
+      {
+        "build": "restored",
+        "restored_from_cold": true,
+        "page_sha256": "8ec72dee1a80d949d2937eb494092cf1df0f45727694e313551a3e43c0840030",
+        "index_html_sha256": "739a0219a8de6c7c1f1de45bdc771357809c19aa92f7d5151c2c70586f9c345f",
+        "turbopack_files": 35,
+        "initial_text": true,
+        "updated_text": false
+      },
+      {
+        "build": "edited",
+        "restored_from_cold": true,
+        "page_sha256": "3ffb1f271359b76f8d8aa77c4fe0437a4baf19aa5ac6a19f350ff2e86ea2494f",
+        "index_html_sha256": "de6883d526bb89d5628f07209b9171411b6f5a575cce7eb3793dcd0befb551f7",
+        "turbopack_files": 38,
+        "initial_text": false,
+        "updated_text": true
+      },
+      {
+        "build": "disabled",
+        "restored_from_cold": false,
+        "page_sha256": "3ffb1f271359b76f8d8aa77c4fe0437a4baf19aa5ac6a19f350ff2e86ea2494f",
+        "index_html_sha256": "7983cb98e3f2d1d464856b86a3f73f619bc3d5c716472cae2d2b1450e871294e",
+        "turbopack_files": 0,
+        "initial_text": false,
+        "updated_text": true
+      }
+    ],
+    "negative_control": {
+      "build": "invalid",
+      "restored_from_cold": true,
+      "page_sha256": "7284bb25fcd4400353cb598276447f747afe1ffb78c7480aafe2b027e70829e5",
+      "exit_code": 1,
+      "page_diagnostic": true,
+      "html_present": false
+    }
+  }
+}

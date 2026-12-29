@@ -33,7 +33,7 @@
       "evidence": [
         {
           "path": "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
-          "sha256": "8fe7794f0fabd86d376b4d32e0151142859fc533ecb673fbff9ad49b3d700f6a"
+          "sha256": "e8ea86c599a0d337f5c1cabdf12261e8ceaacf22451b382815f83184c5feddf1"
         },
         {
           "path": "artifacts/research/2026-12-01/ecc-frontend-source-reviews/review.json",
@@ -42,9 +42,26 @@
         {
           "path": "artifacts/research/2026-12-04/nextjs-turbopack-release-contract/controls.json",
           "sha256": "05bf3ab9330fcf7a98dfaf22f55954dcaed93d5e653412f8a310d9fddd763d72"
+        },
+        {
+          "path": "included/improved/skills/nextjs-turbopack-cache/NOTICE.md",
+          "sha256": "8eb551e79c83aa55792b402b32ea862db51956923c9d0256168721073330efbd"
+        },
+        {
+          "path": "included/improved/skills/nextjs-turbopack-cache/references/actions.json",
+          "sha256": "5c8b8853f48a5ac04dc920d5c5b13f3a84f7bf53412550839d939d7b6a660894"
+        },
+        {
+          "path": "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md",
+          "sha256": "9fc82d112d033e6645cf647ff515ed0e85326f68df87e92da7fff68a25f5963a"
+        },
+        {
+          "path": "artifacts/research/2026-12-29/turbopack-cache/observations.json",
+          "sha256": "5bf4def4bfeabe51f4f41e6ce12bb2c6838d0685a0adf24ecb2cbce3d920c93c"
         }
       ],
-      "status": "in_progress"
+      "status": "complete",
+      "disposition": "Maintain separate supplied-text and project review procedures with a tested custom output and cache invalidation check. Independent model evaluation remains pending."
     }
   },
   "schema_version": 1,

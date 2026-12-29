@@ -2536,8 +2536,12 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md.json",
         "docs/development-history.md",
-        "docs/development-status.md"
+        "docs/development-status.md",
+        "included/improved/skills/nextjs-turbopack-cache/NOTICE.md",
+        "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
+        "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md"
       ]
     },
     {
@@ -9485,8 +9489,10 @@
         "sha256": "a19b6db322766e99ac12e9d23c566a2e4f25517ca07494eed288c128a213b8d8"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
         "docs/improvement-plan.md",
-        "docs/installation.md"
+        "docs/installation.md",
+        "tests/test_installed_search.py"
       ]
     },
     {
@@ -9535,6 +9541,24 @@
       },
       "superseded_sources": [
         "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/split-requests/review.json",
+        "sha256": "728199200208f93b7f22b17b7ee4d2d173fa7af9229499818d25d8b661a7cdad"
+      },
+      "superseded_sources": [
+        "docs/installation.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-28/pillow-wheel-replay/review.json",
+        "sha256": "e9451fa861392de1c45f82217542f8507fe12c4e8c5c3ff52adb30d4a213d8a6"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
       ]
     }
   ]

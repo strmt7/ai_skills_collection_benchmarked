@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "f745091e56572170f41aaa95ff3fb99d41f6cbf9",
+  "scope": "Component and installation checks. No independent task scores, timing comparisons, compiler hit-rate measurements or model trials.",
+  "model_invocations": 0,
+  "maintained_files": [
+    {
+      "path": "included/improved/skills/nextjs-turbopack-cache/NOTICE.md",
+      "sha256": "8eb551e79c83aa55792b402b32ea862db51956923c9d0256168721073330efbd"
+    },
+    {
+      "path": "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
+      "sha256": "e8ea86c599a0d337f5c1cabdf12261e8ceaacf22451b382815f83184c5feddf1"
+    },
+    {
+      "path": "included/improved/skills/nextjs-turbopack-cache/references/actions.json",
+      "sha256": "5c8b8853f48a5ac04dc920d5c5b13f3a84f7bf53412550839d939d7b6a660894"
+    },
+    {
+      "path": "included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md",
+      "sha256": "9fc82d112d033e6645cf647ff515ed0e85326f68df87e92da7fff68a25f5963a"
+    }
+  ],
+  "upstream": {
+    "repository": "https://github.com/affaan-m/everything-claude-code",
+    "stable": "v2.2.3",
+    "stable_commit": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "head": "b5aa19e15c8fd370319ea22f8d1104d42aa0af34",
+    "matching_git_blobs": {
+      "SKILL.md": "b29570308123e721c1aafd657839f2800510b020",
+      "agents/openai.yaml": "b48ba47f6227857326ecd35f22ed7a13fe867388"
+    }
+  },
+  "cache_reference": "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache",
+  "environment": {
+    "platform": "Windows x64",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react_dom": "19.3.1"
+  },
+  "fixture": [
+    {
+      "path": "artifacts/research/2026-12-04/nextjs-turbopack-release-contract/fixture-package-lock.json",
+      "sha256": "4c7536300d36daf6ab88fa11a784a392ceca1ef5db4491de1883d5d1ad73c9ff"
+    },
+    {
+      "path": "artifacts/research/2026-12-04/nextjs-turbopack-release-contract/fixture-sources.json",
+      "sha256": "4242b3848ad4c42bdecabe7a9cb6a7246222782f93adb34dc362f3f8031dbf13"
+    }
+  ],
+  "lock_sha256": "3ef89253cc9218f412d5ee81c47191eaaca7284477e844e87e8f6816f3ede020",
+  "changed_dependencies_integrity": {
+    "@next/env": "sha512-nbG6LWUHzmaOmclRdHMWDlSUXqnCcYGlnDjSWCWt5YeuKNsRec3GQaBuG6mdK1lDYPnGTm6eurl7qbI4rwadwA==",
+    "@next/swc-darwin-arm64": "sha512-xo53+fVGnnL/jeFeLj0UvT9b1DV7g7MMok5prtyeyfZTITRXwEJCTZbD1i1GMB/imHrhgdRHoPyo7fZKxmIb4w==",
+    "@next/swc-darwin-x64": "sha512-UvvF2wy1pJ/wWflVN5JyfGv2LZjJis9DkubPA3sEtEs6VQ6iYYycmCo4E90BluPY18QVm6cBgRShrpMAKpzzkA==",
+    "@next/swc-linux-arm64-gnu": "sha512-WkT2WuWhFtTstXYxzg+v3tHkZb/+9ju4+ymnkUfcVGEFq7/gMFHTkgytLeirT8H9F3sHPvruCqIvrjfDoK2zTg==",
+    "@next/swc-linux-arm64-musl": "sha512-SE6N1V+VNpyubI5A0ubBsFs2KLqyUoGLWdR79Wbm5K1xyzOO/37LbYREyQ+8DZtkZajTqDd0trj/9WMV7NNb7g==",
+    "@next/swc-linux-x64-gnu": "sha512-a4NaZ57dpkNJdm82l+tzHht5LzPuM5zlHQ1dQfBAP2WMNSREJc9DGI34QHCHuKb6i5CrrvtG0nyaeTTdZoMLMA==",
+    "@next/swc-linux-x64-musl": "sha512-fTRp3ylpYTflgPS0mK5JI0zQVpux2wO8plcuXA/NUb1QsvfGejG4uQREWtiGLwYePQy12UL/QbtUEUXPEbCC1Q==",
+    "@next/swc-win32-arm64-msvc": "sha512-zcyCKbHd5ICLWYVSxZlbexmkMsnMk0p+1n7/ZU2YiVOQ1A/hYBuxcJJxNBzb+DyTn09hxSpFiO7psgbBT0dxNg==",
+    "@next/swc-win32-x64-msvc": "sha512-TwnpMTU8jLdN/bPCQpCebVV/8piHpVtp8hbKWoowMWNJnclFgWAgO9kfdqiFTes8E7CofNZSgOL6rgHh8NodUA==",
+    "next": "sha512-B70cRnJcU6bYtTNOp3dA2kQypTQ1hLvqUvKqK/nsuRDXOj6dMpsC3KLk2AFCE3ZAM22/9ZRRbnOkuonQN4k1tA=="
+  },
+  "replay": [
+    "Reconstruct the original fixture in an empty scratch directory using the referenced sources and npm lock. Pin next to 16.5.3 in package.json. Run npm install --ignore-scripts --no-audit --no-fund against the npm registry. Verify the resulting graph and native bindings.",
+    "Set FIXTURE_DIST=output, FIXTURE_AGENT_RULES=preserve, NEXT_TELEMETRY_DISABLED=1, NEXT_DISABLE_SWC_WASM=1 and RAYON_NUM_THREADS=2. Run node node_modules/next/dist/bin/next build. Move output aside after each successful run. Preserve the cold copy.",
+    "For restored, edited and invalid, copy only the original cold cache into output/cache. For edited replace Offline Next.js fixture verified with Updated fixture verified in app/page.js. Keep this edit for the remaining commands.",
+    "For disabled start without a cache, setting FIXTURE_CACHE=disabled only for this command. For invalid replace </main> with </wrong>. Expect a nonzero exit, an app/page.js diagnostic and no output/server/app/index.html.",
+    "On each successful build require the current text and reject the other text in output/server/app/index.html. Count files under output/cache/turbopack. The hashes describe one run. Generated HTML and file counts may vary."
+  ],
+  "successful_builds": [
+    {
+      "build": "cold",
+      "restored_from_cold": false,
+      "page_sha256": "8ec72dee1a80d949d2937eb494092cf1df0f45727694e313551a3e43c0840030",
+      "index_html_sha256": "e5aad4db54b3d01485ac4c231c74acd398e8d2aeb034817556eba0a23dd6456b",
+      "turbopack_files": 20,
+      "initial_text": true,
+      "updated_text": false
+    },
+    {
+      "build": "restored",
+      "restored_from_cold": true,
+      "page_sha256": "8ec72dee1a80d949d2937eb494092cf1df0f45727694e313551a3e43c0840030",
+      "index_html_sha256": "e31568de2a51f0646bb27dff8dd6cd69b219ee250db66a2a75a777b7c1d4e983",
+      "turbopack_files": 35,
+      "initial_text": true,
+      "updated_text": false
+    },
+    {
+      "build": "edited",
+      "restored_from_cold": true,
+      "page_sha256": "3ffb1f271359b76f8d8aa77c4fe0437a4baf19aa5ac6a19f350ff2e86ea2494f",
+      "index_html_sha256": "de12332f4b6675fbd2833fd3625b4a0b6b06fc46a2e0de77235c3c956cc00e9a",
+      "turbopack_files": 39,
+      "initial_text": false,
+      "updated_text": true
+    },
+    {
+      "build": "disabled",
+      "restored_from_cold": false,
+      "page_sha256": "3ffb1f271359b76f8d8aa77c4fe0437a4baf19aa5ac6a19f350ff2e86ea2494f",
+      "index_html_sha256": "de56286bbfec40c00d27aa3e057e67d5d5b51810a82e92b7c8c058f43d85169d",
+      "turbopack_files": 0,
+      "initial_text": false,
+      "updated_text": true
+    }
+  ],
+  "negative_control": {
+    "build": "invalid",
+    "restored_from_cold": true,
+    "page_sha256": "7284bb25fcd4400353cb598276447f747afe1ffb78c7480aafe2b027e70829e5",
+    "exit_code": 1,
+    "page_diagnostic": true,
+    "html_present": false
+  },
+  "installation": {
+    "layouts": {
+      "direct": {
+        "skills": 130,
+        "files": 871,
+        "manifest_sha256": "7fed07468b39efda845f8df0c7942d9a2654d4071b6ef6ff9fb70c3c84a337a9"
+      },
+      "inline": {
+        "skills": 130,
+        "files": 871,
+        "manifest_sha256": "17ff840b18af2c329e025255cfb2c91947d2d7598cf2b28c521e1a5ee1a3fbed"
+      },
+      "library": {
+        "skills": 130,
+        "files": 906,
+        "manifest_sha256": "7788cf7ae5daaedf1abe43d13f57cdeba24ba66e298ed5009a8f3b4fcb18de31",
+        "availability_by_eligible_count": {
+          "0": 96,
+          "1": 64,
+          "2": 32,
+          "4": 128,
+          "5": 64,
+          "11": 4,
+          "12": 9,
+          "13": 18,
+          "14": 29,
+          "15": 28,
+          "16": 23,
+          "17": 14,
+          "18": 3
+        }
+      }
+    },
+    "method": "Verify all exported file digests. Compare each of 512 action subsets with the declared requirements and the manual selection rule. Exercise the installed command with four capability profiles.",
+    "manual_probe_scope": "Ten fixed development inputs, read-prompt only, top recommendation. An offer is not an accuracy judgment. The custom directory question without an explicit build topic still abstained.",
+    "probe_fields": [
+      "text",
+      "previous_decision",
+      "decision",
+      "offered_this_guide",
+      "procedures"
+    ],
+    "probes": [
+      [
+        "Why does Next.js CI restore the wrong cache directory after changing distDir?",
+        "unavailable",
+        "no_topic",
+        false,
+        []
+      ],
+      [
+        "Review Turbopack cache settings for a production build",
+        "unavailable",
+        "candidate",
+        true,
+        [
+          "review-build"
+        ]
+      ],
+      [
+        "Why is webpack still active in a Next.js build?",
+        "unavailable",
+        "candidate",
+        true,
+        [
+          "review-build"
+        ]
+      ],
+      [
+        "Compare Next.js dev and build cache defaults",
+        "unavailable",
+        "candidate",
+        true,
+        [
+          "review-build"
+        ]
+      ],
+      [
+        "Webpack cache on a React app",
+        "unavailable",
+        "no_topic",
+        false,
+        []
+      ],
+      [
+        "How do I cache an HTTP response?",
+        "unavailable",
+        "unavailable",
+        false,
+        []
+      ],
+      [
+        "Next.js route cache invalidation",
+        "unavailable",
+        "no_topic",
+        false,
+        []
+      ],
+      [
+        "Fix type errors in next.config.js",
+        "unavailable",
+        "no_topic",
+        false,
+        []
+      ],
+      [
+        "Show me the next JS function",
+        "unavailable",
+        "no_topic",
+        false,
+        []
+      ],
+      [
+        "Explain the Python import cache",
+        "unavailable",
+        "unavailable",
+        false,
+        []
+      ]
+    ]
+  }
+}

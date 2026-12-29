@@ -444,11 +444,13 @@ python -I -B library/find --task "Python sequence with duplicate values" --can r
 The [Python guide](../included/improved/skills/python-ordered-work/SKILL.md)
 can suggest `reason-from-spec`. Trace the contract using the supplied
 examples. Reading a prompt does not authorize reading project files.
-Two other procedures accept supplied text alone. Use `compare-contracts`
-to compare old and proposed HTTP API definitions or `identify-decision`
-to identify an unresolved requirement. Include the relevant definitions
-or prior decisions when applying the guide. Neither procedure checks a
-running system. The support reply guide requires explicit user selection,
+Use `compare-contracts` for supplied HTTP API definitions or
+`identify-decision` for an unresolved requirement. Include relevant
+definitions or prior decisions. For a Next.js build, `review-build`
+compares the supplied command, configuration and CI restore path.
+With `read-code`, `trace-build` can follow project scripts. Running a
+build needs separate permission. See the [cache checks](../included/improved/skills/nextjs-turbopack-cache/references/cache-verification.md).
+The support reply guide requires explicit user selection,
 even when the draft is available. See the [installation checks](../artifacts/research/2026-12-28/prompt-review/observations.json).
 
 Older installations may lack this action. Check `library/find --help`

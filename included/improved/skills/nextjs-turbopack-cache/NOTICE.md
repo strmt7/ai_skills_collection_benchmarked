@@ -7,3 +7,6 @@ unchanged source is preserved in `provenance/original-SKILL.md`.
 This experimental overlay adds release-specific bundler and cache instructions,
 a portable verification guide and an offline Next.js 16.5.0 build control. The
 original skill, MIT terms and earlier maintained repair are retained.
+
+The 29 December 2026 revision separates text review from project inspection
+and adds a cache restoration and invalidation check for custom output paths.

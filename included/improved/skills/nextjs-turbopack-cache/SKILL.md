@@ -1,6 +1,6 @@
 ---
 name: nextjs-turbopack-cache
-description: Choose and verify Next.js bundler, filesystem cache and bundle analysis using the installed release and workspace.
+description: Diagnose Next.js Turbopack build and dev cache settings, CI restore paths, Webpack selection and bundle analysis.
 license: MIT
 metadata:
   source: affaan-m/everything-claude-code
@@ -10,24 +10,37 @@ metadata:
 
 # Next.js bundler and cache decisions
 
-Follow the project's instructions and required tools. Inspect the locked Next.js
-version, package scripts, `next.config.*`, plugins, loaders and deployment.
-Check the installed CLI's help before changing arguments. Next.js 16 defaults
-to Turbopack with native bindings. Use `--webpack` when the installed release or
-required plugins, loaders or platform need it. Check how a development launch
-handles the project's `AGENTS.md` before running it.
+Use this for compilation and bundle size. For stale page data, first
+distinguish an old build from runtime data caching or revalidation.
 
-## Filesystem cache
+## Review supplied evidence (`review-build`)
 
-Check the development and build options separately. Their defaults changed in
-different releases. Confirm the configured output directory and what the CI job
-actually restores. Consider disabling the build cache when the environment never
-restores it and the installed release supports the option.
+Use only the supplied text. Identify the Next.js version, build or dev
+command, active bundler and effective output directory. Mark unknowns.
+Compare the path the job restores with the path that command reads.
 
-## Verify the change
+For example, with Next.js 16.5, Turbopack and `distDir: 'output'`,
+restoring `.next/cache` misses `output/cache`. A development cache
+cannot establish that the production build reused work. Report the
+mismatch and the smallest check that would confirm it.
 
-Run the project's build and functional checks. Compare equivalent workloads
-with cold and restored caches and record the versions, commands, results and
-untested environments. For bundle analysis, check `next analyze --help` and read
-the emitted report. Run the application build separately for deployment checks.
-[Cache paths, commands and build evidence](references/cache-verification.md)
+## Inspect the project (`trace-build`)
+
+Read the lockfile, workspace scripts, configuration, plugins and CI
+steps. Trace the working directory, flags and environment overrides
+through the actual deployment command. Check development separately.
+Next.js 16 defaults to Turbopack. A Webpack hook may require explicit
+`--webpack` until its behavior has been ported and verified.
+
+Report the effective settings, supporting files and any unresolved
+runtime choices. Neither review authorizes commands or changes.
+
+## With separate permission to run builds
+
+Use a disposable workspace. Check installed CLI help and the project's
+instructions before starting anything. Run the deployment build and
+functional checks. Verify visible output after a source edit with the old
+cache restored. A saved cache or analyzer report alone cannot prove
+correctness or a speedup.
+
+[Cache paths, safe comparison and bundle analysis](references/cache-verification.md)
