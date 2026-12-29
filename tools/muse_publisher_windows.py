@@ -1,0 +1,196 @@
+"""Freeze and audit fresh, paired Muse requests from a verified publisher draw. Offline only."""
+
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import draw_muse_sample as sampling
+import muse_evalplus as coding
+import muse_reasoning as reasoning
+import report_muse_population as audit
+from _confirmation import publisher_digest
+from _muse_pair import ARMS, encode, options, pinned, sha256
+from _muse_windows import Block, History, audit_windows, freeze, verify
+from _trial_report_cli import REPORT_ERRORS, ReportParser
+from _windows_appcontainer import checked_path
+
+PAIRS_PER_WINDOW = 4
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def task_text(family: str, key: str, prompt: str) -> str:
+    """Apply the same output convention to both arms, without reading reference answers."""
+    if family in {"humaneval", "mbpp", "bigcodebench"}:
+        return coding.PREFIX + prompt
+    if family in {"gsm8k", "bbh"}:
+        source = key.split("/")[0]
+        return reasoning.PROMPTS[list(reasoning.DATA).index(source)] + "\n\n" + prompt
+    if family == "ifeval":
+        return prompt
+    raise ValueError("Unsupported publisher")
+
+
+def _subject(path: Path) -> dict[str, str]:
+    subject = audit.read_draft(path)
+    if (
+        not isinstance(subject, dict)
+        or set(subject) != {"model", "profile_revision"}
+        or not all(isinstance(s, str) and s.strip() for s in subject.values())
+    ):
+        raise ValueError("Expected the frozen Muse deployment")
+    return subject
+
+
+def _guides(
+    guides: Path, settings: dict[str, Any], subject: dict[str, str], drafts: dict[str, dict[str, Any]]
+) -> dict[str, str]:
+    prefixes = {}
+    for family, draft in drafts.items():
+        if draft["settings_sha256"] != sha256(encode(settings)) or draft["subject_sha256"] != sha256(encode(subject)):
+            raise ValueError("Unreviewed subject or settings")
+        guide = pinned(guides / (family + ".md"), draft["guidance_sha256"])
+        text = guide.decode()
+        if not text.strip() or len(guide) > 32768:
+            raise ValueError("Expected a bounded nonempty guide")
+        prefixes[family] = text
+    return prefixes
+
+
+def prepare(args: argparse.Namespace) -> tuple[dict[str, Block], History]:
+    """Bind the schedule to one snapshot of every unscored manifest and original task."""
+    rows = list(audit.population(args))
+    frame, pools = sampling.sampling_frame(rows, audit.read_draft(args.withhold) if args.withhold else [])
+    sample = sampling.draw(audit.read_draft(args.plan), frame, pools)
+    digest = sha256(encode(sample))
+    pinned(args.check, digest)
+    batch, drafts = sampling.check_batch(sample["studies"], digest, args.manifest)
+    if batch != args.expect_batch:
+        raise ValueError("Draft batch changed")
+    subject = _subject(args.subject)
+    settings = options(subject["model"])
+    after = datetime.fromisoformat(args.after)
+    if after.tzinfo is None:
+        raise ValueError("Expected a time zone on the collection boundary")
+    prompts = {publisher_digest(f, key): task_text(f, key, prompt) for f, key, prompt in rows}
+    prefixes = _guides(args.guides, settings, subject, drafts)
+    interventions = {value.strip() for value in prefixes.values()}
+    blocks: dict[str, Block] = {}
+    for study in sample["studies"]:
+        family = study["benchmark"]
+        draft = drafts[family]
+        prefix = prefixes[family]
+        pairs = study["pairs"]
+        for offset in range(0, len(pairs), PAIRS_PER_WINDOW):
+            window = f"{len(blocks) + 1:04d}"
+            schedule = []
+            bodies = []
+            for index in range(offset, min(offset + PAIRS_PER_WINDOW, len(pairs))):
+                identity = pairs[index]["publisher_id_sha256"]
+                task = prompts[identity]
+                if any(guide_text in task for guide_text in interventions):
+                    raise ValueError("Guidance present in baseline")
+                for arm in ARMS if study["first"][index] == ARMS[0] else ARMS[::-1]:
+                    text = task if arm == "default" else prefix + "\n\n" + task
+                    body = encode({**settings, "messages": [{"role": "user", "content": text}]})
+                    bodies.append(body)
+                    schedule.append(
+                        dict(
+                            position=len(bodies),
+                            task_id=identity,
+                            pair=index + 1,
+                            condition=arm,
+                            request_sha256=sha256(body),
+                        )
+                    )
+            plan = dict(
+                schema_version=1,
+                scope="publisher_delivery",
+                benchmark=family,
+                window=window,
+                batch_sha256=batch,
+                protocol_sha256=draft["plan_sha256"],
+                after=after.isoformat(),
+                options=settings,
+                available_tools=[],
+                schedule=schedule,
+            )
+            blocks[window] = (plan, bodies)
+    return blocks, History(set(), set(), subject["profile_revision"], after)
+
+
+def _inventory(folder: Path, blocks: dict[str, Block]) -> None:
+    if {entry.name for entry in folder.iterdir()} != {"study.json", *blocks}:
+        raise ValueError("Unexpected window inventory")
+    for key, (_, bodies) in blocks.items():
+        expected = {"plan.json"} | {f"{i:03}.request.json" for i in range(1, len(bodies) + 1)}
+        if {entry.name for entry in checked_path(folder / key).iterdir()} != expected:
+            raise ValueError("Unexpected request inventory")
+
+
+def execute(args: argparse.Namespace) -> dict[str, Any]:
+    """Only a complete chronological replay may report a records digest. Never award scores."""
+    directory = checked_path(args.directory)
+    if (
+        directory.is_relative_to(ROOT)
+        or (args.action == "freeze") != (args.study_sha256 is None)
+        or (args.action == "audit") != (args.responses is not None)
+    ):
+        raise ValueError("Invalid mode or private directory")
+    blocks, history = prepare(args)
+    count = sum(len(bodies) for _, bodies in blocks.values())
+    report: dict[str, int | str | bool] = dict(
+        blocks=len(blocks), requests=count, pairs=count // 2, confirmation_tasks=0, server_reset_verified=False
+    )
+    if args.action == "freeze":
+        report.update(freeze(directory, blocks))
+        return report
+    _inventory(directory, blocks)
+    verify(directory, blocks, args.study_sha256, check_bodies=args.action == "verify")
+    report["study_sha256"] = args.study_sha256
+    if args.action == "audit":
+        result, _ = audit_windows(directory, args.responses, blocks, history)
+        report["records_sha256"] = sha256(encode(result["blocks"]))
+    return report
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = ReportParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("action", choices=("freeze", "verify", "audit"))
+    audit.add_publisher_inputs(parser)
+    parser.add_argument("--withhold", type=Path)
+    parser.add_argument("--plan", type=Path, required=True, help="Draw plan")
+    parser.add_argument("--check", type=Path, required=True, help="Frozen draw")
+    parser.add_argument("--manifest", type=Path, action="append", required=True, help="Repeat for every drawn suite")
+    parser.add_argument("--expect-batch", required=True, help="Reviewed digest of draw and drafts")
+    parser.add_argument("--subject", type=Path, required=True, help="Private model and profile revision JSON")
+    parser.add_argument("--guides", type=Path, required=True, help="Directory with one <benchmark>.md per suite")
+    parser.add_argument("--after", required=True, help="Exclusive lower bound on collection time, with UTC offset")
+    parser.add_argument("--directory", type=Path, required=True, help="Private requests outside this checkout")
+    parser.add_argument("--study-sha256", help="Previously recorded freeze digest for verify and audit")
+    parser.add_argument("--responses", type=Path, help="Completed response windows for audit only")
+    parser.add_argument("--json", action="store_true")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        report = execute(args)
+    except REPORT_ERRORS:
+        print('{"ok":false}' if args.json else "Check the publisher batch, deployment, schedule and records.")
+        return 1
+    if args.json:
+        print(encode(dict(ok=True, **report)).decode())
+    else:
+        print(f"{report['pairs']} pairs in {report['blocks']} windows. No grading or confirmation credit.")
+        print(f"Study {report['study_sha256']}")
+        if "records_sha256" in report:
+            print(f"Records {report['records_sha256']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -6079,7 +6079,6 @@
         "tests/muse_window_records.py",
         "tests/test_muse_bigcodebench_windows.py",
         "tests/test_muse_evalplus_order.py",
-        "tools/_muse_windows.py",
         "tools/muse_bigcodebench_windows.py",
         "tools/muse_evalplus_order.py"
       ]
@@ -6129,11 +6128,8 @@
       "sources": [
         "artifacts/research/2026-12-29/publisher-draw/README.md",
         "artifacts/research/2026-12-29/publisher-draw/controls.json",
-        "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
         "tests/test_draw_muse_sample.py",
         "tools/_publisher_overlap.py",
-        "tools/draw_muse_sample.py",
         "tools/report_muse_population.py"
       ]
     },
@@ -6146,7 +6142,24 @@
       "sources": [
         "tests/test_package_skills.py"
       ]
+    },
+    {
+      "id": "publisher-windows",
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-windows/review.json",
+        "sha256": "4e64ed9d976a89d6f8b697357bfca07f6212b50d4913c47fda5c081b1ed8a062"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/publisher-windows/README.md",
+        "artifacts/research/2026-12-29/publisher-windows/controls.json",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_publisher_windows.py",
+        "tools/_muse_windows.py",
+        "tools/draw_muse_sample.py",
+        "tools/muse_publisher_windows.py"
+      ]
     }
   ],
-  "history_sha256": "1992c6fb3daff891925bd1affe2b1a590c85034e6d042142574ff725c86faf1f"
+  "history_sha256": "26b901060c598d63200d7b81e5aea17e82935401d017b9c5507b383d880a2e17"
 }

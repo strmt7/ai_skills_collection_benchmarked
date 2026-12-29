@@ -1,0 +1,32 @@
+{
+  "windows": 986,
+  "pairs": 3936,
+  "request_counts": {
+    "bbh": {
+      "default": 549,
+      "collection": 549
+    },
+    "bigcodebench": {
+      "collection": 1103,
+      "default": 1103
+    },
+    "gsm8k": {
+      "default": 1315,
+      "collection": 1315
+    },
+    "humaneval": {
+      "collection": 128,
+      "default": 128
+    },
+    "ifeval": {
+      "collection": 499,
+      "default": 499
+    },
+    "mbpp": {
+      "collection": 342,
+      "default": 342
+    }
+  },
+  "model_invocations": 0,
+  "confirmation_tasks": 0
+}

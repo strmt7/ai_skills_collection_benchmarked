@@ -9577,7 +9577,8 @@
         "sha256": "aeefd467656ecb1e0c8cd3113de5a7b296a1b8099447b9eb4b0eeb387e79825e"
       },
       "superseded_sources": [
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "tools/_muse_windows.py"
       ]
     },
     {
@@ -9588,6 +9589,17 @@
       "superseded_sources": [
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-draw/review.json",
+        "sha256": "ba55cecc7e991f1d0e3f8fd5ec21ab2a3901bdcab0fb85a0ae9565e58e10f90c"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tools/draw_muse_sample.py"
       ]
     }
   ]

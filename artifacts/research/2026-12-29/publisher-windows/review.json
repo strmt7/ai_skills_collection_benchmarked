@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "88dbbf1bec2f05481aef80c05e1f724337bab574",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/publisher-windows/README.md",
+      "sha256": "3fdc01a7d63ea62fb7e319dd8bca26acd7b9c5943f8818c84aa478e2fffdd98c"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/publisher-windows/controls.json",
+      "sha256": "5e6b01c87a85a6e937a661c4f34ccff2bc9601987b2972679ab4333d859115cb"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "4555d242ee71f927a2dd13030cea7c1f5e04b6bd18aec4bc022bb0eb24959257"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "a5fbd8c65b9507627c5a0141dbe42316b98d6990488f441949b32135325b5668"
+    },
+    {
+      "path": "tests/test_muse_publisher_windows.py",
+      "sha256": "91584fdd6df096a01a43a311b0ff8f1bf4f4de8f48a15fc2bcc05c4850bac7e2"
+    },
+    {
+      "path": "tools/_muse_windows.py",
+      "sha256": "6a0e470c532c9bc65097ccbfba93cb3b279f5a611ca65cf6f51b4dce3b7e02f0"
+    },
+    {
+      "path": "tools/draw_muse_sample.py",
+      "sha256": "2affe51b7aaec821d4aa20ada4bb2114d03b7cacab824107ad9457c8fb710903"
+    },
+    {
+      "path": "tools/muse_publisher_windows.py",
+      "sha256": "9e7a21be34d433282eb8410b42be090401670faf4082a53a5d94dde9f1fa0d90"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {
+    "controls.json": "5e6b01c87a85a6e937a661c4f34ccff2bc9601987b2972679ab4333d859115cb"
+  },
+  "scope": "Frozen explicit skill delivery and response audit controls. No enrollment, native grading or model comparison.",
+  "checks": [
+    "Replayed the six-suite draw on the pinned source files. A separate reader reconstructed the original prompts directly from two gzip archives, Parquet, JSON and JSONL. It checked the request bytes, output instructions, guide prefixes, order, task identity and one message per call across 7872 requests. No publisher answers were used to build requests.",
+    "Reused the historical deployment description, the original BigCodeBench intervention and the reasoning and instruction-following pilot guides. Used rehearsal drafts and a private time boundary. There was no connection to a model.",
+    "Compared the Windows and Linux study digest over the 986 plans and request hashes with Python 3.14.11 and PyArrow 27.0.0. On Linux the first PyArrow-only environment lacked markdown-it-py. The locked development environment with PyArrow and NumPy 2.5.5 passed. Verified owner-only directory access on Linux.",
+    "Checked valid synthetic replies and rejected changed subjects, settings, protocols, requests, guides, windows and responses, missing controls and attempts, retries, overlapping runs and reused IDs. No result can establish a server reset.",
+    "408 affected tests passed on each of Windows Python 3.14.11 and Linux Python 3.11.18 and 3.14.11. Ruff lint, format and Windows Python 3.14 type checks passed across 648 files. Verified the four changed Python files against Python 3.11 through 3.14 on Linux and Windows type targets."
+  ],
+  "test_targets": [
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[report_muse_population.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[report_muse_population.py]",
+    "tests/test_audit_muse_isolation.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[muse_publisher_windows.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[muse_publisher_windows.py]"
+  ]
+}

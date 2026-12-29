@@ -102,7 +102,9 @@ def draw(plan: object, frame: dict[str, Any], pools: Pool) -> dict[str, Any]:
     }
 
 
-def _check_batch(studies: list[dict[str, Any]], draw_sha256: str, paths: list[Path]) -> str:
+def check_batch(
+    studies: list[dict[str, Any]], draw_sha256: str, paths: list[Path]
+) -> tuple[str, dict[str, dict[str, Any]]]:
     """Bind the complete, ordered task lists to ordinary unscored enrollment drafts."""
     if len(paths) != len(studies):
         raise ValueError("Expected one draft per sampled family")
@@ -124,7 +126,7 @@ def _check_batch(studies: list[dict[str, Any]], draw_sha256: str, paths: list[Pa
     by_family = {draft["benchmark"]: draft for draft in drafts}
     if {family: draft["pairs"] for family, draft in by_family.items()} != expected:
         raise ValueError("Draft membership or order changed")
-    return sha256(encode({"draw_sha256": draw_sha256, "manifests": by_family}))
+    return sha256(encode({"draw_sha256": draw_sha256, "manifests": by_family})), by_family
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -160,7 +162,7 @@ def _run(args: argparse.Namespace) -> dict[str, Any]:
     if args.check:
         pinned(args.check, report["draw_sha256"])
         if args.manifest:
-            batch = _check_batch(sample["studies"], report["draw_sha256"], args.manifest)
+            batch, _ = check_batch(sample["studies"], report["draw_sha256"], args.manifest)
             if args.expect_batch is not None and batch != args.expect_batch:
                 raise ValueError("Different draft batch")
             report["draft_batch_sha256"] = batch

@@ -30,7 +30,7 @@ def manifest(blocks: dict[str, Block]) -> dict[str, str]:
 
 def freeze(directory: Path, blocks: dict[str, Block]) -> dict[str, Any]:
     folder = checked_path(directory)
-    folder.mkdir(parents=True)
+    folder.mkdir(mode=0o700, parents=True)
     for key, (plan, bodies) in blocks.items():
         save(plan, bodies, folder / key)
     data = encode(manifest(blocks))

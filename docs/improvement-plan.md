@@ -103,7 +103,9 @@ preserves its original findings. Development uses one worker on `main`.
    graders with separate controls and size each comparison before sampling.
    For the six pinned sources, [replay the selection](../artifacts/research/2026-12-29/publisher-draw/README.md)
    and check all proposed task identities together before registering them.
-   Compare the actual request order with the frozen draw during grading.
+   [Verify the request order](../artifacts/research/2026-12-29/publisher-windows/README.md)
+   against the draw before grading. Replay the native graders on those
+   exact audited responses and reconcile response IDs across studies.
    Keep the final coverage requirement separate from pilot results, control
    counts and packaging checks. Reassess release readiness only after the
    remaining plan gates have evidence.

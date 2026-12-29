@@ -460,6 +460,9 @@ request** using [the coverage checker](../tools/_confirmation.py).
    Record the seed source before selection. Check every ordered draft
    against the same draw and retain the reviewed batch digest. The
    original inventory alone cannot detect an eligible substitution.
+   For explicit delivery, [freeze and verify the actual requests](../artifacts/research/2026-12-29/publisher-windows/README.md)
+   before inference. Audit their chronology against the same batch
+   before grading. Preserve the private records for native replay.
 4. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
    checker. Verify the registration in published history before inference.
    The digest is independent of scores and reporting order.
