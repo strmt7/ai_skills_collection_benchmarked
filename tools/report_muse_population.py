@@ -76,7 +76,7 @@ def sources() -> dict[str, str]:
     }
 
 
-def _preflight(
+def check_drafts(
     manifests: Iterable[object], remaining: dict[str, tuple[str, str]], overlap: OverlapIndex | None
 ) -> dict[str, int]:
     """Validate all proposed comparisons together, before enrollment or inference."""
@@ -104,9 +104,10 @@ def _preflight(
     return {"manifests": len(plans), "pairs": len(seen)}
 
 
-def summarize(rows: Iterable[Row], manifests: Iterable[object] = (), *, review_overlap: bool = False) -> dict[str, Any]:
-    """Count ID exclusions first, then match exact content against every development family."""
-    overlap = OverlapIndex() if review_overlap else None
+def exact_inventory(
+    rows: Iterable[Row], overlap: OverlapIndex | None
+) -> tuple[dict[str, Any], dict[str, tuple[str, str]]]:
+    """Return public counts and a separate private ID map after global exposure exclusions."""
     known = development_content()
     reserved = reserved_ids(known)
     excluded = {digest for group in known.values() for digest in group.values()}
@@ -151,13 +152,20 @@ def summarize(rows: Iterable[Row], manifests: Iterable[object] = (), *, review_o
         families[family][bucket] += 1
     result: dict[str, Any] = {
         "scope": "publisher_inventory_only",
-        "preflight": _preflight(manifests, remaining, overlap),
         "source_sha256": sources(),
         "families": families,
         "rows": len(observed),
         "available_distinct_upper_bound": len(frequencies),
         "unshared_rows": sum(n == 1 for n in frequencies.values()),
     }
+    return result, remaining
+
+
+def summarize(rows: Iterable[Row], manifests: Iterable[object] = (), *, review_overlap: bool = False) -> dict[str, Any]:
+    """Count ID exclusions first, then match exact content against every development family."""
+    overlap = OverlapIndex() if review_overlap else None
+    result, remaining = exact_inventory(rows, overlap)
+    result["preflight"] = check_drafts(manifests, remaining, overlap)
     if overlap is not None:
         result["overlap"] = overlap.report(remaining.keys())
     return result
@@ -176,11 +184,16 @@ def read_draft(path: Path) -> object:
     return strict_json(raw)
 
 
-def build_parser() -> argparse.ArgumentParser:
-    parser = ReportParser(description=__doc__, allow_abbrev=False)
+def add_publisher_inputs(parser: argparse.ArgumentParser) -> None:
+    """Require the same complete publisher sources for inventory and sampling."""
     for name in ("evalplus", "reasoning", "ifeval"):
         parser.add_argument("--" + name, type=Path, required=True, metavar="DIR")
     parser.add_argument("--bigcodebench", type=Path, required=True, metavar="PARQUET")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = ReportParser(description=__doc__, allow_abbrev=False)
+    add_publisher_inputs(parser)
     parser.add_argument(
         "--manifest",
         type=Path,

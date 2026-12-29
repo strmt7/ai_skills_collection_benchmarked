@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "c63cf2448a736c4ee748b8ce53a049966bd258c0",
+  "scope": "Full-population rehearsal. No live study, final sample, task text or enrollment.",
+  "model_invocations": 0,
+  "confirmation_tasks": 0,
+  "frame": {
+    "additional_holds": 0,
+    "available": {
+      "bbh": 549,
+      "bigcodebench": 1103,
+      "gsm8k": 1315,
+      "humaneval": 128,
+      "ifeval": 499,
+      "mbpp": 342
+    },
+    "frame_sha256": "cc457088da3338d236642371730df4bad89308add91258ad732ad0ba4235d55d",
+    "held_for_review": 194,
+    "ok": true,
+    "scope": "publisher_draw_only",
+    "unicode_version": "16.0.0",
+    "unshared_rows": 4130
+  },
+  "orders": {
+    "bbh": {
+      "pairs": 549,
+      "default_first": 275,
+      "collection_first": 274
+    },
+    "bigcodebench": {
+      "pairs": 1103,
+      "default_first": 551,
+      "collection_first": 552
+    },
+    "gsm8k": {
+      "pairs": 1315,
+      "default_first": 657,
+      "collection_first": 658
+    },
+    "humaneval": {
+      "pairs": 128,
+      "default_first": 64,
+      "collection_first": 64
+    },
+    "ifeval": {
+      "pairs": 499,
+      "default_first": 250,
+      "collection_first": 249
+    },
+    "mbpp": {
+      "pairs": 342,
+      "default_first": 171,
+      "collection_first": 171
+    }
+  },
+  "python": "3.14.11",
+  "pyarrow": "27.0.0",
+  "verification": [
+    "Used all available rows after exclusions. Reconstructed membership from the prior inventory and overlap report, then independently checked every position and first arm.",
+    "Recomputed the draw on Linux x64 and compared the complete private file with Windows x64. All bytes matched. All six synthetic unscored draft headers and the ordered publisher digests matched the same batch digest across hosts.",
+    "Reversing the pairs within one family failed. Reversing the order of the draft files passed. The rehearsal seed and placeholder protocol digests are not study commitments."
+  ]
+}

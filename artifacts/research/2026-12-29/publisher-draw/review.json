@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "c63cf2448a736c4ee748b8ce53a049966bd258c0",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/publisher-draw/README.md",
+      "sha256": "4b7ad3de761b3f0d1233833f3890689a94a32510631b81101f08499a30feb9a5"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/publisher-draw/controls.json",
+      "sha256": "e8d643d0abcacaf39f51400bf1a162df6968c2d2369b44ac1dd0e8cf98e40333"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "9c1016db629d53c60804902fc095fc2f380bd5a1b1e39cbba9e0ff19efe95262"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "ebbaf9056062e09550e95589e31a2db55dc4cd121643c7d46d387184a2f51019"
+    },
+    {
+      "path": "tests/test_draw_muse_sample.py",
+      "sha256": "edd57d731543a608d1507b43164134b6d10f94ced5796b6010cc4766d29c8f9d"
+    },
+    {
+      "path": "tools/_publisher_overlap.py",
+      "sha256": "f983b9374c850c33ceaa25ef73326eda6711951f781fe18ff3585489d2306056"
+    },
+    {
+      "path": "tools/draw_muse_sample.py",
+      "sha256": "2029b7f73612017efca6a7da2778445f4e6799e190955f8d5bec3f2087e137a5"
+    },
+    {
+      "path": "tools/report_muse_population.py",
+      "sha256": "996c3a419f7ad893a5b572cbc833c54beae038946f2ee5f00e5df6dce449129a"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Outcome-blind publisher draw and replay. No exposure review, statistical independence or qualification of model outcomes inferred.",
+  "artifacts": {
+    "controls.json": "e8d643d0abcacaf39f51400bf1a162df6968c2d2369b44ac1dd0e8cf98e40333"
+  },
+  "checks": [
+    "Replayed all six pinned sources and verified that the screened census matched the earlier all-draft overlap method. Previously a different eligible pair or a new order could pass an inventory check.",
+    "Compared the Windows and Linux draw files byte for byte with Python 3.14.11 and PyArrow 27.0.0. A separate reconstruction matched the 3936 private assignments and first conditions. Reversing the MBPP pair order failed the batch check.",
+    "Verified fixed synthetic vectors, independent ordering, hold and seed changes, missing or duplicate drafts, modified first arms, substituted publisher items, subject changes, drift in approved guidance and refusal to overwrite an existing draw.",
+    "Ruff lint and format and Windows Python 3.14 type checks passed across 646 files. The five changed Python files passed type checks for Python 3.11 through 3.14 on Linux and Windows targets."
+  ],
+  "validation": {
+    "windows_3_14_11": "560 passed, 5 POSIX checks skipped",
+    "linux_3_11_18": "565 passed",
+    "linux_3_14_11": "565 passed"
+  },
+  "test_targets": [
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[report_muse_population.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[report_muse_population.py]",
+    "tests/test_package_skills.py"
+  ]
+}

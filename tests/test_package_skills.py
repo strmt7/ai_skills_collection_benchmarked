@@ -76,6 +76,9 @@ def published_source_template(
         path.write_bytes(data)
 
     git("init", "-q", "--initial-branch=main")
+    # This template is copied immediately after commit, including the object database.
+    # Git maintenance inherits gc.autoDetach in this isolated repository.
+    git("config", "--local", "gc.autoDetach", "false")
     git("config", "--local", "core.autocrlf", "true")
     git("config", "--local", "core.hooksPath", str(temporary / "no-hooks"))
     for name in (*package_skills.RUNTIME_PATHS, *package_skills.LINUX_COCOINDEX_PATHS):
@@ -154,6 +157,12 @@ def test_package_git_preserves_parent_configuration(request, package_git_environ
         "GIT_CONFIG_NOSYSTEM",
     }
     assert package_skills.git_bytes(checkout, "rev-parse", "--is-inside-work-tree") == b"true\n"
+
+
+def test_package_template_finishes_maintenance_before_copy(published_source_template, published_source):
+    for root in (published_source_template, published_source):
+        assert package_skills.git_bytes(root, "config", "--local", "--bool", "gc.autoDetach") == b"false\n"
+        assert not (root / ".git/objects/maintenance.lock").exists()
 
 
 def test_published_package_fixture_copies_worktree_and_git_objects(

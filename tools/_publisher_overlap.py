@@ -43,6 +43,10 @@ class OverlapIndex:
                 self._neighbors[identity].add(other)
                 self._neighbors[other].add(identity)
 
+    def flagged(self) -> set[str]:
+        """Include every member of a linked group and every unscreenable row."""
+        return self._short.union(self._neighbors)
+
     def draft(self, manifest: int, pair: int, identity: str) -> None:
         """Remember one-based positions only after the pair has passed exact checks."""
         self._drafts.append((manifest, pair, identity))

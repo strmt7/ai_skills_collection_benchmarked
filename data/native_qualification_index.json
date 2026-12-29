@@ -6014,7 +6014,6 @@
       },
       "sources": [
         "artifacts/research/2026-12-28/portable-permissions/exchange.json",
-        "tests/test_package_skills.py",
         "tools/package_skills.py"
       ]
     },
@@ -6054,9 +6053,7 @@
         "artifacts/research/2026-12-28/publisher-overlap/README.md",
         "artifacts/research/2026-12-28/publisher-overlap/inventory.json",
         "artifacts/research/2026-12-28/publisher-overlap/sensitivity.json",
-        "tests/test_report_muse_population.py",
-        "tools/_publisher_overlap.py",
-        "tools/report_muse_population.py"
+        "tests/test_report_muse_population.py"
       ]
     },
     {
@@ -6116,15 +6113,40 @@
         "artifacts/research/2026-12-29/paired-study-size/README.md",
         "artifacts/research/2026-12-29/paired-study-size/controls.json",
         "docs/agent-trial-protocol.md",
-        "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
         "tests/test_analyze_paired_task_outcomes.py",
         "tests/test_plan_paired_task_power.py",
         "tools/_paired_interval.py",
         "tools/analyze_paired_task_outcomes.py",
         "tools/plan_paired_task_power.py"
       ]
+    },
+    {
+      "id": "publisher-draw",
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-draw/review.json",
+        "sha256": "ba55cecc7e991f1d0e3f8fd5ec21ab2a3901bdcab0fb85a0ae9565e58e10f90c"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/publisher-draw/README.md",
+        "artifacts/research/2026-12-29/publisher-draw/controls.json",
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_draw_muse_sample.py",
+        "tools/_publisher_overlap.py",
+        "tools/draw_muse_sample.py",
+        "tools/report_muse_population.py"
+      ]
+    },
+    {
+      "id": "package-fixture-maintenance",
+      "review": {
+        "path": "artifacts/research/2026-12-29/package-fixture-maintenance/review.json",
+        "sha256": "255db98c24676baefc5702ef8d792d2f27c8e5ab77c62191fe24031efd755c8a"
+      },
+      "sources": [
+        "tests/test_package_skills.py"
+      ]
     }
   ],
-  "history_sha256": "9620f703a2d61816951aee2ed272c4e4c8c347f37daabd4a412ff507be693f4b"
+  "history_sha256": "1992c6fb3daff891925bd1affe2b1a590c85034e6d042142574ff725c86faf1f"
 }

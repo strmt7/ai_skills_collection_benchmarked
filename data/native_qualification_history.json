@@ -9526,7 +9526,8 @@
       },
       "superseded_sources": [
         "docs/development-status.md",
-        "docs/installation.md"
+        "docs/installation.md",
+        "tests/test_package_skills.py"
       ]
     },
     {
@@ -9546,7 +9547,9 @@
         "sha256": "8a95f0de179799f08761358e684c96c805dde756016928d99a5dc82eac971cbf"
       },
       "superseded_sources": [
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "tools/_publisher_overlap.py",
+        "tools/report_muse_population.py"
       ]
     },
     {
@@ -9574,6 +9577,16 @@
         "sha256": "aeefd467656ecb1e0c8cd3113de5a7b296a1b8099447b9eb4b0eeb387e79825e"
       },
       "superseded_sources": [
+        "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/paired-study-size/review.json",
+        "sha256": "7f2f168db4c3954140e0eb6487a6caeaba8f612e2d5e01f48591b1631b6c9f00"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md"
       ]
     }

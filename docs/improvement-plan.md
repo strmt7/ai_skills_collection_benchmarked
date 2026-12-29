@@ -101,7 +101,9 @@ preserves its original findings. Development uses one worker on `main`.
    [publisher inventory](../artifacts/research/2026-12-28/publisher-population/README.md)
    gives an upper bound. Review related tasks and licenses, qualify native
    graders with separate controls and size each comparison before sampling.
-   Check all proposed task identities together before registering them.
+   For the six pinned sources, [replay the selection](../artifacts/research/2026-12-29/publisher-draw/README.md)
+   and check all proposed task identities together before registering them.
+   Compare the actual request order with the frozen draw during grading.
    Keep the final coverage requirement separate from pilot results, control
    counts and packaging checks. Reassess release readiness only after the
    remaining plan gates have evidence.

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "c63cf2448a736c4ee748b8ce53a049966bd258c0",
+  "source_records": [
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "05c716ef0d03d1da7603c73533508b439d3115c993c932f9c99f1938ec51b02e"
+    }
+  ],
+  "model_invocations": 0,
+  "scope": "Keep the disposable package fixture stable before copying it, without changing user or checkout configuration.",
+  "artifacts": {},
+  "failure_job": "https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52478007933/job/162345385145",
+  "reference": "https://git-scm.com/docs/git-config",
+  "git_release": "2.56.1",
+  "source_archive": "https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz",
+  "archive_sha256": "f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f",
+  "trace_before": {
+    "runs": 48,
+    "detached": 48,
+    "foreground": 0,
+    "locks_after_return": 1,
+    "copy_failures_or_captured_locks": 0,
+    "orphaned_children_reaped": 48
+  },
+  "trace_after": {
+    "runs": 48,
+    "detached": 0,
+    "foreground": 48,
+    "locks_after_return": 0,
+    "copy_failures_or_captured_locks": 0,
+    "orphaned_children_reaped": 0
+  },
+  "checks": [
+    "The hosted Linux job failed in copytree when a maintenance lock vanished. Locally the transient lock survived fixture setup once in 48 runs. No copy failure occurred locally.",
+    "Built Git 2.56.1 for local Linux controls with optional Rust, HTTP and localization support disabled. Used Git Trace2 child_start events during 48 fresh template builds before and after the change. Reaped detached children in an isolated test process. All patched commits invoked foreground maintenance. No background child or lock remained.",
+    "The configuration regression check failed on the parent and passed after the fixture change. Preserved the original worktree, Git object, isolation and inherited configuration assertions. No retry or lock-file exclusion."
+  ],
+  "validation": {
+    "windows_3_14_11": "560 passed, 5 POSIX checks skipped",
+    "linux_3_11_18": "565 passed",
+    "linux_3_14_11": "565 passed"
+  },
+  "test_target": "tests/test_package_skills.py"
+}

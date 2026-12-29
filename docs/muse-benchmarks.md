@@ -455,6 +455,11 @@ request** using [the coverage checker](../tools/_confirmation.py).
    `--review-overlap --json` to [locate related prompts](../artifacts/research/2026-12-28/publisher-overlap/README.md)
    by draft and row position. Exact exclusions still apply. Keep these
    private positions out of public results.
+   For a reproducible sample from the screened population, [freeze and
+   replay the draw](../artifacts/research/2026-12-29/publisher-draw/README.md).
+   Record the seed source before selection. Check every ordered draft
+   against the same draw and retain the reviewed batch digest. The
+   original inventory alone cannot detect an eligible substitution.
 4. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
    checker. Verify the registration in published history before inference.
    The digest is independent of scores and reporting order.
