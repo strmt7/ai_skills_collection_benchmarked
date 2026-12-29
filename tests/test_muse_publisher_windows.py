@@ -9,6 +9,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
+import _confirmation as confirmation
 import _muse_pair as paired
 import draw_muse_sample as sampling
 import muse_publisher_windows as runner
@@ -404,6 +405,33 @@ def test_preflight_refuses_non_reasoning_draw_before_writing(study, capsys):
     assert not study.directory.exists()
 
 
+def test_one_batch_produces_disjoint_study_receipts(reasoning_batch, monkeypatch, tmp_path):
+    args = reasoning_batch
+    monkeypatch.setattr(confirmation, "ROOT", tmp_path)
+    monkeypatch.setattr(confirmation, "REVIEWS", {})
+    monkeypatch.setattr(confirmation, "ENROLLMENTS", {})
+    for path in args.manifest:
+        draft = json.loads(path.read_bytes())
+        confirmation.ENROLLMENTS[draft["plan_sha256"]] = confirmation.enrollment_digest(draft)
+
+    report = runner.execute(args)
+    studies = json.loads(args.outcomes.read_bytes())["studies"]
+    assert report["confirmation_tasks"] == confirmation.coverage()["distinct_tasks"] == 0
+    for name, result in studies.items():
+        assert "scope" not in result and "conditions" not in result
+        receipt = dict(result, scope="muse_publisher_confirmation", conditions=["default", "collection"])
+        filename = f"{name}.json"
+        confirmation.REVIEWS[filename] = (name, write(tmp_path / filename, receipt))
+    coverage = confirmation.coverage()
+    assert coverage["distinct_tasks"] == 8 and coverage["pending_studies"] == 1
+    assert not coverage["breadth_met"]
+    assert [row["benchmark"] for row in coverage["results"]] == ["bbh", "gsm8k"]
+    for row in coverage["results"]:
+        assert row["plan_sha256"] == studies[row["benchmark"]]["plan_sha256"]
+        for key in ("measured_pairs", "percent", "delta_pp", "wins", "losses", "ties"):
+            assert row[key] == report["scores"][row["benchmark"]]["overall"][key]
+
+
 def test_replay_preserves_paired_outcomes_without_disclosing_messages(reasoning_batch, capsys):
     args = reasoning_batch
     assert runner.main(arguments(args)) == 0
@@ -437,6 +465,16 @@ def test_replay_preserves_paired_outcomes_without_disclosing_messages(reasoning_
         if draft["benchmark"] == "ifeval":
             continue
         measured = private["studies"][draft["benchmark"]]
+        assert measured.pop("batch_records_sha256") == args.records_sha256
+        assert measured.pop("study_sha256") == args.study_sha256
+        windows = []
+        for key in sorted(json.loads((args.directory / "study.json").read_bytes())):
+            plan = json.loads((args.directory / key / "plan.json").read_bytes())
+            if plan["benchmark"] == draft["benchmark"]:
+                records = [json.loads(p.read_bytes()) for p in sorted((args.responses / key).glob("*.meta.json"))]
+                windows.append(sha256(encode(records)))
+        assert measured.pop("window_records_sha256") == windows
+        assert measured.pop("records_sha256") == sha256(encode(windows))
         for pair in measured["pairs"]:
             assert type(pair.pop("default")) is bool and type(pair.pop("collection")) is bool
         assert draft == measured

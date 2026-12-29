@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "19dbfc2484e49b7a5fdd9d78c17c92834ffc65d4",
+  "source_records": [
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "e375495befba8586c6af117d730a7bbc00e81b62999d3f89f88959cbdf28bb65"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "0300835d1504b57350a3351429a7b305b86d3f29aa2f88bb217a66d581e9829d"
+    },
+    {
+      "path": "tests/test_muse_publisher_windows.py",
+      "sha256": "e9bb2d9388c229826c52ba3a26d53164a34659dd2aedb3b140dc2375c5a0f04f"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "dbe711c906acc92e98e230fa2e97a9b00d0eb4f536f4d199524982c4679f624f"
+    },
+    {
+      "path": "tools/muse_publisher_windows.py",
+      "sha256": "5da62185cf71092e08335a0bc00f5feadc71ec2bb32f28d7e3f415e5bf55f725"
+    },
+    {
+      "path": "tools/report_development_plan.py",
+      "sha256": "dc462d34abc6c424840a5467dc763d59ce6bf1a0d16fe5d4ec9138b477ef0335"
+    }
+  ],
+  "model_invocations": 0,
+  "confirmation_tasks": 0,
+  "artifacts": {},
+  "scope": "Per-study evidence and descriptive paired scores after mixed publisher replay. Offline controls only.",
+  "checks": [
+    "Verified the historical six-suite rehearsal on Linux with 3936 assigned pairs in 986 windows. Independently reconstructed all 467 reasoning run digests from the recorded control and completion metadata. Checked both arms on 1864 GSM8K and BBH pairs including 930 synthetic truncations. Removing one attempt from a different suite prevented replay. In a separate process with a temporary registry, review of both reasoning suites left four pending. No real enrollment was added.",
+    "Replayed 499 IFEval prompts with synthetic replies on Windows. The 125 ordered run digests matched an independent reconstruction. The grades and language detection report matched the prior control. Replayed retained synthetic HumanEval+, MBPP+ and restricted BigCodeBench grades across three more windows. Removing the four new study fields reproduced the previous coding outcome files byte for byte.",
+    "Enumerated all 714 nonempty four-cell tables with up to nine pairs. Verified counts, rates, paired changes and denominators against direct calculations for all 5148 synthetic pairs. Confirmed one benchmark cannot meet the breadth requirement. Rechecked the 140-pair historical scorecard and zero actual confirmation tasks.",
+    "Two rounds of focused regression tests reproduced the missing checks and reporting before the fixes. Tested missing, partial, duplicated, reordered and overlapping window evidence, inconsistent batch identities, unexpected fields and separate results for different plans. The checker cannot establish the authenticity of privately retained runs without an independent review.",
+    "752 affected tests passed on Windows Python 3.14 and Linux Python 3.11 and 3.14 per environment. Ruff lint and format and Windows Python 3.14 type checks passed across 652 files. Compiled all five changed Python files and checked them on Windows and Linux type targets for Python 3.11 through 3.14."
+  ],
+  "test_targets": [
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[report_muse_population.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[report_muse_population.py]",
+    "tests/test_audit_muse_isolation.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[muse_publisher_windows.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[muse_publisher_windows.py]",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_check_ifeval_coverage.py",
+    "tests/test_muse_bigcodebench.py",
+    "tests/test_bigcodebench_order.py",
+    "tests/test_native_benchmark_runtime.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_evalplus_pilot.py",
+    "tests/test_replay_muse_cases.py",
+    "tests/test_swe_task_overlap.py",
+    "tests/test_check_swe_gate.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[report_development_plan.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[report_development_plan.py]"
+  ]
+}

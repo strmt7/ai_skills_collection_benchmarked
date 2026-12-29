@@ -8765,7 +8765,8 @@
       "superseded_sources": [
         "docs/muse-benchmarks.md",
         "tests/test_development_plan_report.py",
-        "tools/_confirmation.py"
+        "tools/_confirmation.py",
+        "tools/report_development_plan.py"
       ]
     },
     {
@@ -9462,8 +9463,10 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
         "tests/test_evalplus_pilot.py",
         "tests/test_muse_evalplus_order.py",
+        "tools/_confirmation.py",
         "tools/_evalplus_extraction.py",
         "tools/_evalplus_pilot.py",
         "tools/muse_evalplus_order.py",
@@ -9675,6 +9678,17 @@
         "artifacts/research/2026-12-29/publisher-windows/README.md",
         "docs/development-status.md",
         "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_publisher_windows.py",
+        "tools/muse_publisher_windows.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-bigcodebench/review.json",
+        "sha256": "268129f2f45b6a229ece8c7c25885bbf80ed173d0604b9d69c643a36c170720e"
+      },
+      "superseded_sources": [
         "docs/muse-benchmarks.md",
         "tests/test_muse_publisher_windows.py",
         "tools/muse_publisher_windows.py"

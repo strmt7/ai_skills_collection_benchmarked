@@ -9,9 +9,11 @@ from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
+from _muse_pair import ARMS, compare, encode, sha256
 from _trial_transcript import strict_json
 
 ROOT = Path(__file__).resolve().parents[1]
+PAIRS_PER_WINDOW = 4
 MIN_TASKS = 2_000
 MIN_BENCHMARKS = 4
 DEVELOPMENT = ROOT / "data/muse_development_tasks.json"
@@ -158,10 +160,68 @@ def _enrollment(study: dict[str, Any], reserved: set[str], excluded: set[str]) -
     return hashlib.sha256(payload).hexdigest()
 
 
+def window_digest(windows: object, pairs: int) -> str:
+    """Commit to the ordered run evidence, independent of suite names and scores."""
+    if (
+        not isinstance(windows, list)
+        or not windows
+        or len(windows) != (pairs + PAIRS_PER_WINDOW - 1) // PAIRS_PER_WINDOW
+    ):
+        raise ValueError("Incomplete confirmation window inventory")
+    if len({_digest(item) for item in windows}) != len(windows):
+        raise ValueError("Repeated confirmation window")
+    return sha256(encode(windows))
+
+
+class _ReviewedRuns:
+    """Check that reviews partition each audited collection into disjoint suites."""
+
+    def __init__(self) -> None:
+        self.protocols: dict[str, tuple[str, str, str]] = {}
+        self.freezes: dict[str, str] = {}
+        self.suites: set[tuple[str, str]] = set()
+        self.windows: set[str] = set()
+        self.records: set[str] = set()
+
+    def admit(self, study: dict[str, Any]) -> None:
+        if set(study) != {
+            *ENROLLMENT_INPUTS,
+            "benchmark",
+            "scope",
+            "conditions",
+            "pairs",
+            "records_sha256",
+            "window_records_sha256",
+            "study_sha256",
+            "batch_records_sha256",
+        }:
+            raise ValueError("Unexpected confirmation window receipt fields")
+        frozen = _digest(study["study_sha256"])
+        batch = _digest(study["batch_records_sha256"])
+        protocol = (batch, study["subject_sha256"], study["settings_sha256"])
+        key = (frozen, study["benchmark"])
+        if (
+            self.protocols.setdefault(frozen, protocol) != protocol
+            or self.freezes.setdefault(batch, frozen) != frozen
+            or key in self.suites
+        ):
+            raise ValueError("Conflicting confirmation batch evidence")
+        record = _digest(study["records_sha256"])
+        if record in self.records:
+            raise ValueError("Repeated confirmation records")
+        runs = study["window_records_sha256"]
+        if window_digest(runs, len(study["pairs"])) != record or self.windows.intersection(runs):
+            raise ValueError("Changed or reused confirmation window evidence")
+        self.records.add(record)
+        self.windows.update(runs)
+        self.suites.add(key)
+
+
 def coverage() -> dict[str, Any]:
     """Recount one observation per task from pinned receipts, never from supplied totals."""
     identifiers: set[str] = set()
-    records: set[str] = set()
+    evidence = _ReviewedRuns()
+    results = []
     contents: set[str] = set()
     suites: set[str] = set()
     exposure = _exposure()
@@ -178,13 +238,10 @@ def coverage() -> dict[str, Any]:
             or study.get("conditions") != ["default", "collection"]
         ):
             raise ValueError("Expected a reviewed Muse publisher comparison")
-        record = _digest(study.get("records_sha256"))
-        if record in records:
-            raise ValueError("Repeated confirmation records")
-        records.add(record)
         plan = _digest(study.get("plan_sha256"))
         if plan not in pending or _enrollment(study, *exposure) != ENROLLMENTS[plan]:
             raise ValueError("Comparison does not match a pending preregistration")
+        evidence.admit(study)
         pending.remove(plan)
         suites.add(suite)
         for pair in study["pairs"]:
@@ -203,10 +260,13 @@ def coverage() -> dict[str, Any]:
                 raise ValueError("Unresolved confirmation pair")
             identifiers.add(identity)
             contents.add(content)
+        outcomes = [{arm: {"passed": pair[arm]} for arm in ARMS} for pair in study["pairs"]]
+        results.append({"benchmark": suite, "plan_sha256": plan, **compare(outcomes, "passed")})
     return {
         "distinct_tasks": len(contents),
         "minimum_tasks": MIN_TASKS,
         "benchmarks": sorted(suites),
+        "results": sorted(results, key=lambda row: (row["benchmark"], row["plan_sha256"])),
         "minimum_benchmarks": MIN_BENCHMARKS,
         "pending_studies": len(pending),
         "breadth_met": not pending and len(contents) >= MIN_TASKS and len(suites) >= MIN_BENCHMARKS,

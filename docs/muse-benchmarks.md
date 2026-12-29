@@ -478,13 +478,38 @@ request** using [the coverage checker](../tools/_confirmation.py).
 4. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
    checker. Verify the registration in published history before inference.
    The digest is independent of scores and reporting order.
-5. After native replay, extend the manifest with `records_sha256`, scope
-   `muse_publisher_confirmation`, conditions `["default", "collection"]` and
-   boolean `default` and `collection` outcomes on every pair. Add a separate
-   `REVIEWS` entry for the verified receipt. Run
-   `python tools/report_development_plan.py --task P6 --json`.
-   A missing study blocks completion even after 2,000 other pairs.
-   Missing tasks, substitutions and changed inputs invalidate the comparison.
+5. Replay each grader with the **full audit** digest and a fresh private
+   `--outcomes` file. Verify its bytes against `outcomes_sha256`. Review
+   each `studies[benchmark]` against its unscored manifest, assigned
+   windows and native grades. Keep every failure and both Boolean outcomes.
+   Only after independent review, take that study object unchanged and
+   add `scope` set to `muse_publisher_confirmation` and `conditions` set to
+   `["default", "collection"]`. Pin each receipt separately in `REVIEWS`.
+   Never publish the private batch, prompts, responses or host records.
+
+### Reading a mixed benchmark batch
+
+One collection may serve several graders. Keep the two record digests distinct.
+
+| Field in each study | What to verify |
+|---|---|
+| `study_sha256` | Same frozen request manifest for the entire collection. |
+| `batch_records_sha256` | Same as the audit's top-level `records_sha256`, including windows assigned to other graders. |
+| `window_records_sha256` | Ordered run digests for this benchmark alone. Each covers the readiness control and both arms for up to four pairs. |
+| `records_sha256` | SHA-256 of that list encoded as compact UTF-8 JSON. No suite labels or outcomes enter this digest. |
+
+Regenerate older private outcomes from the retained evidence. Never
+invent missing window digests. A reviewed window cannot count twice,
+even inside a different group of windows. One frozen collection requires
+one audit, one subject and one set of model settings.
+
+Run `python tools/report_development_plan.py --task P6 --json`.
+Each entry in `confirmation.results` reports the paired denominator,
+percent correct without and with guidance, the difference in percentage
+points, wins, losses and ties for one reviewed plan. A win means only
+the guided response passed. Separate plans stay separate even for the
+same benchmark. A missing study blocks completion even after 2,000 other
+pairs. These descriptive results alone cannot establish a reliable gain.
 
 The checker verifies agreement with the committed selection. Reviewers
 still need to verify chronology, isolation, overlap and scoring against
@@ -497,15 +522,10 @@ total or user-supplied score file earns credit. Admission requires
 independent review of the upstream source, prior exposure, frozen plan,
 execution records and native replay. A digest alone cannot prove these.
 
-For each reviewed binary outcome study, pin the receipt path, canonical
-benchmark name and SHA-256 in the registry. The receipt records
-`scope` as `muse_publisher_confirmation`, `benchmark`, `conditions`
-as `["default", "collection"]`, and SHA-256 commitments to the plan,
-source, grader and records. Its `pairs` hold the canonical publisher ID
-and task content hashes plus the two Boolean outcomes. Hash the original
-task before adding guidance. Benchmark variants share a name. Repeats
-contribute to within-task uncertainty only. Resolve any missing grades
-before admitting a study. Preserve its full attempt history.
+Register the receipt path, canonical benchmark name and SHA-256.
+Hash the original task before adding guidance. Benchmark variants
+share a name. Repeats contribute to within-task uncertainty only.
+Resolve missing grades before admission. Preserve the full attempt history.
 
 ### How much confirmation is enough?
 

@@ -5151,16 +5151,6 @@
       ]
     },
     {
-      "id": "publisher-enrollment",
-      "review": {
-        "path": "artifacts/research/2026-12-27/publisher-enrollment/review.json",
-        "sha256": "f84200db61726ab09de938e322a23399ea30ff29fd897766b53b896642772ac9"
-      },
-      "sources": [
-        "tools/report_development_plan.py"
-      ]
-    },
-    {
       "id": "muse-repair",
       "review": {
         "path": "artifacts/research/2026-12-27/muse-repair/review.json",
@@ -5868,9 +5858,7 @@
         "data/muse_development_content.json",
         "data/muse_development_tasks.json",
         "tests/test_check_muse_exposure.py",
-        "tests/test_development_plan_report.py",
         "tests/test_muse_evalplus.py",
-        "tools/_confirmation.py",
         "tools/check_muse_exposure.py",
         "tools/muse_evalplus.py",
         "tools/verify_muse_inputs.py"
@@ -6201,12 +6189,9 @@
         "artifacts/research/2026-12-29/publisher-windows/README.md",
         "docs/development-status.md",
         "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
         "tests/test_draw_muse_sample.py",
-        "tests/test_muse_publisher_windows.py",
         "tools/_publisher_bigcodebench.py",
-        "tools/draw_muse_sample.py",
-        "tools/muse_publisher_windows.py"
+        "tools/draw_muse_sample.py"
       ]
     },
     {
@@ -6218,7 +6203,22 @@
       "sources": [
         "tests/test_native_trial_boundary.py"
       ]
+    },
+    {
+      "id": "publisher-review-evidence",
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-review-evidence/review.json",
+        "sha256": "5992dbacf3b07642d897a98e24268ac37ec67a0c867ce1e7a4202f2b4fdb74b9"
+      },
+      "sources": [
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tests/test_muse_publisher_windows.py",
+        "tools/_confirmation.py",
+        "tools/muse_publisher_windows.py",
+        "tools/report_development_plan.py"
+      ]
     }
   ],
-  "history_sha256": "b8464cc4e32d22dd6590a3af327167708b21fc68f15eeb0523bc5ab4920ce51d"
+  "history_sha256": "f699b328b1466a75c34e9bc207d983dde3ea33c50e5957888f834686b471e2f1"
 }

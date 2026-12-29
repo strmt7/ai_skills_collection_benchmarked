@@ -19,13 +19,12 @@ import draw_muse_sample as sampling
 import muse_evalplus as coding
 import muse_reasoning as reasoning
 import report_muse_population as audit
-from _confirmation import publisher_digest
+from _confirmation import PAIRS_PER_WINDOW, publisher_digest, window_digest
 from _muse_pair import ARMS, encode, options, pinned, sha256
 from _muse_windows import Block, History, audit_windows, freeze, verify
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _windows_appcontainer import checked_path
 
-PAIRS_PER_WINDOW = 4
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -223,6 +222,17 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     if capture:
         report.update(scores)
         return report
+    # The complete audit is shared. Each reviewed study must own disjoint runs.
+    for family, study in outcomes.items():
+        runs = [
+            result["blocks"][key]["records_sha256"] for key, (plan, _) in blocks.items() if plan["benchmark"] == family
+        ]
+        study.update(
+            study_sha256=args.study_sha256,
+            batch_records_sha256=expected,
+            window_records_sha256=runs,
+            records_sha256=window_digest(runs, len(study["pairs"])),
+        )
     payload = encode(dict(scope=scope, study_sha256=args.study_sha256, records_sha256=expected, studies=outcomes))
     if output is not None:
         path = checked_path(output)

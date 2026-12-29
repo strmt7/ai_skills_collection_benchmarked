@@ -87,7 +87,13 @@ def test_current_pilots_never_count_toward_final_breadth(capsys: pytest.CaptureF
     assert main(["--task", "P6", "--json"]) == 0
     expected = json.loads(capsys.readouterr().out)["confirmation"]
     assert expected == dict(
-        distinct_tasks=0, minimum_tasks=2000, benchmarks=[], minimum_benchmarks=4, pending_studies=0, breadth_met=False
+        distinct_tasks=0,
+        minimum_tasks=2000,
+        benchmarks=[],
+        minimum_benchmarks=4,
+        pending_studies=0,
+        breadth_met=False,
+        results=[],
     )
     assert main(["--task", "P11"]) == 0
     assert "Final paired tasks 0/2,000" in capsys.readouterr().out
@@ -103,6 +109,7 @@ def _register(tmp_path: Path, suite: str, offset: int, n: int, **overrides: Any)
     def digest(text: str) -> str:
         return hashlib.sha256(text.encode()).hexdigest()
 
+    windows = [digest(f"window-{suite}-{offset}-{i}") for i in range(0, n, 4)]
     record: dict[str, Any] = {
         "scope": "muse_publisher_confirmation",
         "benchmark": suite,
@@ -114,7 +121,10 @@ def _register(tmp_path: Path, suite: str, offset: int, n: int, **overrides: Any)
         "settings_sha256": digest("settings"),
         "guidance_sha256": digest("guidance"),
         "exposure_review_sha256": digest("exposure"),
-        "records_sha256": digest(f"records-{suite}-{offset}"),
+        "study_sha256": digest(f"study-{suite}-{offset}"),
+        "batch_records_sha256": digest(f"batch-{suite}-{offset}"),
+        "window_records_sha256": windows,
+        "records_sha256": digest(json.dumps(windows, separators=(",", ":"))),
         "pairs": [
             {
                 "publisher_id_sha256": digest(f"id-{i}"),
@@ -206,6 +216,11 @@ def test_breadth_requires_tasks_and_separate_benchmarks(receipts: Path, suite: s
     result = confirmation.coverage()
     assert result["breadth_met"] is enough and result["distinct_tasks"] == 1500 + count
     assert result["pending_studies"] == 0
+    assert len(result["results"]) == 4
+    for study in result["results"]:
+        assert study["percent"] == {"default": 100, "collection": 0}
+        assert study["delta_pp"] == -100 and study["losses"] == study["measured_pairs"]
+        assert study["wins"] == study["ties"] == 0
 
 
 def test_omitting_an_entire_study_blocks_completion_above_the_floor(receipts: Path) -> None:
@@ -254,6 +269,74 @@ def test_reviewed_results_must_match_prior_enrollment(receipts: Path, change: st
     confirmation.REVIEWS[path.name] = ("suite", hashlib.sha256(raw).hexdigest())
     with pytest.raises(ValueError, match="preregistration"):
         confirmation.coverage()
+
+
+@pytest.mark.parametrize(
+    "change", ["absent", "type", "extra", "short", "digest", "reordered", "internal", "shared", "study", "batch"]
+)
+def test_review_rejects_missing_or_reused_window_evidence(receipts: Path, change: str) -> None:
+    _register(receipts, "a", 0, 5)
+    _register(receipts, "b", 5, 5)
+    first = json.loads((receipts / "a-0.json").read_bytes())
+    path = receipts / "b-5.json"
+    second = json.loads(path.read_bytes())
+    windows = second["window_records_sha256"]
+    if change == "absent":
+        del second["window_records_sha256"]
+    elif change == "type":
+        second["window_records_sha256"] = "ab"
+    elif change == "extra":
+        windows.append("f" * 64)
+    elif change == "short":
+        windows.pop()
+    elif change == "digest":
+        windows[0] = "not a digest"
+    elif change == "reordered":
+        windows.reverse()
+    elif change == "internal":
+        windows[0] = windows[1]
+    elif change == "shared":
+        windows[1] = first["window_records_sha256"][0]
+    else:
+        field = "study_sha256" if change == "study" else "batch_records_sha256"
+        second[field] = first[field]
+    if change != "reordered":
+        second["records_sha256"] = hashlib.sha256(json.dumps(windows, separators=(",", ":")).encode()).hexdigest()
+    raw = json.dumps(second).encode()
+    path.write_bytes(raw)
+    confirmation.REVIEWS[path.name] = ("b", hashlib.sha256(raw).hexdigest())
+    with pytest.raises(ValueError, match="window|fingerprint|batch"):
+        confirmation.coverage()
+
+
+@pytest.mark.parametrize("conflict", ["subject_sha256", "settings_sha256", "benchmark", "private_input"])
+def test_one_batch_has_one_protocol_and_one_study_per_suite(receipts: Path, conflict: str) -> None:
+    suite = "a" if conflict == "benchmark" else "b"
+    _register(receipts, "a", 0, 4)
+    _register(receipts, suite, 4, 4)
+    first = json.loads((receipts / "a-0.json").read_bytes())
+    path = receipts / f"{suite}-4.json"
+    second = json.loads(path.read_bytes())
+    for name in ("study_sha256", "batch_records_sha256"):
+        second[name] = first[name]
+    if conflict != "benchmark":
+        second[conflict] = "d" * 64
+    confirmation.ENROLLMENTS[second["plan_sha256"]] = confirmation.enrollment_digest(second)
+    raw = json.dumps(second).encode()
+    path.write_bytes(raw)
+    confirmation.REVIEWS[path.name] = (suite, hashlib.sha256(raw).hexdigest())
+    with pytest.raises(ValueError, match="batch|fields"):
+        confirmation.coverage()
+
+
+def test_plan_reports_paired_rates_without_averaging_protocols(receipts: Path, capsys) -> None:
+    _register(receipts, "suite", 0, 1)
+    _register(receipts, "suite", 1, 3, collection=True, default=False)
+    assert main(["--task", "P6"]) == 0
+    output = capsys.readouterr().out
+    assert "default 100.00% · collection 0.00% · -100.00 pp · wins 0 · losses 1 · ties 0" in output
+    assert "default 0.00% · collection 100.00% · +100.00 pp · wins 3 · losses 0 · ties 0" in output
+    assert "75.00%" not in output
 
 
 def test_enrollment_precedes_outcomes_and_ignores_reporting_order(receipts: Path) -> None:

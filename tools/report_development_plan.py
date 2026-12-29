@@ -228,6 +228,14 @@ def main(argv: list[str] | None = None) -> int:
                 f"publisher benchmarks {len(breadth['benchmarks'])}/{breadth['minimum_benchmarks']} · "
                 f"pending studies {breadth['pending_studies']}"
             )
+            for result in breadth["results"]:
+                rates = result["percent"]
+                print(
+                    f"  {result['benchmark']} ({result['plan_sha256'][:12]}) · pairs {result['measured_pairs']:,} · "
+                    f"default {rates['default']:.2f}% · collection {rates['collection']:.2f}% · "
+                    f"{result['delta_pp']:+.2f} pp · wins {result['wins']} · losses {result['losses']} · "
+                    f"ties {result['ties']}"
+                )
         for task in report["tasks"]:
             print(f"{task['id']}  {task['status']}  {task['title']}")
             if pending := [ref for ref in task["depends_on"] if ref["status"] != "complete"]:
