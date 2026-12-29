@@ -46,12 +46,16 @@ def test_coding_wrappers_match_development_delivery(family):
 
 @pytest.fixture
 def study(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Namespace:
-    monkeypatch.setattr(paired, "MODEL_SHA256", sha256(MODEL.encode()))
     rows = [
         (family, str(n), " ".join(f"{family}{n}word{i}" for i in range(24)))
         for family in ("ifeval", "humaneval")
         for n in range(7)
     ]
+    return make_study(tmp_path, monkeypatch, rows, {"humaneval": 5, "ifeval": 3})
+
+
+def make_study(tmp_path, monkeypatch, rows, counts):
+    monkeypatch.setattr(paired, "MODEL_SHA256", sha256(MODEL.encode()))
     monkeypatch.setattr(audit, "population", lambda args: iter(rows))
     monkeypatch.setattr(audit, "development_content", lambda: {})
     monkeypatch.setattr(audit, "reserved_ids", lambda known: set())
@@ -67,13 +71,17 @@ def study(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Namespace:
         after="2025-12-31T23:59:59+00:00",
         study_sha256=None,
         responses=None,
+        outcomes=None,
+        records_sha256=None,
+        require_reasoning_grader=False,
+        reasoning=tmp_path,
     )
     frame, pools = sampling.sampling_frame(rows, [])
     plan = dict(
         schema_version=1,
         frame_sha256=frame["frame_sha256"],
         seed_sha256=sha256(b"example"),
-        counts={"humaneval": 5, "ifeval": 3},
+        counts=counts,
     )
     write(args.plan, plan)
     sample = sampling.draw(plan, frame, pools)
@@ -85,7 +93,10 @@ def study(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Namespace:
         (tmp_path / (family + ".md")).write_bytes(guide)
         record = {k: sha256(encode([k, family])) for k in ENROLLMENT_INPUTS}
         record.update(
-            subject_sha256=subject, guidance_sha256=sha256(guide), settings_sha256=sha256(encode(paired.options(MODEL)))
+            grader_sha256=runner.grader.grader_sha256(),
+            subject_sha256=subject,
+            guidance_sha256=sha256(guide),
+            settings_sha256=sha256(encode(paired.options(MODEL))),
         )
         path = tmp_path / family
         write(path, {**record, **{k: study[k] for k in ("pairs", "source_sha256", "benchmark")}})
@@ -141,7 +152,27 @@ def test_publisher_messages_replay_without_scores_or_location(study, capsys):
     result = runner.execute(study)
     assert len(result["records_sha256"]) == 64 and not result["server_reset_verified"]
     assert result["confirmation_tasks"] == 0 and "private" not in str(result)
-    args = ["audit", "--evalplus", "a", "--reasoning", "b", "--ifeval", "c", "--bigcodebench", "d", "--json"]
+    args = arguments(study)
+    assert runner.main(args) == 0
+    assert json.loads(capsys.readouterr().out) == dict(ok=True, **result)
+    (study.responses / "0001" / "001.response.json").unlink()
+    assert runner.main(args) == 1
+    assert json.loads(capsys.readouterr().out) == {"ok": False}
+
+
+def arguments(study):
+    args = [
+        study.action,
+        "--evalplus",
+        "a",
+        "--reasoning",
+        str(study.reasoning),
+        "--ifeval",
+        "c",
+        "--bigcodebench",
+        "d",
+        "--json",
+    ]
     for field in (
         "plan",
         "check",
@@ -156,11 +187,11 @@ def test_publisher_messages_replay_without_scores_or_location(study, capsys):
         args.extend(["--" + field.replace("_", "-"), str(getattr(study, field))])
     for manifest in reversed(study.manifest):
         args.extend(["--manifest", str(manifest)])
-    assert runner.main(args) == 0
-    assert json.loads(capsys.readouterr().out) == dict(ok=True, **result)
-    (study.responses / "0001" / "001.response.json").unlink()
-    assert runner.main(args) == 1
-    assert json.loads(capsys.readouterr().out) == {"ok": False}
+    if study.records_sha256 is not None:
+        args.extend(["--records-sha256", study.records_sha256])
+    if study.outcomes is not None:
+        args.extend(["--outcomes", str(study.outcomes)])
+    return args
 
 
 @pytest.mark.parametrize(
@@ -278,3 +309,154 @@ def test_mixed_or_partial_replays_rejected(study, change):
             write(attempt, {k: row[k] for k in json.loads(attempt.read_bytes())})
     with pytest.raises((ValueError, FileNotFoundError)):
         runner.execute(study)
+
+
+def replace_answer(folder, n, answer, finish="stop"):
+    response = folder / f"{n:03}.response.json"
+    meta = folder / f"{n:03}.meta.json"
+    record = json.loads(response.read_bytes())
+    choice = record["choices"][0]
+    choice["message"]["content"] = answer
+    choice["finish_reason"] = finish
+    digest = write(response, record)
+    write(meta, {**json.loads(meta.read_bytes()), "response_sha256": digest})
+
+
+@pytest.fixture
+def reasoning_batch(tmp_path, monkeypatch):
+    def prompt(k):
+        return " ".join(f"task{k}term{i}" for i in range(24))
+
+    data = {}
+    rows = [("ifeval", "unused", prompt(0))]
+    answers = {}
+    gsm = []
+    for i in range(5):
+        row = dict(question=prompt(i + 1), answer=f"private proof\n#### {1200 + i}")
+        gsm.append(encode(row))
+        key = f"test.jsonl/{i}"
+        rows.append(("gsm8k", key, row["question"]))
+        correct = f"#### 1,20{i}"
+        wrong = "#### 4\n" + correct
+        answers[audit.publisher_digest("gsm8k", key)] = {
+            "default": correct if i in (0, 2) else wrong,
+            "collection": correct if i in (0, 1, 4) else wrong,
+        }
+    raw = b"\n".join(gsm)
+    (tmp_path / "test.jsonl").write_bytes(raw)
+    data["test.jsonl"] = sha256(raw)
+    for i, (name, target) in enumerate(zip(list(runner.reasoning.DATA)[1:], ["(B)", "-34", "(F)"], strict=True)):
+        row = dict(input=prompt(6 + i), target=target)
+        data[name] = write(tmp_path / name, {"examples": [row]})
+        rows.append(("bbh", name + "/0", row["input"]))
+        answers[audit.publisher_digest("bbh", name + "/0")] = {
+            "default": target if i == 0 else target + ".",
+            "collection": "answer " + target if i == 0 else " " + target + "\n",
+        }
+    monkeypatch.setattr(runner.reasoning, "DATA", data)
+    args = make_study(tmp_path, monkeypatch, rows, {"gsm8k": 5, "bbh": 3, "ifeval": 1})
+    args.require_reasoning_grader = True
+    args.study_sha256 = runner.execute(args)["study_sha256"]
+    args.action = "audit"
+    args.responses = tmp_path / "runs"
+    for i, key in enumerate(sorted(json.loads((args.directory / "study.json").read_bytes()))):
+        plan = json.loads((args.directory / key / "plan.json").read_bytes())
+        folder = args.responses / key
+        responses(folder, plan, i)
+        for slot in plan["schedule"]:
+            if slot["task_id"] in answers:
+                text = answers[slot["task_id"]][slot["condition"]]
+                if slot["task_id"] == audit.publisher_digest("gsm8k", "test.jsonl/3"):
+                    replace_answer(folder, slot["position"], None, "length")
+                else:
+                    replace_answer(folder, slot["position"], text)
+    args.records_sha256 = runner.execute(args)["records_sha256"]
+    args.action = "score-reasoning"
+    args.outcomes = tmp_path / "outcomes"
+    return args
+
+
+def test_preflight_refuses_non_reasoning_draw_before_writing(study, capsys):
+    assert runner.main([*arguments(study), "--require-reasoning-grader"]) == 1
+    assert json.loads(capsys.readouterr().out) == {"ok": False}
+    assert not study.directory.exists()
+
+
+def test_replay_preserves_paired_outcomes_without_disclosing_messages(reasoning_batch, capsys):
+    args = reasoning_batch
+    assert runner.main(arguments(args)) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["unscored_pairs"] == {"ifeval": 1}
+    assert report["confirmation_tasks"] == 0 and not report["server_reset_verified"]
+    assert report["pairs"] == 9 and set(report["scores"]) == {"bbh", "gsm8k"}
+    math = report["scores"]["gsm8k"]
+    exact = math["overall"]
+    assert exact["percent"] == {"default": 40, "collection": 60}
+    assert (exact["wins"], exact["losses"], exact["ties"], exact["unresolved"]) == (2, 1, 2, 0)
+    assert exact["delta_pp"] == 20
+    assert sorted(group["measured_pairs"] for group in math["by_first"].values()) == [2, 3]
+    assert all(usage == dict(truncated=1, prompt_tokens=100, generated_tokens=10) for usage in math["usage"].values())
+    logic = report["scores"]["bbh"]
+    assert logic["overall"]["percent"] == {"default": 33.33, "collection": 66.67}
+    assert {name: result["delta_pp"] for name, result in logic["groups"].items()} == {
+        "BBH deduction": -100,
+        "BBH arithmetic": 100,
+        "BBH object tracking": 100,
+    }
+    raw = args.outcomes.read_bytes()
+    assert sha256(raw) == report["outcomes_sha256"]
+    if os.name != "nt":
+        assert args.outcomes.stat().st_mode & 0o077 == 0
+    private = json.loads(raw)
+    assert private["scope"] == "reasoning_replay" and private["records_sha256"] == args.records_sha256
+    assert set(private["studies"]) == {"gsm8k", "bbh"}
+    for path in args.manifest:
+        draft = json.loads(path.read_bytes())
+        if draft["benchmark"] == "ifeval":
+            continue
+        measured = private["studies"][draft["benchmark"]]
+        for pair in measured["pairs"]:
+            assert type(pair.pop("default")) is bool and type(pair.pop("collection")) is bool
+        assert draft == measured
+        assert draft["pairs"][0]["publisher_id_sha256"] not in str(report)
+    for marker in (b"private", b"####", b"task1term", str(args.directory).encode()):
+        assert marker not in raw and marker not in encode(report)
+    with pytest.raises(FileExistsError):
+        runner.execute(args)
+    assert args.outcomes.read_bytes() == raw
+    args.outcomes = None
+    assert runner.execute(args)["outcomes_sha256"] == report["outcomes_sha256"]
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["no_digest", "foreign", "after_audit", "other_suite", "grader", "source", "within_evidence", "during_replay"],
+)
+def test_scoring_rejects_drift_before_writing(reasoning_batch, change, monkeypatch, capsys):
+    args = reasoning_batch
+    if change == "no_digest":
+        args.records_sha256 = None
+    elif change == "foreign":
+        args.records_sha256 = sha256(b"unrelated")
+    elif change == "after_audit":
+        replace_answer(args.responses / "0001", 1, "a replacement")
+    elif change == "other_suite":
+        (args.responses / "0004" / "001.attempt.json").unlink()
+    elif change == "grader":
+        monkeypatch.setattr(runner.grader, "grader_sha256", lambda: sha256(b"changed"))
+    elif change == "source":
+        (args.reasoning / "test.jsonl").write_bytes(b"{}")
+    elif change == "within_evidence":
+        args.outcomes = args.responses / "0001" / "new"
+    else:
+        original = runner.audit_windows
+
+        def changed(*inputs):
+            audit_result = original(*inputs)
+            replace_answer(args.responses / "0002", 2, "changed after verification")
+            return audit_result
+
+        monkeypatch.setattr(runner, "audit_windows", changed)
+    assert runner.main(arguments(args)) == 1
+    assert json.loads(capsys.readouterr().out) == {"ok": False}
+    assert not args.outcomes.exists()

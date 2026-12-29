@@ -1,12 +1,14 @@
-"""Freeze and audit fresh, paired Muse requests from a verified publisher draw. Offline only."""
+"""Freeze, audit or grade paired Muse records from a verified publisher draw. Offline only."""
 
 from __future__ import annotations
 
 import argparse
+import os
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+import _publisher_reasoning as grader
 import draw_muse_sample as sampling
 import muse_evalplus as coding
 import muse_reasoning as reasoning
@@ -59,7 +61,7 @@ def _guides(
     return prefixes
 
 
-def prepare(args: argparse.Namespace) -> tuple[dict[str, Block], History]:
+def prepare(args: argparse.Namespace) -> tuple[dict[str, Block], History, dict[str, dict[str, Any]]]:
     """Bind the schedule to one snapshot of every unscored manifest and original task."""
     rows = list(audit.population(args))
     frame, pools = sampling.sampling_frame(rows, audit.read_draft(args.withhold) if args.withhold else [])
@@ -118,7 +120,7 @@ def prepare(args: argparse.Namespace) -> tuple[dict[str, Block], History]:
                 schedule=schedule,
             )
             blocks[window] = (plan, bodies)
-    return blocks, History(set(), set(), subject["profile_revision"], after)
+    return blocks, History(set(), set(), subject["profile_revision"], after), drafts
 
 
 def _inventory(folder: Path, blocks: dict[str, Block]) -> None:
@@ -131,17 +133,23 @@ def _inventory(folder: Path, blocks: dict[str, Block]) -> None:
 
 
 def execute(args: argparse.Namespace) -> dict[str, Any]:
-    """Only a complete chronological replay may report a records digest. Never award scores."""
+    """Verify the complete batch before replaying a separately pinned grading decision."""
+    scoring = args.action == "score-reasoning"
+    expected, output = args.records_sha256, args.outcomes
     directory = checked_path(args.directory)
     if (
         directory.is_relative_to(ROOT)
         or (args.action == "freeze") != (args.study_sha256 is None)
-        or (args.action == "audit") != (args.responses is not None)
+        or (args.action in {"audit", "score-reasoning"}) != (args.responses is not None)
+        or scoring != (expected is not None)
+        or (output is not None and not scoring)
     ):
         raise ValueError("Invalid mode or private directory")
-    blocks, history = prepare(args)
+    blocks, history, drafts = prepare(args)
+    if args.require_reasoning_grader or scoring:
+        grader.check_grader(drafts)
     count = sum(len(bodies) for _, bodies in blocks.values())
-    report: dict[str, int | str | bool] = dict(
+    report: dict[str, Any] = dict(
         blocks=len(blocks), requests=count, pairs=count // 2, confirmation_tasks=0, server_reset_verified=False
     )
     if args.action == "freeze":
@@ -150,15 +158,35 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
     _inventory(directory, blocks)
     verify(directory, blocks, args.study_sha256, check_bodies=args.action == "verify")
     report["study_sha256"] = args.study_sha256
-    if args.action == "audit":
-        result, _ = audit_windows(directory, args.responses, blocks, history)
-        report["records_sha256"] = sha256(encode(result["blocks"]))
+    if args.action == "verify":
+        return report
+    result, audited = audit_windows(directory, args.responses, blocks, history)
+    report["records_sha256"] = sha256(encode(result["blocks"]))
+    if not scoring:
+        return report
+    if report["records_sha256"] != expected:
+        raise ValueError("Records changed since the audit")
+    scores, outcomes = grader.score(args.reasoning, args.responses, blocks, audited, drafts)
+    payload = encode(
+        dict(scope="reasoning_replay", study_sha256=args.study_sha256, records_sha256=expected, studies=outcomes)
+    )
+    if output is not None:
+        path = checked_path(output)
+        if any(path.is_relative_to(base) for base in (ROOT, directory, checked_path(args.responses))):
+            raise ValueError("Keep outcomes separate from source and run evidence")
+        with open(path, "xb", opener=lambda name, flags: os.open(name, flags, 0o600)) as stream:
+            stream.write(payload)
+    report.update(
+        scores=scores,
+        outcomes_sha256=sha256(payload),
+        unscored_pairs={f: len(d["pairs"]) for f, d in drafts.items() if f not in scores},
+    )
     return report
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("action", choices=("freeze", "verify", "audit"))
+    parser.add_argument("action", choices=("freeze", "verify", "audit", "score-reasoning"))
     audit.add_publisher_inputs(parser)
     parser.add_argument("--withhold", type=Path)
     parser.add_argument("--plan", type=Path, required=True, help="Draw plan")
@@ -170,7 +198,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--after", required=True, help="Exclusive lower bound on collection time, with UTC offset")
     parser.add_argument("--directory", type=Path, required=True, help="Private requests outside this checkout")
     parser.add_argument("--study-sha256", help="Previously recorded freeze digest for verify and audit")
-    parser.add_argument("--responses", type=Path, help="Completed response windows for audit only")
+    parser.add_argument("--responses", type=Path, help="Completed response windows for audit and scoring")
+    parser.add_argument(
+        "--require-reasoning-grader",
+        action="store_true",
+        help="Require this reasoning grader in the reviewed drafts before collection",
+    )
+    parser.add_argument("--records-sha256", help="Digest from a previous complete audit, required to score")
+    parser.add_argument("--outcomes", type=Path, help="Optional new private file for paired reasoning grades")
     parser.add_argument("--json", action="store_true")
     return parser
 
@@ -185,8 +220,15 @@ def main(argv: list[str] | None = None) -> int:
     if args.json:
         print(encode(dict(ok=True, **report)).decode())
     else:
-        print(f"{report['pairs']} pairs in {report['blocks']} windows. No grading or confirmation credit.")
+        print(f"{report['pairs']} pairs in {report['blocks']} windows. No confirmation credit.")
         print(f"Study {report['study_sha256']}")
+        if "scores" in report:
+            for name, result in report["scores"].items():
+                rates = result["overall"]["percent"]
+                print(f"{name} default {rates['default']}%, collection {rates['collection']}%")
+            for name, size in report["unscored_pairs"].items():
+                print(f"{name} unscored ({size} pairs)")
+            print(f"Outcomes {report['outcomes_sha256']}")
         if "records_sha256" in report:
             print(f"Records {report['records_sha256']}")
     return 0

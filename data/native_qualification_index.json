@@ -5850,7 +5850,6 @@
       "sources": [
         "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "artifacts/research/2026-12-28/prompt-procedure/README.md",
-        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "docs/skill-effectiveness.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
         "included/improved/skills/python-ordered-work/references/actions.json",
@@ -6093,7 +6092,6 @@
         "artifacts/research/2026-12-29/turbopack-cache/observations.json",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-nextjs-turbopack-skill-md.json",
-        "docs/development-status.md",
         "docs/installation.md",
         "included/improved/skills/nextjs-turbopack-cache/NOTICE.md",
         "included/improved/skills/nextjs-turbopack-cache/SKILL.md",
@@ -6152,14 +6150,37 @@
       "sources": [
         "artifacts/research/2026-12-29/publisher-windows/README.md",
         "artifacts/research/2026-12-29/publisher-windows/controls.json",
+        "tools/_muse_windows.py",
+        "tools/draw_muse_sample.py"
+      ]
+    },
+    {
+      "id": "publisher-reasoning",
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-reasoning/review.json",
+        "sha256": "ad2bce8a86c0c4a562fe6ee7c6c11fa8c22072f3b0b150fd86befbe032f8b10e"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/publisher-reasoning/README.md",
+        "artifacts/research/2026-12-29/publisher-reasoning/controls.json",
+        "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_muse_publisher_windows.py",
-        "tools/_muse_windows.py",
-        "tools/draw_muse_sample.py",
+        "tools/_publisher_reasoning.py",
         "tools/muse_publisher_windows.py"
+      ]
+    },
+    {
+      "id": "python-delivery-replay",
+      "review": {
+        "path": "artifacts/research/2026-12-29/python-delivery-replay/review.json",
+        "sha256": "5f32f7fda558ec6a5c60da0ad6267ea0c53d783d2b83131b632e8aa20a656c0d"
+      },
+      "sources": [
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json"
       ]
     }
   ],
-  "history_sha256": "26b901060c598d63200d7b81e5aea17e82935401d017b9c5507b383d880a2e17"
+  "history_sha256": "1d0f70161d184a0513cc0fc0b06a2f57c72025b7e6fb9e7032142f9626edf0a6"
 }

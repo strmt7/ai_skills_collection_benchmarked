@@ -9417,6 +9417,7 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "docs/development-status.md",
         "docs/installation.md",
         "tests/test_installed_search.py",
@@ -9600,6 +9601,27 @@
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tools/draw_muse_sample.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/turbopack-cache/review.json",
+        "sha256": "0dbc779c30b0664155b6ea2ec74c0f357ec7a876fdb0bb50dc1431409adf6517"
+      },
+      "superseded_sources": [
+        "docs/development-status.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-windows/review.json",
+        "sha256": "4e64ed9d976a89d6f8b697357bfca07f6212b50d4913c47fda5c081b1ed8a062"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_muse_publisher_windows.py",
+        "tools/muse_publisher_windows.py"
       ]
     }
   ]

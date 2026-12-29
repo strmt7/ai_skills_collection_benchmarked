@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "e378bec8d1958c68cc87787b4158ea7380d1632a",
+  "source_records": [
+    {
+      "path": "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
+      "sha256": "1ad365ac26056ebcaf4466efac48bb624bd401d775bc8a464977bea4a17228ac"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Reconcile historical Python guide experiments with the installed delivery. No new scores or promotion.",
+  "delivery": {
+    "python-order-results": {
+      "study_sha256": "9d79e0a2a42f78bcfbf3c6fd170bc5291aa5e2d2059b56344ce1c4a4dd85135e",
+      "guide_sha256": "8828667f109221c6a818a16b9629771885076d54380862750ad279aa77f6885c"
+    },
+    "revised-python-results": {
+      "study_sha256": "848004663b5c92d4b37a0507b0ca794f82ea4b65f860e63530d4948b7842cce9",
+      "guide_sha256": "775780ac767b0c84b0ad796c2a64acda851e6bd8b0cbb2719d3b3beff2e50b8e"
+    },
+    "revision": "e378bec8d1958c68cc87787b4158ea7380d1632a",
+    "current_guide": "775780ac767b0c84b0ad796c2a64acda851e6bd8b0cbb2719d3b3beff2e50b8e",
+    "current_manifest": "44a594e60b74d679c49aa4f56c1768a3e9b3ca86fb2d1d4a2e0cd2dffd54886f"
+  },
+  "checks": [
+    "Rebuilt both pinned single-skill installations and verified both six-block assignments against their published study digests. Replayed both anonymous measurement reports with report_muse_python_order.py --check --json, with and without --revised.",
+    "Independently assembled and extracted the maintained skill at the parent revision. Verified the package against a source rebuild. Compared the exact delivered wrapper and guide with both historical interventions. Only the revised one matched. The comparison excludes any conditional reference or automatic retrieval.",
+    "Recomputed average differences from wins and losses across both periods, retaining 12 distinct task identities per suite and the base-test regression. Left evaluation in progress."
+  ]
+}

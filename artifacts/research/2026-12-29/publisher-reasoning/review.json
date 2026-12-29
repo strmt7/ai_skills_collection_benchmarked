@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "e378bec8d1958c68cc87787b4158ea7380d1632a",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/publisher-reasoning/README.md",
+      "sha256": "446e1360461bc48f32b3268418fb18edaa2d4895da8d63f4b717eca635ab08f0"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/publisher-reasoning/controls.json",
+      "sha256": "1cb8cf9006a3ccdac3810908ebb94d55888f3c73abaaa7f82351c3c778e03d31"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "6675de25b2c14b9a79370387766ececa3be7e34010857326a5854d22e0bf9ad5"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "80c5479175f350556cbb39141aafe792899ad4c66f5fdeb33301eba4c2f4a3a5"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "b85ff7fd1162db68fdfaeae59eb1c8ccda42342bc39b28ae667760079e0001f3"
+    },
+    {
+      "path": "tests/test_muse_publisher_windows.py",
+      "sha256": "9ef3ffb376c3bdf4360ff955c1345c2b5be0137c47d41260a6300761b4af9ff1"
+    },
+    {
+      "path": "tools/_publisher_reasoning.py",
+      "sha256": "62d5c8ce1a2090c34a105596ef4e08d508b686fcd191ccf81416705b4d581c08"
+    },
+    {
+      "path": "tools/muse_publisher_windows.py",
+      "sha256": "b8c587e3bb4e9c3074e8bea77b8b266cd18950f5b6342f4334d1b1a8a23430ef"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {
+    "controls.json": "1cb8cf9006a3ccdac3810908ebb94d55888f3c73abaaa7f82351c3c778e03d31"
+  },
+  "scope": "Paired replay for GSM8K and three BIG-Bench Hard groups. Reference controls and historical development replay only.",
+  "checks": [
+    "Verified the pinned GSM8K publisher module. Compared its extraction and correctness functions against the scoring rule for 12 completions on each of 1319 references. Regraded the 32 prior development responses after the original request audit and matched all four group reports.",
+    "Generated a complete synthetic six-family batch with the existing rehearsal draw, historical settings and reviewed grader digest. Independently assigned four combinations of paired correctness using the original publisher files. All 3728 reasoning outcomes matched, including 930 empty truncated replies. The other 2072 pairs were reported as unscored. Removing an attempt in the final window rejected the entire batch.",
+    "Tested an invalidated response after audit, drift in source and grader, empty and malformed answers, disclosure boundaries, outcome permissions and refusal to overwrite. The complete Linux rehearsal used Python 3.14.11, locked development dependencies, PyArrow 27.0.0 and NumPy 2.5.5.",
+    "432 affected tests passed on Windows Python 3.14.11 and Linux Python 3.11.18 and 3.14.11. After the handoff update repeated the 153 Windows documentation, work order and policy checks. Ruff lint and format and Windows Python 3.14 type checks passed across 649 files. Verified the three changed Python files against Python 3.11 through 3.14 on Linux and Windows type targets."
+  ],
+  "test_targets": [
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[report_muse_population.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[report_muse_population.py]",
+    "tests/test_audit_muse_isolation.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[muse_publisher_windows.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[muse_publisher_windows.py]",
+    "tests/test_muse_reasoning.py"
+  ]
+}

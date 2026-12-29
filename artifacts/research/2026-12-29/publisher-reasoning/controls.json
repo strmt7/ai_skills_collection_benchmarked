@@ -1,0 +1,19 @@
+{
+  "scope": "offline_grader_controls",
+  "gsm8k_source_sha256": "c22b81bccaaebfd1123be296e8b3c3dca3ddc704c46b70bf4a50603bb627e197",
+  "gsm8k_source_blob": "7e4023bebe8fd945d3513e64093c2c2affa749fd",
+  "extractor_cases": 15828,
+  "prior_responses": 32,
+  "prior_reports": 4,
+  "grader_sha256": "0bc0818c7a4b8dd98c928e748d0aa2037b85b7e5f1d2684cb87388b5642d4d46",
+  "synthetic": {
+    "assigned_pairs": 3936,
+    "confirmation_tasks": 0,
+    "model_invocations": 0,
+    "other_pairs": 2072,
+    "reasoning_pairs": 1864,
+    "synthetic_truncations": 930,
+    "unmatched_grades": 0,
+    "windows": 986
+  }
+}

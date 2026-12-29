@@ -463,6 +463,10 @@ request** using [the coverage checker](../tools/_confirmation.py).
    For explicit delivery, [freeze and verify the actual requests](../artifacts/research/2026-12-29/publisher-windows/README.md)
    before inference. Audit their chronology against the same batch
    before grading. Preserve the private records for native replay.
+   For GSM8K and the three selected BBH groups, [pin the reasoning
+   grader](../artifacts/research/2026-12-29/publisher-reasoning/README.md) in the drafts
+   before freezing any requests. The scorer rechecks all windows,
+   including those assigned to other graders.
 4. Store `ENROLLMENTS[plan_sha256] = enrollment_digest(manifest)` in the
    checker. Verify the registration in published history before inference.
    The digest is independent of scores and reporting order.
