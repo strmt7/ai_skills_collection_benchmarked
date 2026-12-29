@@ -7,6 +7,7 @@ import hashlib
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter
 from collections.abc import Collection, Iterable, Iterator
 from itertools import pairwise
@@ -58,17 +59,31 @@ def varied_order(index: _Ranking, words: list[str]) -> list[str]:
 class TaskBatch:
     """Rank and explain independent requests from a single pass over the documents."""
 
-    def __init__(self, documents: Iterable[Document], queries: tuple[str, ...]) -> None:
+    def __init__(
+        self, documents: Iterable[Document], queries: tuple[str, ...], *, required_scope: frozenset[str] = frozenset()
+    ) -> None:
         self._requests = [_tokens(query) for query in queries]
-        terms: set[_Term] = set()
+        terms: set[_Term] = set(required_scope)
         for words in self._requests:
             terms.update(words)
             terms.update(pairwise(words))
         self._index = _Ranking(documents, terms)
+        # Keep corpus statistics and scores fixed. A constraint alone cannot create a hit.
+        self._scope: set[str] | None = None
+        if required_scope:
+            headings = self._index._summary
+            counts = headings.overlap(set(required_scope), set(headings.lengths))
+            self._scope = {key for key, hits in counts.items() if hits == len(required_scope)}
 
     def rank(self, *, varied: bool) -> list[list[str]]:
         """Keep each request's original terms and ordering independent of the batch."""
-        return [varied_order(self._index, words) if varied else self._index.rank(words) for words in self._requests]
+        rankings = []
+        for words in self._requests:
+            order = varied_order(self._index, words) if varied else self._index.rank(words)
+            if self._scope is not None:
+                order = [key for key in order if key in self._scope]
+            rankings.append(order)
+        return rankings
 
     def explain(self, position: int, visible: list[str]) -> dict[str, dict[str, int]]:
         """Count distinct task words for the visible representatives only."""
@@ -368,6 +383,19 @@ def recommendation(best: str | None, allowed: Collection[str], scope: int) -> st
     return "candidate"
 
 
+def _scope_terms(terms: tuple[str, ...]) -> frozenset[str]:
+    """Reject phrases, ignored words and lossy splits instead of silently weakening a filter."""
+    if len(terms) > 8:
+        raise ValueError("Supply at most eight --require-scope terms")
+    words = set()
+    for term in terms:
+        word = unicodedata.normalize("NFKC", term).casefold()
+        if not 1 <= len(word) <= 64 or _tokens(term) != [word]:
+            raise ValueError("--require-scope needs one searchable word of up to 64 characters per flag")
+        words.add(word)
+    return frozenset(words)
+
+
 def search(
     root: Path,
     query: str,
@@ -383,9 +411,13 @@ def search(
     can: Iterable[str] | None = None,
     recommend: bool = False,
     requirements: bool = False,
+    require_scope: tuple[str, ...] = (),
     also: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Verify one library and return a page per query. Exact IDs never fall back to ranking."""
+    if require_scope and (exact or recommend):
+        raise ValueError("--require-scope requires --task without --recommend")
+    required = _scope_terms(require_scope)
     available = None if can is None else set(can)
     if recommend and (exact or not available or offset is not None or varied or focused or distinct or limit != 1):
         raise ValueError("--recommend requires --task, --can and a single result without paging or other filters")
@@ -440,7 +472,7 @@ def search(
     if exact:
         rankings = [[query] if query in rows else []]
     else:
-        batch = TaskBatch(_documents(root, manifest, rows, digests), queries)
+        batch = TaskBatch(_documents(root, manifest, rows, digests), queries, required_scope=required)
         rankings = batch.rank(varied=varied)
         if digests is not None and available is not None:
             # The same instructions can have different usable procedures.
@@ -522,6 +554,13 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="With --can, offer only the full library's first match if available and matched by name or description",
     )
+    parser.add_argument(
+        "--require-scope",
+        action="append",
+        default=[],
+        metavar="WORD",
+        help="Keep task matches with this word in the name or description. Repeat for all required words.",
+    )
     parser.add_argument("--limit", type=int, help="Return 1 to 5 matches (default 3, only 1 with --recommend)")
     parser.add_argument("--offset", type=int, help="Skip this many matching --task results after filtering")
     parser.add_argument(
@@ -559,6 +598,7 @@ def main(argv: list[str] | None = None) -> int:
             limit=args.limit if args.limit is not None else (1 if args.recommend else 3),
             recommend=args.recommend,
             requirements=args.requirements,
+            require_scope=tuple(args.require_scope),
             offset=args.offset,
             details=args.details,
             explain=args.explain,

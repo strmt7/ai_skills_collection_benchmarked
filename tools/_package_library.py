@@ -42,7 +42,7 @@ _PHRASE_RANKER = "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "d5abe9eb0a87814075d46d2d889ed7691ecfbe6bc93bb1c0981e3d6f8e508e40",
+        "3d71078395f869135eb65f2281dd78f4c6576eca66180bbf1627cf2637745c56",
     ),
     "tools/_package_ranking.py": ("library/find/_package_ranking.py", _PHRASE_RANKER),
 }
@@ -53,6 +53,7 @@ def _phrase_build(launcher: str) -> dict[str, str]:
     return {"library/find/__main__.py": launcher, "library/find/_package_ranking.py": _PHRASE_RANKER}
 
 
+_REQUIREMENTS_SEARCH = _phrase_build("d5abe9eb0a87814075d46d2d889ed7691ecfbe6bc93bb1c0981e3d6f8e508e40")
 _PROMPT_SEARCH = _phrase_build("69e6b26ce367e3d55c5b8f3c02cd91632d9a69e619ca33884e09f8afa8c88dea")
 _REASONS_SEARCH = _phrase_build("befae2dcca3d426d600b20aedaf144490ddeaf0200063b877f012d4314045778")
 _BATCH_SEARCH = _phrase_build("d315d0b3bf5b6bc600e60ab3b3c56a5e16935591d457ff13d72bf59ed070181d")
@@ -104,10 +105,12 @@ class SearchVersion(Enum):
     REASONS = "reasons"
     PROMPT = "prompt"
     REQUIREMENTS = "requirements"
+    SCOPE = "scope"
 
 
 # Each historical pair reconstructs its own help even after new flags ship.
 _PREVIOUS_BUILDS = (
+    (_REQUIREMENTS_SEARCH, SearchVersion.REQUIREMENTS),
     (_PROMPT_SEARCH, SearchVersion.PROMPT),
     (_REASONS_SEARCH, SearchVersion.REASONS),
     (_BATCH_SEARCH, SearchVersion.BATCH),
@@ -137,7 +140,7 @@ def verify_search_program(files: dict[str, Any]) -> SearchVersion:
             raise ValueError(f"Package library search program differs: {path}")
         observed[path] = record.get("sha256")
     if observed == current:
-        return SearchVersion.REQUIREMENTS
+        return SearchVersion.SCOPE
     for build, version in _PREVIOUS_BUILDS:
         if observed == build:
             return version
@@ -451,6 +454,17 @@ This action covers reasoning from the request alone. It implies no project
 access, file changes or execution. Inspect the suggested procedure before use.
 """
 
+SCOPE_HELP = """
+For a required language or tool, try `--task "review a parser" --require-scope Rust`.
+This keeps only results whose name or description contains the word.
+Repeat for up to eight words. All must match after case folding and
+normalization. A word like `C++` stays distinct from `C`. Split phrases
+into words. Ignored words such as `the` are rejected. The same filters
+apply to every task in a batch. They cannot create matches, add points
+or select a substitute with `--recommend`. Use them only when browsing.
+Remove the filters to check for omitted synonyms and body-only matches.
+"""
+
 REQUIREMENTS_HELP = """
 For a known maintained guide, run `--id ID --requirements`. Inspect
 `required_actions` per procedure. An empty object means no declaration.
@@ -510,6 +524,29 @@ If maintained, repeat `--can` per action. Add `--recommend` to skip substitutes.
 Check [limits](../../../docs/benchmark-results.md). Honor
 `disable-model-invocation: true` unless the user explicitly requests that skill.
 Skip unrelated guides. Verify results.
+"""
+
+SCOPE_INSTRUCTIONS = """---
+name: skill-library
+description: Find skills by task, name or ID.
+---
+
+[Tools](../../../docs/agent-tools.md) are optional.
+Open `../../../library/skills/<name>/SKILL.md`, browse the [index](../../../library/index.md)
+or run from [root](../../../README.md):
+
+`python -I -B library/find --task "task"` or `--id ID`.
+Use `--also` for more tasks, `--details` for IDs, `--offset 3` for more,
+`--explain` for overlap, `--distinct` for copies or `--varied` for mixed goals.
+Start with unfiltered results. With `--focused` or `--require-scope WORD`
+a nonempty filtered list can omit useful guides.
+
+If maintained, repeat `--can` per action. Use `--recommend` to skip substitutes
+or `--id ID --requirements` to check gaps.
+
+Check [limits](../../../docs/benchmark-results.md). Honor
+`disable-model-invocation: true` unless the user explicitly requests that skill.
+Check fit and verify results.
 """
 
 REQUIREMENTS_INSTRUCTIONS = """---
@@ -593,6 +630,7 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
         SearchVersion.REASONS: groups + BATCH_HELP + REASONS_HELP,
         SearchVersion.PROMPT: prompt,
         SearchVersion.REQUIREMENTS: prompt + REQUIREMENTS_HELP,
+        SearchVersion.SCOPE: prompt + REQUIREMENTS_HELP + SCOPE_HELP,
     }[search]
 
 
@@ -620,7 +658,7 @@ def directory(
     skills: list[dict[str, Any]],
     *,
     version: int = ROUTING_VERSION,
-    search: SearchVersion = SearchVersion.REQUIREMENTS,
+    search: SearchVersion = SearchVersion.SCOPE,
     legacy: LegacyRouter | None = None,
 ) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
@@ -680,6 +718,7 @@ def directory(
             SearchVersion.REASONS: BATCH_INSTRUCTIONS,
             SearchVersion.PROMPT: BATCH_INSTRUCTIONS,
             SearchVersion.REQUIREMENTS: REQUIREMENTS_INSTRUCTIONS,
+            SearchVersion.SCOPE: SCOPE_INSTRUCTIONS,
         }[search]
         files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else instructions).encode()
         files.update(_name_index(pages))

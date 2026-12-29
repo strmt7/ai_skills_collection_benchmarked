@@ -9753,9 +9753,14 @@
         "sha256": "36d0cbacc826f21f3f2c21bcd7ea821059c99ae71dc5be86396541f342776953"
       },
       "superseded_sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "docs/improvement-plan.md",
         "docs/installation.md",
-        "tests/test_installed_search.py"
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     },
     {
@@ -9778,6 +9783,7 @@
       "superseded_sources": [
         "data/improved_skills_manifest.json",
         "docs/improvement-plan.md",
+        "docs/installation.md",
         "tests/test_installed_search.py"
       ]
     },
@@ -9809,6 +9815,16 @@
       },
       "superseded_sources": [
         "data/improved_skills_manifest.json",
+        "docs/improvement-plan.md",
+        "tests/test_installed_search.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/makefile-output-contracts/review.json",
+        "sha256": "e65c0b1dd8ad3cdc3ac441768fdc4bcbdf8b46226991d87d64c548b4073fba57"
+      },
+      "superseded_sources": [
         "docs/improvement-plan.md",
         "tests/test_installed_search.py"
       ]

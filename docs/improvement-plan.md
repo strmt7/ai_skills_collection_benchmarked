@@ -73,6 +73,12 @@ preserves its original findings. Development uses one worker on `main`.
    Compare top-result and permission-aware retrieval on independently labeled
    requests. Include unrelated and ambiguous requests. Report incorrect
    offers, useful offers, abstentions and unavailable actions separately.
+   The [language filter replay](../artifacts/research/2026-12-29/scope-filter/README.md)
+   reused earlier training panels as a diagnostic. Automatically requiring
+   a language mention in guide metadata reduced top-three hits from
+   1,518 to 553 among 1,645 requests. Even a fourth filtered preview
+   after three ordinary ones underperformed ordinary paging. Keep scope
+   filtering explicit. Do not infer mandatory terms from a request.
    Preserve the current default until the alternative demonstrates
    better relevance without relaxing action restrictions. Test explicit
    delivery on a separate population with extended and base checks.

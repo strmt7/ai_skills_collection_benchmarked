@@ -6177,20 +6177,6 @@
       ]
     },
     {
-      "id": "installed-procedure-requirements",
-      "review": {
-        "path": "artifacts/research/2026-12-29/installed-procedure-requirements/review.json",
-        "sha256": "36d0cbacc826f21f3f2c21bcd7ea821059c99ae71dc5be86396541f342776953"
-      },
-      "sources": [
-        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
-        "tests/test_package_ranking.py",
-        "tests/test_package_skills.py",
-        "tools/_installed_search.py",
-        "tools/_package_library.py"
-      ]
-    },
-    {
       "id": "backend-delivery-recovery",
       "review": {
         "path": "artifacts/research/2026-12-29/backend-delivery-recovery/review.json",
@@ -6198,7 +6184,6 @@
       },
       "sources": [
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md.json",
-        "docs/installation.md",
         "included/improved/skills/backend-patterns-current/SKILL.md",
         "included/improved/skills/backend-patterns-current/references/actions.json",
         "included/improved/skills/backend-patterns-current/references/durable-jobs.md",
@@ -6261,17 +6246,35 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-generator-skill-md.json",
         "data/improvement_ledger_reviews/akin-ozer-cc-devops-skills-devops-skills-plugin-skills-makefile-validator-skill-md.json",
-        "docs/improvement-plan.md",
         "docs/skill-limitations.md",
         "included/improved/skills/makefile-generator-cpp/SKILL.md",
         "included/improved/skills/makefile-generator-cpp/references/actions.json",
         "included/improved/skills/makefile-generator-cpp/templates/cpp.mk",
         "included/improved/skills/makefile-generator-cpp/test_generator.py",
         "included/improved/skills/makefile-validator-current/SKILL.md",
-        "included/improved/skills/makefile-validator-current/references/actions.json",
-        "tests/test_installed_search.py"
+        "included/improved/skills/makefile-validator-current/references/actions.json"
+      ]
+    },
+    {
+      "id": "scope-filter",
+      "review": {
+        "path": "artifacts/research/2026-12-29/scope-filter/review.json",
+        "sha256": "bff74d6050fc5a8c962854d983f645f3daea062df4a53c6637f7759b87e18030"
+      },
+      "sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "artifacts/research/2026-12-29/scope-filter/README.md",
+        "artifacts/research/2026-12-29/scope-filter/results.json",
+        "artifacts/research/2026-12-29/scope-filter/verify.py",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     }
   ],
-  "history_sha256": "92746cd4a3c5393b640d044b49656c9f2749945fc7ebdd327382aee0d2205c15"
+  "history_sha256": "ff54fdd8e8c0fbace8e8bf04f362e22425f2b2bb11045eea24846343b8c9cc89"
 }

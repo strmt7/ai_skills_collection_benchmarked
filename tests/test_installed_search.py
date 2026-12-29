@@ -66,6 +66,7 @@ def declare_actions(root: Path, manifest: dict[str, Any], name: str, rules: dict
     [
         {},
         {"details": True, "explain": True, "offset": 1},
+        {"require_scope": ("EXAMPLE", "test"), "explain": True, "can": ["read-code"]},
         {"focused": True, "distinct": True, "varied": True, "explain": True},
         {"distinct": True, "details": True, "can": ["read-code"]},
         {"recommend": True, "explain": True, "can": ["read-code"]},
@@ -433,6 +434,74 @@ def test_api_review_does_not_infer_execution_or_project_access(tmp_path, library
             if execute:
                 expected.append("verify-compatibility")
         assert allowed.get("example-alpha", []) == expected
+
+
+def test_scope_filter_preserves_order_explanation_and_page_boundaries(tmp_path, library):
+    for row in library["skills"]:
+        if row["search_name"] in {"beta", "delta"}:
+            row["search_description"] += " C++ parser"
+    save(tmp_path, library)
+
+    def browse(**kwargs):
+        return lookup.search(tmp_path, "shared alpha", exact=False, details=True, explain=True, **kwargs)
+
+    expected = [r for r in browse(limit=5)["matches"] if r["id"] in {"example-beta", "example-delta"}]
+    assert len(expected) == 2
+    for offset in range(3):
+        page = browse(limit=1, offset=offset, require_scope=("Ｃ＋＋", "Parser", "c++"))
+        assert page == {"more": offset == 0, "matches": expected[offset : offset + 1]}
+    assert browse(limit=5, require_scope=("C",))["matches"] == []
+    assert browse(limit=5, require_scope=("c++", "beta"))["matches"] == [
+        r for r in expected if r["id"] == "example-beta"
+    ]
+    assert not lookup.search(tmp_path, "unrelated", exact=False, limit=1, require_scope=("alpha",))["matches"]
+
+
+def test_scope_filter_ignores_body_and_checks_integrity_before_filtering(tmp_path, library):
+    save(tmp_path, library)
+    query = "hiddenalpha shared"
+    assert not lookup.search(tmp_path, query, exact=False, limit=3, require_scope=("hiddenalpha",))["matches"]
+    (tmp_path / library["skills"][0]["maintained_entrypoint"]).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        lookup.search(tmp_path, query, exact=False, limit=3, require_scope=("beta",))
+
+
+def test_scope_filter_precedes_duplicate_grouping_and_respects_permissions(tmp_path, library):
+    for name in ("beta", "alpha"):
+        declare_actions(tmp_path, library, name, {"review": ["read-code"]})
+        install_record(tmp_path, library, f"included/improved/skills/{name}/provenance/checkout/SKILL.md", b"same")
+    save(tmp_path, library)
+    page = lookup.search(
+        tmp_path,
+        "alpha shared",
+        exact=False,
+        limit=5,
+        require_scope=("beta",),
+        can=["read-code"],
+        distinct=True,
+        details=True,
+    )
+    (match,) = page["matches"]
+    assert match["id"] == "example-beta"
+    assert match["same_instruction_ids"] == []
+    assert match["procedures"] == ["review"]
+    assert page["availability"]["eligible"] == 2
+    assert "decision" not in page
+    assert not lookup.search(tmp_path, "shared", exact=False, limit=1, require_scope=("gamma",), can=["read-code"])[
+        "matches"
+    ]
+
+
+@pytest.mark.parametrize("required", [("",), ("a",), ("foo-bar",), ("C++ library",), ("x" * 65,), ("word",) * 9])
+def test_invalid_scope_terms_fail_before_reading(required):
+    with pytest.raises(ValueError, match="--require-scope"):
+        lookup.search(Path(), "task", exact=False, limit=1, require_scope=required)
+
+
+@pytest.mark.parametrize("args", [["--id", "example-alpha"], ["--task", "alpha", "--can", "read-code", "--recommend"]])
+def test_scope_filter_cannot_change_exact_or_automatic_selection(args, capsys):
+    assert lookup.main([*args, "--require-scope", "beta"]) == 2
+    assert "--require-scope" in json.loads(capsys.readouterr().err)["error"]
 
 
 def test_requirements_show_one_guide_without_ranking_or_reading_other_files(tmp_path, library, monkeypatch, capsys):

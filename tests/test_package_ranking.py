@@ -138,7 +138,7 @@ def test_checkout_search_files_match_current_package_pins():
         digest = hashlib.sha256((root / source).read_bytes()).hexdigest()
         assert digest == expected, f"Unqualified library program: {source}"
         current[installed] = {"sha256": digest, "git_blob": "0" * 40}
-    assert library.verify_search_program(current) is library.SearchVersion.REQUIREMENTS
+    assert library.verify_search_program(current) is library.SearchVersion.SCOPE
 
 
 def test_library_accepts_complete_search_builds_only():
@@ -163,19 +163,23 @@ def test_library_accepts_complete_search_builds_only():
         (library._BATCH_SEARCH, versions.BATCH),
         (library._REASONS_SEARCH, versions.REASONS),
         (library._PROMPT_SEARCH, versions.PROMPT),
-        (current, versions.REQUIREMENTS),
+        (library._REQUIREMENTS_SEARCH, versions.REQUIREMENTS),
+        (current, versions.SCOPE),
     ):
         files = {path: {"git_blob": "0" * 40, "sha256": digest} for path, digest in build.items()}
         assert library.verify_search_program(files) is expected
         router = library.directory([], search=expected)[library.ROUTER]
-        prompt = (versions.PROMPT, versions.REQUIREMENTS)
+        requirements = (versions.REQUIREMENTS, versions.SCOPE)
+        prompt = (versions.PROMPT, *requirements)
+        assert ("--require-scope" in library.search_help(expected, None)) is (expected is versions.SCOPE)
+        assert (b"--require-scope" in router) is (expected is versions.SCOPE)
         reasons = (versions.REASONS, *prompt)
         batches = (versions.BATCH, *reasons)
         groups = (versions.GROUPS, *batches)
         assert ("unavailable_reason" in library.search_help(expected, None)) is (expected in reasons)
         assert ("--can read-prompt" in library.search_help(expected, None)) is (expected in prompt)
-        assert ("--requirements" in library.search_help(expected, None)) is (expected is versions.REQUIREMENTS)
-        assert (b"--requirements" in router) is (expected is versions.REQUIREMENTS)
+        assert ("--requirements" in library.search_help(expected, None)) is (expected in requirements)
+        assert (b"--requirements" in router) is (expected in requirements)
         topics = (versions.TOPICS, *groups)
         recommendations = (versions.RECOMMEND, *topics)
         actions = (versions.ACTIONS, *recommendations)

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "296f1ac65f5f5f4f4f81fe3dade6df84b07f39a7",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "0348b2a84239ff8d39466b55dee76f1581e3358b6e1b246249d087a5dc606242"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/scope-filter/README.md",
+      "sha256": "9e57d569ea1db9fc34effb442813e8b10eb1f4807546acb446117c9de8070259"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/scope-filter/results.json",
+      "sha256": "209d17ac1ba73d2e22eb97c2f50c0f7ceaedc5ecd94e5b879aa2dba7930b9e89"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/scope-filter/verify.py",
+      "sha256": "024830ace89f27d44594843a0c516b52bc8d14eb01b16acd72ca55450ae20cec"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "26dce2b045564180a186152df5a695fd5c681b385339d0eef76f2db4a73cfaf1"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "cfc74339fcea8659778721bd4ea9a915193ae162c055d10569b4322d2b81bc13"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "72fbae9885cfb727d931d56354f60d231b14aed8571f754762375df7d0cca958"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "eb2c1f95d07e9ea28c2d0f3c055e3aa8329d024b80e53098be809867ca88990b"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "62551e0a3077b8dda26eb8732077db3f6eed1e5af2c107c5b26b0613134a2ff5"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "3d71078395f869135eb65f2281dd78f4c6576eca66180bbf1627cf2637745c56"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "50b5df33cfd667309fa47eb145cacd917eba7338827d639101ef2ca1775a7f8f"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Optional name and description constraints for installed library searches. External replay uses SkillRet training data. No automatic language filtering, confirmation or model comparisons.",
+  "checks": [
+    "Verified the earlier archive. A Makefile reviewer outranked the C++ generator on a C++ build request. Requiring C++ while browsing the same task and permissions put the generator first. Automatic selection still returns the reviewer. Two explicit terms in the installation example also selected the generator. Conflicting terms returned no result.",
+    "All eleven new scope cases failed against the earlier launcher. Exercised normalized terms, ignored words, duplicates, ranking stability, permissions, file verification, paging, batching and invalid combinations. Rechecked older program pairs with their version-specific instructions. Across sixteen tasks and five settings the earlier and revised library gave identical responses without a scope filter.",
+    "Recomputed the earlier focused retrieval comparison on 8192 requests against 10123 skills and compared the entire result table byte for byte before admitting the new launcher digest. On two other existing training panels, tested a language filter and a follow-up fourth preview. Both panels favor ordinary search for general use. See the accompanying replay and results.",
+    "Windows Python 3.14 passed 1026 affected tests. The five skipped POSIX cases ran on Linux, where Python 3.11 and 3.14 each passed 1031. Rechecked 174 Windows documentation, planning and tool policy cases after updating the study. Lint, formatting and project type checks passed across tools and tests. The five Python changes under tools and tests passed compilation and type checks for Python 3.11 through 3.14 targeting Windows and Linux."
+  ],
+  "test_targets": [
+    "tests/test_installed_search.py",
+    "tests/test_improved_skills.py",
+    "tests/test_improvement_ledger.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_package_search.py",
+    "tests/test_package_library.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_skills.py",
+    "tests/test_package_activation.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_lookup.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-bool-query",
+      "native_result_sha256": "3885fe97c4c9eca20fac9bec95436e34aa21962c19b95159625614995dc3e528"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-filter-context",
+      "native_result_sha256": "d721d142d034aa7116fa96afd1cbdb32e3a159ac8a4aec9f9d9770bb3697c3f2"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-term-query",
+      "native_result_sha256": "e2a24557bb67508c00002c95bae6d093e4316b5cf25d5c45d91d4a604f197262"
+    }
+  ],
+  "prior_archive_sha256": "e2748f1690c935f60ef19577f423793441bd3bce68182c37f9beadc01c1e4c2b",
+  "focused_replay_sha256": "2538ad393715673c7719aef0b46eb74f898b696d079153b8991aa0999759c1cd"
+}

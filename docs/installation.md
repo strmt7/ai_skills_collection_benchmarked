@@ -409,6 +409,27 @@ locked environment. The initial setup requires downloads.
 .\dev.ps1 library-find --task "check a build pipeline" --limit 2
 ```
 
+#### Keep a language or tool in scope
+
+If a general guide outranks a specialist, compare the ordinary list with
+a narrower one. For example, when drafting rules for a C++ project, try
+
+```sh
+python -I -B library/find --task "draft build rules" --require-scope C++ --require-scope Makefile --details
+```
+
+Each word must occur in the name or description. Repeat the flag up to
+eight times. Use single words of up to 64 characters. Case and compatible
+Unicode forms are normalized. `C`, `C#` and `C++` remain distinct. The tool
+rejects phrases, punctuation that splits words and ignored terms such as
+`the`. A filter cannot add a result or change its score. It applies to all
+tasks in a batch before grouping identical files and paging.
+
+Use this for browsing only. It cannot be combined with `--id` or
+`--recommend`. A name can mention a tool the guide does not support.
+Check the instructions. Remove the filter to recover alternatives that
+use other terms or mention the tool only in the body.
+
 #### Choose a procedure before acting
 
 If you have limited access, check `python -I -B library/find --help` for
