@@ -96,7 +96,7 @@ def schedule(tasks: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def check_grade(result: Any, problem: dict[str, Any]) -> None:
-    """Reject missing cases, unexpected statuses and output from another task."""
+    """Require the published counts. A task may have no additional cases, but must have base cases."""
     if (
         not isinstance(result, dict)
         or set(result) != {"task_id", "cases", "base", "plus"}
@@ -109,7 +109,7 @@ def check_grade(result: Any, problem: dict[str, Any]) -> None:
         count = result["cases"][split]
         if (
             type(count) is not int
-            or count <= 0
+            or (split == "base" and count <= 0)
             or count != len(problem[split + "_input"])
             or result[split] not in STATUSES
         ):
@@ -160,7 +160,19 @@ def grade(
 ) -> dict[str, Any]:
     """Run a single unedited module. None requests a publisher reference control only."""
     task = problems(assets, cohort=cohort)[task_id]
-    files = {name: read_pin(assets / name, digest) for name, digest in WHEELS.items()}
+    return grade_task(
+        runtime,
+        output,
+        task,
+        solution,
+        {name: read_pin(assets / name, digest) for name, digest in WHEELS.items()},
+        cohort=cohort,
+    )
+
+
+def grading_files(task: dict[str, Any], solution: bytes | None, wheels: dict[str, bytes]) -> dict[str, bytes]:
+    """Build the same native packet for execution and independent offline replay."""
+    files = dict(wheels)
     files["worker.py"] = WORKER.read_bytes()
     files["problem.json"] = json.dumps(task).encode()
     if solution is not None:
@@ -168,6 +180,19 @@ def grade(
         if len(solution) > 1024**2:
             raise ValueError("Solution exceeds the pilot reply budget")
         files["solution.py"] = solution
+    return files
+
+
+def grade_task(
+    runtime: Path,
+    output: Path,
+    task: dict[str, Any],
+    solution: bytes | None,
+    wheels: dict[str, bytes],
+    *,
+    cohort: Cohort,
+) -> dict[str, Any]:
+    files = grading_files(task, solution, wheels)
     packet, raw = run_worker(runtime, output, files, cohort=cohort)
     result = strict_json(raw.decode("utf-8"))
     check_grade(result, task)

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "5abbbe18b05d4b6baeb7f10f882d89edf0a5fadb",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-29/publisher-evalplus/README.md",
+      "sha256": "684b07a154019b24647f51969a9a7802350925ba7a20119d7893245e731fe7f7"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/publisher-evalplus/controls.json",
+      "sha256": "8cceb178ec4962a1fc0a0e36b1f4222ca64523411b709001f68e4f6f833fcd2a"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/publisher-evalplus/withhold.json",
+      "sha256": "ef0f0c9d67cc9b84e42fb972b227d7efca7746e7aaa5ad05dbb5012c11976cc4"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/publisher-windows/README.md",
+      "sha256": "80746c316e4258e5378f6e94724810bc2577ea70ded08528d865be2db0f5f477"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "5ffb38325a4e4f16ec8095d757ab19cbc68252a49bcce07ad535e5e27b17697b"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "b3ad73789cecac0e4db49f7f2218d43879cfd62a0768b66ddbd5c6e0338d0154"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "c56b0f347240734b816cdbe72ce2be9837bdb1bd959c2d646ff629aec18a0ac8"
+    },
+    {
+      "path": "tests/test_evalplus_pilot.py",
+      "sha256": "9dcdf890195bc3d0d791b31029d0b5fd2bff941a1de49aca1495b13af87e0e07"
+    },
+    {
+      "path": "tests/test_muse_publisher_windows.py",
+      "sha256": "bf1b379ed6a3d706aaa7dfa71b414a7b35b2f44e1706f77888bdc48034222a41"
+    },
+    {
+      "path": "tools/_evalplus_extraction.py",
+      "sha256": "7f6ca8db5f60572a0db2d9eaad9079a7ea0bd41fe6d650fb4a267abc641ad883"
+    },
+    {
+      "path": "tools/_evalplus_pilot.py",
+      "sha256": "c93827bdcfe19b126f71ade5e50f2e0db9aabd00a8f43629f9d65e0692f00813"
+    },
+    {
+      "path": "tools/_native_benchmark_runtime.py",
+      "sha256": "99dbc1bb11716cb8e87e6cdcb8cf0032d787718340c2a5aada28ff375b2afe07"
+    },
+    {
+      "path": "tools/_publisher_evalplus.py",
+      "sha256": "04a89b74015fb58e6b6f1874f09a8d97b7169ad2b800cd115e71a9a58b950032"
+    },
+    {
+      "path": "tools/muse_publisher_windows.py",
+      "sha256": "0d65d5839708aa7ce8382550198237a7a656b2cd578f0871c7d5709fdcad40d5"
+    },
+    {
+      "path": "tools/replay_muse_cases.py",
+      "sha256": "cd05650b9cc42702541e11707d5c33a90613f0c7692568a37b40204da2cf35e7"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {
+    "controls.json": "8cceb178ec4962a1fc0a0e36b1f4222ca64523411b709001f68e4f6f833fcd2a",
+    "withhold.json": "ef0f0c9d67cc9b84e42fb972b227d7efca7746e7aaa5ad05dbb5012c11976cc4"
+  },
+  "scope": "Bounded EvalPlus capture and strict offline replay for paired publisher windows. Controls only.",
+  "checks": [
+    "Verified the pinned EvalPlus 0.3.1 wheel and publisher archives. Tested the canonical program, a wrong implementation and empty text for the one MBPP task with no additional cases in isolated containers. The original controller incorrectly rejected all three reports. The updated validator requires exact split sizes and nonempty base tests.",
+    "Checked counts and paired aggregation on 470 selected tasks using synthetic decisions. Ran two explicit controls in a mixed draw on Windows Python 3.14.11 with PyArrow 27.0.0, local Docker and the pinned image. Both fenced reference modules passed after extraction. Raw fenced text, a wrong program and a truncated empty answer failed. All nine containers in this paired capture closed. Offline replay reproduced the report and rejected six altered evidence copies.",
+    "Verified the two extra holds against the six-suite draw. Excluding them left 3934 candidates before any further review. No enrollment or model comparison.",
+    "Affected tests on Windows Python 3.14.11 (1151 passed), Linux Python 3.11.18 (1146 passed, 5 skipped) and Linux Python 3.14.11 (1146 passed, 5 skipped). Both Linux runs skipped the same five Windows loader checks, which passed on Windows. Ruff lint, format and Windows Python 3.14 type checks passed across 651 files. Verified the eight changed Python files against Python 3.11 through 3.14 on Linux and Windows type targets."
+  ],
+  "test_targets": [
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[draw_muse_sample.py]",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[report_muse_population.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[report_muse_population.py]",
+    "tests/test_audit_muse_isolation.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_tools_cli_contract.py::test_public_command_interface[muse_publisher_windows.py]",
+    "tests/test_tools_cli_contract.py::test_every_tool_prints_help[muse_publisher_windows.py]",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_check_ifeval_coverage.py",
+    "tests/test_evalplus_pilot.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_replay_muse_cases.py",
+    "tests/test_native_benchmark_runtime.py",
+    "tests/test_native_trial_boundary.py",
+    "tests/test_native_trial_plan.py",
+    "tests/test_native_trial_runner.py",
+    "tests/test_collect_testeval_submission.py",
+    "tests/test_subject_toolchains.py",
+    "tests/test_subject_dependencies.py",
+    "tests/test_worker_shutdown.py",
+    "tests/test_worker_commands.py",
+    "tests/test_testeval_worker.py",
+    "tests/test_muse_bigcodebench.py"
+  ]
+}

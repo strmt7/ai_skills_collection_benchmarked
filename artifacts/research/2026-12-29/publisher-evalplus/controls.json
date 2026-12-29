@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "scope": "native_evalplus_controls",
+  "grader_sha256": "2627d20d7b7974544fd96371232937c9fc5582dfcec95a4c09f6a10ac773fc36",
+  "model_invocations": 0,
+  "confirmation_tasks": 0,
+  "inventory_and_synthetic_pairing": {
+    "humaneval": {
+      "pairs": 128,
+      "base": 1332,
+      "plus": 95287,
+      "without_additional_cases": 0
+    },
+    "mbpp": {
+      "pairs": 342,
+      "base": 1064,
+      "plus": 35884,
+      "without_additional_cases": 1
+    }
+  },
+  "native_controls": {
+    "tasks": [
+      "HumanEval/72",
+      "Mbpp/793"
+    ],
+    "fenced_reference_modules": 2,
+    "raw_passes": 0,
+    "extracted_passes": 2,
+    "incorrect_module_accepted": false,
+    "empty_truncated_module_accepted": false,
+    "closed_containers": 9,
+    "altered_captures_rejected": 6
+  },
+  "empty_extension_controls": [
+    {
+      "submission": "canonical",
+      "task_id": "Mbpp/793",
+      "cases": {
+        "base": 3,
+        "plus": 0
+      },
+      "base": "pass",
+      "plus": "pass"
+    },
+    {
+      "submission": "wrong",
+      "task_id": "Mbpp/793",
+      "cases": {
+        "base": 3,
+        "plus": 0
+      },
+      "base": "fail",
+      "plus": "pass"
+    },
+    {
+      "submission": "empty",
+      "task_id": "Mbpp/793",
+      "cases": {
+        "base": 3,
+        "plus": 0
+      },
+      "base": "fail",
+      "plus": "fail"
+    }
+  ]
+}

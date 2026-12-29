@@ -917,11 +917,33 @@ def stage_inputs(
     return digest
 
 
-def verify_worker_processes(out: Path, identity: str) -> None:
+def packet_identity(files: dict[str, bytes]) -> dict[str, int | str]:
+    """Independently reconstruct the tar body identity without persisting another copy."""
+    import tarfile
+
+    digest = hashlib.sha256()
+    size = 0
+    for name, data in sorted(files.items()):
+        member = tarfile.TarInfo(name)
+        member.mode = 0o444
+        member.size = len(data)
+        header = member.tobuf(tarfile.PAX_FORMAT)
+        padding = bytes(-len(data) % tarfile.BLOCKSIZE)
+        digest.update(header)
+        digest.update(data)
+        digest.update(padding)
+        size += len(header) + len(data) + len(padding)
+    tail = 2 * tarfile.BLOCKSIZE
+    tail += -(size + tail) % tarfile.RECORDSIZE
+    digest.update(bytes(tail))
+    return {"uid": 0, "bytes": size + tail, "sha256": digest.hexdigest()}
+
+
+def verify_worker_processes(out: Path, identity: str, *, entrypoint: str = "worker.py") -> None:
     """Verify ownership and cleanup including the separate transfer client."""
     clients = strict_json((out / "client/processes.json").read_bytes())
     transfer = strict_json((out / "packet/process.json").read_bytes())
-    (evaluation,) = (c for c in clients if c["argv"][-1] == "/tmp/benchmark-inputs/worker.py")
+    (evaluation,) = (c for c in clients if c["argv"][-1] == f"/tmp/benchmark-inputs/{entrypoint}")
     for record in [*clients, transfer]:
         process = record["process"]
         if process["job_active_processes_after_cleanup"] != 0 or process["termination_reason"] is not None:

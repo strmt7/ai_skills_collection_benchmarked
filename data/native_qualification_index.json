@@ -5682,8 +5682,7 @@
         "artifacts/research/2026-12-28/paired-python-cases/cases.json",
         "tests/test_replay_muse_cases.py",
         "tools/_bigcodebench_runtime.py",
-        "tools/_evalplus_case_worker.py",
-        "tools/_native_benchmark_runtime.py"
+        "tools/_evalplus_case_worker.py"
       ]
     },
     {
@@ -5880,14 +5879,10 @@
         "data/muse_development_tasks.json",
         "tests/test_check_muse_exposure.py",
         "tests/test_development_plan_report.py",
-        "tests/test_evalplus_pilot.py",
         "tests/test_muse_evalplus.py",
         "tools/_confirmation.py",
-        "tools/_evalplus_extraction.py",
-        "tools/_evalplus_pilot.py",
         "tools/check_muse_exposure.py",
         "tools/muse_evalplus.py",
-        "tools/replay_muse_cases.py",
         "tools/verify_muse_inputs.py"
       ]
     },
@@ -6148,7 +6143,6 @@
         "sha256": "4e64ed9d976a89d6f8b697357bfca07f6212b50d4913c47fda5c081b1ed8a062"
       },
       "sources": [
-        "artifacts/research/2026-12-29/publisher-windows/README.md",
         "artifacts/research/2026-12-29/publisher-windows/controls.json",
         "tools/_muse_windows.py",
         "tools/draw_muse_sample.py"
@@ -6185,14 +6179,33 @@
       "sources": [
         "artifacts/research/2026-12-29/publisher-ifeval/README.md",
         "artifacts/research/2026-12-29/publisher-ifeval/controls.json",
+        "tools/_publisher_ifeval.py"
+      ]
+    },
+    {
+      "id": "publisher-evalplus",
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-evalplus/review.json",
+        "sha256": "a5c7696121ba2ac1627fb02d2ed2426532bd941876cf7ee6093b4dbd6dc8ba03"
+      },
+      "sources": [
+        "artifacts/research/2026-12-29/publisher-evalplus/README.md",
+        "artifacts/research/2026-12-29/publisher-evalplus/controls.json",
+        "artifacts/research/2026-12-29/publisher-evalplus/withhold.json",
+        "artifacts/research/2026-12-29/publisher-windows/README.md",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
+        "tests/test_evalplus_pilot.py",
         "tests/test_muse_publisher_windows.py",
-        "tools/_publisher_ifeval.py",
-        "tools/muse_publisher_windows.py"
+        "tools/_evalplus_extraction.py",
+        "tools/_evalplus_pilot.py",
+        "tools/_native_benchmark_runtime.py",
+        "tools/_publisher_evalplus.py",
+        "tools/muse_publisher_windows.py",
+        "tools/replay_muse_cases.py"
       ]
     }
   ],
-  "history_sha256": "3412932856acbca2d0ab5da8a5e47b67e46afab7c15289fdc892fbb933474216"
+  "history_sha256": "d8d7f404a6294a228cc150be7dc6fc97771421dc13c28905a0ecca3e705bba8b"
 }

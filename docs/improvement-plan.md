@@ -108,9 +108,10 @@ preserves its original findings. Development uses one worker on `main`.
    exact audited responses and reconcile response IDs across studies.
    [Reasoning replay](../artifacts/research/2026-12-29/publisher-reasoning/README.md)
    covers GSM8K and three BBH groups. [Strict instruction replay](../artifacts/research/2026-12-29/publisher-ifeval/README.md)
-   covers IFEval, including detector errors. Apply the same response
-   binding to the coding suites next. Verify extraction and grading in
-   isolation, then test mixed-suite replay against the original records.
+   covers IFEval, including detector errors. [EvalPlus controls](../artifacts/research/2026-12-29/publisher-evalplus/README.md)
+   cover both Python suites on two tasks. Reserve those two IDs before
+   the next draw. Qualify the remaining reference programs and check the
+   exact test dependencies before extending replay to BigCodeBench.
    Synthetic controls add no measured model results.
    Keep the final coverage requirement separate from pilot results, control
    counts and packaging checks. Reassess release readiness only after the

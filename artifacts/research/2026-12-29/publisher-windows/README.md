@@ -2,8 +2,12 @@
 
 Use [muse_publisher_windows.py](../../../../tools/muse_publisher_windows.py)
 to turn a [reviewed draw](../publisher-draw/README.md) into exact, private
-requests. The tool works offline. It cannot start a server, send requests,
-enroll studies or grade answers.
+requests. Freeze, verify and audit work offline. They cannot start a
+server, send requests, enroll studies or grade answers. After audit,
+use the separate actions for [reasoning](../publisher-reasoning/README.md),
+[instruction following](../publisher-ifeval/README.md) or
+[Python](../publisher-evalplus/README.md). Only the Python capture
+action executes submitted code in isolated containers.
 
 ## Prepare the private inputs
 

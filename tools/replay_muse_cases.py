@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import subprocess
 import tarfile
@@ -14,7 +13,7 @@ from typing import Any
 import _evalplus_pilot as pilot
 import muse_evalplus as study
 from _muse_pair import ARMS, encode, pinned, sha256
-from _native_benchmark_runtime import verify_worker_processes, write_json
+from _native_benchmark_runtime import packet_identity, verify_worker_processes, write_json
 from _trial_report_cli import REPORT_ERRORS, ReportParser
 from _trial_transcript import strict_json
 from _windows_appcontainer import checked_path
@@ -63,26 +62,6 @@ def overlap(default: Flags, collection: Flags, total: int) -> dict[str, int]:
         "default_only_passed": pairs.count((1, 0)),
         "collection_only_passed": pairs.count((0, 1)),
     }
-
-
-def packet_identity(files: dict[str, bytes]) -> dict[str, int | str]:
-    """Independently reconstruct the tar body identity without persisting another copy."""
-    digest = hashlib.sha256()
-    size = 0
-    for name, data in sorted(files.items()):
-        member = tarfile.TarInfo(name)
-        member.mode = 0o444
-        member.size = len(data)
-        header = member.tobuf(tarfile.PAX_FORMAT)
-        padding = bytes(-len(data) % tarfile.BLOCKSIZE)
-        digest.update(header)
-        digest.update(data)
-        digest.update(padding)
-        size += len(header) + len(data) + len(padding)
-    tail = 2 * tarfile.BLOCKSIZE
-    tail += -(size + tail) % tarfile.RECORDSIZE
-    digest.update(bytes(tail))
-    return {"uid": 0, "bytes": size + tail, "sha256": digest.hexdigest()}
 
 
 def observe(

@@ -468,3 +468,15 @@ def test_secondary_retains_interruptions_but_refuses_a_replacement(study, status
     records.pop(0)
     with pytest.raises(ValueError):
         cli.compare_extraction(tasks, plan, report, other)
+
+
+def test_empty_extension_requires_published_zero_and_nonempty_base():
+    task = dict(task_id="Mbpp/793", base_input=[[0], [1], [2]], plus_input=[])
+    grade = dict(task_id=task["task_id"], cases=dict(base=3, plus=0), base="fail", plus="pass")
+    pilot.check_grade(grade, task)
+    with pytest.raises(ValueError):
+        pilot.check_grade(grade, dict(task, plus_input=[[3]]))
+    with pytest.raises(ValueError):
+        pilot.check_grade(dict(grade, cases=dict(base=0, plus=0)), dict(task, base_input=[]))
+    with pytest.raises(ValueError):
+        pilot.check_grade(dict(grade, cases=dict(base=3, plus=False)), task)

@@ -16,6 +16,7 @@ PARSERS = {
     "tree_sitter_python-0.25.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl": "86f118e5eecad616ecdb81d171a36dde9bef5a0b21ed71ea9c3e390813c3baf5",
 }
 EXTRACTOR = Path(__file__).with_name("_evalplus_extract_worker.py")
+LIMITS = LeaseResources(memory_bytes=512 * 1024**2, tmpfs_bytes=64 * 1024**2, executable_workspace=True)
 
 
 def extract(
@@ -24,7 +25,12 @@ def extract(
     """Process a bounded batch of task IDs and complete module replies, preserving order."""
     if not isinstance(entries, list) or not 1 <= len(entries) <= 72:
         raise ValueError("Invalid batch size")
-    tasks = problems(assets, cohort=cohort)
+    return extract_tasks(assets, runtime, output, entries, problems(assets, cohort=cohort))
+
+
+def extraction_files(assets: Path, entries: list[dict[str, str]], tasks: dict[str, Any]) -> dict[str, bytes]:
+    if not 1 <= len(entries) <= 72:
+        raise ValueError("Invalid batch size")
     batch = []
     for row in entries:
         if not isinstance(row, dict) or set(row) != {"task_id", "solution"} or not isinstance(row["solution"], str):
@@ -39,6 +45,13 @@ def extract(
         if name.startswith(("tree_sitter", "evalplus-"))
     }
     files.update({"entries.json": inputs, "extract.py": EXTRACTOR.read_bytes()})
+    return files
+
+
+def extract_tasks(
+    assets: Path, runtime: Path, output: Path, entries: list[dict[str, str]], tasks: dict[str, Any]
+) -> list[dict[str, Any]]:
+    files = extraction_files(assets, entries, tasks)
     output = checked_path(output)
     if output == ROOT / ".venv" or not output.is_relative_to(ROOT / ".venv"):
         raise ValueError("Expected private extraction directory")
@@ -50,7 +63,7 @@ def extract(
         client,
         output / "lease.json",
         seconds=200,
-        resources=LeaseResources(memory_bytes=512 * 1024**2, tmpfs_bytes=64 * 1024**2, executable_workspace=True),
+        resources=LIMITS,
     )
     try:
         identity = lease.create()

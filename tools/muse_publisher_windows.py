@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import argparse
 import os
+import subprocess
 import sys
+import tarfile
 from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+import _publisher_evalplus as python_grader
 import _publisher_ifeval as writing
 import _publisher_reasoning as grader
 import draw_muse_sample as sampling
@@ -136,18 +139,25 @@ def _inventory(folder: Path, blocks: dict[str, Block]) -> None:
 
 def execute(args: argparse.Namespace) -> dict[str, Any]:
     """Verify the complete batch before replaying a separately pinned grading decision."""
-    scoring = args.action in {"score-reasoning", "score-ifeval"}
+    scoring = args.action in {"score-reasoning", "score-ifeval", "score-evalplus"}
+    capture = args.action == "grade-evalplus"
+    evalplus = capture or args.action == "score-evalplus"
     expected, output = args.records_sha256, args.outcomes
     directory = checked_path(args.directory)
     if (
         directory.is_relative_to(ROOT)
         or (args.action == "freeze") != (args.study_sha256 is None)
-        or (args.action == "audit" or scoring) != (args.responses is not None)
-        or scoring != (expected is not None)
+        or (args.action == "audit" or scoring or capture) != (args.responses is not None)
+        or (scoring or capture) != (expected is not None)
+        or capture != (args.evalplus_runtime is not None)
+        or capture != (args.grade_windows is not None)
+        or evalplus != (args.evalplus_grades is not None)
         or (output is not None and not scoring)
     ):
         raise ValueError("Invalid mode or private directory")
     blocks, history, drafts = prepare(args)
+    if args.require_evalplus_grader or evalplus:
+        python_grader.check_grader(drafts, args.evalplus)
     if args.require_reasoning_grader or args.action == "score-reasoning":
         grader.check_grader(drafts)
     if args.require_ifeval_grader or args.action == "score-ifeval":
@@ -170,11 +180,17 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
         return report
     result, audited = audit_windows(directory, args.responses, blocks, history)
     report["records_sha256"] = sha256(encode(result["blocks"]))
-    if not scoring:
+    if not (scoring or capture):
         return report
     if report["records_sha256"] != expected:
         raise ValueError("Records changed since the audit")
-    if args.action == "score-ifeval":
+    if evalplus:
+        scope = "evalplus_replay"
+        scores, outcomes = python_grader.run(args, blocks, audited, drafts)
+        if capture:
+            report.update(scores)
+            return report
+    elif args.action == "score-ifeval":
         scope = "ifeval_replay"
         scores, outcomes = writing.score(
             args.ifeval, args.ifeval_tokenizers, args.ifeval_python, args.responses, blocks, audited, drafts
@@ -199,7 +215,10 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("action", choices=("freeze", "verify", "audit", "score-reasoning", "score-ifeval"))
+    parser.add_argument(
+        "action",
+        choices=("freeze", "verify", "audit", "score-reasoning", "score-ifeval", "grade-evalplus", "score-evalplus"),
+    )
     audit.add_publisher_inputs(parser)
     parser.add_argument("--withhold", type=Path)
     parser.add_argument("--plan", type=Path, required=True, help="Draw plan")
@@ -222,6 +241,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--ifeval-python", type=Path, default=Path(sys.executable), help="Isolated scorer interpreter")
     parser.add_argument("--ifeval-tokenizers", type=Path, help="Root containing tokenizers/punkt_tab/english")
+    parser.add_argument(
+        "--require-evalplus-grader", action="store_true", help="Check the EvalPlus grader and wheels before collection"
+    )
+    parser.add_argument("--evalplus-grades", type=Path, help="Private evidence directory under .venv")
+    parser.add_argument("--evalplus-runtime", type=Path, help="Pinned Docker runtime, only for grade-evalplus")
+    parser.add_argument("--grade-windows", nargs="+", help="One to eight new EvalPlus window IDs to execute")
     parser.add_argument("--records-sha256", help="Digest from a previous complete audit, required to score")
     parser.add_argument("--outcomes", type=Path, help="Optional new private file for paired grades")
     parser.add_argument("--json", action="store_true")
@@ -232,7 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         report = execute(args)
-    except REPORT_ERRORS:
+    except (*REPORT_ERRORS, RuntimeError, subprocess.SubprocessError, tarfile.TarError):
         print('{"ok":false}' if args.json else "Check the publisher batch, deployment, schedule and records.")
         return 1
     if args.json:
@@ -240,6 +265,10 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(f"{report['pairs']} pairs in {report['blocks']} windows. No confirmation credit.")
         print(f"Study {report['study_sha256']}")
+        if "graded_windows" in report:
+            print(
+                f"Captured {report['graded_responses']} responses. Run score-evalplus after all windows are complete."
+            )
         if "scores" in report:
             for name, result in report["scores"].items():
                 rates = result["overall"]["percent"]

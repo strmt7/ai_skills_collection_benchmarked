@@ -16,9 +16,9 @@ solved more tasks. There is no defensible deployment percentage or date.
 | [Skill review](../data/improvement_ledger.json) | 673 entries across 15 categories. Research complete for 140 and revision complete for 74, including the [Next.js cache review](../artifacts/research/2026-12-29/turbopack-cache/observations.json). Nine evaluations in progress, none complete. | Close the nine scoped evaluations first. Require an independent task, exact installed bytes and an evaluated outcome or document the specific missing capability. Resolve remaining entries by category. |
 | [Maintained versions](../data/improved_skills_manifest.json) | 132 packages marked unbenchmarked. Some earlier guide versions have development results. | Match the tested revision and delivered instructions to each package. Record explicit use and automatic selection separately. Never transfer an earlier score to a changed version. |
 | [Paired development](muse-order.md) | 196 earlier pairs. On [24 different tasks](../artifacts/research/2026-12-28/revised-python-results/README.md), the revised guide gained 8.33 points on HumanEval+ and 12.50 on MBPP+ with explicit delivery. MBPP base-only results fell 8.33 points. | Test transfer on independent populations. Measure automatic selection separately. The installed library offered nothing on those 24 requests. |
-| [Independent evidence](muse-benchmarks.md#final-benchmark-coverage) | Zero qualifying tasks and zero qualifying suites. Of 4,130 unshared prompts after exact exclusions, 194 required another review. The [draw rehearsal](../artifacts/research/2026-12-29/publisher-draw/README.md) retained 3,936 pairs. [Reasoning controls](../artifacts/research/2026-12-29/publisher-reasoning/README.md) exercised grading on 1,864 pairs. [Strict IFEval controls](../artifacts/research/2026-12-29/publisher-ifeval/README.md) covered 499 more. Both used synthetic replies. | Verify rights, overlap and native grading. Register at least 2,000 distinct tasks across at least four established benchmarks. Adjust for related tasks and multiple claims. No development repeats count. |
+| [Independent evidence](muse-benchmarks.md#final-benchmark-coverage) | Zero qualifying tasks and zero qualifying suites. Of 4,130 unshared prompts after exact exclusions, 194 required another review. The [draw rehearsal](../artifacts/research/2026-12-29/publisher-draw/README.md) retained 3,936 pairs. [Reasoning controls](../artifacts/research/2026-12-29/publisher-reasoning/README.md) exercised grading on 1,864 pairs. [Strict IFEval controls](../artifacts/research/2026-12-29/publisher-ifeval/README.md) covered 499 more. Both used synthetic replies. [EvalPlus](../artifacts/research/2026-12-29/publisher-evalplus/README.md) ran native controls on two tasks. Reserving them leaves 3,934 candidates before further review. | Verify rights, overlap and native grading. Register at least 2,000 distinct tasks across at least four established benchmarks. Adjust for related tasks and multiple claims. No development repeats count. |
 | Distribution | The [Python project](../pyproject.toml) declares an empty package list. The [skill archives](installation.md) are a separate deliverable. | Define the intended payload, notices and supported hosts. Verify isolated installation, relocation, rollback and cleanup on a clean host. Compare actual contents to the proposed revision. |
-| Hosted checks | On [e378bec8](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/e378bec8d1958c68cc87787b4158ea7380d1632a), seven of ten push workflows passed, including offline validation, coverage and portable parity. Three gates reported findings. Two earlier failures remain unverified on this push. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
+| Hosted checks | On [19030490](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/190304908c67dabc36dffcd21d6a5fad4dc778b3), seven of ten push workflows passed, including offline validation, coverage and portable parity. Three gates reported findings. Two earlier failures remain unverified on this push. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |
 
 ### Hosted failures and repair order
 
@@ -48,10 +48,10 @@ The [same matrix job](https://github.com/strmt7/ai_skills_collection_benchmarked
 passed with Git 2.56.1. It recorded 8,670 passes and 267 skips.
 
 The first three failures below recurred on
-[19030490](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/190304908c67dabc36dffcd21d6a5fad4dc778b3).
+[5abbbe18](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/5abbbe18b05d4b6baeb7f10f882d89edf0a5fadb).
 The other two come from separate runs. Use each job's own revision.
 
-1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52488914760/job/162385501360).**
+1. **[CodeQL alert budget](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52492063073/job/162394938825).**
    The analyses ran. The gate counted 84 open alerts against a limit of
    two. In the earlier inventory all 84 mapped to 23 files in 13 locked skill directories from
    eight sources. Reconcile the original alert IDs privately by source
@@ -68,12 +68,12 @@ The other two come from separate runs. Use each job's own revision.
      six other sources. Verify each affected package, regenerate from
      accepted upstream revisions and reconcile the same IDs after analysis.
      A missing analyzer or excluded path cannot establish closure.
-2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52488914770/job/162381820428).**
+2. **[Dependency audit](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52492063004/job/162392428566).**
    The local replay checked 195 locked versions and reproduced the sole
    finding, CVE-2026-137940 for Pillow 13.0.0 in three locks. Follow the
    [Pillow update procedure](#p7-dependency-and-workflow-maintenance).
    Keep the dependency gate blocking until all three environments pass.
-3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52488914268/job/162381820530).**
+3. **[Secret scan](https://github.com/strmt7/ai_skills_collection_benchmarked/actions/runs/52492062988/job/162392428258).**
    Gitleaks reported 674 historical matches. This does not identify 674
    distinct secrets. Keep raw diagnostics private. Reconcile occurrences
    by detector, distinct content and introducing revision. Preserve a

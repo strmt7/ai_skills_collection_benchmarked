@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 from argparse import Namespace
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -74,6 +75,11 @@ def make_study(tmp_path, monkeypatch, rows, counts):
         responses=None,
         outcomes=None,
         records_sha256=None,
+        evalplus=tmp_path,
+        evalplus_grades=None,
+        evalplus_runtime=None,
+        grade_windows=None,
+        require_evalplus_grader=False,
         require_reasoning_grader=False,
         require_ifeval_grader=False,
         ifeval=tmp_path,
@@ -97,8 +103,11 @@ def make_study(tmp_path, monkeypatch, rows, counts):
         guide = ("private procedure for " + family).encode()
         (tmp_path / (family + ".md")).write_bytes(guide)
         record = {k: sha256(encode([k, family])) for k in ENROLLMENT_INPUTS}
+        scorer = {"ifeval": runner.writing, "humaneval": runner.python_grader, "mbpp": runner.python_grader}.get(
+            family, runner.grader
+        )
         record.update(
-            grader_sha256=(runner.writing if family == "ifeval" else runner.grader).grader_sha256(),
+            grader_sha256=scorer.grader_sha256(),
             subject_sha256=subject,
             guidance_sha256=sha256(guide),
             settings_sha256=sha256(encode(paired.options(MODEL))),
@@ -575,3 +584,194 @@ def test_writing_requires_reviewed_grader_before_freeze(study, monkeypatch):
     with pytest.raises(ValueError, match="different grader"):
         runner.execute(study)
     assert not study.directory.exists()
+
+
+@pytest.fixture
+def python_batch(study, monkeypatch):
+    """Use the real capture and replay path with small stand-ins for the two container entrypoints."""
+    grader = runner.python_grader
+    pilot, extraction = grader.evaluator, grader.extraction
+    root = study.directory.parent
+    monkeypatch.setattr(pilot, "ROOT", root)
+    for pins in (pilot.WHEELS, extraction.PARSERS):
+        for name in pins:
+            (root / name).write_bytes(name.encode())
+            monkeypatch.setitem(pins, name, sha256(name.encode()))
+    tasks = {
+        audit.publisher_digest("humaneval", str(n)): dict(
+            task_id=f"HumanEval/{n}", entry_point="f", base_input=[1], plus_input=[2]
+        )
+        for n in range(7)
+    }
+    monkeypatch.setattr(grader, "_tasks", lambda assets: tasks)
+    study.require_evalplus_grader = True
+    collect(study)
+    for window in ("0001", "0002"):
+        plan = json.loads((study.directory / window / "plan.json").read_bytes())
+        for slot in plan["schedule"]:
+            n = slot["position"]
+            answer = "wrapped" if slot["condition"] == "collection" else "incorrect"
+            replace_answer(study.responses / window, n, answer)
+
+    def capture(folder, files, raw, extracting):
+        label, script, limits = (
+            ("extract", "extract.py", extraction.LIMITS)
+            if extracting
+            else ("evaluate", "worker.py", pilot.TRANSFER_LIMITS)
+        )
+        identity = sha256(str(folder).encode())
+        process = dict(job_active_processes_after_cleanup=0, termination_reason=None, exit_code=0)
+        client = folder / "client"
+        packet = folder / "packet"
+        client.mkdir(parents=True)
+        packet.mkdir()
+        write(
+            folder / "lease.json",
+            dict(container_id=identity, stage="closed", image_id=pilot.IMAGE_ID, resources=asdict(limits)),
+        )
+        write(client / "processes.json", [dict(argv=[identity, "/tmp/benchmark-inputs/" + script], process=process)])
+        write(packet / "process.json", dict(argv=[identity], process=process))
+        ack = grader.packet_identity(files)
+        write(packet / "stdout.native", ack)
+        (client / f"001-{label}.stdout.native").write_bytes(raw)
+        return ack["sha256"]
+
+    def extract(assets, runtime, folder, entries, problems):
+        files = extraction.extraction_files(assets, entries, problems)
+        values = [entry["solution"].replace("wrapped", "correct") for entry in entries]
+        packet = capture(folder, files, encode(values), True)
+        records = []
+        for n, (entry, text) in enumerate(zip(entries, values, strict=True), 1):
+            (folder / f"{n:02}.py").write_bytes(text.encode())
+            records.append(
+                dict(
+                    position=n,
+                    task_id=entry["task_id"],
+                    original_sha256=sha256(entry["solution"].encode()),
+                    solution_sha256=sha256(text.encode()),
+                )
+            )
+        write(
+            folder / "extraction.json",
+            dict(packet_sha256=packet, native_sha256=sha256(encode(values)), records=records),
+        )
+        return records
+
+    def execute(runtime, folder, files, *, cohort):
+        task = json.loads(files["problem.json"])
+        status = "pass" if files["solution.py"] == b"correct" else "timeout"
+        raw = encode(dict(task_id=task["task_id"], cases=dict(base=1, plus=1), base="pass", plus=status))
+        return capture(folder, files, raw, False), raw
+
+    monkeypatch.setattr(extraction, "extract_tasks", extract)
+    monkeypatch.setattr(pilot, "run_worker", execute)
+    study.records_sha256 = runner.execute(study)["records_sha256"]
+    study.evalplus_grades = root / ".venv/grades"
+    study.action = "grade-evalplus"
+    study.grade_windows = ["0001", "0002"]
+    study.evalplus_runtime = root / "runtime"
+    return study
+
+
+def offline(study):
+    study.evalplus_runtime = study.grade_windows = None
+    study.action = "score-evalplus"
+    study.outcomes = study.directory.parent / "outcomes.json"
+
+
+def test_evalplus_separates_raw_extracted_and_base_results(python_batch, monkeypatch):
+    args = python_batch
+    args.grade_windows = ["0002"]
+    report = runner.execute(args)
+    assert report["graded_responses"] == 2 and "scores" not in report
+    with pytest.raises(ValueError, match="new EvalPlus windows"):
+        runner.execute(args)
+    offline(args)
+    with pytest.raises(ValueError, match="Incomplete EvalPlus evidence"):
+        runner.execute(args)
+    args.action, args.outcomes = "grade-evalplus", None
+    args.grade_windows, args.evalplus_runtime = ["0001"], args.evalplus / "runtime"
+    assert runner.execute(args)["graded_responses"] == 8
+    offline(args)
+    monkeypatch.setattr(
+        runner.python_grader.evaluator, "run_worker", lambda *a, **k: pytest.fail("unexpected execution")
+    )
+    result = runner.execute(args)
+    assert result["confirmation_tasks"] == 0 and result["unscored_pairs"] == {"ifeval": 3}
+    scores = result["scores"]["humaneval"]
+    assert scores["overall"]["wins"] == 5
+    assert scores["secondary"]["raw"]["collection"] == 0
+    assert scores["secondary"]["extracted_base"]["default"] == 5
+    assert scores["usage"]["collection"]["raw_timeout"] == 5
+    assert scores["usage"]["collection"]["extracted_timeout"] == 0
+    assert scores["assigned_cases_per_condition"] == dict(base=5, plus=5, without_additional_cases=0)
+    assert sum(item["measured_pairs"] for item in scores["by_first"].values()) == 5
+    payload = args.outcomes.read_bytes()
+    assert sha256(payload) == result["outcomes_sha256"] and b"wrapped" not in payload + encode(result)
+    assert all(row["collection"] and not row["default"] for row in json.loads(payload)["studies"]["humaneval"]["pairs"])
+
+
+@pytest.mark.parametrize("change", ["foreign", "duplicate", "other_suite", "records", "runtime", "path", "grader"])
+def test_evalplus_invalid_capture_cannot_create_output(python_batch, change, monkeypatch):
+    args = python_batch
+    if change == "foreign":
+        args.grade_windows = ["0001", "0003"]
+    elif change == "duplicate":
+        args.grade_windows = ["0001", "0001"]
+    elif change == "other_suite":
+        (args.responses / "0003/001.attempt.json").unlink()
+    elif change == "records":
+        args.records_sha256 = sha256(b"foreign")
+    elif change == "runtime":
+        args.evalplus_runtime = None
+    elif change == "path":
+        args.evalplus_grades = args.directory.parent / "external"
+    else:
+        monkeypatch.setattr(runner.python_grader, "grader_sha256", lambda: sha256(b"changed"))
+    with pytest.raises((ValueError, OSError)):
+        runner.execute(args)
+    assert not args.evalplus_grades.exists()
+
+
+@pytest.mark.parametrize(
+    "change", ["packet", "lease", "stage", "worker", "native", "extract", "swapped", "seal", "child", "reused"]
+)
+def test_evalplus_rechecks_native_evidence_before_output(python_batch, change):
+    args = python_batch
+    runner.execute(args)
+    offline(args)
+    folder = args.evalplus_grades / "0002"
+    raw = folder / "001/raw"
+
+    def edit(path, **fields):
+        write(path, {**json.loads(path.read_bytes()), **fields})
+
+    if change == "packet":
+        edit(raw / "packet/stdout.native", bytes=1)
+    elif change == "lease":
+        edit(raw / "lease.json", image_id="other")
+    elif change == "stage":
+        edit(folder / "extraction/lease.json", stage="started")
+    elif change == "worker":
+        edit(raw / "grade.json", worker_sha256=sha256(b"other"))
+    elif change == "native":
+        (raw / "client/001-evaluate.stdout.native").write_bytes(b"{}")
+    elif change == "extract":
+        (folder / "extraction/01.py").write_bytes(b"replacement")
+    elif change == "swapped":
+        left, right = raw / "grade.json", folder / "002/raw/grade.json"
+        left.write_bytes(right.read_bytes())
+    elif change == "seal":
+        edit(folder / "window.json", records_sha256=sha256(b"new"))
+    elif change == "child":
+        path = raw / "packet/process.json"
+        data = json.loads(path.read_bytes())
+        data["process"]["job_active_processes_after_cleanup"] = 1
+        write(path, data)
+    else:
+        edit(
+            raw / "lease.json", container_id=json.loads((folder / "extraction/lease.json").read_bytes())["container_id"]
+        )
+    with pytest.raises(ValueError):
+        runner.execute(args)
+    assert not args.outcomes.exists()
