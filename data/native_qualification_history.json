@@ -8607,9 +8607,11 @@
         "sha256": "06d036220d141479312f5526db9ab7a730fe0f38a8d4a2ea1f33307f833aa81c"
       },
       "superseded_sources": [
+        "AGENTS.md",
         "README.md",
         "data/development_plan.json",
         "docs/benchmark-execution-plan.md",
+        "docs/benchmark-subject-policy.md",
         "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
@@ -9846,7 +9848,8 @@
         "sha256": "bff74d6050fc5a8c962854d983f645f3daea062df4a53c6637f7759b87e18030"
       },
       "superseded_sources": [
-        "docs/improvement-plan.md"
+        "docs/improvement-plan.md",
+        "docs/installation.md"
       ]
     },
     {
@@ -9867,6 +9870,16 @@
       "review": {
         "path": "artifacts/research/2026-12-29/publisher-attempts/review.json",
         "sha256": "0c13fee18f999c611e737ed7b9e58d7480ee5c1f6f1635821a590af7f5755994"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/muse-transfer-plan/review.json",
+        "sha256": "57be0fd8fca328aa5c33227e3bb1e35b3d943ef114a03431d87bb8b542a2c361"
       },
       "superseded_sources": [
         "docs/improvement-plan.md",

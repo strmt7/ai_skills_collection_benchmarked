@@ -931,10 +931,13 @@ plans were committed after their respective runs.
 ### Collect and score privately
 
 The tools do not start a service or send requests. The operator uses only
-the existing shared Muse profile and the private on-demand guide. Check
+the existing shared Muse profile and the private on-demand guide. Follow
+the [shared runtime decisions](benchmark-subject-policy.md#shared-runtime-decisions)
+for reuse, startup or recovery without disturbing other work. Check
 readiness, attestation, model identity, loopback ownership, RAM and queue
-capacity before sending. Disable proxies and redirects. Send one request
-at a time, yield on contention and honor retry delays. Pause at 90% physical
+capacity before sending. Disable proxies and redirects. Use the
+[shared Strata queue](benchmark-subject-policy.md#share-strata-with-other-projects),
+send one request at a time, yield to waiters and honor retry delays. Pause at 90% physical
 RAM. Leave the service available. Do not put profile paths, host information,
 requests, responses or reasoning in Git.
 

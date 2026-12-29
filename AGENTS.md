@@ -132,7 +132,13 @@ both a clean reference and an independently validated fault.
 For new comparisons use only the owner's existing on-demand Muse profile,
 without collection instructions and with the declared collection skill.
 Use the [paired protocol](docs/muse-benchmarks.md) and the owner's private
-invocation guide. Keep the shared service unchanged. Defer when busy.
+invocation guide. Use Strata's shared queue for every model request,
+including controls. Keep one request outstanding at most. Check live
+capacity before submitting and yield to waiting work from other projects.
+For an inactive profile, follow the [shared runtime decision rules](docs/benchmark-subject-policy.md#shared-runtime-decisions).
+The owner's recovery permission allows a normal on-demand start after a
+confirmed loss of the owner host. Preserve the installation, configuration
+and other projects' work.
 Never substitute another model, cloud judge, API key or development session.
 Earlier runs remain historical evidence only.
 

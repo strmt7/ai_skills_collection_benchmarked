@@ -1,0 +1,257 @@
+{
+  "first": {
+    "requests": 2048,
+    "rankings": {
+      "default": {
+        "top_one": {
+          "hits": 1765,
+          "gained": 0,
+          "lost": 0
+        },
+        "any_three": {
+          "hits": 1922,
+          "gained": 0,
+          "lost": 0
+        },
+        "all_three": {
+          "hits": 807,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "reciprocal": {
+        "top_one": {
+          "hits": 1463,
+          "gained": 19,
+          "lost": 321
+        },
+        "any_three": {
+          "hits": 1714,
+          "gained": 6,
+          "lost": 214
+        },
+        "all_three": {
+          "hits": 686,
+          "gained": 23,
+          "lost": 144
+        },
+        "screen_passed": false
+      },
+      "linear": {
+        "top_one": {
+          "hits": 1622,
+          "gained": 11,
+          "lost": 154
+        },
+        "any_three": {
+          "hits": 1829,
+          "gained": 6,
+          "lost": 99
+        },
+        "all_three": {
+          "hits": 768,
+          "gained": 28,
+          "lost": 67
+        },
+        "screen_passed": false
+      }
+    },
+    "availability_conditions": 24576,
+    "conditions_with_labels": 3888,
+    "previews": {
+      "winner": {
+        "offers": 2036,
+        "labeled": 1754,
+        "unjudged": 282,
+        "no_label_available": 239,
+        "abstentions_with_label_after": 2091
+      },
+      "runner_up": {
+        "offers": 1864,
+        "labeled": 387,
+        "unjudged": 1477,
+        "no_label_available": 1367,
+        "abstentions_with_label_after": 1594
+      },
+      "corroborated": {
+        "offers": 104,
+        "labeled": 28,
+        "unjudged": 76,
+        "no_label_available": 67,
+        "abstentions_with_label_after": 2054
+      }
+    },
+    "lost_labeled_winners_if_agreement_required": 398,
+    "extra_preview_screen_passed": false
+  },
+  "second": {
+    "requests": 2048,
+    "rankings": {
+      "default": {
+        "top_one": {
+          "hits": 1748,
+          "gained": 0,
+          "lost": 0
+        },
+        "any_three": {
+          "hits": 1896,
+          "gained": 0,
+          "lost": 0
+        },
+        "all_three": {
+          "hits": 797,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "reciprocal": {
+        "top_one": {
+          "hits": 1478,
+          "gained": 27,
+          "lost": 297
+        },
+        "any_three": {
+          "hits": 1717,
+          "gained": 19,
+          "lost": 198
+        },
+        "all_three": {
+          "hits": 678,
+          "gained": 29,
+          "lost": 148
+        },
+        "screen_passed": false
+      },
+      "linear": {
+        "top_one": {
+          "hits": 1592,
+          "gained": 17,
+          "lost": 173
+        },
+        "any_three": {
+          "hits": 1826,
+          "gained": 12,
+          "lost": 82
+        },
+        "all_three": {
+          "hits": 746,
+          "gained": 19,
+          "lost": 70
+        },
+        "screen_passed": false
+      }
+    },
+    "availability_conditions": 24576,
+    "conditions_with_labels": 3870,
+    "previews": {
+      "winner": {
+        "offers": 2034,
+        "labeled": 1736,
+        "unjudged": 298,
+        "no_label_available": 256,
+        "abstentions_with_label_after": 2092
+      },
+      "runner_up": {
+        "offers": 1878,
+        "labeled": 384,
+        "unjudged": 1494,
+        "no_label_available": 1372,
+        "abstentions_with_label_after": 1586
+      },
+      "corroborated": {
+        "offers": 112,
+        "labeled": 24,
+        "unjudged": 88,
+        "no_label_available": 79,
+        "abstentions_with_label_after": 2059
+      }
+    },
+    "lost_labeled_winners_if_agreement_required": 376,
+    "extra_preview_screen_passed": false
+  },
+  "combined": {
+    "requests": 4096,
+    "rankings": {
+      "default": {
+        "top_one": {
+          "hits": 3513,
+          "gained": 0,
+          "lost": 0
+        },
+        "any_three": {
+          "hits": 3818,
+          "gained": 0,
+          "lost": 0
+        },
+        "all_three": {
+          "hits": 1604,
+          "gained": 0,
+          "lost": 0
+        }
+      },
+      "reciprocal": {
+        "top_one": {
+          "hits": 2941,
+          "gained": 46,
+          "lost": 618
+        },
+        "any_three": {
+          "hits": 3431,
+          "gained": 25,
+          "lost": 412
+        },
+        "all_three": {
+          "hits": 1364,
+          "gained": 52,
+          "lost": 292
+        },
+        "screen_passed": false
+      },
+      "linear": {
+        "top_one": {
+          "hits": 3214,
+          "gained": 28,
+          "lost": 327
+        },
+        "any_three": {
+          "hits": 3655,
+          "gained": 18,
+          "lost": 181
+        },
+        "all_three": {
+          "hits": 1514,
+          "gained": 47,
+          "lost": 137
+        },
+        "screen_passed": false
+      }
+    },
+    "availability_conditions": 49152,
+    "conditions_with_labels": 7758,
+    "previews": {
+      "winner": {
+        "offers": 4070,
+        "labeled": 3490,
+        "unjudged": 580,
+        "no_label_available": 495,
+        "abstentions_with_label_after": 4183
+      },
+      "runner_up": {
+        "offers": 3742,
+        "labeled": 771,
+        "unjudged": 2971,
+        "no_label_available": 2739,
+        "abstentions_with_label_after": 3180
+      },
+      "corroborated": {
+        "offers": 216,
+        "labeled": 52,
+        "unjudged": 164,
+        "no_label_available": 146,
+        "abstentions_with_label_after": 4113
+      }
+    },
+    "lost_labeled_winners_if_agreement_required": 774,
+    "extra_preview_screen_passed": false
+  }
+}

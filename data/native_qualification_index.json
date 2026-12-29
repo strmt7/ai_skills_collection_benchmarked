@@ -4939,12 +4939,10 @@
         "sha256": "06d036220d141479312f5526db9ab7a730fe0f38a8d4a2ea1f33307f833aa81c"
       },
       "sources": [
-        "AGENTS.md",
         "artifacts/research/2026-12-26/muse-pairs/README.md",
         "artifacts/research/2026-12-26/muse-pairs/comparison.svg",
         "artifacts/research/2026-12-26/muse-pairs/measurements.csv",
         "benchmarks/agent-effectiveness/development/muse-reasoning-v1/check-a-derived-answer/SKILL.md",
-        "docs/benchmark-subject-policy.md",
         "tests/test_muse_reasoning.py"
       ]
     },
@@ -6246,7 +6244,6 @@
         "artifacts/research/2026-12-29/scope-filter/README.md",
         "artifacts/research/2026-12-29/scope-filter/results.json",
         "artifacts/research/2026-12-29/scope-filter/verify.py",
-        "docs/installation.md",
         "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
@@ -6287,12 +6284,28 @@
       "sources": [
         "data/development_plan.json",
         "docs/development-status.md",
-        "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md",
         "tests/test_report_muse_python_order.py",
         "tools/report_muse_python_order.py"
       ]
+    },
+    {
+      "id": "retrieval-fusion",
+      "review": {
+        "path": "artifacts/research/2026-12-29/retrieval-fusion/review.json",
+        "sha256": "104f72e7e06d1be8ae8846975a09e7507971649ce2bff5b2c9c1700951ab1e38"
+      },
+      "sources": [
+        "AGENTS.md",
+        "artifacts/research/2026-12-29/retrieval-fusion/README.md",
+        "artifacts/research/2026-12-29/retrieval-fusion/results.json",
+        "artifacts/research/2026-12-29/retrieval-fusion/study.md",
+        "artifacts/research/2026-12-29/retrieval-fusion/verify.py",
+        "docs/benchmark-subject-policy.md",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "docs/muse-benchmarks.md"
+      ]
     }
   ],
-  "history_sha256": "52d5b26f3c31a855bb90968fdf9b9e988b6d61489b25e59ce05ab820e15af239"
+  "history_sha256": "ff6a78116f658c642e18e4daa54d86a69dfc5a56eb74d9b962f48181e02f9409"
 }

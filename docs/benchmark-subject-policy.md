@@ -11,6 +11,67 @@ install, reconfigure or stop it. Recheck identity, capacity and physical
 memory, yield to other projects and pause at 90% usage. Keep host settings,
 native responses, reasoning and private task material out of Git.
 
+## Shared runtime decisions
+
+Use the owner's private guide for the profile, connection details and
+request settings. Apply these decisions when a benchmark or readiness
+check needs the service. Inspect the live runtime in the owning account.
+A working desktop or a recorded status file alone cannot establish
+whether the requested profile is serving.
+
+- **Ready.** Reuse it after the admission checks below.
+- **Starting.** Wait for the same operation. Recheck live status after
+  a timeout. Do not start a second copy or cancel another request.
+- **Stopped.** Check startup capacity, then use the normal start command once.
+- **Stale with `owner_host_lost`.** Inspect the reported recovery advice
+  and check for the original server, engine and listener. If the installed
+  controller directs normal startup after the owned child exits, that child
+  is gone and the startup checks pass, the same start command is authorized.
+  Let the controller validate ownership and recover its own record. If it
+  refuses, preserve the error and reassess. Never use cleanup, restart,
+  process termination or manual state edits to force recovery.
+- **Other or uncertain.** Inspect the error read-only. Continue independent
+  work if the safe next action is unclear.
+
+Before startup, check all profiles, running engines and launches, including
+ones outside the profile list. Require a free target port and enough RAM
+for a cold load with working space below 90% physical use. Recheck immediately
+before starting. If an engine appears or ownership is uncertain, yield.
+Leave the service available after use. Never change its idle policy.
+
+Before any request, verify ready state, launch attestation, API identity,
+loopback listener ownership by the reported child and the approved model.
+Disable proxies and redirects. Recheck physical memory, including reload
+headroom after idle time. Use a public readiness control before private
+collection. A successful control is not a scored comparison.
+
+### Share Strata with other projects
+
+Use the built-in queue. Do not create a second scheduler, lock out other
+clients or reserve a whole batch. Apply these steps to controls and scored
+requests alike.
+
+1. Immediately before each submission, read the aggregate `work` counters
+   from the approved telemetry endpoint. Keep other clients' request
+   details private. Require the admission limit specified in the private
+   guide and an integer reservation count between zero and that limit.
+   If telemetry is missing, inconsistent or full, defer and check again.
+2. Free capacity equals `admission_limit - admission_reserved`. Respect
+   existing waiters. With a free slot and no waiting work, submit at most
+   one request through the normal endpoint. An active request can keep
+   running while ours waits its turn. A stricter frozen study can require
+   idle service. Never add another request while ours is outstanding.
+3. Capacity can change after the check. Honor HTTP 429 and `Retry-After`.
+   Recheck admission after a bounded wait. Preserve every attempt and
+   the study's interruption and retry rules. A timeout does not establish
+   that the server abandoned the request. Never replay a possibly accepted
+   attempt to fill a missing result.
+4. Yield on resource pressure and pause at 90% physical memory use. Limit
+   cancellation to this project's own request. Leave the service running.
+   Record contention separately from task quality and timing.
+
+## Study isolation
+
 Use one development controller. Benchmark subjects are serial, isolated
 experimental conditions, never delegated developers or reviewers. Do not use
 collaboration agents or parallel model trials.

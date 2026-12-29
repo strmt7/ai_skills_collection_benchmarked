@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "4fafbdc6e1a787e322f1fbf64741eaa62cf5173a",
+  "source_records": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "bd9730ca510469a81427222ac72a8f01e63f950e19b480d05469901bb5a3718d"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/retrieval-fusion/README.md",
+      "sha256": "d82ed3cd45e3ec60b1bd2aec4d5c54736e0555d1cb06962bfda82a9c82963554"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/retrieval-fusion/results.json",
+      "sha256": "9fb089a37e3f222d6cfc949362faab86f096f596f128bd587423448153154322"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/retrieval-fusion/study.md",
+      "sha256": "fc0545bb1e1c457381ca108d9b3f0ce65b698e29b4c9c2f79ec79a07ba647525"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/retrieval-fusion/verify.py",
+      "sha256": "dcf7f34f93a95932111ab13c23a00d8cd8e6697c3c0bc77e47b899f92fd15dfd"
+    },
+    {
+      "path": "docs/benchmark-subject-policy.md",
+      "sha256": "e30a7c81120386a0ea55278c1f544903445c4faa1714dd2dd3571498534c15dc"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "0b258a19fe71ae394f0b22deeb20838c48df5831a8413403f60356e3f84f5500"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "bfcde6a2b47ac9ee7a25d3250fd8db9047c87de51f7ea752b97a8109109433e6"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "c91567f635c39fa2777c1deb05ab7ff7773756993d77bb66af0e842414a356b6"
+    }
+  ],
+  "model_invocations": 1,
+  "artifacts": {},
+  "scope": "SkillRet training data, shared runtime coordination and prospective Python eligibility. The only model call was a public readiness control. No new Muse grades or confirmation tasks.",
+  "checks": [
+    "Verified controller-directed recovery after loss of the owner host. Checked the approved profile and readiness response. Observed aggregate Strata admission with an active request and at idle. Checked 15 queue decisions without further submissions.",
+    "Froze predictions before scoring 4,096 SkillRet training requests. Independently counted paired changes across 49,152 linked conditions and replayed the predictions and scores on Linux. Checked 110 ordering cases and the remaining 11,858 request identifiers. Kept the existing ranking.",
+    "Screened both Python development populations against prior exposure and controls using the pinned inputs. No tasks assigned. Rechecked failing hosted jobs at the parent.",
+    "1,210 targeted tests passed separately on Windows Python 3.14.11 and Linux Python 3.11 and 3.14.11. Ruff and full mypy passed. Checked verifier types for Linux and Windows on Python 3.11 through 3.14."
+  ],
+  "test_targets": [
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_bigcodebench.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_transfer.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_check_swe_gate.py",
+    "tests/test_swe_task_overlap.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_report_muse_python_order.py",
+    "tests/test_installed_search.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_search.py",
+    "tests/test_retrieval_cohorts.py",
+    "tests/test_audit_muse_isolation.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion",
+      "native_result_sha256": "ca048f483aaecf5c6748a234b4bca5d3cddd138c6203001e0c0da24c7b2302e4"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.elastic.co/search-labs/blog/linear-retriever-hybrid-search",
+      "native_result_sha256": "6325fe7badd01b0843d5028fe72ff23a5e3edbb2dbfb6b3df2b429e2fbbe4fd2"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2605.05726",
+      "native_result_sha256": "2f844649562c5152079b558dc215c64fae5976d1cfffda41bf535533b2f5647c"
+    }
+  ],
+  "python_screen": {
+    "frame_sha256": "3cf36d172f8ee51ea39b1d8b42cfe5725151efbaef7a13c90858e5ed0bdf100d",
+    "sequence_counts": {
+      "humaneval": {
+        "raw": 90,
+        "historical": 36,
+        "control": 1,
+        "control_in_next_twelve": 1,
+        "admitted": 53
+      },
+      "mbpp": {
+        "raw": 194,
+        "historical": 36,
+        "control": 1,
+        "control_in_next_twelve": 0,
+        "admitted": 157
+      }
+    }
+  }
+}

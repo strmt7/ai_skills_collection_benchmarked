@@ -35,7 +35,12 @@ separate engineering gates. Closing those gates cannot establish uplift.
    controller digest. Record which supporting files actually reach Muse.
    Freeze a new development sample by publisher metadata before reading
    answers. Check boundary behavior with separate controls.
-   Withhold those IDs, equivalent prompts and related tasks from P6.
+   For Python sequence tasks, intersect the existing scope filter with
+   the screened publisher frame **before** drawing. The next 12 raw
+   HumanEval+ ranks include a [reserved grader control](../data/muse_publisher_reservations.json).
+   The 29 December screen left 53 HumanEval+ and 157 MBPP+ sequence
+   candidates. Recheck all exposures and rights before assigning any.
+   Withhold assigned IDs, equivalent prompts and related tasks from P6.
    Require reference passes and empty-answer failures with the original
    graders on every admitted task. Record unavailable dependencies and
    unresolved controls before enrollment.
@@ -144,9 +149,14 @@ The advancement decisions above are project criteria for future studies.
    linked 38 of its 62 requests to earlier training rosters. Before the
    next retrieval comparison, exclude those families, incorporate later
    assignments and freeze the selected IDs. The [split-request study](../artifacts/research/2026-12-28/split-requests/README.md)
-   used 4,096 of the 20,050 development candidates. Use its export
-   of 15,954 remaining IDs for the next comparison. Keep every training
-   request separate from model confirmation.
+   used 4,096 of the 20,050 development candidates. The [field ranking
+   comparison](../artifacts/research/2026-12-29/retrieval-fusion/README.md)
+   used 4,096 more. Both alternatives lost labeled first results on
+   both panels. Requiring agreement for a runner-up produced 52 labeled
+   and 164 unjudged additional offers. Retain the current ranker and
+   strict recommendations. Start future work from the 11,858 remaining
+   IDs in that study's export and subtract subsequent assignments.
+   Keep every training request separate from model confirmation.
    Compare top-result and permission-aware retrieval on independently labeled
    requests. Include unrelated and ambiguous requests. Report incorrect
    offers, useful offers, abstentions and unavailable actions separately.
@@ -485,8 +495,10 @@ First qualify a single transparent request and offline score. Require
 additional controls for each new capability, especially execution and editing.
 
 1. Verify the approved shared profile, resolved deployment and listener under
-   the private operating guide. Use the same configuration for each condition.
-   Defer on contention. Isolate attempts from previous answers and host skills.
+   the private operating guide and [recovery rules](benchmark-subject-policy.md#shared-runtime-decisions).
+   Use the same configuration for both conditions. Respect the shared
+   admission queue and other projects. Isolate attempts from previous
+   answers and host skills.
 2. Freeze task inventory, budgets, candidate, scorer and order. Independently
    check useful and failing controls. Validate malformed, truncated and missing
    output handling before interpreting any rate.

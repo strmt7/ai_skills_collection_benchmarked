@@ -617,7 +617,11 @@ counts cover the entire library.
 | `missing_actions` | No procedure fits the actions you supplied. Keep the existing permissions and look for another approach. |
 
 The explanation omits the excluded guide's identity and text. Other
-decisions omit this field.
+decisions omit this field. Review alternatives manually. In a
+[retrieval study](../artifacts/research/2026-12-29/retrieval-fusion/README.md),
+even when two alternative rankings agreed on the runner-up, only
+52 of 216 additional offers had a positive label. The remaining offers
+were unjudged.
 
 For two independent goals with the same permissions, search for both in
 one invocation. Check each page separately. For example, to review an API
