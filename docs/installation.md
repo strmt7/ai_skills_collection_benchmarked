@@ -486,6 +486,18 @@ full. Always respect `manual_only` and the task's permissions even when no
 actions are missing. Older installations may lack these options. Check
 `python -I -B library/find --help` before using them.
 
+For a backend job with an uncertain result, supply the delivery contract.
+
+```sh
+python -I -B library/find --task "Review a queue worker that lost the reply after a reservation" --can read-prompt --recommend
+```
+
+With `review-delivery`, distinguish the operation ID from a worker's claim.
+Check what happens if the receiver commits but the worker exits before
+acknowledging the job. The [backend guide](../included/improved/skills/backend-patterns-current/references/durable-jobs.md)
+also covers code review, changes and recovery tests. Only run checks with
+explicit permission and isolated test data.
+
 If you can change production code but must keep tests intact, try
 
 ```sh

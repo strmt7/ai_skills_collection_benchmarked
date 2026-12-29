@@ -7007,7 +7007,8 @@
         "benchmarks/component-controls/backend/README.md",
         "benchmarks/component-controls/backend/prepare_backend.py",
         "benchmarks/component-controls/backend/result.json",
-        "included/improved/skills/backend-patterns-current/SKILL.md"
+        "included/improved/skills/backend-patterns-current/SKILL.md",
+        "included/improved/skills/backend-patterns-current/references/durable-jobs.md"
       ]
     },
     {
@@ -7183,6 +7184,7 @@
         "docs/toolchain-maintenance.md",
         "included/improved/skills/api-design-current/SKILL.md",
         "included/improved/skills/azure-eventgrid-python/SKILL.md",
+        "included/improved/skills/backend-patterns-current/SKILL.md",
         "included/improved/skills/clarify-when-needed/SKILL.md",
         "included/improved/skills/claude-md-generator-current/SKILL.md",
         "included/improved/skills/gitlab-pipeline-events/SKILL.md",
@@ -9725,6 +9727,18 @@
         "sha256": "be3171ea227e6282a3314b3e718e381d9b53aa5e11ce56fed0102861e52f109c"
       },
       "superseded_sources": [
+        "data/improved_skills_manifest.json",
+        "docs/installation.md",
+        "tests/test_installed_search.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/installed-procedure-requirements/review.json",
+        "sha256": "36d0cbacc826f21f3f2c21bcd7ea821059c99ae71dc5be86396541f342776953"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md",
         "docs/installation.md",
         "tests/test_installed_search.py"
       ]

@@ -49,8 +49,10 @@ preserves its original findings. Development uses one worker on `main`.
    The support reply guide still requires explicit selection. After
    [separating Next.js review from execution](../artifacts/research/2026-12-29/turbopack-cache/observations.json)
    and [reviewing React refresh ownership](../artifacts/research/2026-12-29/react-refresh-ownership/review.json),
-   110 of 130 installed guides still lack declarations. Review their actual
-   input requirements before proposing any more. Keep text reviews
+   110 of 130 installed guides still lacked declarations. The
+   [backend delivery review](../included/improved/skills/backend-patterns-current/references/durable-jobs.md)
+   adds a fifth prompt-only option and leaves 109 undeclared. Check
+   availability separately from relevance before enabling more procedures. Keep text reviews
    separate from checks against running software.
    The [SkillRet overlap](../artifacts/research/2026-12-28/skillret-transfer/README.md)
    covers only five original guide texts. It supplies no direct labels

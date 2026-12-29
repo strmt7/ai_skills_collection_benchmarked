@@ -360,6 +360,10 @@ def test_boundary_recommendations_require_a_relevant_context(tmp_path, library, 
     [
         ("clarify-when-needed", "identify-decision", "underspecified change", "ambiguous import"),
         ("api-design-current", "compare-contracts", "HTTP API", "HTTP client installation"),
+        ("backend-patterns-current", "review-delivery", "queue worker", "CSS background color"),
+        ("backend-patterns-current", "review-delivery", "outbox", "email reply"),
+        ("backend-patterns-current", "review-delivery", "job delivery", "job application"),
+        ("backend-patterns-current", "review-delivery", "idempotency key", "keyboard shortcuts"),
         ("nextjs-turbopack-cache", "review-build", "Turbopack", "Webpack"),
         ("nextjs-turbopack-cache", "review-build", "Next.js build cache", "Next.js route cache"),
     ],
@@ -386,6 +390,19 @@ def test_text_review_has_independent_access_and_topic_checks(tmp_path, library, 
     accepted, outside = result["pages"]
     assert accepted["matches"][0]["procedures"] == [procedure]
     assert outside["decision"] == "no_topic" and not outside["matches"]
+
+
+def test_job_procedures_require_only_the_actions_for_the_selected_step():
+    root = Path(__file__).resolve().parents[1] / "included/improved/skills/backend-patterns-current"
+    actions = lookup.procedures((root / "references/actions.json").read_bytes())
+    inspect = {"read-code", "read-tests"}
+    assert {label: set(required) for label, required in actions.items()} == {
+        "review-delivery": {"read-prompt"},
+        "trace-job": inspect,
+        "change-worker": inspect | {"edit-code"},
+        "test-redelivery": inspect | {"write-tests"},
+        "verify-redelivery": inspect | {"run-tests"},
+    }
 
 
 def test_explicit_support_review_remains_manual_with_all_actions(tmp_path, library):

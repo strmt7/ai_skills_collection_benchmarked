@@ -1,17 +1,41 @@
 ---
 name: backend-patterns-current
-description: Review or implement backend boundaries for authentication, validation, failure classification, replay-safe retries, caching, queues and logging. Use for server-side changes involving those contracts; retain the existing framework and justify added layers.
+description: Trace a backend request through a queue, worker and receiver. Review durable jobs, outbox delivery, idempotency keys and lost replies. Also covers server validation, authentication, retries, caching and logging.
 license: MIT
 ---
 
 # Backend boundaries
 
-The original catalog text is
-preserved in `provenance/`; agent efficacy remains unbenchmarked.
+Trace the request to its observable outcome. Identify which component owns
+each change and which failures the caller can distinguish. Keep the existing
+framework unless a particular boundary needs a different guarantee.
 
-Trace the actual request, data ownership and failure path before adding patterns.
-A repository/service/controller split is useful when it separates real policy or
-dependencies; it is not mandatory architecture for every endpoint.
+## Jobs that must survive a restart
+
+- **Review a supplied contract** (`review-delivery`). From the request alone,
+  list the durable facts after acceptance, after the receiver acts and after
+  acknowledgement. If the reply is lost, what distinguishes a completed job
+  from an unstarted one? Flag missing guarantees. Never assume a provider
+  recognizes a repeated key.
+- **Trace the implementation** (`trace-job`). Read the relevant code and tests.
+  Follow one operation ID from acceptance through retries. Find the actual
+  commit points, the worker's claim check and the receiver's duplicate check.
+- **Design a regression** (`test-redelivery`). Using that trace, write an
+  isolated test that loses a reply after the effect commits. Reclaim the job,
+  repeat delivery and check the effect count, result and stale worker.
+- **Change the handoff** (`change-worker`). After tracing code and tests,
+  edit the failing boundary. Preserve the operation ID across attempts.
+  A new lease or worker must not create another operation.
+- **Verify recovery** (`verify-redelivery`). Read the implementation and
+  tests. Run only the authorized isolated checks. Inspect committed state
+  from a fresh connection after failure and recovery. Report any untested
+  handoff, especially one that crosses services.
+
+Use [durable job boundaries](references/durable-jobs.md) for the failure
+matrix and a receiver example. A queue acknowledgement alone cannot tell
+you whether a remote service applied the change.
+
+## Other server boundaries
 
 **Authentication:** parse the scheme separately from the credential. Scheme names
 are case insensitive. Use the existing verifier and validate its configured
@@ -49,10 +73,6 @@ identity cardinality and state retention. A local map is not a distributed
 limiter. An in-memory queue that logs and drops failures is not durable delivery:
 define acknowledgements, retry/dead-letter handling, shutdown and idempotency
 before using it for critical work. Preserve the project's supported OS.
-For jobs that must survive process exits, use the application's durable queue
-and prove the request-to-job handoff. Read
-[Durable job boundaries](references/durable-jobs.md) when changing delivery,
-worker ownership, or an effect that can be retried.
 
 **Logs:** reserve severity, message and timestamp fields. Keep approved context
 separate from those fields, and apply explicit redaction/allowlisting and size

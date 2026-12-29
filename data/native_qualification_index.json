@@ -258,7 +258,6 @@
         "sha256": "5fca06354c9c58641dd8b18314e83d6b3917787c8e1afbc4b8a87c0fa7ececfb"
       },
       "sources": [
-        "included/improved/skills/backend-patterns-current/references/durable-jobs.md",
         "tests/test_backend_component_inputs.py"
       ]
     },
@@ -3664,7 +3663,6 @@
         "included/agent-ready/by-category/testing-qa-benchmarking/selected-structure-reference/verification-loop-everything-claude-code/SKILL.md",
         "included/agent-ready/by-category/testing-qa-benchmarking/support-reference/qa-response/SKILL.md",
         "included/improved/skills/azure-cosmos-container/SKILL.md",
-        "included/improved/skills/backend-patterns-current/SKILL.md",
         "included/improved/skills/context-budget-current/SKILL.md",
         "included/improved/skills/cover-image-workflow-current/SKILL.md",
         "included/improved/skills/e2e-testing-current/SKILL.md",
@@ -6198,7 +6196,6 @@
         "benchmarks/component-controls/frontend/prepare.py",
         "benchmarks/component-controls/frontend/result.json",
         "benchmarks/component-controls/frontend/run_native.py",
-        "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-claude-in-chrome-troubleshooting-skills-claude-in-chrome-troubleshooting-skill-md.json",
         "included/improved/skills/frontend-patterns-current/SKILL.md",
@@ -6215,15 +6212,31 @@
       },
       "sources": [
         "artifacts/research/2026-12-18/focused-retrieval/verify.py",
-        "docs/improvement-plan.md",
-        "docs/installation.md",
-        "tests/test_installed_search.py",
         "tests/test_package_ranking.py",
         "tests/test_package_skills.py",
         "tools/_installed_search.py",
         "tools/_package_library.py"
       ]
+    },
+    {
+      "id": "backend-delivery-recovery",
+      "review": {
+        "path": "artifacts/research/2026-12-29/backend-delivery-recovery/review.json",
+        "sha256": "9a1d947ada6d9f680d68aa539aa8de006b688cfcd71048fce39b3f3a2fda336a"
+      },
+      "sources": [
+        "data/improved_skills_manifest.json",
+        "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md.json",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "included/improved/skills/backend-patterns-current/SKILL.md",
+        "included/improved/skills/backend-patterns-current/references/actions.json",
+        "included/improved/skills/backend-patterns-current/references/durable-jobs.md",
+        "included/improved/skills/backend-patterns-current/references/reservations.py",
+        "tests/test_backend_reservations.py",
+        "tests/test_installed_search.py"
+      ]
     }
   ],
-  "history_sha256": "2ad39441080cb4c678c15fdc8e37b0e10e9b5e4922db708255d2553c41006824"
+  "history_sha256": "af0e97a3961a3f07cdefa48747ab18beeb7ea4e10341ca1ff2a1bb5407242402"
 }

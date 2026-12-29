@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "e320ddac15428b664b126df086c64120097e119d",
+  "source_records": [
+    {
+      "path": "data/improved_skills_manifest.json",
+      "sha256": "d7f46d8b9757b8373479a5486cdedd3355479b4dd21ec4fde05a538191912939"
+    },
+    {
+      "path": "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md.json",
+      "sha256": "ce5ae465bf39677bd785b33e61874461f206b3296aa7dea110c955788a886ef5"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "a83f8a1795851588fab9b14141a7a02c63dc7cc796c3adaa38a10324721785f1"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "420a1ec4f1ff5af196399bbb7ca2b53fc8aeee93c8f9c41651142e8263f808fa"
+    },
+    {
+      "path": "included/improved/skills/backend-patterns-current/SKILL.md",
+      "sha256": "e23837f4b237fd26ca0167ff3d8cdd0da6056c606753346ae4da8e04df93cb96"
+    },
+    {
+      "path": "included/improved/skills/backend-patterns-current/references/actions.json",
+      "sha256": "f3d23f0647feec9b4c8fa6677e630f19178ddcc7962d9919c348ac5bb756a9c7"
+    },
+    {
+      "path": "included/improved/skills/backend-patterns-current/references/durable-jobs.md",
+      "sha256": "47e677a7a00224a5a3e7c7cb4151b714552a0ec6d270423c6361c975a3f45c6a"
+    },
+    {
+      "path": "included/improved/skills/backend-patterns-current/references/reservations.py",
+      "sha256": "d2cffb19c831b173c33e6211d50a87b93a9be2cd5d6176f59db740fc831a120b"
+    },
+    {
+      "path": "tests/test_backend_reservations.py",
+      "sha256": "3a28858c7614b914eb534d66f7e29d18fb9014294596f013720a0112beb27e13"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "c4f662d852a687bf0bcd11c1723fdc4df405f070c3e80971b42f1767dfa9a4a4"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Job delivery guidance, installed procedures and a receiver with a local transaction. Separate SQLite stores simulate a worker losing its reply. No real network, broker, distributed commit, power loss or model execution.",
+  "checks": [
+    "The earlier local-effect control used one database. The new example commits a reservation and a replayable decision at the receiver. A child exits after that commit and before recording any acknowledgement in a separate queue. Replayed the same operation under a new generation and rejected stale completion. Two deliveries left three of five units available.",
+    "Checked competing deliveries over independent connections, conflicting item or quantity, account isolation, two distinct operations, replay of a decline after restocking, receipt failure rollback and five invalid quantities. All eleven controls passed. The pre-existing Node and Go evidence bindings passed unchanged. Neither runtime was requalified by this example.",
+    "Isolated changes to the caller or receiver produced six expected failures. Rotating the operation key left one unit instead of three. Also detected missing quantity checks on replay, a decline turned into acceptance, an early stock commit, an overdraft and cross-account reuse.",
+    "Verified the current direct, inline and library layouts with 130 portable guides each. Compared 512 action combinations to the previous install. The other 129 guides retained their eligibility. Verified the documented read-prompt command and ran the installed example against a disposable store.",
+    "On sixteen local diagnostic requests the new procedure appeared for four of five delivery examples. The query about a job queue with leased workers still received no suggestion. The other eleven kept their selected guide or abstention. These are development diagnostics, not independent relevance judgments.",
+    "Replayed both published training rosters from the retrieval-tradeoffs study of 26 December with strict recommendations on the previous and revised maintained libraries. The same 8192 requests were used under each permission set. Each set returned the backend guide six times on the first panel and zero times on the second. With read-prompt, one prior API suggestion disappeared. With code and test access, one API and two React suggestions disappeared. The external judgments do not apply to this catalog. Offer counts cannot establish a quality gain.",
+    "Windows Python 3.14 passed 1042 affected tests. The five skipped POSIX checks ran on Linux, where Python 3.11 and 3.14 each passed 1047. Lint, formatting and project type checks passed across tools and tests. The three changed Python files passed compilation, lint, formatting and type checks for Python 3.11 through 3.14 targeting Windows and Linux."
+  ],
+  "test_targets": [
+    "tests/test_backend_reservations.py",
+    "tests/test_backend_component_inputs.py",
+    "tests/test_backend_control_evidence.py",
+    "tests/test_installed_search.py",
+    "tests/test_improved_skills.py",
+    "tests/test_improvement_ledger.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_package_search.py",
+    "tests/test_package_library.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_skills.py",
+    "tests/test_package_activation.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_lookup.py"
+  ],
+  "prior_archive_sha256": "1d012027d6981049e1c698abec7729b14e06e98c6f28b1601579662fd980c19a",
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/",
+      "native_result_sha256": "8887994dc2a9dff15dc1bc93c15d9baa4a8dc9bb36b72c64fe60c25226cc1082"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://www.sqlite.org/lang_transaction.html",
+      "native_result_sha256": "f1841a6601d07a12843517284db59f905a1d509aeec7fea12320988e42fd532f"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.python.org/3/library/sqlite3.html",
+      "native_result_sha256": "8bbc9b04ce185fdfabcaa60b79a25b4f1370f8efdb2b47192eea7b2304421b97"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.stripe.com/api/idempotent_requests",
+      "native_result_sha256": "6b79c57c0b5808a07a0ae81934b19e7dc13b4c23986abec29c6cce77703bddcd"
+    }
+  ],
+  "external_replay": [
+    {
+      "panel": 0,
+      "actions": [
+        "read-prompt"
+      ],
+      "queries": 4096,
+      "previous": 32,
+      "current": 38,
+      "new_backend": 6,
+      "dropped": 1,
+      "new_other": 1,
+      "switches": 0,
+      "decisions_sha256": "d669a5607260df9d113a89d5a4e0244b71a53e045d2d4356ab90959510eec157"
+    },
+    {
+      "panel": 0,
+      "actions": [
+        "read-code",
+        "read-tests"
+      ],
+      "queries": 4096,
+      "previous": 143,
+      "current": 151,
+      "new_backend": 6,
+      "dropped": 3,
+      "new_other": 5,
+      "switches": 0,
+      "decisions_sha256": "f96ecb0e502c09bad6e840e164c4219eec1afbfbeb046ad8697f7d7e95e461ae"
+    },
+    {
+      "panel": 1,
+      "actions": [
+        "read-prompt"
+      ],
+      "queries": 4096,
+      "previous": 29,
+      "current": 30,
+      "new_backend": 0,
+      "dropped": 0,
+      "new_other": 1,
+      "switches": 0,
+      "decisions_sha256": "6e84443633730ee0b2f56abb68e2b5696b5fbda4c70fc2fc17e790b26fe0f43d"
+    },
+    {
+      "panel": 1,
+      "actions": [
+        "read-code",
+        "read-tests"
+      ],
+      "queries": 4096,
+      "previous": 151,
+      "current": 154,
+      "new_backend": 0,
+      "dropped": 0,
+      "new_other": 3,
+      "switches": 0,
+      "decisions_sha256": "82f039f6b3e4e95d00675e693b551744f282bf4e41e08bf5c40ac784af0962c3"
+    }
+  ]
+}

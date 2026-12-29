@@ -1,0 +1,75 @@
+{
+  "$topics": [
+    "outbox",
+    [
+      "queue",
+      "worker"
+    ],
+    [
+      "worker",
+      "lease"
+    ],
+    [
+      "worker",
+      "retries"
+    ],
+    [
+      "job",
+      "delivery"
+    ],
+    [
+      "jobs",
+      "delivery"
+    ],
+    [
+      "durable",
+      "job"
+    ],
+    [
+      "durable",
+      "jobs"
+    ],
+    [
+      "idempotency",
+      "key"
+    ],
+    [
+      "duplicate",
+      "delivery"
+    ],
+    [
+      "job",
+      "queue"
+    ],
+    [
+      "worker",
+      "reply"
+    ],
+    [
+      "worker",
+      "idempotency"
+    ]
+  ],
+  "review-delivery": [
+    "read-prompt"
+  ],
+  "trace-job": [
+    "read-code",
+    "read-tests"
+  ],
+  "test-redelivery": [
+    "read-code",
+    "read-tests",
+    "write-tests"
+  ],
+  "change-worker": [
+    "read-code",
+    "read-tests",
+    "edit-code"
+  ],
+  "verify-redelivery": [
+    "read-code",
+    "read-tests",
+    "run-tests"
+  ]
+}

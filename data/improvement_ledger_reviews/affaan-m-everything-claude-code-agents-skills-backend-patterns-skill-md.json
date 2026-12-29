@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "source_signature": {
+    "commit_sha": "c05b2d6614f62f6db0047669aa4eefb223d478f9",
+    "skill_dir_sha256": "85939026c4ae3c734607f1bbda0d6ef29c1b3305d20dda732e34f13a62626f64",
+    "skill_file_sha256": "d4d3c9c54b5bf5af3c1711fe16ef28db1538d4c272cfa0e4420da60c368fef02"
+  },
+  "base_phases_sha256": "be88670c215936ffb8633199491b145a7f55779801f12a7ce1eb542b7525731d",
+  "phases": {
+    "revision": {
+      "disposition": "Separate operation identity, claim ownership and recorded receiver outcomes. Check reply loss and duplicate delivery with independent local stores.",
+      "evidence": [
+        {
+          "path": "artifacts/research/2026-11-25/backend-durable-jobs/review.json",
+          "sha256": "5fca06354c9c58641dd8b18314e83d6b3917787c8e1afbc4b8a87c0fa7ececfb"
+        },
+        {
+          "path": "included/improved/skills/backend-patterns-current/SKILL.md",
+          "sha256": "e23837f4b237fd26ca0167ff3d8cdd0da6056c606753346ae4da8e04df93cb96"
+        },
+        {
+          "path": "included/improved/skills/backend-patterns-current/references/durable-jobs.md",
+          "sha256": "47e677a7a00224a5a3e7c7cb4151b714552a0ec6d270423c6361c975a3f45c6a"
+        },
+        {
+          "path": "included/improved/skills/backend-patterns-current/references/reservations.py",
+          "sha256": "d2cffb19c831b173c33e6211d50a87b93a9be2cd5d6176f59db740fc831a120b"
+        },
+        {
+          "path": "included/improved/skills/backend-patterns-current/references/actions.json",
+          "sha256": "f3d23f0647feec9b4c8fa6677e630f19178ddcc7962d9919c348ac5bb756a9c7"
+        },
+        {
+          "path": "tests/test_backend_reservations.py",
+          "sha256": "3a28858c7614b914eb534d66f7e29d18fb9014294596f013720a0112beb27e13"
+        }
+      ],
+      "status": "complete"
+    }
+  }
+}

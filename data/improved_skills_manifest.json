@@ -437,15 +437,17 @@
       "original_path": "included/improved/skills/backend-patterns-current/provenance/original-SKILL.md",
       "original_raw_sha256": "952e95fd7e8d0b17f13835dde8067d7dd2abd019e6e17821d5ebf913113c589e",
       "overlay_path": "included/improved/skills/backend-patterns-current",
-      "overlay_sha256": "cbec6cd6c3d7379ad6645ab716c055b085d513f5cf91e6f720473582211dbfb5",
+      "overlay_sha256": "e23837f4b237fd26ca0167ff3d8cdd0da6056c606753346ae4da8e04df93cb96",
       "package_file_sha256": {
         "LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
         "NOTICE.md": "0f026acda8a64ea97da6b95240a9210af7b06a65bfec4479959617f9348728e7",
-        "SKILL.md": "cbec6cd6c3d7379ad6645ab716c055b085d513f5cf91e6f720473582211dbfb5",
+        "SKILL.md": "e23837f4b237fd26ca0167ff3d8cdd0da6056c606753346ae4da8e04df93cb96",
         "provenance/original-SKILL.md": "952e95fd7e8d0b17f13835dde8067d7dd2abd019e6e17821d5ebf913113c589e",
         "provenance/original-agents/openai.yaml": "6a56b16e6ea055931bc38979c12279e7cd3ac7d3440bdd8fa1dc3152d003d36b",
+        "references/actions.json": "f3d23f0647feec9b4c8fa6677e630f19178ddcc7962d9919c348ac5bb756a9c7",
         "references/boundaries.ts": "5b35c0dbfcb17c26b55954ef7753da946bb09b56bc2f1b36cbaedb50c3431bb9",
-        "references/durable-jobs.md": "e1ba103d91d1b1f6823d628b0f830323a534af85279e2f3daf685740561920db"
+        "references/durable-jobs.md": "47e677a7a00224a5a3e7c7cb4151b714552a0ec6d270423c6361c975a3f45c6a",
+        "references/reservations.py": "d2cffb19c831b173c33e6211d50a87b93a9be2cd5d6176f59db740fc831a120b"
       },
       "performance_status": "unbenchmarked",
       "skill_id": "affaan-m-everything-claude-code-agents-skills-backend-patterns-skill-md",
