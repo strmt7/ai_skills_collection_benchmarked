@@ -61,7 +61,12 @@ def identities(folder: Path, records: list[dict[str, Any]]) -> set[str]:
 
 
 def audit_windows(
-    directory: Path, responses: Path, blocks: dict[str, Block], history: History
+    directory: Path,
+    responses: Path,
+    blocks: dict[str, Block],
+    history: History,
+    *,
+    include_identities: bool = False,
 ) -> tuple[dict[str, Any], dict[str, dict[int, str]]]:
     """Accept only a complete sequence of new, non-overlapping runs on the same deployment."""
     ids, runs = history.ids.copy(), history.runs.copy()
@@ -69,7 +74,7 @@ def audit_windows(
     root = checked_path(responses)
     if {entry.name for entry in root.iterdir()} != set(blocks):
         raise ValueError("Unexpected block inventory")
-    summaries = {}
+    summaries: dict[str, dict[str, Any]] = {}
     audited = {}
     for key, (plan, bodies) in blocks.items():
         folder = root / key
@@ -78,16 +83,16 @@ def audit_windows(
             raise ValueError("Repeated run or overlapping block")
         runs.add(start["run_id"])
         records = [start]
-        current = {isolation.identifier(control["id"])}
+        current = [isolation.identifier(control["id"])]
         caches: dict[str, Counter[int]] = {arm: Counter() for arm in ARMS}
         for n, raw, meta in bound_records(directory / key, folder, plan, bodies):
             completion(raw)
             response = strict_json(raw)
-            current.add(isolation.identifier(response["id"]))
+            current.append(isolation.identifier(response["id"]))
             caches[plan["schedule"][n - 1]["condition"]][isolation.cached(response)] += 1
             records.append(meta)
         digest = isolation.verify_run(folder, records)
-        if len(current) != len(records) or current & ids:
+        if len(set(current)) != len(records) or not ids.isdisjoint(current):
             raise ValueError("Reused response from another run")
         ids.update(current)
         last = end
@@ -105,5 +110,11 @@ def audit_windows(
         summaries[key] = dict(
             records_sha256=digest, readiness_cached_tokens=isolation.cached(control), cached_tokens_histogram=caches
         )
+        if include_identities:
+            # Preserve the audited order. The control and both arms share one response namespace.
+            summaries[key]["ids_sha256"] = [
+                sha256(encode(["run", start["run_id"]])),
+                *(sha256(encode(["response", value])) for value in current),
+            ]
         audited[key] = {n: row["response_sha256"] for n, row in enumerate(records) if n}
     return dict(blocks=summaries, server_reset_verified=False), audited

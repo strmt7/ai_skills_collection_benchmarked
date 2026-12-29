@@ -569,13 +569,23 @@ def test_replay_preserves_paired_outcomes_without_disclosing_messages(reasoning_
         assert measured.pop("batch_records_sha256") == args.records_sha256
         assert measured.pop("study_sha256") == args.study_sha256
         windows = []
+        identities = []
         for key in sorted(json.loads((args.directory / "study.json").read_bytes())):
             plan = json.loads((args.directory / key / "plan.json").read_bytes())
             if plan["benchmark"] == draft["benchmark"]:
                 records = [json.loads(p.read_bytes()) for p in sorted((args.responses / key).glob("*.meta.json"))]
                 windows.append(sha256(encode(records)))
+                replies = sorted((args.responses / key).glob("*.response.json"))
+                identifiers = [json.loads(p.read_bytes())["id"] for p in replies]
+                run_id = records[0]["run_id"]
+                identities.append(
+                    [sha256(encode(["run", run_id])), *(sha256(encode(["response", i])) for i in identifiers)]
+                )
+                for value in [run_id, *identifiers]:
+                    assert encode(value) not in raw
         assert measured.pop("window_records_sha256") == windows
-        assert measured.pop("records_sha256") == sha256(encode(windows))
+        assert measured.pop("window_ids_sha256") == identities
+        assert measured.pop("records_sha256") == sha256(encode([windows, identities]))
         for pair in measured["pairs"]:
             assert type(pair.pop("default")) is bool and type(pair.pop("collection")) is bool
         assert draft == measured

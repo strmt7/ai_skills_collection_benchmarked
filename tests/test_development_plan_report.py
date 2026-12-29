@@ -112,6 +112,13 @@ def _register(tmp_path: Path, suite: str, offset: int, n: int, **overrides: Any)
         return hashlib.sha256(text.encode()).hexdigest()
 
     windows = [digest(f"window-{suite}-{offset}-{i}") for i in range(0, n, 4)]
+    identities = [
+        [
+            digest(f"run-{suite}-{offset}-{i}"),
+            *(digest(f"reply-{suite}-{offset}-{i}-{j}") for j in range(1 + 2 * min(4, n - i))),
+        ]
+        for i in range(0, n, 4)
+    ]
     record: dict[str, Any] = {
         "scope": "muse_publisher_confirmation",
         "benchmark": suite,
@@ -126,7 +133,8 @@ def _register(tmp_path: Path, suite: str, offset: int, n: int, **overrides: Any)
         "study_sha256": digest(f"study-{suite}-{offset}"),
         "batch_records_sha256": digest(f"batch-{suite}-{offset}"),
         "window_records_sha256": windows,
-        "records_sha256": digest(json.dumps(windows, separators=(",", ":"))),
+        "window_ids_sha256": identities,
+        "records_sha256": digest(json.dumps([windows, identities], separators=(",", ":"))),
         "pairs": [
             {
                 "publisher_id_sha256": digest(f"id-{i}"),
@@ -328,11 +336,57 @@ def test_review_rejects_missing_or_reused_window_evidence(receipts: Path, change
         field = "study_sha256" if change == "study" else "batch_records_sha256"
         second[field] = first[field]
     if change != "reordered":
-        second["records_sha256"] = hashlib.sha256(json.dumps(windows, separators=(",", ":")).encode()).hexdigest()
+        evidence = [windows, second["window_ids_sha256"]]
+        second["records_sha256"] = hashlib.sha256(json.dumps(evidence, separators=(",", ":")).encode()).hexdigest()
     raw = json.dumps(second).encode()
     path.write_bytes(raw)
     confirmation.REVIEWS[path.name] = ("b", hashlib.sha256(raw).hexdigest())
     with pytest.raises(ValueError, match="window|fingerprint|batch"):
+        confirmation.coverage()
+
+
+@pytest.mark.parametrize(
+    "change", ["run", "control", "answer", "within", "between", "order", "partial", "extra", "type", "raw", "missing"]
+)
+def test_review_checks_individual_attempts_across_distinct_batches(receipts: Path, change: str) -> None:
+    _register(receipts, "a", 0, 5)
+    _register(receipts, "b", 5, 5)
+    prior = json.loads((receipts / "a-0.json").read_bytes())["window_ids_sha256"]
+    path = receipts / "b-5.json"
+    receipt = json.loads(path.read_bytes())
+    rows = receipt["window_ids_sha256"]
+    error = "Reused confirmation run or response ID"
+    if change == "run":
+        rows[1][0] = prior[0][0]
+    elif change == "control":
+        rows[1][2] = prior[0][1]
+    elif change == "answer":
+        rows[0][1] = prior[1][-1]
+    elif change == "within":
+        rows[0][-1] = rows[0][2]
+    elif change == "between":
+        rows[1][1] = rows[0][1]
+    else:
+        error = "window|fingerprint"
+        if change == "order":
+            rows[0][2:4] = reversed(rows[0][2:4])
+        elif change == "partial":
+            rows[-1].pop()
+        elif change == "extra":
+            rows[1].append("c" * 64)
+        elif change == "type":
+            rows[1] = "abcd"
+        elif change == "raw":
+            rows[1][0] = "unhashed"
+        else:
+            rows.pop()
+    if change != "order":
+        evidence = [receipt["window_records_sha256"], rows]
+        receipt["records_sha256"] = hashlib.sha256(json.dumps(evidence, separators=(",", ":")).encode()).hexdigest()
+    raw = json.dumps(receipt).encode()
+    path.write_bytes(raw)
+    confirmation.REVIEWS[path.name] = ("b", hashlib.sha256(raw).hexdigest())
+    with pytest.raises(ValueError, match=error):
         confirmation.coverage()
 
 

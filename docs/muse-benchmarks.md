@@ -548,12 +548,21 @@ One collection may serve several graders. Keep the two record digests distinct.
 | `study_sha256` | Same frozen request manifest for the entire collection. |
 | `batch_records_sha256` | Same as the audit's top-level `records_sha256`, including windows assigned to other graders. |
 | `window_records_sha256` | Ordered run digests for this benchmark alone. Each covers the readiness control and both arms for up to four pairs. |
-| `records_sha256` | SHA-256 of that list encoded as compact UTF-8 JSON. No suite labels or outcomes enter this digest. |
+| `window_ids_sha256` | One row per window in the same order. Each row contains fingerprints of the run ID, readiness response ID and both answers per pair in request order. |
+| `records_sha256` | SHA-256 of `[window_records_sha256, window_ids_sha256]` encoded as compact UTF-8 JSON. No suite labels or outcomes enter this digest. |
 
-Regenerate older private outcomes from the retained evidence. Never
-invent missing window digests. A reviewed window cannot count twice,
-even inside a different group of windows. One frozen collection requires
-one audit, one subject and one set of model settings.
+Reaudit older private batches and regenerate outcomes from the retained
+evidence before review. Keep raw IDs private. For independent replay, hash
+the compact UTF-8 JSON array `["run", id]` or `["response", id]` with SHA-256
+using the original string and unescaped Unicode. The readiness control uses
+the same response namespace as both arms. Never invent missing digests.
+
+The review rejects repeated windows, runs or response IDs across all
+registered reviews, even under a different grouping or benchmark. Equal
+answer text alone can be legitimate. One frozen collection requires one
+audit, one subject and one set of model settings. Inspect the original
+records for chronology across batches. Unique IDs cannot establish
+that the server cleared its cache or that review inputs are authentic.
 
 Run `python tools/report_development_plan.py --task P6 --json`.
 Each entry in `confirmation.results` reports the paired denominator,

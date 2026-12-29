@@ -131,7 +131,9 @@ preserves its original findings. Development uses one worker on `main`.
    and check all plans from the published revision. An [offline rehearsal](../artifacts/research/2026-12-29/publisher-registration/review.json)
    verified 5,662 request bodies across five benchmarks. It registered
    no studies and measured no model outcomes. Replay the native graders
-   on actual audited responses and reconcile response IDs across studies.
+   on actual audited responses. Check [individual run and response fingerprints](muse-benchmarks.md#reading-a-mixed-benchmark-batch)
+   across reviews, including readiness controls. Independently reconcile
+   private timestamps and inspect cache use across collection boundaries.
    [Reasoning replay](../artifacts/research/2026-12-29/publisher-reasoning/README.md)
    covers GSM8K and three BBH groups. [Strict instruction replay](../artifacts/research/2026-12-29/publisher-ifeval/README.md)
    covers IFEval, including detector errors. [EvalPlus controls](../artifacts/research/2026-12-29/publisher-evalplus/README.md)

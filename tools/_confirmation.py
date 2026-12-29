@@ -206,17 +206,26 @@ def check_enrollments(drafts: Mapping[str, dict[str, Any]], study_sha256: str, *
     return {"enrollments": pins, "registered": registered}
 
 
-def window_digest(windows: object, pairs: int) -> str:
+def window_digest(windows: object, identities: object, pairs: int) -> str:
     """Commit to the ordered run evidence, independent of suite names and scores."""
     if (
         not isinstance(windows, list)
         or not windows
+        or not isinstance(identities, list)
+        or len(identities) != len(windows)
         or len(windows) != (pairs + PAIRS_PER_WINDOW - 1) // PAIRS_PER_WINDOW
     ):
         raise ValueError("Incomplete confirmation window inventory")
     if len({_digest(item) for item in windows}) != len(windows):
         raise ValueError("Repeated confirmation window")
-    return sha256(encode(windows))
+    for index, row in enumerate(identities):
+        size = min(PAIRS_PER_WINDOW, pairs - index * PAIRS_PER_WINDOW)
+        # One run, one readiness response and two answers per task, even in a short last window.
+        if not isinstance(row, list) or len(row) != 2 + len(ARMS) * size:
+            raise ValueError("Incomplete confirmation window identities")
+        for item in row:
+            _digest(item)
+    return sha256(encode([windows, identities]))
 
 
 class _ReviewedRuns:
@@ -227,6 +236,7 @@ class _ReviewedRuns:
         self.freezes: dict[str, str] = {}
         self.suites: set[tuple[str, str]] = set()
         self.windows: set[str] = set()
+        self.identities: set[str] = set()
         self.records: set[str] = set()
 
     def admit(self, study: dict[str, Any]) -> None:
@@ -238,6 +248,7 @@ class _ReviewedRuns:
             "pairs",
             "records_sha256",
             "window_records_sha256",
+            "window_ids_sha256",
             "study_sha256",
             "batch_records_sha256",
         }:
@@ -256,8 +267,14 @@ class _ReviewedRuns:
         if record in self.records:
             raise ValueError("Repeated confirmation records")
         runs = study["window_records_sha256"]
-        if window_digest(runs, len(study["pairs"])) != record or self.windows.intersection(runs):
+        identities = study["window_ids_sha256"]
+        if window_digest(runs, identities, len(study["pairs"])) != record or not self.windows.isdisjoint(runs):
             raise ValueError("Changed or reused confirmation window evidence")
+        for row in identities:
+            for item in row:
+                if item in self.identities:
+                    raise ValueError("Reused confirmation run or response ID")
+                self.identities.add(item)
         self.records.add(record)
         self.windows.update(runs)
         self.suites.add(key)

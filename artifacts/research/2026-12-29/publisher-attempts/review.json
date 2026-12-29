@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "b95aa44057dff726bb3161a2c68ac0729bc1fdb0",
+  "source_records": [
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "c4f1d298cc36c215d02453605ae5fe0c7ac8d029c687123cdb222dea55cb3a5a"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "9cd13f8ca1d5c6f3eb2a3a5bcef3ac6286c14a4516fdbc0abdfce0cb0c2042ac"
+    },
+    {
+      "path": "tests/test_development_plan_report.py",
+      "sha256": "4cc605402f592fdf2078b7fc3a1a5575c967bc8b81ca2646d31d1bc6d62e4f54"
+    },
+    {
+      "path": "tests/test_muse_publisher_windows.py",
+      "sha256": "e1c5f2bbfce9d8deab63e378251bbd60a46bfad98723f1e24cb77f996d175356"
+    },
+    {
+      "path": "tools/_confirmation.py",
+      "sha256": "a3b3597ceb3836f3e74bf21d6cbb2e2ec244ba21d749764226b0c9c99e3538cd"
+    },
+    {
+      "path": "tools/_muse_windows.py",
+      "sha256": "8db0e0e7596bed687526cef1dad8e90f46d2d4c6cbd0bba08e881eaa266e4921"
+    },
+    {
+      "path": "tools/muse_publisher_windows.py",
+      "sha256": "59b60b556077f8a5095e6aa3ccaba5a11995744cdaa94883edcccdad9532254e"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Individual run and response identity checks across reviewed Muse publisher batches. Offline controls only.",
+  "checks": [
+    "Before the change the paired replay had no individual identity inventory. Replayed synthetic responses now match independent fingerprints in request order including each readiness control. Raw IDs stayed out of the replay payload.",
+    "Rebuilt the five-suite publisher schedule from the pinned inputs with no enrollment. Applied synthetic ID and window fingerprints to the actual window sizes. No responses were collected or scored.",
+    "For each target suite used a second freeze with distinct batch and window hashes. Copied one run ID, a control as an answer, an answer as a control or one answer as another answer. Recomputed the suite digest in each case. The review rejected all 20 substitutions.",
+    "Distinct IDs do not prove independent server state, timestamp separation across batches or skill effectiveness.",
+    "852 targeted tests passed on Windows Python 3.14.11 and on Linux Python 3.11 and 3.14.11 separately. Ruff and full mypy passed. Compiled changed Python files and checked types for Linux and Windows on Python 3.11 through 3.14."
+  ],
+  "rehearsal": {
+    "selected": {
+      "bbh": 549,
+      "gsm8k": 1315,
+      "humaneval": 127,
+      "mbpp": 341,
+      "ifeval": 499
+    },
+    "blocks": 710,
+    "requests": 5662,
+    "pairs": 2831,
+    "proposals": 5,
+    "registered": 0,
+    "model_invocations": 0,
+    "pyarrow": "27.0.0",
+    "synthetic_fingerprints": 7082,
+    "rejected_reuse_by_target": {
+      "mbpp": 4,
+      "bbh": 4,
+      "gsm8k": 4,
+      "humaneval": 4,
+      "ifeval": 4
+    }
+  },
+  "test_targets": [
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_bigcodebench.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_transfer.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_check_swe_gate.py",
+    "tests/test_swe_task_overlap.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_documentation_contracts.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.python.org/3/builtins/stdtypes.html",
+      "native_result_sha256": "5279c734fa41b7b615cb1bb58501d74ba7e508ec6f5d925262d3e01555f935df"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.python.org/3/library/datetime.html",
+      "native_result_sha256": "3d15a6300ed7c88a45dcf853920ddd49aab329c06b6d55aa327a2c013492fdbe"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://docs.python.org/3/library/hashlib.html",
+      "native_result_sha256": "cd7b8712caaa2d4c13b5b2df10f7f7f220634a6575d3ef18d448c40d787a280f"
+    }
+  ]
+}

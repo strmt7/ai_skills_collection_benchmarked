@@ -215,7 +215,7 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
         if args.enrollment:
             report.update(registration)
         return report
-    result, audited = audit_windows(directory, args.responses, blocks, history)
+    result, audited = audit_windows(directory, args.responses, blocks, history, include_identities=True)
     report["records_sha256"] = sha256(encode(result["blocks"]))
     if not (scoring or capture):
         return report
@@ -240,14 +240,15 @@ def execute(args: argparse.Namespace) -> dict[str, Any]:
         return report
     # The complete audit is shared. Each reviewed study must own disjoint runs.
     for family, study in outcomes.items():
-        runs = [
-            result["blocks"][key]["records_sha256"] for key, (plan, _) in blocks.items() if plan["benchmark"] == family
-        ]
+        windows = [result["blocks"][key] for key, (plan, _) in blocks.items() if plan["benchmark"] == family]
+        runs = [window["records_sha256"] for window in windows]
+        identities = [window["ids_sha256"] for window in windows]
         study.update(
             study_sha256=args.study_sha256,
             batch_records_sha256=expected,
             window_records_sha256=runs,
-            records_sha256=window_digest(runs, len(study["pairs"])),
+            window_ids_sha256=identities,
+            records_sha256=window_digest(runs, identities, len(study["pairs"])),
         )
     payload = encode(dict(scope=scope, study_sha256=args.study_sha256, records_sha256=expected, studies=outcomes))
     if output is not None:

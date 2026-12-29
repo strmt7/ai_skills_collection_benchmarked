@@ -9669,6 +9669,7 @@
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_muse_publisher_windows.py",
+        "tools/_muse_windows.py",
         "tools/draw_muse_sample.py",
         "tools/muse_publisher_windows.py"
       ]
@@ -9842,6 +9843,20 @@
       },
       "superseded_sources": [
         "docs/improvement-plan.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/publisher-registration/review.json",
+        "sha256": "3a34eb65d3d5223a8e96980272adb12d2facdb8e3ca8764c61806313448b8625"
+      },
+      "superseded_sources": [
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md",
+        "tests/test_development_plan_report.py",
+        "tests/test_muse_publisher_windows.py",
+        "tools/_confirmation.py",
+        "tools/muse_publisher_windows.py"
       ]
     }
   ]
