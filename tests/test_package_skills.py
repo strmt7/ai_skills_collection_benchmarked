@@ -1840,6 +1840,14 @@ def test_action_search_in_verified_installation(published_source, tmp_path, manu
         )
 
     assert query("--id", ENTRY["id"])["matches"]
+    assert "--requirements" in guide
+    inspected = query("--id", ENTRY["id"], "--requirements", "--can", "read-code")
+    assert inspected["matches"][0]["requirements"] == {
+        "manual_only": manual,
+        "topics": [],
+        "required_actions": {"check": ["read-code", "run-tests"]},
+        "missing_actions": {"check": ["run-tests"]},
+    }
     assert query("--task", "maintained")["matches"]
     limited = query("--task", "maintained", "--can", "read-code")
     assert not limited["matches"]
@@ -1872,6 +1880,7 @@ def test_action_search_in_verified_installation(published_source, tmp_path, manu
         (library_layout._GROUPS_SEARCH, library_layout.RECOMMEND_INSTRUCTIONS, "--also"),
         (library_layout._BATCH_SEARCH, library_layout.BATCH_INSTRUCTIONS, "unavailable_reason"),
         (library_layout._REASONS_SEARCH, library_layout.BATCH_INSTRUCTIONS, "--can read-prompt"),
+        (library_layout._PROMPT_SEARCH, library_layout.BATCH_INSTRUCTIONS, "--requirements"),
     ],
 )
 def test_previous_library_retains_its_search_instructions(

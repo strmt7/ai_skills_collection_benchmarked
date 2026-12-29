@@ -5810,14 +5810,10 @@
         "sha256": "a6f14d0895bd83d749a16bbfb57b4423c8a8ba2a9f6b3f8d581a5de1442375e0"
       },
       "sources": [
-        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "artifacts/research/2026-12-28/prompt-procedure/README.md",
         "docs/skill-effectiveness.md",
         "included/improved/skills/python-ordered-work/SKILL.md",
-        "included/improved/skills/python-ordered-work/references/actions.json",
-        "tests/test_package_ranking.py",
-        "tools/_installed_search.py",
-        "tools/_package_library.py"
+        "included/improved/skills/python-ordered-work/references/actions.json"
       ]
     },
     {
@@ -6084,16 +6080,6 @@
       ]
     },
     {
-      "id": "package-fixture-maintenance",
-      "review": {
-        "path": "artifacts/research/2026-12-29/package-fixture-maintenance/review.json",
-        "sha256": "255db98c24676baefc5702ef8d792d2f27c8e5ab77c62191fe24031efd755c8a"
-      },
-      "sources": [
-        "tests/test_package_skills.py"
-      ]
-    },
-    {
       "id": "publisher-windows",
       "review": {
         "path": "artifacts/research/2026-12-29/publisher-windows/review.json",
@@ -6168,7 +6154,6 @@
         "artifacts/research/2026-12-29/publisher-bigcodebench/withhold.json",
         "artifacts/research/2026-12-29/publisher-windows/README.md",
         "docs/development-status.md",
-        "docs/improvement-plan.md",
         "tests/test_draw_muse_sample.py",
         "tools/_publisher_bigcodebench.py",
         "tools/draw_muse_sample.py"
@@ -6216,14 +6201,29 @@
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/affaan-m-everything-claude-code-agents-skills-frontend-patterns-skill-md.json",
         "data/improvement_ledger_reviews/trailofbits-skills-plugins-claude-in-chrome-troubleshooting-skills-claude-in-chrome-troubleshooting-skill-md.json",
-        "docs/installation.md",
         "included/improved/skills/frontend-patterns-current/SKILL.md",
         "included/improved/skills/frontend-patterns-current/references/actions.json",
         "included/improved/skills/frontend-patterns-current/references/request.ts",
-        "tests/test_frontend_control_evidence.py",
-        "tests/test_installed_search.py"
+        "tests/test_frontend_control_evidence.py"
+      ]
+    },
+    {
+      "id": "installed-procedure-requirements",
+      "review": {
+        "path": "artifacts/research/2026-12-29/installed-procedure-requirements/review.json",
+        "sha256": "36d0cbacc826f21f3f2c21bcd7ea821059c99ae71dc5be86396541f342776953"
+      },
+      "sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+        "docs/improvement-plan.md",
+        "docs/installation.md",
+        "tests/test_installed_search.py",
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     }
   ],
-  "history_sha256": "2e952b8adb5124c6858e06ca181d25648e81e2bfdab3f8efbc2d2c9bd906bec8"
+  "history_sha256": "2ad39441080cb4c678c15fdc8e37b0e10e9b5e4922db708255d2553c41006824"
 }

@@ -28,19 +28,28 @@ preserves its original findings. Development uses one worker on `main`.
    base tests missed. Extraction changed no pass decisions.
    The [revised comparison](../artifacts/research/2026-12-28/revised-python-results/README.md)
    used 24 new tasks. Three guided wins held across orders, but the
-   library recommended nothing. Keep those prompts out of further
-   selection and tuning. The [procedure review](../artifacts/research/2026-12-28/procedure-references/observations.json)
+   library recommended nothing. The [frozen lookup results](../artifacts/research/2026-12-28/revised-python-controller/review.json)
+   show that 14 winners lacked declarations and ten needed more than
+   `read-prompt`. The Python guide appeared in the unfiltered top five
+   twice. Filtering first returned it on all 24 requests because it was
+   the only eligible guide. Eligibility alone cannot establish relevance.
+   Keep those prompts out of further selection and tuning. The [procedure review](../artifacts/research/2026-12-28/procedure-references/observations.json)
    found declarations in 15 of 130 installed guides. All 38 procedure
    IDs now appear in their instructions. The filter matched the declared
    requirements across all 512 action combinations. This checks the
    filter, not whether the required actions are sufficient in practice.
+   For an explicitly chosen guide, [inspect its requirements](installation.md#choose-a-procedure-before-acting)
+   with `--id ID --requirements`. Record the available actions separately
+   from the guide's declared needs. Never count that inspection as a
+   recommendation, delivery or successful task.
    Test each procedure with its minimum access, then remove one action
    at a time. Check what the agent actually does and where it stops.
    The [next review](../artifacts/research/2026-12-28/prompt-review/observations.json)
    added clarification and API contract comparison for text-only tasks.
    The support reply guide still requires explicit selection. After
-   [separating Next.js review from execution](../artifacts/research/2026-12-29/turbopack-cache/observations.json),
-   111 of 130 installed guides still lack declarations. Review their actual
+   [separating Next.js review from execution](../artifacts/research/2026-12-29/turbopack-cache/observations.json)
+   and [reviewing React refresh ownership](../artifacts/research/2026-12-29/react-refresh-ownership/review.json),
+   110 of 130 installed guides still lack declarations. Review their actual
    input requirements before proposing any more. Keep text reviews
    separate from checks against running software.
    The [SkillRet overlap](../artifacts/research/2026-12-28/skillret-transfer/README.md)

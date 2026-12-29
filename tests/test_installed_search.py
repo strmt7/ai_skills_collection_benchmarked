@@ -418,6 +418,95 @@ def test_api_review_does_not_infer_execution_or_project_access(tmp_path, library
         assert allowed.get("example-alpha", []) == expected
 
 
+def test_requirements_show_one_guide_without_ranking_or_reading_other_files(tmp_path, library, monkeypatch, capsys):
+    declare_actions(
+        tmp_path,
+        library,
+        "alpha",
+        {
+            "$topics": [["config", "python"], "argparse"],
+            "inspect": ["read-code"],
+            "change": ["read-tests", "read-code", "edit-code"],
+        },
+    )
+    declare_actions(tmp_path, library, "beta", {}).unlink()
+    save(tmp_path, library)
+    monkeypatch.setattr(lookup, "__file__", str(tmp_path / "library/find/__main__.py"))
+    paths = []
+    read = lookup._read
+
+    def track(root, name, budget):
+        paths.append(name)
+        return read(root, name, budget)
+
+    monkeypatch.setattr(lookup, "_read", track)
+    assert lookup.main(["--id", "example-alpha", "--requirements", "--can", "read-code", "--details"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert paths == [
+        "package-manifest.json",
+        "library/skills/alpha/SKILL.md",
+        "included/improved/skills/alpha/references/actions.json",
+    ]
+    (match,) = data["matches"]
+    assert match["id"] == "example-alpha" and "procedures" not in match
+    assert "decision" not in data and "availability" not in data and not data["more"]
+    assert match["requirements"] == {
+        "manual_only": False,
+        "topics": [["argparse"], ["config", "python"]],
+        "required_actions": {"inspect": ["read-code"], "change": ["read-tests", "read-code", "edit-code"]},
+        "missing_actions": {"inspect": [], "change": ["read-tests", "edit-code"]},
+    }
+
+
+@pytest.mark.parametrize("declared", [False, True])
+def test_requirements_never_convert_manual_selection_into_a_recommendation(tmp_path, library, declared):
+    path = library["skills"][0]["entrypoint"]
+    install_record(tmp_path, library, path, b"---\ndisable-model-invocation: true\n---\n")
+    rules = {"inspect": ["read-prompt"]} if declared else {}
+    if declared:
+        declare_actions(tmp_path, library, "alpha", rules)
+    save(tmp_path, library)
+    result = lookup.search(tmp_path, "example-alpha", exact=True, limit=1, requirements=True)
+    (match,) = result["matches"]
+    assert match["requirements"] == {"manual_only": True, "topics": [], "required_actions": rules}
+    assert "procedures" not in match
+    result = lookup.search(tmp_path, "example-alpha", exact=True, limit=1, requirements=True, can=["read-prompt"])
+    assert result["matches"][0]["requirements"]["manual_only"]
+    page = lookup.search(tmp_path, "alpha", exact=False, limit=1, recommend=True, can=["read-prompt"])
+    assert page["decision"] == "unavailable" and not page["matches"]
+
+
+def test_requirements_validate_only_requested_declaration_and_wrapper(tmp_path, library):
+    path = declare_actions(tmp_path, library, "alpha", {"inspect": ["unknown"]})
+    save(tmp_path, library)
+
+    def inspect(key="example-alpha"):
+        return lookup.search(tmp_path, key, exact=True, limit=1, requirements=True)
+
+    assert inspect("alpha") == {"matches": [], "more": False}
+    assert inspect("example-beta")["matches"][0]["requirements"]["required_actions"] == {}
+    with pytest.raises(ValueError, match="required actions"):
+        inspect()
+    path.write_bytes(b'{"inspect":["read-code"]}')
+    with pytest.raises(ValueError, match="digest mismatch"):
+        inspect()
+    (tmp_path / library["skills"][1]["entrypoint"]).write_bytes(b"modified")
+    with pytest.raises(ValueError, match="digest mismatch"):
+        inspect("example-beta")
+    library["variant"] = "original"
+    save(tmp_path, library)
+    with pytest.raises(ValueError, match="maintained"):
+        inspect("absent")
+
+
+def test_requirements_reject_invalid_combinations_before_io():
+    with pytest.raises(ValueError, match="--id"):
+        lookup.search(Path(), "alpha", exact=False, limit=1, requirements=True)
+    for actions in ([], ["unknown-action"]):
+        with pytest.raises(ValueError, match="--can"):
+            lookup.search(Path(), "alpha", exact=True, limit=1, requirements=True, can=actions)
+
+
 def test_supplied_contract_is_independent_of_repository_actions(tmp_path, library):
     root = Path(__file__).resolve().parents[1] / "included/improved/skills/python-ordered-work"
     declaration = json.loads((root / "references/actions.json").read_bytes())

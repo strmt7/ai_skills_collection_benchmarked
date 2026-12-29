@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "041ea7d443058d6a9f900764b8d87f3f5c386364",
+  "source_records": [
+    {
+      "path": "artifacts/research/2026-12-18/focused-retrieval/verify.py",
+      "sha256": "7c8032f818d338e873940d68e8da99d873a37a32f0945a2ea2af7eb29cd3718e"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "9e5816d57d8480a2d44b3675775bd4314f9919d5cb02f283973cc1978d04be40"
+    },
+    {
+      "path": "docs/installation.md",
+      "sha256": "73b3d0e77b413d9c877953a6e7e836f2872b3bd0a0e07545080d1bbb50d9fe60"
+    },
+    {
+      "path": "tests/test_installed_search.py",
+      "sha256": "a02520d487f91d2dfbd17a4df815c6d39a8348dd09a641b47e7d18757b62b1b6"
+    },
+    {
+      "path": "tests/test_package_ranking.py",
+      "sha256": "e30dcaaf0077917441e262c62d5fa58a872111bcf1e436b699304f79e56a268c"
+    },
+    {
+      "path": "tests/test_package_skills.py",
+      "sha256": "f121dda65371bcc0d801de3b294a8f727bef1d4ae09266b56d8afcbfd3ee48ed"
+    },
+    {
+      "path": "tools/_installed_search.py",
+      "sha256": "d5abe9eb0a87814075d46d2d889ed7691ecfbe6bc93bb1c0981e3d6f8e508e40"
+    },
+    {
+      "path": "tools/_package_library.py",
+      "sha256": "5c14c953532738bf44816cca2ae837a55d74bd013525d61250e97b80a043772f"
+    }
+  ],
+  "model_invocations": 0,
+  "artifacts": {},
+  "scope": "Exact-ID inspection of declared requirements in the installed maintained library. No automatic selection change, model evaluation or judgment of relevance.",
+  "checks": [
+    "Verified the previous revision's archive by rebuilding its manifest and checking the extracted files. Confirmed that the previous router retains its own help. Exercised the new launcher in a path containing spaces and non-ASCII text. The revised router uses 896 bytes within the 900-byte limit. Both original and maintained ZIP fixtures preserve explicit user selection and filtering warnings.",
+    "Invoked the candidate command separately for all 130 installed IDs. Compared all 49 procedures in 20 guides with source declarations. The other 110 had no declarations. Checked the manual-only flag against every wrapper, independently of declarations. Compared missing actions and eligibility for all 512 action subsets. Inspected the documented Python example with read-prompt alone. Only reason-from-spec had no missing actions.",
+    "Checked that inspection reads only the manifest, selected wrapper and selected declaration when present. Tested bad declarations, digest drift, unknown IDs, omitted actions, invalid options and manual-only guides. Missing requirements are metadata and never an authorization.",
+    "Replayed both historical SkillRet training panels against 10,123 guides before admitting the launcher digest in the historical verifier. All 8,192 rows reproduced the recorded top-ten outcome file byte for byte. Verified the pinned metrics separately. These outcomes do not establish relevance on the maintained collection.",
+    "Windows Python 3.14 passed 998 affected tests. The five skipped POSIX checks ran on Linux, where Python 3.11 and 3.14 each passed 1003. Lint, formatting and project type checks passed across tools and tests. Compiled the five edited project Python files and checked their types for Python 3.11 through 3.14 targeting Windows and Linux."
+  ],
+  "test_targets": [
+    "tests/test_installed_search.py",
+    "tests/test_improved_skills.py",
+    "tests/test_improvement_ledger.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_package_search.py",
+    "tests/test_package_library.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_skills.py",
+    "tests/test_package_activation.py",
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_lookup.py"
+  ],
+  "prior_archive_sha256": "4013842bd33690d2e1594bccc5cd595434c4a4ac3a8d669eba04f88d5d1551d9",
+  "focused_replay_sha256": "2538ad393715673c7719aef0b46eb74f898b696d079153b8991aa0999759c1cd"
+}

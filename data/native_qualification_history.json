@@ -9433,12 +9433,16 @@
         "sha256": "a6f14d0895bd83d749a16bbfb57b4423c8a8ba2a9f6b3f8d581a5de1442375e0"
       },
       "superseded_sources": [
+        "artifacts/research/2026-12-18/focused-retrieval/verify.py",
         "data/improved_skills_manifest.json",
         "data/improvement_ledger_reviews/zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md.json",
         "docs/development-status.md",
         "docs/installation.md",
         "tests/test_installed_search.py",
-        "tests/test_package_skills.py"
+        "tests/test_package_ranking.py",
+        "tests/test_package_skills.py",
+        "tools/_installed_search.py",
+        "tools/_package_library.py"
       ]
     },
     {
@@ -9700,9 +9704,29 @@
         "sha256": "268129f2f45b6a229ece8c7c25885bbf80ed173d0604b9d69c643a36c170720e"
       },
       "superseded_sources": [
+        "docs/improvement-plan.md",
         "docs/muse-benchmarks.md",
         "tests/test_muse_publisher_windows.py",
         "tools/muse_publisher_windows.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/package-fixture-maintenance/review.json",
+        "sha256": "255db98c24676baefc5702ef8d792d2f27c8e5ab77c62191fe24031efd755c8a"
+      },
+      "superseded_sources": [
+        "tests/test_package_skills.py"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/react-refresh-ownership/review.json",
+        "sha256": "be3171ea227e6282a3314b3e718e381d9b53aa5e11ce56fed0102861e52f109c"
+      },
+      "superseded_sources": [
+        "docs/installation.md",
+        "tests/test_installed_search.py"
       ]
     }
   ]

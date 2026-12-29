@@ -42,7 +42,7 @@ _PHRASE_RANKER = "7d34baefae19c2e4b4822eafed2ee803d586ed3d9cad41a1b019130caff524
 SEARCH_FILES = {
     "tools/_installed_search.py": (
         "library/find/__main__.py",
-        "69e6b26ce367e3d55c5b8f3c02cd91632d9a69e619ca33884e09f8afa8c88dea",
+        "d5abe9eb0a87814075d46d2d889ed7691ecfbe6bc93bb1c0981e3d6f8e508e40",
     ),
     "tools/_package_ranking.py": ("library/find/_package_ranking.py", _PHRASE_RANKER),
 }
@@ -53,6 +53,7 @@ def _phrase_build(launcher: str) -> dict[str, str]:
     return {"library/find/__main__.py": launcher, "library/find/_package_ranking.py": _PHRASE_RANKER}
 
 
+_PROMPT_SEARCH = _phrase_build("69e6b26ce367e3d55c5b8f3c02cd91632d9a69e619ca33884e09f8afa8c88dea")
 _REASONS_SEARCH = _phrase_build("befae2dcca3d426d600b20aedaf144490ddeaf0200063b877f012d4314045778")
 _BATCH_SEARCH = _phrase_build("d315d0b3bf5b6bc600e60ab3b3c56a5e16935591d457ff13d72bf59ed070181d")
 _GROUPS_SEARCH = _phrase_build("7e0f299c3411277804b044b8b8d27472d854377e4b1e30ab2ea663aafa701174")
@@ -102,10 +103,12 @@ class SearchVersion(Enum):
     BATCH = "batch"
     REASONS = "reasons"
     PROMPT = "prompt"
+    REQUIREMENTS = "requirements"
 
 
 # Each historical pair reconstructs its own help even after new flags ship.
 _PREVIOUS_BUILDS = (
+    (_PROMPT_SEARCH, SearchVersion.PROMPT),
     (_REASONS_SEARCH, SearchVersion.REASONS),
     (_BATCH_SEARCH, SearchVersion.BATCH),
     (_GROUPS_SEARCH, SearchVersion.GROUPS),
@@ -134,7 +137,7 @@ def verify_search_program(files: dict[str, Any]) -> SearchVersion:
             raise ValueError(f"Package library search program differs: {path}")
         observed[path] = record.get("sha256")
     if observed == current:
-        return SearchVersion.PROMPT
+        return SearchVersion.REQUIREMENTS
     for build, version in _PREVIOUS_BUILDS:
         if observed == build:
             return version
@@ -448,6 +451,16 @@ This action covers reasoning from the request alone. It implies no project
 access, file changes or execution. Inspect the suggested procedure before use.
 """
 
+REQUIREMENTS_HELP = """
+For a known maintained guide, run `--id ID --requirements`. Inspect
+`required_actions` per procedure. An empty object means no declaration.
+Each group in `topics` lists words needed together for automatic selection.
+If groups exist, one must match. Repeat `--can` to see `missing_actions` per
+procedure. An empty list means the supplied actions cover that procedure.
+This is inspection only. Check fit and permissions separately. A guide
+marked `manual_only` still requires an explicit user request.
+"""
+
 REASONS_HELP = """
 With `--recommend --explain`, an unavailable result includes
 `unavailable_reason` for the top guide. It has no procedure declaration
@@ -499,6 +512,29 @@ Check [limits](../../../docs/benchmark-results.md). Honor
 Skip unrelated guides. Verify results.
 """
 
+REQUIREMENTS_INSTRUCTIONS = """---
+name: skill-library
+description: Find skills by task, name or ID.
+---
+
+[Agent tools](../../../docs/agent-tools.md) are optional.
+Open `../../../library/skills/<name>/SKILL.md`, browse the [index](../../../library/index.md)
+or run from [root](../../../README.md):
+
+`python -I -B library/find --task "task"` or `--id ID`.
+Use `--also` up to 7 times with the same access.
+Use `--details` for IDs, `--offset 3` for more, `--explain` for overlap,
+`--distinct` for copies or `--varied` for mixed goals.
+Start with unfiltered results. With `--focused`, a nonempty filtered list can omit matches.
+
+If maintained, repeat `--can` per action. Use `--recommend` to skip substitutes
+or `--id ID --requirements` to check gaps.
+
+Check [limits](../../../docs/benchmark-results.md). Honor
+`disable-model-invocation: true` unless the user explicitly requests that skill.
+Skip unrelated guides. Verify results.
+"""
+
 RECOMMEND_INSTRUCTIONS = """---
 name: skill-library
 description: Find installed skills by task, name or ID.
@@ -541,6 +577,7 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
     varied = overlap + FOCUSED_HELP + PAGING_HELP + VARIED_HELP
     recommend = varied + ACTIONS_HELP + RECOMMEND_HELP
     groups = recommend + GROUP_HELP
+    prompt = groups + BATCH_HELP + REASONS_HELP + PROMPT_HELP
     return {
         SearchVersion.PREVIEW: LOOKUP_HELP,
         SearchVersion.DETAILS: details,
@@ -554,7 +591,8 @@ def search_help(search: SearchVersion, legacy: LegacyRouter | None) -> str:
         SearchVersion.GROUPS: groups,
         SearchVersion.BATCH: groups + BATCH_HELP,
         SearchVersion.REASONS: groups + BATCH_HELP + REASONS_HELP,
-        SearchVersion.PROMPT: groups + BATCH_HELP + REASONS_HELP + PROMPT_HELP,
+        SearchVersion.PROMPT: prompt,
+        SearchVersion.REQUIREMENTS: prompt + REQUIREMENTS_HELP,
     }[search]
 
 
@@ -582,7 +620,7 @@ def directory(
     skills: list[dict[str, Any]],
     *,
     version: int = ROUTING_VERSION,
-    search: SearchVersion = SearchVersion.PROMPT,
+    search: SearchVersion = SearchVersion.REQUIREMENTS,
     legacy: LegacyRouter | None = None,
 ) -> dict[str, bytes]:
     """Render a stable index and bounded pages from validated package entrypoints."""
@@ -641,6 +679,7 @@ def directory(
             SearchVersion.BATCH: BATCH_INSTRUCTIONS,
             SearchVersion.REASONS: BATCH_INSTRUCTIONS,
             SearchVersion.PROMPT: BATCH_INSTRUCTIONS,
+            SearchVersion.REQUIREMENTS: REQUIREMENTS_INSTRUCTIONS,
         }[search]
         files[ROUTER] = (_V2_INSTRUCTIONS if version == 2 else instructions).encode()
         files.update(_name_index(pages))

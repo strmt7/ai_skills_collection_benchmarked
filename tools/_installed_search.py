@@ -298,6 +298,36 @@ def _exclusion_counts(excluded: dict[str, str]) -> dict[str, int]:
     return {reason: counts[reason] for reason in ("undeclared", "missing_actions", "manual_only")}
 
 
+def _declaration(root: Path, manifest: dict[str, Any], row: dict[str, str]) -> tuple[dict[str, list[str]], _Topics]:
+    source = instruction_paths(manifest, row)[0]
+    path = source.removesuffix("SKILL.md") + "references/actions.json"
+    if path not in manifest["files"]:
+        return {}, set()
+    return _rules(_checked(root, manifest, path, MAX_ACTIONS_FILE))
+
+
+def _manual_only(wrapper: bytes) -> bool:
+    # Maintained library wrappers use a single canonical frontmatter flag.
+    return b"\ndisable-model-invocation: true\n" in wrapper
+
+
+def _requirements(
+    root: Path, manifest: dict[str, Any], row: dict[str, str], wrapper: bytes, available: set[str] | None
+) -> dict[str, Any]:
+    """Describe the selected guide without suggesting it or assuming permissions."""
+    options, topics = _declaration(root, manifest, row)
+    result: dict[str, Any] = {
+        "manual_only": _manual_only(wrapper),
+        "required_actions": options,
+        "topics": sorted(sorted(group) for group in topics),
+    }
+    if available is not None:
+        result["missing_actions"] = {
+            label: [action for action in required if action not in available] for label, required in options.items()
+        }
+    return result
+
+
 def _availability(
     root: Path, manifest: dict[str, Any], rows: dict[str, dict[str, str]], available: set[str]
 ) -> tuple[dict[str, list[str]], dict[str, str], dict[str, _Topics]]:
@@ -308,16 +338,13 @@ def _availability(
     allowed: dict[str, list[str]] = {}
     excluded: dict[str, str] = {}
     for key, row in rows.items():
-        source = instruction_paths(manifest, row)[0]
-        path = source.removesuffix("SKILL.md") + "references/actions.json"
-        if path not in manifest["files"]:
+        options, terms = _declaration(root, manifest, row)
+        if not options:
             excluded[key] = "undeclared"
             continue
-        options, terms = _rules(_checked(root, manifest, path, MAX_ACTIONS_FILE))
         wrapper = _checked(root, manifest, row["entrypoint"], MAX_INSTRUCTIONS)
         check_compatibility(wrapper, row, original=False)
-        # Maintained library wrappers use a single canonical frontmatter flag.
-        if b"\ndisable-model-invocation: true\n" in wrapper:
+        if _manual_only(wrapper):
             excluded[key] = "manual_only"
             continue
         usable = sorted(label for label, required in options.items() if available.issuperset(required))
@@ -355,14 +382,17 @@ def search(
     distinct: bool = False,
     can: Iterable[str] | None = None,
     recommend: bool = False,
+    requirements: bool = False,
     also: tuple[str, ...] = (),
 ) -> dict[str, Any]:
     """Verify one library and return a page per query. Exact IDs never fall back to ranking."""
     available = None if can is None else set(can)
     if recommend and (exact or not available or offset is not None or varied or focused or distinct or limit != 1):
         raise ValueError("--recommend requires --task, --can and a single result without paging or other filters")
-    if available is not None and (exact or not available or not available <= ACTIONS):
-        raise ValueError("--can requires --task and known actions")
+    if requirements and not exact:
+        raise ValueError("--requirements requires --id")
+    if available is not None and ((exact and not requirements) or not available or not available <= ACTIONS):
+        raise ValueError("--can requires known actions with --task or --id --requirements")
     if offset is not None and (exact or offset < 0):
         raise ValueError("--offset requires --task and a nonnegative count")
     if exact and varied:
@@ -390,12 +420,14 @@ def search(
         or not isinstance(manifest.get("files"), dict)
     ):
         raise ValueError("Expected a version 3 library directory")
+    if requirements and manifest["variant"] != "maintained":
+        raise ValueError("--requirements requires a maintained library")
     rows = entries(manifest)
     availability: dict[str, int] | None = None
     usable: dict[str, list[str]] = {}
     excluded: dict[str, str] = {}
     topics: dict[str, _Topics] = {}
-    if available is not None:
+    if available is not None and not exact:
         usable, excluded, topics = _availability(root, manifest, rows, available)
         if not recommend:
             rows = {key: rows[key] for key in usable}
@@ -441,13 +473,15 @@ def search(
         matches = []
         for key in keys[start:end]:
             row = rows[key]
+            scope = {"id": key, "description": row["search_description"]} if details else {"preview": row["preview"]}
+            match: dict[str, Any] = {"entrypoint": row["entrypoint"], **scope}
             if key not in checked:
                 wrapper = _checked(root, manifest, row["entrypoint"], MAX_INSTRUCTIONS)
                 check_compatibility(wrapper, row, original=manifest["variant"] == "original")
+                if requirements:
+                    match["requirements"] = _requirements(root, manifest, row, wrapper, available)
                 checked.add(key)
-            scope = {"id": key, "description": row["search_description"]} if details else {"preview": row["preview"]}
-            match: dict[str, Any] = {"entrypoint": row["entrypoint"], **scope}
-            if available is not None:
+            if availability is not None:
                 match["procedures"] = usable[key].copy()
             if "compatibility" in row:
                 match["compatibility"] = row["compatibility"]
@@ -470,13 +504,18 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--task", help="Short task description to rank against installed instructions")
     mode.add_argument("--id", help="Exact catalog ID")
     parser.add_argument(
+        "--requirements",
+        action="store_true",
+        help="Inspect a maintained --id and report any gaps against supplied --can actions",
+    )
+    parser.add_argument(
         "--also", action="append", default=[], help="Add up to seven independent tasks with the same options"
     )
     parser.add_argument(
         "--can",
         action="append",
         choices=sorted(ACTIONS),
-        help="Repeat for each available action. Limit maintained task search to declared procedures that fit.",
+        help="Repeat for each available action. Filter maintained tasks or compare with --id --requirements.",
     )
     parser.add_argument(
         "--recommend",
@@ -519,6 +558,7 @@ def main(argv: list[str] | None = None) -> int:
             also=tuple(args.also),
             limit=args.limit if args.limit is not None else (1 if args.recommend else 3),
             recommend=args.recommend,
+            requirements=args.requirements,
             offset=args.offset,
             details=args.details,
             explain=args.explain,

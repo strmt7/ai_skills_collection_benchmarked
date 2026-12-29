@@ -465,8 +465,26 @@ build needs separate permission. See the [cache checks](../included/improved/ski
 The support reply guide requires explicit user selection,
 even when the draft is available. See the [installation checks](../artifacts/research/2026-12-28/prompt-review/observations.json).
 
-Older installations may lack this action. Check `library/find --help`
-and browse the installed descriptions if necessary.
+If you already know the guide, check its declared requirements directly.
+Use the catalog ID from `--details`. For example, in a maintained library
+that includes the Python guide, run
+
+```sh
+python -I -B library/find --id zmb-uzh-omero-docker-extended-third-party-ecc-v1-10-0-skills-python-patterns-skill-md --requirements --can read-prompt
+```
+
+Look under `matches[0].requirements`. The `required_actions` map lists
+each procedure. An empty map means the guide has no declaration. Repeat
+`--can` for the actions you actually have to get a `missing_actions` map.
+Here `reason-from-spec` has no gaps, while `trace-transformation` needs
+both `read-code` and `read-tests`. Without `--can`, the lookup makes no
+assumptions about access and omits the gap report.
+
+This checks one ID without ranking or recommending it. The `topics` groups
+apply to automatic suggestions only. If present, one group must match in
+full. Always respect `manual_only` and the task's permissions even when no
+actions are missing. Older installations may lack these options. Check
+`python -I -B library/find --help` before using them.
 
 If you can change production code but must keep tests intact, try
 
