@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-29",
+  "previous_revision": "3bca35f6c4ffb204132d122f642c9eeb04105b79",
+  "source_records": [
+    {
+      "path": "README.md",
+      "sha256": "8b1261509f528f938b806c4324b78f7b6f182834f014aebed3d2ff37d62096c7"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/screened-python-results/README.md",
+      "sha256": "6b5100c3e73b7809daee97fdc2660a77f0d9d75e329152e63c8b2065c2963efe"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/screened-python-results/comparison.svg",
+      "sha256": "3f0e39e064c8cf3f038d4ee86b68ec64da4496829fc60516ea8876cda41538d6"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/screened-python-results/evidence.json",
+      "sha256": "09e0732a0fecf77655e93e0825581f61ab695ca1f38eec15bc7f0c4387c21107"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/screened-python-results/measurements.csv",
+      "sha256": "63294fe50c810e9d7ed5e81daad534fbe8a984dbea73ca8c5384c730d1cdcd48"
+    },
+    {
+      "path": "artifacts/research/2026-12-29/screened-python-results/overlap.md",
+      "sha256": "da7323913db0284cc31415cf9d1e402551b997301029f1c34cc213d31a86fb7e"
+    },
+    {
+      "path": "docs/development-status.md",
+      "sha256": "189708b281b2f1823754e1b35d6f2da29c674833e46681ce31e8bbd74f3487ce"
+    },
+    {
+      "path": "docs/improvement-plan.md",
+      "sha256": "29598d6ef1fa00c65dea40601bd2645cbe7639838efd1bf03f28c3ca4013586d"
+    },
+    {
+      "path": "docs/muse-benchmarks.md",
+      "sha256": "c3c11667aee4595849b2ee511915024c9633a624b6e20a484ddf5a46fff85552"
+    },
+    {
+      "path": "tests/test_report_muse_python_order.py",
+      "sha256": "8b4de11447567a32325ad39dfcd9fd09c3a4ec1fd18795f4c4515eb5ad1f440d"
+    },
+    {
+      "path": "tools/report_muse_python_order.py",
+      "sha256": "4e127ca3ab71892f68025f671c141088ccb94c136e91efdaaa03fe9c52372072"
+    }
+  ],
+  "model_invocations": 102,
+  "artifacts": {},
+  "scope": "Complete screened installed-guide trial, including the first 17 calls already recorded in the preparation checkpoint. Six controls, 96 task responses, 24 development tasks and zero confirmation tasks.",
+  "checks": [
+    "Verified controller, prior history, single-message requests, queue admission, deployment identity, chronology and response uniqueness. No retries. Preserved uncertainty about cache state.",
+    "Graded the entire study only after the final audit. Verified 124 closed workers. Replayed all captures and checked the original native results, CSV, both orders, both periods and every task omission independently.",
+    "Rebuilt the full installed library at the intervention source. CLI and direct lookup agreed on every complete unguided input. Checked access requirements, unfiltered ranks and eligible ranks separately.",
+    "Compared the official SRA-Bench software rows with the pinned BigCodeBench input without executing publisher code. Replayed the documented check on all 1,140 rows.",
+    "1,335 targeted tests passed separately on Windows Python 3.14.11 and Linux Python 3.11 and 3.14.11. Ruff and full mypy passed. Checked changed Python files on both platforms for Python 3.11 through 3.14."
+  ],
+  "test_targets": [
+    "tests/test_development_plan_report.py",
+    "tests/test_muse_publisher_windows.py",
+    "tests/test_draw_muse_sample.py",
+    "tests/test_report_muse_population.py",
+    "tests/test_check_muse_exposure.py",
+    "tests/test_verify_muse_inputs.py",
+    "tests/test_muse_evalplus.py",
+    "tests/test_muse_evalplus_order.py",
+    "tests/test_muse_ifeval.py",
+    "tests/test_muse_reasoning.py",
+    "tests/test_muse_bigcodebench.py",
+    "tests/test_muse_bigcodebench_windows.py",
+    "tests/test_muse_transfer.py",
+    "tests/test_muse_scorecard.py",
+    "tests/test_check_swe_gate.py",
+    "tests/test_swe_task_overlap.py",
+    "tests/test_analyze_paired_task_outcomes.py",
+    "tests/test_plan_paired_task_power.py",
+    "tests/test_agent_tool_policy.py",
+    "tests/test_documentation_contracts.py",
+    "tests/test_report_muse_python_order.py",
+    "tests/test_installed_search.py",
+    "tests/test_package_ranking.py",
+    "tests/test_package_search.py",
+    "tests/test_retrieval_cohorts.py",
+    "tests/test_audit_muse_isolation.py",
+    "tests/test_readme_badges.py",
+    "tests/test_replay_muse_cases.py",
+    "tests/test_replay_muse_drafts.py",
+    "tests/test_replay_muse_examples.py"
+  ],
+  "research": [
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2604.24594",
+      "native_result_sha256": "07f2d2c2eb10df50a6d128ed014b22002c64704d15bbc140b9fc971b740c9d52"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2602.12670",
+      "native_result_sha256": "2356ec6517012eb449d1f278b44839e1c4c4326bdf80f2e77027f45c2559a6e7"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://arxiv.org/abs/2602.11988",
+      "native_result_sha256": "6e8945dce4eca1113ce85afd1c5b10abddb29749576eb028f5897b6a82a63fe7"
+    },
+    {
+      "provider_version": "0.9.6+catalog.portable1",
+      "native_url": "https://huggingface.co/datasets/WeihangSu/SRA-Bench",
+      "native_result_sha256": "536a6fb1c761ead862c4a2aa9ca9fb394c1947e682e38e25043ce9a41d9569c0"
+    }
+  ],
+  "study_sha256": "6494f90376fd96d1681758e16a676712b04ebcb5a563c07e2ee3bf06923608f1",
+  "repeats": {
+    "HumanEval": {
+      "default": {
+        "identical": 6,
+        "nonzero_cache": 18,
+        "full_cache": 0,
+        "min_cache": 0,
+        "max_cache": 162
+      },
+      "collection": {
+        "identical": 5,
+        "nonzero_cache": 17,
+        "full_cache": 0,
+        "min_cache": 0,
+        "max_cache": 1093
+      },
+      "identical_between_arms": 4
+    },
+    "Mbpp": {
+      "default": {
+        "identical": 6,
+        "nonzero_cache": 16,
+        "full_cache": 0,
+        "min_cache": 0,
+        "max_cache": 162
+      },
+      "collection": {
+        "identical": 8,
+        "nonzero_cache": 19,
+        "full_cache": 0,
+        "min_cache": 0,
+        "max_cache": 1094
+      },
+      "identical_between_arms": 5
+    }
+  }
+}

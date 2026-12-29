@@ -1,5 +1,10 @@
 # Does Muse benefit from a skill?
 
+**Latest Python comparison.** On [24 fresh tasks](../artifacts/research/2026-12-29/screened-python-results/README.md),
+a single changed answer accounts for a 4.17 point HumanEval+ gain.
+MBPP+ tied despite a repeated win and a repeated loss. MBPP base-only
+accuracy fell 8.33 points. These results do not support automatic use.
+
 Compare **Muse without skills** with **the same Muse given one relevant guide**.
 Each row measures one kind of task. A gain of five percentage points means five
 more successes per hundred matched tasks. Small samples have coarse resolution.
@@ -767,9 +772,10 @@ The historical and revised studies cannot exchange responses or grades.
 The [screened study](../artifacts/research/2026-12-29/screened-python/README.md)
 uses the same installed text on 12 different tasks per dataset. All
 24 references passed and all 24 empty modules failed on both splits.
-These are grader controls. Withhold performance claims until the entire
-response and grading audit succeeds. Keep the 24 tasks out of confirmation
-even if the study is interrupted.
+These are grader controls. The [completed study](../artifacts/research/2026-12-29/screened-python-results/README.md)
+audited 102 completions and replayed all 96 answers against native grades.
+Run `python tools/report_muse_python_order.py --screened --check --json`.
+Exclude all 24 development tasks from confirmation.
 
 ### Compare the same BigCodeBench tasks in shorter windows
 

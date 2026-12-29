@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 470" role="img" aria-labelledby="title desc">
+<title id="title">Muse with and without the installed Python guide</title>
+<desc id="desc">Each column represents one development task, repeated in both request orders. A plus is a guide win, a minus a loss, a filled dot two passes and an empty dot two failures.</desc>
+<rect width="1060" height="470" fill="#ffffff"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#152942" font-size="16">
+<text x="30" y="40" font-weight="700" font-size="25">Which tasks pass in both request orders?</text>
+<text x="30" y="69" fill="#465a70">Muse  /  Revised Python guide  /  24 development tasks  /  Base and extended tests after extraction</text>
+<text x="30" y="114" font-weight="700" font-size="20">HumanEval+</text>
+<text x="264" y="114" text-anchor="middle" fill="#516479" font-size="14">1</text>
+<text x="298" y="114" text-anchor="middle" fill="#516479" font-size="14">2</text>
+<text x="332" y="114" text-anchor="middle" fill="#516479" font-size="14">3</text>
+<text x="366" y="114" text-anchor="middle" fill="#516479" font-size="14">4</text>
+<text x="400" y="114" text-anchor="middle" fill="#516479" font-size="14">5</text>
+<text x="434" y="114" text-anchor="middle" fill="#516479" font-size="14">6</text>
+<text x="468" y="114" text-anchor="middle" fill="#516479" font-size="14">7</text>
+<text x="502" y="114" text-anchor="middle" fill="#516479" font-size="14">8</text>
+<text x="536" y="114" text-anchor="middle" fill="#516479" font-size="14">9</text>
+<text x="570" y="114" text-anchor="middle" fill="#516479" font-size="14">10</text>
+<text x="604" y="114" text-anchor="middle" fill="#516479" font-size="14">11</text>
+<text x="638" y="114" text-anchor="middle" fill="#516479" font-size="14">12</text>
+<text x="749" y="114" text-anchor="middle" font-weight="600">Without guide</text>
+<text x="884" y="114" text-anchor="middle" font-weight="600">With guide</text>
+<text x="994" y="114" text-anchor="middle" font-weight="600">Change</text>
+<rect x="21" y="130" width="1018" height="38" rx="6" fill="#f3f6fa"/>
+<text x="30" y="154">Without guide first</text>
+<circle cx="264" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="298" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="332" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="366" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="400" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="434" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="468" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="502" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="536" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="570" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="604" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="638" cy="149" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<text x="749" y="154" text-anchor="middle">12/12 (100.0%)</text>
+<text x="884" y="154" text-anchor="middle">12/12 (100.0%)</text>
+<text x="994" y="154" text-anchor="middle" font-weight="600">0.0 pp</text>
+<rect x="21" y="173" width="1018" height="38" rx="6" fill="#f3f6fa"/>
+<text x="30" y="197">With guide first</text>
+<circle cx="264" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="298" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<g transform="translate(332 192)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#006c5f"/><path d="M-5 0h10 M0 -5v10" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="366" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="400" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="434" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="468" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="502" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="536" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="570" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="604" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="638" cy="192" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<text x="749" y="197" text-anchor="middle">11/12 (91.7%)</text>
+<text x="884" y="197" text-anchor="middle">12/12 (100.0%)</text>
+<text x="994" y="197" text-anchor="middle" font-weight="600">+8.3 pp</text>
+<text x="30" y="265" font-weight="700" font-size="20">MBPP+</text>
+<text x="264" y="265" text-anchor="middle" fill="#516479" font-size="14">1</text>
+<text x="298" y="265" text-anchor="middle" fill="#516479" font-size="14">2</text>
+<text x="332" y="265" text-anchor="middle" fill="#516479" font-size="14">3</text>
+<text x="366" y="265" text-anchor="middle" fill="#516479" font-size="14">4</text>
+<text x="400" y="265" text-anchor="middle" fill="#516479" font-size="14">5</text>
+<text x="434" y="265" text-anchor="middle" fill="#516479" font-size="14">6</text>
+<text x="468" y="265" text-anchor="middle" fill="#516479" font-size="14">7</text>
+<text x="502" y="265" text-anchor="middle" fill="#516479" font-size="14">8</text>
+<text x="536" y="265" text-anchor="middle" fill="#516479" font-size="14">9</text>
+<text x="570" y="265" text-anchor="middle" fill="#516479" font-size="14">10</text>
+<text x="604" y="265" text-anchor="middle" fill="#516479" font-size="14">11</text>
+<text x="638" y="265" text-anchor="middle" fill="#516479" font-size="14">12</text>
+<text x="749" y="265" text-anchor="middle" font-weight="600">Without guide</text>
+<text x="884" y="265" text-anchor="middle" font-weight="600">With guide</text>
+<text x="994" y="265" text-anchor="middle" font-weight="600">Change</text>
+<rect x="21" y="281" width="1018" height="38" rx="6" fill="#f3f6fa"/>
+<text x="30" y="305">Without guide first</text>
+<circle cx="264" cy="300" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<g transform="translate(298 300)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#006c5f"/><path d="M-5 0h10 M0 -5v10" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(332 300)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#b54220"/><path d="M-5 0h10" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="366" cy="300" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="400" cy="300" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="434" cy="300" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="468" cy="300" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="502" cy="300" r="7" fill="white" stroke="#445978" stroke-width="2"/>
+<circle cx="536" cy="300" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="570" cy="300" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="604" cy="300" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="638" cy="300" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<text x="749" y="305" text-anchor="middle">10/12 (83.3%)</text>
+<text x="884" y="305" text-anchor="middle">10/12 (83.3%)</text>
+<text x="994" y="305" text-anchor="middle" font-weight="600">0.0 pp</text>
+<rect x="21" y="324" width="1018" height="38" rx="6" fill="#f3f6fa"/>
+<text x="30" y="348">With guide first</text>
+<circle cx="264" cy="343" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<g transform="translate(298 343)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#006c5f"/><path d="M-5 0h10 M0 -5v10" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(332 343)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#b54220"/><path d="M-5 0h10" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="366" cy="343" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="400" cy="343" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="434" cy="343" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="468" cy="343" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="502" cy="343" r="7" fill="white" stroke="#445978" stroke-width="2"/>
+<circle cx="536" cy="343" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="570" cy="343" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="604" cy="343" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<circle cx="638" cy="343" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<text x="749" y="348" text-anchor="middle">10/12 (83.3%)</text>
+<text x="884" y="348" text-anchor="middle">10/12 (83.3%)</text>
+<text x="994" y="348" text-anchor="middle" font-weight="600">0.0 pp</text>
+<g transform="translate(41 400)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#006c5f"/><path d="M-5 0h10 M0 -5v10" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+<text x="61" y="405">Guide win</text>
+<g transform="translate(214 400)"><rect x="-11" y="-11" width="22" height="22" rx="5" fill="#b54220"/><path d="M-5 0h10" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+<text x="234" y="405">Guide loss</text>
+<circle cx="385" cy="400" r="7" fill="#445978" stroke="#445978" stroke-width="2"/>
+<text x="405" y="405">Both passed</text>
+<circle cx="590" cy="400" r="7" fill="white" stroke="#445978" stroke-width="2"/>
+<text x="610" y="405">Both failed</text>
+<text x="30" y="447" fill="#465a70">Each column within a dataset is one task. The two rows reuse those tasks. Changes are in percentage points.</text>
+</g>
+</svg>

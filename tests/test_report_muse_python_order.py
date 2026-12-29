@@ -201,3 +201,29 @@ def test_bad_cache_buckets_fail_closed(buckets) -> None:
     record["blocks"]["04"]["cached_tokens_histogram"]["default"] = buckets
     with pytest.raises(ValueError):
         report.native_isolation(record)
+
+
+def test_screened_replay_is_a_separate_sample(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit):
+        report.build_parser().parse_args(["--revised", "--screened"])
+    assert report.main(["--screened", "--check", "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["study_sha256"] == "6494f90376fd96d1681758e16a676712b04ebcb5a563c07e2ee3bf06923608f1"
+    assert (data["development_tasks"], data["confirmation_tasks"], data["model_invocations"]) == (24, 0, 102)
+    assert data["task_sensitivity"]["Mbpp"]["extracted_base"]["directions"]["lost_twice"] == 1
+    assert data["task_sensitivity"]["HumanEval"]["extracted"]["leave_one_task_out_pp"] == [0.0, 4.55]
+    for family, expected in {"HumanEval": [95.83, 100.0], "Mbpp": [83.33, 83.33]}.items():
+        effect = data["task_sensitivity"][family]["extracted"]
+        assert [effect["rates_pct"][arm] for arm in ("default", "collection")] == expected
+        assert sum(effect["directions"].values()) == 12
+        assert effect["mean_delta_pp"] == data["datasets"][family]["metrics"]["extracted"]["mean_delta_pp"]
+
+
+@pytest.mark.parametrize("filename", ["evidence.json", "comparison.svg", "measurements.csv"])
+def test_screened_replay_rejects_a_mixed_study(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, filename: str) -> None:
+    for name in ("evidence.json", "comparison.svg", "measurements.csv"):
+        origin = report.REVISED_RESULTS if name == filename else report.SCREENED_RESULTS
+        source = "review.json" if name == filename == "evidence.json" else name
+        (tmp_path / name).write_bytes((origin / source).read_bytes())
+    monkeypatch.setattr(report, "SCREENED_RESULTS", tmp_path)
+    assert report.main(["--screened", "--check"]) == 1

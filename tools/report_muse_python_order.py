@@ -24,6 +24,10 @@ ORIGINAL_CONTROLLER = "689be1270a7e72a43dcfbc87373a0162de5822e68530b58a17a321625
 REVISED_CONTROLLER = "24bca2c9d68ba26a8aaa1b6be1ab3ea3eb0059ab07af73eb842fe24077f79095"
 REVISED_STUDY = STUDY.parent.parent / "revised-python-controller/review.json"
 REVISED_RESULTS = RESULTS.parent / "revised-python-results"
+SCREENED_STUDY = STUDY.parents[2] / "2026-12-29/screened-python/review.json"
+SCREENED_RESULTS = SCREENED_STUDY.parent.parent / "screened-python-results"
+SCREENED_CONTROLLER = "5a8f256de1d67b23ae9d48a4e10d7f2b2bd39a7d783567466c9c75717c3a71c6"
+SCREENED_EVIDENCE = "09e0732a0fecf77655e93e0825581f61ab695ca1f38eec15bc7f0c4387c21107"
 HEADER = "block,slot,source_position,extracted,extracted_base,raw,raw_base,truncated,prompt_tokens,generated_tokens,elapsed_ms"
 DATASETS = dict(zip(FAMILIES[:2], ("HumanEval", "Mbpp"), strict=True))
 Groups = dict[str, list[tuple[Pair, Pair]]]
@@ -216,9 +220,34 @@ def native_isolation(record: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+def _study(args: argparse.Namespace) -> tuple[Path, dict[str, Any], str]:
+    """Resolve each sample to its own preparation record before reading measurements."""
+    if args.screened:
+        controller = strict_json(pinned(SCREENED_STUDY, SCREENED_CONTROLLER))
+        evidence = strict_json(pinned(SCREENED_RESULTS / "evidence.json", SCREENED_EVIDENCE))
+        plans = evidence["block_plans"]
+        if (
+            evidence["controller_sha256"] != SCREENED_CONTROLLER
+            or tuple(plans) != order.BLOCKS
+            or sha256(encode(plans)) != controller["study_sha256"]
+            or evidence["study_sha256"] != controller["study_sha256"]
+            or sha256(encode(native_isolation(evidence["isolation"]))) != evidence["records_sha256"]
+        ):
+            raise ValueError("Inconsistent screened study")
+        pinned(order.PROTOCOL, order.PROTOCOL_SHA256)
+        return SCREENED_RESULTS, evidence, "python_screened_development"
+
+    folder = REVISED_RESULTS if args.revised else RESULTS
+    review = strict_json((folder / "review.json").read_bytes())
+    verify_study(REVISED_STUDY if args.revised else STUDY, review, revised=args.revised)
+    return folder, review, "python_revised_development" if args.revised else "python_order_development"
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = ReportParser(description=__doc__)
-    parser.add_argument("--revised", action="store_true", help="Select the revised guide on its separate tasks")
+    study = parser.add_mutually_exclusive_group()
+    study.add_argument("--revised", action="store_true", help="Select the revised guide on its separate tasks")
+    study.add_argument("--screened", action="store_true", help="Select the later screened transfer sample")
     parser.add_argument("--check", action="store_true", help="Verify the committed chart without rewriting it")
     parser.add_argument("--json", action="store_true", help="Print all four matched comparisons and usage")
     return parser
@@ -227,15 +256,13 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        folder = REVISED_RESULTS if args.revised else RESULTS
-        review = strict_json((folder / "review.json").read_bytes())
-        verify_study(REVISED_STUDY if args.revised else STUDY, review, revised=args.revised)
+        folder, review, experiment = _study(args)
         scope = dict(model_invocations=102, development_tasks=24, confirmation_tasks=0)
         if encode({k: review[k] for k in scope}) != encode(scope):
             raise ValueError("Unexpected study size")
         audit = dict(
             study_sha256=review["study_sha256"],
-            scope="python_revised_development" if args.revised else "python_order_development",
+            scope=experiment,
             confirmation_tasks=0,
             isolation=native_isolation(review["isolation"]),
         )
@@ -252,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
             encode(result["datasets"])
         ):
             raise ValueError("Unbound comparison")
-        image = chart(groups, revised=args.revised)
+        image = chart(groups, revised=args.revised or args.screened)
         if sha256(image) != review["artifacts"]["comparison.svg"]:
             raise ValueError("Chart does not match the reviewed bytes")
         # Keep post-study diagnostics separate from the frozen summary and its digest.

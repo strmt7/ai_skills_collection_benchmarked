@@ -6,12 +6,12 @@ before applying any dated result.
 
 ## Deployment decision for 29 December
 
-**First decision.** Test the installed Python guide on fresh development
-tasks before expanding its use. The [task sensitivity analysis](muse-benchmarks.md#how-sensitive-are-the-python-gains)
-finds one repeated HumanEval+ win and two repeated MBPP+ wins. The latter
-gain survives every single-task omission, as does a base-test regression.
-Follow the [implementation sequence](improvement-plan.md#implementation-sequence-by-expected-impact)
-to distinguish explicit delivery, automatic discovery and real repairs.
+**First decision.** Hold expansion of automatic delivery. On the [fresh sample](../artifacts/research/2026-12-29/screened-python-results/README.md),
+the HumanEval+ gain depended on one answer, MBPP+ tied and the MBPP
+base-only loss repeated in both orders. Search offered nothing on 24
+requests. First test whether a focused, self-contained procedure
+preserves working behavior. Then measure discovery separately. Follow
+the [implementation sequence](improvement-plan.md#implementation-sequence-by-expected-impact).
 
 **Early alpha. Keep deployment on hold.** The collection supports
 controlled development experiments. A successful
@@ -22,7 +22,7 @@ solved more tasks. There is no defensible deployment percentage or date.
 | --- | --- | --- |
 | [Skill review](../data/improvement_ledger.json) | 673 entries across 15 categories. Research complete for 140 and revision complete for 74, including the [Next.js cache review](../artifacts/research/2026-12-29/turbopack-cache/observations.json). Nine evaluations in progress, none complete. | Close the nine scoped evaluations first. Require an independent task, exact installed bytes and an evaluated outcome or document the specific missing capability. Resolve remaining entries by category. |
 | [Maintained versions](../data/improved_skills_manifest.json) | 132 packages marked unbenchmarked. Some earlier guide versions have development results. | Match the tested revision and delivered instructions to each package. Record explicit use and automatic selection separately. Never transfer an earlier score to a changed version. |
-| [Paired development](muse-order.md) | 196 earlier pairs. On [24 different tasks](../artifacts/research/2026-12-28/revised-python-results/README.md), the revised guide gained 8.33 points on HumanEval+ and 12.50 on MBPP+ with explicit delivery. MBPP base-only results fell 8.33 points. | Test transfer on independent populations. Measure automatic selection separately. The installed library offered nothing on those 24 requests. |
+| [Paired development](muse-order.md) | 196 earlier pairs. On [24 different tasks](../artifacts/research/2026-12-28/revised-python-results/README.md), the revised guide gained 8.33 points on HumanEval+ and 12.50 on MBPP+ with explicit delivery. MBPP base-only results fell 8.33 points. | On [another 24 tasks](../artifacts/research/2026-12-29/screened-python-results/README.md) HumanEval+ gained 4.17 points and MBPP+ tied. The library made no recommendation in either sample. |
 | [Independent evidence](muse-benchmarks.md#final-benchmark-coverage) | Zero qualifying tasks and zero qualifying suites. The [earlier draw rehearsal](../artifacts/research/2026-12-29/publisher-draw/README.md) preceded eight [automatic exclusions](../data/muse_publisher_reservations.json). After [reserving 24 more Python tasks](../artifacts/research/2026-12-29/screened-python/README.md), 4,098 unshared prompts remain. Of these, 194 require further review, leaving 3,904 candidates. [Reasoning controls](../artifacts/research/2026-12-29/publisher-reasoning/README.md) exercised grading on 1,864 pairs. [Strict IFEval controls](../artifacts/research/2026-12-29/publisher-ifeval/README.md) covered 499 more. Both used synthetic replies. [EvalPlus](../artifacts/research/2026-12-29/publisher-evalplus/README.md) ran native controls on two tasks. The [restricted BigCodeBench screen](../artifacts/research/2026-12-29/publisher-bigcodebench/README.md) leaves 3,028 candidates across six suites before further review. | Verify rights, overlap and native grading. Register at least 2,000 distinct tasks across at least four established benchmarks. Adjust for related tasks and multiple claims. No development repeats count. |
 | Distribution | The [Python project](../pyproject.toml) declares an empty package list. The [skill archives](installation.md) are a separate deliverable. | Define the intended payload, notices and supported hosts. Verify isolated installation, relocation, rollback and cleanup on a clean host. Compare actual contents to the proposed revision. |
 | Hosted checks | On [5abbbe18](https://github.com/strmt7/ai_skills_collection_benchmarked/commit/5abbbe18b05d4b6baeb7f10f882d89edf0a5fadb), seven of ten push workflows passed, including offline validation, coverage and portable parity. Three gates reported findings. Two earlier failures remain unverified on this push. | Resolve the failures below. Require terminal acceptance of every applicable workflow on the candidate, including coverage processing and jobs outside the push subset. |

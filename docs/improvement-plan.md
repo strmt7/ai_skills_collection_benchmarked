@@ -13,13 +13,12 @@ preserves its original findings. Development uses one worker on `main`.
 
 ## Does the collection improve Muse?
 
-**Explicit Python guidance helped on small development samples. Automatic
-benefit remains unproven.** On [24 tasks](muse-benchmarks.md#how-sensitive-are-the-python-gains),
-the revised guide gained 8.33 points on HumanEval+ and 12.50 on MBPP+.
-One task accounts for the entire HumanEval+ gain. On ordinary MBPP tests
-the guide lost 8.33 points. The historical library offered nothing on those
-24 requests. Do not extrapolate to new tasks, other guides or other models.
-Keep recommendations opt-in.
+**The earlier gains did not generalize across both Python samples.**
+On [24 fresh tasks](../artifacts/research/2026-12-29/screened-python-results/README.md),
+the same installed text gained 4.17 points on HumanEval+ and tied on
+MBPP+. One answer accounts for the gain. MBPP base-only results fell
+8.33 points here and in the [previous study](muse-benchmarks.md#how-sensitive-are-the-python-gains).
+No guide was offered on either sample. Keep automatic delivery on hold.
 
 **Continue development.** As of 29 December 2026, no
 registered confirmation results meet the [final assessment](#p6--confirm-meaningful-gains-on-untouched-material)
@@ -29,14 +28,29 @@ separate engineering gates. Closing those gates cannot establish uplift.
 
 ### Implementation sequence by expected impact
 
-1. **Complete the [screened Python comparison](../artifacts/research/2026-12-29/screened-python/README.md) (P1–P5).**
-   The installed guide matches the revised study. Intersecting the scope
-   filter with the eligible publisher pool removed a grader control among
-   the next 12 raw HumanEval+ ranks. All 24 selected tasks passed native
-   reference and empty-answer controls. Require six route controls and all
-   96 responses before any grading. Verify identities against the earlier
-   studies. Keep the assignments out of P6 even on interruption.
-   Recheck rights, prior exposures and related tasks before any further draw.
+1. **Reduce regressions before expanding delivery (P1–P5).** The
+   [screened repeat](../artifacts/research/2026-12-29/screened-python-results/README.md) found the same
+   loss in both orders. Response format, extraction and truncation do
+   not explain it. Stop tuning on these tasks. Test a general hypothesis
+   on unrelated development material. Does delivering one complete
+   procedure help more than supplying every section of a guide?
+   - Define the task and available actions before selection. Require an
+     explicitly authored, self-contained procedure with its prerequisites,
+     limits and checks. Do not truncate arbitrary sections or drop shared
+     constraints. Verify the delivered bytes in a fresh installation.
+   - Before inference, freeze disjoint matched groups for whole-guide
+     and focused delivery. Compare each against a fresh unassisted
+     baseline on the same tasks. Include ordinary cases, underspecified
+     contracts and tasks where the guide should abstain. Keep examples,
+     grader inputs and solutions independent from guide design.
+   - Prioritize repeatable task gains over prompt size. Report losses
+     of previously passing behavior, including base-only regressions.
+     Keep the prior default when results depend on one example or order.
+     Compare across groups only under a prespecified randomized design.
+   - [SkillsBench](https://arxiv.org/abs/2602.12670) motivates testing
+     focused guidance. [Repository context research](https://arxiv.org/abs/2602.11988)
+     gives a reason to check for harm. Neither study predicts a Muse score.
+
 2. **Measure explicit delivery and discovery separately (P2–P5).**
    Use the approved shared Muse route only when its private preflight
    passes. Counterbalance order, repeat both orders on the same development
@@ -56,6 +70,10 @@ separate engineering gates. Closing those gates cannot establish uplift.
    If explicit delivery helps but routing fails, revise discovery and
    descriptions. If delivery itself fails, revise the procedure. Never use
    final answers to decide which skill applies.
+   Use [SRA-Bench](https://arxiv.org/abs/2604.24594) to separate retrieval,
+   incorporation and execution. [Its 1,140 software tasks](../artifacts/research/2026-12-29/screened-python-results/overlap.md)
+   duplicate BigCodeBench under a different identifier scheme. They add
+   no independent tasks or benchmark family to P6.
 4. **Recover real repair performance (P1, P2, P4, P5).** In the existing
    repository repair runner, qualify identical source access, test feedback
    and edit budgets in both conditions. Prove a known fix passes and a

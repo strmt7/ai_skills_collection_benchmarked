@@ -9507,6 +9507,7 @@
         "sha256": "2f8deb61d1db1ff161a0ecdb7053c1de9b8b8de5ab415117d83a8b427ac66937"
       },
       "superseded_sources": [
+        "README.md",
         "data/development_plan.json",
         "docs/development-status.md",
         "docs/improvement-plan.md",
@@ -9886,7 +9887,9 @@
       "superseded_sources": [
         "docs/development-status.md",
         "docs/improvement-plan.md",
-        "docs/muse-benchmarks.md"
+        "docs/muse-benchmarks.md",
+        "tests/test_report_muse_python_order.py",
+        "tools/report_muse_python_order.py"
       ]
     },
     {
@@ -9895,6 +9898,17 @@
         "sha256": "104f72e7e06d1be8ae8846975a09e7507971649ce2bff5b2c9c1700951ab1e38"
       },
       "superseded_sources": [
+        "docs/improvement-plan.md",
+        "docs/muse-benchmarks.md"
+      ]
+    },
+    {
+      "review": {
+        "path": "artifacts/research/2026-12-29/screened-python/review.json",
+        "sha256": "5a8f256de1d67b23ae9d48a4e10d7f2b2bd39a7d783567466c9c75717c3a71c6"
+      },
+      "superseded_sources": [
+        "docs/development-status.md",
         "docs/improvement-plan.md",
         "docs/muse-benchmarks.md"
       ]
